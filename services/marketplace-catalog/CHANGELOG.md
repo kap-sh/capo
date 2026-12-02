@@ -1,5 +1,124 @@
 # aws-sdk-marketplace-catalog
 
+## 0.15.0
+
+### Minor Changes
+
+- 156417d: feat: sync smithy models for 96 services
+
+  Brings 96 services up to the AWS API models of 1 December 2026, the re:Invent batch: 451 new operations in total. The ones most worth knowing about, most important first.
+
+  **S3: a default storage class per bucket, and reading a single uploaded part.** Objects written without a storage class now take the bucket's default, so a bucket can send everything to Intelligent-Tiering without touching the writers. `get_part` downloads one part of a multipart upload, in progress or completed.
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      await s3.put_bucket_default_storage_class("my-bucket", {"default_storage_class": "INTELLIGENT_TIERING"})
+
+      async with s3.get_part("my-bucket", "big.bin", upload_id, 3) as part:
+          part["multipart_upload_status"]  # "IN_PROGRESS" or "COMPLETED"
+          async for chunk in part["body"]:
+              ...
+  ```
+
+  **STS: scope down the credentials you already have.** `get_scoped_credentials` returns temporary credentials for the same identity with narrower permissions and, optionally, a shorter lifetime. No role to assume.
+
+  ```python
+  import json
+
+  from capo_s3 import AsyncS3Client
+  from capo_sts import AsyncSTSClient
+
+  policy = {
+      "Version": "2012-10-17",
+      "Statement": [{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::reports/*"}],
+  }
+
+  async with AsyncSTSClient(region="us-east-1") as sts:
+      scoped = (await sts.get_scoped_credentials(policy=json.dumps(policy), duration_seconds=900))["credentials"]
+
+  read_only = AsyncS3Client(
+      region="us-east-1",
+      credentials={
+          "access_key": scoped["access_key_id"],
+          "secret_key": scoped["secret_access_key"],
+          "session_token": scoped["session_token"],
+      },
+  )
+  ```
+
+  STS also gains workload identities (`issue_workload_identity_context`, `get_certificate`, `get_trust_bundles`), and IAM the 30 operations that manage their providers and templates.
+
+  **S3 Tables: stream rows straight into a table.** `put_rows` takes newline-delimited JSON or an Avro container file, up to 50 MiB and 500,000 rows per call. The payload checksum is added for you.
+
+  ```python
+  import json
+
+  from capo_s3tables import AsyncS3TablesClient
+
+  rows = [{"id": 1, "event": "signup"}, {"id": 2, "event": "login"}]
+
+  async with AsyncS3TablesClient(region="us-east-1") as tables:
+      response = await tables.put_rows(table_arn, "\n".join(json.dumps(row) for row in rows).encode(), "JSON")
+      response["accepted_rows"]  # 2
+
+      channel = await tables.get_channel(table_arn)
+      channel["approximate_number_of_buffered_rows"]  # rows not yet committed to the table
+  ```
+
+  **Athena: query results as an Apache Arrow stream.** `get_query_result_stream` returns the raw result in Arrow IPC stream format, instead of pages of string rows.
+
+  ```python
+  from capo_athena import AsyncAthenaClient
+
+  async with AsyncAthenaClient(region="us-east-1") as athena:
+      async with athena.get_query_result_stream(query_execution_id) as result:
+          async for chunk in result["body"]:  # feed to pyarrow.ipc.open_stream
+              ...
+  ```
+
+  Athena moved from AWS JSON 1.1 to REST JSON on the wire. Method names, arguments and responses are unchanged.
+
+  **Transcribe: a transcript in one call.** `transcribe_audio` takes a media file and returns the transcript in the response, with no job to start and no status to poll.
+
+  ```python
+  from capo_transcribe import AsyncTranscribeClient
+
+  async with AsyncTranscribeClient(region="us-east-1") as transcribe:
+      response = await transcribe.transcribe_audio({"MediaBytes": audio}, language="en")
+      response["transcript_response"]["results"]["transcript"]  # "hello world"
+  ```
+
+  **EC2: fail over Multi-AZ EBS volumes.** `failover_volumes` promotes the standby replica of one volume, or of every Multi-AZ volume attached to an instance.
+
+  ```python
+  from capo_ec2 import AsyncEC2Client
+
+  async with AsyncEC2Client(region="us-east-1") as ec2:
+      response = await ec2.failover_volumes(volume_id="vol-0123456789abcdef0")
+      response["volume_failovers"][0]["target_active_availability_zone"]  # "us-east-1b"
+  ```
+
+  EC2 also adds virtual edge network gateways, secondary network ACLs and the `gp3a` and `io2a` volume types.
+
+  **Bedrock: projects.** A project is a workload boundary inside an account that inference requests are associated with, carrying its own data retention mode.
+
+  ```python
+  from capo_bedrock import AsyncBedrockClient
+
+  async with AsyncBedrockClient(region="us-east-1") as bedrock:
+      project = await bedrock.create_project("checkout-assistant", data_retention={"mode": "none"})
+      project["status"]
+  ```
+
+  Also new: Agentic WorkSpaces (37 operations), SageMaker global inference gateways, model leaderboards and model monitor configs, FSx SnapMirror relationships and cluster peering, Textract blueprints and document insights, Polly custom voices, Route 53 hosted zone tiers and change history, `create_mount_session` for EFS and S3 Files, Cognito CIMD policies, MSK topic reassignment, Lake Formation `analyze_access`, AgentCore payment intents and WAF security events.
+
+  Breaking, following the AWS models:
+
+  - `capo-glue`: `put_asset_type` and `delete_asset_type` are removed, and 21 members of the asset, attachment, glossary and catalog export types are removed or renamed: `put_asset(asset_type_id=...)` is now `asset_type_identifier`, and `SearchResultItem.asset_name` is now `name`.
+  - `capo-partnercentral-revenue-measurement`: revenue shares are keyed by `marketplace_revenue_share_identifier` and a `products` list instead of a single `product_id`; 33 members are removed and 23 new ones are required.
+
 ## 0.14.0
 
 ### Minor Changes
