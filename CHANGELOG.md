@@ -1,5 +1,311 @@
 # AWS SDK for Python - Releases
 
+## 2026-12-02
+
+### Highlights
+
+- feat: sync smithy models for 96 services (96 packages)
+
+  Brings 96 services up to the AWS API models of 1 December 2026, the re:Invent batch: 451 new operations in total. The ones most worth knowing about, most important first.
+
+  **S3: a default storage class per bucket, and reading a single uploaded part.** Objects written without a storage class now take the bucket's default, so a bucket can send everything to Intelligent-Tiering without touching the writers. `get_part` downloads one part of a multipart upload, in progress or completed.
+
+  ```python
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client(region="us-east-1") as s3:
+      await s3.put_bucket_default_storage_class("my-bucket", {"default_storage_class": "INTELLIGENT_TIERING"})
+
+      async with s3.get_part("my-bucket", "big.bin", upload_id, 3) as part:
+          part["multipart_upload_status"]  # "IN_PROGRESS" or "COMPLETED"
+          async for chunk in part["body"]:
+              ...
+  ```
+
+  **STS: scope down the credentials you already have.** `get_scoped_credentials` returns temporary credentials for the same identity with narrower permissions and, optionally, a shorter lifetime. No role to assume.
+
+  ```python
+  import json
+
+  from capo_s3 import AsyncS3Client
+  from capo_sts import AsyncSTSClient
+
+  policy = {
+      "Version": "2012-10-17",
+      "Statement": [{"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::reports/*"}],
+  }
+
+  async with AsyncSTSClient(region="us-east-1") as sts:
+      scoped = (await sts.get_scoped_credentials(policy=json.dumps(policy), duration_seconds=900))["credentials"]
+
+  read_only = AsyncS3Client(
+      region="us-east-1",
+      credentials={
+          "access_key": scoped["access_key_id"],
+          "secret_key": scoped["secret_access_key"],
+          "session_token": scoped["session_token"],
+      },
+  )
+  ```
+
+  STS also gains workload identities (`issue_workload_identity_context`, `get_certificate`, `get_trust_bundles`), and IAM the 30 operations that manage their providers and templates.
+
+  **S3 Tables: stream rows straight into a table.** `put_rows` takes newline-delimited JSON or an Avro container file, up to 50 MiB and 500,000 rows per call. The payload checksum is added for you.
+
+  ```python
+  import json
+
+  from capo_s3tables import AsyncS3TablesClient
+
+  rows = [{"id": 1, "event": "signup"}, {"id": 2, "event": "login"}]
+
+  async with AsyncS3TablesClient(region="us-east-1") as tables:
+      response = await tables.put_rows(table_arn, "\n".join(json.dumps(row) for row in rows).encode(), "JSON")
+      response["accepted_rows"]  # 2
+
+      channel = await tables.get_channel(table_arn)
+      channel["approximate_number_of_buffered_rows"]  # rows not yet committed to the table
+  ```
+
+  **Athena: query results as an Apache Arrow stream.** `get_query_result_stream` returns the raw result in Arrow IPC stream format, instead of pages of string rows.
+
+  ```python
+  from capo_athena import AsyncAthenaClient
+
+  async with AsyncAthenaClient(region="us-east-1") as athena:
+      async with athena.get_query_result_stream(query_execution_id) as result:
+          async for chunk in result["body"]:  # feed to pyarrow.ipc.open_stream
+              ...
+  ```
+
+  Athena moved from AWS JSON 1.1 to REST JSON on the wire. Method names, arguments and responses are unchanged.
+
+  **Transcribe: a transcript in one call.** `transcribe_audio` takes a media file and returns the transcript in the response, with no job to start and no status to poll.
+
+  ```python
+  from capo_transcribe import AsyncTranscribeClient
+
+  async with AsyncTranscribeClient(region="us-east-1") as transcribe:
+      response = await transcribe.transcribe_audio({"MediaBytes": audio}, language="en")
+      response["transcript_response"]["results"]["transcript"]  # "hello world"
+  ```
+
+  **EC2: fail over Multi-AZ EBS volumes.** `failover_volumes` promotes the standby replica of one volume, or of every Multi-AZ volume attached to an instance.
+
+  ```python
+  from capo_ec2 import AsyncEC2Client
+
+  async with AsyncEC2Client(region="us-east-1") as ec2:
+      response = await ec2.failover_volumes(volume_id="vol-0123456789abcdef0")
+      response["volume_failovers"][0]["target_active_availability_zone"]  # "us-east-1b"
+  ```
+
+  EC2 also adds virtual edge network gateways, secondary network ACLs and the `gp3a` and `io2a` volume types.
+
+  **Bedrock: projects.** A project is a workload boundary inside an account that inference requests are associated with, carrying its own data retention mode.
+
+  ```python
+  from capo_bedrock import AsyncBedrockClient
+
+  async with AsyncBedrockClient(region="us-east-1") as bedrock:
+      project = await bedrock.create_project("checkout-assistant", data_retention={"mode": "none"})
+      project["status"]
+  ```
+
+  Also new: Agentic WorkSpaces (37 operations), SageMaker global inference gateways, model leaderboards and model monitor configs, FSx SnapMirror relationships and cluster peering, Textract blueprints and document insights, Polly custom voices, Route 53 hosted zone tiers and change history, `create_mount_session` for EFS and S3 Files, Cognito CIMD policies, MSK topic reassignment, Lake Formation `analyze_access`, AgentCore payment intents and WAF security events.
+
+  Breaking, following the AWS models:
+
+  - `capo-glue`: `put_asset_type` and `delete_asset_type` are removed, and 21 members of the asset, attachment, glossary and catalog export types are removed or renamed: `put_asset(asset_type_id=...)` is now `asset_type_identifier`, and `SearchResultItem.asset_name` is now `name`.
+  - `capo-partnercentral-revenue-measurement`: revenue shares are keyed by `marketplace_revenue_share_identifier` and a `products` list instead of a single `product_id`; 33 members are removed and 23 new ones are required.
+- feat: add 14 new services (14 packages)
+
+  Fourteen AWS services announced around re:Invent 2026 get their own package, each with the same typed sync and async clients as the rest. Four of them, most notable first.
+
+  **`capo-sagemaker-gateway-runtime`: OpenAI-compatible inference through a global gateway.** A Global Inference Gateway routes each request to the inference gateway that serves the model named in the body. The body is an ordinary OpenAI chat completion request, sent and returned as bytes.
+
+  ```python
+  import json
+
+  from capo_sagemaker_gateway_runtime import AsyncSageMakerGatewayRuntimeClient
+
+  request = {"model": "my-llm", "messages": [{"role": "user", "content": "Say hi"}]}
+
+  async with AsyncSageMakerGatewayRuntimeClient(region="us-east-1") as gateway:
+      response = await gateway.invoke_global_inference_gateway(
+          gateway_id, "application/json", json.dumps(request).encode()
+      )
+      json.loads(response["body"])["choices"][0]["message"]["content"]  # "Hi!"
+  ```
+
+  `invoke_global_inference_gateway_with_response_stream` streams the same reply as events.
+
+  **`capo-credentialbroker`: credentials for the non-AWS APIs your workload calls.** The broker holds the client secret, talks to the third party's authorization server and hands back a token, so the workload only ever presents its IAM credentials.
+
+  ```python
+  from capo_credentialbroker import AsyncCredentialBrokerClient
+
+  async with AsyncCredentialBrokerClient(region="us-east-1") as broker:
+      token = await broker.get_o_auth_token(provider_arn, "CLIENT_CREDENTIALS", scopes=["repo"])
+      token["access_token"], token["expires_at"]
+  ```
+
+  `get_api_key` does the same for an API key kept in Secrets Manager, and `start_o_auth_session` begins a consent flow when an end user has to approve. Providers are managed with `capo-credentialbroker-control`.
+
+  **`capo-context`: business context for AI agents.** An agent context maps your data where it already lives: what your terms mean, how your numbers are calculated and which rules apply. `agentic_retrieve` answers a question against it and returns the context it used.
+
+  ```python
+  from capo_context import AsyncContextClient
+
+  async with AsyncContextClient(region="us-east-1") as context:
+      response = await context.agentic_retrieve(
+          agent_context_id, [{"role": "USER", "content": "How do we calculate net revenue?"}]
+      )
+      response["answer"]
+      for item in response["retrieved_context"]:
+          item["entity_type"], item.get("summary")
+  ```
+
+  **`capo-appmonetization`: billing and entitlements for apps you build on AWS.** Define plans and usage metrics, check whether a user may do something, and record the usage when they do.
+
+  ```python
+  from datetime import datetime, timezone
+
+  from capo_appmonetization import AsyncAppMonetizationClient
+
+  async with AsyncAppMonetizationClient(region="us-east-1") as monetization:
+      check = await monetization.get_entitlement_decision(app_id, user_id, "image.generated", "live", "1")
+
+      if check["decision"] == "ALLOW":
+          await monetization.put_event(app_id, user_id, "image.generated", "1", datetime.now(timezone.utc), "live")
+  ```
+
+  The other ten:
+
+  - `capo-amplifygen3`: AWS Amplify Gen 3 apps, environments, deployments and custom domains.
+  - `capo-assurance`: AWS Assurance, compliance assessments against framework controls, with evidence and remediation tasks.
+  - `capo-apiportal`: API Portal, which discovers the APIs in your accounts and publishes their documentation to developer portals.
+  - `capo-elb-proxy`: Elastic Load Balancing for Envoy, a managed Envoy proxy that runs your Envoy configuration.
+  - `capo-backup-external`: AWS Backup External, the appliances and resource providers behind local backup vaults.
+  - `capo-cloudextensions`: AWS Cloud Extensions, WebAssembly extensions that AWS services publish and you run on your hosts.
+  - `capo-appconfigcloudextension`: AppConfig Cloud Extension, which serves configurations and feature flags from a local cache on your host (`http://localhost:5333/appconfig` by default).
+  - `capo-credentialbroker-control`: creates and configures CredentialBroker credential providers.
+  - `capo-payments`: AWS Payments, the payment instruments you pay AWS with and receive money on.
+  - `capo-agent-discovery`: Agent Discovery, a search over public records of AI agents, tools and skills.
+
+### Packages
+
+- [aws-sdk-acm v0.18.0](services/acm/CHANGELOG.md)
+- [aws-sdk-acm-pca v0.17.0](services/acm-pca/CHANGELOG.md)
+- [aws-sdk-agent-discovery v0.1.0](services/agent-discovery/CHANGELOG.md)
+- [aws-sdk-agent-registry v0.13.0](services/agent-registry/CHANGELOG.md)
+- [aws-sdk-agent-registry-control v0.15.0](services/agent-registry-control/CHANGELOG.md)
+- [aws-sdk-amplifygen3 v0.1.0](services/amplifygen3/CHANGELOG.md)
+- [aws-sdk-apiportal v0.1.0](services/apiportal/CHANGELOG.md)
+- [aws-sdk-appconfigcloudextension v0.1.0](services/appconfigcloudextension/CHANGELOG.md)
+- [aws-sdk-appmonetization v0.1.0](services/appmonetization/CHANGELOG.md)
+- [aws-sdk-appstream v0.18.0](services/appstream/CHANGELOG.md)
+- [aws-sdk-assurance v0.1.0](services/assurance/CHANGELOG.md)
+- [aws-sdk-athena v0.16.0](services/athena/CHANGELOG.md)
+- [aws-sdk-backup v0.17.0](services/backup/CHANGELOG.md)
+- [aws-sdk-backup-external v0.1.0](services/backup-external/CHANGELOG.md)
+- [aws-sdk-bcm-pricing-calculator v0.17.0](services/bcm-pricing-calculator/CHANGELOG.md)
+- [aws-sdk-bedrock v0.20.0](services/bedrock/CHANGELOG.md)
+- [aws-sdk-bedrock-agent v0.20.0](services/bedrock-agent/CHANGELOG.md)
+- [aws-sdk-bedrock-agentcore v0.21.0](services/bedrock-agentcore/CHANGELOG.md)
+- [aws-sdk-bedrock-agentcore-control v0.21.0](services/bedrock-agentcore-control/CHANGELOG.md)
+- [aws-sdk-bedrock-runtime v0.23.0](services/bedrock-runtime/CHANGELOG.md)
+- [aws-sdk-budgets v0.15.0](services/budgets/CHANGELOG.md)
+- [aws-sdk-cloudextensions v0.1.0](services/cloudextensions/CHANGELOG.md)
+- [aws-sdk-cloudformation v0.17.0](services/cloudformation/CHANGELOG.md)
+- [aws-sdk-cloudfront v0.25.0](services/cloudfront/CHANGELOG.md)
+- [aws-sdk-cloudfront-keyvaluestore v0.14.0](services/cloudfront-keyvaluestore/CHANGELOG.md)
+- [aws-sdk-cloudwatch v0.28.0](services/cloudwatch/CHANGELOG.md)
+- [aws-sdk-cloudwatchomni v0.15.0](services/cloudwatchomni/CHANGELOG.md)
+- [aws-sdk-codeconnections v0.15.0](services/codeconnections/CHANGELOG.md)
+- [aws-sdk-cognito-identity-provider v0.17.0](services/cognito-identity-provider/CHANGELOG.md)
+- [aws-sdk-compute-optimizer v0.17.0](services/compute-optimizer/CHANGELOG.md)
+- [aws-sdk-compute-optimizer-automation v0.18.0](services/compute-optimizer-automation/CHANGELOG.md)
+- [aws-sdk-connect v0.19.0](services/connect/CHANGELOG.md)
+- [aws-sdk-connectcases v0.18.0](services/connectcases/CHANGELOG.md)
+- [aws-sdk-context v0.1.0](services/context/CHANGELOG.md)
+- [aws-sdk-continuum v0.4.0](services/continuum/CHANGELOG.md)
+- [aws-sdk-cost-explorer v0.14.0](services/cost-explorer/CHANGELOG.md)
+- [aws-sdk-credentialbroker v0.1.0](services/credentialbroker/CHANGELOG.md)
+- [aws-sdk-credentialbroker-control v0.1.0](services/credentialbroker-control/CHANGELOG.md)
+- [aws-sdk-customer-profiles v0.15.0](services/customer-profiles/CHANGELOG.md)
+- [aws-sdk-datazone v0.15.0](services/datazone/CHANGELOG.md)
+- [aws-sdk-device-farm v0.15.0](services/device-farm/CHANGELOG.md)
+- [aws-sdk-devops-agent v0.16.0](services/devops-agent/CHANGELOG.md)
+- [aws-sdk-dlm v0.14.0](services/dlm/CHANGELOG.md)
+- [aws-sdk-drs v0.15.0](services/drs/CHANGELOG.md)
+- [aws-sdk-ec2 v0.34.0](services/ec2/CHANGELOG.md)
+- [aws-sdk-ecr v0.24.0](services/ecr/CHANGELOG.md)
+- [aws-sdk-ecr-public v0.14.0](services/ecr-public/CHANGELOG.md)
+- [aws-sdk-efs v0.14.0](services/efs/CHANGELOG.md)
+- [aws-sdk-eks v0.15.0](services/eks/CHANGELOG.md)
+- [aws-sdk-elastic-load-balancing-v2 v0.15.0](services/elastic-load-balancing-v2/CHANGELOG.md)
+- [aws-sdk-elasticsearch-service v0.15.0](services/elasticsearch-service/CHANGELOG.md)
+- [aws-sdk-elb-proxy v0.1.0](services/elb-proxy/CHANGELOG.md)
+- [aws-sdk-elementalinference v0.16.0](services/elementalinference/CHANGELOG.md)
+- [aws-sdk-emr v0.15.0](services/emr/CHANGELOG.md)
+- [aws-sdk-emr-containers v0.15.0](services/emr-containers/CHANGELOG.md)
+- [aws-sdk-eventbridgev2 v0.14.0](services/eventbridgev2/CHANGELOG.md)
+- [aws-sdk-fsx v0.14.0](services/fsx/CHANGELOG.md)
+- [aws-sdk-global-accelerator v0.14.0](services/global-accelerator/CHANGELOG.md)
+- [aws-sdk-glue v0.16.0](services/glue/CHANGELOG.md)
+- [aws-sdk-iam v0.29.0](services/iam/CHANGELOG.md)
+- [aws-sdk-inspector2 v0.17.0](services/inspector2/CHANGELOG.md)
+- [aws-sdk-kafka v0.14.0](services/kafka/CHANGELOG.md)
+- [aws-sdk-lakeformation v0.16.0](services/lakeformation/CHANGELOG.md)
+- [aws-sdk-lambda v0.30.0](services/lambda/CHANGELOG.md)
+- [aws-sdk-lambda-microvms v0.15.0](services/lambda-microvms/CHANGELOG.md)
+- [aws-sdk-marketplace-agreement v0.15.0](services/marketplace-agreement/CHANGELOG.md)
+- [aws-sdk-marketplace-catalog v0.15.0](services/marketplace-catalog/CHANGELOG.md)
+- [aws-sdk-marketplace-deployment v0.13.0](services/marketplace-deployment/CHANGELOG.md)
+- [aws-sdk-marketplace-discovery v0.14.0](services/marketplace-discovery/CHANGELOG.md)
+- [aws-sdk-mediaconvert v0.15.0](services/mediaconvert/CHANGELOG.md)
+- [aws-sdk-medialive v0.17.0](services/medialive/CHANGELOG.md)
+- [aws-sdk-mgn v0.15.0](services/mgn/CHANGELOG.md)
+- [aws-sdk-mwaa-serverless v0.15.0](services/mwaa-serverless/CHANGELOG.md)
+- [aws-sdk-neptune-graph v0.15.0](services/neptune-graph/CHANGELOG.md)
+- [aws-sdk-network-firewall v0.15.0](services/network-firewall/CHANGELOG.md)
+- [aws-sdk-network-security-manager v0.14.0](services/network-security-manager/CHANGELOG.md)
+- [aws-sdk-networkmanager v0.16.0](services/networkmanager/CHANGELOG.md)
+- [aws-sdk-observabilityadmin v0.15.0](services/observabilityadmin/CHANGELOG.md)
+- [aws-sdk-odb v0.16.0](services/odb/CHANGELOG.md)
+- [aws-sdk-omics v0.15.0](services/omics/CHANGELOG.md)
+- [aws-sdk-opensearch v0.17.0](services/opensearch/CHANGELOG.md)
+- [aws-sdk-partnercentral-channel v0.14.0](services/partnercentral-channel/CHANGELOG.md)
+- [aws-sdk-partnercentral-revenue-measurement v0.12.0](services/partnercentral-revenue-measurement/CHANGELOG.md)
+- [aws-sdk-partnercentral-selling v0.15.0](services/partnercentral-selling/CHANGELOG.md)
+- [aws-sdk-payments v0.1.0](services/payments/CHANGELOG.md)
+- [aws-sdk-pcs v0.15.0](services/pcs/CHANGELOG.md)
+- [aws-sdk-polly v0.15.0](services/polly/CHANGELOG.md)
+- [aws-sdk-qconnect v0.16.0](services/qconnect/CHANGELOG.md)
+- [aws-sdk-quicksight v0.16.0](services/quicksight/CHANGELOG.md)
+- [aws-sdk-rds v0.26.0](services/rds/CHANGELOG.md)
+- [aws-sdk-redshift v0.15.0](services/redshift/CHANGELOG.md)
+- [aws-sdk-redshift-serverless v0.15.0](services/redshift-serverless/CHANGELOG.md)
+- [aws-sdk-rolesanywhere v0.16.0](services/rolesanywhere/CHANGELOG.md)
+- [aws-sdk-route-53 v0.24.0](services/route-53/CHANGELOG.md)
+- [aws-sdk-route53resolver v0.14.0](services/route53resolver/CHANGELOG.md)
+- [aws-sdk-rtbfabric v0.15.0](services/rtbfabric/CHANGELOG.md)
+- [aws-sdk-s3 v0.34.0](services/s3/CHANGELOG.md)
+- [aws-sdk-s3-control v0.16.0](services/s3-control/CHANGELOG.md)
+- [aws-sdk-s3files v0.13.0](services/s3files/CHANGELOG.md)
+- [aws-sdk-s3tables v0.16.0](services/s3tables/CHANGELOG.md)
+- [aws-sdk-sagemaker v0.16.0](services/sagemaker/CHANGELOG.md)
+- [aws-sdk-sagemaker-gateway-runtime v0.1.0](services/sagemaker-gateway-runtime/CHANGELOG.md)
+- [aws-sdk-securityagent v0.17.0](services/securityagent/CHANGELOG.md)
+- [aws-sdk-ssm v0.23.0](services/ssm/CHANGELOG.md)
+- [aws-sdk-sts v0.24.0](services/sts/CHANGELOG.md)
+- [aws-sdk-taxsettings v0.15.0](services/taxsettings/CHANGELOG.md)
+- [aws-sdk-textract v0.15.0](services/textract/CHANGELOG.md)
+- [aws-sdk-transcribe v0.16.0](services/transcribe/CHANGELOG.md)
+- [aws-sdk-wafv2 v0.16.0](services/wafv2/CHANGELOG.md)
+- [aws-sdk-workspaces v0.16.0](services/workspaces/CHANGELOG.md)
+
 ## 2026-11-21
 
 ### Highlights
