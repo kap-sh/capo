@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class CreateTagsRequest(TypedDict, closed=True):
     resource_id: "capo_workspaces.types.non_empty_string.NonEmptyString"
-    """<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>"""
+    """<p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>"""
     tags: "capo_workspaces.types.tag_list.TagList"
     """<p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>"""
 

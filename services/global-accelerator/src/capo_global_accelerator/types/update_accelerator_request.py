@@ -21,7 +21,7 @@ class UpdateAcceleratorRequest(TypedDict, closed=True):
     ]
     """<p>The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.</p>"""
     ip_addresses: NotRequired["capo_global_accelerator.types.ip_addresses.IpAddresses"]
-    """<p>The IP addresses for an accelerator.</p>"""
+    """<p>The IP addresses for an accelerator. Specify one or two IPv4 addresses. Do not include the /32 suffix.</p> <p>You can update IP addresses only for an accelerator that you created with at least one BYOIP address. You can't update an accelerator that has only IP addresses provided by Global Accelerator to use BYOIP addresses. Instead, create a new accelerator with your BYOIP addresses.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.update-accelerator.html">Update an accelerator to change your IP addresses</a> in the <i>Global Accelerator Developer Guide</i>.</p>"""
     enabled: NotRequired["capo_global_accelerator.types.generic_boolean.GenericBoolean"]
     """<p>Indicates whether an accelerator is enabled. The value is true or false. The default value is true. </p> <p>If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.</p>"""
 

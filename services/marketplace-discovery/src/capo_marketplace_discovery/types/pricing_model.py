@@ -13,7 +13,7 @@ class PricingModel(TypedDict, closed=True):
     pricing_model_type: (
         "capo_marketplace_discovery.types.pricing_model_type.PricingModelType"
     )
-    """<p>The machine-readable type of the pricing model.</p>"""
+    """<p>The machine-readable type of the pricing model. See <code>PricingModelType</code> for the values.</p>"""
     display_name: "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     """<p>The human-readable name of the pricing model.</p>"""
 

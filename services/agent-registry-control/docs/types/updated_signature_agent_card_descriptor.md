@@ -1,0 +1,8 @@
+---
+title: UpdatedSignatureAgentCardDescriptor
+---
+
+::: capo_agent_registry_control.types.updated_signature_agent_card_descriptor.UpdatedSignatureAgentCardDescriptor
+    options:
+      show_source: true
+      merge_init_into_class: false

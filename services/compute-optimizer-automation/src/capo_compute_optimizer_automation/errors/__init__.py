@@ -22,6 +22,7 @@ from ._base import (
     WaiterTimeoutError as WaiterTimeoutError,
 )
 from .access_denied_exception import AccessDeniedException as AccessDeniedException
+from .conflict_exception import ConflictException as ConflictException
 from .forbidden_exception import ForbiddenException as ForbiddenException
 from .idempotency_token_in_use_exception import (
     IdempotencyTokenInUseException as IdempotencyTokenInUseException,

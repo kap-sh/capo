@@ -15,27 +15,25 @@ class GetPreparedStatementOutput(TypedDict, closed=True):
     """<p>The name of the prepared statement that was retrieved.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPreparedStatementOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetPreparedStatementOutput) -> dict:
     out: dict = {}
     if "prepared_statement" in value:
         import capo_athena.types.prepared_statement
 
-        out["PreparedStatement"] = (
-            capo_athena.types.prepared_statement.serialize_aws_json_1_1(
-                value["prepared_statement"]
-            )
+        out["PreparedStatement"] = capo_athena.types.prepared_statement.serialize_json(
+            value["prepared_statement"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetPreparedStatementOutput:
+def deserialize_json(data: dict) -> GetPreparedStatementOutput:
     out: GetPreparedStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreparedStatement") is not None:
         import capo_athena.types.prepared_statement
 
         out["prepared_statement"] = (
-            capo_athena.types.prepared_statement.deserialize_aws_json_1_1(
+            capo_athena.types.prepared_statement.deserialize_json(
                 data["PreparedStatement"]
             )
         )

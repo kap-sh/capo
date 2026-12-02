@@ -13,12 +13,14 @@ import capo_partnercentral_revenue_measurement._auth._sigv4a
 import capo_partnercentral_revenue_measurement._protocol.eventstream
 import capo_partnercentral_revenue_measurement.errors.access_denied_exception
 import capo_partnercentral_revenue_measurement.errors.internal_server_exception
+import capo_partnercentral_revenue_measurement.errors.resource_not_found_exception
 import capo_partnercentral_revenue_measurement.errors.throttling_exception
 import capo_partnercentral_revenue_measurement.errors.validation_exception
 import capo_partnercentral_revenue_measurement.types.catalog_name
 import capo_partnercentral_revenue_measurement.types.list_marketplace_revenue_shares_input
 import capo_partnercentral_revenue_measurement.types.list_marketplace_revenue_shares_output
 import capo_partnercentral_revenue_measurement.types.marketplace_product_id_list
+import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list
 import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by
 import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_summary_list
 import capo_partnercentral_revenue_measurement.types.product_code_list
@@ -47,6 +49,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InternalServerException":
             raise capo_partnercentral_revenue_measurement.errors.internal_server_exception.InternalServerException.from_cbor(
+                data, message, response=response
+            )
+        case "ResourceNotFoundException":
+            raise capo_partnercentral_revenue_measurement.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":

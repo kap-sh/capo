@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Error code identifying why a publish batch entry failed."""
+"""<p>Error code identifying why a publish batch entry failed.</p>"""
 ErrorCode: TypeAlias = str

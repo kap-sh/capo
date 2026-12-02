@@ -53,6 +53,9 @@ from .operation_in_progress_exception import (
 from .operation_not_supported_exception import (
     OperationNotSupportedException as OperationNotSupportedException,
 )
+from .policy_apply_failed_exception import (
+    PolicyApplyFailedException as PolicyApplyFailedException,
+)
 from .resource_already_exists_exception import (
     ResourceAlreadyExistsException as ResourceAlreadyExistsException,
 )
@@ -72,6 +75,10 @@ from .resource_not_found_exception import (
 from .resource_unavailable_exception import (
     ResourceUnavailableException as ResourceUnavailableException,
 )
+from .service_quota_exceeded_exception import (
+    ServiceQuotaExceededException as ServiceQuotaExceededException,
+)
+from .throttling_exception import ThrottlingException as ThrottlingException
 from .unsupported_network_configuration_exception import (
     UnsupportedNetworkConfigurationException as UnsupportedNetworkConfigurationException,
 )

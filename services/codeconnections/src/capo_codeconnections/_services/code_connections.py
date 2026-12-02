@@ -251,6 +251,7 @@ class CodeConnectionsClient:
         ] = None,
         tags: Optional["capo_codeconnections.types.tag_list.TagList"] = None,
         host_arn: Optional["capo_codeconnections.types.host_arn.HostArn"] = None,
+        provider_endpoint: Optional["capo_codeconnections.types.url.Url"] = None,
     ) -> "capo_codeconnections.types.create_connection_output.CreateConnectionOutput":
         """<p>Creates a connection that can then be given to other Amazon Web Services services like CodePipeline so that it can access third-party code repositories. The connection is in pending status until the third-party connection handshake is completed from the console.</p>
 
@@ -259,11 +260,14 @@ class CodeConnectionsClient:
             connection_name: <p>The name of the connection to be created.</p>
             tags: <p>The key-value pair to use when tagging the resource.</p>
             host_arn: <p>The Amazon Resource Name (ARN) of the host associated with the connection to be created.</p>
+            provider_endpoint: <p>The endpoint of the ghe.com tenant where your organization resides. Provide this parameter only when <code>ProviderType</code> is <code>GitHubEnterpriseCloudDataResidency</code>. Leave this parameter empty for all other provider types.</p>
 
         Raises:
+            capo_codeconnections.errors.invalid_input_exception.InvalidInputException: <p>The input is not valid. Verify that the action is typed correctly.</p>
             capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException: <p>Exceeded the maximum limit for connections.</p>
             capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
             capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException: <p>Resource not found. Verify the ARN for the host resource and try again.</p>
+            capo_codeconnections.errors.unsupported_provider_type_exception.UnsupportedProviderTypeException: <p>The specified provider type is not supported for connections.</p>
             capo_codeconnections.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -304,6 +308,8 @@ class CodeConnectionsClient:
             input_["tags"] = tags
         if host_arn is not None:
             input_["host_arn"] = host_arn
+        if provider_endpoint is not None:
+            input_["provider_endpoint"] = provider_endpoint
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -413,6 +419,7 @@ class CodeConnectionsClient:
             capo_codeconnections.errors.invalid_input_exception.InvalidInputException: <p>The input is not valid. Verify that the action is typed correctly.</p>
             capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException: <p>Exceeded the maximum limit for connections.</p>
             capo_codeconnections.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>Unable to create resource. Resource already exists.</p>
+            capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
             capo_codeconnections.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
             capo_codeconnections.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -503,6 +510,7 @@ class CodeConnectionsClient:
             capo_codeconnections.errors.invalid_input_exception.InvalidInputException: <p>The input is not valid. Verify that the action is typed correctly.</p>
             capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException: <p>Exceeded the maximum limit for connections.</p>
             capo_codeconnections.errors.resource_already_exists_exception.ResourceAlreadyExistsException: <p>Unable to create resource. Resource already exists.</p>
+            capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found. Verify the connection resource ARN and try again.</p>
             capo_codeconnections.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
             capo_codeconnections.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -1234,10 +1242,10 @@ class CodeConnectionsClient:
         self,
         *,
         config_overrides: Optional[CodeConnectionsClientConfig] = None,
+        host_arn_filter: Optional["capo_codeconnections.types.host_arn.HostArn"] = None,
         provider_type_filter: Optional[
             "capo_codeconnections.types.provider_type.ProviderType"
         ] = None,
-        host_arn_filter: Optional["capo_codeconnections.types.host_arn.HostArn"] = None,
         max_results: Optional[
             "capo_codeconnections.types.max_results.MaxResults"
         ] = None,
@@ -1246,8 +1254,8 @@ class CodeConnectionsClient:
         """<p>Lists the connections associated with your account.</p>
 
         Args:
-            provider_type_filter: <p>Filters the list of connections to those associated with a specified provider, such as Bitbucket.</p>
             host_arn_filter: <p>Filters the list of connections to those associated with a specified host.</p>
+            provider_type_filter: <p>Filters the list of connections to those associated with a specified provider, such as Bitbucket.</p>
             max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
             next_token: <p>The token that was returned from the previous <code>ListConnections</code> call, which can be used to return the next set of connections in the list.</p>
 
@@ -1285,10 +1293,10 @@ class CodeConnectionsClient:
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_codeconnections.types.list_connections_input.ListConnectionsInput = {}
-        if provider_type_filter is not None:
-            input_["provider_type_filter"] = provider_type_filter
         if host_arn_filter is not None:
             input_["host_arn_filter"] = host_arn_filter
+        if provider_type_filter is not None:
+            input_["provider_type_filter"] = provider_type_filter
         if max_results is not None:
             input_["max_results"] = max_results
         if next_token is not None:
@@ -1306,10 +1314,10 @@ class CodeConnectionsClient:
         self,
         *,
         config_overrides: Optional[CodeConnectionsClientConfig] = None,
+        host_arn_filter: Optional["capo_codeconnections.types.host_arn.HostArn"] = None,
         provider_type_filter: Optional[
             "capo_codeconnections.types.provider_type.ProviderType"
         ] = None,
-        host_arn_filter: Optional["capo_codeconnections.types.host_arn.HostArn"] = None,
         max_results: Optional[
             "capo_codeconnections.types.max_results.MaxResults"
         ] = None,
@@ -1319,8 +1327,8 @@ class CodeConnectionsClient:
         while True:
             _response = self.list_connections(
                 config_overrides=config_overrides,
-                provider_type_filter=provider_type_filter,
                 host_arn_filter=host_arn_filter,
+                provider_type_filter=provider_type_filter,
                 max_results=max_results,
                 next_token=_token,
             )

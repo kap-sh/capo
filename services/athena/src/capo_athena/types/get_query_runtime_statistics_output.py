@@ -15,27 +15,27 @@ class GetQueryRuntimeStatisticsOutput(TypedDict, closed=True):
     """<p>Runtime statistics about the query execution.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQueryRuntimeStatisticsOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetQueryRuntimeStatisticsOutput) -> dict:
     out: dict = {}
     if "query_runtime_statistics" in value:
         import capo_athena.types.query_runtime_statistics
 
         out["QueryRuntimeStatistics"] = (
-            capo_athena.types.query_runtime_statistics.serialize_aws_json_1_1(
+            capo_athena.types.query_runtime_statistics.serialize_json(
                 value["query_runtime_statistics"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetQueryRuntimeStatisticsOutput:
+def deserialize_json(data: dict) -> GetQueryRuntimeStatisticsOutput:
     out: GetQueryRuntimeStatisticsOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryRuntimeStatistics") is not None:
         import capo_athena.types.query_runtime_statistics
 
         out["query_runtime_statistics"] = (
-            capo_athena.types.query_runtime_statistics.deserialize_aws_json_1_1(
+            capo_athena.types.query_runtime_statistics.deserialize_json(
                 data["QueryRuntimeStatistics"]
             )
         )

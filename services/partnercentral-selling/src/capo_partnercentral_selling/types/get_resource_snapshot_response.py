@@ -50,6 +50,7 @@ class GetResourceSnapshotResponse(TypedDict, closed=True):
     payload: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_payload.ResourceSnapshotPayload"
     ]
+    """<p>Contains the data of the resource snapshot. The structure of this payload depends on the resource type and the snapshot template.</p>"""
     target_member_accounts: NotRequired[
         "capo_partnercentral_selling.types.aws_account_id_or_alias_list.AwsAccountIdOrAliasList"
     ]

@@ -18,32 +18,28 @@ class ListCalculationExecutionsResponse(TypedDict, closed=True):
     """<p>A list of <a>CalculationSummary</a> objects.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCalculationExecutionsResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListCalculationExecutionsResponse) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "calculations" in value:
         import capo_athena.types.calculations_list
 
-        out["Calculations"] = (
-            capo_athena.types.calculations_list.serialize_aws_json_1_1(
-                value["calculations"]
-            )
+        out["Calculations"] = capo_athena.types.calculations_list.serialize_json(
+            value["calculations"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListCalculationExecutionsResponse:
+def deserialize_json(data: dict) -> ListCalculationExecutionsResponse:
     out: ListCalculationExecutionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Calculations") is not None:
         import capo_athena.types.calculations_list
 
-        out["calculations"] = (
-            capo_athena.types.calculations_list.deserialize_aws_json_1_1(
-                data["Calculations"]
-            )
+        out["calculations"] = capo_athena.types.calculations_list.deserialize_json(
+            data["Calculations"]
         )
     return out

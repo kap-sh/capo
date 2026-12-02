@@ -15,7 +15,7 @@ class AssociateAccountsRequest(TypedDict, closed=True):
     client_token: NotRequired[
         "capo_compute_optimizer_automation.types.client_token.ClientToken"
     ]
-    """<p> A unique identifier to ensure idempotency of the request. Valid for 24 hours after creation. </p>"""
+    """<p> A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

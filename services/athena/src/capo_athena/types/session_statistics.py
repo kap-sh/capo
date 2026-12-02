@@ -13,15 +13,15 @@ class SessionStatistics(TypedDict, closed=True):
     """<p>The data processing unit execution time for a session in milliseconds.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionStatistics) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: SessionStatistics) -> dict:
     out: dict = {}
     if "dpu_execution_in_millis" in value:
         out["DpuExecutionInMillis"] = value["dpu_execution_in_millis"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionStatistics:
+def deserialize_json(data: dict) -> SessionStatistics:
     out: SessionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("DpuExecutionInMillis") is not None:
         out["dpu_execution_in_millis"] = data["DpuExecutionInMillis"]

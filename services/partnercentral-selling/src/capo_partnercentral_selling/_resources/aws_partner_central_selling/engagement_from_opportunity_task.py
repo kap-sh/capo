@@ -58,6 +58,7 @@ class EngagementFromOpportunityTask:
             catalog: <p>Specifies the catalog in which the engagement is tracked. Acceptable values include <code>AWS</code> for production and <code>Sandbox</code> for testing environments.</p>
             client_token: <p>A unique token provided by the client to help ensure the idempotency of the request. It helps prevent the same task from being performed multiple times.</p>
             identifier: <p>The unique identifier of the opportunity from which the engagement task is to be initiated. This helps ensure that the task is applied to the correct opportunity.</p>
+            aws_submission: <p>Specifies the level of AWS involvement for the opportunity. The value includes the involvement type and the visibility of that involvement.</p>
             tags: <p>A map of the key-value pairs of the tag or tags to assign.</p>
 
         Raises:
@@ -128,17 +129,17 @@ class EngagementFromOpportunityTask:
             "capo_partnercentral_selling.types.engagement_identifiers.EngagementIdentifiers"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_engagement_from_opportunity_tasks_response.ListEngagementFromOpportunityTasksResponse":
-        """<p> Lists all in-progress, completed, or failed <code>EngagementFromOpportunity</code> tasks that were initiated by the caller's account. </p>
+        """<p>Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account. </p>
 
         Args:
-            max_results: <p> Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
-            next_token: <p> The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages. </p>
+            max_results: <p>Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
+            next_token: <p>The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages. </p>
             sort: <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
-            catalog: <p> Specifies the catalog related to the request. Valid values are: </p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             task_status: <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
-            task_identifier: <p> Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
+            task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
             opportunity_identifier: <p> The identifier of the original opportunity associated with this task. </p>
-            engagement_identifier: <p> Filters tasks by the identifiers of the engagements they created or are associated with. </p>
+            engagement_identifier: <p>Filters tasks by the identifiers of the engagements they created or are associated with.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -213,6 +214,7 @@ class AsyncEngagementFromOpportunityTask:
             catalog: <p>Specifies the catalog in which the engagement is tracked. Acceptable values include <code>AWS</code> for production and <code>Sandbox</code> for testing environments.</p>
             client_token: <p>A unique token provided by the client to help ensure the idempotency of the request. It helps prevent the same task from being performed multiple times.</p>
             identifier: <p>The unique identifier of the opportunity from which the engagement task is to be initiated. This helps ensure that the task is applied to the correct opportunity.</p>
+            aws_submission: <p>Specifies the level of AWS involvement for the opportunity. The value includes the involvement type and the visibility of that involvement.</p>
             tags: <p>A map of the key-value pairs of the tag or tags to assign.</p>
 
         Raises:
@@ -284,17 +286,17 @@ class AsyncEngagementFromOpportunityTask:
             "capo_partnercentral_selling.types.engagement_identifiers.EngagementIdentifiers"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_engagement_from_opportunity_tasks_response.ListEngagementFromOpportunityTasksResponse":
-        """<p> Lists all in-progress, completed, or failed <code>EngagementFromOpportunity</code> tasks that were initiated by the caller's account. </p>
+        """<p>Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account. </p>
 
         Args:
-            max_results: <p> Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
-            next_token: <p> The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages. </p>
+            max_results: <p>Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
+            next_token: <p>The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages. </p>
             sort: <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
-            catalog: <p> Specifies the catalog related to the request. Valid values are: </p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             task_status: <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
-            task_identifier: <p> Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
+            task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
             opportunity_identifier: <p> The identifier of the original opportunity associated with this task. </p>
-            engagement_identifier: <p> Filters tasks by the identifiers of the engagements they created or are associated with. </p>
+            engagement_identifier: <p>Filters tasks by the identifiers of the engagements they created or are associated with.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>

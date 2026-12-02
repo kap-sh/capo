@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.rtbfabric#RTBFabric``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -42,8 +43,11 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.acm_certificate_arn
     import capo_rtbfabric.types.associate_certificate_request
     import capo_rtbfabric.types.associate_certificate_response
+    import capo_rtbfabric.types.available_module_summary
+    import capo_rtbfabric.types.available_module_version_summary
     import capo_rtbfabric.types.certificate_association_summary
     import capo_rtbfabric.types.client_routing_policy
+    import capo_rtbfabric.types.client_token
     import capo_rtbfabric.types.create_inbound_external_link_request
     import capo_rtbfabric.types.create_inbound_external_link_response
     import capo_rtbfabric.types.create_link_request
@@ -71,8 +75,13 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.disassociate_certificate_request
     import capo_rtbfabric.types.disassociate_certificate_response
     import capo_rtbfabric.types.domain_name
+    import capo_rtbfabric.types.flow_list
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.gateway_type
+    import capo_rtbfabric.types.get_available_module_request
+    import capo_rtbfabric.types.get_available_module_response
+    import capo_rtbfabric.types.get_available_module_version_request
+    import capo_rtbfabric.types.get_available_module_version_response
     import capo_rtbfabric.types.get_certificate_association_request
     import capo_rtbfabric.types.get_certificate_association_response
     import capo_rtbfabric.types.get_inbound_external_link_request
@@ -87,11 +96,17 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.get_requester_gateway_response
     import capo_rtbfabric.types.get_responder_gateway_request
     import capo_rtbfabric.types.get_responder_gateway_response
+    import capo_rtbfabric.types.get_update_request
+    import capo_rtbfabric.types.get_update_response
     import capo_rtbfabric.types.link_attributes
     import capo_rtbfabric.types.link_id
     import capo_rtbfabric.types.link_log_settings
     import capo_rtbfabric.types.link_routing_rule_summary
     import capo_rtbfabric.types.link_timeout_in_millis
+    import capo_rtbfabric.types.list_available_module_versions_request
+    import capo_rtbfabric.types.list_available_module_versions_response
+    import capo_rtbfabric.types.list_available_modules_request
+    import capo_rtbfabric.types.list_available_modules_response
     import capo_rtbfabric.types.list_certificate_associations_request
     import capo_rtbfabric.types.list_certificate_associations_response
     import capo_rtbfabric.types.list_link_routing_rules_request
@@ -105,10 +120,17 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.list_responder_gateways_response
     import capo_rtbfabric.types.list_tags_for_resource_request
     import capo_rtbfabric.types.list_tags_for_resource_response
+    import capo_rtbfabric.types.list_updates_request
+    import capo_rtbfabric.types.list_updates_response
     import capo_rtbfabric.types.listener_config
+    import capo_rtbfabric.types.lock_token
     import capo_rtbfabric.types.managed_endpoint_configuration
     import capo_rtbfabric.types.module_configuration_list
+    import capo_rtbfabric.types.module_id
+    import capo_rtbfabric.types.module_version_status
     import capo_rtbfabric.types.protocol
+    import capo_rtbfabric.types.put_link_flows_request
+    import capo_rtbfabric.types.put_link_flows_response
     import capo_rtbfabric.types.reject_link_request
     import capo_rtbfabric.types.reject_link_response
     import capo_rtbfabric.types.rtb_taggable_resource_arn
@@ -116,7 +138,9 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.rule_id
     import capo_rtbfabric.types.rule_priority
     import capo_rtbfabric.types.security_group_id_list
+    import capo_rtbfabric.types.semantic_version
     import capo_rtbfabric.types.subnet_id_list
+    import capo_rtbfabric.types.subscription_type
     import capo_rtbfabric.types.tag_key_list
     import capo_rtbfabric.types.tag_resource_request
     import capo_rtbfabric.types.tag_resource_response
@@ -124,6 +148,7 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.trust_store_configuration
     import capo_rtbfabric.types.untag_resource_request
     import capo_rtbfabric.types.untag_resource_response
+    import capo_rtbfabric.types.update_id
     import capo_rtbfabric.types.update_link_module_flow_request
     import capo_rtbfabric.types.update_link_module_flow_response
     import capo_rtbfabric.types.update_link_request
@@ -134,6 +159,9 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.update_requester_gateway_response
     import capo_rtbfabric.types.update_responder_gateway_request
     import capo_rtbfabric.types.update_responder_gateway_response
+    import capo_rtbfabric.types.update_status
+    import capo_rtbfabric.types.update_summary
+    import capo_rtbfabric.types.update_type
     import capo_rtbfabric.types.url
     import capo_rtbfabric.types.vpc_id
 
@@ -259,6 +287,308 @@ class RTBFabricClient:
             anonymous=overrides.get("anonymous", self._config.get("anonymous")),
         )
         return interceptors_, options_
+
+    def get_available_module(
+        self,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> (
+        "capo_rtbfabric.types.get_available_module_response.GetAvailableModuleResponse"
+    ):
+        """<p>Returns a module that you can attach. If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one.</p>
+
+        Args:
+            module_id: <p>The module's ID.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request could not be completed because the resource does not exist.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get a module
+            Gets a Marketplace module that you can attach.
+
+            >>> client.get_available_module(module_id='module-8kq2p9wx3fnv1c5htj7bd0ral')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.get_available_module_request.GetAvailableModuleRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.get_available_module_response.GetAvailableModuleResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.get_available_module
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.get_available_module.get_available_module(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetAvailableModule")
+        )
+        input_: capo_rtbfabric.types.get_available_module_request.GetAvailableModuleRequest = {
+            "module_id": module_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_available_module_version(
+        self,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
+        version: "capo_rtbfabric.types.semantic_version.SemanticVersion",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_available_module_version_response.GetAvailableModuleVersionResponse":
+        """<p>Returns an ACTIVE or DEPRECATED version of a module that you can attach. If you can't attach the module, or the version is in another status, the operation returns ResourceNotFoundException, the same as for a missing one.</p>
+
+        Args:
+            module_id: <p>The module's ID.</p>
+            version: <p>The version.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request could not be completed because the resource does not exist.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get a module version
+            Gets a version of a module that you can attach, with what it can do and the parameters it accepts.
+
+            >>> client.get_available_module_version(module_id='module-8kq2p9wx3fnv1c5htj7bd0ral', version='1.2.0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.get_available_module_version_request.GetAvailableModuleVersionRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.get_available_module_version_response.GetAvailableModuleVersionResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.get_available_module_version
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.get_available_module_version.get_available_module_version(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetAvailableModuleVersion")
+        )
+        input_: capo_rtbfabric.types.get_available_module_version_request.GetAvailableModuleVersionRequest = {
+            "module_id": module_id,
+            "version": version,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_available_modules(
+        self,
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        subscription_type: Optional[
+            "capo_rtbfabric.types.subscription_type.SubscriptionType"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_rtbfabric.types.list_available_modules_response.ListAvailableModulesResponse":
+        """<p>Lists the modules that you can attach, newest first by <code>createdAt</code>. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
+
+        Args:
+            subscription_type: <p>Lists only modules that you have access to this way.</p>
+            max_results: <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
+            next_token: <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List the modules you subscribe to through AWS Marketplace
+            Lists the Marketplace modules that you can attach.
+
+            >>> client.list_available_modules(subscription_type='MARKETPLACE', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.list_available_modules_request.ListAvailableModulesRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.list_available_modules_response.ListAvailableModulesResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.list_available_modules
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.list_available_modules.list_available_modules(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAvailableModules")
+        )
+        input_: capo_rtbfabric.types.list_available_modules_request.ListAvailableModulesRequest = {}
+        if subscription_type is not None:
+            input_["subscription_type"] = subscription_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_available_modules(
+        self,
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        subscription_type: Optional[
+            "capo_rtbfabric.types.subscription_type.SubscriptionType"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> (
+        "Iterator[capo_rtbfabric.types.available_module_summary.AvailableModuleSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.list_available_modules(
+                config_overrides=config_overrides,
+                subscription_type=subscription_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("modules",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_available_module_versions(
+        self,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        status: Optional[
+            "capo_rtbfabric.types.module_version_status.ModuleVersionStatus"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_rtbfabric.types.list_available_module_versions_response.ListAvailableModuleVersionsResponse":
+        """<p>Lists the ACTIVE and DEPRECATED versions of a module that you can attach, highest version first (numerically by MAJOR, then MINOR, then PATCH). If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one. If the module has no ACTIVE or DEPRECATED versions, the operation returns an empty list. The operation lists DEPRECATED versions so that you can inspect one that you've attached, but you can't attach them. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
+
+        Args:
+            module_id: <p>The module's ID.</p>
+            status: <p>Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.</p>
+            max_results: <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
+            next_token: <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request could not be completed because the resource does not exist.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List a module's versions
+            Lists the versions of a module that you can attach, highest version first.
+
+            >>> client.list_available_module_versions(module_id='module-8kq2p9wx3fnv1c5htj7bd0ral', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.list_available_module_versions_request.ListAvailableModuleVersionsRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.list_available_module_versions_response.ListAvailableModuleVersionsResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.list_available_module_versions
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.list_available_module_versions.list_available_module_versions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAvailableModuleVersions")
+        )
+        input_: capo_rtbfabric.types.list_available_module_versions_request.ListAvailableModuleVersionsRequest = {
+            "module_id": module_id
+        }
+        if status is not None:
+            input_["status"] = status
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_available_module_versions(
+        self,
+        module_id: "capo_rtbfabric.types.module_id.ModuleId",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        status: Optional[
+            "capo_rtbfabric.types.module_version_status.ModuleVersionStatus"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "Iterator[capo_rtbfabric.types.available_module_version_summary.AvailableModuleVersionSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_available_module_versions(
+                module_id,
+                config_overrides=config_overrides,
+                status=status,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("versions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_requester_gateways(
         self,
@@ -954,6 +1284,84 @@ class RTBFabricClient:
         response.response.close()
         return response.output
 
+    def put_link_flows(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        lock_token: "capo_rtbfabric.types.lock_token.LockToken",
+        flows: "capo_rtbfabric.types.flow_list.FlowList",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional["capo_rtbfabric.types.client_token.ClientToken"] = None,
+    ) -> "capo_rtbfabric.types.put_link_flows_response.PutLinkFlowsResponse":
+        """<p>Replaces a link's flow configuration. The change applies asynchronously. The call returns once the change is accepted, and the link serves its prior flows until the update commits atomically. RTB Fabric validates the request before accepting it, and a request that fails validation changes nothing. After the call, use GetLink. Once the change completes, the link's status is ACTIVE again and its flows show the change.</p>
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with the same token and parameters, you get the original response without an error. If you retry with the same token but different parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it for 8 hours. A retry returns the original <code>updateId</code> before <code>lockToken</code> is checked.</p>
+            lock_token: <p>The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with ConflictException.</p>
+            flows: <p>The link's flows, replacing the current ones. An empty list removes every flow.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.conflict_exception.ConflictException: <p>The request could not be completed because of a conflict in the current state of the resource.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request could not be completed because the resource does not exist.</p>
+            capo_rtbfabric.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request could not be completed because you exceeded a service quota.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Attach a filter module in one sequential flow
+
+            >>> client.put_link_flows(gateway_id='rtb-gw-a1b2c3d4e5', link_id='link-f6g7h8i9j0', client_token='3f1c2a7e-0b5d-4c1e-9a8f-2d6b7e9c0a14', lock_token='c2VxPTQy', flows=[{'name': 'main', 'pipeline': {'sequential': {'modules': [{'name': 'domain-filter', 'moduleVersionArn': 'arn:aws:rtbfabric:us-east-1::modules/module-a1b2c3d4e5f6g7h8i9j0k1l2m/versions/1.2.0', 'selectedActions': ['FILTER']}]}}}])
+            Run enrichment modules concurrently in a phased flow
+            Filters first, then runs two enrichment modules at the same time. The second phase costs the slower of the two modules rather than their sum. Both enrichment modules fail open, so a slow vendor drops its enrichment instead of losing the bid.
+
+            >>> client.put_link_flows(gateway_id='rtb-gw-12345678', link_id='link-87654321', client_token='6b1d84f2-0a97-4e53-b8c1-3d5f7a2e9048', lock_token='lt-7f3a9c2e1b', flows=[{'name': 'default', 'pipeline': {'phased': {'phases': [{'modules': [{'name': 'GeoFilter', 'moduleVersionArn': 'arn:aws:rtbfabric:us-east-1::modules/module-openrtbAttributeFilter/versions/2.0.0', 'failureMode': 'CLOSED', 'configurationValues': '{"filterType":"INCLUDE","filterConfiguration":[{"criteria":[{"path":"$.device.geo.country","values":["USA"]}]}]}'}]}, {'modules': [{'name': 'IVTDetection', 'moduleVersionArn': 'arn:aws:rtbfabric:us-east-1::modules/module-0a1b2c3d4e5f/versions/1.0.0', 'failureMode': 'OPEN', 'configurationValues': '{"threshold":0.7}'}, {'name': 'Viewability', 'moduleVersionArn': 'arn:aws:rtbfabric:us-east-1::modules/module-9f8e7d6c5b4a/versions/1.0.0', 'failureMode': 'OPEN'}]}]}}}])
+            Detach every module from a link
+            Puts an empty set of flows. There is no separate detach operation: removal is expressed by putting the flows the caller wants to keep, and keeping none removes all of them.
+
+            >>> client.put_link_flows(gateway_id='rtb-gw-12345678', link_id='link-87654321', client_token='9c4e2a71-5d38-4b0f-8e62-7f1a4c9d3b05', lock_token='lt-7f3a9c2e1b', flows=[])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.put_link_flows_request.PutLinkFlowsRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.put_link_flows_response.PutLinkFlowsResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.put_link_flows
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.put_link_flows.put_link_flows(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutLinkFlows")
+        )
+        input_: capo_rtbfabric.types.put_link_flows_request.PutLinkFlowsRequest = {
+            "gateway_id": gateway_id,
+            "link_id": link_id,
+            "lock_token": lock_token,
+            "flows": flows,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def reject_link(
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
@@ -1025,6 +1433,7 @@ class RTBFabricClient:
         timeout_in_millis: Optional[
             "capo_rtbfabric.types.link_timeout_in_millis.LinkTimeoutInMillis"
         ] = None,
+        client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_link_response.UpdateLinkResponse":
         """<p>Updates the configuration of a link between gateways.</p> <p>Allows you to modify settings and parameters for an existing link.</p>
 
@@ -1033,6 +1442,7 @@ class RTBFabricClient:
             link_id: <p>The unique identifier of the link.</p>
             log_settings: <p>Settings for the application logs.</p>
             timeout_in_millis: <p>The timeout value in milliseconds.</p>
+            client_token: <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1075,6 +1485,9 @@ class RTBFabricClient:
             input_["log_settings"] = log_settings
         if timeout_in_millis is not None:
             input_["timeout_in_millis"] = timeout_in_millis
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1295,6 +1708,7 @@ class RTBFabricClient:
         conditions: "capo_rtbfabric.types.rule_condition.RuleCondition",
         *,
         config_overrides: Optional[RTBFabricClientConfig] = None,
+        client_token: Optional[str] = None,
     ) -> "capo_rtbfabric.types.update_link_routing_rule_response.UpdateLinkRoutingRuleResponse":
         """<p>Updates a routing rule for a link.</p>
 
@@ -1304,6 +1718,7 @@ class RTBFabricClient:
             rule_id: <p>The unique identifier of the routing rule.</p>
             priority: <p>The updated priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
             conditions: <p>The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
+            client_token: <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
 
         Raises:
             capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
@@ -1345,6 +1760,9 @@ class RTBFabricClient:
             "priority": priority,
             "conditions": conditions,
         }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1501,6 +1919,182 @@ class RTBFabricClient:
                 max_results=max_results,
             )
             _page = _resolve_path(_response, ("rules",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def get_update(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        update_id: "capo_rtbfabric.types.update_id.UpdateId",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_update_response.GetUpdateResponse":
+        """<p>Returns ResourceNotFoundException for an updateId past the 90-day retention window, indistinguishable in the response from an id that never existed.</p>
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            update_id: <p>The unique identifier of the update.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request could not be completed because the resource does not exist.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get an update
+            Get one routing rule update on a responder gateway
+
+            >>> client.get_update(gateway_id='rtb-gw-12345678', update_id='update-1a2b3c4d5e6f')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.get_update_request.GetUpdateRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.get_update_response.GetUpdateResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.get_update
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.get_update.get_update(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_rtbfabric.types.get_update_response.GetUpdateResponse",
+        ) -> dict[str, Any]:
+            import capo_rtbfabric.types.get_update_response
+
+            return capo_rtbfabric.types.get_update_response.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetUpdate", redact_output=_redact_output),
+        )
+        input_: capo_rtbfabric.types.get_update_request.GetUpdateRequest = {
+            "gateway_id": gateway_id,
+            "update_id": update_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_updates(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        link_id: Optional["capo_rtbfabric.types.link_id.LinkId"] = None,
+        rule_id: Optional["capo_rtbfabric.types.rule_id.RuleId"] = None,
+        type: Optional["capo_rtbfabric.types.update_type.UpdateType"] = None,
+        status: Optional["capo_rtbfabric.types.update_status.UpdateStatus"] = None,
+        next_token: Optional[str] = None,
+        max_results: Optional[int] = None,
+    ) -> "capo_rtbfabric.types.list_updates_response.ListUpdatesResponse":
+        """<p>Lists the updates on a gateway. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The ID of a link on this gateway, to list only that link's updates. Omit both <code>linkId</code> and <code>ruleId</code> to list the gateway's own updates.</p>
+            rule_id: <p>The ID of a routing rule, to list only that rule's updates. Requires <code>linkId</code>, because you address a rule through its link. A <code>ruleId</code> without <code>linkId</code> fails with ValidationException.</p>
+            type: <p>Lists only updates of this type.</p>
+            status: <p>Lists only updates in this status.</p>
+            next_token: <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged.</p>
+            max_results: <p>The maximum number of results to return for each call.</p>
+
+        Raises:
+            capo_rtbfabric.errors.access_denied_exception.AccessDeniedException: <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+            capo_rtbfabric.errors.internal_server_exception.InternalServerException: <p>The request could not be completed because of an internal server error. Try your call again.</p>
+            capo_rtbfabric.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request could not be completed because the resource does not exist.</p>
+            capo_rtbfabric.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_rtbfabric.errors.validation_exception.ValidationException: <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+            capo_rtbfabric.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List a link's updates
+            List the updates that targeted one link on a responder gateway
+
+            >>> client.list_updates(gateway_id='rtb-gw-12345678', link_id='link-87654321', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_rtbfabric.types.list_updates_request.ListUpdatesRequest]",
+        ) -> OperationResponse[
+            "capo_rtbfabric.types.list_updates_response.ListUpdatesResponse"
+        ]:
+            import capo_rtbfabric._operations.rtb_fabric.list_updates
+
+            output, http_response = (
+                capo_rtbfabric._operations.rtb_fabric.list_updates.list_updates(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListUpdates")
+        )
+        input_: capo_rtbfabric.types.list_updates_request.ListUpdatesRequest = {
+            "gateway_id": gateway_id
+        }
+        if link_id is not None:
+            input_["link_id"] = link_id
+        if rule_id is not None:
+            input_["rule_id"] = rule_id
+        if type is not None:
+            input_["type"] = type
+        if status is not None:
+            input_["status"] = status
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_updates(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        *,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+        link_id: Optional["capo_rtbfabric.types.link_id.LinkId"] = None,
+        rule_id: Optional["capo_rtbfabric.types.rule_id.RuleId"] = None,
+        type: Optional["capo_rtbfabric.types.update_type.UpdateType"] = None,
+        status: Optional["capo_rtbfabric.types.update_status.UpdateStatus"] = None,
+        next_token: Optional[str] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_rtbfabric.types.update_summary.UpdateSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_updates(
+                gateway_id,
+                config_overrides=config_overrides,
+                link_id=link_id,
+                rule_id=rule_id,
+                type=type,
+                status=status,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("updates",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))

@@ -7,12 +7,12 @@ class DeleteCapacityReservationOutput(TypedDict, closed=True):
     pass
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCapacityReservationOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: DeleteCapacityReservationOutput) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteCapacityReservationOutput:
+def deserialize_json(data: dict) -> DeleteCapacityReservationOutput:
     out: DeleteCapacityReservationOutput = {}  # type: ignore[typeddict-item]
     return out

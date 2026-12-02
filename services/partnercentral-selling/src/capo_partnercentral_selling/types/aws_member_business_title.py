@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The business title of an AWS team member who works on the opportunity.</p>"""
 AwsMemberBusinessTitle: TypeAlias = Literal[
     "AWSSalesRep",
     "AWSAccountOwner",

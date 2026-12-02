@@ -11,19 +11,19 @@ if TYPE_CHECKING:
 
 class SqsParameters(TypedDict, closed=True):
     message_group_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Message group ID for FIFO queues. Accepts JSONata expression."""
+    """<p>Message group ID for FIFO queues. Accepts JSONata expression.</p>"""
     message_deduplication_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Message deduplication ID for FIFO queues. Accepts JSONata expression."""
+    """<p>Message deduplication ID for FIFO queues. Accepts JSONata expression.</p>"""
     delay_seconds: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Delay in seconds before the message becomes visible, standard queues only. Accepts JSONata expression."""
+    """<p>Delay in seconds before the message becomes visible, standard queues only. Accepts JSONata expression.</p>"""
     message_attributes: NotRequired[
         "capo_eventbridgev2.types.sqs_message_attribute_map.SqsMessageAttributeMap"
     ]
-    """Custom message attributes (name/type/value)."""
+    """<p>Custom message attributes (name/type/value).</p>"""
     message_system_attributes: NotRequired[
         "capo_eventbridgev2.types.sqs_message_attribute_map.SqsMessageAttributeMap"
     ]
-    """System message attributes (e.g., AWSTraceHeader)."""
+    """<p>System message attributes (e.g., AWSTraceHeader).</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

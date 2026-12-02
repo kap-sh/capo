@@ -14,8 +14,10 @@ import capo_cloudwatchomni.errors.access_denied_exception
 import capo_cloudwatchomni.errors.internal_server_exception
 import capo_cloudwatchomni.errors.throttling_exception
 import capo_cloudwatchomni.errors.validation_exception
+import capo_cloudwatchomni.types.auto_investigation_entry_list
 import capo_cloudwatchomni.types.get_intelligence_configuration_input
 import capo_cloudwatchomni.types.get_intelligence_configuration_output
+import capo_cloudwatchomni.types.intelligence_notification_target_list
 from capo_cloudwatchomni._protocol import cbor
 from capo_cloudwatchomni._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_cloudwatchomni._services._pipeline import (

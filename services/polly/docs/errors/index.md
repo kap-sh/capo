@@ -1,5 +1,7 @@
 # Errors
 
+- [AccessDeniedException](AccessDeniedException.md)
+- [ConflictException](ConflictException.md)
 - [DeserializationError](DeserializationError.md)
 - [EngineNotSupportedException](EngineNotSupportedException.md)
 - [InvalidLexiconException](InvalidLexiconException.md)

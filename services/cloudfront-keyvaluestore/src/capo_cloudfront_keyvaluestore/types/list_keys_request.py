@@ -10,9 +10,9 @@ if TYPE_CHECKING:
 
 class ListKeysRequest(TypedDict, closed=True):
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
     next_token: NotRequired["str"]
-    """<p>If nextToken is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.</p>"""
+    """<p>If <code>nextToken</code> is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.</p>"""
     max_results: NotRequired["int"]
     """<p>Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50.</p>"""
 

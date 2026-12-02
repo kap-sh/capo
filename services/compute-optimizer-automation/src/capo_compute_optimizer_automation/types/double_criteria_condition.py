@@ -13,7 +13,7 @@ class DoubleCriteriaCondition(TypedDict, closed=True):
     comparison: NotRequired[
         "capo_compute_optimizer_automation.types.comparison_operator.ComparisonOperator"
     ]
-    """<p>The comparison operator used to evaluate the attribute against the specified values.</p>"""
+    """<p>The comparison operator used to evaluate the attribute against the specified values. Only operators that begin with <code>Numeric</code> are valid. Any other operator returns an <code>InvalidParameterValueException</code>.</p>"""
     values: NotRequired[
         "capo_compute_optimizer_automation.types.double_list.DoubleList"
     ]

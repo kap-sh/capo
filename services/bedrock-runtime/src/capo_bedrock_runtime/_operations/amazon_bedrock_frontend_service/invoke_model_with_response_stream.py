@@ -240,6 +240,8 @@ def build_request(
         )
     if "request_metadata" in input_:
         headers["X-Amzn-Bedrock-Request-Metadata"] = input_["request_metadata"]
+    if "project_identifier" in input_:
+        headers["X-Amzn-Bedrock-ProjectIdentifier"] = input_["project_identifier"]
     if "body" in input_:
         body: bytes | None = input_["body"]
         headers["content-type"] = "application/octet-stream"

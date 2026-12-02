@@ -13,13 +13,13 @@ if TYPE_CHECKING:
 
 class UpdateKeysRequest(TypedDict, closed=True):
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
     if_match: "capo_cloudfront_keyvaluestore.types.etag.Etag"
-    """<p>The current version (ETag) of the Key Value Store that you are updating keys of, which you can get using DescribeKeyValueStore.</p>"""
+    """<p>The current version (<code>ETag</code>) of the key value store that you are updating keys of, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>"""
     puts: NotRequired[
         "capo_cloudfront_keyvaluestore.types.put_key_requests_list.PutKeyRequestsList"
     ]
-    """<p>List of key value pairs to put.</p>"""
+    """<p>List of key-value pairs to put.</p>"""
     deletes: NotRequired[
         "capo_cloudfront_keyvaluestore.types.delete_key_requests_list.DeleteKeyRequestsList"
     ]

@@ -92,6 +92,7 @@ if TYPE_CHECKING:
     import capo_ssm.types.cloud_connector_id
     import capo_ssm.types.cloud_connector_max_results
     import capo_ssm.types.cloud_connector_summary
+    import capo_ssm.types.cloud_provider_list
     import capo_ssm.types.cloud_watch_output_config
     import capo_ssm.types.command
     import capo_ssm.types.command_filter_list
@@ -1433,6 +1434,9 @@ class SSMClient:
         ] = None,
         target_type: Optional["capo_ssm.types.target_type.TargetType"] = None,
         tags: Optional["capo_ssm.types.tag_list.TagList"] = None,
+        cloud_providers: Optional[
+            "capo_ssm.types.cloud_provider_list.CloudProviderList"
+        ] = None,
     ) -> "capo_ssm.types.create_document_result.CreateDocumentResult":
         """<p>Creates a Amazon Web Services Systems Manager (SSM document). An SSM document defines the actions that Systems Manager performs on your managed nodes. For more information about SSM documents, including information about supported schemas, features, and syntax, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/documents.html">Amazon Web Services Systems Manager Documents</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p>
 
@@ -1447,6 +1451,7 @@ class SSMClient:
             document_format: <p>Specify the document format for the request. The document format can be JSON, YAML, or TEXT. JSON is the default format.</p>
             target_type: <p>Specify a target type to define the kinds of resources the document can run on. For example, to run a document on EC2 instances, specify the following value: <code>/AWS::EC2::Instance</code>. If you specify a value of '/' the document can run on all types of resources. If you don't specify a value, the document can't run on any resources. For a list of valid resource types, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html">Amazon Web Services resource and property types reference</a> in the <i>CloudFormation User Guide</i>. </p>
             tags: <p>Optional metadata that you assign to a resource. Tags enable you to categorize a resource in different ways, such as by purpose, owner, or environment. For example, you might want to tag an SSM document to identify the types of targets or the environment where it will run. In this case, you could specify the following key-value pairs:</p> <ul> <li> <p> <code>Key=OS,Value=Windows</code> </p> </li> <li> <p> <code>Key=Environment,Value=Production</code> </p> </li> </ul> <note> <p>To add tags to an existing SSM document, use the <a>AddTagsToResource</a> operation.</p> </note>
+            cloud_providers: <p>The cloud providers that the document can run against. Valid values include the following:</p> <ul> <li> <p> <code>AWS</code> - The document runs against Amazon Web Services resources.</p> </li> <li> <p> <code>Azure</code> - The document runs against Microsoft Azure resources.</p> </li> <li> <p> <code>GCP</code> - The document runs against Google Cloud resources.</p> </li> </ul> <p>If you don't specify a value, the default is <code>AWS</code>.</p>
 
         Raises:
             capo_ssm.errors.document_already_exists.DocumentAlreadyExists: <p>The specified document already exists.</p>
@@ -1497,6 +1502,8 @@ class SSMClient:
             input_["target_type"] = target_type
         if tags is not None:
             input_["tags"] = tags
+        if cloud_providers is not None:
+            input_["cloud_providers"] = cloud_providers
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -8471,7 +8478,7 @@ class SSMClient:
 
         Args:
             document_filter_list: <p>This data type is deprecated. Instead, use <code>Filters</code>.</p>
-            filters: <p>One or more <code>DocumentKeyValuesFilter</code> objects. Use a filter to return a more specific list of results. For keys, you can specify one or more key-value pair tags that have been applied to a document. Other valid keys include <code>Owner</code>, <code>Name</code>, <code>PlatformTypes</code>, <code>DocumentType</code>, and <code>TargetType</code>. For example, to return documents you own use <code>Key=Owner,Values=Self</code>. To specify a custom key-value pair, use the format <code>Key=tag:tagName,Values=valueName</code>.</p> <note> <p>This API operation only supports filtering documents by using a single tag key and one or more tag values. For example: <code>Key=tag:tagName,Values=valueName1,valueName2</code> </p> </note>
+            filters: <p>One or more <code>DocumentKeyValuesFilter</code> objects. Use a filter to return a more specific list of results. For keys, you can specify one or more key-value pair tags that have been applied to a document. Other valid keys include <code>Owner</code>, <code>Name</code>, <code>PlatformTypes</code>, <code>DocumentType</code>, <code>TargetType</code>, and <code>CloudProviders</code>. For example, to return documents you own use <code>Key=Owner,Values=Self</code>. To specify a custom key-value pair, use the format <code>Key=tag:tagName,Values=valueName</code>.</p> <note> <p>This API operation only supports filtering documents by using a single tag key and one or more tag values. For example: <code>Key=tag:tagName,Values=valueName1,valueName2</code> </p> </note>
             max_results: <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
             next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
 
@@ -11435,6 +11442,9 @@ class SSMClient:
             "capo_ssm.types.document_format.DocumentFormat"
         ] = None,
         target_type: Optional["capo_ssm.types.target_type.TargetType"] = None,
+        cloud_providers: Optional[
+            "capo_ssm.types.cloud_provider_list.CloudProviderList"
+        ] = None,
     ) -> "capo_ssm.types.update_document_result.UpdateDocumentResult":
         """<p>Updates one or more values for an SSM document.</p>
 
@@ -11447,6 +11457,7 @@ class SSMClient:
             document_version: <p>The version of the document that you want to update. Currently, Systems Manager supports updating only the latest version of the document. You can specify the version number of the latest version or use the <code>$LATEST</code> variable.</p> <note> <p>If you change a document version for a State Manager association, Systems Manager immediately runs the association unless you previously specifed the <code>apply-only-at-cron-interval</code> parameter.</p> </note>
             document_format: <p>Specify the document format for the new document version. The document format can be JSON, YAML, or TEXT. JSON is the default format.</p>
             target_type: <p>Specify a new target type for the document.</p>
+            cloud_providers: <p>The cloud providers that the new document version can run against. Valid values include the following:</p> <ul> <li> <p> <code>AWS</code> - The document runs against Amazon Web Services resources.</p> </li> <li> <p> <code>Azure</code> - The document runs against Microsoft Azure resources.</p> </li> <li> <p> <code>GCP</code> - The document runs against Google Cloud resources.</p> </li> </ul> <p>If you don't specify a value, the new version uses the cloud providers of the latest version.</p>
 
         Raises:
             capo_ssm.errors.document_version_limit_exceeded.DocumentVersionLimitExceeded: <p>The document has too many versions. Delete one or more document versions and try again.</p>
@@ -11495,6 +11506,8 @@ class SSMClient:
             input_["document_format"] = document_format
         if target_type is not None:
             input_["target_type"] = target_type
+        if cloud_providers is not None:
+            input_["cloud_providers"] = cloud_providers
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

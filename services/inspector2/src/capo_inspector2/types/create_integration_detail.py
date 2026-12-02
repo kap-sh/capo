@@ -8,6 +8,7 @@ from capo_inspector2.errors import DeserializationError, SerializationError
 from capo_inspector2.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
+    import capo_inspector2.types.create_git_hub_enterprise_integration_detail
     import capo_inspector2.types.create_git_lab_self_managed_integration_detail
 
 
@@ -15,8 +16,14 @@ class CreateIntegrationDetailGitlabSelfManagedMember(TypedDict, closed=True):
     gitlabSelfManaged: "capo_inspector2.types.create_git_lab_self_managed_integration_detail.CreateGitLabSelfManagedIntegrationDetail"
 
 
+class CreateIntegrationDetailGithubEnterpriseMember(TypedDict, closed=True):
+    githubEnterprise: "capo_inspector2.types.create_git_hub_enterprise_integration_detail.CreateGitHubEnterpriseIntegrationDetail"
+
+
 CreateIntegrationDetail: TypeAlias = (
-    CreateIntegrationDetailGitlabSelfManagedMember | UnknownUnionMember
+    CreateIntegrationDetailGitlabSelfManagedMember
+    | CreateIntegrationDetailGithubEnterpriseMember
+    | UnknownUnionMember
 )
 
 
@@ -34,6 +41,14 @@ def serialize_json(value: CreateIntegrationDetail) -> dict:
                 value["gitlabSelfManaged"]
             )
         }
+    elif "githubEnterprise" in value:
+        import capo_inspector2.types.create_git_hub_enterprise_integration_detail
+
+        return {
+            "githubEnterprise": capo_inspector2.types.create_git_hub_enterprise_integration_detail.serialize_json(
+                value["githubEnterprise"]
+            )
+        }
     else:
         raise SerializationError("CreateIntegrationDetail: no variant present")
 
@@ -45,6 +60,14 @@ def deserialize_json(data: dict) -> CreateIntegrationDetail:
         return {
             "gitlabSelfManaged": capo_inspector2.types.create_git_lab_self_managed_integration_detail.deserialize_json(
                 data["gitlabSelfManaged"]
+            )
+        }
+    elif data.get("githubEnterprise") is not None:
+        import capo_inspector2.types.create_git_hub_enterprise_integration_detail
+
+        return {
+            "githubEnterprise": capo_inspector2.types.create_git_hub_enterprise_integration_detail.deserialize_json(
+                data["githubEnterprise"]
             )
         }
     else:
@@ -64,6 +87,14 @@ def redact_sensitive(value: CreateIntegrationDetail) -> dict[str, Any]:
         out["gitlabSelfManaged"] = (
             capo_inspector2.types.create_git_lab_self_managed_integration_detail.redact_sensitive(
                 value["gitlabSelfManaged"]
+            )
+        )
+    if "githubEnterprise" in value:
+        import capo_inspector2.types.create_git_hub_enterprise_integration_detail
+
+        out["githubEnterprise"] = (
+            capo_inspector2.types.create_git_hub_enterprise_integration_detail.redact_sensitive(
+                value["githubEnterprise"]
             )
         )
     return out

@@ -24,6 +24,7 @@ import capo_marketplace_discovery.types.get_product_input
 import capo_marketplace_discovery.types.get_product_output
 import capo_marketplace_discovery.types.highlight_list
 import capo_marketplace_discovery.types.promotional_media_list
+import capo_marketplace_discovery.types.purchase_indicator_list
 import capo_marketplace_discovery.types.resource_list
 import capo_marketplace_discovery.types.seller_engagement_list
 import capo_marketplace_discovery.types.seller_information

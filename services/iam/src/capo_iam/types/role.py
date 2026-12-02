@@ -46,7 +46,7 @@ class Role(TypedDict, closed=True):
     max_signin_session_duration: NotRequired[
         "capo_iam.types.max_signin_session_duration_type.maxSigninSessionDurationType"
     ]
-    """<p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of <code>MaxSessionDuration</code>.</p> <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>"""
+    """<p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of <code>MaxSessionDuration</code>. If this setting is not set, the existing session duration behavior applies.</p>"""
     permissions_boundary: NotRequired[
         "capo_iam.types.attached_permissions_boundary.AttachedPermissionsBoundary"
     ]

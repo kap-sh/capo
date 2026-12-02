@@ -13,7 +13,9 @@ class ListEventBusesResponse(TypedDict, closed=True):
     event_buses: NotRequired[
         "capo_eventbridgev2.types.event_bus_summary_list.EventBusSummaryList"
     ]
+    """<p>List of event bus summaries.</p>"""
     next_token: NotRequired["capo_eventbridgev2.types.next_token.NextToken"]
+    """<p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

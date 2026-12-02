@@ -35,6 +35,7 @@ from capo_sagemaker._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_sagemaker.types.access_control_configuration
     import capo_sagemaker.types.account_default_status
     import capo_sagemaker.types.account_id
     import capo_sagemaker.types.action_source
@@ -43,7 +44,11 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.activation_state
     import capo_sagemaker.types.add_association_request
     import capo_sagemaker.types.add_association_response
+    import capo_sagemaker.types.add_candidate_request
+    import capo_sagemaker.types.add_candidate_response
     import capo_sagemaker.types.add_cluster_node_specification_list
+    import capo_sagemaker.types.add_inference_gateway_request
+    import capo_sagemaker.types.add_inference_gateway_response
     import capo_sagemaker.types.add_tags_input
     import capo_sagemaker.types.add_tags_output
     import capo_sagemaker.types.additional_code_repository_names_or_urls
@@ -136,6 +141,11 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.candidate_name
     import capo_sagemaker.types.candidate_sort_by
     import capo_sagemaker.types.candidate_status
+    import capo_sagemaker.types.capacity_reservation_arn
+    import capo_sagemaker.types.capacity_reservation_filters
+    import capo_sagemaker.types.capacity_reservation_instance_usage
+    import capo_sagemaker.types.capacity_reservation_resource_association
+    import capo_sagemaker.types.capacity_reservation_summary
     import capo_sagemaker.types.certify_for_marketplace
     import capo_sagemaker.types.checkpoint_config
     import capo_sagemaker.types.client_token
@@ -244,6 +254,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.create_feature_group_response
     import capo_sagemaker.types.create_flow_definition_request
     import capo_sagemaker.types.create_flow_definition_response
+    import capo_sagemaker.types.create_global_inference_gateway_request
+    import capo_sagemaker.types.create_global_inference_gateway_response
     import capo_sagemaker.types.create_hub_content_presigned_urls_request
     import capo_sagemaker.types.create_hub_content_presigned_urls_response
     import capo_sagemaker.types.create_hub_content_reference_request
@@ -270,6 +282,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.create_job_response
     import capo_sagemaker.types.create_labeling_job_request
     import capo_sagemaker.types.create_labeling_job_response
+    import capo_sagemaker.types.create_leaderboard_request
+    import capo_sagemaker.types.create_leaderboard_response
     import capo_sagemaker.types.create_mlflow_app_request
     import capo_sagemaker.types.create_mlflow_app_response
     import capo_sagemaker.types.create_mlflow_tracking_server_request
@@ -283,6 +297,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.create_model_explainability_job_definition_request
     import capo_sagemaker.types.create_model_explainability_job_definition_response
     import capo_sagemaker.types.create_model_input
+    import capo_sagemaker.types.create_model_monitor_config_request
+    import capo_sagemaker.types.create_model_monitor_config_response
     import capo_sagemaker.types.create_model_output
     import capo_sagemaker.types.create_model_package_group_input
     import capo_sagemaker.types.create_model_package_group_output
@@ -369,6 +385,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.delete_artifact_response
     import capo_sagemaker.types.delete_association_request
     import capo_sagemaker.types.delete_association_response
+    import capo_sagemaker.types.delete_candidate_request
+    import capo_sagemaker.types.delete_candidate_response
     import capo_sagemaker.types.delete_cluster_extension_request
     import capo_sagemaker.types.delete_cluster_extension_response
     import capo_sagemaker.types.delete_cluster_request
@@ -393,6 +411,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.delete_feature_group_request
     import capo_sagemaker.types.delete_flow_definition_request
     import capo_sagemaker.types.delete_flow_definition_response
+    import capo_sagemaker.types.delete_global_inference_gateway_request
+    import capo_sagemaker.types.delete_global_inference_gateway_response
     import capo_sagemaker.types.delete_hub_content_reference_request
     import capo_sagemaker.types.delete_hub_content_request
     import capo_sagemaker.types.delete_hub_request
@@ -409,6 +429,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.delete_inference_router_input
     import capo_sagemaker.types.delete_job_request
     import capo_sagemaker.types.delete_job_response
+    import capo_sagemaker.types.delete_leaderboard_request
+    import capo_sagemaker.types.delete_leaderboard_response
     import capo_sagemaker.types.delete_mlflow_app_request
     import capo_sagemaker.types.delete_mlflow_app_response
     import capo_sagemaker.types.delete_mlflow_tracking_server_request
@@ -417,6 +439,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.delete_model_card_request
     import capo_sagemaker.types.delete_model_explainability_job_definition_request
     import capo_sagemaker.types.delete_model_input
+    import capo_sagemaker.types.delete_model_monitor_config_request
+    import capo_sagemaker.types.delete_model_monitor_config_response
     import capo_sagemaker.types.delete_model_package_group_input
     import capo_sagemaker.types.delete_model_package_group_policy_input
     import capo_sagemaker.types.delete_model_package_input
@@ -472,6 +496,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.describe_auto_ml_job_response
     import capo_sagemaker.types.describe_auto_ml_job_v2_request
     import capo_sagemaker.types.describe_auto_ml_job_v2_response
+    import capo_sagemaker.types.describe_capacity_reservation_request
+    import capo_sagemaker.types.describe_capacity_reservation_response
     import capo_sagemaker.types.describe_cluster_event_request
     import capo_sagemaker.types.describe_cluster_event_response
     import capo_sagemaker.types.describe_cluster_extension_request
@@ -516,6 +542,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.describe_feature_metadata_response
     import capo_sagemaker.types.describe_flow_definition_request
     import capo_sagemaker.types.describe_flow_definition_response
+    import capo_sagemaker.types.describe_global_inference_gateway_request
+    import capo_sagemaker.types.describe_global_inference_gateway_response
     import capo_sagemaker.types.describe_hub_content_request
     import capo_sagemaker.types.describe_hub_content_response
     import capo_sagemaker.types.describe_hub_request
@@ -586,6 +614,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.describe_project_output
     import capo_sagemaker.types.describe_reserved_capacity_request
     import capo_sagemaker.types.describe_reserved_capacity_response
+    import capo_sagemaker.types.describe_resource_associations_request
+    import capo_sagemaker.types.describe_resource_associations_response
     import capo_sagemaker.types.describe_space_request
     import capo_sagemaker.types.describe_space_response
     import capo_sagemaker.types.describe_studio_lifecycle_config_request
@@ -660,6 +690,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.endpoint_summary
     import capo_sagemaker.types.entity_description
     import capo_sagemaker.types.entity_name
+    import capo_sagemaker.types.evaluation_config
     import capo_sagemaker.types.event_id
     import capo_sagemaker.types.event_sort_by
     import capo_sagemaker.types.execution_status
@@ -696,12 +727,22 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.flow_definition_output_config
     import capo_sagemaker.types.flow_definition_summary
     import capo_sagemaker.types.generate_candidate_definitions_only
+    import capo_sagemaker.types.get_candidate_request
+    import capo_sagemaker.types.get_candidate_response
+    import capo_sagemaker.types.get_capacity_reservation_usage_request
+    import capo_sagemaker.types.get_capacity_reservation_usage_response
     import capo_sagemaker.types.get_device_fleet_report_request
     import capo_sagemaker.types.get_device_fleet_report_response
     import capo_sagemaker.types.get_endpoint_policy_request
     import capo_sagemaker.types.get_endpoint_policy_response
+    import capo_sagemaker.types.get_leaderboard_request
+    import capo_sagemaker.types.get_leaderboard_response
     import capo_sagemaker.types.get_lineage_group_policy_request
     import capo_sagemaker.types.get_lineage_group_policy_response
+    import capo_sagemaker.types.get_model_monitor_config_request
+    import capo_sagemaker.types.get_model_monitor_config_response
+    import capo_sagemaker.types.get_model_monitor_execution_request
+    import capo_sagemaker.types.get_model_monitor_execution_response
     import capo_sagemaker.types.get_model_package_group_policy_input
     import capo_sagemaker.types.get_model_package_group_policy_output
     import capo_sagemaker.types.get_sagemaker_servicecatalog_portfolio_status_input
@@ -712,6 +753,21 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.get_search_suggestions_response
     import capo_sagemaker.types.git_config
     import capo_sagemaker.types.git_config_for_update
+    import capo_sagemaker.types.global_inference_gateway_client_token
+    import capo_sagemaker.types.global_inference_gateway_cluster_arn
+    import capo_sagemaker.types.global_inference_gateway_execution_role_arn
+    import capo_sagemaker.types.global_inference_gateway_filters
+    import capo_sagemaker.types.global_inference_gateway_identifier
+    import capo_sagemaker.types.global_inference_gateway_kubernetes_namespace
+    import capo_sagemaker.types.global_inference_gateway_kubernetes_resource_name
+    import capo_sagemaker.types.global_inference_gateway_max_results
+    import capo_sagemaker.types.global_inference_gateway_member_filters
+    import capo_sagemaker.types.global_inference_gateway_member_summary
+    import capo_sagemaker.types.global_inference_gateway_members
+    import capo_sagemaker.types.global_inference_gateway_name
+    import capo_sagemaker.types.global_inference_gateway_next_token
+    import capo_sagemaker.types.global_inference_gateway_routing
+    import capo_sagemaker.types.global_inference_gateway_summary
     import capo_sagemaker.types.home_efs_file_system_creation
     import capo_sagemaker.types.horovod
     import capo_sagemaker.types.hub_content_description
@@ -823,6 +879,24 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.labeling_job_summary
     import capo_sagemaker.types.landing_uri
     import capo_sagemaker.types.last_modified_time
+    import capo_sagemaker.types.leaderboard_arn
+    import capo_sagemaker.types.leaderboard_candidate_config
+    import capo_sagemaker.types.leaderboard_candidate_display_name
+    import capo_sagemaker.types.leaderboard_candidate_filters
+    import capo_sagemaker.types.leaderboard_candidate_id
+    import capo_sagemaker.types.leaderboard_candidate_summary
+    import capo_sagemaker.types.leaderboard_client_token
+    import capo_sagemaker.types.leaderboard_description
+    import capo_sagemaker.types.leaderboard_evaluation_result_list
+    import capo_sagemaker.types.leaderboard_label_map
+    import capo_sagemaker.types.leaderboard_max_results
+    import capo_sagemaker.types.leaderboard_name
+    import capo_sagemaker.types.leaderboard_required_metric_list
+    import capo_sagemaker.types.leaderboard_sort_by
+    import capo_sagemaker.types.leaderboard_sort_metric
+    import capo_sagemaker.types.leaderboard_sort_order
+    import capo_sagemaker.types.leaderboard_summary
+    import capo_sagemaker.types.leaderboard_type
     import capo_sagemaker.types.lineage_entity_parameters
     import capo_sagemaker.types.lineage_group_name_or_arn
     import capo_sagemaker.types.lineage_group_summary
@@ -853,6 +927,10 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.list_auto_ml_jobs_response
     import capo_sagemaker.types.list_candidates_for_auto_ml_job_request
     import capo_sagemaker.types.list_candidates_for_auto_ml_job_response
+    import capo_sagemaker.types.list_candidates_request
+    import capo_sagemaker.types.list_candidates_response
+    import capo_sagemaker.types.list_capacity_reservations_request
+    import capo_sagemaker.types.list_capacity_reservations_response
     import capo_sagemaker.types.list_cluster_events_request
     import capo_sagemaker.types.list_cluster_events_response
     import capo_sagemaker.types.list_cluster_extension_versions_request
@@ -901,6 +979,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.list_feature_groups_response
     import capo_sagemaker.types.list_flow_definitions_request
     import capo_sagemaker.types.list_flow_definitions_response
+    import capo_sagemaker.types.list_global_inference_gateways_request
+    import capo_sagemaker.types.list_global_inference_gateways_response
     import capo_sagemaker.types.list_hub_content_versions_request
     import capo_sagemaker.types.list_hub_content_versions_response
     import capo_sagemaker.types.list_hub_contents_request
@@ -919,6 +999,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.list_inference_components_output
     import capo_sagemaker.types.list_inference_experiments_request
     import capo_sagemaker.types.list_inference_experiments_response
+    import capo_sagemaker.types.list_inference_gateways_request
+    import capo_sagemaker.types.list_inference_gateways_response
     import capo_sagemaker.types.list_inference_recommendations_job_steps_request
     import capo_sagemaker.types.list_inference_recommendations_job_steps_response
     import capo_sagemaker.types.list_inference_recommendations_jobs_request
@@ -935,6 +1017,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.list_labeling_jobs_for_workteam_sort_by_options
     import capo_sagemaker.types.list_labeling_jobs_request
     import capo_sagemaker.types.list_labeling_jobs_response
+    import capo_sagemaker.types.list_leaderboards_request
+    import capo_sagemaker.types.list_leaderboards_response
     import capo_sagemaker.types.list_lineage_entity_parameter_key
     import capo_sagemaker.types.list_lineage_groups_request
     import capo_sagemaker.types.list_lineage_groups_response
@@ -955,6 +1039,10 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.list_model_explainability_job_definitions_response
     import capo_sagemaker.types.list_model_metadata_request
     import capo_sagemaker.types.list_model_metadata_response
+    import capo_sagemaker.types.list_model_monitor_configs_request
+    import capo_sagemaker.types.list_model_monitor_configs_response
+    import capo_sagemaker.types.list_model_monitor_executions_request
+    import capo_sagemaker.types.list_model_monitor_executions_response
     import capo_sagemaker.types.list_model_package_groups_input
     import capo_sagemaker.types.list_model_package_groups_output
     import capo_sagemaker.types.list_model_packages_input
@@ -1078,6 +1166,15 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.model_metadata_search_expression
     import capo_sagemaker.types.model_metadata_summary
     import capo_sagemaker.types.model_metrics
+    import capo_sagemaker.types.model_monitor_client_token
+    import capo_sagemaker.types.model_monitor_config_name
+    import capo_sagemaker.types.model_monitor_config_name_or_arn
+    import capo_sagemaker.types.model_monitor_config_summary
+    import capo_sagemaker.types.model_monitor_execution_status
+    import capo_sagemaker.types.model_monitor_execution_summary
+    import capo_sagemaker.types.model_monitor_schedule_config
+    import capo_sagemaker.types.model_monitor_target_name
+    import capo_sagemaker.types.model_monitor_target_type
     import capo_sagemaker.types.model_name
     import capo_sagemaker.types.model_name_contains
     import capo_sagemaker.types.model_package_arn
@@ -1121,8 +1218,14 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.monitoring_schedule_name
     import capo_sagemaker.types.monitoring_schedule_sort_key
     import capo_sagemaker.types.monitoring_schedule_summary
+    import capo_sagemaker.types.monitoring_source
     import capo_sagemaker.types.monitoring_stopping_condition
     import capo_sagemaker.types.monitoring_type
+    import capo_sagemaker.types.move_cluster_node_ids
+    import capo_sagemaker.types.move_cluster_node_logical_ids
+    import capo_sagemaker.types.move_cluster_nodes_instance_count
+    import capo_sagemaker.types.move_cluster_nodes_request
+    import capo_sagemaker.types.move_cluster_nodes_response
     import capo_sagemaker.types.name_contains
     import capo_sagemaker.types.neo_vpc_config
     import capo_sagemaker.types.network_config
@@ -1211,10 +1314,12 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.profiler_config_for_update
     import capo_sagemaker.types.profiler_rule_configurations
     import capo_sagemaker.types.programming_lang
+    import capo_sagemaker.types.project_config
     import capo_sagemaker.types.project_entity_name
     import capo_sagemaker.types.project_sort_by
     import capo_sagemaker.types.project_sort_order
     import capo_sagemaker.types.project_summary
+    import capo_sagemaker.types.project_type
     import capo_sagemaker.types.put_endpoint_policy_request
     import capo_sagemaker.types.put_endpoint_policy_response
     import capo_sagemaker.types.put_model_package_group_policy_input
@@ -1237,6 +1342,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.release_notes
     import capo_sagemaker.types.remote_debug_config
     import capo_sagemaker.types.remote_debug_config_for_update
+    import capo_sagemaker.types.remove_inference_gateway_request
+    import capo_sagemaker.types.remove_inference_gateway_response
     import capo_sagemaker.types.render_ui_template_request
     import capo_sagemaker.types.render_ui_template_response
     import capo_sagemaker.types.renderable_task
@@ -1379,6 +1486,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.throughput_config
     import capo_sagemaker.types.throughput_config_update
     import capo_sagemaker.types.timestamp
+    import capo_sagemaker.types.tracing_config
     import capo_sagemaker.types.tracking_server_name
     import capo_sagemaker.types.tracking_server_size
     import capo_sagemaker.types.tracking_server_status
@@ -1455,6 +1563,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.update_feature_group_request
     import capo_sagemaker.types.update_feature_group_response
     import capo_sagemaker.types.update_feature_metadata_request
+    import capo_sagemaker.types.update_global_inference_gateway_request
+    import capo_sagemaker.types.update_global_inference_gateway_response
     import capo_sagemaker.types.update_hub_content_reference_request
     import capo_sagemaker.types.update_hub_content_reference_response
     import capo_sagemaker.types.update_hub_content_request
@@ -1479,6 +1589,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.update_mlflow_tracking_server_response
     import capo_sagemaker.types.update_model_card_request
     import capo_sagemaker.types.update_model_card_response
+    import capo_sagemaker.types.update_model_monitor_config_request
+    import capo_sagemaker.types.update_model_monitor_config_response
     import capo_sagemaker.types.update_model_package_input
     import capo_sagemaker.types.update_model_package_output
     import capo_sagemaker.types.update_monitoring_alert_request
@@ -1707,6 +1819,154 @@ class SageMakerClient:
             input_["destination_arn"] = destination_arn
         if association_type is not None:
             input_["association_type"] = association_type
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def add_candidate(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        leaderboard_arn: Optional[
+            "capo_sagemaker.types.leaderboard_arn.LeaderboardArn"
+        ] = None,
+        display_name: Optional[
+            "capo_sagemaker.types.leaderboard_candidate_display_name.LeaderboardCandidateDisplayName"
+        ] = None,
+        labels: Optional[
+            "capo_sagemaker.types.leaderboard_label_map.LeaderboardLabelMap"
+        ] = None,
+        candidate_config: Optional[
+            "capo_sagemaker.types.leaderboard_candidate_config.LeaderboardCandidateConfig"
+        ] = None,
+        evaluation_results: Optional[
+            "capo_sagemaker.types.leaderboard_evaluation_result_list.LeaderboardEvaluationResultList"
+        ] = None,
+        client_token: Optional[
+            "capo_sagemaker.types.leaderboard_client_token.LeaderboardClientToken"
+        ] = None,
+    ) -> "capo_sagemaker.types.add_candidate_response.AddCandidateResponse":
+        """<p>Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.</p> <p>The candidate configuration (<code>CandidateConfig</code>) identifies the candidate. SageMaker derives the <code>CandidateId</code> from the configuration, so the same configuration always produces the same <code>CandidateId</code> on a leaderboard. The display name and labels aren't part of the identity.</p> <p>If a candidate with the same configuration already exists on the leaderboard, <code>AddCandidate</code> updates it as follows:</p> <ul> <li> <p>Adds the evaluation metrics in the request to the candidate's existing metrics.</p> </li> <li> <p>Replaces the candidate's labels if you specify <code>Labels</code>. If you don't specify <code>Labels</code>, the existing labels are kept.</p> </li> <li> <p>Keeps the existing display name. <code>DisplayName</code> takes effect only when the candidate is created.</p> </li> </ul>
+
+        Args:
+            leaderboard_arn: <p>The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.</p>
+            display_name: <p>A display name for the candidate. SageMaker uses this value only when it creates the candidate. If the candidate already exists, SageMaker keeps its existing display name. The display name can't contain control characters or format characters.</p>
+            labels: <p>Key-value pairs that describe the candidate. Labels aren't part of the candidate's identity. If the candidate already exists, these labels replace its existing labels. To remove all labels, specify an empty map. If you don't specify labels, the existing labels are kept. Label keys and values can contain only Unicode letters, numbers, spaces, and the following characters: <code>_ . : / = + - @</code>.</p>
+            candidate_config: <p>The configuration that identifies the candidate. Candidates with the same configuration have the same <code>CandidateId</code>.</p>
+            evaluation_results: <p>The evaluation metrics to add to the candidate, grouped by evaluation criterion.</p>
+            client_token: <p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded: <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.add_candidate_request.AddCandidateRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.add_candidate_response.AddCandidateResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.add_candidate
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.add_candidate.add_candidate(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AddCandidate")
+        )
+        input_: capo_sagemaker.types.add_candidate_request.AddCandidateRequest = {}
+        if leaderboard_arn is not None:
+            input_["leaderboard_arn"] = leaderboard_arn
+        if display_name is not None:
+            input_["display_name"] = display_name
+        if labels is not None:
+            input_["labels"] = labels
+        if candidate_config is not None:
+            input_["candidate_config"] = candidate_config
+        if evaluation_results is not None:
+            input_["evaluation_results"] = evaluation_results
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def add_inference_gateway(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+        cluster_arn: Optional[
+            "capo_sagemaker.types.global_inference_gateway_cluster_arn.GlobalInferenceGatewayClusterArn"
+        ] = None,
+        namespace: Optional[
+            "capo_sagemaker.types.global_inference_gateway_kubernetes_namespace.GlobalInferenceGatewayKubernetesNamespace"
+        ] = None,
+        name: Optional[
+            "capo_sagemaker.types.global_inference_gateway_kubernetes_resource_name.GlobalInferenceGatewayKubernetesResourceName"
+        ] = None,
+    ) -> "capo_sagemaker.types.add_inference_gateway_response.AddInferenceGatewayResponse":
+        """Adds an in-cluster inference gateway to a global inference gateway. This operation is asynchronous: the in-cluster inference gateway starts in the `ADDING` status. To check its status, call `ListInferenceGateways`. If the in-cluster inference gateway is already in the global inference gateway, the operation succeeds and returns its current status. An in-cluster inference gateway can belong to only one global inference gateway. If it already belongs to another global inference gateway, the operation fails with `ResourceInUse`. The operation fails with `ConflictException` while another operation is in progress on the global inference gateway, or if the global inference gateway failed to create.
+
+        Args:
+            identifier: <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway. The cluster must be in the same account and partition as the global inference gateway. It can be in a different Region, but not in an opt-in Region.</p>
+            namespace: <p>The Kubernetes namespace of the in-cluster inference gateway.</p>
+            name: <p>The name of the <code>InferenceGatewayConfig</code> resource that defines the in-cluster inference gateway.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_in_use.ResourceInUse: <p>Resource being accessed is in use.</p>
+            capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded: <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.add_inference_gateway_request.AddInferenceGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.add_inference_gateway_response.AddInferenceGatewayResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.add_inference_gateway
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.add_inference_gateway.add_inference_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AddInferenceGateway")
+        )
+        input_: capo_sagemaker.types.add_inference_gateway_request.AddInferenceGatewayRequest = {}
+        if identifier is not None:
+            input_["identifier"] = identifier
+        if cluster_arn is not None:
+            input_["cluster_arn"] = cluster_arn
+        if namespace is not None:
+            input_["namespace"] = namespace
+        if name is not None:
+            input_["name"] = name
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -4143,6 +4403,9 @@ class SageMakerClient:
         metrics_config: Optional[
             "capo_sagemaker.types.metrics_config.MetricsConfig"
         ] = None,
+        tracing_config: Optional[
+            "capo_sagemaker.types.tracing_config.TracingConfig"
+        ] = None,
         cross_region_traffic_config: Optional[
             "capo_sagemaker.types.cross_region_traffic_config.CrossRegionTrafficConfig"
         ] = None,
@@ -4162,6 +4425,7 @@ class SageMakerClient:
             execution_role_arn: <p>The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform actions on your behalf. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html">SageMaker AI Roles</a>. </p> <note> <p>To be able to pass this role to Amazon SageMaker AI, the caller of this action must have the <code>iam:PassRole</code> permission.</p> </note>
             enable_network_isolation: <p>Sets whether all model containers deployed to the endpoint are isolated. If they are, no inbound or outbound network calls can be made to or from the model containers.</p>
             metrics_config: <p>The configuration parameters for utilization metrics.</p>
+            tracing_config: <p>The configuration for tracing the inference requests that the endpoint receives.</p>
             cross_region_traffic_config: <p>The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with <code>AsyncInferenceConfig</code>. For information about the cross-Region traffic cap, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit">Limit requests from other Regions</a>.</p>
 
         Raises:
@@ -4211,6 +4475,8 @@ class SageMakerClient:
             input_["enable_network_isolation"] = enable_network_isolation
         if metrics_config is not None:
             input_["metrics_config"] = metrics_config
+        if tracing_config is not None:
+            input_["tracing_config"] = tracing_config
         if cross_region_traffic_config is not None:
             input_["cross_region_traffic_config"] = cross_region_traffic_config
 
@@ -4451,6 +4717,83 @@ class SageMakerClient:
             input_["output_config"] = output_config
         if role_arn is not None:
             input_["role_arn"] = role_arn
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_global_inference_gateway(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        name: Optional[
+            "capo_sagemaker.types.global_inference_gateway_name.GlobalInferenceGatewayName"
+        ] = None,
+        routing: Optional[
+            "capo_sagemaker.types.global_inference_gateway_routing.GlobalInferenceGatewayRouting"
+        ] = None,
+        execution_role_arn: Optional[
+            "capo_sagemaker.types.global_inference_gateway_execution_role_arn.GlobalInferenceGatewayExecutionRoleArn"
+        ] = None,
+        gateways: Optional[
+            "capo_sagemaker.types.global_inference_gateway_members.GlobalInferenceGatewayMembers"
+        ] = None,
+        client_token: Optional[
+            "capo_sagemaker.types.global_inference_gateway_client_token.GlobalInferenceGatewayClientToken"
+        ] = None,
+        tags: Optional["capo_sagemaker.types.tag_list.TagList"] = None,
+    ) -> "capo_sagemaker.types.create_global_inference_gateway_response.CreateGlobalInferenceGatewayResponse":
+        """Creates a global inference gateway. This operation is asynchronous: the global inference gateway starts in the `CREATING` status. To check its status, call `DescribeGlobalInferenceGateway` until the status is `ACTIVE` or `FAILED`. The operation fails with `ResourceInUse` if the name is already in use, or if one of the in-cluster inference gateways in `Gateways` already belongs to another global inference gateway.
+
+        Args:
+            name: <p>The name of the global inference gateway. The name must be unique in your account in the current Region, and is case-sensitive. The name can't be exactly 12 lowercase letters or digits, because the global inference gateway ID uses that format.</p>
+            routing: The routing configuration of the global inference gateway. If you omit it, the global inference gateway uses default routing weights.
+            execution_role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the global inference gateway assumes to access your SageMaker HyperPod clusters. The role must be in your account and partition, and you must have <code>iam:PassRole</code> permission for it. You can't change the role after you create the global inference gateway.</p>
+            gateways: The 1 to 10 in-cluster inference gateways to add to the global inference gateway. A global inference gateway must always have at least one in-cluster inference gateway, so `RemoveInferenceGateway` can't remove the last one.
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. An idempotent operation completes no more than one time. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>
+            tags: <p>Custom tags for managing the global inference gateway as an Amazon Web Services resource. You can add tags to your global inference gateway in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p> <p>The global inference gateway doesn't return tags in its responses. To read the tags, use <code>ListTags</code>.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_in_use.ResourceInUse: <p>Resource being accessed is in use.</p>
+            capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded: <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.create_global_inference_gateway_request.CreateGlobalInferenceGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.create_global_inference_gateway_response.CreateGlobalInferenceGatewayResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.create_global_inference_gateway
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.create_global_inference_gateway.create_global_inference_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateGlobalInferenceGateway")
+        )
+        input_: capo_sagemaker.types.create_global_inference_gateway_request.CreateGlobalInferenceGatewayRequest = {}
+        if name is not None:
+            input_["name"] = name
+        if routing is not None:
+            input_["routing"] = routing
+        if execution_role_arn is not None:
+            input_["execution_role_arn"] = execution_role_arn
+        if gateways is not None:
+            input_["gateways"] = gateways
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
         if tags is not None:
             input_["tags"] = tags
 
@@ -5373,7 +5716,7 @@ class SageMakerClient:
         ] = None,
         tags: Optional["capo_sagemaker.types.tag_list.TagList"] = None,
     ) -> "capo_sagemaker.types.create_job_response.CreateJobResponse":
-        """<p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>
+        """<p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>GapAnalysis</dt> <dd> <p>Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.</p> </dd> <dt>GenAIEvaluation</dt> <dd> <p>Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>
 
         Args:
             job_name: <p>The name of the job. The name must be unique within your account and Amazon Web Services Region.</p>
@@ -5527,6 +5870,80 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def create_leaderboard(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        name: Optional["capo_sagemaker.types.leaderboard_name.LeaderboardName"] = None,
+        type: Optional["capo_sagemaker.types.leaderboard_type.LeaderboardType"] = None,
+        description: Optional[
+            "capo_sagemaker.types.leaderboard_description.LeaderboardDescription"
+        ] = None,
+        required_metrics: Optional[
+            "capo_sagemaker.types.leaderboard_required_metric_list.LeaderboardRequiredMetricList"
+        ] = None,
+        client_token: Optional[
+            "capo_sagemaker.types.leaderboard_client_token.LeaderboardClientToken"
+        ] = None,
+        tags: Optional["capo_sagemaker.types.tag_list.TagList"] = None,
+    ) -> "capo_sagemaker.types.create_leaderboard_response.CreateLeaderboardResponse":
+        """<p>Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with <code>AddCandidate</code>.</p> <p>The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, <code>CreateLeaderboard</code> returns a <code>ResourceAlreadyExists</code> error.</p>
+
+        Args:
+            name: <p>The name of the leaderboard. The name must be unique in your account in the current Region.</p>
+            type: <p>The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.</p>
+            description: <p>A description of the leaderboard.</p>
+            required_metrics: <p>The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in <code>GetLeaderboard</code>. <code>AddCandidate</code> doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.</p>
+            client_token: <p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>
+            tags: <p>Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_already_exists.ResourceAlreadyExists: <p>The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before retrying.</p>
+            capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded: <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.create_leaderboard_request.CreateLeaderboardRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.create_leaderboard_response.CreateLeaderboardResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.create_leaderboard
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.create_leaderboard.create_leaderboard(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateLeaderboard")
+        )
+        input_: capo_sagemaker.types.create_leaderboard_request.CreateLeaderboardRequest = {}
+        if name is not None:
+            input_["name"] = name
+        if type is not None:
+            input_["type"] = type
+        if description is not None:
+            input_["description"] = description
+        if required_metrics is not None:
+            input_["required_metrics"] = required_metrics
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_mlflow_app(
         self,
         *,
@@ -5535,6 +5952,9 @@ class SageMakerClient:
         artifact_store_uri: Optional["capo_sagemaker.types.s3_uri.S3Uri"] = None,
         role_arn: Optional["capo_sagemaker.types.role_arn.RoleArn"] = None,
         kms_key_id: Optional["capo_sagemaker.types.kms_key_id.KmsKeyId"] = None,
+        access_control_configuration: Optional[
+            "capo_sagemaker.types.access_control_configuration.AccessControlConfiguration"
+        ] = None,
         model_registration_mode: Optional[
             "capo_sagemaker.types.model_registration_mode.ModelRegistrationMode"
         ] = None,
@@ -5556,6 +5976,7 @@ class SageMakerClient:
             artifact_store_uri: <p>The S3 URI for a general purpose bucket to use as the MLflow App artifact store.</p>
             role_arn: <p>The Amazon Resource Name (ARN) for an IAM role in your account that the MLflow App uses to access the artifact store in Amazon S3. The role should have the <code>AmazonS3FullAccess</code> permission.</p>
             kms_key_id: <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a value, the MLflow App is not encrypted with a customer-managed key.</p>
+            access_control_configuration: <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
             model_registration_mode: <p>Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model registration, set this value to <code>AutoModelRegistrationEnabled</code>. To disable automatic model registration, set this value to <code>AutoModelRegistrationDisabled</code>. If not specified, <code>AutomaticModelRegistration</code> defaults to <code>AutoModelRegistrationDisabled</code>.</p>
             weekly_maintenance_window_start: <p>The day and time of the week in Coordinated Universal Time (UTC) 24-hour standard time that weekly maintenance updates are scheduled. For example: TUE:03:30.</p>
             account_default_status: <p>Indicates whether this MLflow app is the default for the entire account.</p>
@@ -5593,6 +6014,8 @@ class SageMakerClient:
             input_["role_arn"] = role_arn
         if kms_key_id is not None:
             input_["kms_key_id"] = kms_key_id
+        if access_control_configuration is not None:
+            input_["access_control_configuration"] = access_control_configuration
         if model_registration_mode is not None:
             input_["model_registration_mode"] = model_registration_mode
         if weekly_maintenance_window_start is not None:
@@ -6118,6 +6541,89 @@ class SageMakerClient:
             input_["stopping_condition"] = stopping_condition
         if tags is not None:
             input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_model_monitor_config(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name: Optional[
+            "capo_sagemaker.types.model_monitor_config_name.ModelMonitorConfigName"
+        ] = None,
+        monitoring_source: Optional[
+            "capo_sagemaker.types.monitoring_source.MonitoringSource"
+        ] = None,
+        evaluation_config: Optional[
+            "capo_sagemaker.types.evaluation_config.EvaluationConfig"
+        ] = None,
+        schedule_config: Optional[
+            "capo_sagemaker.types.model_monitor_schedule_config.ModelMonitorScheduleConfig"
+        ] = None,
+        role_arn: Optional["capo_sagemaker.types.role_arn.RoleArn"] = None,
+        tags: Optional["capo_sagemaker.types.tag_list.TagList"] = None,
+        client_token: Optional[
+            "capo_sagemaker.types.model_monitor_client_token.ModelMonitorClientToken"
+        ] = None,
+    ) -> "capo_sagemaker.types.create_model_monitor_config_response.CreateModelMonitorConfigResponse":
+        """<p>Creates a model monitor configuration.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            model_monitor_config_name: <p>The name of the model monitor configuration.</p>
+            monitoring_source: <p>The source that the model monitor configuration monitors.</p>
+            evaluation_config: <p>The evaluation monitoring settings. Specify <code>EvaluationConfig</code>.</p>
+            schedule_config: <p>The schedule on which the model monitor configuration runs.</p>
+            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>
+            tags: <p>A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_in_use.ResourceInUse: <p>Resource being accessed is in use.</p>
+            capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded: <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.create_model_monitor_config_request.CreateModelMonitorConfigRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.create_model_monitor_config_response.CreateModelMonitorConfigResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.create_model_monitor_config
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.create_model_monitor_config.create_model_monitor_config(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateModelMonitorConfig")
+        )
+        input_: capo_sagemaker.types.create_model_monitor_config_request.CreateModelMonitorConfigRequest = {}
+        if model_monitor_config_name is not None:
+            input_["model_monitor_config_name"] = model_monitor_config_name
+        if monitoring_source is not None:
+            input_["monitoring_source"] = monitoring_source
+        if evaluation_config is not None:
+            input_["evaluation_config"] = evaluation_config
+        if schedule_config is not None:
+            input_["schedule_config"] = schedule_config
+        if role_arn is not None:
+            input_["role_arn"] = role_arn
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -7486,8 +7992,11 @@ class SageMakerClient:
         template_providers: Optional[
             "capo_sagemaker.types.create_template_provider_list.CreateTemplateProviderList"
         ] = None,
+        project_config: Optional[
+            "capo_sagemaker.types.project_config.ProjectConfig"
+        ] = None,
     ) -> "capo_sagemaker.types.create_project_output.CreateProjectOutput":
-        """<p>Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.</p>
+        """<p>Creates a machine learning (ML) project. You can create the following types of projects:</p> <ul> <li> <p> <code>CLASSIC</code> - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a <code>CLASSIC</code> project, specify <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p> </li> <li> <p> <code>STANDARD</code> - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a <code>STANDARD</code> project, specify <code>ProjectConfig</code>.</p> </li> </ul> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>
 
         Args:
             project_name: <p>The name of the project.</p>
@@ -7495,6 +8004,7 @@ class SageMakerClient:
             service_catalog_provisioning_details: <p>The product ID and provisioning artifact ID to provision a service catalog. The provisioning artifact ID will default to the latest provisioning artifact ID of the product, if you don't provide the provisioning artifact ID. For more information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html">What is Amazon Web Services Service Catalog</a>.</p>
             tags: <p>An array of key-value pairs that you want to use to organize and track your Amazon Web Services resource costs. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference Guide</i>.</p>
             template_providers: <p> An array of template provider configurations for creating infrastructure resources for the project. </p>
+            project_config: <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
 
         Raises:
             capo_sagemaker.errors.resource_limit_exceeded.ResourceLimitExceeded: <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
@@ -7531,6 +8041,8 @@ class SageMakerClient:
             input_["tags"] = tags
         if template_providers is not None:
             input_["template_providers"] = template_providers
+        if project_config is not None:
+            input_["project_config"] = project_config
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -9007,6 +9519,59 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def delete_candidate(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        leaderboard_arn: Optional[
+            "capo_sagemaker.types.leaderboard_arn.LeaderboardArn"
+        ] = None,
+        candidate_id: Optional[
+            "capo_sagemaker.types.leaderboard_candidate_id.LeaderboardCandidateId"
+        ] = None,
+    ) -> "capo_sagemaker.types.delete_candidate_response.DeleteCandidateResponse":
+        """<p>Deletes a candidate and all of its evaluation metrics from a leaderboard.</p>
+
+        Args:
+            leaderboard_arn: <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
+            candidate_id: <p>The ID of the candidate to delete.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.delete_candidate_request.DeleteCandidateRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.delete_candidate_response.DeleteCandidateResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.delete_candidate
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.delete_candidate.delete_candidate(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteCandidate")
+        )
+        input_: capo_sagemaker.types.delete_candidate_request.DeleteCandidateRequest = {}
+        if leaderboard_arn is not None:
+            input_["leaderboard_arn"] = leaderboard_arn
+        if candidate_id is not None:
+            input_["candidate_id"] = candidate_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_cluster(
         self,
         *,
@@ -9841,6 +10406,53 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def delete_global_inference_gateway(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+    ) -> "capo_sagemaker.types.delete_global_inference_gateway_response.DeleteGlobalInferenceGatewayResponse":
+        """Delete a global inference gateway and its member inference gateways, which are then free to join another global inference gateway. Asynchronous: the global inference gateway is DELETING while its managed endpoint resources are torn down; poll DescribeGlobalInferenceGateway until it returns ResourceNotFound. Does not touch the customer's clusters. Idempotent: a Delete whose Identifier matches no global inference gateway succeeds and echoes what the Identifier says (Arn and Id for an ARN or Id, Name for a name).
+
+        Args:
+            identifier: <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway to delete.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.delete_global_inference_gateway_request.DeleteGlobalInferenceGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.delete_global_inference_gateway_response.DeleteGlobalInferenceGatewayResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.delete_global_inference_gateway
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.delete_global_inference_gateway.delete_global_inference_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteGlobalInferenceGateway")
+        )
+        input_: capo_sagemaker.types.delete_global_inference_gateway_request.DeleteGlobalInferenceGatewayRequest = {}
+        if identifier is not None:
+            input_["identifier"] = identifier
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_hub(
         self,
         *,
@@ -10387,6 +10999,52 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def delete_leaderboard(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        arn: Optional["capo_sagemaker.types.leaderboard_arn.LeaderboardArn"] = None,
+    ) -> "capo_sagemaker.types.delete_leaderboard_response.DeleteLeaderboardResponse":
+        """<p>Deletes a leaderboard and its tags.</p> <p>You can't delete a leaderboard that has candidates. Delete its candidates first with <code>DeleteCandidate</code>. If the leaderboard still has candidates, <code>DeleteLeaderboard</code> returns a <code>ConflictException</code> error.</p>
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the leaderboard to delete.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.delete_leaderboard_request.DeleteLeaderboardRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.delete_leaderboard_response.DeleteLeaderboardResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.delete_leaderboard
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.delete_leaderboard.delete_leaderboard(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteLeaderboard")
+        )
+        input_: capo_sagemaker.types.delete_leaderboard_request.DeleteLeaderboardRequest = {}
+        if arn is not None:
+            input_["arn"] = arn
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_mlflow_app(
         self,
         *,
@@ -10646,6 +11304,56 @@ class SageMakerClient:
         input_: capo_sagemaker.types.delete_model_explainability_job_definition_request.DeleteModelExplainabilityJobDefinitionRequest = {}
         if job_definition_name is not None:
             input_["job_definition_name"] = job_definition_name
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_model_monitor_config(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name_or_arn: Optional[
+            "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
+        ] = None,
+    ) -> "capo_sagemaker.types.delete_model_monitor_config_response.DeleteModelMonitorConfigResponse":
+        """<p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.delete_model_monitor_config_request.DeleteModelMonitorConfigRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.delete_model_monitor_config_response.DeleteModelMonitorConfigResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.delete_model_monitor_config
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.delete_model_monitor_config.delete_model_monitor_config(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteModelMonitorConfig")
+        )
+        input_: capo_sagemaker.types.delete_model_monitor_config_request.DeleteModelMonitorConfigRequest = {}
+        if model_monitor_config_name_or_arn is not None:
+            input_["model_monitor_config_name_or_arn"] = (
+                model_monitor_config_name_or_arn
+            )
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -12212,6 +12920,53 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def describe_capacity_reservation(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        sm_capacity_reservation_arn: Optional[
+            "capo_sagemaker.types.capacity_reservation_arn.CapacityReservationArn"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_capacity_reservation_response.DescribeCapacityReservationResponse":
+        """<p>Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, and start and end times.</p>
+
+        Args:
+            sm_capacity_reservation_arn: <p>The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format <code>arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id</code>.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.describe_capacity_reservation_request.DescribeCapacityReservationRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.describe_capacity_reservation_response.DescribeCapacityReservationResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.describe_capacity_reservation
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.describe_capacity_reservation.describe_capacity_reservation(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeCapacityReservation")
+        )
+        input_: capo_sagemaker.types.describe_capacity_reservation_request.DescribeCapacityReservationRequest = {}
+        if sm_capacity_reservation_arn is not None:
+            input_["sm_capacity_reservation_arn"] = sm_capacity_reservation_arn
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def describe_cluster(
         self,
         *,
@@ -13294,6 +14049,53 @@ class SageMakerClient:
         input_: capo_sagemaker.types.describe_flow_definition_request.DescribeFlowDefinitionRequest = {}
         if flow_definition_name is not None:
             input_["flow_definition_name"] = flow_definition_name
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def describe_global_inference_gateway(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_global_inference_gateway_response.DescribeGlobalInferenceGatewayResponse":
+        """<p>Retrieves information about a global inference gateway, including its status, endpoints, and routing configuration. To list the in-cluster inference gateways of the global inference gateway, use <code>ListInferenceGateways</code>. To read the tags of the global inference gateway, use <code>ListTags</code>.</p>
+
+        Args:
+            identifier: <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.describe_global_inference_gateway_request.DescribeGlobalInferenceGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.describe_global_inference_gateway_response.DescribeGlobalInferenceGatewayResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.describe_global_inference_gateway
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.describe_global_inference_gateway.describe_global_inference_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeGlobalInferenceGateway")
+        )
+        input_: capo_sagemaker.types.describe_global_inference_gateway_request.DescribeGlobalInferenceGatewayRequest = {}
+        if identifier is not None:
+            input_["identifier"] = identifier
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -15027,6 +15829,86 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def describe_resource_associations(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        sm_capacity_reservation_arn: Optional[
+            "capo_sagemaker.types.capacity_reservation_arn.CapacityReservationArn"
+        ] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "capo_sagemaker.types.describe_resource_associations_response.DescribeResourceAssociationsResponse":
+        """<p>Returns the resources in your account that are associated with a SageMaker Capacity Reservation and the status of each association. Resources include SageMaker AI HyperPod clusters and SageMaker AI endpoints.</p>
+
+        Args:
+            sm_capacity_reservation_arn: <p>The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format <code>arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id</code>.</p>
+            max_results: <p>The maximum number of results to return in the response. If more results are available, the response includes a <code>NextToken</code> value.</p>
+            next_token: <p>If the previous response was truncated, the response includes a <code>NextToken</code> value. To retrieve the next set of results, use that token in your next request.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.describe_resource_associations_request.DescribeResourceAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.describe_resource_associations_response.DescribeResourceAssociationsResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.describe_resource_associations
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.describe_resource_associations.describe_resource_associations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeResourceAssociations")
+        )
+        input_: capo_sagemaker.types.describe_resource_associations_request.DescribeResourceAssociationsRequest = {}
+        if sm_capacity_reservation_arn is not None:
+            input_["sm_capacity_reservation_arn"] = sm_capacity_reservation_arn
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_resource_associations(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        sm_capacity_reservation_arn: Optional[
+            "capo_sagemaker.types.capacity_reservation_arn.CapacityReservationArn"
+        ] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_sagemaker.types.capacity_reservation_resource_association.CapacityReservationResourceAssociation]":
+        _token = next_token
+        while True:
+            _response = self.describe_resource_associations(
+                config_overrides=config_overrides,
+                sm_capacity_reservation_arn=sm_capacity_reservation_arn,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("resource_associations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def describe_space(
         self,
         *,
@@ -15903,6 +16785,139 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def get_candidate(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        leaderboard_arn: Optional[
+            "capo_sagemaker.types.leaderboard_arn.LeaderboardArn"
+        ] = None,
+        candidate_id: Optional[
+            "capo_sagemaker.types.leaderboard_candidate_id.LeaderboardCandidateId"
+        ] = None,
+    ) -> "capo_sagemaker.types.get_candidate_response.GetCandidateResponse":
+        """<p>Returns information about a candidate on a leaderboard, including all of its evaluation metrics.</p>
+
+        Args:
+            leaderboard_arn: <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
+            candidate_id: <p>The ID of the candidate.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.get_candidate_request.GetCandidateRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.get_candidate_response.GetCandidateResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.get_candidate
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.get_candidate.get_candidate(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetCandidate")
+        )
+        input_: capo_sagemaker.types.get_candidate_request.GetCandidateRequest = {}
+        if leaderboard_arn is not None:
+            input_["leaderboard_arn"] = leaderboard_arn
+        if candidate_id is not None:
+            input_["candidate_id"] = candidate_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_capacity_reservation_usage(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        sm_capacity_reservation_arn: Optional[
+            "capo_sagemaker.types.capacity_reservation_arn.CapacityReservationArn"
+        ] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "capo_sagemaker.types.get_capacity_reservation_usage_response.GetCapacityReservationUsageResponse":
+        """<p>Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them.</p> <p>SageMaker AI refreshes the usage counts periodically. The <code>LastRefreshTime</code> value shows when the counts were last refreshed.</p>
+
+        Args:
+            sm_capacity_reservation_arn: <p>The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format <code>arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id</code>.</p>
+            max_results: <p>The maximum number of results to return in the response. If more results are available, the response includes a <code>NextToken</code> value.</p>
+            next_token: <p>If the previous response was truncated, the response includes a <code>NextToken</code> value. To retrieve the next set of results, use that token in your next request.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.get_capacity_reservation_usage_request.GetCapacityReservationUsageRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.get_capacity_reservation_usage_response.GetCapacityReservationUsageResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.get_capacity_reservation_usage
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.get_capacity_reservation_usage.get_capacity_reservation_usage(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetCapacityReservationUsage")
+        )
+        input_: capo_sagemaker.types.get_capacity_reservation_usage_request.GetCapacityReservationUsageRequest = {}
+        if sm_capacity_reservation_arn is not None:
+            input_["sm_capacity_reservation_arn"] = sm_capacity_reservation_arn
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_get_capacity_reservation_usage(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        sm_capacity_reservation_arn: Optional[
+            "capo_sagemaker.types.capacity_reservation_arn.CapacityReservationArn"
+        ] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_sagemaker.types.capacity_reservation_instance_usage.CapacityReservationInstanceUsage]":
+        _token = next_token
+        while True:
+            _response = self.get_capacity_reservation_usage(
+                config_overrides=config_overrides,
+                sm_capacity_reservation_arn=sm_capacity_reservation_arn,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("instance_usage_set",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def get_device_fleet_report(
         self,
         *,
@@ -15996,6 +17011,51 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def get_leaderboard(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        arn: Optional["capo_sagemaker.types.leaderboard_arn.LeaderboardArn"] = None,
+    ) -> "capo_sagemaker.types.get_leaderboard_response.GetLeaderboardResponse":
+        """<p>Returns information about a leaderboard.</p>
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.get_leaderboard_request.GetLeaderboardRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.get_leaderboard_response.GetLeaderboardResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.get_leaderboard
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.get_leaderboard.get_leaderboard(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetLeaderboard")
+        )
+        input_: capo_sagemaker.types.get_leaderboard_request.GetLeaderboardRequest = {}
+        if arn is not None:
+            input_["arn"] = arn
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_lineage_group_policy(
         self,
         *,
@@ -16034,6 +17094,108 @@ class SageMakerClient:
         input_: capo_sagemaker.types.get_lineage_group_policy_request.GetLineageGroupPolicyRequest = {}
         if lineage_group_name is not None:
             input_["lineage_group_name"] = lineage_group_name
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_model_monitor_config(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name_or_arn: Optional[
+            "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
+        ] = None,
+    ) -> "capo_sagemaker.types.get_model_monitor_config_response.GetModelMonitorConfigResponse":
+        """<p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.get_model_monitor_config_request.GetModelMonitorConfigRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.get_model_monitor_config_response.GetModelMonitorConfigResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.get_model_monitor_config
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.get_model_monitor_config.get_model_monitor_config(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetModelMonitorConfig")
+        )
+        input_: capo_sagemaker.types.get_model_monitor_config_request.GetModelMonitorConfigRequest = {}
+        if model_monitor_config_name_or_arn is not None:
+            input_["model_monitor_config_name_or_arn"] = (
+                model_monitor_config_name_or_arn
+            )
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_model_monitor_execution(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name_or_arn: Optional[
+            "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
+        ] = None,
+        scheduled_at: Optional["capo_sagemaker.types.timestamp.Timestamp"] = None,
+    ) -> "capo_sagemaker.types.get_model_monitor_execution_response.GetModelMonitorExecutionResponse":
+        """<p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+            scheduled_at: <p>The date and time that the execution was scheduled to run.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.get_model_monitor_execution_request.GetModelMonitorExecutionRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.get_model_monitor_execution_response.GetModelMonitorExecutionResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.get_model_monitor_execution
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.get_model_monitor_execution.get_model_monitor_execution(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetModelMonitorExecution")
+        )
+        input_: capo_sagemaker.types.get_model_monitor_execution_request.GetModelMonitorExecutionRequest = {}
+        if model_monitor_config_name_or_arn is not None:
+            input_["model_monitor_config_name_or_arn"] = (
+                model_monitor_config_name_or_arn
+            )
+        if scheduled_at is not None:
+            input_["scheduled_at"] = scheduled_at
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -17681,6 +18843,130 @@ class SageMakerClient:
             if not _token:
                 break
 
+    def list_candidates(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        leaderboard_arn: Optional[
+            "capo_sagemaker.types.leaderboard_arn.LeaderboardArn"
+        ] = None,
+        filters: Optional[
+            "capo_sagemaker.types.leaderboard_candidate_filters.LeaderboardCandidateFilters"
+        ] = None,
+        sort_by: Optional[
+            "capo_sagemaker.types.leaderboard_sort_by.LeaderboardSortBy"
+        ] = None,
+        sort_metric: Optional[
+            "capo_sagemaker.types.leaderboard_sort_metric.LeaderboardSortMetric"
+        ] = None,
+        sort_order: Optional[
+            "capo_sagemaker.types.leaderboard_sort_order.LeaderboardSortOrder"
+        ] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.leaderboard_max_results.LeaderboardMaxResults"
+        ] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "capo_sagemaker.types.list_candidates_response.ListCandidatesResponse":
+        """<p>Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric.</p> <p>For each evaluation criterion, <code>ListCandidates</code> returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use <code>GetCandidate</code>.</p> <p>Changes that you make with <code>AddCandidate</code> or <code>DeleteCandidate</code> can take a short time to appear in <code>ListCandidates</code> results.</p>
+
+        Args:
+            leaderboard_arn: <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+            filters: <p>Filters that return only the candidates that match all of the filter values that you specify.</p>
+            sort_by: <p>The field to sort the candidates by. If you specify <code>METRIC</code>, you must also specify <code>SortMetric</code>. If you don't specify <code>SortBy</code>, the candidates are sorted by <code>CandidateId</code>.</p>
+            sort_metric: <p>The metric to sort the candidates by. Required when <code>SortBy</code> is <code>METRIC</code>. The response includes only the candidates whose most recent evaluation run reports this metric.</p>
+            sort_order: <p>The sort order. The default is <code>DESCENDING</code>.</p>
+            max_results: <p>The maximum number of candidates to return in the response. The default is 20.</p>
+            next_token: <p>If the result of the previous <code>ListCandidates</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of candidates, use the token in the next request. Use the same <code>Filters</code>, <code>SortBy</code>, <code>SortMetric</code>, and <code>SortOrder</code> as in the previous request. Otherwise, <code>ListCandidates</code> returns a <code>ValidationException</code> error.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_candidates_request.ListCandidatesRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_candidates_response.ListCandidatesResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_candidates
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_candidates.list_candidates(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCandidates")
+        )
+        input_: capo_sagemaker.types.list_candidates_request.ListCandidatesRequest = {}
+        if leaderboard_arn is not None:
+            input_["leaderboard_arn"] = leaderboard_arn
+        if filters is not None:
+            input_["filters"] = filters
+        if sort_by is not None:
+            input_["sort_by"] = sort_by
+        if sort_metric is not None:
+            input_["sort_metric"] = sort_metric
+        if sort_order is not None:
+            input_["sort_order"] = sort_order
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_candidates(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        leaderboard_arn: Optional[
+            "capo_sagemaker.types.leaderboard_arn.LeaderboardArn"
+        ] = None,
+        filters: Optional[
+            "capo_sagemaker.types.leaderboard_candidate_filters.LeaderboardCandidateFilters"
+        ] = None,
+        sort_by: Optional[
+            "capo_sagemaker.types.leaderboard_sort_by.LeaderboardSortBy"
+        ] = None,
+        sort_metric: Optional[
+            "capo_sagemaker.types.leaderboard_sort_metric.LeaderboardSortMetric"
+        ] = None,
+        sort_order: Optional[
+            "capo_sagemaker.types.leaderboard_sort_order.LeaderboardSortOrder"
+        ] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.leaderboard_max_results.LeaderboardMaxResults"
+        ] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_sagemaker.types.leaderboard_candidate_summary.LeaderboardCandidateSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_candidates(
+                config_overrides=config_overrides,
+                leaderboard_arn=leaderboard_arn,
+                filters=filters,
+                sort_by=sort_by,
+                sort_metric=sort_metric,
+                sort_order=sort_order,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_candidates_for_auto_ml_job(
         self,
         *,
@@ -17799,6 +19085,85 @@ class SageMakerClient:
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("candidates",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_capacity_reservations(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+        filters: Optional[
+            "capo_sagemaker.types.capacity_reservation_filters.CapacityReservationFilters"
+        ] = None,
+    ) -> "capo_sagemaker.types.list_capacity_reservations_response.ListCapacityReservationsResponse":
+        """<p>Lists the SageMaker Capacity Reservations in your account.</p> <p>An empty list is a valid response.</p>
+
+        Args:
+            max_results: <p>The maximum number of results to return in the response. If more results are available, the response includes a <code>NextToken</code> value.</p>
+            next_token: <p>If the previous response was truncated, the response includes a <code>NextToken</code> value. To retrieve the next set of results, use that token in your next request.</p>
+            filters: <p>A filter that returns only the reservations that match it. You can specify one filter. If you don't specify a filter, the response includes all reservations in your account.</p>
+
+        Raises:
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_capacity_reservations_request.ListCapacityReservationsRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_capacity_reservations_response.ListCapacityReservationsResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_capacity_reservations
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_capacity_reservations.list_capacity_reservations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCapacityReservations")
+        )
+        input_: capo_sagemaker.types.list_capacity_reservations_request.ListCapacityReservationsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if filters is not None:
+            input_["filters"] = filters
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_capacity_reservations(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+        filters: Optional[
+            "capo_sagemaker.types.capacity_reservation_filters.CapacityReservationFilters"
+        ] = None,
+    ) -> "Iterator[capo_sagemaker.types.capacity_reservation_summary.CapacityReservationSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_capacity_reservations(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                filters=filters,
+            )
+            _page = _resolve_path(_response, ("capacity_reservation_summaries",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -20490,6 +21855,93 @@ class SageMakerClient:
             if not _token:
                 break
 
+    def list_global_inference_gateways(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        filters: Optional[
+            "capo_sagemaker.types.global_inference_gateway_filters.GlobalInferenceGatewayFilters"
+        ] = None,
+        next_token: Optional[
+            "capo_sagemaker.types.global_inference_gateway_next_token.GlobalInferenceGatewayNextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.global_inference_gateway_max_results.GlobalInferenceGatewayMaxResults"
+        ] = None,
+    ) -> "capo_sagemaker.types.list_global_inference_gateways_response.ListGlobalInferenceGatewaysResponse":
+        """<p>Lists summaries of the global inference gateways in your account. You can filter the results by status.</p>
+
+        Args:
+            filters: The filters to apply to the results. You can filter by `Status`. Multiple filters are combined with a logical AND.
+            next_token: <p>If the result of the previous <code>ListGlobalInferenceGateways</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of global inference gateways, use the token in the next request.</p>
+            max_results: <p>The maximum number of global inference gateways to return in the response.</p>
+
+        Raises:
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_global_inference_gateways_request.ListGlobalInferenceGatewaysRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_global_inference_gateways_response.ListGlobalInferenceGatewaysResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_global_inference_gateways
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_global_inference_gateways.list_global_inference_gateways(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListGlobalInferenceGateways")
+        )
+        input_: capo_sagemaker.types.list_global_inference_gateways_request.ListGlobalInferenceGatewaysRequest = {}
+        if filters is not None:
+            input_["filters"] = filters
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_global_inference_gateways(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        filters: Optional[
+            "capo_sagemaker.types.global_inference_gateway_filters.GlobalInferenceGatewayFilters"
+        ] = None,
+        next_token: Optional[
+            "capo_sagemaker.types.global_inference_gateway_next_token.GlobalInferenceGatewayNextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.global_inference_gateway_max_results.GlobalInferenceGatewayMaxResults"
+        ] = None,
+    ) -> "Iterator[capo_sagemaker.types.global_inference_gateway_summary.GlobalInferenceGatewaySummary]":
+        _token = next_token
+        while True:
+            _response = self.list_global_inference_gateways(
+                config_overrides=config_overrides,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("global_inference_gateway_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_hub_contents(
         self,
         *,
@@ -21603,6 +23055,104 @@ class SageMakerClient:
             if not _token:
                 break
 
+    def list_inference_gateways(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+        filters: Optional[
+            "capo_sagemaker.types.global_inference_gateway_member_filters.GlobalInferenceGatewayMemberFilters"
+        ] = None,
+        next_token: Optional[
+            "capo_sagemaker.types.global_inference_gateway_next_token.GlobalInferenceGatewayNextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.global_inference_gateway_max_results.GlobalInferenceGatewayMaxResults"
+        ] = None,
+    ) -> "capo_sagemaker.types.list_inference_gateways_response.ListInferenceGatewaysResponse":
+        """Lists the in-cluster inference gateways in a global inference gateway, in the order that they were added. Each summary includes the status of the in-cluster inference gateway and, if the status is `FAILED`, the reason for the failure. `DescribeGlobalInferenceGateway` doesn't return the in-cluster inference gateways; use this operation to list them.
+
+        Args:
+            identifier: <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway.</p>
+            filters: The filters to apply to the results. You can filter by `Status` and `ClusterArn`. Multiple filters are combined with a logical AND.
+            next_token: <p>If the result of the previous <code>ListInferenceGateways</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of in-cluster inference gateways, use the token in the next request.</p>
+            max_results: <p>The maximum number of in-cluster inference gateways to return in the response.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_inference_gateways_request.ListInferenceGatewaysRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_inference_gateways_response.ListInferenceGatewaysResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_inference_gateways
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_inference_gateways.list_inference_gateways(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListInferenceGateways")
+        )
+        input_: capo_sagemaker.types.list_inference_gateways_request.ListInferenceGatewaysRequest = {}
+        if identifier is not None:
+            input_["identifier"] = identifier
+        if filters is not None:
+            input_["filters"] = filters
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_inference_gateways(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+        filters: Optional[
+            "capo_sagemaker.types.global_inference_gateway_member_filters.GlobalInferenceGatewayMemberFilters"
+        ] = None,
+        next_token: Optional[
+            "capo_sagemaker.types.global_inference_gateway_next_token.GlobalInferenceGatewayNextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.global_inference_gateway_max_results.GlobalInferenceGatewayMaxResults"
+        ] = None,
+    ) -> "Iterator[capo_sagemaker.types.global_inference_gateway_member_summary.GlobalInferenceGatewayMemberSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_inference_gateways(
+                config_overrides=config_overrides,
+                identifier=identifier,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("inference_gateway_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_inference_recommendations_jobs(
         self,
         *,
@@ -22415,6 +23965,79 @@ class SageMakerClient:
                 sort_order=sort_order,
             )
             _page = _resolve_path(_response, ("labeling_job_summary_list",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_leaderboards(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.leaderboard_max_results.LeaderboardMaxResults"
+        ] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "capo_sagemaker.types.list_leaderboards_response.ListLeaderboardsResponse":
+        """Lists the leaderboards in the caller's account and Region.
+
+        Args:
+            max_results: <p>The maximum number of leaderboards to return in the response. The default is 20.</p>
+            next_token: <p>If the result of the previous <code>ListLeaderboards</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of leaderboards, use the token in the next request.</p>
+
+        Raises:
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_leaderboards_request.ListLeaderboardsRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_leaderboards_response.ListLeaderboardsResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_leaderboards
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_leaderboards.list_leaderboards(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListLeaderboards")
+        )
+        input_: capo_sagemaker.types.list_leaderboards_request.ListLeaderboardsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_leaderboards(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        max_results: Optional[
+            "capo_sagemaker.types.leaderboard_max_results.LeaderboardMaxResults"
+        ] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_sagemaker.types.leaderboard_summary.LeaderboardSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_leaderboards(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -23489,6 +25112,198 @@ class SageMakerClient:
                 max_results=max_results,
             )
             _page = _resolve_path(_response, ("model_metadata_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_model_monitor_configs(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        target_type: Optional[
+            "capo_sagemaker.types.model_monitor_target_type.ModelMonitorTargetType"
+        ] = None,
+        target_name: Optional[
+            "capo_sagemaker.types.model_monitor_target_name.ModelMonitorTargetName"
+        ] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+    ) -> "capo_sagemaker.types.list_model_monitor_configs_response.ListModelMonitorConfigsResponse":
+        """<p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            target_type: <p>The type of the target whose model monitor configurations you want to list.</p>
+            target_name: <p>The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>
+            next_token: <p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>
+            max_results: <p>The maximum number of results to return in the response.</p>
+
+        Raises:
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_model_monitor_configs_request.ListModelMonitorConfigsRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_model_monitor_configs_response.ListModelMonitorConfigsResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_model_monitor_configs
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_model_monitor_configs.list_model_monitor_configs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListModelMonitorConfigs")
+        )
+        input_: capo_sagemaker.types.list_model_monitor_configs_request.ListModelMonitorConfigsRequest = {}
+        if target_type is not None:
+            input_["target_type"] = target_type
+        if target_name is not None:
+            input_["target_name"] = target_name
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_model_monitor_configs(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        target_type: Optional[
+            "capo_sagemaker.types.model_monitor_target_type.ModelMonitorTargetType"
+        ] = None,
+        target_name: Optional[
+            "capo_sagemaker.types.model_monitor_target_name.ModelMonitorTargetName"
+        ] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_sagemaker.types.model_monitor_config_summary.ModelMonitorConfigSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_model_monitor_configs(
+                config_overrides=config_overrides,
+                target_type=target_type,
+                target_name=target_name,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("model_monitor_config_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_model_monitor_executions(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name_or_arn: Optional[
+            "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
+        ] = None,
+        status_equals: Optional[
+            "capo_sagemaker.types.model_monitor_execution_status.ModelMonitorExecutionStatus"
+        ] = None,
+        scheduled_after: Optional["capo_sagemaker.types.timestamp.Timestamp"] = None,
+        scheduled_before: Optional["capo_sagemaker.types.timestamp.Timestamp"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+    ) -> "capo_sagemaker.types.list_model_monitor_executions_response.ListModelMonitorExecutionsResponse":
+        """<p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+            status_equals: <p>A filter that returns only executions with the specified status.</p>
+            scheduled_after: <p>A filter that returns only executions that were scheduled to run after the specified time.</p>
+            scheduled_before: <p>A filter that returns only executions that were scheduled to run before the specified time.</p>
+            next_token: <p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>
+            max_results: <p>The maximum number of results to return in the response.</p>
+
+        Raises:
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.list_model_monitor_executions_request.ListModelMonitorExecutionsRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.list_model_monitor_executions_response.ListModelMonitorExecutionsResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.list_model_monitor_executions
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.list_model_monitor_executions.list_model_monitor_executions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListModelMonitorExecutions")
+        )
+        input_: capo_sagemaker.types.list_model_monitor_executions_request.ListModelMonitorExecutionsRequest = {}
+        if model_monitor_config_name_or_arn is not None:
+            input_["model_monitor_config_name_or_arn"] = (
+                model_monitor_config_name_or_arn
+            )
+        if status_equals is not None:
+            input_["status_equals"] = status_equals
+        if scheduled_after is not None:
+            input_["scheduled_after"] = scheduled_after
+        if scheduled_before is not None:
+            input_["scheduled_before"] = scheduled_before
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_model_monitor_executions(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name_or_arn: Optional[
+            "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
+        ] = None,
+        status_equals: Optional[
+            "capo_sagemaker.types.model_monitor_execution_status.ModelMonitorExecutionStatus"
+        ] = None,
+        scheduled_after: Optional["capo_sagemaker.types.timestamp.Timestamp"] = None,
+        scheduled_before: Optional["capo_sagemaker.types.timestamp.Timestamp"] = None,
+        next_token: Optional["capo_sagemaker.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_sagemaker.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_sagemaker.types.model_monitor_execution_summary.ModelMonitorExecutionSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_model_monitor_executions(
+                config_overrides=config_overrides,
+                model_monitor_config_name_or_arn=model_monitor_config_name_or_arn,
+                status_equals=status_equals,
+                scheduled_after=scheduled_after,
+                scheduled_before=scheduled_before,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("model_monitor_execution_summaries",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -25456,7 +27271,7 @@ class SageMakerClient:
             sort_order: <p>The sort order for results.</p>
             next_token: <p>If the result of the previous <code>ListPipelines</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipelines, use the token in the next request.</p>
             max_results: <p>The maximum number of pipelines to return in the response.</p>
-            managed_by: <p>Filters the pipelines by who manages them. Specify <code>AWS</code> to return pipelines that Amazon Web Services manages, or <code>CUSTOMER</code> to return pipelines that you created. If you don't specify a value, the response includes both.</p>
+            managed_by: <p>Filters the pipelines by who manages them. Specify <code>AWS</code> to return pipelines that Amazon Web Services manages, or <code>CUSTOMER</code> to return pipelines that you created. If you don't specify a value, the response includes only pipelines that you created.</p>
 
         Raises:
             capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -25802,6 +27617,7 @@ class SageMakerClient:
         sort_order: Optional[
             "capo_sagemaker.types.project_sort_order.ProjectSortOrder"
         ] = None,
+        project_type: Optional["capo_sagemaker.types.project_type.ProjectType"] = None,
     ) -> "capo_sagemaker.types.list_projects_output.ListProjectsOutput":
         """<p>Gets a list of the projects in an Amazon Web Services account.</p>
 
@@ -25813,6 +27629,7 @@ class SageMakerClient:
             next_token: <p>If the result of the previous <code>ListProjects</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of projects, use the token in the next request.</p>
             sort_by: <p>The field by which to sort results. The default is <code>CreationTime</code>.</p>
             sort_order: <p>The sort order for results. The default is <code>Ascending</code>.</p>
+            project_type: <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
 
         Raises:
             capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -25850,6 +27667,8 @@ class SageMakerClient:
             input_["sort_by"] = sort_by
         if sort_order is not None:
             input_["sort_order"] = sort_order
+        if project_type is not None:
+            input_["project_type"] = project_type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -25878,6 +27697,7 @@ class SageMakerClient:
         sort_order: Optional[
             "capo_sagemaker.types.project_sort_order.ProjectSortOrder"
         ] = None,
+        project_type: Optional["capo_sagemaker.types.project_type.ProjectType"] = None,
     ) -> "Iterator[capo_sagemaker.types.project_summary.ProjectSummary]":
         _token = next_token
         while True:
@@ -25890,6 +27710,7 @@ class SageMakerClient:
                 next_token=_token,
                 sort_by=sort_by,
                 sort_order=sort_order,
+                project_type=project_type,
             )
             _page = _resolve_path(_response, ("project_summary_list",))
             for _item in _page or []:
@@ -27757,6 +29578,94 @@ class SageMakerClient:
             if not _token:
                 break
 
+    def move_cluster_nodes(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        source_cluster_arn: Optional[
+            "capo_sagemaker.types.cluster_arn.ClusterArn"
+        ] = None,
+        source_instance_group_name: Optional[
+            "capo_sagemaker.types.cluster_instance_group_name.ClusterInstanceGroupName"
+        ] = None,
+        target_cluster_arn: Optional[
+            "capo_sagemaker.types.cluster_arn.ClusterArn"
+        ] = None,
+        target_instance_group_name: Optional[
+            "capo_sagemaker.types.cluster_instance_group_name.ClusterInstanceGroupName"
+        ] = None,
+        instance_count: Optional[
+            "capo_sagemaker.types.move_cluster_nodes_instance_count.MoveClusterNodesInstanceCount"
+        ] = None,
+        node_ids: Optional[
+            "capo_sagemaker.types.move_cluster_node_ids.MoveClusterNodeIds"
+        ] = None,
+        node_logical_ids: Optional[
+            "capo_sagemaker.types.move_cluster_node_logical_ids.MoveClusterNodeLogicalIds"
+        ] = None,
+        client_token: Optional["capo_sagemaker.types.string.String"] = None,
+    ) -> "capo_sagemaker.types.move_cluster_nodes_response.MoveClusterNodesResponse":
+        """<p>Moves running nodes from one instance group to another instance group. The target instance group can be in the same HyperPod cluster or in a different HyperPod cluster in the same account and Region. The underlying instances aren't terminated.</p> <p>Each node keeps its instance ID, its <code>NodeLogicalId</code>, its network interfaces and IP addresses, and its capacity. The node then joins the target instance group with the target's configuration and lifecycle scripts.</p> <important> <p>The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and secondary EBS volume, which deletes any data stored on them. Back up any data that you need before you move the node.</p> </important> <p>Specify the nodes to move with exactly one of <code>NodeIds</code>, <code>NodeLogicalIds</code>, or <code>InstanceCount</code>. The operation is asynchronous and returns after it accepts the nodes for the move. While a node moves, its status is <code>DetachInProgress</code> and then <code>AttachInProgress</code>. The node appears in the source cluster while it detaches. After HyperPod hands the node off to the target instance group, the node appears in the target cluster. To track the node, call <code>DescribeClusterNode</code> or <code>ListClusterNodes</code> on the source or target cluster.</p> <note> <p>Both clusters must be <code>InService</code>, use Amazon EKS orchestration, and use <code>Continuous</code> as the <code>NodeProvisioningMode</code>.</p> <p>The source and target instance groups must also use compatible configurations.</p> </note>
+
+        Args:
+            source_cluster_arn: <p>The Amazon Resource Name (ARN) of the HyperPod cluster that the nodes are moved from.</p>
+            source_instance_group_name: <p>The name of the instance group in the source cluster that the nodes are moved from.</p>
+            target_cluster_arn: <p>The Amazon Resource Name (ARN) of the HyperPod cluster that the nodes are moved to. The target cluster must be in the same account and Region as the source cluster, and can be the same cluster as the source.</p>
+            target_instance_group_name: <p>The name of the instance group in the target cluster that the nodes are moved to. If the target cluster is the same as the source cluster, the target instance group must be different from the source instance group.</p>
+            instance_count: <p>The number of nodes to move, from 1 to 50. HyperPod selects the nodes from the source instance group. If fewer than this number of nodes are eligible to move, the request fails and no nodes are moved. Specify exactly one of <code>NodeIds</code>, <code>NodeLogicalIds</code>, or <code>InstanceCount</code>.</p>
+            node_ids: <p>A list of instance IDs of the nodes to move. You can specify up to 50 instance IDs. Each node is evaluated separately, so some nodes can be moved while others fail. The request fails if moving the eligible nodes would reduce the source instance group below its minimum instance count. Specify exactly one of <code>NodeIds</code>, <code>NodeLogicalIds</code>, or <code>InstanceCount</code>.</p>
+            node_logical_ids: <p>A list of <code>NodeLogicalIds</code> of the nodes to move. You can specify up to 50 <code>NodeLogicalIds</code>. Each node is evaluated separately, so some nodes can be moved while others fail. The request fails if moving the eligible nodes would reduce the source instance group below its minimum instance count. Specify exactly one of <code>NodeIds</code>, <code>NodeLogicalIds</code>, or <code>InstanceCount</code>.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry the request with the same client token and the same parameters within 8 hours, the service returns the original response. It doesn't start a new move. If you reuse a client token with different parameters, the request fails.</p>
+
+        Raises:
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.move_cluster_nodes_request.MoveClusterNodesRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.move_cluster_nodes_response.MoveClusterNodesResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.move_cluster_nodes
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.move_cluster_nodes.move_cluster_nodes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("MoveClusterNodes")
+        )
+        input_: capo_sagemaker.types.move_cluster_nodes_request.MoveClusterNodesRequest = {}
+        if source_cluster_arn is not None:
+            input_["source_cluster_arn"] = source_cluster_arn
+        if source_instance_group_name is not None:
+            input_["source_instance_group_name"] = source_instance_group_name
+        if target_cluster_arn is not None:
+            input_["target_cluster_arn"] = target_cluster_arn
+        if target_instance_group_name is not None:
+            input_["target_instance_group_name"] = target_instance_group_name
+        if instance_count is not None:
+            input_["instance_count"] = instance_count
+        if node_ids is not None:
+            input_["node_ids"] = node_ids
+        if node_logical_ids is not None:
+            input_["node_logical_ids"] = node_logical_ids
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def put_endpoint_policy(
         self,
         *,
@@ -27872,6 +29781,7 @@ class SageMakerClient:
         ] = None,
         direction: Optional["capo_sagemaker.types.direction.Direction"] = None,
         include_edges: Optional["capo_sagemaker.types.boolean.Boolean"] = None,
+        include_source: Optional["capo_sagemaker.types.boolean.Boolean"] = None,
         filters: Optional["capo_sagemaker.types.query_filters.QueryFilters"] = None,
         max_depth: Optional[
             "capo_sagemaker.types.query_lineage_max_depth.QueryLineageMaxDepth"
@@ -27887,6 +29797,7 @@ class SageMakerClient:
             start_arns: <p>A list of resource Amazon Resource Name (ARN) that represent the starting point for your lineage query.</p>
             direction: <p>Associations between lineage entities have a direction. This parameter determines the direction from the StartArn(s) that the query traverses.</p>
             include_edges: <p> Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>
+            include_source: <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
             filters: <p>A set of filtering parameters that allow you to specify which entities should be returned.</p> <ul> <li> <p>Properties - Key-value pairs to match on the lineage entities' properties.</p> </li> <li> <p>LineageTypes - A set of lineage entity types to match on. For example: <code>TrialComponent</code>, <code>Artifact</code>, or <code>Context</code>.</p> </li> <li> <p>CreatedBefore - Filter entities created before this date.</p> </li> <li> <p>ModifiedBefore - Filter entities modified before this date.</p> </li> <li> <p>ModifiedAfter - Filter entities modified after this date.</p> </li> </ul>
             max_depth: <p>The maximum depth in lineage relationships from the <code>StartArns</code> that are traversed. Depth is a measure of the number of <code>Associations</code> from the <code>StartArn</code> entity to the matched results.</p>
             max_results: <p>Limits the number of vertices in the results. Use the <code>NextToken</code> in a response to to retrieve the next page of results.</p>
@@ -27921,6 +29832,8 @@ class SageMakerClient:
             input_["direction"] = direction
         if include_edges is not None:
             input_["include_edges"] = include_edges
+        if include_source is not None:
+            input_["include_source"] = include_source
         if filters is not None:
             input_["filters"] = filters
         if max_depth is not None:
@@ -27947,6 +29860,7 @@ class SageMakerClient:
         ] = None,
         direction: Optional["capo_sagemaker.types.direction.Direction"] = None,
         include_edges: Optional["capo_sagemaker.types.boolean.Boolean"] = None,
+        include_source: Optional["capo_sagemaker.types.boolean.Boolean"] = None,
         filters: Optional["capo_sagemaker.types.query_filters.QueryFilters"] = None,
         max_depth: Optional[
             "capo_sagemaker.types.query_lineage_max_depth.QueryLineageMaxDepth"
@@ -27963,6 +29877,7 @@ class SageMakerClient:
                 start_arns=start_arns,
                 direction=direction,
                 include_edges=include_edges,
+                include_source=include_source,
                 filters=filters,
                 max_depth=max_depth,
                 max_results=max_results,
@@ -28017,6 +29932,72 @@ class SageMakerClient:
             input_["devices"] = devices
         if tags is not None:
             input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def remove_inference_gateway(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+        cluster_arn: Optional[
+            "capo_sagemaker.types.global_inference_gateway_cluster_arn.GlobalInferenceGatewayClusterArn"
+        ] = None,
+        namespace: Optional[
+            "capo_sagemaker.types.global_inference_gateway_kubernetes_namespace.GlobalInferenceGatewayKubernetesNamespace"
+        ] = None,
+        name: Optional[
+            "capo_sagemaker.types.global_inference_gateway_kubernetes_resource_name.GlobalInferenceGatewayKubernetesResourceName"
+        ] = None,
+    ) -> "capo_sagemaker.types.remove_inference_gateway_response.RemoveInferenceGatewayResponse":
+        """Removes an in-cluster inference gateway from a global inference gateway. This operation is asynchronous: the in-cluster inference gateway moves to the `REMOVING` status, and then no longer appears in `ListInferenceGateways`. If the in-cluster inference gateway isn't in the global inference gateway, the operation succeeds and returns no status. The operation returns `ResourceNotFound` only if the global inference gateway doesn't exist. The operation fails with `ConflictException` while another operation is in progress on the global inference gateway. It fails with `ValidationException` if the in-cluster inference gateway is the last one, because a global inference gateway must have at least one.
+
+        Args:
+            identifier: <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway.</p>
+            namespace: <p>The Kubernetes namespace of the in-cluster inference gateway.</p>
+            name: <p>The name of the <code>InferenceGatewayConfig</code> resource that defines the in-cluster inference gateway.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.remove_inference_gateway_request.RemoveInferenceGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.remove_inference_gateway_response.RemoveInferenceGatewayResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.remove_inference_gateway
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.remove_inference_gateway.remove_inference_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RemoveInferenceGateway")
+        )
+        input_: capo_sagemaker.types.remove_inference_gateway_request.RemoveInferenceGatewayRequest = {}
+        if identifier is not None:
+            input_["identifier"] = identifier
+        if cluster_arn is not None:
+            input_["cluster_arn"] = cluster_arn
+        if namespace is not None:
+            input_["namespace"] = namespace
+        if name is not None:
+            input_["name"] = name
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -31118,6 +33099,60 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def update_global_inference_gateway(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        identifier: Optional[
+            "capo_sagemaker.types.global_inference_gateway_identifier.GlobalInferenceGatewayIdentifier"
+        ] = None,
+        routing: Optional[
+            "capo_sagemaker.types.global_inference_gateway_routing.GlobalInferenceGatewayRouting"
+        ] = None,
+    ) -> "capo_sagemaker.types.update_global_inference_gateway_response.UpdateGlobalInferenceGatewayResponse":
+        """Updates the routing configuration of a global inference gateway. To add or remove in-cluster inference gateways, use `AddInferenceGateway` and `RemoveInferenceGateway`. This operation is asynchronous: the global inference gateway moves to the `UPDATING` status. The operation fails with `ConflictException` while another operation is in progress on the global inference gateway.
+
+        Args:
+            identifier: <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway to update.</p>
+            routing: <p>The new routing configuration of the global inference gateway.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.update_global_inference_gateway_request.UpdateGlobalInferenceGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.update_global_inference_gateway_response.UpdateGlobalInferenceGatewayResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.update_global_inference_gateway
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.update_global_inference_gateway.update_global_inference_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateGlobalInferenceGateway")
+        )
+        input_: capo_sagemaker.types.update_global_inference_gateway_request.UpdateGlobalInferenceGatewayRequest = {}
+        if identifier is not None:
+            input_["identifier"] = identifier
+        if routing is not None:
+            input_["routing"] = routing
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def update_hub(
         self,
         *,
@@ -31789,6 +33824,9 @@ class SageMakerClient:
         account_default_status: Optional[
             "capo_sagemaker.types.account_default_status.AccountDefaultStatus"
         ] = None,
+        access_control_configuration: Optional[
+            "capo_sagemaker.types.access_control_configuration.AccessControlConfiguration"
+        ] = None,
     ) -> "capo_sagemaker.types.update_mlflow_app_response.UpdateMlflowAppResponse":
         """<p>Updates an MLflow App.</p>
 
@@ -31800,6 +33838,7 @@ class SageMakerClient:
             weekly_maintenance_window_start: <p>The new weekly maintenance window start day and time to update. The maintenance window day and time should be in Coordinated Universal Time (UTC) 24-hour standard time. For example: TUE:03:30.</p>
             default_domain_id_list: <p>List of SageMaker Domain IDs for which this MLflow App is the default.</p>
             account_default_status: <p>Indicates whether this this MLflow App is the default for the account.</p>
+            access_control_configuration: <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
 
         Raises:
             capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
@@ -31839,6 +33878,8 @@ class SageMakerClient:
             input_["default_domain_id_list"] = default_domain_id_list
         if account_default_status is not None:
             input_["account_default_status"] = account_default_status
+        if access_control_configuration is not None:
+            input_["access_control_configuration"] = access_control_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -31993,6 +34034,83 @@ class SageMakerClient:
             input_["content"] = content
         if model_card_status is not None:
             input_["model_card_status"] = model_card_status
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_model_monitor_config(
+        self,
+        *,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        model_monitor_config_name_or_arn: Optional[
+            "capo_sagemaker.types.model_monitor_config_name_or_arn.ModelMonitorConfigNameOrArn"
+        ] = None,
+        evaluation_config: Optional[
+            "capo_sagemaker.types.evaluation_config.EvaluationConfig"
+        ] = None,
+        schedule_config: Optional[
+            "capo_sagemaker.types.model_monitor_schedule_config.ModelMonitorScheduleConfig"
+        ] = None,
+        role_arn: Optional["capo_sagemaker.types.role_arn.RoleArn"] = None,
+        enabled: Optional["capo_sagemaker.types.boolean.Boolean"] = None,
+        client_token: Optional[
+            "capo_sagemaker.types.model_monitor_client_token.ModelMonitorClientToken"
+        ] = None,
+    ) -> "capo_sagemaker.types.update_model_monitor_config_response.UpdateModelMonitorConfigResponse":
+        """<p>Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a <code>ConflictException</code>.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+
+        Args:
+            model_monitor_config_name_or_arn: <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+            evaluation_config: <p>The evaluation monitoring settings. The settings that you specify replace the current evaluation settings. If you omit this parameter, the current value doesn't change.</p>
+            schedule_config: <p>The schedule on which the model monitor configuration runs. If you omit this parameter, the current value doesn't change.</p>
+            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses. If you omit this parameter, the current value doesn't change.</p>
+            enabled: <p>Specifies whether the model monitor configuration is enabled. Use this parameter to pause or resume the configuration.</p> <ul> <li> <p> <code>true</code> - Resume the configuration. The status becomes <code>Active</code>, and the configuration runs on its schedule.</p> </li> <li> <p> <code>false</code> - Pause the configuration. The status becomes <code>Inactive</code>. The configuration keeps its schedule but doesn't run.</p> </li> </ul> <p>If you omit this parameter, the configuration stays enabled or disabled as it is. You can enable or disable a configuration only when its status is <code>Active</code> or <code>Inactive</code>. Otherwise, you get a <code>ConflictException</code>.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_sagemaker.types.update_model_monitor_config_request.UpdateModelMonitorConfigRequest]",
+        ) -> OperationResponse[
+            "capo_sagemaker.types.update_model_monitor_config_response.UpdateModelMonitorConfigResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.update_model_monitor_config
+
+            output, http_response = (
+                capo_sagemaker._operations.sage_maker.update_model_monitor_config.update_model_monitor_config(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateModelMonitorConfig")
+        )
+        input_: capo_sagemaker.types.update_model_monitor_config_request.UpdateModelMonitorConfigRequest = {}
+        if model_monitor_config_name_or_arn is not None:
+            input_["model_monitor_config_name_or_arn"] = (
+                model_monitor_config_name_or_arn
+            )
+        if evaluation_config is not None:
+            input_["evaluation_config"] = evaluation_config
+        if schedule_config is not None:
+            input_["schedule_config"] = schedule_config
+        if role_arn is not None:
+            input_["role_arn"] = role_arn
+        if enabled is not None:
+            input_["enabled"] = enabled
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

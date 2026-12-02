@@ -23,8 +23,8 @@ class ListExecutorsResponse(TypedDict, closed=True):
     """<p>Contains summary information about the executor.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListExecutorsResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListExecutorsResponse) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     if "next_token" in value:
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: ListExecutorsResponse) -> dict:
         import capo_athena.types.executors_summary_list
 
         out["ExecutorsSummary"] = (
-            capo_athena.types.executors_summary_list.serialize_aws_json_1_1(
+            capo_athena.types.executors_summary_list.serialize_json(
                 value["executors_summary"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListExecutorsResponse:
+def deserialize_json(data: dict) -> ListExecutorsResponse:
     out: ListExecutorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListExecutorsResponse:
         import capo_athena.types.executors_summary_list
 
         out["executors_summary"] = (
-            capo_athena.types.executors_summary_list.deserialize_aws_json_1_1(
+            capo_athena.types.executors_summary_list.deserialize_json(
                 data["ExecutorsSummary"]
             )
         )

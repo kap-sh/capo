@@ -20,25 +20,25 @@ class ListEngagementFromOpportunityTaskSummary(TypedDict, closed=True):
     task_id: NotRequired[
         "capo_partnercentral_selling.types.task_identifier.TaskIdentifier"
     ]
-    """<p> A unique identifier for a specific task. </p>"""
+    """<p>A unique identifier for a specific task.</p>"""
     task_arn: NotRequired["capo_partnercentral_selling.types.task_arn.TaskArn"]
-    """<p> The Amazon Resource Name (ARN) uniquely identifying this task within AWS. This ARN can be used for referencing the task in other AWS services or APIs. </p>"""
+    """<p>The Amazon Resource Name (ARN) uniquely identifying this task within AWS. This ARN can be used for referencing the task in other AWS services or APIs. </p>"""
     start_time: NotRequired["capo_partnercentral_selling.types.date_time.DateTime"]
-    """<p> The timestamp indicating when the task was initiated, in RFC 3339 5.6 date-time format. </p>"""
+    """<p>The timestamp indicating when the task was initiated, in RFC 3339 5.6 date-time format.</p>"""
     task_status: NotRequired["capo_partnercentral_selling.types.task_status.TaskStatus"]
     """<p> The current status of the task. </p>"""
     message: NotRequired["str"]
     """<p> A detailed message providing additional information about the task, especially useful in case of failures. This field may contain error details or other relevant information about the task's execution </p>"""
     reason_code: NotRequired["capo_partnercentral_selling.types.reason_code.ReasonCode"]
-    """<p> A code indicating the specific reason for a task failure. This field is populated when the task status is FAILED and provides a categorized reason for the failure. </p>"""
+    """<p>A code indicating the specific reason for a task failure. This field is populated when the task status is FAILED and provides a categorized reason for the failure. </p>"""
     opportunity_id: NotRequired[
         "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier"
     ]
-    """<p> The unique identifier of the original Opportunity from which the Engagement is being created. This field helps track the source of the Engagement creation task. </p>"""
+    """<p>The unique identifier of the original Opportunity from which the Engagement is being created. This field helps track the source of the Engagement creation task. </p>"""
     resource_snapshot_job_id: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier"
     ]
-    """<p> The identifier of the resource snapshot job associated with this task, if a snapshot was created as part of the Engagement creation process. </p>"""
+    """<p>The identifier of the resource snapshot job associated with this task, if a snapshot was created as part of the Engagement creation process. </p>"""
     engagement_id: NotRequired[
         "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier"
     ]

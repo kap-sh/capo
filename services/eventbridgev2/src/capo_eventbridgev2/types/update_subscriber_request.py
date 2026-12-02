@@ -20,29 +20,39 @@ if TYPE_CHECKING:
 
 class UpdateSubscriberRequest(TypedDict, closed=True):
     subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>"""
     description: NotRequired["capo_eventbridgev2.types.description.Description"]
+    """<p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>"""
     state: NotRequired["capo_eventbridgev2.types.subscriber_state.SubscriberState"]
+    """<p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>"""
     resume_position: NotRequired[
         "capo_eventbridgev2.types.resume_position.ResumePosition"
     ]
+    """<p>Position from which delivery resumes when a subscriber is unpaused. Honored only on an UpdateSubscriber call that transitions State from STOPPED to RUNNING (unpause); ignored on any other call and not accepted on Create. Defaults to LAST_PROCESSED when omitted.</p>"""
     invoke_configuration: NotRequired[
         "capo_eventbridgev2.types.update_invoke_configuration.UpdateInvokeConfiguration"
     ]
+    """<p>Update-able configuration for how the subscriber invokes its target.</p>"""
     filter_configuration: NotRequired[
         "capo_eventbridgev2.types.filter_configuration.FilterConfiguration"
     ]
+    """<p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:{}</code> clears the existing filter. Any non-empty shape (including <code>{Language:X}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>"""
     batch_configuration: NotRequired[
         "capo_eventbridgev2.types.batch_configuration.BatchConfiguration"
     ]
+    """<p>Batching configuration for a subscriber.</p>"""
     transformer: NotRequired["capo_eventbridgev2.types.transformer.Transformer"]
-    """Not applicable to universal (aws-sdk) targets, whose input transformation is UniversalTargetParameters.Input; a Transformer on such a target is rejected."""
+    """<p>Transformer configuration for a subscriber.</p>"""
     retry_policy: NotRequired["capo_eventbridgev2.types.retry_policy.RetryPolicy"]
+    """<p>Retry policy for a subscriber.</p>"""
     on_failure_configuration: NotRequired[
         "capo_eventbridgev2.types.on_failure_configuration.OnFailureConfiguration"
     ]
+    """<p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>"""
     log_configuration: NotRequired[
         "capo_eventbridgev2.types.log_configuration.LogConfiguration"
     ]
+    """<p>Log configuration for a subscriber.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

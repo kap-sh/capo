@@ -17,7 +17,7 @@ class BatchCreateWorkloadEstimateUsageResponse(TypedDict, closed=True):
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_create_workload_estimate_usage_errors.BatchCreateWorkloadEstimateUsageErrors"
     ]
-    """<p> Returns the list of errors reason and the usage item keys that cannot be created in the Workload estimate. </p>"""
+    """<p> Returns the list of errors reason and the usage item keys that can't be created in the Workload estimate. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

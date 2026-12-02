@@ -15,10 +15,10 @@ DataCatalogStatus: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataCatalogStatus) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: DataCatalogStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DataCatalogStatus:
+def deserialize_json(data: str) -> DataCatalogStatus:
     return cast(DataCatalogStatus, data)

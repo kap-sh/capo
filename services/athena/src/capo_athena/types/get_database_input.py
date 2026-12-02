@@ -19,26 +19,12 @@ class GetDatabaseInput(TypedDict, closed=True):
     """<p>The name of the workgroup for which the metadata is being fetched. Required if requesting an IAM Identity Center enabled Glue Data Catalog.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDatabaseInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetDatabaseInput) -> dict:
     out: dict = {}
-    out["CatalogName"] = value["catalog_name"]
-    out["DatabaseName"] = value["database_name"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetDatabaseInput:
+def deserialize_json(data: dict) -> GetDatabaseInput:
     out: GetDatabaseInput = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogName") is not None:
-        out["catalog_name"] = data["CatalogName"]
-    else:
-        out["catalog_name"] = ""
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
     return out

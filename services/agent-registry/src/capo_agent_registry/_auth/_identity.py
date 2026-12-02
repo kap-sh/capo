@@ -14,3 +14,7 @@ class Credentials(Identity):
     access_key: str
     secret_key: str
     session_token: NotRequired[str | None]
+
+
+class BearerToken(Identity):
+    token: str

@@ -18,6 +18,7 @@ import capo_redshift_serverless.errors.validation_exception
 import capo_redshift_serverless.types.create_namespace_request
 import capo_redshift_serverless.types.create_namespace_response
 import capo_redshift_serverless.types.iam_role_arn_list
+import capo_redshift_serverless.types.identity_configuration
 import capo_redshift_serverless.types.log_export_list
 import capo_redshift_serverless.types.namespace
 import capo_redshift_serverless.types.tag_list

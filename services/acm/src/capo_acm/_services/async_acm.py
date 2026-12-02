@@ -35,6 +35,9 @@ from capo_acm._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_acm.types.account_scope
+    import capo_acm.types.acm_certificate_options
+    import capo_acm.types.acm_revocation_reason
     import capo_acm.types.acme_account_summary
     import capo_acm.types.acme_authorization_behavior
     import capo_acm.types.acme_contact
@@ -55,8 +58,11 @@ if TYPE_CHECKING:
     import capo_acm.types.certificate_managed_by
     import capo_acm.types.certificate_options
     import capo_acm.types.certificate_search_result
+    import capo_acm.types.certificate_serial_number
     import capo_acm.types.certificate_statuses
     import capo_acm.types.certificate_summary
+    import capo_acm.types.certificate_usage
+    import capo_acm.types.content_hash_identifier
     import capo_acm.types.create_acme_domain_validation_request
     import capo_acm.types.create_acme_domain_validation_response
     import capo_acm.types.create_acme_endpoint_request
@@ -67,6 +73,10 @@ if TYPE_CHECKING:
     import capo_acm.types.delete_acme_endpoint_request
     import capo_acm.types.delete_acme_external_account_binding_request
     import capo_acm.types.delete_certificate_request
+    import capo_acm.types.delete_member_certificate_authority_input
+    import capo_acm.types.delete_member_certificate_authority_output
+    import capo_acm.types.delete_member_certificate_input
+    import capo_acm.types.delete_member_certificate_output
     import capo_acm.types.describe_acme_account_request
     import capo_acm.types.describe_acme_account_response
     import capo_acm.types.describe_acme_domain_validation_request
@@ -87,15 +97,31 @@ if TYPE_CHECKING:
     import capo_acm.types.export_certificate_request
     import capo_acm.types.export_certificate_response
     import capo_acm.types.filters
+    import capo_acm.types.finding_severity
     import capo_acm.types.get_account_configuration_response
     import capo_acm.types.get_acme_external_account_binding_credentials_request
     import capo_acm.types.get_acme_external_account_binding_credentials_response
     import capo_acm.types.get_certificate_request
     import capo_acm.types.get_certificate_response
+    import capo_acm.types.get_inventory_configuration_input
+    import capo_acm.types.get_inventory_configuration_output
+    import capo_acm.types.get_inventory_insights_input
+    import capo_acm.types.get_inventory_insights_output
     import capo_acm.types.idempotency_token
     import capo_acm.types.import_certificate_request
     import capo_acm.types.import_certificate_response
+    import capo_acm.types.inventory_aggregate_request_list
+    import capo_acm.types.inventory_certificate
+    import capo_acm.types.inventory_expiry_notification
+    import capo_acm.types.inventory_filter_statement
+    import capo_acm.types.inventory_finding
+    import capo_acm.types.inventory_related_resource
+    import capo_acm.types.inventory_sort_order
+    import capo_acm.types.inventory_status
+    import capo_acm.types.inventory_tier
+    import capo_acm.types.inventory_usage
     import capo_acm.types.key_algorithm
+    import capo_acm.types.lifecycle_management
     import capo_acm.types.list_acme_accounts_request
     import capo_acm.types.list_acme_accounts_response
     import capo_acm.types.list_acme_domain_validations_request
@@ -108,34 +134,61 @@ if TYPE_CHECKING:
     import capo_acm.types.list_certificate_domain_validations_response
     import capo_acm.types.list_certificates_request
     import capo_acm.types.list_certificates_response
+    import capo_acm.types.list_inventory_findings_input
+    import capo_acm.types.list_inventory_findings_output
+    import capo_acm.types.list_inventory_related_resources_input
+    import capo_acm.types.list_inventory_related_resources_output
+    import capo_acm.types.list_inventory_usages_input
+    import capo_acm.types.list_inventory_usages_output
     import capo_acm.types.list_tags_for_certificate_request
     import capo_acm.types.list_tags_for_certificate_response
     import capo_acm.types.list_tags_for_resource_request
     import capo_acm.types.list_tags_for_resource_response
     import capo_acm.types.max_items
+    import capo_acm.types.member_certificate_arn
+    import capo_acm.types.member_certificate_authority_arn
     import capo_acm.types.next_token
     import capo_acm.types.passphrase_blob
     import capo_acm.types.pca_arn
     import capo_acm.types.prevalidation_options
+    import capo_acm.types.private_ca_certificate_authority_status
+    import capo_acm.types.private_ca_revocation_configuration
+    import capo_acm.types.private_ca_revocation_reason
     import capo_acm.types.private_key_blob
     import capo_acm.types.put_account_configuration_request
+    import capo_acm.types.put_inventory_configuration_input
+    import capo_acm.types.put_inventory_configuration_output
+    import capo_acm.types.regional_scope
     import capo_acm.types.remove_tags_from_certificate_request
     import capo_acm.types.renew_certificate_request
+    import capo_acm.types.renew_member_certificate_input
+    import capo_acm.types.renew_member_certificate_output
     import capo_acm.types.request_certificate_request
     import capo_acm.types.request_certificate_response
     import capo_acm.types.resend_validation_email_request
+    import capo_acm.types.restore_member_certificate_authority_input
+    import capo_acm.types.restore_member_certificate_authority_output
     import capo_acm.types.revocation_reason
     import capo_acm.types.revoke_acme_account_request
     import capo_acm.types.revoke_acme_external_account_binding_request
     import capo_acm.types.revoke_certificate_request
     import capo_acm.types.revoke_certificate_response
+    import capo_acm.types.revoke_member_certificate_input
+    import capo_acm.types.revoke_member_certificate_output
+    import capo_acm.types.revoke_member_issued_certificate_input
+    import capo_acm.types.revoke_member_issued_certificate_output
     import capo_acm.types.role_arn
+    import capo_acm.types.root_hierarchy_type
+    import capo_acm.types.root_hierarchy_types
     import capo_acm.types.search_certificates_request
     import capo_acm.types.search_certificates_response
     import capo_acm.types.search_certificates_sort_by
     import capo_acm.types.search_certificates_sort_order
+    import capo_acm.types.search_inventory_input
+    import capo_acm.types.search_inventory_output
     import capo_acm.types.search_max_results
     import capo_acm.types.sort_by
+    import capo_acm.types.sort_field
     import capo_acm.types.sort_order
     import capo_acm.types.tag_key_list
     import capo_acm.types.tag_list
@@ -144,6 +197,10 @@ if TYPE_CHECKING:
     import capo_acm.types.update_acme_domain_validation_request
     import capo_acm.types.update_acme_endpoint_request
     import capo_acm.types.update_certificate_options_request
+    import capo_acm.types.update_member_certificate_authority_input
+    import capo_acm.types.update_member_certificate_authority_output
+    import capo_acm.types.update_member_certificate_options_input
+    import capo_acm.types.update_member_certificate_options_output
     import capo_acm.types.validation_method
 
 
@@ -175,7 +232,7 @@ class AsyncACMClient:
         credentials: AWS credentials for request signing.
         credentials_provider: Provider that resolves AWS credentials. Takes precedence over ``credentials``.
         anonymous: Send requests unsigned, without resolving credentials, even for operations that require authentication.
-        service_type: The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+        service_type: The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     """
 
     def __init__(
@@ -724,6 +781,134 @@ class AsyncACMClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_member_certificate(
+        self,
+        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> (
+        "capo_acm.types.delete_member_certificate_output.DeleteMemberCertificateOutput"
+    ):
+        """Deletes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies the rules of its DeleteCertificate operation, including when it cannot delete a certificate. For details, see DeleteCertificate in the AWS Certificate Manager API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see RenewMemberCertificate.
+
+        Args:
+            certificate_arn: The ARN of the certificate to delete.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete a certificate in a member account
+            No AWS resource in account 444455556666 uses the certificate any longer.
+
+            >>> await client.delete_member_certificate(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222')
+            Delete a certificate that is still in use
+            A load balancer in the member account still uses the certificate.
+
+            >>> await client.delete_member_certificate(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.delete_member_certificate_input.DeleteMemberCertificateInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.delete_member_certificate_output.DeleteMemberCertificateOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.delete_member_certificate
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.delete_member_certificate.async_delete_member_certificate(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteMemberCertificate")
+        )
+        input_: capo_acm.types.delete_member_certificate_input.DeleteMemberCertificateInput = {
+            "certificate_arn": certificate_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_member_certificate_authority(
+        self,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        permanent_deletion_time_in_days: Optional[int] = None,
+    ) -> "capo_acm.types.delete_member_certificate_authority_output.DeleteMemberCertificateAuthorityOutput":
+        """Deletes a private certificate authority (CA) in a member account of the caller's organization. AWS Private Certificate Authority (AWS Private CA) applies the rules of its DeleteCertificateAuthority operation, including which CA states can be deleted and how long a deleted CA can be restored. For details, see DeleteCertificateAuthority in the AWS Private CA API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+
+        Args:
+            certificate_authority_arn: The ARN of the certificate authority to delete.
+            permanent_deletion_time_in_days: How many days the deleted certificate authority can be restored, 7 to 30. If you omit it, AWS Private Certificate Authority (AWS Private CA) applies its default; see DeleteCertificateAuthority in the AWS Private CA API Reference.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete a certificate authority in a member account
+            The certificate authority is DISABLED and can be restored for 7 days.
+
+            >>> await client.delete_member_certificate_authority(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012', permanent_deletion_time_in_days=7)
+            Delete a certificate authority that is still active
+            AWS Private CA rejects the request because the certificate authority is ACTIVE.
+
+            >>> await client.delete_member_certificate_authority(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.delete_member_certificate_authority_input.DeleteMemberCertificateAuthorityInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.delete_member_certificate_authority_output.DeleteMemberCertificateAuthorityOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.delete_member_certificate_authority
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.delete_member_certificate_authority.async_delete_member_certificate_authority(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteMemberCertificateAuthority")
+        )
+        input_: capo_acm.types.delete_member_certificate_authority_input.DeleteMemberCertificateAuthorityInput = {
+            "certificate_authority_arn": certificate_authority_arn
+        }
+        if permanent_deletion_time_in_days is not None:
+            input_["permanent_deletion_time_in_days"] = permanent_deletion_time_in_days
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def describe_acme_account(
         self,
         acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
@@ -1196,6 +1381,136 @@ class AsyncACMClient:
         )
         input_: capo_acm.types.get_certificate_request.GetCertificateRequest = {
             "certificate_arn": certificate_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_inventory_configuration(
+        self, *, config_overrides: Optional[AsyncACMClientConfig] = None
+    ) -> "capo_acm.types.get_inventory_configuration_output.GetInventoryConfigurationOutput":
+        """Returns the organization's configuration for Certificate inventory for organizations. The certificate inventory is the set of certificates observed in the organization's accounts. The configuration says which Regions and accounts are collected, how long data is kept, and whether collection is on. It also shows how far setup has progressed, the organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), and whether Certificate actions for organizations are on. Certificate actions are the operations that act on certificates and certificate authorities in the organization's member accounts. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. Before the first PutInventoryConfiguration call, the operation returns ResourceNotFoundException.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get the inventory configuration
+            Collection is on for every Region and for every account except one. Data is kept for 180 days. Expiry notifications go weekly to an Amazon SNS topic, starting 30 days before a certificate expires. The latest notification was delivered.
+
+            >>> await client.get_inventory_configuration()
+            Get the configuration while the ACM plan is scheduled to end
+            The organization is on the Pro plan, and the plan is scheduled to end on December 1, 2026. The plan stays in effect until then. After that, the configuration has no InventoryTierConfiguration.
+
+            >>> await client.get_inventory_configuration()
+            Get the configuration while a new ACM plan is being applied
+            PutInventoryConfiguration requested the Pro plan a few seconds ago. The plan is PENDING until it takes effect, usually within seconds.
+
+            >>> await client.get_inventory_configuration()
+            Get the configuration before inventory is set up
+            The organization has never called PutInventoryConfiguration.
+
+            >>> await client.get_inventory_configuration()
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.get_inventory_configuration_input.GetInventoryConfigurationInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.get_inventory_configuration_output.GetInventoryConfigurationOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.get_inventory_configuration
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.get_inventory_configuration.async_get_inventory_configuration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetInventoryConfiguration")
+        )
+        input_: capo_acm.types.get_inventory_configuration_input.GetInventoryConfigurationInput = {}
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_inventory_insights(
+        self,
+        requested_aggregates: "capo_acm.types.inventory_aggregate_request_list.InventoryAggregateRequestList",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput":
+        """Returns certificate counts from Certificate inventory for organizations, broken down by the requested aggregates. The certificate inventory is the set of certificates observed in the organization's accounts. An aggregate groups the count by one property, such as Region or key algorithm. Every aggregate except EXPIRY_WINDOW is ranked: it lists groups largest first and omits empty groups. The counts are precomputed, so the response and each aggregate result carry their own UpdatedAt, which can be earlier than the request. For a count under any other filter, use SearchInventory, whose TotalCount is computed at query time. Each aggregate is computed on its own, so one aggregate can be FAILED while the others are COMPLETE. Before the first PutInventoryConfiguration call, and while ProvisioningStatus is ENABLING, the counts might not be computed yet. Until they are, CertificateCount is 0 and UpdatedAt is absent. Ranked aggregates are COMPLETE with an empty Groups list. EXPIRY_WINDOW is FAILED until the first daily EXPIRY_WINDOW computation has run. While Status is DISABLED, retained data is served until retention removes it. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. GetInventoryInsights does not return ResourceNotFoundException. Before the first PutInventoryConfiguration call, only the management account can call it; a delegated administrator receives AccessDeniedException. A repeated aggregate returns ValidationException. An entry that selects no aggregate, or more than one, also returns ValidationException.
+
+        Args:
+            requested_aggregates: The aggregates to return, 0 to 25 entries. CertificateCount is always returned and needs no entry, so an empty list returns CertificateCount with an empty Aggregates list. Each aggregate can appear at most once. A repeated aggregate, or an aggregate the service does not support, returns ValidationException.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Summarize certificate expiry, issuance type, and usage across the organization
+            The counts are precomputed, so UpdatedAt can be earlier than the request. EXPIRY_WINDOW is computed once a day, so it can be older than the other aggregates. EXPIRY_WINDOW returns all six groups, including the empty 0 to 7 day group. Its counts sum to CertificateCount. ISSUANCE_TYPE and IN_USE list only non-empty groups, largest first.
+
+            >>> await client.get_inventory_insights(requested_aggregates=[{'ExpiryWindow': {}}, {'IssuanceType': {}}, {'InUse': {}}])
+            Count certificates by their highest open finding severity
+            HIGHEST_FINDING_SEVERITY lists only non-empty groups, largest first, with ties ordered by Value. Twenty certificates have not had their findings evaluated yet. They are counted in NOT_EVALUATED, so the groups sum to CertificateCount.
+
+            >>> await client.get_inventory_insights(requested_aggregates=[{'HighestFindingSeverity': {}}])
+            Count certificates by highest open finding severity for each certificate type
+            GroupBy CERTIFICATE_TYPE adds CertificateTypeGroups, ordered alphabetically by CertificateType value. Each type's severity groups are ranked like Groups. Groups still counts all types together. Four certificates have not had their findings evaluated yet: one IMPORTED, one PRIVATE_TLS, and two PUBLIC_TLS certificates. They are counted in NOT_EVALUATED, both in Groups and in their type's groups, so each type's groups sum to its CertificateCount.
+
+            >>> await client.get_inventory_insights(requested_aggregates=[{'HighestFindingSeverity': {'GroupBy': 'CERTIFICATE_TYPE'}}])
+            Read insights before the first EXPIRY_WINDOW computation
+            The inventory was enabled just now, and no counts have been computed, so CertificateCount is 0 and UpdatedAt is absent. The first daily EXPIRY_WINDOW computation has not run, so EXPIRY_WINDOW is FAILED with no Groups and no UpdatedAt. REGION is COMPLETE with an empty Groups list, because no certificate has been counted yet.
+
+            >>> await client.get_inventory_insights(requested_aggregates=[{'ExpiryWindow': {}}, {'Region': {}}])
+            Request the same aggregate twice
+            The second entry repeats ISSUANCE_TYPE, so the request is rejected and names the repeated entry.
+
+            >>> await client.get_inventory_insights(requested_aggregates=[{'IssuanceType': {}}, {'IssuanceType': {}}])
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.get_inventory_insights_input.GetInventoryInsightsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.get_inventory_insights_output.GetInventoryInsightsOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.get_inventory_insights
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.get_inventory_insights.async_get_inventory_insights(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetInventoryInsights")
+        )
+        input_: capo_acm.types.get_inventory_insights_input.GetInventoryInsightsInput = {
+            "requested_aggregates": requested_aggregates
         }
 
         response = await aexecute_pipeline(
@@ -1700,17 +2015,21 @@ class AsyncACMClient:
         certificate_key_pair_origins: Optional[
             "capo_acm.types.certificate_key_pair_origins.CertificateKeyPairOrigins"
         ] = None,
+        root_hierarchy_types: Optional[
+            "capo_acm.types.root_hierarchy_types.RootHierarchyTypes"
+        ] = None,
         includes: Optional["capo_acm.types.filters.Filters"] = None,
         next_token: Optional["capo_acm.types.next_token.NextToken"] = None,
         max_items: Optional["capo_acm.types.max_items.MaxItems"] = None,
         sort_by: Optional["capo_acm.types.sort_by.SortBy"] = None,
         sort_order: Optional["capo_acm.types.sort_order.SortOrder"] = None,
     ) -> "capo_acm.types.list_certificates_response.ListCertificatesResponse":
-        """<p>Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only <code>RSA_2048</code> certificates. For more information, see <a>Filters</a>.</p> <note> <p>By default, this action does not return certificates with a <code>CertificateKeyPairOrigin</code> of <code>ACME</code>. To include ACME certificates, specify <code>ACME</code> in the <code>CertificateKeyPairOrigins</code> filter.</p> </note>
+        """<p>Retrieves a list of certificate ARNs and domain names. You can request that only certificates that match a specific status be listed. You can also filter by specific attributes of the certificate. Default filtering returns only <code>RSA_2048</code> certificates. For more information, see <a>Filters</a>.</p> <note> <p>By default, this action does not return certificates with a <code>CertificateKeyPairOrigin</code> of <code>ACME</code>. To include ACME certificates, specify <code>ACME</code> in the <code>CertificateKeyPairOrigins</code> filter.</p> </note> <note> <p>By default, this action does not return certificates with a <code>RootHierarchyType</code> of <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code>. To list only Amazon N2 certificates, specify one or both of these values in the <code>RootHierarchyTypes</code> filter.</p> </note>
 
         Args:
             certificate_statuses: <p>Filter the certificate list by status value.</p>
             certificate_key_pair_origins: <p>Filter the certificate list by certificate key pair origin. Specify one or more <code>CertificateKeyPairOrigin</code> values. Default filtering returns only certificates with key pair origin of <code>AWS_MANAGED</code> and <code>CUSTOMER_PROVIDED</code>.</p>
+            root_hierarchy_types: <p>Filter the certificate list by root hierarchy type. Specify one or more <code>RootHierarchyType</code> values. By default, this action does not return certificates with a <code>RootHierarchyType</code> of <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code>. To list only Amazon N2 certificates, specify one or both of these values in the <code>RootHierarchyTypes</code> filter.</p>
             includes: <p>Filter the certificate list. For more information, see the <a>Filters</a> structure.</p>
             next_token: <p>Use this parameter only when paginating results and only in a subsequent request after you receive a response with truncated results. Set it to the value of <code>NextToken</code> from the response you just received.</p>
             max_items: <p>Use this parameter when paginating results to specify the maximum number of items to return in the response. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>
@@ -1746,6 +2065,8 @@ class AsyncACMClient:
             input_["certificate_statuses"] = certificate_statuses
         if certificate_key_pair_origins is not None:
             input_["certificate_key_pair_origins"] = certificate_key_pair_origins
+        if root_hierarchy_types is not None:
+            input_["root_hierarchy_types"] = root_hierarchy_types
         if includes is not None:
             input_["includes"] = includes
         if next_token is not None:
@@ -1775,6 +2096,9 @@ class AsyncACMClient:
         certificate_key_pair_origins: Optional[
             "capo_acm.types.certificate_key_pair_origins.CertificateKeyPairOrigins"
         ] = None,
+        root_hierarchy_types: Optional[
+            "capo_acm.types.root_hierarchy_types.RootHierarchyTypes"
+        ] = None,
         includes: Optional["capo_acm.types.filters.Filters"] = None,
         next_token: Optional["capo_acm.types.next_token.NextToken"] = None,
         max_items: Optional["capo_acm.types.max_items.MaxItems"] = None,
@@ -1787,6 +2111,7 @@ class AsyncACMClient:
                 config_overrides=config_overrides,
                 certificate_statuses=certificate_statuses,
                 certificate_key_pair_origins=certificate_key_pair_origins,
+                root_hierarchy_types=root_hierarchy_types,
                 includes=includes,
                 next_token=_token,
                 max_items=max_items,
@@ -1794,6 +2119,293 @@ class AsyncACMClient:
                 sort_order=sort_order,
             )
             _page = _resolve_path(_response, ("certificate_summary_list",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_inventory_findings(
+        self,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        severity: Optional["capo_acm.types.finding_severity.FindingSeverity"] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_acm.types.list_inventory_findings_output.ListInventoryFindingsOutput":
+        """Lists the open findings for one certificate. Returns one page of findings and the total number of findings. A finding says that a certificate series has a problem you can fix, and how severe it is. A series is the set of certificates that one AWS Certificate Manager (ACM) certificate holds across renewals and reimports. A certificate's findings are the open findings of every series in which it is a current certificate. A rule that passes or does not apply produces no finding, so a certificate with no problems returns an empty list. Findings are sorted by severity, highest first, and then by RuleId in alphabetical order. Ties are broken in a fixed order that is unique to each finding, so paging returns every finding at least once. A finding can change while you page, for example when its severity rises. Then it is returned again, with its new values, at the top of a later page. Its FindingId does not change, so you can replace the copy you already have. To read the next page, repeat the request with the NextToken from the previous response. Keep the same CertificateIdentifier and Severity. A NextToken from a request with a different CertificateIdentifier or Severity returns ValidationException. Every response also reports the certificate's HighestFindingSeverity. It is NOT_EVALUATED until the certificate's findings have been evaluated. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. The operation returns ResourceNotFoundException in two cases, each with its own message: - The inventory is not configured: no PutInventoryConfiguration call has run. - The inventory has no certificate with the identifier. Do not match on the message to tell the cases apart. GetInventoryConfiguration says whether the inventory is configured. Before the first PutInventoryConfiguration call, only the management account can call it; a delegated administrator receives AccessDeniedException.
+
+        Args:
+            certificate_identifier: The identifier of the certificate whose findings to list, as SearchInventory returns it.
+            severity: Return only findings of this severity. Omit it to return findings of every severity.
+            max_results: The maximum number of findings to return, 1 to 100. Defaults to 25.
+            next_token: The NextToken from the previous response, to read the next page.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List the findings of a certificate
+            ACM has not renewed the exported certificate. The inventory cannot observe where an exported certificate is used.
+
+            >>> await client.list_inventory_findings(certificate_identifier='38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883')
+            List the findings of a healthy certificate
+            Every rule that applies to the certificate passes.
+
+            >>> await client.list_inventory_findings(certificate_identifier='5b2d8e1f4a7c0936d2e5f8b1a4c7d0e3f6a9b2c5d8e1f4a7b0c3d6e9f2a5b8c1')
+            List the findings of a certificate the inventory has not observed
+            No certificate in the organization's inventory has this identifier.
+
+            >>> await client.list_inventory_findings(certificate_identifier='9c1e4b7a2d5f8036e9b2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2a5d8')
+            Continue with a token from another severity
+            The NextToken came from a request for HIGH findings, and this request asks for CRITICAL findings.
+
+            >>> await client.list_inventory_findings(certificate_identifier='38fdac0e1a578bcf38ca654a0d2722da2dfe9bc6b77d803ee20218f9025d0883', severity='CRITICAL', next_token='AAEXAMPLENextTokenFindings1111')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.list_inventory_findings_input.ListInventoryFindingsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.list_inventory_findings_output.ListInventoryFindingsOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.list_inventory_findings
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.list_inventory_findings.async_list_inventory_findings(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListInventoryFindings")
+        )
+        input_: capo_acm.types.list_inventory_findings_input.ListInventoryFindingsInput = {
+            "certificate_identifier": certificate_identifier
+        }
+        if severity is not None:
+            input_["severity"] = severity
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_inventory_findings(
+        self,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        severity: Optional["capo_acm.types.finding_severity.FindingSeverity"] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_acm.types.inventory_finding.InventoryFinding]":
+        _token = next_token
+        while True:
+            _response = await self.list_inventory_findings(
+                certificate_identifier,
+                config_overrides=config_overrides,
+                severity=severity,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("findings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_inventory_related_resources(
+        self,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_acm.types.list_inventory_related_resources_output.ListInventoryRelatedResourcesOutput":
+        """Lists the resources that one certificate maps to: AWS Certificate Manager certificates, AWS Private Certificate Authority (AWS Private CA) certificates, and AWS Private CA certificate authorities. Returns one page of related resources and the total number of related resources. Related resources are sorted by ResourceArn, in ascending order. To read the next page, repeat the request with the NextToken from the previous response and the same CertificateIdentifier. A NextToken from a request for a different certificate returns ValidationException. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. The operation returns ResourceNotFoundException before the first PutInventoryConfiguration call. Until then, only the management account can call it; a delegated administrator receives AccessDeniedException. It also returns ResourceNotFoundException when the inventory has no certificate with the identifier.
+
+        Args:
+            certificate_identifier: The identifier of the certificate whose related resources to list, as SearchInventory returns it.
+            max_results: The maximum number of related resources to return, 1 to 100. Defaults to 25.
+            next_token: The NextToken from the previous response, to read the next page.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List the resources a certificate maps to
+            The certificate is the one an ACM certificate holds now. The inventory last read the ACM certificate on November 2, 2026.
+
+            >>> await client.list_inventory_related_resources(certificate_identifier='3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91')
+            Continue with a token from another certificate
+            The NextToken came from a request for a different certificate.
+
+            >>> await client.list_inventory_related_resources(certificate_identifier='3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91', next_token='AAEXAMPLENextTokenRelated11111')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.list_inventory_related_resources_input.ListInventoryRelatedResourcesInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.list_inventory_related_resources_output.ListInventoryRelatedResourcesOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.list_inventory_related_resources
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.list_inventory_related_resources.async_list_inventory_related_resources(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListInventoryRelatedResources")
+        )
+        input_: capo_acm.types.list_inventory_related_resources_input.ListInventoryRelatedResourcesInput = {
+            "certificate_identifier": certificate_identifier
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_inventory_related_resources(
+        self,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_acm.types.inventory_related_resource.InventoryRelatedResource]":
+        _token = next_token
+        while True:
+            _response = await self.list_inventory_related_resources(
+                certificate_identifier,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("related_resources",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_inventory_usages(
+        self,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_acm.types.list_inventory_usages_output.ListInventoryUsagesOutput":
+        """Lists the places where one certificate was observed in use, such as load balancers and Amazon CloudFront distributions. Returns one page of usages and the total number of usages. Usages are sorted by target, in ascending order. To read the next page, repeat the request with the NextToken from the previous response and the same CertificateIdentifier. A NextToken from a request for a different certificate returns ValidationException. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. The operation returns ResourceNotFoundException before the first PutInventoryConfiguration call. Until then, only the management account can call it; a delegated administrator receives AccessDeniedException. It also returns ResourceNotFoundException when the inventory has no certificate with the identifier.
+
+        Args:
+            certificate_identifier: The identifier of the certificate whose usages to list, as SearchInventory returns it.
+            max_results: The maximum number of usages to return, 1 to 100. Defaults to 25.
+            next_token: The NextToken from the previous response, to read the next page.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List where a certificate is used
+            The certificate is attached to an Application Load Balancer and an Amazon CloudFront distribution.
+
+            >>> await client.list_inventory_usages(certificate_identifier='3f8a2c1d9b7e6f504a3c2b1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e91', max_results=25)
+            List the usages of a certificate the inventory has not observed
+            No certificate in the organization's inventory has this identifier.
+
+            >>> await client.list_inventory_usages(certificate_identifier='9c1e4b7a2d5f8036e9b2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2a5d8')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.list_inventory_usages_input.ListInventoryUsagesInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.list_inventory_usages_output.ListInventoryUsagesOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.list_inventory_usages
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.list_inventory_usages.async_list_inventory_usages(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListInventoryUsages")
+        )
+        input_: capo_acm.types.list_inventory_usages_input.ListInventoryUsagesInput = {
+            "certificate_identifier": certificate_identifier
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_inventory_usages(
+        self,
+        certificate_identifier: "capo_acm.types.content_hash_identifier.ContentHashIdentifier",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_acm.types.inventory_usage.InventoryUsage]":
+        _token = next_token
+        while True:
+            _response = await self.list_inventory_usages(
+                certificate_identifier,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("usages",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -1948,6 +2560,120 @@ class AsyncACMClient:
         await response.response.aclose()
         return response.output
 
+    async def put_inventory_configuration(
+        self,
+        regional_scope: "capo_acm.types.regional_scope.RegionalScope",
+        account_scope: "capo_acm.types.account_scope.AccountScope",
+        status: "capo_acm.types.inventory_status.InventoryStatus",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        data_retention_days: Optional[int] = None,
+        lifecycle_management: Optional[
+            "capo_acm.types.lifecycle_management.LifecycleManagement"
+        ] = None,
+        expiry_notification: Optional[
+            "capo_acm.types.inventory_expiry_notification.InventoryExpiryNotification"
+        ] = None,
+        inventory_tier: Optional["capo_acm.types.inventory_tier.InventoryTier"] = None,
+    ) -> "capo_acm.types.put_inventory_configuration_output.PutInventoryConfigurationOutput":
+        """Sets the organization's configuration for Certificate inventory for organizations, and returns it. The certificate inventory is the set of certificates observed in the organization's accounts. The first call with Status ENABLED creates the configuration. The Region of that call becomes the home Region, and later calls must be made there. Setup in the organization's accounts continues after the call returns. To follow it, read ProvisioningStatus with GetInventoryConfiguration. The caller must be the organization's management account or its delegated administrator in AWS Organizations. Otherwise, the operation returns AccessDeniedException. The first call starts the organization's AWS Certificate Manager (ACM) plan (Essentials or Pro), so only the management account can make it. A delegated administrator can make later calls as soon as it is registered. The call does not require that AWS Organizations trusted access is on, that all features are enabled in the organization, or that a delegated administrator is registered. Setup requires them. If a requirement is not met, GetInventoryConfiguration shows ProvisioningStatus FAILED, with a reason code and a message. The operation returns ConflictException for these calls: - A first call with Status DISABLED. - A call from a Region other than the home Region. - A call while a previous change is still being set up, unless it repeats the stored configuration. DataRetentionDays is not kept when you omit it. A call without it sets retention to 90 days, even if a different value is stored. LifecycleManagement turns Certificate actions for organizations on or off. Certificate actions are the operations that act on certificates and certificate authorities in the organization's member accounts. Omit LifecycleManagement to keep the stored value. The first call can turn certificate actions on, and no registered delegated administrator is needed. Status DISABLED also turns certificate actions off. Turning them on while Status is DISABLED returns ValidationException. To follow setup in the member accounts, read LifecycleManagement.ProvisioningStatus with GetInventoryConfiguration. ExpiryNotification sets certificate expiry notifications. Omit it to keep the stored setting, or set Enabled to false to turn notifications off. With Enabled true, Channel and TopicArn are required. The topic must be a standard (non-FIFO) Amazon SNS topic in the management account and the home Region. It must also be in the partition of the endpoint you call. Otherwise, the operation returns ValidationException. Each save with Enabled true verifies the topic again after the call returns. To follow it, read LastDeliveryStatus with GetInventoryConfiguration. A call that repeats the stored configuration returns it, even while a previous change is still being set up. To retry a failed setup, repeat the call with Status ENABLED after ProvisioningStatus is FAILED. With ExpiryNotification Enabled true, a repeated call also verifies the topic again. InventoryTier names the organization's ACM plan: Essentials or Pro. It is optional. Omit it to keep the current plan. While the organization has no plan, such as on the first call, a call with Status ENABLED must name one. Otherwise, it returns ValidationException. With Status ENABLED, the named plan is the plan to subscribe to. The first plan and a higher plan take effect immediately. A lower plan takes effect at the end of the billing period. With Status DISABLED, InventoryTier is ignored. Certificate actions turn off immediately. The plan ends at the end of the billing period, and collection stays on until then. Repeating the DISABLED call before then does not change the plan again. If the organization has no plan, a DISABLED call turns collection off immediately. Until the plan ends, a Status ENABLED call that omits InventoryTier leaves the end in place. To read the scheduled end, use InventoryTierConfiguration.ScheduledChange in GetInventoryConfiguration. A call that names the ending plan returns ConflictException. A call that names the other plan replaces the scheduled end with that plan. A scheduled downgrade cannot be taken back either. While one is scheduled, a call that names the plan in effect returns ConflictException. Only the management account can start, change, or end the plan. A delegated administrator call that would do so returns AccessDeniedException. A delegated administrator call succeeds when it omits InventoryTier or names the plan last requested. While the plan is scheduled to end, there is no requested plan, so a delegated administrator call that names any plan returns AccessDeniedException. The response does not include the plan. Read InventoryTierConfiguration with GetInventoryConfiguration, which can take a few seconds to show a change.
+
+        Args:
+            regional_scope: The Regions to collect from.
+            account_scope: The accounts to collect from.
+            data_retention_days: How many days inventory data is kept, 90 to 365. When omitted, retention is set to 90 days, even if a different value is stored.
+            status: ENABLED turns collection on. DISABLED turns collection off and keeps an existing configuration. If the organization has an ACM plan, DISABLED instead ends the plan at the end of the billing period. Collection stays on until then, and the configuration's Status stays ENABLED. To see when the plan ends, read InventoryTierConfiguration.ScheduledChange with GetInventoryConfiguration. Certificate actions for organizations still turn off immediately. Without a plan, DISABLED turns collection off immediately. DISABLED cannot create the organization's first configuration.
+            lifecycle_management: Turns Certificate actions for organizations on or off. Certificate actions are the operations that act on certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate. Omit it to keep the stored value.
+            expiry_notification: Certificate expiry notifications. Omit it to keep the stored setting. Set Enabled to false to turn notifications off. Members you leave out of ExpiryNotification take their defaults.
+            inventory_tier: The organization's ACM plan: Essentials or Pro. This API calls the ACM plan the inventory tier. Omit it to keep the current plan. With Status ENABLED, this is the plan to subscribe to. While the organization has no plan, such as on the first call, a call with Status ENABLED must name one. Otherwise, it returns ValidationException. With Status DISABLED, it is ignored, and the plan ends at the end of the billing period. Only the organization's management account can start, change, or end the plan. A delegated administrator call that would do so returns AccessDeniedException, even when its IAM policy allows the action. PutInventoryConfiguration never returns the plan. A template or script that always sends the same plan undoes a plan set another way. For example, it changes an upgrade made in the console back to the plan it sends. To leave the plan as it is, omit InventoryTier.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Collect from two Regions and every account
+            DataRetentionDays is omitted, so data is kept for 90 days. Setup is still running when the call returns.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'INCLUDE', 'Regions': ['us-east-1', 'eu-west-1']}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED', inventory_tier='ESSENTIALS')
+            Turn on collection and certificate actions
+            The organization's first call. Setup in the member accounts is still running when the call returns.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED', inventory_tier='PRO', lifecycle_management={'Status': 'ENABLED'})
+            Turn on expiry notifications
+            Notifications go daily to an Amazon SNS topic in the management account and home Region. They start 30 days before a certificate expires. The topic is verified after the call returns.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED', inventory_tier='ESSENTIALS', expiry_notification={'Enabled': True, 'Channel': 'SNS', 'TopicArn': 'arn:aws:sns:us-east-1:111122223333:cert-expiry', 'LeadTimeDays': 30, 'Frequency': 'DAILY'})
+            Put the configuration from another Region
+            The configuration's home Region is us-east-1, and this call was made in eu-west-1.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED')
+            Turn off collection and end the ACM plan
+            The organization is on the Pro plan. The plan ends at the end of the billing period, and collection stays on until then. GetInventoryConfiguration reports the scheduled end.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='DISABLED')
+            Change the Regions from the delegated administrator
+            The delegated administrator narrows collection to two Regions. InventoryTier is omitted, so the organization's ACM plan is unchanged.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'INCLUDE', 'Regions': ['us-east-1', 'eu-west-1']}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED')
+            Turn on collection without an ACM plan
+            The organization's first call omits InventoryTier. The message calls the ACM plan a tier.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED')
+            Change the ACM plan from the delegated administrator
+            The organization is on the Essentials plan, and the delegated administrator asks for Pro. Only the management account can change the plan. The message calls the ACM plan a tier.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED', inventory_tier='PRO')
+            Turn collection back on before the ACM plan ends
+            The Pro plan is scheduled to end on December 1, 2026, and the call asks for Pro again before then. The message calls the ACM plan a tier.
+
+            >>> await client.put_inventory_configuration(regional_scope={'Mode': 'ALL_REGIONS'}, account_scope={'Mode': 'ALL_ACCOUNTS'}, status='ENABLED', inventory_tier='PRO')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.put_inventory_configuration_input.PutInventoryConfigurationInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.put_inventory_configuration_output.PutInventoryConfigurationOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.put_inventory_configuration
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.put_inventory_configuration.async_put_inventory_configuration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutInventoryConfiguration")
+        )
+        input_: capo_acm.types.put_inventory_configuration_input.PutInventoryConfigurationInput = {
+            "regional_scope": regional_scope,
+            "account_scope": account_scope,
+            "status": status,
+        }
+        if data_retention_days is not None:
+            input_["data_retention_days"] = data_retention_days
+        if lifecycle_management is not None:
+            input_["lifecycle_management"] = lifecycle_management
+        if expiry_notification is not None:
+            input_["expiry_notification"] = expiry_notification
+        if inventory_tier is not None:
+            input_["inventory_tier"] = inventory_tier
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def remove_tags_from_certificate(
         self,
         certificate_arn: "capo_acm.types.arn.Arn",
@@ -2048,6 +2774,67 @@ class AsyncACMClient:
         await response.response.aclose()
         return response.output
 
+    async def renew_member_certificate(
+        self,
+        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.renew_member_certificate_output.RenewMemberCertificateOutput":
+        """Renews an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies the rules of its RenewCertificate operation, including which certificates it can renew. For details, see RenewCertificate in the AWS Certificate Manager API Reference. The caller must be the organization's management account or its delegated administrator. The operation acts in the member account and Region that the certificate ARN names. It returns AccessDeniedException in these cases, and, except where noted, the message names the unmet condition: - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager. - The caller is neither the management account nor the delegated administrator. - The certificate is in the caller's own account. Call the ACM operation in that account instead. - The organization has no certificate inventory configuration. - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration. - The certificate's Region is outside the RegionalScope of the configuration. - The certificate's account is not an active member of the organization, or is outside the AccountScope of the configuration. - The Regions enabled for the certificate's account are not recorded yet. - AWS Certificate Manager is not authorized to act in the certificate's account, because the account is not in the organization or access setup there has not finished. If member operations are not available in the Region you call, the operation returns AccessDeniedException with the message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an ACM certificate, is in another partition, or names an unknown Region also returns AccessDeniedException with the message Unauthorized. A call outside the organization's home Region returns ResourceNotFoundException, and the message names the home Region. A certificate ARN whose Region is not enabled for its account, or where ACM is not available, returns ValidationException. A certificate ARN that is too long for the operation to act on, even within the length limit of CertificateArn, also returns ValidationException. Errors that ACM returns in the member account are returned as these errors: - ResourceNotFoundException: ACM did not find the certificate. - ConflictException: ACM reports a conflict, such as a certificate state that does not allow the change. - ValidationException: ACM rejects the request, or reports that a quota is reached. - ThrottlingException: ACM throttles the call. Any other error returns InternalServerException.
+
+        Args:
+            certificate_arn: The ARN of the certificate to renew.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Renew a certificate in a member account
+            The delegated administrator renews a certificate that account 444455556666 holds in us-west-2.
+
+            >>> await client.renew_member_certificate(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222')
+            Renew a certificate that does not exist
+            ACM in the member account has no certificate with this ARN.
+
+            >>> await client.renew_member_certificate(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.renew_member_certificate_input.RenewMemberCertificateInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.renew_member_certificate_output.RenewMemberCertificateOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.renew_member_certificate
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.renew_member_certificate.async_renew_member_certificate(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RenewMemberCertificate")
+        )
+        input_: capo_acm.types.renew_member_certificate_input.RenewMemberCertificateInput = {
+            "certificate_arn": certificate_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def request_certificate(
         self,
         domain_name: "capo_acm.types.domain_name_string.DomainNameString",
@@ -2074,6 +2861,12 @@ class AsyncACMClient:
         managed_by: Optional[
             "capo_acm.types.certificate_managed_by.CertificateManagedBy"
         ] = None,
+        certificate_usage: Optional[
+            "capo_acm.types.certificate_usage.CertificateUsage"
+        ] = None,
+        root_hierarchy_type: Optional[
+            "capo_acm.types.root_hierarchy_type.RootHierarchyType"
+        ] = None,
     ) -> "capo_acm.types.request_certificate_response.RequestCertificateResponse":
         """<p>Requests an ACM certificate for use with other Amazon Web Services services. To request an ACM certificate, you must specify a fully qualified domain name (FQDN) in the <code>DomainName</code> parameter. You can also specify additional FQDNs in the <code>SubjectAlternativeNames</code> parameter. </p> <p>If you are requesting a private certificate, domain validation is not required. If you are requesting a public certificate, each domain name that you specify must be validated to verify that you own or control the domain. You can use <a href="https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-dns.html">DNS validation</a> or <a href="https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-email.html">email validation</a>. We recommend that you use DNS validation.</p> <note> <p>ACM behavior differs from the <a href="https://datatracker.ietf.org/doc/html/rfc6125#appendix-B.2">RFC 6125</a> specification of the certificate validation process. ACM first checks for a Subject Alternative Name, and, if it finds one, ignores the common name (CN).</p> </note> <p>After successful completion of the <code>RequestCertificate</code> action, there is a delay of several seconds before you can retrieve information about the new certificate.</p>
 
@@ -2083,11 +2876,13 @@ class AsyncACMClient:
             subject_alternative_names: <p>Additional FQDNs to be included in the Subject Alternative Name extension of the ACM certificate. For example, add the name www.example.net to a certificate for which the <code>DomainName</code> field is www.example.com if users can reach your site by using either name. The maximum number of domain names that you can add to an ACM certificate is 100. However, the initial quota is 10 domain names. If you need more than 10 names, you must request a quota increase. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-limits.html">Quotas</a>.</p> <p> The maximum length of a SAN DNS name is 253 octets. The name is made up of multiple labels separated by periods. No label can be longer than 63 octets. Consider the following examples: </p> <ul> <li> <p> <code>(63 octets).(63 octets).(63 octets).(61 octets)</code> is legal because the total length is 253 octets (63+1+63+1+63+1+61) and no label exceeds 63 octets.</p> </li> <li> <p> <code>(64 octets).(63 octets).(63 octets).(61 octets)</code> is not legal because the total length exceeds 253 octets (64+1+63+1+63+1+61) and the first label exceeds 63 octets.</p> </li> <li> <p> <code>(63 octets).(63 octets).(63 octets).(62 octets)</code> is not legal because the total length of the DNS name (63+1+63+1+63+1+62) exceeds 253 octets.</p> </li> </ul>
             idempotency_token: <p>Customer chosen string that can be used to distinguish between calls to <code>RequestCertificate</code>. Idempotency tokens time out after one hour. Therefore, if you call <code>RequestCertificate</code> multiple times with the same idempotency token within one hour, ACM recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, ACM recognizes that you are requesting multiple certificates.</p>
             domain_validation_options: <p>The domain name that you want ACM to use to send you emails so that you can validate domain ownership.</p>
-            options: <p>You can use this parameter to specify whether to export your certificate.</p> <p>Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency">Certificate Transparency Logging</a>.</p> <p>You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html">Certificate Manager exportable public certificate</a>.</p>
+            options: <p>You can use this parameter to specify whether to export your certificate.</p> <p>Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency">Certificate Transparency Logging</a>.</p> <p>You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html">Certificate Manager exportable public certificate</a>.</p>
             certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the private certificate authority (CA) that will be used to issue the certificate. If you do not provide an ARN and you are trying to request a private certificate, ACM will attempt to issue a public certificate. For more information about private CAs, see the <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html">Amazon Web Services Private Certificate Authority</a> user guide. The ARN must have the following form: </p> <p> <code>arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012</code> </p>
             tags: <p>One or more resource tags to associate with the certificate.</p>
             key_algorithm: <p>Specifies the algorithm of the public and private key pair that your certificate uses to encrypt data. RSA is the default key algorithm for ACM certificates. Elliptic Curve Digital Signature Algorithm (ECDSA) keys are smaller, offering security comparable to RSA keys but with greater computing efficiency. However, ECDSA is not supported by all network clients. Some Amazon Web Services services may require RSA keys, or only support ECDSA keys of a particular size, while others allow the use of either RSA and ECDSA keys to ensure that compatibility is not broken. Check the requirements for the Amazon Web Services service where you plan to deploy your certificate. For more information about selecting an algorithm, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html#algorithms-term">Key algorithms</a>.</p> <note> <p>Algorithms supported for an ACM certificate request include: </p> <ul> <li> <p> <code>RSA_2048</code> </p> </li> <li> <p> <code>EC_prime256v1</code> </p> </li> <li> <p> <code>EC_secp384r1</code> </p> </li> </ul> <p>Other listed algorithms are for imported certificates only. </p> </note> <note> <p>When you request a private PKI certificate signed by a CA from Amazon Web Services Private CA, the specified signing algorithm family (RSA or ECDSA) must match the algorithm family of the CA's secret key.</p> </note> <p>Default: RSA_2048</p>
             managed_by: <p>Identifies the Amazon Web Services service that manages the certificate issued by ACM.</p>
+            certificate_usage: <p>The Extended Key Usage profile of the certificate. You can specify this parameter only when <code>RootHierarchyType</code> is <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code>. If you specify <code>CertificateUsage</code> with any other root hierarchy type, or without <code>RootHierarchyType</code>, the request fails with a <code>ValidationException</code>.</p> <ul> <li> <p> <code>CLIENT_AND_SERVER_AUTH</code> authenticates both the client and the server. Valid for both N2 root hierarchy types.</p> </li> <li> <p> <code>CLIENT_AUTH_ONLY</code> authenticates only the client. Valid only for <code>N2_AMAZON_MANAGED</code>.</p> </li> </ul> <p>Default: CLIENT_AND_SERVER_AUTH</p>
+            root_hierarchy_type: <p>The root hierarchy from which ACM issues the certificate. Specify one of the following values to request an Amazon N2 certificate:</p> <ul> <li> <p> <code>N2_AMAZON_MANAGED</code> – An Amazon N2 certificate that chains to an Amazon N2 root. The maximum validity period, which is also the default, is 395 days.</p> </li> <li> <p> <code>N2_SFG2_AMAZON_MANAGED</code> – An Amazon N2 certificate that chains to an Amazon N2 root cross-signed by Starfield G2. The maximum validity period, which is also the default, is 98 days.</p> </li> </ul> <p>You cannot specify <code>RootHierarchyType</code> together with <code>CertificateAuthorityArn</code>.</p> <p>If you omit this parameter, ACM issues a standard public certificate. A request that specifies any value other than <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code> fails with a <code>ValidationException</code>.</p> <p>An Amazon N2 certificate request must specify a <code>ValidationMethod</code> of <code>DNS</code>. Amazon N2 certificates are not recorded in a certificate transparency log.</p> <p>A request for a validity period longer than the maximum fails with a <code>ValidationException</code>.</p> <note> <p>Algorithms supported for an N2 certificate request include: </p> <ul> <li> <p> <code>RSA_2048</code> </p> </li> <li> <p> <code>EC_prime256v1</code> </p> </li> <li> <p> <code>EC_secp384r1</code> </p> </li> </ul> </note>
 
         Raises:
             capo_acm.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
@@ -2139,6 +2934,10 @@ class AsyncACMClient:
             input_["key_algorithm"] = key_algorithm
         if managed_by is not None:
             input_["managed_by"] = managed_by
+        if certificate_usage is not None:
+            input_["certificate_usage"] = certificate_usage
+        if root_hierarchy_type is not None:
+            input_["root_hierarchy_type"] = root_hierarchy_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2192,6 +2991,67 @@ class AsyncACMClient:
             "certificate_arn": certificate_arn,
             "domain": domain,
             "validation_domain": validation_domain,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def restore_member_certificate_authority(
+        self,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.restore_member_certificate_authority_output.RestoreMemberCertificateAuthorityOutput":
+        """Restores a deleted private certificate authority (CA) in a member account of the caller's organization. AWS Private Certificate Authority (AWS Private CA) applies the rules of its RestoreCertificateAuthority operation, including which CAs can be restored and until when. For details, see RestoreCertificateAuthority in the AWS Private CA API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+
+        Args:
+            certificate_authority_arn: The ARN of the certificate authority to restore.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Restore a deleted certificate authority in a member account
+            The certificate authority in account 444455556666 was deleted and is still in its permanent deletion period.
+
+            >>> await client.restore_member_certificate_authority(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012')
+            Restore a certificate authority that is not deleted
+            AWS Private CA rejects the request because the certificate authority is not deleted.
+
+            >>> await client.restore_member_certificate_authority(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.restore_member_certificate_authority_input.RestoreMemberCertificateAuthorityInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.restore_member_certificate_authority_output.RestoreMemberCertificateAuthorityOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.restore_member_certificate_authority
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.restore_member_certificate_authority.async_restore_member_certificate_authority(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RestoreMemberCertificateAuthority")
+        )
+        input_: capo_acm.types.restore_member_certificate_authority_input.RestoreMemberCertificateAuthorityInput = {
+            "certificate_authority_arn": certificate_authority_arn
         }
 
         response = await aexecute_pipeline(
@@ -2358,6 +3218,139 @@ class AsyncACMClient:
         await response.response.aclose()
         return response.output
 
+    async def revoke_member_certificate(
+        self,
+        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
+        revocation_reason: "capo_acm.types.acm_revocation_reason.AcmRevocationReason",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> (
+        "capo_acm.types.revoke_member_certificate_output.RevokeMemberCertificateOutput"
+    ):
+        """Revokes an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization, and returns the ARN of the revoked certificate. ACM applies the rules of its RevokeCertificate operation, including which certificates it can revoke. For details, see RevokeCertificate in the AWS Certificate Manager API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see RenewMemberCertificate.
+
+        Args:
+            certificate_arn: The ARN of the certificate to revoke.
+            revocation_reason: Why the certificate is revoked.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Revoke a certificate in a member account
+            The certificate's private key was exposed.
+
+            >>> await client.revoke_member_certificate(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222', revocation_reason='KEY_COMPROMISE')
+            Revoke a certificate that is already revoked
+            ACM in the member account has already revoked the certificate.
+
+            >>> await client.revoke_member_certificate(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222', revocation_reason='SUPERSEDED')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.revoke_member_certificate_input.RevokeMemberCertificateInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.revoke_member_certificate_output.RevokeMemberCertificateOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.revoke_member_certificate
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.revoke_member_certificate.async_revoke_member_certificate(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RevokeMemberCertificate")
+        )
+        input_: capo_acm.types.revoke_member_certificate_input.RevokeMemberCertificateInput = {
+            "certificate_arn": certificate_arn,
+            "revocation_reason": revocation_reason,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def revoke_member_issued_certificate(
+        self,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
+        certificate_serial: "capo_acm.types.certificate_serial_number.CertificateSerialNumber",
+        revocation_reason: "capo_acm.types.private_ca_revocation_reason.PrivateCaRevocationReason",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.revoke_member_issued_certificate_output.RevokeMemberIssuedCertificateOutput":
+        """Revokes a certificate that a private certificate authority (CA) in a member account of the caller's organization issued. AWS Private Certificate Authority (AWS Private CA) applies the rules of its RevokeCertificate operation, including which certificates it can revoke. For details, see RevokeCertificate in the AWS Private CA API Reference. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see UpdateMemberCertificateAuthority.
+
+        Args:
+            certificate_authority_arn: The ARN of the certificate authority that issued the certificate.
+            certificate_serial: The serial number of the certificate to revoke.
+            revocation_reason: Why the certificate is revoked.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Revoke a certificate a member account's certificate authority issued
+            The certificate authority in account 444455556666 issued a certificate whose private key was exposed.
+
+            >>> await client.revoke_member_issued_certificate(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012', certificate_serial='79:3f:0d:5b:6a:04:12:5e:2c:9c:fb:52:37:35:98:fe', revocation_reason='KEY_COMPROMISE')
+            Revoke a certificate that is already revoked
+            AWS Private CA in the member account has already revoked the certificate.
+
+            >>> await client.revoke_member_issued_certificate(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012', certificate_serial='79:3f:0d:5b:6a:04:12:5e:2c:9c:fb:52:37:35:98:fe', revocation_reason='SUPERSEDED')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.revoke_member_issued_certificate_input.RevokeMemberIssuedCertificateInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.revoke_member_issued_certificate_output.RevokeMemberIssuedCertificateOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.revoke_member_issued_certificate
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.revoke_member_issued_certificate.async_revoke_member_issued_certificate(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RevokeMemberIssuedCertificate")
+        )
+        input_: capo_acm.types.revoke_member_issued_certificate_input.RevokeMemberIssuedCertificateInput = {
+            "certificate_authority_arn": certificate_authority_arn,
+            "certificate_serial": certificate_serial,
+            "revocation_reason": revocation_reason,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def search_certificates(
         self,
         *,
@@ -2459,6 +3452,117 @@ class AsyncACMClient:
                 sort_order=sort_order,
             )
             _page = _resolve_path(_response, ("results",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def search_inventory(
+        self,
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        filter: Optional[
+            "capo_acm.types.inventory_filter_statement.InventoryFilterStatement"
+        ] = None,
+        sort_by: Optional["capo_acm.types.sort_field.SortField"] = None,
+        sort_order: Optional[
+            "capo_acm.types.inventory_sort_order.InventorySortOrder"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_acm.types.search_inventory_output.SearchInventoryOutput":
+        """Searches Certificate inventory for organizations and returns one page of certificates, with the number that match. The certificate inventory is the set of certificates observed in the organization's accounts. Filter combines typed predicates with And, Or, and Not. Omit it to search every certificate. These limits apply: - An And or Or list holds 1 to 15 statements. - Statements nest at most 3 levels deep. Filter itself is level 1, and each statement inside an And, Or, or Not is one level deeper. For example, an And of Not statements that each hold a predicate is 3 levels deep. - A filter holds at most 20 predicates in total. Results are sorted by NotAfter, latest first, unless SortBy and SortOrder say otherwise. To read the next page, repeat the request with the NextToken from the previous response. Keep the same Filter, SortBy, and SortOrder. A NextToken from a search with a different Filter, SortBy, or SortOrder returns ValidationException. The caller must be the organization's management account or its delegated administrator. If the caller's account is not in an organization, or the caller is neither of these accounts, the operation returns AccessDeniedException. The message names the unmet condition. Before the first PutInventoryConfiguration call, the operation returns ResourceNotFoundException. Until then, only the management account can call it; a delegated administrator receives AccessDeniedException.
+
+        Args:
+            filter: Which certificates to return. Omit it to return every certificate.
+            sort_by: The field to sort by. Defaults to NOT_AFTER.
+            sort_order: The sort direction. Defaults to DESCENDING.
+            max_results: The maximum number of certificates to return, 1 to 100. Defaults to 25.
+            next_token: The NextToken from the previous response, to read the next page.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Find certificates for a domain that expire soon
+            Certificates for example.com and its subdomains that expire before December 1, 2026. Results are soonest first, one per page.
+
+            >>> await client.search_inventory(filter={'And': [{'Filter': {'Domain': {'Value': 'example.com', 'Match': 'IN_DOMAIN'}}}, {'Filter': {'NotAfter': {'Before': 1796083200}}}]}, sort_by='NOT_AFTER', sort_order='ASCENDING', max_results=1)
+            Search before inventory is set up
+            The organization has never called PutInventoryConfiguration.
+
+            >>> await client.search_inventory()
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.search_inventory_input.SearchInventoryInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.search_inventory_output.SearchInventoryOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.search_inventory
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.search_inventory.async_search_inventory(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("SearchInventory")
+        )
+        input_: capo_acm.types.search_inventory_input.SearchInventoryInput = {}
+        if filter is not None:
+            input_["filter"] = filter
+        if sort_by is not None:
+            input_["sort_by"] = sort_by
+        if sort_order is not None:
+            input_["sort_order"] = sort_order
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_search_inventory(
+        self,
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        filter: Optional[
+            "capo_acm.types.inventory_filter_statement.InventoryFilterStatement"
+        ] = None,
+        sort_by: Optional["capo_acm.types.sort_field.SortField"] = None,
+        sort_order: Optional[
+            "capo_acm.types.inventory_sort_order.InventorySortOrder"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_acm.types.inventory_certificate.InventoryCertificate]":
+        _token = next_token
+        while True:
+            _response = await self.search_inventory(
+                config_overrides=config_overrides,
+                filter=filter,
+                sort_by=sort_by,
+                sort_order=sort_order,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("certificates",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -2722,6 +3826,143 @@ class AsyncACMClient:
             config_overrides, OperationLogging("UpdateCertificateOptions")
         )
         input_: capo_acm.types.update_certificate_options_request.UpdateCertificateOptionsRequest = {
+            "certificate_arn": certificate_arn,
+            "options": options,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_member_certificate_authority(
+        self,
+        certificate_authority_arn: "capo_acm.types.member_certificate_authority_arn.MemberCertificateAuthorityArn",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+        status: Optional[
+            "capo_acm.types.private_ca_certificate_authority_status.PrivateCaCertificateAuthorityStatus"
+        ] = None,
+        revocation_configuration: Optional[
+            "capo_acm.types.private_ca_revocation_configuration.PrivateCaRevocationConfiguration"
+        ] = None,
+    ) -> "capo_acm.types.update_member_certificate_authority_output.UpdateMemberCertificateAuthorityOutput":
+        """Updates the status or the revocation configuration of a private certificate authority (CA) in a member account of the caller's organization. AWS Private Certificate Authority (AWS Private CA) applies the rules of its UpdateCertificateAuthority operation, including which status changes and revocation settings it accepts. For details, see UpdateCertificateAuthority in the AWS Private CA API Reference. A parameter you omit is not sent to AWS Private CA, so that setting is unchanged. AWS Private CA writes CRLs to the Amazon S3 bucket named by S3BucketName in its own CrlConfiguration, which you set with AWS Private CA in the member account. The caller must be the organization's management account or its delegated administrator. The operation acts in the member account and Region that the certificate authority ARN names. It returns AccessDeniedException in these cases, and, except where noted, the message names the unmet condition: - The caller's account is not in an organization, or the organization is not active in AWS Certificate Manager. - The caller is neither the management account nor the delegated administrator. - The certificate authority is in the caller's own account. Call the AWS Private CA operation in that account instead. - The organization has no certificate inventory configuration. - Certificate actions for organizations are turned off. Certificate actions are the operations that act on certificates and certificate authorities in member accounts. Turn them on with LifecycleManagement in PutInventoryConfiguration. - The certificate authority's Region is outside the RegionalScope of the configuration. - The certificate authority's account is not an active member of the organization, or is outside the AccountScope of the configuration. - The Regions enabled for the certificate authority's account are not recorded yet. - AWS Certificate Manager is not authorized to act in the certificate authority's account, because the account is not in the organization or access setup there has not finished. If member operations are not available in the Region you call, the operation returns AccessDeniedException with the message Unauthorized, before any of the checks above. An ARN that is malformed, does not name an AWS Private CA certificate authority, is in another partition, or names an unknown Region also returns AccessDeniedException with the message Unauthorized. A call outside the organization's home Region returns ResourceNotFoundException, and the message names the home Region. A certificate authority ARN whose Region is not enabled for its account, or where AWS Private CA is not available, returns ValidationException. A certificate authority ARN that is too long for the operation to act on, even within the length limit of CertificateAuthorityArn, also returns ValidationException. Errors that AWS Private CA returns in the member account are returned as these errors: - ResourceNotFoundException: AWS Private CA did not find the certificate authority. - ConflictException: AWS Private CA reports a conflict, such as a certificate authority state that does not allow the change. - ValidationException: AWS Private CA rejects the request, or reports that a quota is reached. - ThrottlingException: AWS Private CA throttles the call. Any other error returns InternalServerException.
+
+        Args:
+            certificate_authority_arn: The ARN of the certificate authority to update.
+            status: The status to set. If you omit it, the status is unchanged. AWS Private Certificate Authority (AWS Private CA) decides which values it accepts; see UpdateCertificateAuthority in the AWS Private CA API Reference.
+            revocation_configuration: The revocation configuration to set. If you omit it, the configuration is unchanged.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Disable a certificate authority in a member account
+            The delegated administrator stops the certificate authority in account 444455556666 from issuing certificates.
+
+            >>> await client.update_member_certificate_authority(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012', status='DISABLED')
+            Update a certificate authority that does not exist
+            AWS Private CA in the member account has no certificate authority with this ARN.
+
+            >>> await client.update_member_certificate_authority(certificate_authority_arn='arn:aws:acm-pca:us-west-2:444455556666:certificate-authority/12345678-1234-1234-1234-123456789012', revocation_configuration={'OcspConfiguration': {'Enabled': True}})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.update_member_certificate_authority_input.UpdateMemberCertificateAuthorityInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.update_member_certificate_authority_output.UpdateMemberCertificateAuthorityOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.update_member_certificate_authority
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.update_member_certificate_authority.async_update_member_certificate_authority(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateMemberCertificateAuthority")
+        )
+        input_: capo_acm.types.update_member_certificate_authority_input.UpdateMemberCertificateAuthorityInput = {
+            "certificate_authority_arn": certificate_authority_arn
+        }
+        if status is not None:
+            input_["status"] = status
+        if revocation_configuration is not None:
+            input_["revocation_configuration"] = revocation_configuration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_member_certificate_options(
+        self,
+        certificate_arn: "capo_acm.types.member_certificate_arn.MemberCertificateArn",
+        options: "capo_acm.types.acm_certificate_options.AcmCertificateOptions",
+        *,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.update_member_certificate_options_output.UpdateMemberCertificateOptionsOutput":
+        """Updates the options of an AWS Certificate Manager (ACM) certificate in a member account of the caller's organization. ACM applies the rules of its UpdateCertificateOptions operation, including which options can change after a certificate is created. For details, see UpdateCertificateOptions in the AWS Certificate Manager API Reference. An option you omit is not sent to ACM, so it is unchanged. A request that sets neither Export nor ValidationMethod returns ValidationException. The caller must be the organization's management account or its delegated administrator, Certificate actions for organizations must be on, and the call must be made in the organization's home Region. For every check and error, see RenewMemberCertificate.
+
+        Args:
+            certificate_arn: The ARN of the certificate to update.
+            options: The options to set. Set at least one. An option you omit is not sent to ACM, so it is unchanged.
+
+        Raises:
+            capo_acm.errors.access_denied_exception.AccessDeniedException: <p>You do not have access required to perform this action.</p>
+            capo_acm.errors.conflict_exception.ConflictException: <p>You are trying to update a resource or configuration that is already being created or updated. Wait for the previous operation to finish and try again.</p>
+            capo_acm.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_acm.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified certificate cannot be found in the caller's account or the caller's account cannot be found.</p>
+            capo_acm.errors.throttling_exception.ThrottlingException: <p>The request was denied because it exceeded a quota.</p>
+            capo_acm.errors.validation_exception.ValidationException: <p>The supplied input failed to satisfy constraints of an Amazon Web Services service.</p>
+            capo_acm.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Move a certificate in a member account to DNS validation
+            The certificate in account 444455556666 uses email validation, and the delegated administrator moves it to DNS validation.
+
+            >>> await client.update_member_certificate_options(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222', options={'ValidationMethod': 'DNS'})
+            Update the options of a certificate that does not exist
+            ACM in the member account has no certificate with this ARN.
+
+            >>> await client.update_member_certificate_options(certificate_arn='arn:aws:acm:us-west-2:444455556666:certificate/1a2b3c4d-5678-90ab-cdef-EXAMPLE22222', options={'ValidationMethod': 'DNS'})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_acm.types.update_member_certificate_options_input.UpdateMemberCertificateOptionsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_acm.types.update_member_certificate_options_output.UpdateMemberCertificateOptionsOutput"
+        ]:
+            import capo_acm._operations.certificate_manager.update_member_certificate_options
+
+            (
+                output,
+                http_response,
+            ) = await capo_acm._operations.certificate_manager.update_member_certificate_options.async_update_member_certificate_options(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateMemberCertificateOptions")
+        )
+        input_: capo_acm.types.update_member_certificate_options_input.UpdateMemberCertificateOptionsInput = {
             "certificate_arn": certificate_arn,
             "options": options,
         }

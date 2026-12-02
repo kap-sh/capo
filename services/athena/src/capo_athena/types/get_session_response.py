@@ -44,8 +44,8 @@ class GetSessionResponse(TypedDict, closed=True):
     """<p>Contains the DPU execution time.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetSessionResponse) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: GetSessionResponse) -> dict:
         import capo_athena.types.engine_configuration
 
         out["EngineConfiguration"] = (
-            capo_athena.types.engine_configuration.serialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.serialize_json(
                 value["engine_configuration"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: GetSessionResponse) -> dict:
         import capo_athena.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_athena.types.monitoring_configuration.serialize_aws_json_1_1(
+            capo_athena.types.monitoring_configuration.serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -77,26 +77,24 @@ def serialize_aws_json_1_1(value: GetSessionResponse) -> dict:
         import capo_athena.types.session_configuration
 
         out["SessionConfiguration"] = (
-            capo_athena.types.session_configuration.serialize_aws_json_1_1(
+            capo_athena.types.session_configuration.serialize_json(
                 value["session_configuration"]
             )
         )
     if "status" in value:
         import capo_athena.types.session_status
 
-        out["Status"] = capo_athena.types.session_status.serialize_aws_json_1_1(
-            value["status"]
-        )
+        out["Status"] = capo_athena.types.session_status.serialize_json(value["status"])
     if "statistics" in value:
         import capo_athena.types.session_statistics
 
-        out["Statistics"] = capo_athena.types.session_statistics.serialize_aws_json_1_1(
+        out["Statistics"] = capo_athena.types.session_statistics.serialize_json(
             value["statistics"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetSessionResponse:
+def deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -110,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSessionResponse:
         import capo_athena.types.engine_configuration
 
         out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.deserialize_json(
                 data["EngineConfiguration"]
             )
         )
@@ -120,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSessionResponse:
         import capo_athena.types.monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_athena.types.monitoring_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.monitoring_configuration.deserialize_json(
                 data["MonitoringConfiguration"]
             )
         )
@@ -128,22 +126,20 @@ def deserialize_aws_json_1_1(data: dict) -> GetSessionResponse:
         import capo_athena.types.session_configuration
 
         out["session_configuration"] = (
-            capo_athena.types.session_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.session_configuration.deserialize_json(
                 data["SessionConfiguration"]
             )
         )
     if data.get("Status") is not None:
         import capo_athena.types.session_status
 
-        out["status"] = capo_athena.types.session_status.deserialize_aws_json_1_1(
+        out["status"] = capo_athena.types.session_status.deserialize_json(
             data["Status"]
         )
     if data.get("Statistics") is not None:
         import capo_athena.types.session_statistics
 
-        out["statistics"] = (
-            capo_athena.types.session_statistics.deserialize_aws_json_1_1(
-                data["Statistics"]
-            )
+        out["statistics"] = capo_athena.types.session_statistics.deserialize_json(
+            data["Statistics"]
         )
     return out

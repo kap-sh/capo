@@ -72,15 +72,15 @@ class BillScenario:
             name: <p> A descriptive name for the bill scenario. </p>
             client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
             tags: <p> The tags to apply to the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plan group sharing used in this estimate.</p>
+            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
             cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
-            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request could not be processed because of conflict in the current state of the resource. </p>
+            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
             capo_bcm_pricing_calculator.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p> The request would cause you to exceed your service quota. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -138,12 +138,12 @@ class BillScenario:
             identifier: <p> The unique identifier of the bill scenario to retrieve. </p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
-            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource was not found. </p>
+            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource wasn't found. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -198,17 +198,17 @@ class BillScenario:
             identifier: <p> The unique identifier of the bill scenario to update. </p>
             name: <p> The new name for the bill scenario. </p>
             expires_at: <p> The new expiration date for the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plan group sharing used in this estimate.</p>
+            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
             cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
-            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request could not be processed because of conflict in the current state of the resource. </p>
+            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
-            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource was not found. </p>
+            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource wasn't found. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -263,11 +263,11 @@ class BillScenario:
             identifier: <p> The unique identifier of the bill scenario to delete. </p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
-            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request could not be processed because of conflict in the current state of the resource. </p>
+            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -331,7 +331,7 @@ class BillScenario:
             max_results: <p> The maximum number of results to return per page. </p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
@@ -403,15 +403,15 @@ class AsyncBillScenario:
             name: <p> A descriptive name for the bill scenario. </p>
             client_token: <p> A unique, case-sensitive identifier to ensure idempotency of the request. </p>
             tags: <p> The tags to apply to the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plan group sharing used in this estimate.</p>
+            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
             cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
-            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request could not be processed because of conflict in the current state of the resource. </p>
+            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
             capo_bcm_pricing_calculator.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p> The request would cause you to exceed your service quota. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -470,12 +470,12 @@ class AsyncBillScenario:
             identifier: <p> The unique identifier of the bill scenario to retrieve. </p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
-            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource was not found. </p>
+            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource wasn't found. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -531,17 +531,17 @@ class AsyncBillScenario:
             identifier: <p> The unique identifier of the bill scenario to update. </p>
             name: <p> The new name for the bill scenario. </p>
             expires_at: <p> The new expiration date for the bill scenario. </p>
-            group_sharing_preference: <p>The setting for the reserved instance and savings plan group sharing used in this estimate.</p>
+            group_sharing_preference: <p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>
             cost_category_group_sharing_preference_arn: <p>The arn of the cost category used in the reserved and prioritized group sharing.</p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
-            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request could not be processed because of conflict in the current state of the resource. </p>
+            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
-            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource was not found. </p>
+            capo_bcm_pricing_calculator.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource wasn't found. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -597,11 +597,11 @@ class AsyncBillScenario:
             identifier: <p> The unique identifier of the bill scenario to delete. </p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
-            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request could not be processed because of conflict in the current state of the resource. </p>
+            capo_bcm_pricing_calculator.errors.conflict_exception.ConflictException: <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
             capo_bcm_pricing_calculator.errors.data_unavailable_exception.DataUnavailableException: <p> The requested data is currently unavailable. </p>
             capo_bcm_pricing_calculator.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -666,7 +666,7 @@ class AsyncBillScenario:
             max_results: <p> The maximum number of results to return per page. </p>
 
         Raises:
-            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient access to perform this action. </p>
+            capo_bcm_pricing_calculator.errors.access_denied_exception.AccessDeniedException: <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
             capo_bcm_pricing_calculator.errors.internal_server_exception.InternalServerException: <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
             capo_bcm_pricing_calculator.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
             capo_bcm_pricing_calculator.errors.validation_exception.ValidationException: <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>

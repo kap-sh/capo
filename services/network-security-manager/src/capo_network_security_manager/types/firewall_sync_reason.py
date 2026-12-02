@@ -12,6 +12,7 @@ from capo_network_security_manager.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
     import capo_network_security_manager.types.invalid_firewall_reasons
+    import capo_network_security_manager.types.invalid_resources_by_type
 
 
 class FirewallSyncReasonMissingFirewallMember(TypedDict, closed=True):
@@ -22,9 +23,14 @@ class FirewallSyncReasonInvalidFirewallMember(TypedDict, closed=True):
     invalidFirewall: "capo_network_security_manager.types.invalid_firewall_reasons.InvalidFirewallReasons"
 
 
+class FirewallSyncReasonInvalidResourceMember(TypedDict, closed=True):
+    invalidResource: "capo_network_security_manager.types.invalid_resources_by_type.InvalidResourcesByType"
+
+
 FirewallSyncReason: TypeAlias = (
     FirewallSyncReasonMissingFirewallMember
     | FirewallSyncReasonInvalidFirewallMember
+    | FirewallSyncReasonInvalidResourceMember
     | UnknownUnionMember
 )
 
@@ -45,6 +51,14 @@ def serialize_json(value: FirewallSyncReason) -> dict:
                 value["invalidFirewall"]
             )
         }
+    elif "invalidResource" in value:
+        import capo_network_security_manager.types.invalid_resources_by_type
+
+        return {
+            "invalidResource": capo_network_security_manager.types.invalid_resources_by_type.serialize_json(
+                value["invalidResource"]
+            )
+        }
     else:
         raise SerializationError("FirewallSyncReason: no variant present")
 
@@ -58,6 +72,14 @@ def deserialize_json(data: dict) -> FirewallSyncReason:
         return {
             "invalidFirewall": capo_network_security_manager.types.invalid_firewall_reasons.deserialize_json(
                 data["invalidFirewall"]
+            )
+        }
+    elif data.get("invalidResource") is not None:
+        import capo_network_security_manager.types.invalid_resources_by_type
+
+        return {
+            "invalidResource": capo_network_security_manager.types.invalid_resources_by_type.deserialize_json(
+                data["invalidResource"]
             )
         }
     else:

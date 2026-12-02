@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Scope of a filter pattern within a FilterConfiguration."""
+"""<p>Scope of a filter pattern within a FilterConfiguration.</p>"""
 FilterScope: TypeAlias = Literal[
     "DATA",
     "METADATA",

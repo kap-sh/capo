@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class StartResourceSnapshotJobRequest(TypedDict, closed=True):
     catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier"
-    """<p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Starts the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Starts the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>"""
+    """<p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Starts the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Starts the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>"""
     resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier"
     """<p>The identifier of the resource snapshot job to start.</p>"""
 

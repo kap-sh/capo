@@ -30,6 +30,7 @@ class StartImportTaskOutput(TypedDict, closed=True):
     status: "capo_neptune_graph.types.import_task_status.ImportTaskStatus"
     """<p>The status of the import task.</p>"""
     import_options: NotRequired["capo_neptune_graph.types.import_options.ImportOptions"]
+    """<p>Contains options for controlling the import process. For example, if the <code>failOnError</code> key is set to <code>false</code>, the import skips problem data and attempts to continue (whereas if set to <code>true</code>, the default, or if omitted, the import operation halts immediately when an error is encountered.</p>"""
 
 
 # --- restJson1 ser/de ---

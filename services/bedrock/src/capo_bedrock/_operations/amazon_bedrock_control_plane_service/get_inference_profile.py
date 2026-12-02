@@ -127,6 +127,8 @@ def build_request(
         quote(input_["inference_profile_identifier"], safe=""),
     )
     params: list[tuple[str, str]] = []
+    if "project_identifier" in input_:
+        params.append(("projectIdentifier", input_["project_identifier"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""
     signer = (

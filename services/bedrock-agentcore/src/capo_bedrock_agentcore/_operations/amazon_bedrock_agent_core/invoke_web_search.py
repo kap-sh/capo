@@ -22,6 +22,7 @@ import capo_bedrock_agentcore.types.invoke_web_search_input
 import capo_bedrock_agentcore.types.invoke_web_search_output
 import capo_bedrock_agentcore.types.web_search_filters
 import capo_bedrock_agentcore.types.web_search_result_list
+import capo_bedrock_agentcore.types.web_search_user_location
 from capo_bedrock_agentcore._protocol.errors import parse_error_metadata_json
 from capo_bedrock_agentcore._rule_engine._endpoint_rule_set import (
     EndpointParams,

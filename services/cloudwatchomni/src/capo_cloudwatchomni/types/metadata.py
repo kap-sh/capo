@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.log_metadata_list
     import capo_cloudwatchomni.types.metric_metadata_list
     import capo_cloudwatchomni.types.node_semantics
+    import capo_cloudwatchomni.types.profile_metadata_list
     import capo_cloudwatchomni.types.trace_metadata_list
 
 
@@ -24,6 +25,10 @@ class Metadata(TypedDict, closed=True):
         "capo_cloudwatchomni.types.trace_metadata_list.TraceMetadataList"
     ]
     """TRACES query selectors, same block shape as the logs selectors. Present on both node and edge metadata. Returned when the request sets includeMetadata."""
+    profiles: NotRequired[
+        "capo_cloudwatchomni.types.profile_metadata_list.ProfileMetadataList"
+    ]
+    """Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata."""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -52,6 +57,14 @@ def serialize_cbor(value: Metadata) -> dict:
 
         out["traces"] = capo_cloudwatchomni.types.trace_metadata_list.serialize_cbor(
             value["traces"]
+        )
+    if "profiles" in value:
+        import capo_cloudwatchomni.types.profile_metadata_list
+
+        out["profiles"] = (
+            capo_cloudwatchomni.types.profile_metadata_list.serialize_cbor(
+                value["profiles"]
+            )
         )
     return out
 
@@ -83,5 +96,13 @@ def deserialize_cbor(data: dict) -> Metadata:
 
         out["traces"] = capo_cloudwatchomni.types.trace_metadata_list.deserialize_cbor(
             data["traces"]
+        )
+    if data.get("profiles") is not None:
+        import capo_cloudwatchomni.types.profile_metadata_list
+
+        out["profiles"] = (
+            capo_cloudwatchomni.types.profile_metadata_list.deserialize_cbor(
+                data["profiles"]
+            )
         )
     return out

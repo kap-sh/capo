@@ -14,7 +14,7 @@ class EnvironmentRepositorySource(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
     """Integration that provides the selected repository."""
     repository: "capo_continuum.types.repository_name.RepositoryName"
-    """Repository selected from that integration in owner/repository form."""
+    """Repository selected from that integration: owner/repository for GitHub, or the project's full (possibly nested) path for GitLab."""
     default_branch: NotRequired[
         "capo_continuum.types.repository_branch.RepositoryBranch"
     ]

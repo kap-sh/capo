@@ -117,6 +117,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.auth_parameters_type
     import capo_cognito_identity_provider.types.auth_session_validity_type
     import capo_cognito_identity_provider.types.boolean_type
+    import capo_cognito_identity_provider.types.cache_duration_type
     import capo_cognito_identity_provider.types.callback_ur_ls_list_type
     import capo_cognito_identity_provider.types.cancel_point_in_time_recovery_request
     import capo_cognito_identity_provider.types.cancel_point_in_time_recovery_response
@@ -124,8 +125,13 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.challenge_responses_type
     import capo_cognito_identity_provider.types.change_password_request
     import capo_cognito_identity_provider.types.change_password_response
+    import capo_cognito_identity_provider.types.cimd_cache_action_type
+    import capo_cognito_identity_provider.types.cimd_policy_id_type
+    import capo_cognito_identity_provider.types.cimd_policy_name_type
+    import capo_cognito_identity_provider.types.cimd_policy_summary_type
     import capo_cognito_identity_provider.types.client_id_type
     import capo_cognito_identity_provider.types.client_metadata_type
+    import capo_cognito_identity_provider.types.client_metadata_url_type
     import capo_cognito_identity_provider.types.client_name_type
     import capo_cognito_identity_provider.types.client_permission_list_type
     import capo_cognito_identity_provider.types.client_secret_id_type
@@ -143,6 +149,8 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.confirm_sign_up_response
     import capo_cognito_identity_provider.types.confirmation_code_type
     import capo_cognito_identity_provider.types.context_data_type
+    import capo_cognito_identity_provider.types.create_cimd_policy_request
+    import capo_cognito_identity_provider.types.create_cimd_policy_response
     import capo_cognito_identity_provider.types.create_group_request
     import capo_cognito_identity_provider.types.create_group_response
     import capo_cognito_identity_provider.types.create_identity_provider_request
@@ -168,6 +176,8 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.custom_domain_config_type
     import capo_cognito_identity_provider.types.date_type
     import capo_cognito_identity_provider.types.dcr_configuration_type
+    import capo_cognito_identity_provider.types.delete_cimd_policy_request
+    import capo_cognito_identity_provider.types.delete_cimd_policy_response
     import capo_cognito_identity_provider.types.delete_group_request
     import capo_cognito_identity_provider.types.delete_identity_provider_request
     import capo_cognito_identity_provider.types.delete_managed_login_branding_request
@@ -188,6 +198,8 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.delete_web_authn_credential_response
     import capo_cognito_identity_provider.types.deletion_protection_type
     import capo_cognito_identity_provider.types.delivery_medium_list_type
+    import capo_cognito_identity_provider.types.describe_cimd_policy_request
+    import capo_cognito_identity_provider.types.describe_cimd_policy_response
     import capo_cognito_identity_provider.types.describe_identity_provider_request
     import capo_cognito_identity_provider.types.describe_identity_provider_response
     import capo_cognito_identity_provider.types.describe_managed_login_branding_by_client_request
@@ -288,6 +300,10 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.lambda_config_type
     import capo_cognito_identity_provider.types.limit_definition_type
     import capo_cognito_identity_provider.types.links_type
+    import capo_cognito_identity_provider.types.list_cimd_policies_request
+    import capo_cognito_identity_provider.types.list_cimd_policies_response
+    import capo_cognito_identity_provider.types.list_client_metadata_ur_ls_request
+    import capo_cognito_identity_provider.types.list_client_metadata_ur_ls_response
     import capo_cognito_identity_provider.types.list_devices_request
     import capo_cognito_identity_provider.types.list_devices_response
     import capo_cognito_identity_provider.types.list_groups_request
@@ -327,6 +343,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.logout_ur_ls_list_type
     import capo_cognito_identity_provider.types.managed_login_branding_id_type
     import capo_cognito_identity_provider.types.message_action_type
+    import capo_cognito_identity_provider.types.metadata_url_type
     import capo_cognito_identity_provider.types.mfa_option_list_type
     import capo_cognito_identity_provider.types.o_auth_flows_type
     import capo_cognito_identity_provider.types.pagination_key
@@ -419,6 +436,10 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.untag_resource_response
     import capo_cognito_identity_provider.types.update_auth_event_feedback_request
     import capo_cognito_identity_provider.types.update_auth_event_feedback_response
+    import capo_cognito_identity_provider.types.update_cimd_policy_request
+    import capo_cognito_identity_provider.types.update_cimd_policy_response
+    import capo_cognito_identity_provider.types.update_client_metadata_url_state_request
+    import capo_cognito_identity_provider.types.update_client_metadata_url_state_response
     import capo_cognito_identity_provider.types.update_device_status_request
     import capo_cognito_identity_provider.types.update_device_status_response
     import capo_cognito_identity_provider.types.update_group_request
@@ -444,6 +465,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.update_user_pool_replica_response
     import capo_cognito_identity_provider.types.update_user_pool_request
     import capo_cognito_identity_provider.types.update_user_pool_response
+    import capo_cognito_identity_provider.types.url_pattern_list_type
     import capo_cognito_identity_provider.types.user_attribute_update_settings_type
     import capo_cognito_identity_provider.types.user_context_data_type
     import capo_cognito_identity_provider.types.user_filter_type
@@ -3759,6 +3781,98 @@ class AsyncCognitoIdentityProviderClient:
         await response.response.aclose()
         return response.output
 
+    async def create_cimd_policy(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
+        policy_name: "capo_cognito_identity_provider.types.cimd_policy_name_type.CIMDPolicyNameType",
+        url_patterns: "capo_cognito_identity_provider.types.url_pattern_list_type.URLPatternListType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+        cache_duration: Optional[
+            "capo_cognito_identity_provider.types.cache_duration_type.CacheDurationType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.create_cimd_policy_response.CreateCIMDPolicyResponse":
+        """<p>Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy lets OAuth clients identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool where you want to create the CIMD policy.</p>
+            client_id: <p>The ID of the app client that you want to associate with the CIMD policy.</p>
+            policy_name: <p>A friendly name for the CIMD policy.</p>
+            cache_duration: <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
+            url_patterns: <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.feature_unavailable_in_tier_exception.FeatureUnavailableInTierException: <p>This exception is thrown when a feature that you attempted to use or configure isn't included in your user pool's current feature plan. This can occur when:</p> <ul> <li> <p>You configure a feature that your feature plan doesn't support.</p> </li> <li> <p>You make a request that uses a feature that requires a higher feature plan.</p> </li> </ul> <p>To resolve this issue, upgrade your user pool to a feature plan that includes the feature.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.limit_exceeded_exception.LimitExceededException: <p>This exception is thrown when a user exceeds the limit for a requested Amazon Web Services resource.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.create_cimd_policy_request.CreateCIMDPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.create_cimd_policy_response.CreateCIMDPolicyResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.create_cimd_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.create_cimd_policy.async_create_cimd_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cognito_identity_provider.types.create_cimd_policy_request.CreateCIMDPolicyRequest",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.create_cimd_policy_request
+
+            return capo_cognito_identity_provider.types.create_cimd_policy_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.create_cimd_policy_response.CreateCIMDPolicyResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.create_cimd_policy_response
+
+            return capo_cognito_identity_provider.types.create_cimd_policy_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateCIMDPolicy",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cognito_identity_provider.types.create_cimd_policy_request.CreateCIMDPolicyRequest = {
+            "user_pool_id": user_pool_id,
+            "client_id": client_id,
+            "policy_name": policy_name,
+            "url_patterns": url_patterns,
+        }
+        if cache_duration is not None:
+            input_["cache_duration"] = cache_duration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_group(
         self,
         group_name: "capo_cognito_identity_provider.types.group_name_type.GroupNameType",
@@ -4519,6 +4633,9 @@ class AsyncCognitoIdentityProviderClient:
         refresh_token_rotation: Optional[
             "capo_cognito_identity_provider.types.refresh_token_rotation_type.RefreshTokenRotationType"
         ] = None,
+        publish_secrets_in_aws_secrets_manager: Optional[
+            "capo_cognito_identity_provider.types.wrapped_boolean_type.WrappedBooleanType"
+        ] = None,
     ) -> "capo_cognito_identity_provider.types.create_user_pool_client_response.CreateUserPoolClientResponse":
         """<p>Creates an app client in a user pool. This operation sets basic and advanced configuration options.</p> <p>Unlike app clients created in the console, Amazon Cognito doesn't automatically assign a branding style to app clients that you configure with this API operation. Managed login and classic hosted UI pages aren't available for your client until after you apply a branding style.</p> <important> <p>If you don't provide a value for an attribute, Amazon Cognito sets it to its default value.</p> </important> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
@@ -4547,6 +4664,7 @@ class AsyncCognitoIdentityProviderClient:
             enable_propagate_additional_user_context_data: <p>When <code>true</code>, your application can include additional <code>UserContextData</code> in authentication requests. This data includes the IP address, and contributes to analysis by threat protection features. For more information about propagation of user context data, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint">Adding session data to API requests</a>. If you don’t include this parameter, you can't send the source IP address to Amazon Cognito threat protection features. You can only activate <code>EnablePropagateAdditionalUserContextData</code> in an app client that has a client secret.</p>
             auth_session_validity: <p>Amazon Cognito creates a session token for each API request in an authentication flow. <code>AuthSessionValidity</code> is the duration, in minutes, of that session token. Your user pool native user must respond to each authentication challenge before the session expires.</p>
             refresh_token_rotation: <p>The configuration of your app client for refresh token rotation. When enabled, your app client issues new ID, access, and refresh tokens when users renew their sessions with refresh tokens. When disabled, token refresh issues only ID and access tokens.</p>
+            publish_secrets_in_aws_secrets_manager: <p>Specifies whether Amazon Cognito stores and manages this app client's secret in <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services Secrets Manager</a> instead of returning the plaintext value. Applies only when <code>GenerateSecret</code> is <code>true</code>. When you set this parameter to <code>true</code>, the response returns <code>ClientSecretArn</code> instead of <code>ClientSecret</code>. Amazon Cognito starts the first rotation of the secret right away, and then rotates the secret every 7 days by default. You can change the rotation schedule in Secrets Manager.</p> <p>Defaults to <code>false</code>. If you don't set this parameter, Amazon Cognito doesn't manage the secret in Secrets Manager and returns the plaintext <code>ClientSecret</code> value. The Amazon Cognito console turns on this option by default when it creates an app client with a generated client secret.</p>
 
         Raises:
             capo_cognito_identity_provider.errors.feature_unavailable_in_tier_exception.FeatureUnavailableInTierException: <p>This exception is thrown when a feature that you attempted to use or configure isn't included in your user pool's current feature plan. This can occur when:</p> <ul> <li> <p>You configure a feature that your feature plan doesn't support.</p> </li> <li> <p>You make a request that uses a feature that requires a higher feature plan.</p> </li> </ul> <p>To resolve this issue, upgrade your user pool to a feature plan that includes the feature.</p>
@@ -4661,6 +4779,10 @@ class AsyncCognitoIdentityProviderClient:
             input_["auth_session_validity"] = auth_session_validity
         if refresh_token_rotation is not None:
             input_["refresh_token_rotation"] = refresh_token_rotation
+        if publish_secrets_in_aws_secrets_manager is not None:
+            input_["publish_secrets_in_aws_secrets_manager"] = (
+                publish_secrets_in_aws_secrets_manager
+            )
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4804,6 +4926,61 @@ class AsyncCognitoIdentityProviderClient:
         }
         if user_pool_tags is not None:
             input_["user_pool_tags"] = user_pool_tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_cimd_policy(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.delete_cimd_policy_response.DeleteCIMDPolicyResponse":
+        """<p>Deletes a Client ID Metadata Document (CIMD) policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool that contains the CIMD policy.</p>
+            cimd_policy_id: <p>The ID of the CIMD policy that you want to delete.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.delete_cimd_policy_request.DeleteCIMDPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.delete_cimd_policy_response.DeleteCIMDPolicyResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.delete_cimd_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.delete_cimd_policy.async_delete_cimd_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteCIMDPolicy")
+        )
+        input_: capo_cognito_identity_provider.types.delete_cimd_policy_request.DeleteCIMDPolicyRequest = {
+            "user_pool_id": user_pool_id,
+            "cimd_policy_id": cimd_policy_id,
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5556,6 +5733,69 @@ class AsyncCognitoIdentityProviderClient:
         input_: capo_cognito_identity_provider.types.delete_web_authn_credential_request.DeleteWebAuthnCredentialRequest = {
             "access_token": access_token,
             "credential_id": credential_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def describe_cimd_policy(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.describe_cimd_policy_response.DescribeCIMDPolicyResponse":
+        """<p>Returns the configuration of a Client ID Metadata Document (CIMD) policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool that contains the CIMD policy.</p>
+            cimd_policy_id: <p>The ID of the CIMD policy that you want to describe.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.describe_cimd_policy_request.DescribeCIMDPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.describe_cimd_policy_response.DescribeCIMDPolicyResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.describe_cimd_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.describe_cimd_policy.async_describe_cimd_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.describe_cimd_policy_response.DescribeCIMDPolicyResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.describe_cimd_policy_response
+
+            return capo_cognito_identity_provider.types.describe_cimd_policy_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeCIMDPolicy", redact_output=_redact_output),
+        )
+        input_: capo_cognito_identity_provider.types.describe_cimd_policy_request.DescribeCIMDPolicyRequest = {
+            "user_pool_id": user_pool_id,
+            "cimd_policy_id": cimd_policy_id,
         }
 
         response = await aexecute_pipeline(
@@ -7931,7 +8171,7 @@ class AsyncCognitoIdentityProviderClient:
         *,
         config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
     ) -> "capo_cognito_identity_provider.types.initiate_point_in_time_recovery_response.InitiatePointInTimeRecoveryResponse":
-        """<p>Initiates a point-in-time recovery of a user pool to a time in the past that you specify. This operation is the first step of a recovery and doesn't change your user pool data. Amazon Cognito pauses write operations in the user pool and generates a recovery preview when capacity is available in the Amazon Web Services Region, so the preview might not be available immediately. The preview shows the number of entities that the recovery creates, updates, and deletes. To check the status of the recovery and review the preview, make a request. When the status is <code>PREVIEW_GENERATED</code>, apply the recovery with a request or discard it with a request. The time that it takes to generate the recovery preview doesn't depend on the size of your user pool.</p> <important> <p>Point-in-time recovery is a disaster recovery feature. Use it to recover from accidental or unauthorized changes that affect your user data, for example the deletion or corruption of many users. Don't use point-in-time recovery to remove users that were created recently or to revert changes to individual users. To delete or update individual users, use operations like and .</p> </important> <p>While a recovery is in progress, Amazon Cognito blocks operations that write to the user pool, for example user sign-up, user creation, and attribute updates. Sign-in and read operations continue to work, with the following exceptions.</p> <ul> <li> <p>Users who must set a new password, set up MFA, or respond to a TOTP MFA challenge can't complete sign-in. Sign-in with the <code>NEW_PASSWORD_REQUIRED</code>, <code>MFA_SETUP</code>, and <code>SOFTWARE_TOKEN_MFA</code> challenges fails until the recovery ends.</p> </li> <li> <p>Federated users can sign in only if they have previously signed in to the user pool and their attributes from the external identity provider haven't changed.</p> </li> <li> <p>You can't create or start user import jobs. Start your import jobs after the recovery ends.</p> </li> </ul> <p>If you don't start or cancel the recovery within 24 hours after you initiate it, the recovery preview expires. Amazon Cognito then resumes write operations and doesn't change your user pool data. The 24-hour period includes the time that Amazon Cognito waits for available capacity.</p> <p>A point-in-time recovery restores user data, including user profiles and attributes, group memberships, passwords, MFA settings, and passkeys. It doesn't restore user pool configuration, for example app clients, the attribute schema, encryption settings, or multi-Region replication settings. Users who changed their password after the recovery point keep their current password.</p> <p>The following requirements and limits apply to point-in-time recovery.</p> <ul> <li> <p>Your user pool must be on the Essentials or Plus <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html">feature plan</a>. With the Essentials feature plan, you can recover your user pool to a point in time up to 1 day in the past. With the Plus feature plan, you can recover up to 14 days in the past. Your user pool must have been on the required feature plan at the recovery point. For example, to recover to a point in time 14 days ago, your user pool must have been on the Plus feature plan for the past 14 days.</p> </li> <li> <p>The recovery point must be at least 15 minutes in the past and can't be earlier than the creation time of the user pool.</p> </li> <li> <p>A user pool can have only one active recovery at a time.</p> </li> <li> <p>An Amazon Web Services account can have up to five active recoveries at a time across all of its user pools. An organization in Amazon Web Services Organizations can have up to ten active recoveries at a time across all of its accounts.</p> </li> <li> <p>You can complete one recovery of a user pool in a 24-hour period.</p> </li> <li> <p>You can create up to three recovery previews of a user pool, ten recovery previews in an Amazon Web Services account, and 15 recovery previews in an organization in Amazon Web Services Organizations in a 24-hour period. You can create up to ten recovery previews of a user pool in a 30-day period.</p> </li> <li> <p>You can't initiate a recovery while a user import job is in progress in your user pool. Wait for the import job to complete, or stop it with a request, and then initiate the recovery.</p> </li> <li> <p>In a user pool with multi-Region replication, you can initiate a recovery only in the primary Amazon Web Services Region, and only after replication is complete.</p> </li> <li> <p>If your user pool uses a customer managed key in KMS for encryption, the key must remain enabled and accessible to Amazon Cognito for the duration of the recovery.</p> </li> <li> <p>Some user pools don't support point-in-time recovery, for example some older user pools and user pools that contain user data with characters or formats that point-in-time recovery doesn't support. If your user pool doesn't support it, Amazon Cognito returns an error when you initiate a recovery. To get help with this limitation, contact Amazon Web Services Support.</p> </li> </ul> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+        """<p>Initiates a point-in-time recovery of a user pool to a time in the past that you specify. This operation is the first step of a recovery and doesn't change your user pool data. Amazon Cognito pauses write operations in the user pool and generates a recovery preview, which might not be available immediately. The preview shows the number of entities that the recovery creates, updates, and deletes. To check the status of the recovery and review the preview, make a request. When the status is <code>PREVIEW_GENERATED</code>, apply the recovery with a request or discard it with a request. The time that it takes to generate the recovery preview doesn't depend on the size of your user pool.</p> <important> <p>Point-in-time recovery is a disaster recovery feature. Use it to recover from accidental or unauthorized changes that affect your user data, for example the deletion or corruption of many users. Don't use point-in-time recovery to remove users that were created recently or to revert changes to individual users. To delete or update individual users, use operations like and .</p> </important> <p>While a recovery is in progress, Amazon Cognito blocks operations that write to the user pool, for example user sign-up, user creation, and attribute updates. Sign-in and read operations continue to work, with the following exceptions:</p> <ul> <li> <p>Users who must set a new password, set up MFA, or respond to a TOTP MFA challenge can't complete sign-in. Sign-in with the <code>NEW_PASSWORD_REQUIRED</code>, <code>MFA_SETUP</code>, and <code>SOFTWARE_TOKEN_MFA</code> challenges fails until the recovery ends.</p> </li> <li> <p>Federated users can sign in only if they have previously signed in to the user pool and their attributes from the external identity provider haven't changed.</p> </li> <li> <p>You can't create or start user import jobs. Start your import jobs after the recovery ends.</p> </li> </ul> <p>If you don't start or cancel the recovery within 24 hours after you initiate it, the recovery preview expires. Amazon Cognito then resumes write operations and doesn't change your user pool data. The 24-hour period includes the time that Amazon Cognito takes to generate the recovery preview.</p> <p>A point-in-time recovery restores user data, including user profiles and attributes, group memberships, passwords, MFA settings, and passkeys. It doesn't restore user pool configuration, for example app clients, the attribute schema, encryption settings, or multi-Region replication settings. Users who changed their password after the recovery point keep their current password.</p> <p>The following requirements and limits apply to point-in-time recovery:</p> <ul> <li> <p>Your user pool must be on the Essentials or Plus <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html">feature plan</a>. With the Essentials feature plan, you can recover your user pool to a point in time up to 1 day in the past. With the Plus feature plan, you can recover up to 14 days in the past. Your user pool must have been on the required feature plan at the recovery point. For example, to recover to a point in time 14 days ago, your user pool must have been on the Plus feature plan for the past 14 days.</p> </li> <li> <p>The recovery point must be at least 15 minutes in the past and can't be earlier than the creation time of the user pool.</p> </li> <li> <p>A user pool can have only one active recovery at a time.</p> </li> <li> <p>An Amazon Web Services account can have up to five active recoveries at a time across all of its user pools. An organization in Amazon Web Services Organizations can have up to ten active recoveries at a time across all of its accounts.</p> </li> <li> <p>You can complete one recovery of a user pool in a 24-hour period.</p> </li> <li> <p>You can create up to three recovery previews of a user pool, ten recovery previews in an Amazon Web Services account, and 15 recovery previews in an organization in Amazon Web Services Organizations in a 24-hour period. You can create up to ten recovery previews of a user pool in a 30-day period.</p> </li> <li> <p>You can't initiate a recovery while a user import job is in progress in your user pool. Wait for the import job to complete, or stop it with a request, and then initiate the recovery.</p> </li> <li> <p>In a user pool with multi-Region replication, you can initiate a recovery only in the primary Amazon Web Services Region, and only after replication is complete.</p> </li> <li> <p>If your user pool uses a customer managed key in KMS for encryption, the key must remain enabled and accessible to Amazon Cognito for the duration of the recovery.</p> </li> <li> <p>Some user pools don't support point-in-time recovery, for example some older user pools and user pools that contain user data with characters or formats that point-in-time recovery doesn't support. If your user pool doesn't support it, Amazon Cognito returns an error when you initiate a recovery. To get help with this limitation, contact Amazon Web Services Support.</p> </li> </ul> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
         Args:
             user_pool_id: <p>The ID of the user pool that you want to recover.</p>
@@ -7980,6 +8220,199 @@ class AsyncCognitoIdentityProviderClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def list_cimd_policies(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
+        ] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.list_cimd_policies_response.ListCIMDPoliciesResponse":
+        """<p>Lists the Client ID Metadata Document (CIMD) policies in a user pool.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool whose CIMD policies you want to list.</p>
+            next_token: <p>This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.</p>
+            max_results: <p>The maximum number of CIMD policies that you want Amazon Cognito to return in the response.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.list_cimd_policies_request.ListCIMDPoliciesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.list_cimd_policies_response.ListCIMDPoliciesResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_cimd_policies
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_cimd_policies.async_list_cimd_policies(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.list_cimd_policies_response.ListCIMDPoliciesResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.list_cimd_policies_response
+
+            return capo_cognito_identity_provider.types.list_cimd_policies_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListCIMDPolicies", redact_output=_redact_output),
+        )
+        input_: capo_cognito_identity_provider.types.list_cimd_policies_request.ListCIMDPoliciesRequest = {
+            "user_pool_id": user_pool_id
+        }
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_cimd_policies(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
+        ] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType"
+        ] = None,
+    ) -> "AsyncIterator[capo_cognito_identity_provider.types.cimd_policy_summary_type.CIMDPolicySummaryType]":
+        _token = next_token
+        while True:
+            _response = await self.list_cimd_policies(
+                user_pool_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("cimd_policies",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_client_metadata_ur_ls(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
+        ] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.list_client_metadata_ur_ls_response.ListClientMetadataURLsResponse":
+        """<p>Lists the client ID metadata document URLs that Amazon Cognito has received for a Client ID Metadata Document (CIMD) policy, with the cache state of each URL.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool that contains the CIMD policy.</p>
+            cimd_policy_id: <p>The ID of the CIMD policy whose client metadata document URLs you want to list.</p>
+            next_token: <p>This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.</p>
+            max_results: <p>The maximum number of URLs that you want Amazon Cognito to return in the response.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.list_client_metadata_ur_ls_request.ListClientMetadataURLsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.list_client_metadata_ur_ls_response.ListClientMetadataURLsResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_client_metadata_ur_ls
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.list_client_metadata_ur_ls.async_list_client_metadata_ur_ls(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListClientMetadataURLs")
+        )
+        input_: capo_cognito_identity_provider.types.list_client_metadata_ur_ls_request.ListClientMetadataURLsRequest = {
+            "user_pool_id": user_pool_id,
+            "cimd_policy_id": cimd_policy_id,
+        }
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_client_metadata_ur_ls(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+        next_token: Optional[
+            "capo_cognito_identity_provider.types.pagination_key_type.PaginationKeyType"
+        ] = None,
+        max_results: Optional[
+            "capo_cognito_identity_provider.types.pool_query_limit_type.PoolQueryLimitType"
+        ] = None,
+    ) -> "AsyncIterator[capo_cognito_identity_provider.types.client_metadata_url_type.ClientMetadataURLType]":
+        _token = next_token
+        while True:
+            _response = await self.list_client_metadata_ur_ls(
+                user_pool_id,
+                cimd_policy_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("client_metadata_ur_ls",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def list_devices(
         self,
@@ -10883,6 +11316,166 @@ class AsyncCognitoIdentityProviderClient:
         await response.response.aclose()
         return response.output
 
+    async def update_cimd_policy(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
+        client_id: "capo_cognito_identity_provider.types.client_id_type.ClientIdType",
+        url_patterns: "capo_cognito_identity_provider.types.url_pattern_list_type.URLPatternListType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+        policy_name: Optional[
+            "capo_cognito_identity_provider.types.cimd_policy_name_type.CIMDPolicyNameType"
+        ] = None,
+        cache_duration: Optional[
+            "capo_cognito_identity_provider.types.cache_duration_type.CacheDurationType"
+        ] = None,
+    ) -> "capo_cognito_identity_provider.types.update_cimd_policy_response.UpdateCIMDPolicyResponse":
+        """<p>Updates the configuration of a Client ID Metadata Document (CIMD) policy.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool that contains the CIMD policy.</p>
+            cimd_policy_id: <p>The ID of the CIMD policy that you want to update.</p>
+            client_id: <p>The ID of the app client that you want to associate with the CIMD policy.</p>
+            policy_name: <p>A friendly name for the CIMD policy.</p>
+            cache_duration: <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).</p>
+            url_patterns: <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns. Patterns can contain the <code>*</code> wildcard character.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
+            capo_cognito_identity_provider.errors.feature_unavailable_in_tier_exception.FeatureUnavailableInTierException: <p>This exception is thrown when a feature that you attempted to use or configure isn't included in your user pool's current feature plan. This can occur when:</p> <ul> <li> <p>You configure a feature that your feature plan doesn't support.</p> </li> <li> <p>You make a request that uses a feature that requires a higher feature plan.</p> </li> </ul> <p>To resolve this issue, upgrade your user pool to a feature plan that includes the feature.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.limit_exceeded_exception.LimitExceededException: <p>This exception is thrown when a user exceeds the limit for a requested Amazon Web Services resource.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.update_cimd_policy_request.UpdateCIMDPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.update_cimd_policy_response.UpdateCIMDPolicyResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.update_cimd_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.update_cimd_policy.async_update_cimd_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cognito_identity_provider.types.update_cimd_policy_request.UpdateCIMDPolicyRequest",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.update_cimd_policy_request
+
+            return capo_cognito_identity_provider.types.update_cimd_policy_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cognito_identity_provider.types.update_cimd_policy_response.UpdateCIMDPolicyResponse",
+        ) -> dict[str, Any]:
+            import capo_cognito_identity_provider.types.update_cimd_policy_response
+
+            return capo_cognito_identity_provider.types.update_cimd_policy_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "UpdateCIMDPolicy",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cognito_identity_provider.types.update_cimd_policy_request.UpdateCIMDPolicyRequest = {
+            "user_pool_id": user_pool_id,
+            "cimd_policy_id": cimd_policy_id,
+            "client_id": client_id,
+            "url_patterns": url_patterns,
+        }
+        if policy_name is not None:
+            input_["policy_name"] = policy_name
+        if cache_duration is not None:
+            input_["cache_duration"] = cache_duration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_client_metadata_url_state(
+        self,
+        user_pool_id: "capo_cognito_identity_provider.types.user_pool_id_type.UserPoolIdType",
+        cimd_policy_id: "capo_cognito_identity_provider.types.cimd_policy_id_type.CIMDPolicyIdType",
+        url: "capo_cognito_identity_provider.types.metadata_url_type.MetadataURLType",
+        action: "capo_cognito_identity_provider.types.cimd_cache_action_type.CIMDCacheActionType",
+        *,
+        config_overrides: Optional[AsyncCognitoIdentityProviderClientConfig] = None,
+    ) -> "capo_cognito_identity_provider.types.update_client_metadata_url_state_response.UpdateClientMetadataURLStateResponse":
+        """<p>Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
+
+        Args:
+            user_pool_id: <p>The ID of the user pool that contains the CIMD policy.</p>
+            cimd_policy_id: <p>The ID of the CIMD policy that the URL belongs to.</p>
+            url: <p>The client metadata document URL whose cache state you want to change.</p>
+            action: <p>The action to take on the cached client metadata document. <code>REFRESH</code> retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached document.</p>
+
+        Raises:
+            capo_cognito_identity_provider.errors.cached_cimdurl_does_not_exist_exception.CachedCIMDURLDoesNotExistException: <p>This exception is thrown when Amazon Cognito doesn't have a cached client metadata document for the URL in the request.</p>
+            capo_cognito_identity_provider.errors.feature_unavailable_in_tier_exception.FeatureUnavailableInTierException: <p>This exception is thrown when a feature that you attempted to use or configure isn't included in your user pool's current feature plan. This can occur when:</p> <ul> <li> <p>You configure a feature that your feature plan doesn't support.</p> </li> <li> <p>You make a request that uses a feature that requires a higher feature plan.</p> </li> </ul> <p>To resolve this issue, upgrade your user pool to a feature plan that includes the feature.</p>
+            capo_cognito_identity_provider.errors.internal_error_exception.InternalErrorException: <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+            capo_cognito_identity_provider.errors.invalid_parameter_exception.InvalidParameterException: <p>This exception is thrown when the Amazon Cognito service encounters an invalid parameter.</p>
+            capo_cognito_identity_provider.errors.not_authorized_exception.NotAuthorizedException: <p>This exception is thrown when a user isn't authorized.</p>
+            capo_cognito_identity_provider.errors.operation_not_enabled_exception.OperationNotEnabledException: <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+            capo_cognito_identity_provider.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when the Amazon Cognito service can't find the requested resource.</p>
+            capo_cognito_identity_provider.errors.too_many_requests_exception.TooManyRequestsException: <p>This exception is thrown when the user has made too many requests for a given operation.</p>
+            capo_cognito_identity_provider.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cognito_identity_provider.types.update_client_metadata_url_state_request.UpdateClientMetadataURLStateRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cognito_identity_provider.types.update_client_metadata_url_state_response.UpdateClientMetadataURLStateResponse"
+        ]:
+            import capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.update_client_metadata_url_state
+
+            (
+                output,
+                http_response,
+            ) = await capo_cognito_identity_provider._operations.aws_cognito_identity_provider_service.update_client_metadata_url_state.async_update_client_metadata_url_state(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateClientMetadataURLState")
+        )
+        input_: capo_cognito_identity_provider.types.update_client_metadata_url_state_request.UpdateClientMetadataURLStateRequest = {
+            "user_pool_id": user_pool_id,
+            "cimd_policy_id": cimd_policy_id,
+            "url": url,
+            "action": action,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_device_status(
         self,
         access_token: "capo_cognito_identity_provider.types.token_model_type.TokenModelType",
@@ -11760,6 +12353,9 @@ class AsyncCognitoIdentityProviderClient:
         refresh_token_rotation: Optional[
             "capo_cognito_identity_provider.types.refresh_token_rotation_type.RefreshTokenRotationType"
         ] = None,
+        publish_secrets_in_aws_secrets_manager: Optional[
+            "capo_cognito_identity_provider.types.wrapped_boolean_type.WrappedBooleanType"
+        ] = None,
     ) -> "capo_cognito_identity_provider.types.update_user_pool_client_response.UpdateUserPoolClientResponse":
         """<p>Given a user pool app client ID, updates the configuration. To avoid setting parameters to Amazon Cognito defaults, construct this API request to pass the existing configuration of your app client, modified to include the changes that you want to make.</p> <important> <p>If you don't provide a value for an attribute, Amazon Cognito sets it to its default value.</p> </important> <p>Unlike app clients created in the console, Amazon Cognito doesn't automatically assign a branding style to app clients that you configure with this API operation. Managed login and classic hosted UI pages aren't available for your client until after you apply a branding style.</p> <note> <p>Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.</p> <p class="title"> <b>Learn more</b> </p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-signing.html">Signing Amazon Web Services API Requests</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-API-operations.html">Using the Amazon Cognito user pools API and user pool endpoints</a> </p> </li> </ul> </note>
 
@@ -11787,6 +12383,7 @@ class AsyncCognitoIdentityProviderClient:
             enable_propagate_additional_user_context_data: <p>When <code>true</code>, your application can include additional <code>UserContextData</code> in authentication requests. This data includes the IP address, and contributes to analysis by threat protection features. For more information about propagation of user context data, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint">Adding session data to API requests</a>. If you don’t include this parameter, you can't send the source IP address to Amazon Cognito threat protection features. You can only activate <code>EnablePropagateAdditionalUserContextData</code> in an app client that has a client secret.</p>
             auth_session_validity: <p>Amazon Cognito creates a session token for each API request in an authentication flow. <code>AuthSessionValidity</code> is the duration, in minutes, of that session token. Your user pool native user must respond to each authentication challenge before the session expires.</p>
             refresh_token_rotation: <p>The configuration of your app client for refresh token rotation. When enabled, your app client issues new ID, access, and refresh tokens when users renew their sessions with refresh tokens. When disabled, token refresh issues only ID and access tokens.</p>
+            publish_secrets_in_aws_secrets_manager: <p>Specifies whether Amazon Cognito stores and manages this app client's secret in <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services Secrets Manager</a> instead of returning the plaintext value. When you set this parameter to <code>true</code>, the response returns <code>ClientSecretArn</code> instead of <code>ClientSecret</code>. By default, Amazon Cognito rotates the secret every 7 days. You can change the rotation schedule in Secrets Manager.</p> <p>Set to <code>true</code> to migrate an existing generated secret into Secrets Manager, or <code>false</code> to move it back to Amazon Cognito and delete the Secrets Manager secret. If you omit this parameter, Amazon Cognito doesn't change how it manages the existing secret. Applies only to app clients that already have a generated secret.</p> <p>When you set it to <code>true</code>, Amazon Cognito starts managing the app client's secret in Secrets Manager and rotates it right away. If the app client has two secrets, that first rotation deletes the older one.</p> <important> <p>When you set this parameter to <code>false</code>, Amazon Cognito immediately and permanently deletes the Secrets Manager secret. There's no recovery window. Applications that read the secret from Secrets Manager can no longer get it.</p> </important>
 
         Raises:
             capo_cognito_identity_provider.errors.concurrent_modification_exception.ConcurrentModificationException: <p>This exception is thrown if two or more modifications are happening concurrently.</p>
@@ -11893,6 +12490,10 @@ class AsyncCognitoIdentityProviderClient:
             input_["auth_session_validity"] = auth_session_validity
         if refresh_token_rotation is not None:
             input_["refresh_token_rotation"] = refresh_token_rotation
+        if publish_secrets_in_aws_secrets_manager is not None:
+            input_["publish_secrets_in_aws_secrets_manager"] = (
+                publish_secrets_in_aws_secrets_manager
+            )
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

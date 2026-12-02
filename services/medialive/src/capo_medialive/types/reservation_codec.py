@@ -10,6 +10,7 @@ ReservationCodec: TypeAlias = Literal[
     "AUDIO",
     "LINK",
     "AV1",
+    "JPEGXS",
 ]
 
 

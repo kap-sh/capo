@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.date_time
     import capo_ec2.types.integer
     import capo_ec2.types.millisecond_date_time
+    import capo_ec2.types.multi_availability_zone_volume_configuration
     import capo_ec2.types.operator_response
     import capo_ec2.types.string
     import capo_ec2.types.volume_id
@@ -52,6 +53,10 @@ class VolumeRecycleBinInfo(TypedDict, closed=True):
         "capo_ec2.types.millisecond_date_time.MillisecondDateTime"
     ]
     """<p>The date and time when the volume is to be permanently deleted from the Recycle Bin.</p>"""
+    multi_availability_zone_configuration: NotRequired[
+        "capo_ec2.types.multi_availability_zone_volume_configuration.MultiAvailabilityZoneVolumeConfiguration"
+    ]
+    """<p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -114,6 +119,14 @@ def serialize_ec2_query(
 
         capo_ec2.types.millisecond_date_time.serialize_ec2_query(
             value["recycle_bin_exit_time"], pairs, f"{key_prefix}RecycleBinExitTime"
+        )
+    if "multi_availability_zone_configuration" in value:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        capo_ec2.types.multi_availability_zone_volume_configuration.serialize_ec2_query(
+            value["multi_availability_zone_configuration"],
+            pairs,
+            f"{key_prefix}MultiAvailabilityZoneConfiguration",
         )
 
 
@@ -188,6 +201,17 @@ def deserialize_ec2_query(el: Element) -> VolumeRecycleBinInfo:
         out["recycle_bin_exit_time"] = (
             capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
                 child_recycle_bin_exit_time
+            )
+        )
+    child_multi_availability_zone_configuration = el.find(
+        "multiAvailabilityZoneConfiguration"
+    )
+    if child_multi_availability_zone_configuration is not None:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        out["multi_availability_zone_configuration"] = (
+            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+                child_multi_availability_zone_configuration
             )
         )
     return out

@@ -15,14 +15,17 @@ class HttpParameters(TypedDict, closed=True):
     path_parameter_values: NotRequired[
         "capo_eventbridgev2.types.path_parameter_list.PathParameterList"
     ]
+    """<p>Values substituted, in order, for the path-parameter placeholders in an HTTP target's endpoint path.</p>"""
     header_parameters: NotRequired[
         "capo_eventbridgev2.types.header_parameters_map.HeaderParametersMap"
     ]
+    """<p>Map of HTTP header names to values, sent with the request to an HTTP target.</p>"""
     query_string_parameters: NotRequired[
         "capo_eventbridgev2.types.query_string_parameters_map.QueryStringParametersMap"
     ]
+    """<p>Map of query-string parameter names to values, appended to the request to an HTTP target.</p>"""
     invocation_timeout_seconds: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression."""
+    """<p>Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

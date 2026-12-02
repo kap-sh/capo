@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.scope_configuration
     import capo_network_security_manager.types.scope_id
     import capo_network_security_manager.types.scope_name
+    import capo_network_security_manager.types.specialized_scope_type
     import capo_network_security_manager.types.update_token
 
 
@@ -33,6 +34,10 @@ class UpdateScopeOutput(TypedDict, closed=True):
         "capo_network_security_manager.types.scope_configuration.ScopeConfiguration"
     ]
     """<p>The configuration that defines which accounts and resources are in scope.</p>"""
+    specialized_scope_type: NotRequired[
+        "capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType"
+    ]
+    """<p>The specialized type of the scope, if the scope is built for one specific purpose. A scope with no <code>specializedScopeType</code> is a standard scope that you can associate with a deployment. A specialized scope can be used only for the purpose that its type defines and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>"""
     status: "capo_network_security_manager.types.entity_status.EntityStatus"
     """<p>The current status of the resource: <code>DRAFT</code> (unpublished, editable) or <code>ACTIVE</code> (published, in use).</p>"""
     version: "capo_network_security_manager.types.entity_version.EntityVersion"
@@ -69,6 +74,14 @@ def serialize_json(value: UpdateScopeOutput) -> dict:
         out["scopeConfiguration"] = (
             capo_network_security_manager.types.scope_configuration.serialize_json(
                 value["scope_configuration"]
+            )
+        )
+    if "specialized_scope_type" in value:
+        import capo_network_security_manager.types.specialized_scope_type
+
+        out["specializedScopeType"] = (
+            capo_network_security_manager.types.specialized_scope_type.serialize_json(
+                value["specialized_scope_type"]
             )
         )
     import capo_network_security_manager.types.entity_status
@@ -116,6 +129,14 @@ def deserialize_json(data: dict) -> UpdateScopeOutput:
         out["scope_configuration"] = (
             capo_network_security_manager.types.scope_configuration.deserialize_json(
                 data["scopeConfiguration"]
+            )
+        )
+    if data.get("specializedScopeType") is not None:
+        import capo_network_security_manager.types.specialized_scope_type
+
+        out["specialized_scope_type"] = (
+            capo_network_security_manager.types.specialized_scope_type.deserialize_json(
+                data["specializedScopeType"]
             )
         )
     if data.get("status") is not None:

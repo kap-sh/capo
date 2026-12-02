@@ -312,6 +312,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agent.types.taggable_resources_arn
     import capo_bedrock_agent.types.tags_map
     import capo_bedrock_agent.types.tls_server_name
+    import capo_bedrock_agent.types.trusted_identity_sources
     import capo_bedrock_agent.types.untag_resource_request
     import capo_bedrock_agent.types.untag_resource_response
     import capo_bedrock_agent.types.update_agent_action_group_request
@@ -336,6 +337,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agent.types.update_prompt_response
     import capo_bedrock_agent.types.update_retrieval_instruction_request
     import capo_bedrock_agent.types.update_retrieval_instruction_response
+    import capo_bedrock_agent.types.user_context_mode_for_retrieval
     import capo_bedrock_agent.types.validate_flow_definition_request
     import capo_bedrock_agent.types.validate_flow_definition_response
     import capo_bedrock_agent.types.vector_ingestion_configuration
@@ -4950,6 +4952,12 @@ class AsyncBedrockAgentClient:
         storage_configuration: Optional[
             "capo_bedrock_agent.types.storage_configuration.StorageConfiguration"
         ] = None,
+        user_context_mode_for_retrieval: Optional[
+            "capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval"
+        ] = None,
+        trusted_identity_sources: Optional[
+            "capo_bedrock_agent.types.trusted_identity_sources.TrustedIdentitySources"
+        ] = None,
         tags: Optional["capo_bedrock_agent.types.tags_map.TagsMap"] = None,
     ) -> "capo_bedrock_agent.types.create_knowledge_base_response.CreateKnowledgeBaseResponse":
         """<p>Creates a knowledge base. A knowledge base contains your data sources so that Large Language Models (LLMs) can use your data. To create a knowledge base, you must first set up your data sources and configure a supported vector store. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowlege-base-prereq.html">Set up a knowledge base</a>.</p> <note> <p>To create a managed knowledge base, provide a <code>managedKnowledgeBaseConfiguration</code> during creation. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">Build a managed knowledge base</a>.</p> </note> <ul> <li> <p>Provide the <code>name</code> and an optional <code>description</code>.</p> </li> <li> <p>Provide the Amazon Resource Name (ARN) with permissions to create a knowledge base in the <code>roleArn</code> field.</p> </li> <li> <p>For managed knowledge bases, set <code>embeddingModelType</code> to <code>MANAGED</code> to use the service-managed embedding model, or <code>CUSTOM</code> with an <code>embeddingModelArn</code> to use your own. To use your own KMS key for encryption, provide the ARN in <code>serverSideEncryptionConfiguration</code>. No vector store configuration is required for managed knowledge bases.</p> </li> <li> <p>For self-managed knowledge bases, provide the embedding model to use in the <code>embeddingModelArn</code> field in the <code>knowledgeBaseConfiguration</code> object.</p> </li> <li> <p>For self-managed knowledge bases, provide the configuration for your vector store in the <code>storageConfiguration</code> object.</p> <ul> <li> <p>For an Amazon OpenSearch Service database, use the <code>opensearchServerlessConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-oss.html">Create a vector store in Amazon OpenSearch Service</a>.</p> </li> <li> <p>For an Amazon Aurora database, use the <code>RdsConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-rds.html">Create a vector store in Amazon Aurora</a>.</p> </li> <li> <p>For a Pinecone database, use the <code>pineconeConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-pinecone.html">Create a vector store in Pinecone</a>.</p> </li> <li> <p>For a Redis Enterprise Cloud database, use the <code>redisEnterpriseCloudConfiguration</code> object. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup-redis.html">Create a vector store in Redis Enterprise Cloud</a>.</p> </li> </ul> </li> </ul>
@@ -4961,6 +4969,8 @@ class AsyncBedrockAgentClient:
             role_arn: <p>The Amazon Resource Name (ARN) of the IAM role with permissions to invoke API operations on the knowledge base.</p>
             knowledge_base_configuration: <p>Contains details about the embeddings model used for the knowledge base.</p>
             storage_configuration: <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
+            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
             tags: <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
 
         Raises:
@@ -5028,6 +5038,10 @@ class AsyncBedrockAgentClient:
             input_["description"] = description
         if storage_configuration is not None:
             input_["storage_configuration"] = storage_configuration
+        if user_context_mode_for_retrieval is not None:
+            input_["user_context_mode_for_retrieval"] = user_context_mode_for_retrieval
+        if trusted_identity_sources is not None:
+            input_["trusted_identity_sources"] = trusted_identity_sources
         if tags is not None:
             input_["tags"] = tags
 
@@ -5513,6 +5527,12 @@ class AsyncBedrockAgentClient:
         metadata_configurations: Optional[
             "capo_bedrock_agent.types.metadata_configurations.MetadataConfigurations"
         ] = None,
+        user_context_mode_for_retrieval: Optional[
+            "capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval"
+        ] = None,
+        trusted_identity_sources: Optional[
+            "capo_bedrock_agent.types.trusted_identity_sources.TrustedIdentitySources"
+        ] = None,
     ) -> "capo_bedrock_agent.types.update_knowledge_base_response.UpdateKnowledgeBaseResponse":
         """<p>Updates the configuration of a knowledge base with the fields that you specify. Because all fields will be overwritten, you must include the same values for fields that you want to keep the same.</p> <p>You can change the following fields:</p> <ul> <li> <p> <code>name</code> </p> </li> <li> <p> <code>description</code> </p> </li> <li> <p> <code>roleArn</code> </p> </li> </ul> <p>You can't change the <code>knowledgeBaseConfiguration</code> or <code>storageConfiguration</code> fields, so you must specify the same configurations as when you created the knowledge base. You can send a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetKnowledgeBase.html">GetKnowledgeBase</a> request and copy the same configurations.</p>
 
@@ -5524,6 +5544,8 @@ class AsyncBedrockAgentClient:
             knowledge_base_configuration: <p>Specifies the configuration for the embeddings model used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
             storage_configuration: <p>Specifies the configuration for the vector store used for the knowledge base. You must use the same configuration as when the knowledge base was created.</p>
             metadata_configurations: <p>Specifies up to 30 custom metadata field configurations for a managed knowledge base.</p> <p>The list that you specify replaces the existing configurations. The update removes any configuration that you leave out, and its field is no longer searchable. An empty list removes all configurations. If you don't specify a list, the existing configurations don't change.</p>
+            user_context_mode_for_retrieval: <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+            trusted_identity_sources: <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
 
         Raises:
             capo_bedrock_agent.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5590,6 +5612,10 @@ class AsyncBedrockAgentClient:
             input_["storage_configuration"] = storage_configuration
         if metadata_configurations is not None:
             input_["metadata_configurations"] = metadata_configurations
+        if user_context_mode_for_retrieval is not None:
+            input_["user_context_mode_for_retrieval"] = user_context_mode_for_retrieval
+        if trusted_identity_sources is not None:
+            input_["trusted_identity_sources"] = trusted_identity_sources
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

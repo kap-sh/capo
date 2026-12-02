@@ -5,6 +5,7 @@
 - [InternalServerException](InternalServerException.md)
 - [InvalidRequestException](InvalidRequestException.md)
 - [MetadataException](MetadataException.md)
+- [RangeNotSatisfiableException](RangeNotSatisfiableException.md)
 - [ResourceNotFoundException](ResourceNotFoundException.md)
 - [SerializationError](SerializationError.md)
 - [ServiceError](ServiceError.md)

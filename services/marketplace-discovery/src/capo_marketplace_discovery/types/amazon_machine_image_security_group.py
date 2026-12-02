@@ -16,7 +16,7 @@ class AmazonMachineImageSecurityGroup(TypedDict, closed=True):
     to_port: "int"
     """<p>The end of the port range.</p>"""
     cidr_ip_addresses: "capo_marketplace_discovery.types.amazon_machine_image_cidr_ip_address_list.AmazonMachineImageCidrIpAddressList"
-    """<p>The IP address ranges in CIDR format.</p>"""
+    """<p>The IP address ranges in Classless Inter-Domain Routing (CIDR) format.</p>"""
 
 
 # --- restJson1 ser/de ---

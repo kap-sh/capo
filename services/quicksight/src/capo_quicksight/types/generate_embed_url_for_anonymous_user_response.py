@@ -19,7 +19,7 @@ class GenerateEmbedUrlForAnonymousUserResponse(TypedDict, closed=True):
     request_id: "capo_quicksight.types.string.String"
     """<p>The Amazon Web Services request ID for this operation.</p>"""
     anonymous_user_arn: "capo_quicksight.types.arn.Arn"
-    """<p>The Amazon Resource Name (ARN) to use for the anonymous Amazon Quick user.</p>"""
+    """<p>The Amazon Resource Name (ARN) to use for the anonymous Quick user.</p>"""
 
 
 # --- restJson1 ser/de ---

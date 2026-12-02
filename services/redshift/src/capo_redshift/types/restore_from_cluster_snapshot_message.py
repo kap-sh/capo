@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_redshift.types.catalog_name_string
     import capo_redshift.types.cluster_security_group_name_list
     import capo_redshift.types.iam_role_arn_list
+    import capo_redshift.types.identity_configuration
     import capo_redshift.types.integer_optional
     import capo_redshift.types.string
     import capo_redshift.types.vpc_security_group_id_list
@@ -118,6 +119,10 @@ class RestoreFromClusterSnapshotMessage(TypedDict, closed=True):
     """<p>The name of the Glue Data Catalog that will be associated with the cluster enabled with Amazon Redshift federated permissions.</p> <p>Constraints:</p> <ul> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Can only contain lowercase letters (a-z), numbers (0-9), underscores (_), and hyphens (-).</p> </li> </ul> <p>Pattern: <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p> <p>Example: <code>my-catalog_01</code> </p>"""
     redshift_idc_application_arn: NotRequired["capo_redshift.types.string.String"]
     """<p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a cluster enabled with Amazon Redshift federated permissions.</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration for the restored cluster.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -318,6 +323,12 @@ def serialize_query(
                 str(value["redshift_idc_application_arn"]),
             )
         )
+    if "identity_configuration" in value:
+        import capo_redshift.types.identity_configuration
+
+        capo_redshift.types.identity_configuration.serialize_query(
+            value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
+        )
 
 
 def deserialize_query(el: Element) -> RestoreFromClusterSnapshotMessage:
@@ -496,5 +507,14 @@ def deserialize_query(el: Element) -> RestoreFromClusterSnapshotMessage:
     if child_redshift_idc_application_arn is not None:
         out["redshift_idc_application_arn"] = str(
             child_redshift_idc_application_arn.text or ""
+        )
+    child_identity_configuration = el.find("IdentityConfiguration")
+    if child_identity_configuration is not None:
+        import capo_redshift.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift.types.identity_configuration.deserialize_query(
+                child_identity_configuration
+            )
         )
     return out

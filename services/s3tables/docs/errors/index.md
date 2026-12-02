@@ -2,6 +2,8 @@
 
 - [AccessDeniedException](AccessDeniedException.md)
 - [BadRequestException](BadRequestException.md)
+- [ChecksumMismatch](ChecksumMismatch.md)
+- [ChecksumUnavailable](ChecksumUnavailable.md)
 - [ConflictException](ConflictException.md)
 - [DeserializationError](DeserializationError.md)
 - [ForbiddenException](ForbiddenException.md)
@@ -11,6 +13,7 @@
 - [S3TablesError](S3TablesError.md)
 - [SerializationError](SerializationError.md)
 - [ServiceError](ServiceError.md)
+- [ServiceUnavailableException](ServiceUnavailableException.md)
 - [TooManyRequestsException](TooManyRequestsException.md)
 - [UnknownServiceError](UnknownServiceError.md)
 - [WaiterFailedError](WaiterFailedError.md)

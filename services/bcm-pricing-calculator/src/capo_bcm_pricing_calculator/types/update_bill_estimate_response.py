@@ -44,7 +44,7 @@ class UpdateBillEstimateResponse(TypedDict, closed=True):
     group_sharing_preference: NotRequired[
         "capo_bcm_pricing_calculator.types.group_sharing_preference_enum.GroupSharingPreferenceEnum"
     ]
-    """<p>The setting for the reserved instance and savings plan group sharing used in this estimate.</p>"""
+    """<p>The setting for the reserved instance and savings plans group sharing used in this estimate.</p>"""
     cost_category_group_sharing_preference_arn: NotRequired[
         "capo_bcm_pricing_calculator.types.cost_category_arn.CostCategoryArn"
     ]

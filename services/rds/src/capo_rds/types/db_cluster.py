@@ -280,11 +280,11 @@ class DBCluster(TypedDict, closed=True):
     vpc_networking_enabled: NotRequired[
         "capo_rds.types.boolean_optional.BooleanOptional"
     ]
-    """<p>Indicates whether the DB cluster uses VPC-based networking.</p> <p>This setting is applicable only for Aurora PostgreSQL clusters created through express configuration.</p>"""
+    """<p>Indicates whether the DB cluster uses VPC-based networking. The value is <code>false</code> only for an Aurora PostgreSQL DB cluster without VPC networking.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p>"""
     internet_access_gateway_enabled: NotRequired[
         "capo_rds.types.boolean_optional.BooleanOptional"
     ]
-    """<p>Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway.</p> <p>This setting is applicable only for Aurora PostgreSQL clusters created through express configuration.</p>"""
+    """<p>Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>"""
 
 
 # --- awsQuery ser/de ---

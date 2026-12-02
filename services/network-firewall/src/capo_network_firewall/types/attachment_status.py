@@ -9,6 +9,7 @@ AttachmentStatus: TypeAlias = Literal[
     "ERROR",
     "SCALING",
     "READY",
+    "STANDBY",
 ]
 
 

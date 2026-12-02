@@ -31,7 +31,7 @@ class ProcessPaymentResponse(TypedDict, closed=True):
     payment_instrument_id: (
         "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId"
     )
-    """<p>The ID of the payment instrument used.</p>"""
+    """<p>The ID of the payment instrument used. For the <code>AWS_BILLING_X402</code> payment type, this is the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>.</p>"""
     payment_type: "capo_bedrock_agentcore.types.payment_type.PaymentType"
     """<p>The type of payment processed.</p>"""
     status: "capo_bedrock_agentcore.types.payment_status.PaymentStatus"

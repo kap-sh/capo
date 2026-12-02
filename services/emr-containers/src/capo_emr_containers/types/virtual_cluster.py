@@ -8,10 +8,12 @@ if TYPE_CHECKING:
     import capo_emr_containers.types.boolean
     import capo_emr_containers.types.container_provider
     import capo_emr_containers.types.date
+    import capo_emr_containers.types.failure_reason
     import capo_emr_containers.types.resource_id_string
     import capo_emr_containers.types.resource_name_string
     import capo_emr_containers.types.scheduler_configuration
     import capo_emr_containers.types.scheduler_status
+    import capo_emr_containers.types.string256
     import capo_emr_containers.types.tag_map
     import capo_emr_containers.types.virtual_cluster_arn
     import capo_emr_containers.types.virtual_cluster_state
@@ -29,7 +31,7 @@ class VirtualCluster(TypedDict, closed=True):
     state: NotRequired[
         "capo_emr_containers.types.virtual_cluster_state.VirtualClusterState"
     ]
-    """<p>The state of the virtual cluster.</p>"""
+    """<p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p> <ul> <li><p><code>SUBMITTED</code> - The service accepted the request to create the virtual cluster, and creation hasn't started yet.</p></li> <li><p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual cluster.</p></li> <li><p><code>RUNNING</code> - The virtual cluster is ready.</p></li> <li><p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned up after its creation failed.</p></li> <li><p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal state.</p></li> <li><p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This is a terminal state. For the cause, see <code>stateDetails</code> and <code>failureReason</code>.</p></li> <li><p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required before it can return to service.</p></li> </ul>"""
     container_provider: NotRequired[
         "capo_emr_containers.types.container_provider.ContainerProvider"
     ]
@@ -52,6 +54,12 @@ class VirtualCluster(TypedDict, closed=True):
         "capo_emr_containers.types.scheduler_status.SchedulerStatus"
     ]
     """<p>The current in-queue and concurrent job-run counts for the virtual cluster.</p>"""
+    state_details: NotRequired["capo_emr_containers.types.string256.String256"]
+    """<p>The details about the current state of the virtual cluster.</p>"""
+    failure_reason: NotRequired[
+        "capo_emr_containers.types.failure_reason.FailureReason"
+    ]
+    """<p>The reason for the virtual cluster to be in its current state.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -107,6 +115,14 @@ def serialize_json(value: VirtualCluster) -> dict:
                 value["scheduler_status"]
             )
         )
+    if "state_details" in value:
+        out["stateDetails"] = value["state_details"]
+    if "failure_reason" in value:
+        import capo_emr_containers.types.failure_reason
+
+        out["failureReason"] = capo_emr_containers.types.failure_reason.serialize_json(
+            value["failure_reason"]
+        )
     return out
 
 
@@ -160,6 +176,16 @@ def deserialize_json(data: dict) -> VirtualCluster:
         out["scheduler_status"] = (
             capo_emr_containers.types.scheduler_status.deserialize_json(
                 data["schedulerStatus"]
+            )
+        )
+    if data.get("stateDetails") is not None:
+        out["state_details"] = data["stateDetails"]
+    if data.get("failureReason") is not None:
+        import capo_emr_containers.types.failure_reason
+
+        out["failure_reason"] = (
+            capo_emr_containers.types.failure_reason.deserialize_json(
+                data["failureReason"]
             )
         )
     return out

@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 class DescribeSnapshotsRequest(TypedDict, closed=True):
     snapshot_ids: NotRequired["capo_fsx.types.snapshot_ids.SnapshotIds"]
-    """<p>The IDs of the snapshots that you want to retrieve. This parameter value overrides any filters. If any IDs aren't found, a <code>SnapshotNotFound</code> error occurs.</p>"""
+    """<p>The IDs of the snapshots that you want to retrieve. You can include snapshots of Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same request. If you also specify <code>Filters</code>, only snapshots that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>SnapshotNotFound</code> error occurs.</p>"""
     filters: NotRequired["capo_fsx.types.snapshot_filters.SnapshotFilters"]
     """<p>The filters structure. The supported names are <code>file-system-id</code> or <code>volume-id</code>.</p>"""
     max_results: NotRequired["capo_fsx.types.max_results.MaxResults"]

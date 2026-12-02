@@ -5,7 +5,7 @@ from typing import Any, Generic, TypeVar
 
 from zapros import Request
 
-from capo_agent_registry._auth._identity import Credentials, Identity
+from capo_agent_registry._auth._identity import BearerToken, Credentials, Identity
 from capo_agent_registry._auth._providers import IdentityProvider
 from capo_agent_registry._auth._sigv4 import (
     S3_SIGNING_NAMES,
@@ -26,6 +26,26 @@ class Signer(ABC, Generic[IdentityT]):
     async def asign(self, req: Request) -> Request: ...
     @abstractmethod
     def sign(self, req: Request) -> Request: ...
+
+
+class HttpBearerSigner(Signer[BearerToken]):
+    """smithy.api#httpBearerAuth — RFC 6750 ``Authorization: Bearer <token>``."""
+
+    async def asign(self, req: Request) -> Request:
+        t = await self.provider.aresolve_identity()
+        headers = req.headers.copy()
+        headers["Authorization"] = f"Bearer {t['token']}"
+        return Request(
+            req.url, req.method, headers, body=req.body or b"", context=req.context
+        )
+
+    def sign(self, req: Request) -> Request:
+        t = self.provider.resolve_identity()
+        headers = req.headers.copy()
+        headers["Authorization"] = f"Bearer {t['token']}"
+        return Request(
+            req.url, req.method, headers, body=req.body or b"", context=req.context
+        )
 
 
 class SigV4Signer(Signer[Credentials]):

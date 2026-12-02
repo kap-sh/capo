@@ -47,9 +47,9 @@ class CreateDBClusterMessage(TypedDict, closed=True):
     vpc_security_group_ids: NotRequired[
         "capo_rds.types.vpc_security_group_id_list.VpcSecurityGroupIdList"
     ]
-    """<p>A list of EC2 VPC security groups to associate with this DB cluster.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p>"""
+    """<p>A list of EC2 VPC security groups to associate with this DB cluster.</p> <p>Valid only for DB clusters inside a VPC. Don't specify it when you set <code>EnableVPCNetworking</code> to <code>false</code>.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p>"""
     db_subnet_group_name: NotRequired["capo_rds.types.string.String"]
-    """<p>A DB subnet group to associate with this DB cluster.</p> <p>This setting is required to create a Multi-AZ DB cluster.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p> <p>Constraints:</p> <ul> <li> <p>Must match the name of an existing DB subnet group.</p> </li> </ul> <p>Example: <code>mydbsubnetgroup</code> </p>"""
+    """<p>A DB subnet group to associate with this DB cluster.</p> <p>This setting is required to create a Multi-AZ DB cluster.</p> <p>Valid only for DB clusters inside a VPC. Don't specify it when you set <code>EnableVPCNetworking</code> to <code>false</code>.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p> <p>Constraints:</p> <ul> <li> <p>Must match the name of an existing DB subnet group.</p> </li> </ul> <p>Example: <code>mydbsubnetgroup</code> </p>"""
     engine: NotRequired["capo_rds.types.string.String"]
     """<p>The database engine to use for this DB cluster.</p> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p> <p>Valid Values:</p> <ul> <li> <p> <code>aurora-mysql</code> </p> </li> <li> <p> <code>aurora-postgresql</code> </p> </li> <li> <p> <code>mysql</code> </p> </li> <li> <p> <code>postgres</code> </p> </li> <li> <p> <code>neptune</code> - For information about using Amazon Neptune, see the <a href="https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"> <i>Amazon Neptune User Guide</i> </a>.</p> </li> </ul>"""
     engine_version: NotRequired["capo_rds.types.string.String"]
@@ -131,7 +131,7 @@ class CreateDBClusterMessage(TypedDict, closed=True):
     ]
     """<p>Specifies whether to enable this DB cluster to forward write operations to the primary cluster of a global cluster (Aurora global database). By default, write operations are not allowed on Aurora DB clusters that are secondary clusters in an Aurora global database.</p> <p>You can set this value only on Aurora DB clusters that are members of an Aurora global database. With this parameter enabled, a secondary cluster can forward writes to the current primary cluster, and the resulting changes are replicated back to this cluster. For the primary DB cluster of an Aurora global database, this value is used immediately if the primary is demoted by a global cluster API operation, but it does nothing until then.</p> <p>Valid for Cluster Type: Aurora DB clusters only</p>"""
     network_type: NotRequired["capo_rds.types.string.String"]
-    """<p>The network type of the DB cluster.</p> <p>The network type is determined by the <code>DBSubnetGroup</code> specified for the DB cluster. A <code>DBSubnetGroup</code> can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (<code>DUAL</code>).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"> Working with a DB instance in a VPC</a> in the <i>Amazon Aurora User Guide.</i> </p> <p>Valid for Cluster Type: Aurora DB clusters only</p> <p>Valid Values: <code>IPV4 | DUAL</code> </p>"""
+    """<p>The network type of the DB cluster.</p> <p>The network type is determined by the <code>DBSubnetGroup</code> specified for the DB cluster. A <code>DBSubnetGroup</code> can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (<code>DUAL</code>).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"> Working with a DB instance in a VPC</a> in the <i>Amazon Aurora User Guide.</i> </p> <p>Don't specify it when you set <code>EnableVPCNetworking</code> to <code>false</code>.</p> <p>Valid for Cluster Type: Aurora DB clusters only</p> <p>Valid Values: <code>IPV4 | DUAL</code> </p>"""
     serverless_v2_scaling_configuration: NotRequired[
         "capo_rds.types.serverless_v2_scaling_configuration.ServerlessV2ScalingConfiguration"
     ]
@@ -185,10 +185,18 @@ class CreateDBClusterMessage(TypedDict, closed=True):
         "capo_rds.types.master_user_authentication_type.MasterUserAuthenticationType"
     ]
     """<p>Specifies the authentication type for the master user. With IAM master user authentication, you can configure the master DB user with IAM database authentication when you create a DB cluster.</p> <p>You can specify one of the following values:</p> <ul> <li> <p> <code>password</code> - Use standard database authentication with a password.</p> </li> <li> <p> <code>iam-db-auth</code> - Use IAM database authentication for the master user.</p> </li> </ul> <p>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters</p> <p>This option is only valid for RDS for PostgreSQL and Aurora PostgreSQL engines.</p>"""
+    enable_vpc_networking: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Specifies whether VPC networking is enabled for the DB cluster. Set to <code>false</code> to create a DB cluster without VPC networking.</p> <p>A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set <code>EnableInternetAccessGateway</code> and <code>EnableIAMDatabaseAuthentication</code> to <code>true</code>, and set <code>MasterUserAuthenticationType</code> to <code>iam-db-auth</code>.</p> <p>Default: <code>true</code>. With <code>WithExpressConfiguration</code>, the default is <code>false</code>.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>"""
     with_express_configuration: NotRequired[
         "capo_rds.types.boolean_optional.BooleanOptional"
     ]
-    """<p>Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API. </p> <p>Valid for Cluster Type: Aurora DB clusters</p>"""
+    """<p>Specifies to create an Aurora DB Cluster with express configuration in seconds. Express configuration provides a cluster with a writer instance and feature specific values set to all other input parameters of this API. </p> <p>By default, a DB cluster with express configuration doesn't use VPC networking. You connect to it over the internet through an internet access gateway.</p> <p>To create the DB cluster in a VPC instead, set <code>EnableVPCNetworking</code> to <code>true</code> and <code>EnableInternetAccessGateway</code> to <code>false</code>. You can also specify <code>DBSubnetGroupName</code>, <code>VpcSecurityGroupIds</code>, and <code>NetworkType</code>. If you don't specify <code>DBSubnetGroupName</code>, the DB cluster uses the default DB subnet group for your Amazon Web Services account, in your default VPC.</p> <p>A DB cluster with express configuration in a VPC takes longer to become available than one without VPC networking.</p> <p>Valid for Cluster Type: Aurora DB clusters</p>"""
+    enable_internet_access_gateway: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC.</p> <p>Set to <code>true</code> only when you set <code>EnableVPCNetworking</code> to <code>false</code>. A DB cluster can't use VPC networking and an internet access gateway at the same time.</p> <p>Default: <code>false</code>. With <code>WithExpressConfiguration</code>, the default is <code>true</code>. To create a DB cluster with express configuration in a VPC, set this parameter to <code>false</code>.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>"""
     associated_roles: NotRequired[
         "capo_rds.types.db_cluster_associated_roles.DBClusterAssociatedRoles"
     ]
@@ -504,11 +512,25 @@ def serialize_query(
             pairs,
             f"{key_prefix}MasterUserAuthenticationType",
         )
+    if "enable_vpc_networking" in value:
+        pairs.append(
+            (
+                f"{key_prefix}EnableVPCNetworking",
+                "true" if value["enable_vpc_networking"] else "false",
+            )
+        )
     if "with_express_configuration" in value:
         pairs.append(
             (
                 f"{key_prefix}WithExpressConfiguration",
                 "true" if value["with_express_configuration"] else "false",
+            )
+        )
+    if "enable_internet_access_gateway" in value:
+        pairs.append(
+            (
+                f"{key_prefix}EnableInternetAccessGateway",
+                "true" if value["enable_internet_access_gateway"] else "false",
             )
         )
     if "associated_roles" in value:
@@ -803,10 +825,20 @@ def deserialize_query(el: Element) -> CreateDBClusterMessage:
                 child_master_user_authentication_type
             )
         )
+    child_enable_vpc_networking = el.find("EnableVPCNetworking")
+    if child_enable_vpc_networking is not None:
+        out["enable_vpc_networking"] = (
+            child_enable_vpc_networking.text or ""
+        ).lower() == "true"
     child_with_express_configuration = el.find("WithExpressConfiguration")
     if child_with_express_configuration is not None:
         out["with_express_configuration"] = (
             child_with_express_configuration.text or ""
+        ).lower() == "true"
+    child_enable_internet_access_gateway = el.find("EnableInternetAccessGateway")
+    if child_enable_internet_access_gateway is not None:
+        out["enable_internet_access_gateway"] = (
+            child_enable_internet_access_gateway.text or ""
         ).lower() == "true"
     child_associated_roles = el.find("AssociatedRoles")
     if child_associated_roles is not None:

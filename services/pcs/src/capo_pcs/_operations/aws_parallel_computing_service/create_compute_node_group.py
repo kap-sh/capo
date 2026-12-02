@@ -23,6 +23,7 @@ import capo_pcs.types.compute_node_group_slurm_configuration_request
 import capo_pcs.types.create_compute_node_group_request
 import capo_pcs.types.create_compute_node_group_response
 import capo_pcs.types.custom_launch_template
+import capo_pcs.types.instance_health_checks_request
 import capo_pcs.types.instance_list
 import capo_pcs.types.launch_template_mode
 import capo_pcs.types.node_lifecycle_actions_request

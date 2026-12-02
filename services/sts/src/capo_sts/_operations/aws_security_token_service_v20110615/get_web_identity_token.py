@@ -14,12 +14,16 @@ import capo_sts._auth._sigv4a
 import capo_sts._protocol.eventstream
 import capo_sts.errors.jwt_payload_size_exceeded_exception
 import capo_sts.errors.outbound_web_identity_federation_disabled_exception
+import capo_sts.errors.regional_signer_unavailable_exception
 import capo_sts.errors.session_duration_escalation_exception
+import capo_sts.errors.signer_not_configured_exception
 import capo_sts.types.date_type
 import capo_sts.types.get_web_identity_token_request
 import capo_sts.types.get_web_identity_token_response
 import capo_sts.types.tag_list_type
 import capo_sts.types.web_identity_token_audience_list_type
+import capo_sts.types.web_identity_token_subject_mode_type
+import capo_sts.types.web_identity_token_type_type
 from capo_sts._protocol.errors import find_error_element, parse_error_metadata
 from capo_sts._protocol.xml import fromstring
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -44,8 +48,16 @@ def handle_error(response: zapros.Response) -> Never:
             raise capo_sts.errors.outbound_web_identity_federation_disabled_exception.OutboundWebIdentityFederationDisabledException.from_query(
                 error_el, message, response=response
             )
+        case "RegionalSignerUnavailableException":
+            raise capo_sts.errors.regional_signer_unavailable_exception.RegionalSignerUnavailableException.from_query(
+                error_el, message, response=response
+            )
         case "SessionDurationEscalationException":
             raise capo_sts.errors.session_duration_escalation_exception.SessionDurationEscalationException.from_query(
+                error_el, message, response=response
+            )
+        case "SignerNotConfiguredException":
+            raise capo_sts.errors.signer_not_configured_exception.SignerNotConfiguredException.from_query(
                 error_el, message, response=response
             )
         case _:

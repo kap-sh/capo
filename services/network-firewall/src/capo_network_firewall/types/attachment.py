@@ -20,7 +20,7 @@ class Attachment(TypedDict, closed=True):
     status: NotRequired[
         "capo_network_firewall.types.attachment_status.AttachmentStatus"
     ]
-    """<p>The current status of the firewall endpoint instantiation in the subnet. </p> <p>When this value is <code>READY</code>, the endpoint is available to handle network traffic. Otherwise, this value reflects its state, for example <code>CREATING</code> or <code>DELETING</code>.</p>"""
+    """<p>The current status of the firewall endpoint instantiation in the subnet. </p> <p>When this value is <code>READY</code>, the endpoint is available to handle network traffic. Otherwise, this value reflects its state, for example <code>CREATING</code> or <code>DELETING</code>.</p> <p>For an internet gateway firewall, <code>STANDBY</code> indicates an Availability Zone that has no resources yet. Network Firewall provisions the endpoint there when the first resource is launched in that Availability Zone.</p>"""
     status_message: NotRequired[
         "capo_network_firewall.types.status_message.StatusMessage"
     ]

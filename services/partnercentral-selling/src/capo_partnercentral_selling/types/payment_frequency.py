@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>How often the customer pays the expected spend. Set this value to <code>Monthly</code>.</p>"""
 PaymentFrequency: TypeAlias = Literal["Monthly",]
 
 

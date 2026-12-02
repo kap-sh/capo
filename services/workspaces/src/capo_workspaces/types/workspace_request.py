@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_workspaces.types.agentic_persona_configuration_id
     import capo_workspaces.types.boolean_object
     import capo_workspaces.types.bundle_id
     import capo_workspaces.types.directory_id
@@ -45,6 +46,10 @@ class WorkspaceRequest(TypedDict, closed=True):
     """<p>The name of the user-decoupled WorkSpace.</p> <note> <p> <code>WorkspaceName</code> is required if <code>UserName</code> is <code>[UNDEFINED]</code> for user-decoupled WorkSpaces. <code>WorkspaceName</code> is not applicable if <code>UserName</code> is specified for user-assigned WorkSpaces.</p> </note>"""
     ipv6_address: NotRequired["capo_workspaces.types.ipv6_address.Ipv6Address"]
     """<p>The IPv6 address for the WorkSpace.</p>"""
+    agentic_persona_configuration_id: NotRequired[
+        "capo_workspaces.types.agentic_persona_configuration_id.AgenticPersonaConfigurationId"
+    ]
+    """<p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p> <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p> <p>The bundle must meet all of these requirements:</p> <ul> <li> <p>It runs Windows Server 2025.</p> </li> <li> <p>It uses the DCV (formerly WSP) protocol.</p> </li> <li> <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p> </li> <li> <p>It doesn't use the Value, Standard, or Performance compute type.</p> </li> </ul> <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p> <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -77,6 +82,8 @@ def serialize_aws_json_1_1(value: WorkspaceRequest) -> dict:
         out["WorkspaceName"] = value["workspace_name"]
     if "ipv6_address" in value:
         out["Ipv6Address"] = value["ipv6_address"]
+    if "agentic_persona_configuration_id" in value:
+        out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
     return out
 
 
@@ -118,6 +125,8 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceRequest:
         out["workspace_name"] = data["WorkspaceName"]
     if data.get("Ipv6Address") is not None:
         out["ipv6_address"] = data["Ipv6Address"]
+    if data.get("AgenticPersonaConfigurationId") is not None:
+        out["agentic_persona_configuration_id"] = data["AgenticPersonaConfigurationId"]
     return out
 
 
@@ -149,6 +158,8 @@ def serialize_cbor(value: WorkspaceRequest) -> dict:
         out["WorkspaceName"] = value["workspace_name"]
     if "ipv6_address" in value:
         out["Ipv6Address"] = value["ipv6_address"]
+    if "agentic_persona_configuration_id" in value:
+        out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
     return out
 
 
@@ -188,4 +199,6 @@ def deserialize_cbor(data: dict) -> WorkspaceRequest:
         out["workspace_name"] = data["WorkspaceName"]
     if data.get("Ipv6Address") is not None:
         out["ipv6_address"] = data["Ipv6Address"]
+    if data.get("AgenticPersonaConfigurationId") is not None:
+        out["agentic_persona_configuration_id"] = data["AgenticPersonaConfigurationId"]
     return out

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class AwsSoftwareRevenue(TypedDict, closed=True):
     value: NotRequired["capo_partnercentral_selling.types.monetary_value.MonetaryValue"]
+    """<p>The committed value and currency for the procurement terms.</p>"""
     discount: NotRequired["str"]
     """<p>Discount percentage offered on the software revenue. Percent convention: 15.00 means 15%.</p>"""
     effective_date: NotRequired["str"]

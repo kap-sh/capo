@@ -24,7 +24,7 @@ class CreateAndAttachS3AccessPointRequest(TypedDict, closed=True):
     type: NotRequired[
         "capo_fsx.types.s3_access_point_attachment_type.S3AccessPointAttachmentType"
     ]
-    """<p>The type of S3 access point you want to create. Only <code>OpenZFS</code> is supported.</p>"""
+    """<p>The type of S3 access point you want to create. Valid values are <code>OPENZFS</code> and <code>ONTAP</code>.</p>"""
     open_zfs_configuration: NotRequired[
         "capo_fsx.types.create_and_attach_s3_access_point_open_zfs_configuration.CreateAndAttachS3AccessPointOpenZFSConfiguration"
     ]

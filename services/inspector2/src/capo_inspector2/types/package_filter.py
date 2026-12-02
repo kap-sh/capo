@@ -6,6 +6,9 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_inspector2.types.number_filter
+    import capo_inspector2.types.purl_qualifier_filter
+    import capo_inspector2.types.runtime_reachability_filter
+    import capo_inspector2.types.runtime_reachability_reason_filter
     import capo_inspector2.types.string_filter
 
 
@@ -28,6 +31,18 @@ class PackageFilter(TypedDict, closed=True):
     """<p>An object that describes the details of a string filter.</p>"""
     file_path: NotRequired["capo_inspector2.types.string_filter.StringFilter"]
     """<p>An object that contains details on the package file path to filter on.</p>"""
+    runtime_reachability: NotRequired[
+        "capo_inspector2.types.runtime_reachability_filter.RuntimeReachabilityFilter"
+    ]
+    """<p>An object that contains details on the runtime reachability status of the package to filter on. For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-runtime-reachability.html">Understanding runtime reachability</a> in the Amazon Inspector user guide.</p>"""
+    runtime_reachability_reason: NotRequired[
+        "capo_inspector2.types.runtime_reachability_reason_filter.RuntimeReachabilityReasonFilter"
+    ]
+    """<p>An object that contains details on the runtime reachability reason of the package to filter on. For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-runtime-reachability.html">Understanding runtime reachability</a> in the Amazon Inspector user guide.</p>"""
+    purl_qualifier: NotRequired[
+        "capo_inspector2.types.purl_qualifier_filter.PurlQualifierFilter"
+    ]
+    """<p>An object that contains details on the package URL (purl) qualifier to filter on.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -81,6 +96,30 @@ def serialize_json(value: PackageFilter) -> dict:
         out["filePath"] = capo_inspector2.types.string_filter.serialize_json(
             value["file_path"]
         )
+    if "runtime_reachability" in value:
+        import capo_inspector2.types.runtime_reachability_filter
+
+        out["runtimeReachability"] = (
+            capo_inspector2.types.runtime_reachability_filter.serialize_json(
+                value["runtime_reachability"]
+            )
+        )
+    if "runtime_reachability_reason" in value:
+        import capo_inspector2.types.runtime_reachability_reason_filter
+
+        out["runtimeReachabilityReason"] = (
+            capo_inspector2.types.runtime_reachability_reason_filter.serialize_json(
+                value["runtime_reachability_reason"]
+            )
+        )
+    if "purl_qualifier" in value:
+        import capo_inspector2.types.purl_qualifier_filter
+
+        out["purlQualifier"] = (
+            capo_inspector2.types.purl_qualifier_filter.serialize_json(
+                value["purl_qualifier"]
+            )
+        )
     return out
 
 
@@ -133,5 +172,29 @@ def deserialize_json(data: dict) -> PackageFilter:
 
         out["file_path"] = capo_inspector2.types.string_filter.deserialize_json(
             data["filePath"]
+        )
+    if data.get("runtimeReachability") is not None:
+        import capo_inspector2.types.runtime_reachability_filter
+
+        out["runtime_reachability"] = (
+            capo_inspector2.types.runtime_reachability_filter.deserialize_json(
+                data["runtimeReachability"]
+            )
+        )
+    if data.get("runtimeReachabilityReason") is not None:
+        import capo_inspector2.types.runtime_reachability_reason_filter
+
+        out["runtime_reachability_reason"] = (
+            capo_inspector2.types.runtime_reachability_reason_filter.deserialize_json(
+                data["runtimeReachabilityReason"]
+            )
+        )
+    if data.get("purlQualifier") is not None:
+        import capo_inspector2.types.purl_qualifier_filter
+
+        out["purl_qualifier"] = (
+            capo_inspector2.types.purl_qualifier_filter.deserialize_json(
+                data["purlQualifier"]
+            )
         )
     return out

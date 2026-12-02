@@ -13,6 +13,7 @@ class CustomerProjectsContext(TypedDict, closed=True):
     customer: NotRequired[
         "capo_partnercentral_selling.types.engagement_customer.EngagementCustomer"
     ]
+    """<p>Contains details about the customer that the customer project belongs to.</p>"""
     project: NotRequired[
         "capo_partnercentral_selling.types.engagement_customer_project_details.EngagementCustomerProjectDetails"
     ]

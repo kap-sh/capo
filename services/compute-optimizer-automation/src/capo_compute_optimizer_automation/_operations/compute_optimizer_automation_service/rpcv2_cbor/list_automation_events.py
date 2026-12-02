@@ -21,6 +21,7 @@ import capo_compute_optimizer_automation.types.automation_event_filter_list
 import capo_compute_optimizer_automation.types.automation_events
 import capo_compute_optimizer_automation.types.list_automation_events_request
 import capo_compute_optimizer_automation.types.list_automation_events_response
+import capo_compute_optimizer_automation.types.organizational_unit_ids
 from capo_compute_optimizer_automation._protocol import cbor
 from capo_compute_optimizer_automation._rule_engine._endpoint_rule_set import (
     EndpointParams,

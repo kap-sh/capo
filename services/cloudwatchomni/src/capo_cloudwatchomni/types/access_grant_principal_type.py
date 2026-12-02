@@ -12,6 +12,7 @@ AccessGrantPrincipalType: TypeAlias = Literal[
     "ACCESS_PROFILE",
     "ALERT",
     "AGENT",
+    "SLO",
 ]
 
 

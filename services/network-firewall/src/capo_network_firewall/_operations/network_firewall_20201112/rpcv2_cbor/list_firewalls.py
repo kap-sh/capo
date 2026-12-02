@@ -13,6 +13,7 @@ import capo_network_firewall._protocol.eventstream
 import capo_network_firewall.errors.internal_server_error
 import capo_network_firewall.errors.invalid_request_exception
 import capo_network_firewall.errors.throttling_exception
+import capo_network_firewall.types.firewall_type
 import capo_network_firewall.types.firewalls
 import capo_network_firewall.types.list_firewalls_request
 import capo_network_firewall.types.list_firewalls_response

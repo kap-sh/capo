@@ -7,6 +7,8 @@ ContactParticipantRole: TypeAlias = Literal[
     "SYSTEM",
     "CUSTOM_BOT",
     "CUSTOMER",
+    "LEX_BOT",
+    "AI_AGENT",
 ]
 
 

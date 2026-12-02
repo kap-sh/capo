@@ -4,6 +4,7 @@
 - [ConflictException](ConflictException.md)
 - [CoreNetworkPolicyException](CoreNetworkPolicyException.md)
 - [DeserializationError](DeserializationError.md)
+- [DryRunOperation](DryRunOperation.md)
 - [InternalServerException](InternalServerException.md)
 - [NetworkManagerError](NetworkManagerError.md)
 - [ResourceNotFoundException](ResourceNotFoundException.md)

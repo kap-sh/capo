@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_acm.types.certificate_managed_by
     import capo_acm.types.certificate_status
     import capo_acm.types.certificate_type
+    import capo_acm.types.certificate_usage
     import capo_acm.types.domain_list
     import capo_acm.types.domain_name_string
     import capo_acm.types.extended_key_usage_names
@@ -18,6 +19,7 @@ if TYPE_CHECKING:
     import capo_acm.types.key_usage_names
     import capo_acm.types.nullable_boolean
     import capo_acm.types.renewal_eligibility
+    import capo_acm.types.root_hierarchy_type
     import capo_acm.types.t_stamp
 
 
@@ -76,6 +78,12 @@ class CertificateSummary(TypedDict, closed=True):
         "capo_acm.types.certificate_key_pair_origin.CertificateKeyPairOrigin"
     ]
     """<p>The origin of the certificate's key pair.</p>"""
+    certificate_usage: NotRequired["capo_acm.types.certificate_usage.CertificateUsage"]
+    """<p>The Extended Key Usage profile of the certificate. This value exists only for Amazon N2 certificates. If <code>CertificateUsage</code> was omitted from the request, this value is <code>CLIENT_AND_SERVER_AUTH</code>.</p>"""
+    root_hierarchy_type: NotRequired[
+        "capo_acm.types.root_hierarchy_type.RootHierarchyType"
+    ]
+    """<p>The root hierarchy from which the certificate was issued. This value exists only for Amazon N2 certificates, which have a <code>Type</code> of <code>AMAZON_ISSUED</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -195,6 +203,22 @@ def serialize_aws_json_1_1(value: CertificateSummary) -> dict:
         out["CertificateKeyPairOrigin"] = (
             capo_acm.types.certificate_key_pair_origin.serialize_aws_json_1_1(
                 value["certificate_key_pair_origin"]
+            )
+        )
+    if "certificate_usage" in value:
+        import capo_acm.types.certificate_usage
+
+        out["CertificateUsage"] = (
+            capo_acm.types.certificate_usage.serialize_aws_json_1_1(
+                value["certificate_usage"]
+            )
+        )
+    if "root_hierarchy_type" in value:
+        import capo_acm.types.root_hierarchy_type
+
+        out["RootHierarchyType"] = (
+            capo_acm.types.root_hierarchy_type.serialize_aws_json_1_1(
+                value["root_hierarchy_type"]
             )
         )
     return out
@@ -320,6 +344,22 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateSummary:
         out["certificate_key_pair_origin"] = (
             capo_acm.types.certificate_key_pair_origin.deserialize_aws_json_1_1(
                 data["CertificateKeyPairOrigin"]
+            )
+        )
+    if data.get("CertificateUsage") is not None:
+        import capo_acm.types.certificate_usage
+
+        out["certificate_usage"] = (
+            capo_acm.types.certificate_usage.deserialize_aws_json_1_1(
+                data["CertificateUsage"]
+            )
+        )
+    if data.get("RootHierarchyType") is not None:
+        import capo_acm.types.root_hierarchy_type
+
+        out["root_hierarchy_type"] = (
+            capo_acm.types.root_hierarchy_type.deserialize_aws_json_1_1(
+                data["RootHierarchyType"]
             )
         )
     return out

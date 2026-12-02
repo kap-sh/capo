@@ -1,0 +1,8 @@
+---
+title: PutSystemTablesConfigurationInput
+---
+
+::: capo_emr.types.put_system_tables_configuration_input.PutSystemTablesConfigurationInput
+    options:
+      show_source: true
+      merge_init_into_class: false

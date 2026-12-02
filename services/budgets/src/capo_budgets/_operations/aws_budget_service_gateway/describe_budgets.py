@@ -21,6 +21,7 @@ import capo_budgets.errors.throttling_exception
 import capo_budgets.types.budgets
 import capo_budgets.types.describe_budgets_request
 import capo_budgets.types.describe_budgets_response
+import capo_budgets.types.metrics_filter
 from capo_budgets._protocol.errors import parse_error_metadata_json
 from capo_budgets._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_budgets._services._pipeline import (

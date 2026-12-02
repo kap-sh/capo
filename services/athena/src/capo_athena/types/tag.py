@@ -16,8 +16,8 @@ class Tag(TypedDict, closed=True):
     """<p>A tag value. The tag value length is from 0 to 256 Unicode characters in UTF-8. You can use letters and numbers representable in UTF-8, and the following characters: + - = . _ : / @. Tag values are case-sensitive. </p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Tag) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: Tag) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: Tag) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Tag:
+def deserialize_json(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

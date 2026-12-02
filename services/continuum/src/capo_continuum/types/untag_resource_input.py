@@ -1,0 +1,27 @@
+"""Generated from Smithy shape ``com.amazonaws.continuum#UntagResourceInput``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import TypedDict
+
+if TYPE_CHECKING:
+    import capo_continuum.types.tag_key_list
+    import capo_continuum.types.taggable_resource_arn
+
+
+class UntagResourceInput(TypedDict, closed=True):
+    resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn"
+    """<p>The ARN of the resource to untag.</p>"""
+    tag_keys: "capo_continuum.types.tag_key_list.TagKeyList"
+    """<p>The keys of the tags to remove.</p>"""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: UntagResourceInput) -> dict:
+    out: dict = {}
+    return out
+
+
+def deserialize_json(data: dict) -> UntagResourceInput:
+    out: UntagResourceInput = {}  # type: ignore[typeddict-item]
+    return out

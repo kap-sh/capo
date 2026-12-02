@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The size of the prospected customer's company.</p>"""
 ProspectingCompanySize: TypeAlias = str

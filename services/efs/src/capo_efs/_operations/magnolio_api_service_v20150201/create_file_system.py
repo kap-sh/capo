@@ -16,6 +16,7 @@ import capo_efs.errors.file_system_already_exists
 import capo_efs.errors.file_system_limit_exceeded
 import capo_efs.errors.insufficient_throughput_capacity
 import capo_efs.errors.internal_server_error
+import capo_efs.errors.throttling_exception
 import capo_efs.errors.throughput_limit_exceeded
 import capo_efs.errors.unsupported_availability_zone
 import capo_efs.types.create_file_system_request
@@ -59,6 +60,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InternalServerError":
             raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+                data, message, response=response
+            )
+        case "ThrottlingException":
+            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
                 data, message, response=response
             )
         case "ThroughputLimitExceeded":

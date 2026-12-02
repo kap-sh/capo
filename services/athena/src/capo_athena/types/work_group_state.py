@@ -8,10 +8,10 @@ WorkGroupState: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkGroupState) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: WorkGroupState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> WorkGroupState:
+def deserialize_json(data: str) -> WorkGroupState:
     return cast(WorkGroupState, data)

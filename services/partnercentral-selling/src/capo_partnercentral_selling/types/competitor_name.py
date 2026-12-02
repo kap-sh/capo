@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The name of a competitor of the opportunity.</p>"""
 CompetitorName: TypeAlias = Literal[
     "Oracle Cloud",
     "On-Prem",

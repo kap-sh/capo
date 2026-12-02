@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_device_farm.types.device_form_factor
     import capo_device_farm.types.device_instances
     import capo_device_farm.types.device_platform
+    import capo_device_farm.types.device_type
     import capo_device_farm.types.long
     import capo_device_farm.types.name
     import capo_device_farm.types.resolution
@@ -35,6 +36,8 @@ class Device(TypedDict, closed=True):
     """<p>The device's form factor.</p> <p>Allowed values include:</p> <ul> <li> <p>PHONE</p> </li> <li> <p>TABLET</p> </li> </ul>"""
     platform: NotRequired["capo_device_farm.types.device_platform.DevicePlatform"]
     """<p>The device's platform.</p> <p>Allowed values include:</p> <ul> <li> <p>ANDROID</p> </li> <li> <p>IOS</p> </li> </ul>"""
+    type: NotRequired["capo_device_farm.types.device_type.DeviceType"]
+    """<p>The device type.</p> <p>Allowed values include:</p> <ul> <li> <p>PHYSICAL: A physical device.</p> </li> <li> <p>VIRTUAL: An emulator or simulator hosted by Device Farm.</p> </li> </ul> <note> <p>For iOS, a virtual device requires a simulator build of your app, and a physical device requires a device build. If the app does not match the device type, the device is reported as incompatible with a <code>DEVICE_TYPE</code> incompatibility message.</p> </note>"""
     os: NotRequired["capo_device_farm.types.string.String"]
     """<p>The device's operating system type.</p>"""
     cpu: NotRequired["capo_device_farm.types.cpu.CPU"]
@@ -93,6 +96,12 @@ def serialize_aws_json_1_1(value: Device) -> dict:
 
         out["platform"] = capo_device_farm.types.device_platform.serialize_aws_json_1_1(
             value["platform"]
+        )
+    if "type" in value:
+        import capo_device_farm.types.device_type
+
+        out["type"] = capo_device_farm.types.device_type.serialize_aws_json_1_1(
+            value["type"]
         )
     if "os" in value:
         out["os"] = value["os"]
@@ -170,6 +179,12 @@ def deserialize_aws_json_1_1(data: dict) -> Device:
             capo_device_farm.types.device_platform.deserialize_aws_json_1_1(
                 data["platform"]
             )
+        )
+    if data.get("type") is not None:
+        import capo_device_farm.types.device_type
+
+        out["type"] = capo_device_farm.types.device_type.deserialize_aws_json_1_1(
+            data["type"]
         )
     if data.get("os") is not None:
         out["os"] = data["os"]

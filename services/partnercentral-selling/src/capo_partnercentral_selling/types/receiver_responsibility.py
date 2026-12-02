@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A responsibility that the receiver of an engagement invitation has in the engagement.</p>"""
 ReceiverResponsibility: TypeAlias = Literal[
     "Distributor",
     "Reseller",

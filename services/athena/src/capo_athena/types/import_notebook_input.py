@@ -30,16 +30,15 @@ class ImportNotebookInput(TypedDict, closed=True):
     """<p>A unique case-sensitive string used to ensure the request to import the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportNotebookInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ImportNotebookInput) -> dict:
     out: dict = {}
-    out["WorkGroup"] = value["work_group"]
     out["Name"] = value["name"]
     if "payload" in value:
         out["Payload"] = value["payload"]
     import capo_athena.types.notebook_type
 
-    out["Type"] = capo_athena.types.notebook_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_athena.types.notebook_type.serialize_json(value["type"])
     if "notebook_s3_location_uri" in value:
         out["NotebookS3LocationUri"] = value["notebook_s3_location_uri"]
     if "client_request_token" in value:
@@ -47,12 +46,8 @@ def serialize_aws_json_1_1(value: ImportNotebookInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportNotebookInput:
+def deserialize_json(data: dict) -> ImportNotebookInput:
     out: ImportNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:
@@ -62,9 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportNotebookInput:
     if data.get("Type") is not None:
         import capo_athena.types.notebook_type
 
-        out["type"] = capo_athena.types.notebook_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
+        out["type"] = capo_athena.types.notebook_type.deserialize_json(data["Type"])
     else:
         import typing
 

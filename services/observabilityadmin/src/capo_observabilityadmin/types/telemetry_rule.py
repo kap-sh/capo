@@ -17,7 +17,7 @@ class TelemetryRule(TypedDict, closed=True):
     resource_type: NotRequired[
         "capo_observabilityadmin.types.resource_type.ResourceType"
     ]
-    """<p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, or <code>AWS::XRay::TransactionSearchConfig</code>). </p>"""
+    """<p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, <code>AWS::XRay::TransactionSearchConfig</code>, <code>AWS::CloudWatchOmni</code>, or <code>AWS::NetworkFirewall::Firewall</code>). </p>"""
     telemetry_type: "capo_observabilityadmin.types.telemetry_type.TelemetryType"
     """<p> The type of telemetry to collect (Logs, Metrics, Traces, or Insights). </p>"""
     telemetry_source_types: NotRequired[

@@ -6,6 +6,7 @@ from typing import Literal, TypeAlias, cast
 PaymentType: TypeAlias = Literal[
     "CRYPTO_X402",
     "MPP",
+    "AWS_BILLING_X402",
 ]
 
 

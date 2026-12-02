@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_cloudfront.types.string
     import capo_cloudfront.types.tags
     import capo_cloudfront.types.timestamp
+    import capo_cloudfront.types.viewer_fallback
 
 
 class ConnectionGroup(TypedDict, closed=True):
@@ -37,6 +38,8 @@ class ConnectionGroup(TypedDict, closed=True):
     """<p>Whether the connection group is enabled.</p>"""
     is_default: NotRequired["capo_cloudfront.types.boolean.boolean"]
     """<p>Whether the connection group is the default connection group for the distribution tenants.</p>"""
+    viewer_fallback: NotRequired["capo_cloudfront.types.viewer_fallback.ViewerFallback"]
+    """<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>"""
 
 
 # --- restXml ser/de ---
@@ -78,6 +81,12 @@ def serialize_xml(value: ConnectionGroup, parent: Element, tag: str) -> None:
         SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
     if "is_default" in value:
         SubElement(el, "IsDefault").text = "true" if value["is_default"] else "false"
+    if "viewer_fallback" in value:
+        import capo_cloudfront.types.viewer_fallback
+
+        capo_cloudfront.types.viewer_fallback.serialize_xml(
+            value["viewer_fallback"], el, "ViewerFallback"
+        )
 
 
 def deserialize_xml(el: Element) -> ConnectionGroup:
@@ -128,4 +137,11 @@ def deserialize_xml(el: Element) -> ConnectionGroup:
     child_is_default = el.find("IsDefault")
     if child_is_default is not None:
         out["is_default"] = (child_is_default.text or "").lower() == "true"
+    child_viewer_fallback = el.find("ViewerFallback")
+    if child_viewer_fallback is not None:
+        import capo_cloudfront.types.viewer_fallback
+
+        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback.deserialize_xml(
+            child_viewer_fallback
+        )
     return out

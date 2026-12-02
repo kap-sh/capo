@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.agentregistrycontrol#RegistryRecordCredentialProviderConfigurationList``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 if TYPE_CHECKING:
     import capo_agent_registry_control.types.registry_record_credential_provider_configuration
@@ -37,3 +37,16 @@ def deserialize_json(data: list) -> RegistryRecordCredentialProviderConfiguratio
             )
         )
     return out
+
+
+def redact_sensitive(
+    value: RegistryRecordCredentialProviderConfigurationList,
+) -> list[Any]:
+    import capo_agent_registry_control.types.registry_record_credential_provider_configuration
+
+    return [
+        capo_agent_registry_control.types.registry_record_credential_provider_configuration.redact_sensitive(
+            item
+        )
+        for item in value
+    ]

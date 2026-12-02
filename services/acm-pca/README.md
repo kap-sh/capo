@@ -18,9 +18,9 @@ from capo_acm_pca import AsyncACMPCAClient
 
 async def main():
     async with AsyncACMPCAClient() as acmpca:
-        # Example: call the create_certificate_authority operation
-        response = await acmpca.create_certificate_authority()
-        print(response["certificate_authority_arn"])
+        # Example: call the batch_create_certificate_authority_replica operation
+        response = await acmpca.batch_create_certificate_authority_replica()
+        print(response["successful"])
 ```
 
 ## Pagination
@@ -64,7 +64,7 @@ from capo_acm_pca.error import InvalidArgsException
 async def main():
     async with AsyncACMPCAClient() as acmpca:
         try:
-            await acmpca.create_certificate_authority()
+            await acmpca.batch_create_certificate_authority_replica()
         except InvalidArgsException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -85,11 +85,11 @@ from capo_acm_pca import AsyncACMPCAClient
 async def main():
     async with AsyncACMPCAClient() as acmpca:
         # Default: 3 attempts for every operation
-        response = await acmpca.create_certificate_authority()
+        response = await acmpca.batch_create_certificate_authority_replica()
 
         # Override per operation
-        response = await acmpca.create_certificate_authority(config_overrides={"retry_max_attempts": 5})
+        response = await acmpca.batch_create_certificate_authority_replica(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await acmpca.create_certificate_authority(config_overrides={"retry_max_attempts": 1})
+        response = await acmpca.batch_create_certificate_authority_replica(config_overrides={"retry_max_attempts": 1})
 ```

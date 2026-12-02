@@ -13,7 +13,7 @@ class AutomationEventFilter(TypedDict, closed=True):
     name: "capo_compute_optimizer_automation.types.automation_event_filter_name.AutomationEventFilterName"
     """<p> The name of the filter to apply. </p>"""
     values: "capo_compute_optimizer_automation.types.filter_values.FilterValues"
-    """<p> The values to use for the specified filter. </p>"""
+    """<p> The values to use for the specified filter. For the <code>ResourceType</code>, <code>EventType</code>, and <code>EventStatus</code> filters, the value that you specify must exactly match the corresponding field of the automation event, including case. For example, specify <code>Complete</code>, not <code>complete</code>. Wildcards aren't supported. An asterisk (<code>*</code>) or a question mark (<code>?</code>) in a value matches only that literal character. </p> <p> Valid values for the <code>EventStatus</code> filter are <code>Ready</code>, <code>InProgress</code>, <code>Complete</code>, <code>Failed</code>, <code>Cancelled</code>, <code>RollbackReady</code>, <code>RollbackInProgress</code>, <code>RollbackComplete</code>, and <code>RollbackFailed</code>. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

@@ -14,6 +14,7 @@ TransitGatewayAttachmentResourceType: TypeAlias = Literal[
     "tgw-peering",
     "network-function",
     "client-vpn",
+    "sse-connect",
 ]
 
 

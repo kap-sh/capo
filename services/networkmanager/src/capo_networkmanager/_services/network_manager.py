@@ -108,6 +108,12 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.create_site_response
     import capo_networkmanager.types.create_site_to_site_vpn_attachment_request
     import capo_networkmanager.types.create_site_to_site_vpn_attachment_response
+    import capo_networkmanager.types.create_sse_connect_attachment_request
+    import capo_networkmanager.types.create_sse_connect_attachment_response
+    import capo_networkmanager.types.create_sse_connect_request
+    import capo_networkmanager.types.create_sse_connect_response
+    import capo_networkmanager.types.create_sse_connect_transit_gateway_attachment_request
+    import capo_networkmanager.types.create_sse_connect_transit_gateway_attachment_response
     import capo_networkmanager.types.create_transit_gateway_peering_request
     import capo_networkmanager.types.create_transit_gateway_peering_response
     import capo_networkmanager.types.create_transit_gateway_route_table_attachment_request
@@ -143,6 +149,10 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.delete_resource_policy_response
     import capo_networkmanager.types.delete_site_request
     import capo_networkmanager.types.delete_site_response
+    import capo_networkmanager.types.delete_sse_connect_request
+    import capo_networkmanager.types.delete_sse_connect_response
+    import capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_request
+    import capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_response
     import capo_networkmanager.types.deregister_transit_gateway_request
     import capo_networkmanager.types.deregister_transit_gateway_response
     import capo_networkmanager.types.describe_global_networks_request
@@ -216,6 +226,14 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.get_site_to_site_vpn_attachment_response
     import capo_networkmanager.types.get_sites_request
     import capo_networkmanager.types.get_sites_response
+    import capo_networkmanager.types.get_sse_connect_attachment_request
+    import capo_networkmanager.types.get_sse_connect_attachment_response
+    import capo_networkmanager.types.get_sse_connect_request
+    import capo_networkmanager.types.get_sse_connect_response
+    import capo_networkmanager.types.get_sse_connect_routes_request
+    import capo_networkmanager.types.get_sse_connect_routes_response
+    import capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_request
+    import capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_response
     import capo_networkmanager.types.get_transit_gateway_connect_peer_associations_request
     import capo_networkmanager.types.get_transit_gateway_connect_peer_associations_response
     import capo_networkmanager.types.get_transit_gateway_peering_request
@@ -263,6 +281,12 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.list_organization_service_access_status_response
     import capo_networkmanager.types.list_peerings_request
     import capo_networkmanager.types.list_peerings_response
+    import capo_networkmanager.types.list_sse_connect_transit_gateway_attachments_request
+    import capo_networkmanager.types.list_sse_connect_transit_gateway_attachments_response
+    import capo_networkmanager.types.list_sse_connects_request
+    import capo_networkmanager.types.list_sse_connects_response
+    import capo_networkmanager.types.list_sse_regions_request
+    import capo_networkmanager.types.list_sse_regions_response
     import capo_networkmanager.types.list_tags_for_resource_request
     import capo_networkmanager.types.list_tags_for_resource_response
     import capo_networkmanager.types.location
@@ -304,6 +328,17 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.site
     import capo_networkmanager.types.site_id
     import capo_networkmanager.types.site_id_list
+    import capo_networkmanager.types.sse_connect
+    import capo_networkmanager.types.sse_connect_arn
+    import capo_networkmanager.types.sse_connect_id
+    import capo_networkmanager.types.sse_connect_route
+    import capo_networkmanager.types.sse_connect_route_cidr_match_list
+    import capo_networkmanager.types.sse_connect_route_destination_filter_map
+    import capo_networkmanager.types.sse_connect_transit_gateway_attachment
+    import capo_networkmanager.types.sse_connect_transit_gateway_attachment_id
+    import capo_networkmanager.types.sse_license_model
+    import capo_networkmanager.types.sse_region_name_list
+    import capo_networkmanager.types.sse_vendor
     import capo_networkmanager.types.start_organization_service_access_update_request
     import capo_networkmanager.types.start_organization_service_access_update_response
     import capo_networkmanager.types.start_route_analysis_request
@@ -345,6 +380,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.update_network_resource_metadata_response
     import capo_networkmanager.types.update_site_request
     import capo_networkmanager.types.update_site_response
+    import capo_networkmanager.types.update_sse_connect_request
+    import capo_networkmanager.types.update_sse_connect_response
     import capo_networkmanager.types.update_vpc_attachment_request
     import capo_networkmanager.types.update_vpc_attachment_response
     import capo_networkmanager.types.vpc_arn
@@ -1793,6 +1830,242 @@ class NetworkManagerClient:
         response.response.close()
         return response.output
 
+    def create_sse_connect(
+        self,
+        sse_regions: "capo_networkmanager.types.sse_region_name_list.SseRegionNameList",
+        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        description: Optional[
+            "capo_networkmanager.types.constrained_string.ConstrainedString"
+        ] = None,
+        sse_license_model: Optional[
+            "capo_networkmanager.types.sse_license_model.SseLicenseModel"
+        ] = None,
+        dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
+        tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
+        client_token: Optional[
+            "capo_networkmanager.types.client_token.ClientToken"
+        ] = None,
+    ) -> (
+        "capo_networkmanager.types.create_sse_connect_response.CreateSseConnectResponse"
+    ):
+        """<p>Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress.</p> <p>You can create one SSE connect for each SSE provider in your account. The SSE provider must be available in each Amazon Web Services Region that you specify. To find these Regions, use <a>ListSSERegions</a>.</p>
+
+        Args:
+            description: <p>A description of the SSE connect.</p>
+            sse_regions: <p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>
+            sse_vendor: <p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>
+            sse_license_model: <p>How you subscribe to the SSE provider. Valid values:</p> <ul> <li> <p> <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p> </li> <li> <p> <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p> </li> </ul>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            tags: <p>The tags to apply to the SSE connect.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.dry_run_operation.DryRunOperation: <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>A service limit was exceeded.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create an SSE connect
+            The following example creates an SSE connect to an SSE provider in aa-example-1 and aa-example-2.
+
+            >>> client.create_sse_connect(description='Branch internet egress', sse_regions=['aa-example-1', 'aa-example-2'], sse_vendor='PALO_ALTO', sse_license_model='BRING_YOUR_OWN_LICENSE', tags=[{'Key': 'Name', 'Value': 'branch-egress'}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.create_sse_connect_request.CreateSseConnectRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.create_sse_connect_response.CreateSseConnectResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.create_sse_connect
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.create_sse_connect.create_sse_connect(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSseConnect")
+        )
+        input_: capo_networkmanager.types.create_sse_connect_request.CreateSseConnectRequest = {
+            "sse_regions": sse_regions,
+            "sse_vendor": sse_vendor,
+        }
+        if description is not None:
+            input_["description"] = description
+        if sse_license_model is not None:
+            input_["sse_license_model"] = sse_license_model
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_sse_connect_attachment(
+        self,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
+        sse_connect_arn: "capo_networkmanager.types.sse_connect_arn.SseConnectArn",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
+        client_token: Optional[
+            "capo_networkmanager.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_networkmanager.types.create_sse_connect_attachment_response.CreateSseConnectAttachmentResponse":
+        """<p>Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>The attachment propagates default routes (<code>0.0.0.0/0</code> and <code>::/0</code>) toward your core network. To send traffic to the SSE provider, place the attachment in a network function group and use a <code>send-to</code> segment action in your core network policy.</p>
+
+        Args:
+            core_network_id: <p>The ID of the core network to attach to the SSE connect.</p>
+            sse_connect_arn: <p>The ARN of the SSE connect.</p>
+            tags: <p>The tags to apply to the attachment.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To attach a core network to an SSE connect
+            The following example creates an attachment between an SSE connect and a Cloud WAN core network.
+
+            >>> client.create_sse_connect_attachment(core_network_id='core-network-1234567890abcdef0', sse_connect_arn='arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.create_sse_connect_attachment_request.CreateSseConnectAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.create_sse_connect_attachment_response.CreateSseConnectAttachmentResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.create_sse_connect_attachment
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.create_sse_connect_attachment.create_sse_connect_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSseConnectAttachment")
+        )
+        input_: capo_networkmanager.types.create_sse_connect_attachment_request.CreateSseConnectAttachmentRequest = {
+            "core_network_id": core_network_id,
+            "sse_connect_arn": sse_connect_arn,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_sse_connect_transit_gateway_attachment(
+        self,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
+        transit_gateway_arn: "capo_networkmanager.types.transit_gateway_arn.TransitGatewayArn",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
+        tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
+        client_token: Optional[
+            "capo_networkmanager.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_networkmanager.types.create_sse_connect_transit_gateway_attachment_response.CreateSseConnectTransitGatewayAttachmentResponse":
+        """<p>Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>If another account owns the transit gateway, the attachment is in the <code>PENDING_ATTACHMENT_ACCEPTANCE</code> state until the transit gateway owner accepts it. You can't change the transit gateway of an attachment.</p>
+
+        Args:
+            sse_connect_id: <p>The ID of the SSE connect.</p>
+            transit_gateway_arn: <p>The ARN of the transit gateway to attach.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+            tags: <p>The tags to apply to the attachment.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.dry_run_operation.DryRunOperation: <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>A service limit was exceeded.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To attach a transit gateway to an SSE connect
+            The following example creates an attachment between an SSE connect and a transit gateway in aa-example-1.
+
+            >>> client.create_sse_connect_transit_gateway_attachment(sse_connect_id='sse-connect-1234567890abcdef0', transit_gateway_arn='arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.create_sse_connect_transit_gateway_attachment_request.CreateSseConnectTransitGatewayAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.create_sse_connect_transit_gateway_attachment_response.CreateSseConnectTransitGatewayAttachmentResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.create_sse_connect_transit_gateway_attachment
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.create_sse_connect_transit_gateway_attachment.create_sse_connect_transit_gateway_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateSseConnectTransitGatewayAttachment"),
+        )
+        input_: capo_networkmanager.types.create_sse_connect_transit_gateway_attachment_request.CreateSseConnectTransitGatewayAttachmentRequest = {
+            "sse_connect_id": sse_connect_id,
+            "transit_gateway_arn": transit_gateway_arn,
+        }
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_transit_gateway_peering(
         self,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
@@ -2700,6 +2973,131 @@ class NetworkManagerClient:
             "global_network_id": global_network_id,
             "site_id": site_id,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_sse_connect(
+        self,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
+    ) -> (
+        "capo_networkmanager.types.delete_sse_connect_response.DeleteSseConnectResponse"
+    ):
+        """<p>Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider.</p>
+
+        Args:
+            sse_connect_id: <p>The ID of the SSE connect to delete.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.dry_run_operation.DryRunOperation: <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete an SSE connect
+            The following example deletes an SSE connect that has no attachments.
+
+            >>> client.delete_sse_connect(sse_connect_id='sse-connect-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.delete_sse_connect_request.DeleteSseConnectRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.delete_sse_connect_response.DeleteSseConnectResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.delete_sse_connect
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.delete_sse_connect.delete_sse_connect(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSseConnect")
+        )
+        input_: capo_networkmanager.types.delete_sse_connect_request.DeleteSseConnectRequest = {
+            "sse_connect_id": sse_connect_id
+        }
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_sse_connect_transit_gateway_attachment(
+        self,
+        sse_connect_transit_gateway_attachment_id: "capo_networkmanager.types.sse_connect_transit_gateway_attachment_id.SseConnectTransitGatewayAttachmentId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
+    ) -> "capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_response.DeleteSseConnectTransitGatewayAttachmentResponse":
+        """<p>Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.</p>
+
+        Args:
+            sse_connect_transit_gateway_attachment_id: <p>The ID of the SSE connect transit gateway attachment to delete.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.dry_run_operation.DryRunOperation: <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete an SSE connect transit gateway attachment
+            The following example deletes an SSE connect transit gateway attachment.
+
+            >>> client.delete_sse_connect_transit_gateway_attachment(sse_connect_transit_gateway_attachment_id='sse-connect-tgw-attach-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_request.DeleteSseConnectTransitGatewayAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_response.DeleteSseConnectTransitGatewayAttachmentResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.delete_sse_connect_transit_gateway_attachment
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.delete_sse_connect_transit_gateway_attachment.delete_sse_connect_transit_gateway_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteSseConnectTransitGatewayAttachment"),
+        )
+        input_: capo_networkmanager.types.delete_sse_connect_transit_gateway_attachment_request.DeleteSseConnectTransitGatewayAttachmentRequest = {
+            "sse_connect_transit_gateway_attachment_id": sse_connect_transit_gateway_attachment_id
+        }
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -5312,6 +5710,286 @@ class NetworkManagerClient:
         response.response.close()
         return response.output
 
+    def get_sse_connect(
+        self,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.get_sse_connect_response.GetSseConnectResponse":
+        """<p>Returns information about an SSE connect, including its state, link status, Regions, and peer health.</p>
+
+        Args:
+            sse_connect_id: <p>The ID of the SSE connect.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get an SSE connect
+            The following example returns an SSE connect that is linked to the SSE provider and has an attachment in aa-example-1.
+
+            >>> client.get_sse_connect(sse_connect_id='sse-connect-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.get_sse_connect_request.GetSseConnectRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.get_sse_connect_response.GetSseConnectResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.get_sse_connect
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.get_sse_connect.get_sse_connect(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSseConnect")
+        )
+        input_: capo_networkmanager.types.get_sse_connect_request.GetSseConnectRequest = {
+            "sse_connect_id": sse_connect_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_sse_connect_attachment(
+        self,
+        attachment_id: "capo_networkmanager.types.attachment_id.AttachmentId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.get_sse_connect_attachment_response.GetSseConnectAttachmentResponse":
+        """<p>Returns information about an attachment between an SSE connect and a Cloud WAN core network.</p>
+
+        Args:
+            attachment_id: <p>The ID of the attachment.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get an SSE connect core network attachment
+            The following example returns an attachment between an SSE connect and a Cloud WAN core network.
+
+            >>> client.get_sse_connect_attachment(attachment_id='attachment-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.get_sse_connect_attachment_request.GetSseConnectAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.get_sse_connect_attachment_response.GetSseConnectAttachmentResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.get_sse_connect_attachment
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.get_sse_connect_attachment.get_sse_connect_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSseConnectAttachment")
+        )
+        input_: capo_networkmanager.types.get_sse_connect_attachment_request.GetSseConnectAttachmentRequest = {
+            "attachment_id": attachment_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_sse_connect_routes(
+        self,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
+        region_name: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+        destination_filters: Optional[
+            "capo_networkmanager.types.sse_connect_route_destination_filter_map.SseConnectRouteDestinationFilterMap"
+        ] = None,
+        exact_cidr_matches: Optional[
+            "capo_networkmanager.types.sse_connect_route_cidr_match_list.SseConnectRouteCidrMatchList"
+        ] = None,
+    ) -> "capo_networkmanager.types.get_sse_connect_routes_response.GetSseConnectRoutesResponse":
+        """<p>Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
+
+        Args:
+            sse_connect_id: <p>The ID of the SSE connect.</p>
+            region_name: <p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>
+            max_results: <p>The maximum number of results to return.</p>
+            next_token: <p>The token for the next page of results.</p>
+            destination_filters: <p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p> <ul> <li> <p> <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p> </li> <li> <p> <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p> </li> <li> <p> <code>sse-region</code> – The Region of the SSE provider destination.</p> </li> <li> <p> <code>sse-vendor</code> – The SSE provider of the destination.</p> </li> <li> <p> <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p> </li> </ul>
+            exact_cidr_matches: <p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get the routes of an SSE connect
+            The following example returns the routes of an SSE connect in aa-example-1. Traffic from the attached network uses the default route to reach the SSE provider. Traffic from the SSE provider uses the 10.0.0.0/16 route to reach the attached transit gateway.
+
+            >>> client.get_sse_connect_routes(sse_connect_id='sse-connect-1234567890abcdef0', region_name='aa-example-1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.get_sse_connect_routes_request.GetSseConnectRoutesRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.get_sse_connect_routes_response.GetSseConnectRoutesResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.get_sse_connect_routes
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.get_sse_connect_routes.get_sse_connect_routes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSseConnectRoutes")
+        )
+        input_: capo_networkmanager.types.get_sse_connect_routes_request.GetSseConnectRoutesRequest = {
+            "sse_connect_id": sse_connect_id,
+            "region_name": region_name,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if destination_filters is not None:
+            input_["destination_filters"] = destination_filters
+        if exact_cidr_matches is not None:
+            input_["exact_cidr_matches"] = exact_cidr_matches
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_get_sse_connect_routes(
+        self,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
+        region_name: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+        destination_filters: Optional[
+            "capo_networkmanager.types.sse_connect_route_destination_filter_map.SseConnectRouteDestinationFilterMap"
+        ] = None,
+        exact_cidr_matches: Optional[
+            "capo_networkmanager.types.sse_connect_route_cidr_match_list.SseConnectRouteCidrMatchList"
+        ] = None,
+    ) -> "Iterator[capo_networkmanager.types.sse_connect_route.SseConnectRoute]":
+        _token = next_token
+        while True:
+            _response = self.get_sse_connect_routes(
+                sse_connect_id,
+                region_name,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                destination_filters=destination_filters,
+                exact_cidr_matches=exact_cidr_matches,
+            )
+            _page = _resolve_path(_response, ("routes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def get_sse_connect_transit_gateway_attachment(
+        self,
+        sse_connect_transit_gateway_attachment_id: "capo_networkmanager.types.sse_connect_transit_gateway_attachment_id.SseConnectTransitGatewayAttachmentId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_response.GetSseConnectTransitGatewayAttachmentResponse":
+        """<p>Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.</p>
+
+        Args:
+            sse_connect_transit_gateway_attachment_id: <p>The ID of the SSE connect transit gateway attachment.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get an SSE connect transit gateway attachment
+            The following example returns an SSE connect transit gateway attachment that is waiting for the transit gateway owner to accept it.
+
+            >>> client.get_sse_connect_transit_gateway_attachment(sse_connect_transit_gateway_attachment_id='sse-connect-tgw-attach-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_request.GetSseConnectTransitGatewayAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_response.GetSseConnectTransitGatewayAttachmentResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.get_sse_connect_transit_gateway_attachment
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.get_sse_connect_transit_gateway_attachment.get_sse_connect_transit_gateway_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSseConnectTransitGatewayAttachment")
+        )
+        input_: capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_request.GetSseConnectTransitGatewayAttachmentRequest = {
+            "sse_connect_transit_gateway_attachment_id": sse_connect_transit_gateway_attachment_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_transit_gateway_connect_peer_associations(
         self,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
@@ -7021,6 +7699,275 @@ class NetworkManagerClient:
             if not _token:
                 break
 
+    def list_sse_connects(
+        self,
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "capo_networkmanager.types.list_sse_connects_response.ListSseConnectsResponse":
+        """<p>Lists the SSE connects in your account. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
+
+        Args:
+            max_results: <p>The maximum number of results to return.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list SSE connects
+            The following example lists the SSE connects in your account.
+
+            >>> client.list_sse_connects()
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.list_sse_connects_request.ListSseConnectsRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.list_sse_connects_response.ListSseConnectsResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.list_sse_connects
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.list_sse_connects.list_sse_connects(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListSseConnects")
+        )
+        input_: capo_networkmanager.types.list_sse_connects_request.ListSseConnectsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_sse_connects(
+        self,
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_networkmanager.types.sse_connect.SseConnect]":
+        _token = next_token
+        while True:
+            _response = self.list_sse_connects(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("sse_connects",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_sse_connect_transit_gateway_attachments(
+        self,
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        sse_connect_id: Optional[
+            "capo_networkmanager.types.sse_connect_id.SseConnectId"
+        ] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "capo_networkmanager.types.list_sse_connect_transit_gateway_attachments_response.ListSseConnectTransitGatewayAttachmentsResponse":
+        """<p>Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
+
+        Args:
+            sse_connect_id: <p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>
+            max_results: <p>The maximum number of results to return.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the transit gateway attachments of an SSE connect
+            The following example lists the transit gateway attachments of an SSE connect.
+
+            >>> client.list_sse_connect_transit_gateway_attachments(sse_connect_id='sse-connect-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.list_sse_connect_transit_gateway_attachments_request.ListSseConnectTransitGatewayAttachmentsRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.list_sse_connect_transit_gateway_attachments_response.ListSseConnectTransitGatewayAttachmentsResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.list_sse_connect_transit_gateway_attachments
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.list_sse_connect_transit_gateway_attachments.list_sse_connect_transit_gateway_attachments(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListSseConnectTransitGatewayAttachments"),
+        )
+        input_: capo_networkmanager.types.list_sse_connect_transit_gateway_attachments_request.ListSseConnectTransitGatewayAttachmentsRequest = {}
+        if sse_connect_id is not None:
+            input_["sse_connect_id"] = sse_connect_id
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_sse_connect_transit_gateway_attachments(
+        self,
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        sse_connect_id: Optional[
+            "capo_networkmanager.types.sse_connect_id.SseConnectId"
+        ] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_networkmanager.types.sse_connect_transit_gateway_attachment.SseConnectTransitGatewayAttachment]":
+        _token = next_token
+        while True:
+            _response = self.list_sse_connect_transit_gateway_attachments(
+                config_overrides=config_overrides,
+                sse_connect_id=sse_connect_id,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(
+                _response, ("sse_connect_transit_gateway_attachments",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_sse_regions(
+        self,
+        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "capo_networkmanager.types.list_sse_regions_response.ListSSERegionsResponse":
+        """<p>Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
+
+        Args:
+            sse_vendor: <p>The SSE provider.</p>
+            max_results: <p>The maximum number of results to return.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the Regions where an SSE provider is available
+            The following example lists where an SSE provider is available.
+
+            >>> client.list_sse_regions(sse_vendor='PALO_ALTO')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.list_sse_regions_request.ListSSERegionsRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.list_sse_regions_response.ListSSERegionsResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.list_sse_regions
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.list_sse_regions.list_sse_regions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListSSERegions")
+        )
+        input_: capo_networkmanager.types.list_sse_regions_request.ListSSERegionsRequest = {
+            "sse_vendor": sse_vendor
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_sse_regions(
+        self,
+        sse_vendor: "capo_networkmanager.types.sse_vendor.SseVendor",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_networkmanager.types.external_region_code.ExternalRegionCode]":
+        _token = next_token
+        while True:
+            _response = self.list_sse_regions(
+                sse_vendor,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("regions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_tags_for_resource(
         self,
         resource_arn: "capo_networkmanager.types.resource_arn.ResourceArn",
@@ -8386,6 +9333,81 @@ class NetworkManagerClient:
             input_["description"] = description
         if location is not None:
             input_["location"] = location
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_sse_connect(
+        self,
+        sse_connect_id: "capo_networkmanager.types.sse_connect_id.SseConnectId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        sse_regions: Optional[
+            "capo_networkmanager.types.sse_region_name_list.SseRegionNameList"
+        ] = None,
+        description: Optional[
+            "capo_networkmanager.types.constrained_string.ConstrainedString"
+        ] = None,
+        dry_run: Optional["capo_networkmanager.types.boolean.Boolean"] = None,
+    ) -> (
+        "capo_networkmanager.types.update_sse_connect_response.UpdateSseConnectResponse"
+    ):
+        """<p>Updates the description or the Regions of an SSE connect. Specify at least one of <code>Description</code> or <code>SseRegions</code>. You can't change the SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p> <p>You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.</p>
+
+        Args:
+            sse_connect_id: <p>The ID of the SSE connect to update.</p>
+            sse_regions: <p>The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.</p>
+            description: <p>The new description of the SSE connect. If you omit this parameter, the description is unchanged.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.dry_run_operation.DryRunOperation: <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To update the Regions of an SSE connect
+            The following example replaces the Regions of an SSE connect with aa-example-1, aa-example-2, and aa-example-3.
+
+            >>> client.update_sse_connect(sse_connect_id='sse-connect-1234567890abcdef0', sse_regions=['aa-example-1', 'aa-example-2', 'aa-example-3'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.update_sse_connect_request.UpdateSseConnectRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.update_sse_connect_response.UpdateSseConnectResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.update_sse_connect
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.update_sse_connect.update_sse_connect(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSseConnect")
+        )
+        input_: capo_networkmanager.types.update_sse_connect_request.UpdateSseConnectRequest = {
+            "sse_connect_id": sse_connect_id
+        }
+        if sse_regions is not None:
+            input_["sse_regions"] = sse_regions
+        if description is not None:
+            input_["description"] = description
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

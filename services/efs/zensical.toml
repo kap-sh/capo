@@ -21,6 +21,7 @@ nav = [
     { "Operations" = [
       "sync-client/operations/create_access_point.md",
       "sync-client/operations/create_file_system.md",
+      "sync-client/operations/create_mount_session.md",
       "sync-client/operations/create_mount_target.md",
       "sync-client/operations/create_replication_configuration.md",
       "sync-client/operations/create_tags.md",
@@ -65,6 +66,7 @@ nav = [
     { "Operations" = [
       "async-client/operations/create_access_point.md",
       "async-client/operations/create_file_system.md",
+      "async-client/operations/create_mount_session.md",
       "async-client/operations/create_mount_target.md",
       "async-client/operations/create_replication_configuration.md",
       "async-client/operations/create_tags.md",

@@ -18,40 +18,36 @@ class GetCalculationExecutionStatusResponse(TypedDict, closed=True):
     """<p>Contains information about the DPU execution time and progress.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCalculationExecutionStatusResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetCalculationExecutionStatusResponse) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_athena.types.calculation_status
 
-        out["Status"] = capo_athena.types.calculation_status.serialize_aws_json_1_1(
+        out["Status"] = capo_athena.types.calculation_status.serialize_json(
             value["status"]
         )
     if "statistics" in value:
         import capo_athena.types.calculation_statistics
 
-        out["Statistics"] = (
-            capo_athena.types.calculation_statistics.serialize_aws_json_1_1(
-                value["statistics"]
-            )
+        out["Statistics"] = capo_athena.types.calculation_statistics.serialize_json(
+            value["statistics"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetCalculationExecutionStatusResponse:
+def deserialize_json(data: dict) -> GetCalculationExecutionStatusResponse:
     out: GetCalculationExecutionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_athena.types.calculation_status
 
-        out["status"] = capo_athena.types.calculation_status.deserialize_aws_json_1_1(
+        out["status"] = capo_athena.types.calculation_status.deserialize_json(
             data["Status"]
         )
     if data.get("Statistics") is not None:
         import capo_athena.types.calculation_statistics
 
-        out["statistics"] = (
-            capo_athena.types.calculation_statistics.deserialize_aws_json_1_1(
-                data["Statistics"]
-            )
+        out["statistics"] = capo_athena.types.calculation_statistics.deserialize_json(
+            data["Statistics"]
         )
     return out

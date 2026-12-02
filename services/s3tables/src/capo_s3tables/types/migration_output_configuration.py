@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class MigrationOutputConfiguration(TypedDict, closed=True):
     bucket: "capo_s3tables.types.s3_bucket_arn.S3BucketARN"
-    """<p>The general purpose bucket that the migration writes every report to.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>"""
     prefixes: NotRequired[
         "capo_s3tables.types.migration_report_prefixes.MigrationReportPrefixes"
     ]

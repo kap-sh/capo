@@ -8,6 +8,7 @@ from capo_partnercentral_selling.errors import DeserializationError, Serializati
 from capo_partnercentral_selling.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
+    import capo_partnercentral_selling.types.account_planning_invitation_payload
     import capo_partnercentral_selling.types.lead_invitation_payload
     import capo_partnercentral_selling.types.opportunity_invitation_payload
 
@@ -20,9 +21,14 @@ class PayloadLeadInvitationMember(TypedDict, closed=True):
     LeadInvitation: "capo_partnercentral_selling.types.lead_invitation_payload.LeadInvitationPayload"
 
 
+class PayloadAccountPlanningInvitationMember(TypedDict, closed=True):
+    AccountPlanningInvitation: "capo_partnercentral_selling.types.account_planning_invitation_payload.AccountPlanningInvitationPayload"
+
+
 Payload: TypeAlias = (
     PayloadOpportunityInvitationMember
     | PayloadLeadInvitationMember
+    | PayloadAccountPlanningInvitationMember
     | UnknownUnionMember
 )
 
@@ -49,6 +55,14 @@ def serialize_aws_json_1_0(value: Payload) -> dict:
                 value["LeadInvitation"]
             )
         }
+    elif "AccountPlanningInvitation" in value:
+        import capo_partnercentral_selling.types.account_planning_invitation_payload
+
+        return {
+            "AccountPlanningInvitation": capo_partnercentral_selling.types.account_planning_invitation_payload.serialize_aws_json_1_0(
+                value["AccountPlanningInvitation"]
+            )
+        }
     else:
         raise SerializationError("Payload: no variant present")
 
@@ -68,6 +82,14 @@ def deserialize_aws_json_1_0(data: dict) -> Payload:
         return {
             "LeadInvitation": capo_partnercentral_selling.types.lead_invitation_payload.deserialize_aws_json_1_0(
                 data["LeadInvitation"]
+            )
+        }
+    elif data.get("AccountPlanningInvitation") is not None:
+        import capo_partnercentral_selling.types.account_planning_invitation_payload
+
+        return {
+            "AccountPlanningInvitation": capo_partnercentral_selling.types.account_planning_invitation_payload.deserialize_aws_json_1_0(
+                data["AccountPlanningInvitation"]
             )
         }
     else:
@@ -95,6 +117,14 @@ def redact_sensitive(value: Payload) -> dict[str, Any]:
         out["LeadInvitation"] = (
             capo_partnercentral_selling.types.lead_invitation_payload.redact_sensitive(
                 value["LeadInvitation"]
+            )
+        )
+    if "AccountPlanningInvitation" in value:
+        import capo_partnercentral_selling.types.account_planning_invitation_payload
+
+        out["AccountPlanningInvitation"] = (
+            capo_partnercentral_selling.types.account_planning_invitation_payload.redact_sensitive(
+                value["AccountPlanningInvitation"]
             )
         )
     return out

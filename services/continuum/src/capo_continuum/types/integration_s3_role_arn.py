@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""IAM role assumed by Continuum to read a customer-managed S3 integration."""
+"""IAM role Continuum assumes to read from a customer-managed S3 bucket."""
 IntegrationS3RoleArn: TypeAlias = str

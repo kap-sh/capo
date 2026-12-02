@@ -22,6 +22,7 @@ import capo_eks.types.create_pod_identity_association_request
 import capo_eks.types.create_pod_identity_association_response
 import capo_eks.types.pod_identity_association
 import capo_eks.types.tag_map
+import capo_eks.types.workload_identity_config_request
 from capo_eks._protocol.errors import parse_error_metadata_json
 from capo_eks._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_eks._services._pipeline import (

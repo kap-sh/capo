@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The reason that the partner gives for closing an opportunity as lost.</p>"""
 ClosedLostReason: TypeAlias = Literal[
     "Customer Deficiency",
     "Delay / Cancellation of Project",

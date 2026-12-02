@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_medialive.types.encoder_settings
     import capo_medialive.types.inference_settings
     import capo_medialive.types.input_specification
+    import capo_medialive.types.jpeg_xs_input_specification
     import capo_medialive.types.linked_channel_settings
     import capo_medialive.types.log_level
     import capo_medialive.types.maintenance_create_settings
@@ -84,6 +85,10 @@ class CreateChannelRequest(TypedDict, closed=True):
         "capo_medialive.types.inference_settings.InferenceSettings"
     ]
     """Include this setting to include Elemental Inference features in this channel."""
+    jpeg_xs_input_specification: NotRequired[
+        "capo_medialive.types.jpeg_xs_input_specification.JpegXsInputSpecification"
+    ]
+    """Specification of JPEG XS inputs for this channel"""
 
 
 # --- restJson1 ser/de ---
@@ -203,6 +208,14 @@ def serialize_json(value: CreateChannelRequest) -> dict:
         out["inferenceSettings"] = (
             capo_medialive.types.inference_settings.serialize_json(
                 value["inference_settings"]
+            )
+        )
+    if "jpeg_xs_input_specification" in value:
+        import capo_medialive.types.jpeg_xs_input_specification
+
+        out["jpegXsInputSpecification"] = (
+            capo_medialive.types.jpeg_xs_input_specification.serialize_json(
+                value["jpeg_xs_input_specification"]
             )
         )
     return out
@@ -328,6 +341,14 @@ def deserialize_json(data: dict) -> CreateChannelRequest:
         out["inference_settings"] = (
             capo_medialive.types.inference_settings.deserialize_json(
                 data["inferenceSettings"]
+            )
+        )
+    if data.get("jpegXsInputSpecification") is not None:
+        import capo_medialive.types.jpeg_xs_input_specification
+
+        out["jpeg_xs_input_specification"] = (
+            capo_medialive.types.jpeg_xs_input_specification.deserialize_json(
+                data["jpegXsInputSpecification"]
             )
         )
     return out

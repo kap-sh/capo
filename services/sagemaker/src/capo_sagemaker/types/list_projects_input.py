@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.project_entity_name
     import capo_sagemaker.types.project_sort_by
     import capo_sagemaker.types.project_sort_order
+    import capo_sagemaker.types.project_type
     import capo_sagemaker.types.timestamp
 
 
@@ -30,6 +31,8 @@ class ListProjectsInput(TypedDict, closed=True):
     """<p>The field by which to sort results. The default is <code>CreationTime</code>.</p>"""
     sort_order: NotRequired["capo_sagemaker.types.project_sort_order.ProjectSortOrder"]
     """<p>The sort order for results. The default is <code>Ascending</code>.</p>"""
+    project_type: NotRequired["capo_sagemaker.types.project_type.ProjectType"]
+    """<p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -71,6 +74,12 @@ def serialize_aws_json_1_1(value: ListProjectsInput) -> dict:
                 value["sort_order"]
             )
         )
+    if "project_type" in value:
+        import capo_sagemaker.types.project_type
+
+        out["ProjectType"] = capo_sagemaker.types.project_type.serialize_aws_json_1_1(
+            value["project_type"]
+        )
     return out
 
 
@@ -110,6 +119,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListProjectsInput:
         out["sort_order"] = (
             capo_sagemaker.types.project_sort_order.deserialize_aws_json_1_1(
                 data["SortOrder"]
+            )
+        )
+    if data.get("ProjectType") is not None:
+        import capo_sagemaker.types.project_type
+
+        out["project_type"] = (
+            capo_sagemaker.types.project_type.deserialize_aws_json_1_1(
+                data["ProjectType"]
             )
         )
     return out

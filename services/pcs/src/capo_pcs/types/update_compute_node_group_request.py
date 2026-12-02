@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_pcs.types.spot_options
     import capo_pcs.types.string_list
     import capo_pcs.types.update_compute_node_group_slurm_configuration_request
+    import capo_pcs.types.update_instance_health_checks_request
     import capo_pcs.types.update_node_lifecycle_actions_request
 
 
@@ -68,6 +69,10 @@ class UpdateComputeNodeGroupRequest(TypedDict, closed=True):
         "capo_pcs.types.update_node_lifecycle_actions_request.UpdateNodeLifecycleActionsRequest"
     ]
     """<p>The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.</p>"""
+    instance_health_checks: NotRequired[
+        "capo_pcs.types.update_instance_health_checks_request.UpdateInstanceHealthChecksRequest"
+    ]
+    """<p>The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object (<code>{}</code>). Instance health checks require Slurm version 26.05 or later.</p> <p>The settings that you specify replace all of the current instance health check settings of the compute node group. Include every setting that you want to keep. If you omit this member, the current settings don't change. If you omit <code>healthMonitoring</code> or <code>deepHealthChecks</code>, that check is turned off. You can also turn off a check: set <code>healthMonitoring.mode</code> or <code>deepHealthChecks.onStart.profile</code> to <code>NONE</code> and omit its <code>repairAction</code>. When you change these settings, PCS drains and replaces the instances in the compute node group.</p>"""
     client_token: NotRequired["capo_pcs.types.sb_client_token.SBClientToken"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.</p>"""
 
@@ -147,6 +152,14 @@ def serialize_aws_json_1_0(value: UpdateComputeNodeGroupRequest) -> dict:
         out["nodeLifecycleActions"] = (
             capo_pcs.types.update_node_lifecycle_actions_request.serialize_aws_json_1_0(
                 value["node_lifecycle_actions"]
+            )
+        )
+    if "instance_health_checks" in value:
+        import capo_pcs.types.update_instance_health_checks_request
+
+        out["instanceHealthChecks"] = (
+            capo_pcs.types.update_instance_health_checks_request.serialize_aws_json_1_0(
+                value["instance_health_checks"]
             )
         )
     if "client_token" in value:
@@ -236,6 +249,14 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateComputeNodeGroupRequest:
         out["node_lifecycle_actions"] = (
             capo_pcs.types.update_node_lifecycle_actions_request.deserialize_aws_json_1_0(
                 data["nodeLifecycleActions"]
+            )
+        )
+    if data.get("instanceHealthChecks") is not None:
+        import capo_pcs.types.update_instance_health_checks_request
+
+        out["instance_health_checks"] = (
+            capo_pcs.types.update_instance_health_checks_request.deserialize_aws_json_1_0(
+                data["instanceHealthChecks"]
             )
         )
     if data.get("clientToken") is not None:

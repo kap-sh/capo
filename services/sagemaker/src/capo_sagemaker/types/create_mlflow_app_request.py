@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_sagemaker.types.access_control_configuration
     import capo_sagemaker.types.account_default_status
     import capo_sagemaker.types.default_domain_id_list
     import capo_sagemaker.types.kms_key_id
@@ -25,6 +26,10 @@ class CreateMlflowAppRequest(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) for an IAM role in your account that the MLflow App uses to access the artifact store in Amazon S3. The role should have the <code>AmazonS3FullAccess</code> permission.</p>"""
     kms_key_id: NotRequired["capo_sagemaker.types.kms_key_id.KmsKeyId"]
     """<p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a value, the MLflow App is not encrypted with a customer-managed key.</p>"""
+    access_control_configuration: NotRequired[
+        "capo_sagemaker.types.access_control_configuration.AccessControlConfiguration"
+    ]
+    """<p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>"""
     model_registration_mode: NotRequired[
         "capo_sagemaker.types.model_registration_mode.ModelRegistrationMode"
     ]
@@ -56,6 +61,14 @@ def serialize_aws_json_1_1(value: CreateMlflowAppRequest) -> dict:
         out["RoleArn"] = value["role_arn"]
     if "kms_key_id" in value:
         out["KmsKeyId"] = value["kms_key_id"]
+    if "access_control_configuration" in value:
+        import capo_sagemaker.types.access_control_configuration
+
+        out["AccessControlConfiguration"] = (
+            capo_sagemaker.types.access_control_configuration.serialize_aws_json_1_1(
+                value["access_control_configuration"]
+            )
+        )
     if "model_registration_mode" in value:
         import capo_sagemaker.types.model_registration_mode
 
@@ -101,6 +114,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateMlflowAppRequest:
         out["role_arn"] = data["RoleArn"]
     if data.get("KmsKeyId") is not None:
         out["kms_key_id"] = data["KmsKeyId"]
+    if data.get("AccessControlConfiguration") is not None:
+        import capo_sagemaker.types.access_control_configuration
+
+        out["access_control_configuration"] = (
+            capo_sagemaker.types.access_control_configuration.deserialize_aws_json_1_1(
+                data["AccessControlConfiguration"]
+            )
+        )
     if data.get("ModelRegistrationMode") is not None:
         import capo_sagemaker.types.model_registration_mode
 

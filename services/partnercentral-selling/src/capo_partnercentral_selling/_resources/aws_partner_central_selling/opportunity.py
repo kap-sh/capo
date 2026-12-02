@@ -39,6 +39,9 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.national_security
     import capo_partnercentral_selling.types.opportunity_identifier
     import capo_partnercentral_selling.types.opportunity_origin
+    import capo_partnercentral_selling.types.opportunity_search_filter
+    import capo_partnercentral_selling.types.opportunity_search_sort
+    import capo_partnercentral_selling.types.opportunity_search_summary
     import capo_partnercentral_selling.types.opportunity_sort
     import capo_partnercentral_selling.types.opportunity_summary
     import capo_partnercentral_selling.types.opportunity_type
@@ -48,6 +51,9 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.project
     import capo_partnercentral_selling.types.related_entity_type
     import capo_partnercentral_selling.types.sales_involvement_type
+    import capo_partnercentral_selling.types.search_keyword
+    import capo_partnercentral_selling.types.search_opportunities_request
+    import capo_partnercentral_selling.types.search_opportunities_response
     import capo_partnercentral_selling.types.software_revenue
     import capo_partnercentral_selling.types.string_list
     import capo_partnercentral_selling.types.submit_opportunity_request
@@ -790,6 +796,106 @@ class Opportunity:
         response.response.close()
         return response.output
 
+    def search_opportunities(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        keyword: Optional[
+            "capo_partnercentral_selling.types.search_keyword.SearchKeyword"
+        ] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_filter.OpportunitySearchFilter"
+        ] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_sort.OpportunitySearchSort"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse":
+        """<p>The <code>SearchOpportunities</code> operation in the AWS Partner Central Selling API searches and filters the opportunities available to you in AWS Partner Central.</p> <p>You can optionally provide a free-text <code>Keyword</code>, a structured <code>Filter</code> tree, and <code>Sort</code> options. The operation returns a curated summary view of each matching opportunity. If you supply both <code>Keyword</code> and <code>Filter</code>, the operation combines them with a logical AND, so each one narrows the result set.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional pages of results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog in which you run the search. Use <code>AWS</code> to search production opportunities, or use <code>Sandbox</code> to search opportunities in a testing environment.</p>
+            max_results: <p>The maximum number of results to return in a single call. Use this value to control pagination together with <code>NextToken</code>. If you omit this parameter, the service applies a default page size and returns the remaining results on subsequent pages.</p>
+            next_token: <p>A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.</p>
+            keyword: <p>An optional free-text query string matched against opportunity fields. When provided together with <code>Filter</code>, both narrow the result set.</p>
+            filter: <p>A recursive, structured filter tree. Each node is either a boolean combinator (<code>AndAllFilters</code>, <code>OrAllFilters</code>, or <code>NotFilter</code>) or a leaf predicate (a single comparison such as <code>EqualsTo</code>). When provided together with <code>Keyword</code>, both narrow the result set.</p>
+            sort: <p>Specifies the field and direction used to sort the search results.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.search_opportunities
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.search_opportunities.search_opportunities(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_opportunities_request
+
+            return capo_partnercentral_selling.types.search_opportunities_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_opportunities_response
+
+            return capo_partnercentral_selling.types.search_opportunities_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides,
+            OperationLogging(
+                "SearchOpportunities",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest = {
+            "catalog": catalog
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if keyword is not None:
+            input_["keyword"] = keyword
+        if filter is not None:
+            input_["filter"] = filter
+        if sort is not None:
+            input_["sort"] = sort
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
 
 class AsyncOpportunity:
     def __init__(self, service: AsyncPartnerCentralSellingClient) -> None:
@@ -1515,6 +1621,107 @@ class AsyncOpportunity:
         }
         if visibility is not None:
             input_["visibility"] = visibility
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def search_opportunities(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        keyword: Optional[
+            "capo_partnercentral_selling.types.search_keyword.SearchKeyword"
+        ] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_filter.OpportunitySearchFilter"
+        ] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_sort.OpportunitySearchSort"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse":
+        """<p>The <code>SearchOpportunities</code> operation in the AWS Partner Central Selling API searches and filters the opportunities available to you in AWS Partner Central.</p> <p>You can optionally provide a free-text <code>Keyword</code>, a structured <code>Filter</code> tree, and <code>Sort</code> options. The operation returns a curated summary view of each matching opportunity. If you supply both <code>Keyword</code> and <code>Filter</code>, the operation combines them with a logical AND, so each one narrows the result set.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional pages of results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog in which you run the search. Use <code>AWS</code> to search production opportunities, or use <code>Sandbox</code> to search opportunities in a testing environment.</p>
+            max_results: <p>The maximum number of results to return in a single call. Use this value to control pagination together with <code>NextToken</code>. If you omit this parameter, the service applies a default page size and returns the remaining results on subsequent pages.</p>
+            next_token: <p>A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.</p>
+            keyword: <p>An optional free-text query string matched against opportunity fields. When provided together with <code>Filter</code>, both narrow the result set.</p>
+            filter: <p>A recursive, structured filter tree. Each node is either a boolean combinator (<code>AndAllFilters</code>, <code>OrAllFilters</code>, or <code>NotFilter</code>) or a leaf predicate (a single comparison such as <code>EqualsTo</code>). When provided together with <code>Keyword</code>, both narrow the result set.</p>
+            sort: <p>Specifies the field and direction used to sort the search results.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.search_opportunities
+
+            (
+                output,
+                http_response,
+            ) = await capo_partnercentral_selling._operations.aws_partner_central_selling.search_opportunities.async_search_opportunities(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_opportunities_request
+
+            return capo_partnercentral_selling.types.search_opportunities_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_opportunities_response
+
+            return capo_partnercentral_selling.types.search_opportunities_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides,
+            OperationLogging(
+                "SearchOpportunities",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest = {
+            "catalog": catalog
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if keyword is not None:
+            input_["keyword"] = keyword
+        if filter is not None:
+            input_["filter"] = filter
+        if sort is not None:
+            input_["sort"] = sort
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

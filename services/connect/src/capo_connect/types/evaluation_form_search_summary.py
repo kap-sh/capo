@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_connect.types.boolean
     import capo_connect.types.contact_interaction_type
     import capo_connect.types.evaluation_form_ai_version
+    import capo_connect.types.evaluation_form_automated_participant_role
     import capo_connect.types.evaluation_form_description
     import capo_connect.types.evaluation_form_language_code
     import capo_connect.types.evaluation_form_title
@@ -60,6 +61,10 @@ class EvaluationFormSearchSummary(TypedDict, closed=True):
         "capo_connect.types.contact_interaction_type.ContactInteractionType"
     ]
     """<p>The contact interaction type for this evaluation form.</p>"""
+    automated_participant_role: NotRequired[
+        "capo_connect.types.evaluation_form_automated_participant_role.EvaluationFormAutomatedParticipantRole"
+    ]
+    """<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>"""
     tags: NotRequired["capo_connect.types.tag_map.TagMap"]
     """<p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>"""
     ai_version: NotRequired[
@@ -119,6 +124,14 @@ def serialize_json(value: EvaluationFormSearchSummary) -> dict:
         out["ContactInteractionType"] = (
             capo_connect.types.contact_interaction_type.serialize_json(
                 value["contact_interaction_type"]
+            )
+        )
+    if "automated_participant_role" in value:
+        import capo_connect.types.evaluation_form_automated_participant_role
+
+        out["AutomatedParticipantRole"] = (
+            capo_connect.types.evaluation_form_automated_participant_role.serialize_json(
+                value["automated_participant_role"]
             )
         )
     if "tags" in value:
@@ -225,6 +238,14 @@ def deserialize_json(data: dict) -> EvaluationFormSearchSummary:
         out["contact_interaction_type"] = (
             capo_connect.types.contact_interaction_type.deserialize_json(
                 data["ContactInteractionType"]
+            )
+        )
+    if data.get("AutomatedParticipantRole") is not None:
+        import capo_connect.types.evaluation_form_automated_participant_role
+
+        out["automated_participant_role"] = (
+            capo_connect.types.evaluation_form_automated_participant_role.deserialize_json(
+                data["AutomatedParticipantRole"]
             )
         )
     if data.get("Tags") is not None:

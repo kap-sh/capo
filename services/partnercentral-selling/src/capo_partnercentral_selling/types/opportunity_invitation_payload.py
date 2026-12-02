@@ -8,6 +8,7 @@ from capo_partnercentral_selling.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.engagement_customer
+    import capo_partnercentral_selling.types.opportunity_type
     import capo_partnercentral_selling.types.project_details
     import capo_partnercentral_selling.types.receiver_responsibility_list
     import capo_partnercentral_selling.types.sender_contact_list
@@ -24,6 +25,10 @@ class OpportunityInvitationPayload(TypedDict, closed=True):
     """<p>Contains information about the customer related to the opportunity in the Engagement Invitation. This data helps partners understand the customer’s profile and requirements.</p>"""
     project: "capo_partnercentral_selling.types.project_details.ProjectDetails"
     """<p>Describes the project details associated with the opportunity, including the customer’s needs and the scope of work expected to be performed.</p>"""
+    opportunity_type: NotRequired[
+        "capo_partnercentral_selling.types.opportunity_type.OpportunityType"
+    ]
+    """<p>The type of the opportunity being shared. The sender of the invitation sets it. Valid values:</p> <ul> <li> <p> <code>Net New Business</code>: A new business opportunity with a potential customer that's not previously engaged with your solutions or services.</p> </li> <li> <p> <code>Flat Renewal</code>: An opportunity to renew an existing contract or subscription with a current customer, ensuring continuity of service.</p> </li> <li> <p> <code>Expansion</code>: An opportunity to expand the scope of an existing contract or subscription, either by adding new services or increasing the volume of existing services for a current customer.</p> </li> </ul>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -58,6 +63,14 @@ def serialize_aws_json_1_0(value: OpportunityInvitationPayload) -> dict:
             value["project"]
         )
     )
+    if "opportunity_type" in value:
+        import capo_partnercentral_selling.types.opportunity_type
+
+        out["OpportunityType"] = (
+            capo_partnercentral_selling.types.opportunity_type.serialize_aws_json_1_0(
+                value["opportunity_type"]
+            )
+        )
     return out
 
 
@@ -101,6 +114,14 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunityInvitationPayload:
         )
     else:
         raise DeserializationError("OpportunityInvitationPayload.project required")
+    if data.get("OpportunityType") is not None:
+        import capo_partnercentral_selling.types.opportunity_type
+
+        out["opportunity_type"] = (
+            capo_partnercentral_selling.types.opportunity_type.deserialize_aws_json_1_0(
+                data["OpportunityType"]
+            )
+        )
     return out
 
 

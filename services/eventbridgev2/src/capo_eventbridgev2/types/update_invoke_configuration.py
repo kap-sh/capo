@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_eventbridgev2.types.http_parameters
     import capo_eventbridgev2.types.kinesis_parameters
     import capo_eventbridgev2.types.lambda_parameters
+    import capo_eventbridgev2.types.msk_parameters
     import capo_eventbridgev2.types.role_arn
     import capo_eventbridgev2.types.sns_parameters
     import capo_eventbridgev2.types.sqs_parameters
@@ -18,27 +19,37 @@ if TYPE_CHECKING:
 
 class UpdateInvokeConfiguration(TypedDict, closed=True):
     role_arn: "capo_eventbridgev2.types.role_arn.RoleArn"
-    """IAM role the service assumes to invoke the target. Must belong to the calling account."""
+    """<p>IAM role the service assumes to invoke the target. Must belong to the calling account.</p>"""
     lambda_parameters: NotRequired[
         "capo_eventbridgev2.types.lambda_parameters.LambdaParameters"
     ]
+    """<p>Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a JSONata expression (e.g. "{% $events.Data.qualifier %}").</p>"""
     sqs_parameters: NotRequired["capo_eventbridgev2.types.sqs_parameters.SqsParameters"]
+    """<p>SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.groupId %}").</p>"""
     sns_parameters: NotRequired["capo_eventbridgev2.types.sns_parameters.SnsParameters"]
+    """<p>SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.groupId %}").</p>"""
     kinesis_parameters: NotRequired[
         "capo_eventbridgev2.types.kinesis_parameters.KinesisParameters"
     ]
+    """<p>Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values accept a literal or a JSONata expression (e.g. "{% $events.Data.partitionKey %}").</p>"""
     step_functions_parameters: NotRequired[
         "capo_eventbridgev2.types.step_functions_parameters.StepFunctionsParameters"
     ]
+    """<p>Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution API. Every string member accepts a literal or a JSONata expression (e.g. "{% $events.Data.executionName %}").</p>"""
     http_parameters: NotRequired[
         "capo_eventbridgev2.types.http_parameters.HttpParameters"
     ]
+    """<p>HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.</p>"""
     universal_target_parameters: NotRequired[
         "capo_eventbridgev2.types.universal_target_parameters.UniversalTargetParameters"
     ]
+    """<p>Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format arn:aws:events:::aws-sdk:{service}:{apiAction}</p>"""
     event_bus_v2_parameters: NotRequired[
         "capo_eventbridgev2.types.event_bus_v2_parameters.EventBusV2Parameters"
     ]
+    """<p>Parameters for forwarding events to another EventBridge event bus.</p>"""
+    msk_parameters: NotRequired["capo_eventbridgev2.types.msk_parameters.MskParameters"]
+    """<p>MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -102,6 +113,12 @@ def serialize_cbor(value: UpdateInvokeConfiguration) -> dict:
             capo_eventbridgev2.types.event_bus_v2_parameters.serialize_cbor(
                 value["event_bus_v2_parameters"]
             )
+        )
+    if "msk_parameters" in value:
+        import capo_eventbridgev2.types.msk_parameters
+
+        out["MskParameters"] = capo_eventbridgev2.types.msk_parameters.serialize_cbor(
+            value["msk_parameters"]
         )
     return out
 
@@ -176,6 +193,14 @@ def deserialize_cbor(data: dict) -> UpdateInvokeConfiguration:
                 data["EventBusV2Parameters"]
             )
         )
+    if data.get("MskParameters") is not None:
+        import capo_eventbridgev2.types.msk_parameters
+
+        out["msk_parameters"] = (
+            capo_eventbridgev2.types.msk_parameters.deserialize_cbor(
+                data["MskParameters"]
+            )
+        )
     return out
 
 
@@ -197,4 +222,6 @@ def redact_sensitive(value: UpdateInvokeConfiguration) -> dict[str, Any]:
         out["universal_target_parameters"] = "*** Sensitive Data Redacted ***"
     if "event_bus_v2_parameters" in value:
         out["event_bus_v2_parameters"] = "*** Sensitive Data Redacted ***"
+    if "msk_parameters" in value:
+        out["msk_parameters"] = "*** Sensitive Data Redacted ***"
     return out

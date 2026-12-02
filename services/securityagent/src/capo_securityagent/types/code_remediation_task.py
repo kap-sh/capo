@@ -11,13 +11,13 @@ if TYPE_CHECKING:
 
 class CodeRemediationTask(TypedDict, closed=True):
     status: "capo_securityagent.types.code_remediation_task_status.CodeRemediationTaskStatus"
-    """<p>The current status of the code remediation task.</p>"""
+    """<p>The current status of the overall code remediation task.</p>"""
     status_reason: NotRequired["str"]
-    """<p>The reason for the current status of the code remediation task.</p>"""
+    """<p>The reason for the current status of the overall code remediation task.</p>"""
     task_details: NotRequired[
         "capo_securityagent.types.code_remediation_task_details_list.CodeRemediationTaskDetailsList"
     ]
-    """<p>The list of details for the code remediation task, including repository name, code diff link, and pull request link.</p>"""
+    """<p>The list of details for a code remediation task, including repository names, status of code remediation for each associated repository, and generated code diff or pull request links.</p>"""
 
 
 # --- restJson1 ser/de ---

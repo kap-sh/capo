@@ -9,6 +9,7 @@ from capo_ec2._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_ec2.types.block_public_access_states
     import capo_ec2.types.boolean
+    import capo_ec2.types.network_firewall_association_set
     import capo_ec2.types.string
     import capo_ec2.types.tag_list
     import capo_ec2.types.tenancy
@@ -42,6 +43,10 @@ class Vpc(TypedDict, closed=True):
         "capo_ec2.types.block_public_access_states.BlockPublicAccessStates"
     ]
     """<p>The state of VPC Block Public Access (BPA).</p>"""
+    network_firewall_associations: NotRequired[
+        "capo_ec2.types.network_firewall_association_set.NetworkFirewallAssociationSet"
+    ]
+    """<p>Information about the firewall associations for the VPC. Automated Internet Firewall, a feature of Amazon Virtual Private Cloud (Amazon VPC), inspects traffic between the VPC and its internet gateway or egress-only internet gateway. This list is empty if the VPC doesn't have a firewall.</p>"""
     vpc_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the VPC.</p>"""
     state: NotRequired["capo_ec2.types.vpc_state.VpcState"]
@@ -102,6 +107,14 @@ def serialize_ec2_query(value: Vpc, pairs: list[tuple[str, str]], prefix: str) -
             value["block_public_access_states"],
             pairs,
             f"{key_prefix}BlockPublicAccessStates",
+        )
+    if "network_firewall_associations" in value:
+        import capo_ec2.types.network_firewall_association_set
+
+        capo_ec2.types.network_firewall_association_set.serialize_ec2_query(
+            value["network_firewall_associations"],
+            pairs,
+            f"{key_prefix}NetworkFirewallAssociationSet",
         )
     if "vpc_id" in value:
         pairs.append((f"{key_prefix}VpcId", str(value["vpc_id"])))
@@ -171,6 +184,15 @@ def deserialize_ec2_query(el: Element) -> Vpc:
         out["block_public_access_states"] = (
             capo_ec2.types.block_public_access_states.deserialize_ec2_query(
                 child_block_public_access_states
+            )
+        )
+    child_network_firewall_associations = el.find("networkFirewallAssociationSet")
+    if child_network_firewall_associations is not None:
+        import capo_ec2.types.network_firewall_association_set
+
+        out["network_firewall_associations"] = (
+            capo_ec2.types.network_firewall_association_set.deserialize_ec2_query(
+                child_network_firewall_associations
             )
         )
     child_vpc_id = el.find("vpcId")

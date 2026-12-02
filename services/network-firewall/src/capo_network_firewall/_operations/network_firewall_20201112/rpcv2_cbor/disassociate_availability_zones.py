@@ -19,6 +19,7 @@ import capo_network_firewall.errors.throttling_exception
 import capo_network_firewall.types.availability_zone_mappings
 import capo_network_firewall.types.disassociate_availability_zones_request
 import capo_network_firewall.types.disassociate_availability_zones_response
+import capo_network_firewall.types.firewall_type
 from capo_network_firewall._protocol import cbor
 from capo_network_firewall._rule_engine._endpoint_rule_set import (
     EndpointParams,

@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_acm.types.certificate_type
     import capo_acm.types.nullable_boolean
     import capo_acm.types.renewal_status
+    import capo_acm.types.root_hierarchy_type
     import capo_acm.types.validation_method
 
 
@@ -68,6 +69,10 @@ class AcmCertificateMetadataFilterAcmeAccountIdMember(TypedDict, closed=True):
     AcmeAccountId: "capo_acm.types.acme_account_id.AcmeAccountId"
 
 
+class AcmCertificateMetadataFilterRootHierarchyTypeMember(TypedDict, closed=True):
+    RootHierarchyType: "capo_acm.types.root_hierarchy_type.RootHierarchyType"
+
+
 AcmCertificateMetadataFilter: TypeAlias = (
     AcmCertificateMetadataFilterStatusMember
     | AcmCertificateMetadataFilterRenewalStatusMember
@@ -80,6 +85,7 @@ AcmCertificateMetadataFilter: TypeAlias = (
     | AcmCertificateMetadataFilterCertificateKeyPairOriginMember
     | AcmCertificateMetadataFilterAcmeEndpointArnMember
     | AcmCertificateMetadataFilterAcmeAccountIdMember
+    | AcmCertificateMetadataFilterRootHierarchyTypeMember
     | UnknownUnionMember
 )
 
@@ -154,6 +160,14 @@ def serialize_aws_json_1_1(value: AcmCertificateMetadataFilter) -> dict:
         return {"AcmeEndpointArn": value["AcmeEndpointArn"]}
     elif "AcmeAccountId" in value:
         return {"AcmeAccountId": value["AcmeAccountId"]}
+    elif "RootHierarchyType" in value:
+        import capo_acm.types.root_hierarchy_type
+
+        return {
+            "RootHierarchyType": capo_acm.types.root_hierarchy_type.serialize_aws_json_1_1(
+                value["RootHierarchyType"]
+            )
+        }
     else:
         raise SerializationError("AcmCertificateMetadataFilter: no variant present")
 
@@ -223,6 +237,14 @@ def deserialize_aws_json_1_1(data: dict) -> AcmCertificateMetadataFilter:
         return {"AcmeEndpointArn": data["AcmeEndpointArn"]}
     elif data.get("AcmeAccountId") is not None:
         return {"AcmeAccountId": data["AcmeAccountId"]}
+    elif data.get("RootHierarchyType") is not None:
+        import capo_acm.types.root_hierarchy_type
+
+        return {
+            "RootHierarchyType": capo_acm.types.root_hierarchy_type.deserialize_aws_json_1_1(
+                data["RootHierarchyType"]
+            )
+        }
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

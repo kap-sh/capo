@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.gateway_name
     import capo_bedrock_agentcore_control.types.gateway_protocol_type
     import capo_bedrock_agentcore_control.types.gateway_status
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
 
 
 class GatewaySummary(TypedDict, closed=True):
@@ -37,6 +38,10 @@ class GatewaySummary(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.gateway_protocol_type.GatewayProtocolType"
     )
     """<p>The protocol type used by the gateway.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -79,6 +84,8 @@ def serialize_json(value: GatewaySummary) -> dict:
             value.get("protocol_type", "MCP")
         )
     )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     return out
 
 
@@ -156,6 +163,8 @@ def deserialize_json(data: dict) -> GatewaySummary:
         )
     else:
         out["protocol_type"] = "MCP"
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     return out
 
 

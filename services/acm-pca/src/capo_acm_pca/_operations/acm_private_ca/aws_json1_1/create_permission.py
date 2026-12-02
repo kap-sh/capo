@@ -12,6 +12,7 @@ import capo_acm_pca._auth._signers
 import capo_acm_pca._auth._sigv4
 import capo_acm_pca._protocol.eventstream
 import capo_acm_pca.errors.invalid_arn_exception
+import capo_acm_pca.errors.invalid_request_exception
 import capo_acm_pca.errors.invalid_state_exception
 import capo_acm_pca.errors.limit_exceeded_exception
 import capo_acm_pca.errors.permission_already_exists_exception
@@ -35,6 +36,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "InvalidArnException":
             raise capo_acm_pca.errors.invalid_arn_exception.InvalidArnException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "InvalidRequestException":
+            raise capo_acm_pca.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidStateException":

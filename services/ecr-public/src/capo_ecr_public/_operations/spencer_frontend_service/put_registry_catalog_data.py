@@ -14,6 +14,7 @@ import capo_ecr_public._protocol.eventstream
 import capo_ecr_public.errors.invalid_parameter_exception
 import capo_ecr_public.errors.server_exception
 import capo_ecr_public.errors.unsupported_command_exception
+import capo_ecr_public.types.logo_image_blob
 import capo_ecr_public.types.put_registry_catalog_data_request
 import capo_ecr_public.types.put_registry_catalog_data_response
 import capo_ecr_public.types.registry_catalog_data

@@ -21,11 +21,11 @@ class GrantItem(TypedDict, closed=True):
     dimension_labels: NotRequired[
         "capo_marketplace_discovery.types.dimension_label_list.DimensionLabelList"
     ]
-    """<p>Labels used to categorize this entitlement, such as by region.</p>"""
+    """<p>Labels that categorize this entitlement, such as by region.</p>"""
     unit: "capo_marketplace_discovery.types.bounded_string.BoundedString"
     """<p>The unit of measurement for the entitlement.</p>"""
     max_quantity: NotRequired["int"]
-    """<p>The maximum quantity of the entitlement that can be granted.</p>"""
+    """<p>The maximum quantity of the entitlement that you can receive.</p>"""
 
 
 # --- restJson1 ser/de ---

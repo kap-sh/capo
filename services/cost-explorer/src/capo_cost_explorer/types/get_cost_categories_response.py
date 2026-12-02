@@ -27,7 +27,7 @@ class GetCostCategoriesResponse(TypedDict, closed=True):
     return_size: "capo_cost_explorer.types.page_size.PageSize"
     """<p>The number of objects that are returned.</p>"""
     total_size: "capo_cost_explorer.types.page_size.PageSize"
-    """<p>The total number of objects.</p>"""
+    """<p>The total number of objects. When you specify <code>SortBy</code>, <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>, <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

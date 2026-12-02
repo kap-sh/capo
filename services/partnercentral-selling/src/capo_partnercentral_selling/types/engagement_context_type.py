@@ -2,10 +2,12 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The type of an engagement context. Valid values are <code>CustomerProject</code>, <code>Lead</code>, <code>ProspectingResult</code>, and <code>CustomerAccount</code>.</p>"""
 EngagementContextType: TypeAlias = Literal[
     "CustomerProject",
     "Lead",
     "ProspectingResult",
+    "CustomerAccount",
 ]
 
 

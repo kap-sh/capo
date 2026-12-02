@@ -19,6 +19,7 @@ import capo_route_53.errors.invalid_input
 import capo_route_53.errors.invalid_vpc_id
 import capo_route_53.errors.no_such_delegation_set
 import capo_route_53.errors.too_many_hosted_zones
+import capo_route_53.types.change_guardrails
 import capo_route_53.types.change_info
 import capo_route_53.types.create_hosted_zone_request
 import capo_route_53.types.create_hosted_zone_response
@@ -163,6 +164,7 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/2013-04-01/hostedzone"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    import capo_route_53.types.change_guardrails
     import capo_route_53.types.hosted_zone_config
     import capo_route_53.types.vpc
 
@@ -179,6 +181,14 @@ def build_request(
         )
     if "delegation_set_id" in input_:
         SubElement(root, "DelegationSetId").text = input_["delegation_set_id"]
+    if "enable_public_dns_fallback" in input_:
+        SubElement(root, "EnablePublicDNSFallback").text = (
+            "true" if input_["enable_public_dns_fallback"] else "false"
+        )
+    if "change_guardrails" in input_:
+        capo_route_53.types.change_guardrails.serialize_xml(
+            input_["change_guardrails"], root, "ChangeGuardrails"
+        )
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

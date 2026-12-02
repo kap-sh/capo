@@ -15,6 +15,7 @@ import capo_route_53.errors.invalid_input
 import capo_route_53.errors.limits_exceeded
 import capo_route_53.errors.no_such_hosted_zone
 import capo_route_53.errors.prior_request_not_complete
+import capo_route_53.types.change_guardrails
 import capo_route_53.types.update_hosted_zone_features_request
 import capo_route_53.types.update_hosted_zone_features_response
 from capo_route_53._protocol.errors import find_error_element, parse_error_metadata
@@ -119,11 +120,23 @@ def build_request(
     url = url.replace("{HostedZoneId}", quote(input_["hosted_zone_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    import capo_route_53.types.change_guardrails
+
     root = Element("UpdateHostedZoneFeaturesRequest")
     if "enable_accelerated_recovery" in input_:
         SubElement(root, "EnableAcceleratedRecovery").text = (
             "true" if input_["enable_accelerated_recovery"] else "false"
         )
+    if "enable_public_dns_fallback" in input_:
+        SubElement(root, "EnablePublicDNSFallback").text = (
+            "true" if input_["enable_public_dns_fallback"] else "false"
+        )
+    if "change_guardrails" in input_:
+        capo_route_53.types.change_guardrails.serialize_xml(
+            input_["change_guardrails"], root, "ChangeGuardrails"
+        )
+    if "dry_run" in input_:
+        SubElement(root, "DryRun").text = "true" if input_["dry_run"] else "false"
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

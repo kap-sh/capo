@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_rolesanywhere.types.profile_resource_arn
     import capo_rolesanywhere.types.resource_name
     import capo_rolesanywhere.types.role_arn_list
+    import capo_rolesanywhere.types.tip_configuration
     import capo_rolesanywhere.types.uuid
 
 
@@ -56,6 +57,10 @@ class ProfileDetail(TypedDict, closed=True):
     """<p>The alias of the profile. Present only if the profile has an alias.</p>"""
     alias_arn: NotRequired["capo_rolesanywhere.types.profile_alias_arn.ProfileAliasArn"]
     """<p>The alias ARN of the profile, in the form <code>arn:<i>partition</i>:rolesanywhere:<i>region</i>:<i>account</i>:alias/profile/<i>alias-name</i> </code>. Present only if the profile has an alias.</p> <p>You can use the alias ARN in place of the resource ID or ARN in the request parameters whose descriptions say that they accept an alias ARN. Don't use the alias ARN in Identity and Access Management (IAM) policies. A policy statement that names an alias ARN doesn't apply to the resource that holds the alias. Write policies with the ARN that contains the resource ID instead.</p>"""
+    tip_configuration: NotRequired[
+        "capo_rolesanywhere.types.tip_configuration.TipConfiguration"
+    ]
+    """<p>The trusted identity propagation (TIP) settings of the profile.</p>"""
     previous_alias_name: NotRequired["capo_rolesanywhere.types.alias_name.AliasName"]
     """<p>The alias that the resource had before the update request. IAM Roles Anywhere returns this value only in the response to an update request that changed or removed an existing alias. It isn't returned when the alias was unchanged, when the resource had no alias before the request, or by other operations.</p>"""
 
@@ -119,6 +124,14 @@ def serialize_json(value: ProfileDetail) -> dict:
         out["aliasName"] = value["alias_name"]
     if "alias_arn" in value:
         out["aliasArn"] = value["alias_arn"]
+    if "tip_configuration" in value:
+        import capo_rolesanywhere.types.tip_configuration
+
+        out["tipConfiguration"] = (
+            capo_rolesanywhere.types.tip_configuration.serialize_json(
+                value["tip_configuration"]
+            )
+        )
     if "previous_alias_name" in value:
         out["previousAliasName"] = value["previous_alias_name"]
     return out
@@ -182,6 +195,14 @@ def deserialize_json(data: dict) -> ProfileDetail:
         out["alias_name"] = data["aliasName"]
     if data.get("aliasArn") is not None:
         out["alias_arn"] = data["aliasArn"]
+    if data.get("tipConfiguration") is not None:
+        import capo_rolesanywhere.types.tip_configuration
+
+        out["tip_configuration"] = (
+            capo_rolesanywhere.types.tip_configuration.deserialize_json(
+                data["tipConfiguration"]
+            )
+        )
     if data.get("previousAliasName") is not None:
         out["previous_alias_name"] = data["previousAliasName"]
     return out

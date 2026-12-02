@@ -8,11 +8,14 @@ if TYPE_CHECKING:
     import datetime
 
     import capo_rtbfabric.types.connectivity_type
+    import capo_rtbfabric.types.error_details
+    import capo_rtbfabric.types.flow_list
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.link_attributes
     import capo_rtbfabric.types.link_id
     import capo_rtbfabric.types.link_log_settings
     import capo_rtbfabric.types.link_status
+    import capo_rtbfabric.types.lock_token
     import capo_rtbfabric.types.module_configuration_list
     import capo_rtbfabric.types.tags_map
     import capo_rtbfabric.types.url
@@ -48,6 +51,12 @@ class GetOutboundExternalLinkResponse(TypedDict, closed=True):
         "capo_rtbfabric.types.connectivity_type.ConnectivityType"
     ]
     """<p>The connectivity type of the link.</p>"""
+    error_details: NotRequired["capo_rtbfabric.types.error_details.ErrorDetails"]
+    """<p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>"""
+    lock_token: NotRequired["capo_rtbfabric.types.lock_token.LockToken"]
+    """<p>The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.</p>"""
+    flows: NotRequired["capo_rtbfabric.types.flow_list.FlowList"]
+    """<p>The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -109,6 +118,18 @@ def serialize_json(value: GetOutboundExternalLinkResponse) -> dict:
         out["connectivityType"] = capo_rtbfabric.types.connectivity_type.serialize_json(
             value["connectivity_type"]
         )
+    if "error_details" in value:
+        import capo_rtbfabric.types.error_details
+
+        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
+            value["error_details"]
+        )
+    if "lock_token" in value:
+        out["lockToken"] = value["lock_token"]
+    if "flows" in value:
+        import capo_rtbfabric.types.flow_list
+
+        out["flows"] = capo_rtbfabric.types.flow_list.serialize_json(value["flows"])
     return out
 
 
@@ -188,4 +209,16 @@ def deserialize_json(data: dict) -> GetOutboundExternalLinkResponse:
                 data["connectivityType"]
             )
         )
+    if data.get("errorDetails") is not None:
+        import capo_rtbfabric.types.error_details
+
+        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+            data["errorDetails"]
+        )
+    if data.get("lockToken") is not None:
+        out["lock_token"] = data["lockToken"]
+    if data.get("flows") is not None:
+        import capo_rtbfabric.types.flow_list
+
+        out["flows"] = capo_rtbfabric.types.flow_list.deserialize_json(data["flows"])
     return out

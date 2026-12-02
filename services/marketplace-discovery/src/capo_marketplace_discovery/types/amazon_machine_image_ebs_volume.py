@@ -12,7 +12,7 @@ class AmazonMachineImageEbsVolume(TypedDict, closed=True):
     volume_types: "capo_marketplace_discovery.types.amazon_machine_image_ebs_volume_type_list.AmazonMachineImageEbsVolumeTypeList"
     """<p>The supported Amazon EBS volume types.</p>"""
     iops: NotRequired["int"]
-    """<p>The total number of provisioned IOPS supported.</p>"""
+    """<p>The total number of provisioned input/output operations per second (IOPS) that the volume supports.</p>"""
 
 
 # --- restJson1 ser/de ---

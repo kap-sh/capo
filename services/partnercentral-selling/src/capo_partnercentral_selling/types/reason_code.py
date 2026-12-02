@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A code that identifies the reason that a task failed.</p>"""
 ReasonCode: TypeAlias = Literal[
     "InvitationAccessDenied",
     "InvitationValidationFailed",

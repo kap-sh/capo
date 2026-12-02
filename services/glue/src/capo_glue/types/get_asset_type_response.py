@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_glue.types.asset_type_forms_map
+    import capo_glue.types.asset_type_form_output_map
     import capo_glue.types.asset_type_id
     import capo_glue.types.asset_type_name
 
@@ -15,7 +15,9 @@ class GetAssetTypeResponse(TypedDict, closed=True):
     """<p>The identifier of the asset type.</p>"""
     name: NotRequired["capo_glue.types.asset_type_name.AssetTypeName"]
     """<p>The name of the asset type.</p>"""
-    forms: NotRequired["capo_glue.types.asset_type_forms_map.AssetTypeFormsMap"]
+    forms: NotRequired[
+        "capo_glue.types.asset_type_form_output_map.AssetTypeFormOutputMap"
+    ]
     """<p>The forms that make up the asset type, keyed by form name.</p>"""
 
 
@@ -27,10 +29,12 @@ def serialize_aws_json_1_1(value: GetAssetTypeResponse) -> dict:
     if "name" in value:
         out["Name"] = value["name"]
     if "forms" in value:
-        import capo_glue.types.asset_type_forms_map
+        import capo_glue.types.asset_type_form_output_map
 
-        out["Forms"] = capo_glue.types.asset_type_forms_map.serialize_aws_json_1_1(
-            value["forms"]
+        out["Forms"] = (
+            capo_glue.types.asset_type_form_output_map.serialize_aws_json_1_1(
+                value["forms"]
+            )
         )
     return out
 
@@ -42,9 +46,11 @@ def deserialize_aws_json_1_1(data: dict) -> GetAssetTypeResponse:
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Forms") is not None:
-        import capo_glue.types.asset_type_forms_map
+        import capo_glue.types.asset_type_form_output_map
 
-        out["forms"] = capo_glue.types.asset_type_forms_map.deserialize_aws_json_1_1(
-            data["Forms"]
+        out["forms"] = (
+            capo_glue.types.asset_type_form_output_map.deserialize_aws_json_1_1(
+                data["Forms"]
+            )
         )
     return out

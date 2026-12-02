@@ -9,6 +9,7 @@ from capo_cloudfront._protocol.xml import Element, SubElement
 if TYPE_CHECKING:
     import capo_cloudfront.types.integer
     import capo_cloudfront.types.ip_address_type
+    import capo_cloudfront.types.origin_http_version
     import capo_cloudfront.types.origin_mtls_config
     import capo_cloudfront.types.origin_protocol_policy
     import capo_cloudfront.types.origin_ssl_protocols
@@ -37,6 +38,10 @@ class CustomOriginConfig(TypedDict, closed=True):
         "capo_cloudfront.types.origin_mtls_config.OriginMtlsConfig"
     ]
     """<p>Configures mutual TLS authentication between CloudFront and your origin server.</p>"""
+    origin_http_version: NotRequired[
+        "capo_cloudfront.types.origin_http_version.OriginHttpVersion"
+    ]
+    """<p>The HTTP version that CloudFront uses for requests to your custom origin. Valid values are <code>http1.1</code> and <code>http2</code>. If you don't specify a value, CloudFront uses HTTP/1.1.</p> <p>When you specify <code>http2</code>, CloudFront offers HTTP/2 to the origin by using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.</p> <p>If you use a version of an AWS SDK or the AWS CLI that doesn't support this field, an update that sends back a configuration you got from CloudFront removes the value, and CloudFront then uses HTTP/1.1.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion">Origin HTTP version</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>"""
 
 
 # --- restXml ser/de ---
@@ -72,6 +77,12 @@ def serialize_xml(value: CustomOriginConfig, parent: Element, tag: str) -> None:
 
         capo_cloudfront.types.origin_mtls_config.serialize_xml(
             value["origin_mtls_config"], el, "OriginMtlsConfig"
+        )
+    if "origin_http_version" in value:
+        import capo_cloudfront.types.origin_http_version
+
+        capo_cloudfront.types.origin_http_version.serialize_xml(
+            value["origin_http_version"], el, "OriginHttpVersion"
         )
 
 
@@ -131,6 +142,15 @@ def deserialize_xml(el: Element) -> CustomOriginConfig:
         out["origin_mtls_config"] = (
             capo_cloudfront.types.origin_mtls_config.deserialize_xml(
                 child_origin_mtls_config
+            )
+        )
+    child_origin_http_version = el.find("OriginHttpVersion")
+    if child_origin_http_version is not None:
+        import capo_cloudfront.types.origin_http_version
+
+        out["origin_http_version"] = (
+            capo_cloudfront.types.origin_http_version.deserialize_xml(
+                child_origin_http_version
             )
         )
     return out

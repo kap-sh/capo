@@ -18,14 +18,14 @@ class ListQueryExecutionsOutput(TypedDict, closed=True):
     """<p>A token to be used by the next request if this request is truncated.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListQueryExecutionsOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListQueryExecutionsOutput) -> dict:
     out: dict = {}
     if "query_execution_ids" in value:
         import capo_athena.types.query_execution_id_list
 
         out["QueryExecutionIds"] = (
-            capo_athena.types.query_execution_id_list.serialize_aws_json_1_1(
+            capo_athena.types.query_execution_id_list.serialize_json(
                 value["query_execution_ids"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: ListQueryExecutionsOutput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListQueryExecutionsOutput:
+def deserialize_json(data: dict) -> ListQueryExecutionsOutput:
     out: ListQueryExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionIds") is not None:
         import capo_athena.types.query_execution_id_list
 
         out["query_execution_ids"] = (
-            capo_athena.types.query_execution_id_list.deserialize_aws_json_1_1(
+            capo_athena.types.query_execution_id_list.deserialize_json(
                 data["QueryExecutionIds"]
             )
         )

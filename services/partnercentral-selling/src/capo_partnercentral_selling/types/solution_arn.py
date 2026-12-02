@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The identifier of a partner solution.</p>"""
 SolutionArn: TypeAlias = str

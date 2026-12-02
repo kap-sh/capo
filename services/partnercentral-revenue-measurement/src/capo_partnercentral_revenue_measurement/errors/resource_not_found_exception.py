@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class ResourceNotFoundException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message describing which resource was not found.</p>"""
     reason: "capo_partnercentral_revenue_measurement.types.resource_not_found_exception_reason.ResourceNotFoundExceptionReason"
     """<p>The reason the resource was not found.</p>"""
 

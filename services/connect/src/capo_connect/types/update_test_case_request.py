@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.connect#UpdateTestCaseRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connect.types.instance_id_or_arn
     import capo_connect.types.region_name
+    import capo_connect.types.synthetic_customer_configuration
     import capo_connect.types.test_case_content
     import capo_connect.types.test_case_description
     import capo_connect.types.test_case_entry_point
@@ -32,6 +33,10 @@ class UpdateTestCaseRequest(TypedDict, closed=True):
         "capo_connect.types.test_case_initialization_data.TestCaseInitializationData"
     ]
     """<p>Defines the test attributes for precise data representation.</p>"""
+    synthetic_customer_configuration: NotRequired[
+        "capo_connect.types.synthetic_customer_configuration.SyntheticCustomerConfiguration"
+    ]
+    """<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>"""
     name: NotRequired["capo_connect.types.test_case_name.TestCaseName"]
     """<p>The name of the test case.</p>"""
     description: NotRequired[
@@ -59,6 +64,14 @@ def serialize_json(value: UpdateTestCaseRequest) -> dict:
         )
     if "initialization_data" in value:
         out["InitializationData"] = value["initialization_data"]
+    if "synthetic_customer_configuration" in value:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["SyntheticCustomerConfiguration"] = (
+            capo_connect.types.synthetic_customer_configuration.serialize_json(
+                value["synthetic_customer_configuration"]
+            )
+        )
     if "name" in value:
         out["Name"] = value["name"]
     if "description" in value:
@@ -84,6 +97,14 @@ def deserialize_json(data: dict) -> UpdateTestCaseRequest:
         )
     if data.get("InitializationData") is not None:
         out["initialization_data"] = data["InitializationData"]
+    if data.get("SyntheticCustomerConfiguration") is not None:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["synthetic_customer_configuration"] = (
+            capo_connect.types.synthetic_customer_configuration.deserialize_json(
+                data["SyntheticCustomerConfiguration"]
+            )
+        )
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Description") is not None:
@@ -93,5 +114,18 @@ def deserialize_json(data: dict) -> UpdateTestCaseRequest:
 
         out["status"] = capo_connect.types.test_case_status.deserialize_json(
             data["Status"]
+        )
+    return out
+
+
+def redact_sensitive(value: UpdateTestCaseRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "synthetic_customer_configuration" in value:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["synthetic_customer_configuration"] = (
+            capo_connect.types.synthetic_customer_configuration.redact_sensitive(
+                value["synthetic_customer_configuration"]
+            )
         )
     return out

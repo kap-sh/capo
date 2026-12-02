@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_customer_profiles.types.event_trigger_conditions
     import capo_customer_profiles.types.event_trigger_limits
+    import capo_customer_profiles.types.intent_filter_definition
     import capo_customer_profiles.types.name
     import capo_customer_profiles.types.sensitive_text
     import capo_customer_profiles.types.type_name
@@ -29,6 +30,10 @@ class UpdateEventTriggerRequest(TypedDict, closed=True):
     """<p>A list of conditions that determine when an event should trigger the destination.</p>"""
     segment_filter: NotRequired["capo_customer_profiles.types.name.name"]
     """<p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>"""
+    intent_filter_definition: NotRequired[
+        "capo_customer_profiles.types.intent_filter_definition.IntentFilterDefinition"
+    ]
+    """<p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>"""
     event_trigger_limits: NotRequired[
         "capo_customer_profiles.types.event_trigger_limits.EventTriggerLimits"
     ]
@@ -52,6 +57,14 @@ def serialize_json(value: UpdateEventTriggerRequest) -> dict:
         )
     if "segment_filter" in value:
         out["SegmentFilter"] = value["segment_filter"]
+    if "intent_filter_definition" in value:
+        import capo_customer_profiles.types.intent_filter_definition
+
+        out["IntentFilterDefinition"] = (
+            capo_customer_profiles.types.intent_filter_definition.serialize_json(
+                value["intent_filter_definition"]
+            )
+        )
     if "event_trigger_limits" in value:
         import capo_customer_profiles.types.event_trigger_limits
 
@@ -79,6 +92,14 @@ def deserialize_json(data: dict) -> UpdateEventTriggerRequest:
         )
     if data.get("SegmentFilter") is not None:
         out["segment_filter"] = data["SegmentFilter"]
+    if data.get("IntentFilterDefinition") is not None:
+        import capo_customer_profiles.types.intent_filter_definition
+
+        out["intent_filter_definition"] = (
+            capo_customer_profiles.types.intent_filter_definition.deserialize_json(
+                data["IntentFilterDefinition"]
+            )
+        )
     if data.get("EventTriggerLimits") is not None:
         import capo_customer_profiles.types.event_trigger_limits
 

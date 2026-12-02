@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 """<p> The time unit of the budget, such as MONTHLY or QUARTERLY.</p>"""
 TimeUnit: TypeAlias = Literal[
     "DAILY",
+    "WEEKLY",
     "MONTHLY",
     "QUARTERLY",
     "ANNUALLY",

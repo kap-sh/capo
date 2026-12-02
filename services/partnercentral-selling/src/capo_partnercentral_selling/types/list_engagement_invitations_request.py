@@ -41,11 +41,11 @@ class ListEngagementInvitationsRequest(TypedDict, closed=True):
     engagement_identifier: NotRequired[
         "capo_partnercentral_selling.types.engagement_identifiers.EngagementIdentifiers"
     ]
-    """<p> Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days. </p>"""
+    """<p>Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days. </p>"""
     sender_aws_account_id: NotRequired[
         "capo_partnercentral_selling.types.aws_account_id_or_alias_list.AwsAccountIdOrAliasList"
     ]
-    """<p> List of sender AWS account IDs to filter the invitations. </p>"""
+    """<p>List of sender AWS account IDs to filter the invitations.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

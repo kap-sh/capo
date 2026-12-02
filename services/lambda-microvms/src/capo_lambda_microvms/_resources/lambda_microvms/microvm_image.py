@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     import capo_lambda_microvms.types.get_microvm_image_version_input
     import capo_lambda_microvms.types.get_microvm_image_version_output
     import capo_lambda_microvms.types.hooks
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.list_managed_microvm_image_versions_input
     import capo_lambda_microvms.types.list_managed_microvm_image_versions_output
     import capo_lambda_microvms.types.list_microvm_image_builds_input
@@ -628,6 +629,9 @@ class MicrovmImage:
         environment_variables: Optional[
             "capo_lambda_microvms.types.environment_variable_map.EnvironmentVariableMap"
         ] = None,
+        kms_key_identifier: Optional[
+            "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+        ] = None,
         client_token: Optional[str] = None,
     ) -> "capo_lambda_microvms.types.update_microvm_image_response.UpdateMicrovmImageResponse":
         """<p>Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request.</p>
@@ -644,6 +648,7 @@ class MicrovmImage:
             resources: <p>The resource requirements for the MicroVM.</p>
             additional_os_capabilities: <p>Additional OS capabilities granted to the MicroVM runtime environment.</p>
             environment_variables: <p>Environment variables set in the MicroVM runtime environment.</p>
+            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
             image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image to update.</p>
             client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
 
@@ -722,6 +727,8 @@ class MicrovmImage:
             input_["hooks"] = hooks
         if environment_variables is not None:
             input_["environment_variables"] = environment_variables
+        if kms_key_identifier is not None:
+            input_["kms_key_identifier"] = kms_key_identifier
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -1370,6 +1377,9 @@ class AsyncMicrovmImage:
         environment_variables: Optional[
             "capo_lambda_microvms.types.environment_variable_map.EnvironmentVariableMap"
         ] = None,
+        kms_key_identifier: Optional[
+            "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+        ] = None,
         client_token: Optional[str] = None,
     ) -> "capo_lambda_microvms.types.update_microvm_image_response.UpdateMicrovmImageResponse":
         """<p>Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request.</p>
@@ -1386,6 +1396,7 @@ class AsyncMicrovmImage:
             resources: <p>The resource requirements for the MicroVM.</p>
             additional_os_capabilities: <p>Additional OS capabilities granted to the MicroVM runtime environment.</p>
             environment_variables: <p>Environment variables set in the MicroVM runtime environment.</p>
+            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
             image_identifier: <p>The unique identifier (ARN or ID) of the MicroVM image to update.</p>
             client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
 
@@ -1465,6 +1476,8 @@ class AsyncMicrovmImage:
             input_["hooks"] = hooks
         if environment_variables is not None:
             input_["environment_variables"] = environment_variables
+        if kms_key_identifier is not None:
+            input_["kms_key_identifier"] = kms_key_identifier
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token

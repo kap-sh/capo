@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The role of the caller in an engagement invitation. Valid values are <code>SENDER</code> and <code>RECEIVER</code>.</p>"""
 ParticipantType: TypeAlias = Literal[
     "SENDER",
     "RECEIVER",

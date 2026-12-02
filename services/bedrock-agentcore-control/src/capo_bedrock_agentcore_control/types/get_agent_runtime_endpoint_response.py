@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_arn
     import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_id
     import capo_bedrock_agentcore_control.types.agent_runtime_endpoint_status
+    import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
     import capo_bedrock_agentcore_control.types.agent_runtime_version
     import capo_bedrock_agentcore_control.types.date_timestamp
     import capo_bedrock_agentcore_control.types.endpoint_name
@@ -46,6 +47,10 @@ class GetAgentRuntimeEndpointResponse(TypedDict, closed=True):
     """<p>The name of the AgentCore Runtime endpoint.</p>"""
     id: "capo_bedrock_agentcore_control.types.agent_runtime_endpoint_id.AgentRuntimeEndpointId"
     """<p>The unique identifier of the AgentCore Runtime endpoint.</p>"""
+    quarantine_status: NotRequired[
+        "capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.AgentRuntimeQuarantineStatus"
+    ]
+    """<p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -84,6 +89,14 @@ def serialize_json(value: GetAgentRuntimeEndpointResponse) -> dict:
         out["failureReason"] = value["failure_reason"]
     out["name"] = value["name"]
     out["id"] = value["id"]
+    if "quarantine_status" in value:
+        import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
+
+        out["quarantineStatus"] = (
+            capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.serialize_json(
+                value["quarantine_status"]
+            )
+        )
     return out
 
 
@@ -154,6 +167,14 @@ def deserialize_json(data: dict) -> GetAgentRuntimeEndpointResponse:
         out["id"] = data["id"]
     else:
         out["id"] = ""
+    if data.get("quarantineStatus") is not None:
+        import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
+
+        out["quarantine_status"] = (
+            capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.deserialize_json(
+                data["quarantineStatus"]
+            )
+        )
     return out
 
 

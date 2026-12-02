@@ -20,7 +20,7 @@ class CreateDevicePoolRequest(TypedDict, closed=True):
     description: NotRequired["capo_device_farm.types.message.Message"]
     """<p>The device pool's description.</p>"""
     rules: "capo_device_farm.types.rules.Rules"
-    """<p>The device pool's rules.</p>"""
+    """<p>The device pool's rules.</p> <note> <p>A device pool contains either physical devices or virtual devices, but not both. If you define the pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool contains only physical devices. If you define the pool by listing device ARNs, the pool contains the devices you list.</p> </note>"""
     max_devices: NotRequired["capo_device_farm.types.integer.Integer"]
     """<p>The number of devices that Device Farm can add to your device pool. Device Farm adds devices that are available and meet the criteria that you assign for the <code>rules</code> parameter. Depending on how many devices meet these constraints, your device pool might contain fewer devices than the value for this parameter.</p> <p>By specifying the maximum number of devices, you can control the costs that you incur by running tests.</p>"""
 

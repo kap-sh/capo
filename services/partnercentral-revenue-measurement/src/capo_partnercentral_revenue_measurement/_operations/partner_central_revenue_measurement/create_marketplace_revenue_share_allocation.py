@@ -15,6 +15,7 @@ import capo_partnercentral_revenue_measurement.errors.access_denied_exception
 import capo_partnercentral_revenue_measurement.errors.conflict_exception
 import capo_partnercentral_revenue_measurement.errors.internal_server_exception
 import capo_partnercentral_revenue_measurement.errors.resource_not_found_exception
+import capo_partnercentral_revenue_measurement.errors.service_quota_exceeded_exception
 import capo_partnercentral_revenue_measurement.errors.throttling_exception
 import capo_partnercentral_revenue_measurement.errors.validation_exception
 import capo_partnercentral_revenue_measurement.types.allocation_status
@@ -53,6 +54,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ResourceNotFoundException":
             raise capo_partnercentral_revenue_measurement.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+                data, message, response=response
+            )
+        case "ServiceQuotaExceededException":
+            raise capo_partnercentral_revenue_measurement.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":

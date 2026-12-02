@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_redshift.types.catalog_name_string
     import capo_redshift.types.cluster_security_group_name_list
     import capo_redshift.types.iam_role_arn_list
+    import capo_redshift.types.identity_configuration
     import capo_redshift.types.integer_optional
     import capo_redshift.types.sensitive_string
     import capo_redshift.types.string
@@ -128,6 +129,10 @@ class CreateClusterMessage(TypedDict, closed=True):
         "capo_redshift.types.boolean_optional.BooleanOptional"
     ]
     """<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration for the cluster.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -333,6 +338,12 @@ def serialize_query(
                 else "false",
             )
         )
+    if "identity_configuration" in value:
+        import capo_redshift.types.identity_configuration
+
+        capo_redshift.types.identity_configuration.serialize_query(
+            value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
+        )
 
 
 def deserialize_query(el: Element) -> CreateClusterMessage:
@@ -520,6 +531,15 @@ def deserialize_query(el: Element) -> CreateClusterMessage:
         out["extra_compute_for_automatic_optimization"] = (
             child_extra_compute_for_automatic_optimization.text or ""
         ).lower() == "true"
+    child_identity_configuration = el.find("IdentityConfiguration")
+    if child_identity_configuration is not None:
+        import capo_redshift.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift.types.identity_configuration.deserialize_query(
+                child_identity_configuration
+            )
+        )
     return out
 
 

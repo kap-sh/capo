@@ -20,6 +20,7 @@ import capo_ecr_public.types.describe_images_request
 import capo_ecr_public.types.describe_images_response
 import capo_ecr_public.types.image_detail_list
 import capo_ecr_public.types.image_identifier_list
+import capo_ecr_public.types.repository_type
 from capo_ecr_public._protocol.errors import parse_error_metadata_json
 from capo_ecr_public._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ecr_public._services._pipeline import (

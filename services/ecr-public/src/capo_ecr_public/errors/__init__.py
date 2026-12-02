@@ -21,7 +21,20 @@ from ._base import (
 from ._base import (
     WaiterTimeoutError as WaiterTimeoutError,
 )
+from .association_already_exists_exception import (
+    AssociationAlreadyExistsException as AssociationAlreadyExistsException,
+)
+from .association_not_found_exception import (
+    AssociationNotFoundException as AssociationNotFoundException,
+)
+from .conflict_exception import ConflictException as ConflictException
+from .deletion_not_allowed_exception import (
+    DeletionNotAllowedException as DeletionNotAllowedException,
+)
 from .empty_upload_exception import EmptyUploadException as EmptyUploadException
+from .entitlement_not_found_exception import (
+    EntitlementNotFoundException as EntitlementNotFoundException,
+)
 from .image_already_exists_exception import (
     ImageAlreadyExistsException as ImageAlreadyExistsException,
 )
@@ -52,6 +65,9 @@ from .layers_not_found_exception import (
     LayersNotFoundException as LayersNotFoundException,
 )
 from .limit_exceeded_exception import LimitExceededException as LimitExceededException
+from .publisher_report_not_found_exception import (
+    PublisherReportNotFoundException as PublisherReportNotFoundException,
+)
 from .referenced_images_not_found_exception import (
     ReferencedImagesNotFoundException as ReferencedImagesNotFoundException,
 )
@@ -73,6 +89,7 @@ from .repository_not_found_exception import (
 from .repository_policy_not_found_exception import (
     RepositoryPolicyNotFoundException as RepositoryPolicyNotFoundException,
 )
+from .scan_not_found_exception import ScanNotFoundException as ScanNotFoundException
 from .server_exception import ServerException as ServerException
 from .too_many_tags_exception import TooManyTagsException as TooManyTagsException
 from .unsupported_command_exception import (
@@ -81,3 +98,4 @@ from .unsupported_command_exception import (
 from .upload_not_found_exception import (
     UploadNotFoundException as UploadNotFoundException,
 )
+from .validation_exception import ValidationException as ValidationException

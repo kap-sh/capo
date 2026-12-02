@@ -18,13 +18,13 @@ class ListAutomationRulePreviewRequest(TypedDict, closed=True):
     organization_scope: NotRequired[
         "capo_compute_optimizer_automation.types.organization_scope.OrganizationScope"
     ]
-    """<p> The organizational scope for the rule preview. </p>"""
+    """<p> The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>. </p>"""
     recommended_action_types: "capo_compute_optimizer_automation.types.recommended_action_type_list.RecommendedActionTypeList"
     """<p> The types of recommended actions to include in the preview. </p>"""
     criteria: NotRequired["capo_compute_optimizer_automation.types.criteria.Criteria"]
     """<p>A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time. </p>"""
     max_results: NotRequired["int"]
-    """<p>The maximum number of automation rule preview results to return in a single response. Valid range is 1-1000.</p>"""
+    """<p>The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.</p>"""
     next_token: NotRequired[
         "capo_compute_optimizer_automation.types.next_token.NextToken"
     ]

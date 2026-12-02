@@ -9,6 +9,7 @@ from capo_rtbfabric.errors import DeserializationError
 if TYPE_CHECKING:
     import datetime
 
+    import capo_rtbfabric.types.error_details
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.link_id
     import capo_rtbfabric.types.rule_condition
@@ -37,6 +38,8 @@ class GetLinkRoutingRuleResponse(TypedDict, closed=True):
     """<p>The timestamp of when the routing rule was last updated.</p>"""
     tags: NotRequired["capo_rtbfabric.types.tags_map.TagsMap"]
     """<p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>"""
+    error_details: NotRequired["capo_rtbfabric.types.error_details.ErrorDetails"]
+    """<p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -68,6 +71,12 @@ def serialize_json(value: GetLinkRoutingRuleResponse) -> dict:
         import capo_rtbfabric.types.tags_map
 
         out["tags"] = capo_rtbfabric.types.tags_map.serialize_json(value["tags"])
+    if "error_details" in value:
+        import capo_rtbfabric.types.error_details
+
+        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
+            value["error_details"]
+        )
     return out
 
 
@@ -131,4 +140,10 @@ def deserialize_json(data: dict) -> GetLinkRoutingRuleResponse:
         import capo_rtbfabric.types.tags_map
 
         out["tags"] = capo_rtbfabric.types.tags_map.deserialize_json(data["tags"])
+    if data.get("errorDetails") is not None:
+        import capo_rtbfabric.types.error_details
+
+        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+            data["errorDetails"]
+        )
     return out

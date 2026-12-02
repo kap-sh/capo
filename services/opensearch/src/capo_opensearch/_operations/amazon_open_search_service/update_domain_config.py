@@ -24,6 +24,7 @@ import capo_opensearch.types.advanced_security_options_input
 import capo_opensearch.types.aiml_options_input
 import capo_opensearch.types.auto_tune_options
 import capo_opensearch.types.automated_snapshot_pause_request_options
+import capo_opensearch.types.catalog_options
 import capo_opensearch.types.cluster_config
 import capo_opensearch.types.cognito_options
 import capo_opensearch.types.deployment_strategy_options

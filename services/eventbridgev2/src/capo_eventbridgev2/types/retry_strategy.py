@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Retry strategy — determines which exceptions are retried."""
+"""<p>Retry strategy — determines which exceptions are retried.</p>"""
 RetryStrategy: TypeAlias = Literal["ALL",]
 
 

@@ -29,20 +29,20 @@ class TableMetadata(TypedDict, closed=True):
     """<p>A set of custom key/value pairs for table properties.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableMetadata) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: TableMetadata) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "create_time" in value:
         import capo_athena.types.timestamp
 
-        out["CreateTime"] = capo_athena.types.timestamp.serialize_aws_json_1_1(
+        out["CreateTime"] = capo_athena.types.timestamp.serialize_json(
             value["create_time"]
         )
     if "last_access_time" in value:
         import capo_athena.types.timestamp
 
-        out["LastAccessTime"] = capo_athena.types.timestamp.serialize_aws_json_1_1(
+        out["LastAccessTime"] = capo_athena.types.timestamp.serialize_json(
             value["last_access_time"]
         )
     if "table_type" in value:
@@ -50,25 +50,23 @@ def serialize_aws_json_1_1(value: TableMetadata) -> dict:
     if "columns" in value:
         import capo_athena.types.column_list
 
-        out["Columns"] = capo_athena.types.column_list.serialize_aws_json_1_1(
-            value["columns"]
-        )
+        out["Columns"] = capo_athena.types.column_list.serialize_json(value["columns"])
     if "partition_keys" in value:
         import capo_athena.types.column_list
 
-        out["PartitionKeys"] = capo_athena.types.column_list.serialize_aws_json_1_1(
+        out["PartitionKeys"] = capo_athena.types.column_list.serialize_json(
             value["partition_keys"]
         )
     if "parameters" in value:
         import capo_athena.types.parameters_map
 
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TableMetadata:
+def deserialize_json(data: dict) -> TableMetadata:
     out: TableMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -77,13 +75,13 @@ def deserialize_aws_json_1_1(data: dict) -> TableMetadata:
     if data.get("CreateTime") is not None:
         import capo_athena.types.timestamp
 
-        out["create_time"] = capo_athena.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_athena.types.timestamp.deserialize_json(
             data["CreateTime"]
         )
     if data.get("LastAccessTime") is not None:
         import capo_athena.types.timestamp
 
-        out["last_access_time"] = capo_athena.types.timestamp.deserialize_aws_json_1_1(
+        out["last_access_time"] = capo_athena.types.timestamp.deserialize_json(
             data["LastAccessTime"]
         )
     if data.get("TableType") is not None:
@@ -91,19 +89,17 @@ def deserialize_aws_json_1_1(data: dict) -> TableMetadata:
     if data.get("Columns") is not None:
         import capo_athena.types.column_list
 
-        out["columns"] = capo_athena.types.column_list.deserialize_aws_json_1_1(
-            data["Columns"]
-        )
+        out["columns"] = capo_athena.types.column_list.deserialize_json(data["Columns"])
     if data.get("PartitionKeys") is not None:
         import capo_athena.types.column_list
 
-        out["partition_keys"] = capo_athena.types.column_list.deserialize_aws_json_1_1(
+        out["partition_keys"] = capo_athena.types.column_list.deserialize_json(
             data["PartitionKeys"]
         )
     if data.get("Parameters") is not None:
         import capo_athena.types.parameters_map
 
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
             data["Parameters"]
         )
     return out

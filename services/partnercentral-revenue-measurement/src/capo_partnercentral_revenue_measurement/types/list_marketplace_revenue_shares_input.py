@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 
     import capo_partnercentral_revenue_measurement.types.catalog_name
     import capo_partnercentral_revenue_measurement.types.marketplace_product_id_list
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by
     import capo_partnercentral_revenue_measurement.types.next_token
     import capo_partnercentral_revenue_measurement.types.product_code_list
@@ -18,14 +19,18 @@ if TYPE_CHECKING:
 class ListMarketplaceRevenueSharesInput(TypedDict, closed=True):
     catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName"
     """<p>The catalog to list marketplace revenue shares from.</p>"""
+    identifiers: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.MarketplaceRevenueShareIdentifierList"
+    ]
+    """<p>Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.</p>"""
     product_ids: NotRequired[
         "capo_partnercentral_revenue_measurement.types.marketplace_product_id_list.MarketplaceProductIdList"
     ]
-    """<p>Filter results to only include shares with these product identifiers.</p>"""
+    """<p>Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.</p>"""
     product_codes: NotRequired[
         "capo_partnercentral_revenue_measurement.types.product_code_list.ProductCodeList"
     ]
-    """<p>Filter results to only include shares with these product codes.</p>"""
+    """<p>Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.</p>"""
     max_results: NotRequired["int"]
     """<p>The maximum number of results to return in a single call.</p>"""
     next_token: NotRequired[
@@ -41,9 +46,9 @@ class ListMarketplaceRevenueSharesInput(TypedDict, closed=True):
     ]
     """<p>The direction to sort results.</p>"""
     created_after: NotRequired["datetime.datetime"]
-    """<p>Filter results to only include marketplace revenue shares created after this timestamp.</p>"""
+    """<p>Filter results to marketplace revenue shares created at or after this timestamp (inclusive).</p>"""
     created_before: NotRequired["datetime.datetime"]
-    """<p>Filter results to only include marketplace revenue shares created before this timestamp.</p>"""
+    """<p>Filter results to marketplace revenue shares created before this timestamp (exclusive).</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -56,6 +61,14 @@ def serialize_cbor(value: ListMarketplaceRevenueSharesInput) -> dict:
             value["catalog"]
         )
     )
+    if "identifiers" in value:
+        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list
+
+        out["Identifiers"] = (
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.serialize_cbor(
+                value["identifiers"]
+            )
+        )
     if "product_ids" in value:
         import capo_partnercentral_revenue_measurement.types.marketplace_product_id_list
 
@@ -126,6 +139,14 @@ def deserialize_cbor(data: dict) -> ListMarketplaceRevenueSharesInput:
 
         out["catalog"] = typing.cast(
             "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
+        )
+    if data.get("Identifiers") is not None:
+        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list
+
+        out["identifiers"] = (
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.deserialize_cbor(
+                data["Identifiers"]
+            )
         )
     if data.get("ProductIds") is not None:
         import capo_partnercentral_revenue_measurement.types.marketplace_product_id_list

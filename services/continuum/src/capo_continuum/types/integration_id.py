@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The unique identifier for an Integration resource."""
+"""<p>Unique identifier of a Continuum integration.</p>"""
 IntegrationId: TypeAlias = str

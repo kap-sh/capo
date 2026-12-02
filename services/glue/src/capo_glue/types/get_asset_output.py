@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     import capo_glue.types.asset_name
     import capo_glue.types.asset_type_id
     import capo_glue.types.created_at
-    import capo_glue.types.glossary_term_id_list
+    import capo_glue.types.glossary_term_id_output_list
     import capo_glue.types.iterable_form_map
     import capo_glue.types.updated_at
 
@@ -30,7 +30,7 @@ class GetAssetOutput(TypedDict, closed=True):
     asset_type_id: "capo_glue.types.asset_type_id.AssetTypeId"
     """<p>The identifier of the asset type for this asset.</p>"""
     glossary_terms: NotRequired[
-        "capo_glue.types.glossary_term_id_list.GlossaryTermIdList"
+        "capo_glue.types.glossary_term_id_output_list.GlossaryTermIdOutputList"
     ]
     """<p>The identifiers of the glossary terms associated with the asset.</p>"""
     forms: NotRequired["capo_glue.types.asset_form_map.AssetFormMap"]
@@ -63,10 +63,10 @@ def serialize_aws_json_1_1(value: GetAssetOutput) -> dict:
         )
     out["AssetTypeId"] = value["asset_type_id"]
     if "glossary_terms" in value:
-        import capo_glue.types.glossary_term_id_list
+        import capo_glue.types.glossary_term_id_output_list
 
         out["GlossaryTerms"] = (
-            capo_glue.types.glossary_term_id_list.serialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list.serialize_aws_json_1_1(
                 value["glossary_terms"]
             )
         )
@@ -118,10 +118,10 @@ def deserialize_aws_json_1_1(data: dict) -> GetAssetOutput:
     else:
         out["asset_type_id"] = ""
     if data.get("GlossaryTerms") is not None:
-        import capo_glue.types.glossary_term_id_list
+        import capo_glue.types.glossary_term_id_output_list
 
         out["glossary_terms"] = (
-            capo_glue.types.glossary_term_id_list.deserialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list.deserialize_aws_json_1_1(
                 data["GlossaryTerms"]
             )
         )

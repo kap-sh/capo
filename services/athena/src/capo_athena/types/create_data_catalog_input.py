@@ -25,31 +25,29 @@ class CreateDataCatalogInput(TypedDict, closed=True):
     """<p>A list of comma separated tags to add to the data catalog that is created. All the resources that are created by the <code>CreateDataCatalog</code> API operation with <code>FEDERATED</code> type will have the tag <code>federated_athena_datacatalog="true"</code>. This includes the CFN Stack, Glue Connection, Athena DataCatalog, and all the resources created as part of the CFN Stack (Lambda Function, IAM policies/roles).</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataCatalogInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateDataCatalogInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_athena.types.data_catalog_type
 
-    out["Type"] = capo_athena.types.data_catalog_type.serialize_aws_json_1_1(
-        value["type"]
-    )
+    out["Type"] = capo_athena.types.data_catalog_type.serialize_json(value["type"])
     if "description" in value:
         out["Description"] = value["description"]
     if "parameters" in value:
         import capo_athena.types.parameters_map
 
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
             value["parameters"]
         )
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateDataCatalogInput:
+def deserialize_json(data: dict) -> CreateDataCatalogInput:
     out: CreateDataCatalogInput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -58,9 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDataCatalogInput:
     if data.get("Type") is not None:
         import capo_athena.types.data_catalog_type
 
-        out["type"] = capo_athena.types.data_catalog_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
+        out["type"] = capo_athena.types.data_catalog_type.deserialize_json(data["Type"])
     else:
         import typing
 
@@ -72,11 +68,11 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDataCatalogInput:
     if data.get("Parameters") is not None:
         import capo_athena.types.parameters_map
 
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
             data["Parameters"]
         )
     if data.get("Tags") is not None:
         import capo_athena.types.tag_list
 
-        out["tags"] = capo_athena.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
     return out

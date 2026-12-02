@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.glossary_terms
     import capo_datazone.types.project_id
     import capo_datazone.types.project_name
+    import capo_datazone.types.project_profile_action
     import capo_datazone.types.tags
 
 
@@ -41,6 +42,10 @@ class UpdateProjectInput(TypedDict, closed=True):
     """<p>The user parameters of the project.</p>"""
     project_profile_version: NotRequired["str"]
     """<p>The project profile version to which the project should be updated. You can only specify the following string for this parameter: <code>latest</code>.</p>"""
+    project_profile_action: NotRequired[
+        "capo_datazone.types.project_profile_action.ProjectProfileAction"
+    ]
+    """<p>The action to perform on the project profile of the project. Specify <code>DISASSOCIATE</code> to disassociate the project from its project profile.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -82,6 +87,14 @@ def serialize_json(value: UpdateProjectInput) -> dict:
         )
     if "project_profile_version" in value:
         out["projectProfileVersion"] = value["project_profile_version"]
+    if "project_profile_action" in value:
+        import capo_datazone.types.project_profile_action
+
+        out["projectProfileAction"] = (
+            capo_datazone.types.project_profile_action.serialize_json(
+                value["project_profile_action"]
+            )
+        )
     return out
 
 
@@ -123,6 +136,14 @@ def deserialize_json(data: dict) -> UpdateProjectInput:
         )
     if data.get("projectProfileVersion") is not None:
         out["project_profile_version"] = data["projectProfileVersion"]
+    if data.get("projectProfileAction") is not None:
+        import capo_datazone.types.project_profile_action
+
+        out["project_profile_action"] = (
+            capo_datazone.types.project_profile_action.deserialize_json(
+                data["projectProfileAction"]
+            )
+        )
     return out
 
 

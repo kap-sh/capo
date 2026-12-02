@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_lambda_microvms.types.get_microvm_request
     import capo_lambda_microvms.types.get_microvm_response
     import capo_lambda_microvms.types.idle_policy
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.list_microvms_request
     import capo_lambda_microvms.types.list_microvms_response
     import capo_lambda_microvms.types.list_of_port_specification
@@ -77,6 +78,9 @@ class Microvm:
             "capo_lambda_microvms.types.idle_policy.IdlePolicy"
         ] = None,
         logging: Optional["capo_lambda_microvms.types.logging.Logging"] = None,
+        kms_key_identifier: Optional[
+            "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+        ] = None,
         run_hook_payload: Optional[
             "capo_lambda_microvms.types.run_hook_payload.RunHookPayload"
         ] = None,
@@ -93,6 +97,7 @@ class Microvm:
             execution_role_arn: <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
             idle_policy: <p>Configuration to control auto-suspend and auto-resume behavior.</p>
             logging: <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
             run_hook_payload: <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
             maximum_duration_in_seconds: <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
             client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
@@ -150,6 +155,8 @@ class Microvm:
             input_["idle_policy"] = idle_policy
         if logging is not None:
             input_["logging"] = logging
+        if kms_key_identifier is not None:
+            input_["kms_key_identifier"] = kms_key_identifier
         if run_hook_payload is not None:
             input_["run_hook_payload"] = run_hook_payload
         if maximum_duration_in_seconds is not None:
@@ -585,6 +592,9 @@ class AsyncMicrovm:
             "capo_lambda_microvms.types.idle_policy.IdlePolicy"
         ] = None,
         logging: Optional["capo_lambda_microvms.types.logging.Logging"] = None,
+        kms_key_identifier: Optional[
+            "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+        ] = None,
         run_hook_payload: Optional[
             "capo_lambda_microvms.types.run_hook_payload.RunHookPayload"
         ] = None,
@@ -601,6 +611,7 @@ class AsyncMicrovm:
             execution_role_arn: <p>The ARN of the IAM role to be assumed by the MicroVM during execution.</p>
             idle_policy: <p>Configuration to control auto-suspend and auto-resume behavior.</p>
             logging: <p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>
+            kms_key_identifier: <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
             run_hook_payload: <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
             maximum_duration_in_seconds: <p>The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).</p>
             client_token: <p>A unique, case-sensitive identifier you provide to ensure the idempotency of the request.</p>
@@ -659,6 +670,8 @@ class AsyncMicrovm:
             input_["idle_policy"] = idle_policy
         if logging is not None:
             input_["logging"] = logging
+        if kms_key_identifier is not None:
+            input_["kms_key_identifier"] = kms_key_identifier
         if run_hook_payload is not None:
             input_["run_hook_payload"] = run_hook_payload
         if maximum_duration_in_seconds is not None:

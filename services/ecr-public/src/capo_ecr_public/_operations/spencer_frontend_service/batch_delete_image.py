@@ -11,6 +11,7 @@ from typing_extensions import Never
 import capo_ecr_public._auth._signers
 import capo_ecr_public._auth._sigv4
 import capo_ecr_public._protocol.eventstream
+import capo_ecr_public.errors.deletion_not_allowed_exception
 import capo_ecr_public.errors.invalid_parameter_exception
 import capo_ecr_public.errors.repository_not_found_exception
 import capo_ecr_public.errors.server_exception
@@ -19,6 +20,7 @@ import capo_ecr_public.types.batch_delete_image_request
 import capo_ecr_public.types.batch_delete_image_response
 import capo_ecr_public.types.image_failure_list
 import capo_ecr_public.types.image_identifier_list
+import capo_ecr_public.types.repository_type
 from capo_ecr_public._protocol.errors import parse_error_metadata_json
 from capo_ecr_public._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ecr_public._services._pipeline import (
@@ -33,6 +35,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "DeletionNotAllowedException":
+            raise capo_ecr_public.errors.deletion_not_allowed_exception.DeletionNotAllowedException.from_aws_json_1_1(
+                data, message, response=response
+            )
         case "InvalidParameterException":
             raise capo_ecr_public.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
                 data, message, response=response

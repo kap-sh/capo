@@ -22,6 +22,7 @@ import capo_acm_pca.types.create_certificate_authority_request
 import capo_acm_pca.types.create_certificate_authority_response
 import capo_acm_pca.types.key_storage_security_standard
 import capo_acm_pca.types.revocation_configuration
+import capo_acm_pca.types.service_affiliation
 import capo_acm_pca.types.tag_list
 from capo_acm_pca._protocol.errors import parse_error_metadata_json
 from capo_acm_pca._rule_engine._endpoint_rule_set import EndpointParams, resolve

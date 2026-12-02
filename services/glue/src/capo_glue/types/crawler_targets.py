@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_glue.types.hudi_target_list
     import capo_glue.types.iceberg_target_list
     import capo_glue.types.jdbc_target_list
+    import capo_glue.types.lineage_target_list
     import capo_glue.types.mongo_db_target_list
     import capo_glue.types.s3_target_list
 
@@ -40,6 +41,10 @@ class CrawlerTargets(TypedDict, closed=True):
     """<p>Specifies Apache Iceberg data store targets.</p>"""
     hudi_targets: NotRequired["capo_glue.types.hudi_target_list.HudiTargetList"]
     """<p>Specifies Apache Hudi data store targets.</p>"""
+    lineage_targets: NotRequired[
+        "capo_glue.types.lineage_target_list.LineageTargetList"
+    ]
+    """<p>Specifies lineage targets.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -100,6 +105,14 @@ def serialize_aws_json_1_1(value: CrawlerTargets) -> dict:
 
         out["HudiTargets"] = capo_glue.types.hudi_target_list.serialize_aws_json_1_1(
             value["hudi_targets"]
+        )
+    if "lineage_targets" in value:
+        import capo_glue.types.lineage_target_list
+
+        out["LineageTargets"] = (
+            capo_glue.types.lineage_target_list.serialize_aws_json_1_1(
+                value["lineage_targets"]
+            )
         )
     return out
 
@@ -163,5 +176,13 @@ def deserialize_aws_json_1_1(data: dict) -> CrawlerTargets:
 
         out["hudi_targets"] = capo_glue.types.hudi_target_list.deserialize_aws_json_1_1(
             data["HudiTargets"]
+        )
+    if data.get("LineageTargets") is not None:
+        import capo_glue.types.lineage_target_list
+
+        out["lineage_targets"] = (
+            capo_glue.types.lineage_target_list.deserialize_aws_json_1_1(
+                data["LineageTargets"]
+            )
         )
     return out

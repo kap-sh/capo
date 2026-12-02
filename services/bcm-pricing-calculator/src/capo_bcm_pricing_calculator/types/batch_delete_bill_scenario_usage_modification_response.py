@@ -12,7 +12,7 @@ class BatchDeleteBillScenarioUsageModificationResponse(TypedDict, closed=True):
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_delete_bill_scenario_usage_modification_errors.BatchDeleteBillScenarioUsageModificationErrors"
     ]
-    """<p> Returns the list of errors reason and the usage item keys that cannot be deleted from the Bill Scenario. </p>"""
+    """<p> Returns the list of errors reason and the usage item keys that can't be deleted from the Bill Scenario. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

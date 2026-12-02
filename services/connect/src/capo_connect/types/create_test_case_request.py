@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.connect#CreateTestCaseRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connect.types.instance_id_or_arn
     import capo_connect.types.region_name
+    import capo_connect.types.synthetic_customer_configuration
     import capo_connect.types.tag_map
     import capo_connect.types.test_case_content
     import capo_connect.types.test_case_description
@@ -37,6 +38,10 @@ class CreateTestCaseRequest(TypedDict, closed=True):
         "capo_connect.types.test_case_initialization_data.TestCaseInitializationData"
     ]
     """<p>Defines the initial custom attributes for your test.</p>"""
+    synthetic_customer_configuration: NotRequired[
+        "capo_connect.types.synthetic_customer_configuration.SyntheticCustomerConfiguration"
+    ]
+    """<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>"""
     status: NotRequired["capo_connect.types.test_case_status.TestCaseStatus"]
     """<p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>"""
     test_case_id: NotRequired["capo_connect.types.test_case_id.TestCaseId"]
@@ -64,6 +69,14 @@ def serialize_json(value: CreateTestCaseRequest) -> dict:
         )
     if "initialization_data" in value:
         out["InitializationData"] = value["initialization_data"]
+    if "synthetic_customer_configuration" in value:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["SyntheticCustomerConfiguration"] = (
+            capo_connect.types.synthetic_customer_configuration.serialize_json(
+                value["synthetic_customer_configuration"]
+            )
+        )
     if "status" in value:
         import capo_connect.types.test_case_status
 
@@ -97,6 +110,14 @@ def deserialize_json(data: dict) -> CreateTestCaseRequest:
         )
     if data.get("InitializationData") is not None:
         out["initialization_data"] = data["InitializationData"]
+    if data.get("SyntheticCustomerConfiguration") is not None:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["synthetic_customer_configuration"] = (
+            capo_connect.types.synthetic_customer_configuration.deserialize_json(
+                data["SyntheticCustomerConfiguration"]
+            )
+        )
     if data.get("Status") is not None:
         import capo_connect.types.test_case_status
 
@@ -107,4 +128,17 @@ def deserialize_json(data: dict) -> CreateTestCaseRequest:
         import capo_connect.types.tag_map
 
         out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+    return out
+
+
+def redact_sensitive(value: CreateTestCaseRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "synthetic_customer_configuration" in value:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["synthetic_customer_configuration"] = (
+            capo_connect.types.synthetic_customer_configuration.redact_sensitive(
+                value["synthetic_customer_configuration"]
+            )
+        )
     return out

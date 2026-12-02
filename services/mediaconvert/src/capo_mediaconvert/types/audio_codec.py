@@ -11,6 +11,8 @@ AudioCodec: TypeAlias = Literal[
     "AIFF",
     "AC3",
     "AC4",
+    "DTSX",
+    "DTSC",
     "EAC3",
     "EAC3_ATMOS",
     "VORBIS",

@@ -14,13 +14,16 @@ import capo_bedrock_agentcore_control._protocol.eventstream
 import capo_bedrock_agentcore_control.errors.access_denied_exception
 import capo_bedrock_agentcore_control.errors.conflict_exception
 import capo_bedrock_agentcore_control.errors.internal_server_exception
+import capo_bedrock_agentcore_control.errors.resource_not_found_exception
 import capo_bedrock_agentcore_control.errors.service_quota_exceeded_exception
 import capo_bedrock_agentcore_control.errors.throttling_exception
 import capo_bedrock_agentcore_control.errors.validation_exception
 import capo_bedrock_agentcore_control.types.create_policy_engine_request
 import capo_bedrock_agentcore_control.types.create_policy_engine_response
+import capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations
 import capo_bedrock_agentcore_control.types.date_timestamp
 import capo_bedrock_agentcore_control.types.policy_engine_status
+import capo_bedrock_agentcore_control.types.policy_information_provider_configurations
 import capo_bedrock_agentcore_control.types.policy_status_reasons
 import capo_bedrock_agentcore_control.types.tags_map
 from capo_bedrock_agentcore_control._protocol.errors import parse_error_metadata_json
@@ -50,6 +53,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InternalServerException":
             raise capo_bedrock_agentcore_control.errors.internal_server_exception.InternalServerException.from_json(
+                data, message, response=response
+            )
+        case "ResourceNotFoundException":
+            raise capo_bedrock_agentcore_control.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":

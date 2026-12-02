@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_redshift.types.elastic_ip_status
     import capo_redshift.types.endpoint
     import capo_redshift.types.hsm_status
+    import capo_redshift.types.identity_configuration
     import capo_redshift.types.integer
     import capo_redshift.types.logging_publish_status
     import capo_redshift.types.long_optional
@@ -38,6 +39,10 @@ if TYPE_CHECKING:
 class Cluster(TypedDict, closed=True):
     cluster_identifier: NotRequired["capo_redshift.types.string.String"]
     """<p>The unique identifier of the cluster.</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration of the cluster.</p>"""
     node_type: NotRequired["capo_redshift.types.string.String"]
     """<p>The node type for the nodes in the cluster.</p>"""
     cluster_status: NotRequired["capo_redshift.types.string.String"]
@@ -222,6 +227,12 @@ def serialize_query(value: Cluster, pairs: list[tuple[str, str]], prefix: str) -
     if "cluster_identifier" in value:
         pairs.append(
             (f"{key_prefix}ClusterIdentifier", str(value["cluster_identifier"]))
+        )
+    if "identity_configuration" in value:
+        import capo_redshift.types.identity_configuration
+
+        capo_redshift.types.identity_configuration.serialize_query(
+            value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
         )
     if "node_type" in value:
         pairs.append((f"{key_prefix}NodeType", str(value["node_type"])))
@@ -583,6 +594,15 @@ def deserialize_query(el: Element) -> Cluster:
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:
         out["cluster_identifier"] = str(child_cluster_identifier.text or "")
+    child_identity_configuration = el.find("IdentityConfiguration")
+    if child_identity_configuration is not None:
+        import capo_redshift.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift.types.identity_configuration.deserialize_query(
+                child_identity_configuration
+            )
+        )
     child_node_type = el.find("NodeType")
     if child_node_type is not None:
         out["node_type"] = str(child_node_type.text or "")

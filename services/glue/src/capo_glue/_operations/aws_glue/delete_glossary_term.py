@@ -13,6 +13,7 @@ import capo_glue._auth._sigv4
 import capo_glue._protocol.eventstream
 import capo_glue.errors.access_denied_exception
 import capo_glue.errors.concurrent_modification_exception
+import capo_glue.errors.conflict_exception
 import capo_glue.errors.internal_service_exception
 import capo_glue.errors.invalid_input_exception
 import capo_glue.errors.throttling_exception
@@ -38,6 +39,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ConcurrentModificationException":
             raise capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "ConflictException":
+            raise capo_glue.errors.conflict_exception.ConflictException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":

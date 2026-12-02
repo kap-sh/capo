@@ -30,6 +30,7 @@ from .backup_in_progress import BackupInProgress as BackupInProgress
 from .backup_not_found import BackupNotFound as BackupNotFound
 from .backup_restoring import BackupRestoring as BackupRestoring
 from .bad_request import BadRequest as BadRequest
+from .cluster_peer_not_found import ClusterPeerNotFound as ClusterPeerNotFound
 from .data_repository_association_not_found import (
     DataRepositoryAssociationNotFound as DataRepositoryAssociationNotFound,
 )
@@ -87,12 +88,22 @@ from .s3_access_point_attachment_not_found import (
     S3AccessPointAttachmentNotFound as S3AccessPointAttachmentNotFound,
 )
 from .service_limit_exceeded import ServiceLimitExceeded as ServiceLimitExceeded
+from .snapmirror_policy_not_found import (
+    SnapmirrorPolicyNotFound as SnapmirrorPolicyNotFound,
+)
+from .snapmirror_relationship_not_found import (
+    SnapmirrorRelationshipNotFound as SnapmirrorRelationshipNotFound,
+)
 from .snapshot_not_found import SnapshotNotFound as SnapshotNotFound
+from .snapshot_policy_not_found import SnapshotPolicyNotFound as SnapshotPolicyNotFound
 from .source_backup_unavailable import (
     SourceBackupUnavailable as SourceBackupUnavailable,
 )
 from .storage_virtual_machine_not_found import (
     StorageVirtualMachineNotFound as StorageVirtualMachineNotFound,
+)
+from .storage_virtual_machine_peer_not_found import (
+    StorageVirtualMachinePeerNotFound as StorageVirtualMachinePeerNotFound,
 )
 from .too_many_access_points import TooManyAccessPoints as TooManyAccessPoints
 from .unsupported_operation import UnsupportedOperation as UnsupportedOperation

@@ -295,6 +295,7 @@ if TYPE_CHECKING:
     import capo_appstream.types.visibility_type
     import capo_appstream.types.volume_config
     import capo_appstream.types.vpc_config
+    import capo_appstream.types.web_authn_redirection
     import capo_appstream.types.workspace_image_id
 
 
@@ -2211,6 +2212,9 @@ class AppStreamClient:
         content_redirection: Optional[
             "capo_appstream.types.content_redirection.ContentRedirection"
         ] = None,
+        web_authn_redirection: Optional[
+            "capo_appstream.types.web_authn_redirection.WebAuthnRedirection"
+        ] = None,
         agent_access_config: Optional[
             "capo_appstream.types.agent_access_config.AgentAccessConfig"
         ] = None,
@@ -2233,6 +2237,7 @@ class AppStreamClient:
             access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
             embed_host_domains: <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
             streaming_experience_settings: <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
+            web_authn_redirection: <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>
             agent_access_config: <p>The configuration for agent access on the stack. If specified, agent access is enabled for the stack.</p>
             storage_connector_authentication: <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.</p>
 
@@ -2303,6 +2308,8 @@ class AppStreamClient:
             input_["streaming_experience_settings"] = streaming_experience_settings
         if content_redirection is not None:
             input_["content_redirection"] = content_redirection
+        if web_authn_redirection is not None:
+            input_["web_authn_redirection"] = web_authn_redirection
         if agent_access_config is not None:
             input_["agent_access_config"] = agent_access_config
         if storage_connector_authentication is not None:
@@ -7175,6 +7182,9 @@ class AppStreamClient:
         content_redirection: Optional[
             "capo_appstream.types.content_redirection.ContentRedirection"
         ] = None,
+        web_authn_redirection: Optional[
+            "capo_appstream.types.web_authn_redirection.WebAuthnRedirection"
+        ] = None,
         agent_access_config: Optional[
             "capo_appstream.types.agent_access_config_for_update.AgentAccessConfigForUpdate"
         ] = None,
@@ -7198,6 +7208,7 @@ class AppStreamClient:
             access_endpoints: <p>The list of interface VPC endpoint (interface endpoint) objects. Users of the stack can connect to WorkSpaces Applications only through the specified endpoints.</p>
             embed_host_domains: <p>The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions. </p>
             streaming_experience_settings: <p>The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.</p>
+            web_authn_redirection: <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.</p>
             agent_access_config: <p>The configuration for agent access on the stack. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
             storage_connector_authentication: <p>Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.</p>
 
@@ -7271,6 +7282,8 @@ class AppStreamClient:
             input_["streaming_experience_settings"] = streaming_experience_settings
         if content_redirection is not None:
             input_["content_redirection"] = content_redirection
+        if web_authn_redirection is not None:
+            input_["web_authn_redirection"] = web_authn_redirection
         if agent_access_config is not None:
             input_["agent_access_config"] = agent_access_config
         if storage_connector_authentication is not None:

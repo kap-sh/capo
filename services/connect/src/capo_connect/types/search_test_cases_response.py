@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#SearchTestCasesResponse``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -55,4 +55,17 @@ def deserialize_json(data: dict) -> SearchTestCasesResponse:
         out["next_token"] = data["NextToken"]
     if data.get("ApproximateTotalCount") is not None:
         out["approximate_total_count"] = data["ApproximateTotalCount"]
+    return out
+
+
+def redact_sensitive(value: SearchTestCasesResponse) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "test_cases" in value:
+        import capo_connect.types.test_case_search_summary_list
+
+        out["test_cases"] = (
+            capo_connect.types.test_case_search_summary_list.redact_sensitive(
+                value["test_cases"]
+            )
+        )
     return out

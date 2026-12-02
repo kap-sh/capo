@@ -177,11 +177,11 @@ class ResourceSnapshotJob:
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
-        """<p> Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted. </p>
+        """<p>Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.</p>
 
         Args:
-            catalog: <p> Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>. </p>
-            resource_snapshot_job_identifier: <p> The unique identifier of the resource snapshot job to be deleted. </p>
+            catalog: <p>Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
+            resource_snapshot_job_identifier: <p>The unique identifier of the resource snapshot job to be deleted.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -240,15 +240,15 @@ class ResourceSnapshotJob:
             "capo_partnercentral_selling.types.sort_object.SortObject"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_resource_snapshot_jobs_response.ListResourceSnapshotJobsResponse":
-        """<p> Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters. </p>
+        """<p>Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters. </p>
 
         Args:
             catalog: <p> Specifies the catalog related to the request. </p>
-            max_results: <p> The maximum number of results to return in a single call. If omitted, defaults to 50. </p>
-            next_token: <p> The token for the next set of results. </p>
-            engagement_identifier: <p> The identifier of the engagement to filter the response. </p>
+            max_results: <p>The maximum number of results to return in a single call. If omitted, defaults to 50.</p>
+            next_token: <p>The token for the next set of results.</p>
+            engagement_identifier: <p>The identifier of the engagement to filter the response.</p>
             status: <p> The status of the jobs to filter the response. </p>
-            sort: <p> Configures the sorting of the response. If omitted, results are sorted by <code>CreatedDate</code> in descending order. </p>
+            sort: <p>Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -308,7 +308,7 @@ class ResourceSnapshotJob:
         """<p>Starts a resource snapshot job that has been previously created.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Starts the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Starts the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Starts the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Starts the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             resource_snapshot_job_identifier: <p>The identifier of the resource snapshot job to start.</p>
 
         Raises:
@@ -358,7 +358,7 @@ class ResourceSnapshotJob:
         """<p>Stops a resource snapshot job. The job must be started prior to being stopped.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Stops the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Stops the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Stops the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Stops the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             resource_snapshot_job_identifier: <p>The identifier of the job to stop.</p>
 
         Raises:
@@ -534,11 +534,11 @@ class AsyncResourceSnapshotJob:
         *,
         config_overrides: Optional[AsyncPartnerCentralSellingClientConfig] = None,
     ) -> None:
-        """<p> Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted. </p>
+        """<p>Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.</p>
 
         Args:
-            catalog: <p> Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>. </p>
-            resource_snapshot_job_identifier: <p> The unique identifier of the resource snapshot job to be deleted. </p>
+            catalog: <p>Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
+            resource_snapshot_job_identifier: <p>The unique identifier of the resource snapshot job to be deleted.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -598,15 +598,15 @@ class AsyncResourceSnapshotJob:
             "capo_partnercentral_selling.types.sort_object.SortObject"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_resource_snapshot_jobs_response.ListResourceSnapshotJobsResponse":
-        """<p> Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters. </p>
+        """<p>Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters. </p>
 
         Args:
             catalog: <p> Specifies the catalog related to the request. </p>
-            max_results: <p> The maximum number of results to return in a single call. If omitted, defaults to 50. </p>
-            next_token: <p> The token for the next set of results. </p>
-            engagement_identifier: <p> The identifier of the engagement to filter the response. </p>
+            max_results: <p>The maximum number of results to return in a single call. If omitted, defaults to 50.</p>
+            next_token: <p>The token for the next set of results.</p>
+            engagement_identifier: <p>The identifier of the engagement to filter the response.</p>
             status: <p> The status of the jobs to filter the response. </p>
-            sort: <p> Configures the sorting of the response. If omitted, results are sorted by <code>CreatedDate</code> in descending order. </p>
+            sort: <p>Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -667,7 +667,7 @@ class AsyncResourceSnapshotJob:
         """<p>Starts a resource snapshot job that has been previously created.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Starts the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Starts the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Starts the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Starts the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             resource_snapshot_job_identifier: <p>The identifier of the resource snapshot job to start.</p>
 
         Raises:
@@ -718,7 +718,7 @@ class AsyncResourceSnapshotJob:
         """<p>Stops a resource snapshot job. The job must be started prior to being stopped.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Stops the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Stops the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Stops the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Stops the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             resource_snapshot_job_identifier: <p>The identifier of the job to stop.</p>
 
         Raises:

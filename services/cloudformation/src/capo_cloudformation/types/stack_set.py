@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     import capo_cloudformation.types.stack_set_drift_detection_details
     import capo_cloudformation.types.stack_set_id
     import capo_cloudformation.types.stack_set_name
+    import capo_cloudformation.types.stack_set_output_bucket_path
     import capo_cloudformation.types.stack_set_status
     import capo_cloudformation.types.tags
     import capo_cloudformation.types.template_body
@@ -73,6 +74,10 @@ class StackSet(TypedDict, closed=True):
     """<p>Describes whether StackSets performs non-conflicting operations concurrently and queues conflicting operations.</p>"""
     regions: NotRequired["capo_cloudformation.types.region_list.RegionList"]
     """<p>Returns a list of all Amazon Web Services Regions the given StackSet has stack instances deployed in. The Amazon Web Services Regions list output is in no particular order.</p>"""
+    stack_set_output_bucket_path: NotRequired[
+        "capo_cloudformation.types.stack_set_output_bucket_path.StackSetOutputBucketPath"
+    ]
+    """<p>The Amazon S3 bucket path where CloudFormation stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -162,6 +167,13 @@ def serialize_query(value: StackSet, pairs: list[tuple[str, str]], prefix: str) 
 
         capo_cloudformation.types.region_list.serialize_query(
             value["regions"], pairs, f"{key_prefix}Regions"
+        )
+    if "stack_set_output_bucket_path" in value:
+        pairs.append(
+            (
+                f"{key_prefix}StackSetOutputBucketPath",
+                str(value["stack_set_output_bucket_path"]),
+            )
         )
 
 
@@ -265,5 +277,10 @@ def deserialize_query(el: Element) -> StackSet:
 
         out["regions"] = capo_cloudformation.types.region_list.deserialize_query(
             child_regions
+        )
+    child_stack_set_output_bucket_path = el.find("StackSetOutputBucketPath")
+    if child_stack_set_output_bucket_path is not None:
+        out["stack_set_output_bucket_path"] = str(
+            child_stack_set_output_bucket_path.text or ""
         )
     return out

@@ -19,8 +19,8 @@ class UnprocessedNamedQueryId(TypedDict, closed=True):
     """<p>The error message returned when the processing request for the named query failed, if applicable.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnprocessedNamedQueryId) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UnprocessedNamedQueryId) -> dict:
     out: dict = {}
     if "named_query_id" in value:
         out["NamedQueryId"] = value["named_query_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: UnprocessedNamedQueryId) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UnprocessedNamedQueryId:
+def deserialize_json(data: dict) -> UnprocessedNamedQueryId:
     out: UnprocessedNamedQueryId = {}  # type: ignore[typeddict-item]
     if data.get("NamedQueryId") is not None:
         out["named_query_id"] = data["NamedQueryId"]

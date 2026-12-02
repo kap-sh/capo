@@ -12,13 +12,13 @@ if TYPE_CHECKING:
 
 class PutRawEventsSystemMetadata(TypedDict, closed=True):
     content_type: "capo_eventbridgev2.types.content_type.ContentType"
-    """Content type of the event data (e.g., "application/cloudevents+json")."""
+    """<p>Content type of the event data. Valid values: <code>application/json</code>, <code>application/avro</code>, <code>application/protobuf</code>, <code>application/octet-stream</code>.</p>"""
     deduplication_id: NotRequired[
         "capo_eventbridgev2.types.event_deduplication_id.EventDeduplicationId"
     ]
-    """Deduplication ID for FIFO deduplication."""
+    """<p>Deduplication ID for FIFO deduplication.</p>"""
     event_group_id: NotRequired["capo_eventbridgev2.types.event_group_id.EventGroupId"]
-    """Event group ID for FIFO ordering."""
+    """<p>Event group ID for FIFO ordering.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

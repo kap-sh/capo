@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.polly#Parrot_v1``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import asynccontextmanager
@@ -38,8 +39,17 @@ from capo_polly._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_polly.types.amazon_resource_name
+    import capo_polly.types.client_token
+    import capo_polly.types.create_voice_input
+    import capo_polly.types.create_voice_output
+    import capo_polly.types.custom_voice_id
+    import capo_polly.types.custom_voice_language_code
+    import capo_polly.types.custom_voice_name
+    import capo_polly.types.customer_managed_encryption
     import capo_polly.types.delete_lexicon_input
     import capo_polly.types.delete_lexicon_output
+    import capo_polly.types.delete_voice_input
+    import capo_polly.types.delete_voice_output
     import capo_polly.types.describe_voices_input
     import capo_polly.types.describe_voices_output
     import capo_polly.types.engine
@@ -47,6 +57,8 @@ if TYPE_CHECKING:
     import capo_polly.types.get_lexicon_output
     import capo_polly.types.get_speech_synthesis_task_input
     import capo_polly.types.get_speech_synthesis_task_output
+    import capo_polly.types.get_voice_input
+    import capo_polly.types.get_voice_output
     import capo_polly.types.include_additional_language_codes
     import capo_polly.types.language_code
     import capo_polly.types.lexicon_content
@@ -81,10 +93,12 @@ if TYPE_CHECKING:
     import capo_polly.types.tag_resource_output
     import capo_polly.types.task_id
     import capo_polly.types.task_status
+    import capo_polly.types.terms_accepted
     import capo_polly.types.text
     import capo_polly.types.text_type
     import capo_polly.types.untag_resource_input
     import capo_polly.types.untag_resource_output
+    import capo_polly.types.voice_creation_data
     import capo_polly.types.voice_id
 
 
@@ -205,6 +219,99 @@ class AsyncPollyClient:
         )
         return interceptors_, options_
 
+    async def create_voice(
+        self,
+        name: "capo_polly.types.custom_voice_name.CustomVoiceName",
+        language_code: "capo_polly.types.custom_voice_language_code.CustomVoiceLanguageCode",
+        terms_accepted: "capo_polly.types.terms_accepted.TermsAccepted",
+        voice_creation_data: "capo_polly.types.voice_creation_data.VoiceCreationData",
+        *,
+        config_overrides: Optional[AsyncPollyClientConfig] = None,
+        customer_managed_encryption: Optional[
+            "capo_polly.types.customer_managed_encryption.CustomerManagedEncryption"
+        ] = None,
+        tags: Optional["capo_polly.types.tag_map.TagMap"] = None,
+        client_token: Optional["capo_polly.types.client_token.ClientToken"] = None,
+    ) -> "capo_polly.types.create_voice_output.CreateVoiceOutput":
+        """<p>Creates a custom voice from recordings of a speaker and returns it in <code>pending</code> status. Use <code>GetVoice</code> to check the status. When the status is <code>active</code>, you can use the voice ID in <code>SynthesizeSpeech</code>, <code>StartSpeechSynthesisTask</code>, and <code>StartSpeechSynthesisStream</code>.</p> <p>The <code>custom-voice-max-count</code> service quota limits the number of custom voices in your account in each Region. If you reach the quota, the request fails with <code>ServiceQuotaExceededException</code>.</p> <p>This operation requires permissions to perform the <code>polly:CreateVoice</code> action. You also need <code>s3:GetObject</code> permission on each recording that you specify by <code>S3Url</code>. If you specify a customer managed key, you also need <code>kms:DescribeKey</code>, <code>kms:GenerateDataKey</code>, and <code>kms:Decrypt</code> permissions on the key. If you specify <code>Tags</code>, you also need the <code>polly:TagResource</code> permission.</p>
+
+        Args:
+            name: <p>The name of the voice. Use the name to identify the voice in your application. The name can contain letters, digits, hyphens, and underscores, and can be up to 64 characters long. The name doesn't have to be unique. The name isn't the voice ID, which Amazon Polly assigns.</p>
+            language_code: <p>The language of the recordings, for example, <code>en-US</code>. Amazon Polly doesn't detect the language from the recordings.</p>
+            terms_accepted: <p>Confirms the following two statements:</p> <ul> <li> <p>"I confirm that I have obtained all necessary consents required under any applicable laws and regulations, including biometric privacy laws, from the owner of this voice to clone these voice samples."</p> </li> <li> <p>"I confirm that I will not use the generated content for any illegal, fraudulent, or harmful purpose and reaffirm my obligation to abide by the AWS Service Terms, Biometric Notice and Consent Terms, AWS Responsible AI Policy, and AWS Acceptable Use Policy."</p> </li> </ul> <p>You can read the <a href="https://aws.amazon.com/service-terms/">AWS Service Terms</a>, the <a href="https://aws.amazon.com/legal/biometric-notice-and-consent-terms/">Biometric Notice and Consent Terms</a>, the <a href="https://aws.amazon.com/ai/responsible-ai/policy/">AWS Responsible AI Policy</a>, and the <a href="https://aws.amazon.com/aup/">AWS Acceptable Use Policy</a> on the Amazon Web Services website.</p> <p>You must set this parameter to <code>true</code> to create a voice. Otherwise, the request fails with <code>ValidationException</code>.</p>
+            voice_creation_data: <p>The recordings that Amazon Polly uses to create the voice.</p>
+            customer_managed_encryption: <p>The customer managed key that you want Amazon Polly to encrypt the voice with. If you omit this parameter, Amazon Polly encrypts the voice with an Amazon Web Services owned key.</p>
+            tags: <p>The tags that you apply to the voice to help you categorize and organize it. Each tag consists of a key and an optional value, both of which you define.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDKs generate one for you. If you retry a request that succeeded with the same client token and the same parameters, Amazon Polly returns the voice that the first request created and doesn't create a second voice.</p>
+
+        Raises:
+            capo_polly.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient permissions to perform this action. For a custom voice that uses a customer managed key, Amazon Polly also returns this exception if you don't have the required Amazon Web Services KMS permissions on the key.</p>
+            capo_polly.errors.invalid_tag_parameter_exception.InvalidTagParameterException: <p>The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256 characters. Correct the ARN or the tags, and then try again.</p>
+            capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
+            capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would cause a service quota to be exceeded.</p>
+            capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
+            capo_polly.errors.too_many_tags_exception.TooManyTagsException: <p>The list of tags on the resource is over the limit. The maximum number of tags that can be applied to a resource is 50. Remove unused tags or reduce the number of tags in the request, and then try again.</p>
+            capo_polly.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_polly.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_polly.types.create_voice_input.CreateVoiceInput]",
+        ) -> AsyncOperationResponse[
+            "capo_polly.types.create_voice_output.CreateVoiceOutput"
+        ]:
+            import capo_polly._operations.parrot_v1.create_voice
+
+            (
+                output,
+                http_response,
+            ) = await capo_polly._operations.parrot_v1.create_voice.async_create_voice(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_polly.types.create_voice_input.CreateVoiceInput",
+        ) -> dict[str, Any]:
+            import capo_polly.types.create_voice_input
+
+            return capo_polly.types.create_voice_input.redact_sensitive(input_)
+
+        def _redact_output(
+            output: "capo_polly.types.create_voice_output.CreateVoiceOutput",
+        ) -> dict[str, Any]:
+            import capo_polly.types.create_voice_output
+
+            return capo_polly.types.create_voice_output.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateVoice", redact_input=_redact_input, redact_output=_redact_output
+            ),
+        )
+        input_: capo_polly.types.create_voice_input.CreateVoiceInput = {
+            "name": name,
+            "language_code": language_code,
+            "terms_accepted": terms_accepted,
+            "voice_creation_data": voice_creation_data,
+        }
+        if customer_managed_encryption is not None:
+            input_["customer_managed_encryption"] = customer_managed_encryption
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_lexicon(
         self,
         name: "capo_polly.types.lexicon_name.LexiconName",
@@ -258,6 +365,56 @@ class AsyncPollyClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_voice(
+        self,
+        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
+        *,
+        config_overrides: Optional[AsyncPollyClientConfig] = None,
+    ) -> "capo_polly.types.delete_voice_output.DeleteVoiceOutput":
+        """<p>Deletes a custom voice. <code>DescribeVoices</code> and <code>GetVoice</code> stop returning the voice immediately. You can't restore a deleted voice.</p> <p>You can delete a voice in <code>active</code> or <code>failed</code> status. If the voice is in <code>pending</code> status, the request fails with <code>ConflictException</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>. You can delete the voice even if you disabled its Amazon Web Services KMS key or scheduled it for deletion.</p> <p>This operation requires permissions to perform the <code>polly:DeleteVoice</code> action.</p>
+
+        Args:
+            voice_id: <p>The ID of the custom voice to delete, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of the voice.</p>
+
+        Raises:
+            capo_polly.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation requires. Check the status with <code>GetVoice</code>, and then try again.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
+            capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
+            capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
+            capo_polly.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_polly.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_polly.types.delete_voice_input.DeleteVoiceInput]",
+        ) -> AsyncOperationResponse[
+            "capo_polly.types.delete_voice_output.DeleteVoiceOutput"
+        ]:
+            import capo_polly._operations.parrot_v1.delete_voice
+
+            (
+                output,
+                http_response,
+            ) = await capo_polly._operations.parrot_v1.delete_voice.async_delete_voice(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteVoice")
+        )
+        input_: capo_polly.types.delete_voice_input.DeleteVoiceInput = {
+            "voice_id": voice_id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def describe_voices(
         self,
         *,
@@ -269,7 +426,7 @@ class AsyncPollyClient:
         ] = None,
         next_token: Optional["capo_polly.types.next_token.NextToken"] = None,
     ) -> "capo_polly.types.describe_voices_output.DescribeVoicesOutput":
-        """<p>Returns the list of voices that are available for use when requesting speech synthesis. Each voice speaks a specified language, is either male or female, and is identified by an ID, which is the ASCII version of the voice name. </p> <p>When synthesizing speech ( <code>SynthesizeSpeech</code> ), you provide the voice ID for the voice you want from the list of voices returned by <code>DescribeVoices</code>.</p> <p>For example, you want your news reader application to read news in a specific language, but giving a user the option to choose the voice. Using the <code>DescribeVoices</code> operation you can provide the user with a list of available voices to select from.</p> <p> You can optionally specify a language code to filter the available voices. For example, if you specify <code>en-US</code>, the operation returns a list of all available US English voices. </p> <p>This operation requires permissions to perform the <code>polly:DescribeVoices</code> action.</p>
+        """<p>Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account. Each voice speaks a specified language and is identified by an ID. A voice that Amazon Polly provides is either male or female, and its ID is the ASCII version of the voice name.</p> <p>When synthesizing speech (<code>SynthesizeSpeech</code>), you provide the voice ID for the voice you want from the list of voices returned by <code>DescribeVoices</code>.</p> <p>For example, your news reader application reads news in a specific language, and you want to give users the option to choose the voice. With the <code>DescribeVoices</code> operation, you can provide a list of available voices for users to choose from.</p> <p> You can optionally specify a language code to filter the available voices. For example, if you specify <code>en-US</code>, the operation returns a list of all available US English voices. </p> <p>The list includes custom voices in every status. For each voice, <code>Origin</code> indicates whether Amazon Polly provides the voice or you created it. You can use a custom voice for synthesis only when its status is <code>active</code>. A voice in <code>failed</code> status stays in the list until you delete it.</p> <p>For a custom voice, <code>DescribeVoices</code> returns <code>Origin</code>, <code>Id</code>, <code>Name</code>, <code>Status</code>, <code>LanguageCode</code>, <code>LanguageName</code>, <code>SupportedEngines</code>, and <code>CreationTime</code>. To get <code>Arn</code>, <code>StatusReason</code>, <code>VoiceCreationData</code>, and <code>CustomerManagedEncryption</code>, use <code>GetVoice</code>.</p> <p>The <code>LanguageCode</code> and <code>Engine</code> filters apply to custom voices in the same way as to voices that Amazon Polly provides.</p> <p>This operation requires permissions to perform the <code>polly:DescribeVoices</code> action.</p>
 
         Args:
             engine: <p>Specifies the engine (<code>standard</code>, <code>neural</code>, <code>long-form</code> or <code>generative</code>) used by Amazon Polly when processing input text for speech synthesis. </p>
@@ -304,8 +461,16 @@ class AsyncPollyClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_polly.types.describe_voices_output.DescribeVoicesOutput",
+        ) -> dict[str, Any]:
+            import capo_polly.types.describe_voices_output
+
+            return capo_polly.types.describe_voices_output.redact_sensitive(output)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeVoices")
+            config_overrides,
+            OperationLogging("DescribeVoices", redact_output=_redact_output),
         )
         input_: capo_polly.types.describe_voices_input.DescribeVoicesInput = {}
         if engine is not None:
@@ -421,6 +586,58 @@ class AsyncPollyClient:
         input_: capo_polly.types.get_speech_synthesis_task_input.GetSpeechSynthesisTaskInput = {
             "task_id": task_id
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_voice(
+        self,
+        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
+        *,
+        config_overrides: Optional[AsyncPollyClientConfig] = None,
+    ) -> "capo_polly.types.get_voice_output.GetVoiceOutput":
+        """<p>Returns the status and properties of a custom voice. Use this operation after <code>CreateVoice</code> to check whether the status of the voice is <code>active</code> or <code>failed</code>. Unlike <code>DescribeVoices</code>, <code>GetVoice</code> also returns <code>Arn</code>, <code>VoiceCreationData</code>, <code>CustomerManagedEncryption</code>, and <code>StatusReason</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>.</p> <p>This operation requires permissions to perform the <code>polly:GetVoice</code> action.</p>
+
+        Args:
+            voice_id: <p>The ID of the custom voice that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of the voice.</p>
+
+        Raises:
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
+            capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
+            capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
+            capo_polly.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_polly.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_polly.types.get_voice_input.GetVoiceInput]",
+        ) -> AsyncOperationResponse["capo_polly.types.get_voice_output.GetVoiceOutput"]:
+            import capo_polly._operations.parrot_v1.get_voice
+
+            (
+                output,
+                http_response,
+            ) = await capo_polly._operations.parrot_v1.get_voice.async_get_voice(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_polly.types.get_voice_output.GetVoiceOutput",
+        ) -> dict[str, Any]:
+            import capo_polly.types.get_voice_output
+
+            return capo_polly.types.get_voice_output.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetVoice", redact_output=_redact_output)
+        )
+        input_: capo_polly.types.get_voice_input.GetVoiceInput = {"voice_id": voice_id}
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -568,11 +785,11 @@ class AsyncPollyClient:
         """<p>Lists the tags for an Amazon Polly resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. Currently, the only supported resource is an Amazon Polly lexicon.</p>
+            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to list the tags for. You can tag Amazon Polly lexicons and custom voices.</p>
 
         Raises:
             capo_polly.errors.invalid_tag_parameter_exception.InvalidTagParameterException: <p>The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256 characters. Correct the ARN or the tags, and then try again.</p>
-            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN is spelled correctly, and then try again.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
             capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
             capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
             capo_polly.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
@@ -707,7 +924,7 @@ class AsyncPollyClient:
             "AsyncIterator[capo_polly.types.start_speech_synthesis_stream_action_stream._StartSpeechSynthesisStreamActionStream] | capo_polly.types.start_speech_synthesis_stream_action_stream._StartSpeechSynthesisStreamActionStream"
         ] = None,
     ) -> "AsyncGenerator[capo_polly.types.start_speech_synthesis_stream_output.StartSpeechSynthesisStreamOutput]":
-        """<p>Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available.</p> <p>This operation serves as a bidirectional counterpart to <code>SynthesizeSpeech</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html">SynthesizeSpeech</a> </p> </li> </ul>
+        """<p>Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available.</p> <p>This operation serves as a bidirectional counterpart to <code>SynthesizeSpeech</code>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html">SynthesizeSpeech</a> </p> </li> </ul> <p>To use a custom voice, specify its ID in <code>VoiceId</code>. The voice must be in <code>active</code> status. If the voice is in <code>pending</code> or <code>failed</code> status, the request fails with <code>ConflictException</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>. If the custom voice uses a customer managed key, you need <code>kms:Decrypt</code> permission on the key. If you disabled the key or scheduled it for deletion, the request fails with <code>ValidationException</code>. If you don't have permission to use the key, the request fails with <code>AccessDeniedException</code>. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with <code>ThrottlingException</code>.</p>
 
         Args:
             engine: <p>Specifies the engine for Amazon Polly to use when processing input text for speech synthesis. Currently, only the <code>generative</code> engine is supported. If you specify a voice that the selected engine doesn't support, Amazon Polly returns an error.</p>
@@ -715,10 +932,12 @@ class AsyncPollyClient:
             lexicon_names: <p>The names of one or more pronunciation lexicons for the service to apply during synthesis. Amazon Polly applies lexicons only when the lexicon language matches the voice language.</p>
             output_format: <p>The audio format for the synthesized speech. Currently, Amazon Polly does not support JSON speech marks.</p>
             sample_rate: <p>The audio frequency, specified in Hz.</p>
-            voice_id: <p>The voice to use in synthesis. To get a list of available voice IDs, use the <a href="https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html">DescribeVoices</a> operation.</p>
+            voice_id: <p>The voice ID to use for the synthesis. To get a list of available voice IDs, use the <a href="https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html">DescribeVoices</a> operation. To use a custom voice, specify the voice ID that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of a voice.</p>
             action_stream: <p>The input event stream that contains text events and stream control events.</p>
 
         Raises:
+            capo_polly.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation requires. Check the status with <code>GetVoice</code>, and then try again.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
             capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
             capo_polly.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would cause a service quota to be exceeded.</p>
             capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
@@ -819,7 +1038,7 @@ class AsyncPollyClient:
         ] = None,
         text_type: Optional["capo_polly.types.text_type.TextType"] = None,
     ) -> "capo_polly.types.start_speech_synthesis_task_output.StartSpeechSynthesisTaskOutput":
-        """<p>Allows the creation of an asynchronous synthesis task, by starting a new <code>SpeechSynthesisTask</code>. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (<code>OutputS3KeyPrefix</code> and <code>SnsTopicArn</code>). Once the synthesis task is created, this operation will return a <code>SpeechSynthesisTask</code> object, which will include an identifier of this task as well as the current status. The <code>SpeechSynthesisTask</code> object is available for 72 hours after starting the asynchronous synthesis task.</p>
+        """<p>Starts an asynchronous synthesis task by creating a new <code>SpeechSynthesisTask</code>. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (<code>OutputS3KeyPrefix</code> and <code>SnsTopicArn</code>). After Amazon Polly creates the synthesis task, the operation returns a <code>SpeechSynthesisTask</code> object that includes an identifier for the task and its current status. The <code>SpeechSynthesisTask</code> object is available for 72 hours after you start the asynchronous synthesis task.</p> <p>To use a custom voice, specify its ID in <code>VoiceId</code>. The voice must be in <code>active</code> status. If the voice is in <code>pending</code> or <code>failed</code> status, the request fails with <code>ConflictException</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>. If the custom voice uses a customer managed key, you need <code>kms:Decrypt</code> permission on the key. If you disable the key or schedule it for deletion before the task runs, the task fails and <code>TaskStatusReason</code> describes the cause.</p>
 
         Args:
             engine: <p>Specifies the engine (<code>standard</code>, <code>neural</code>, <code>long-form</code> or <code>generative</code>) for Amazon Polly to use when processing input text for speech synthesis. Using a voice that is not supported for the engine selected will result in an error.</p>
@@ -833,9 +1052,10 @@ class AsyncPollyClient:
             speech_mark_types: <p>The type of speech marks returned for the input text.</p>
             text: <p>The input text to synthesize. If you specify ssml as the TextType, follow the SSML format for the input text. </p>
             text_type: <p>Specifies whether the input text is plain text or SSML. The default value is plain text. </p>
-            voice_id: <p>Voice ID to use for the synthesis. </p>
+            voice_id: <p>The voice ID to use for the synthesis. To use a custom voice, specify the voice ID that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of a voice.</p>
 
         Raises:
+            capo_polly.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation requires. Check the status with <code>GetVoice</code>, and then try again.</p>
             capo_polly.errors.engine_not_supported_exception.EngineNotSupportedException: <p>This engine is not compatible with the voice that you have designated. Choose a new voice that is compatible with the engine or change the engine and restart the operation.</p>
             capo_polly.errors.invalid_s3_bucket_exception.InvalidS3BucketException: <p>The provided Amazon S3 bucket name is invalid. Please check your input with S3 bucket naming requirements and try again.</p>
             capo_polly.errors.invalid_s3_key_exception.InvalidS3KeyException: <p>The provided Amazon S3 key prefix is invalid. Please provide a valid S3 object key name.</p>
@@ -845,6 +1065,7 @@ class AsyncPollyClient:
             capo_polly.errors.language_not_supported_exception.LanguageNotSupportedException: <p>The language specified is not currently supported by Amazon Polly in this capacity.</p>
             capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException: <p>Amazon Polly can't find the specified lexicon. This could be caused by a lexicon that is missing, its name is misspelled or specifying a lexicon that is in a different region.</p> <p>Verify that the lexicon exists, is in the region (see <a>ListLexicons</a>) and that you spelled its name is spelled correctly. Then try again.</p>
             capo_polly.errors.marks_not_supported_for_format_exception.MarksNotSupportedForFormatException: <p>Speech marks are not supported for the <code>OutputFormat</code> selected. Speech marks are only available for content in <code>json</code> format.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
             capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
             capo_polly.errors.ssml_marks_not_supported_for_text_type_exception.SsmlMarksNotSupportedForTextTypeException: <p>SSML speech marks are not supported for plain text-type input.</p>
             capo_polly.errors.text_length_exceeded_exception.TextLengthExceededException: <p>The value of the "Text" parameter is longer than the accepted limits. For the <code>SynthesizeSpeech</code> API, the limit for input text is a maximum of 6000 characters total, of which no more than 3000 can be billed characters. For the <code>StartSpeechSynthesisTask</code> API, the maximum is 200,000 characters, of which no more than 100,000 can be billed characters. SSML tags are not counted as billed characters.</p>
@@ -919,7 +1140,7 @@ class AsyncPollyClient:
         ] = None,
         text_type: Optional["capo_polly.types.text_type.TextType"] = None,
     ) -> "AsyncGenerator[capo_polly.types.synthesize_speech_output.SynthesizeSpeechOutput]":
-        """<p>Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see <a href="https://docs.aws.amazon.com/polly/latest/dg/how-text-to-speech-works.html">How it Works</a>.</p>
+        """<p>Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see <a href="https://docs.aws.amazon.com/polly/latest/dg/how-text-to-speech-works.html">How it Works</a>.</p> <p>To use a custom voice, specify its ID in <code>VoiceId</code>. The voice must be in <code>active</code> status. If the voice is in <code>pending</code> or <code>failed</code> status, the request fails with <code>ConflictException</code>. If no custom voice with the specified ID exists in your account and Region, the request fails with <code>ResourceNotFoundException</code>.</p> <p>If the custom voice uses a customer managed key, you need <code>kms:Decrypt</code> permission on the key. If you disabled the key or scheduled it for deletion, the request fails with <code>ValidationException</code>. If you don't have permission to use the key, the request fails with <code>AccessDeniedException</code>. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with <code>ThrottlingException</code>.</p>
 
         Args:
             engine: <p>Specifies the engine (<code>standard</code>, <code>neural</code>, <code>long-form</code>, or <code>generative</code>) for Amazon Polly to use when processing input text for speech synthesis. Provide an engine that is supported by the voice you select. If you don't provide an engine, the standard engine is selected by default. If a chosen voice isn't supported by the standard engine, this will result in an error. For information on Amazon Polly voices and which voices are available for each engine, see <a href="https://docs.aws.amazon.com/polly/latest/dg/voicelist.html">Available Voices</a>.</p>
@@ -930,15 +1151,17 @@ class AsyncPollyClient:
             speech_mark_types: <p>The type of speech marks returned for the input text.</p>
             text: <p> Input text to synthesize. If you specify <code>ssml</code> as the <code>TextType</code>, follow the SSML format for the input text. </p>
             text_type: <p> Specifies whether the input text is plain text or SSML. The default value is plain text. For more information, see <a href="https://docs.aws.amazon.com/polly/latest/dg/ssml.html">Using SSML</a>.</p>
-            voice_id: <p> Voice ID to use for the synthesis. You can get a list of available voice IDs by calling the <a href="https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html">DescribeVoices</a> operation. </p>
+            voice_id: <p>The voice ID to use for the synthesis. You can get a list of available voice IDs by calling the <a href="https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html">DescribeVoices</a> operation. To use a custom voice, specify the voice ID that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of a voice.</p>
 
         Raises:
+            capo_polly.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation requires. Check the status with <code>GetVoice</code>, and then try again.</p>
             capo_polly.errors.engine_not_supported_exception.EngineNotSupportedException: <p>This engine is not compatible with the voice that you have designated. Choose a new voice that is compatible with the engine or change the engine and restart the operation.</p>
             capo_polly.errors.invalid_sample_rate_exception.InvalidSampleRateException: <p>The specified sample rate is not valid.</p>
             capo_polly.errors.invalid_ssml_exception.InvalidSsmlException: <p>The SSML you provided is invalid. Verify the SSML syntax, spelling of tags and values, and then try again.</p>
             capo_polly.errors.language_not_supported_exception.LanguageNotSupportedException: <p>The language specified is not currently supported by Amazon Polly in this capacity.</p>
             capo_polly.errors.lexicon_not_found_exception.LexiconNotFoundException: <p>Amazon Polly can't find the specified lexicon. This could be caused by a lexicon that is missing, its name is misspelled or specifying a lexicon that is in a different region.</p> <p>Verify that the lexicon exists, is in the region (see <a>ListLexicons</a>) and that you spelled its name is spelled correctly. Then try again.</p>
             capo_polly.errors.marks_not_supported_for_format_exception.MarksNotSupportedForFormatException: <p>Speech marks are not supported for the <code>OutputFormat</code> selected. Speech marks are only available for content in <code>json</code> format.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
             capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
             capo_polly.errors.ssml_marks_not_supported_for_text_type_exception.SsmlMarksNotSupportedForTextTypeException: <p>SSML speech marks are not supported for plain text-type input.</p>
             capo_polly.errors.text_length_exceeded_exception.TextLengthExceededException: <p>The value of the "Text" parameter is longer than the accepted limits. For the <code>SynthesizeSpeech</code> API, the limit for input text is a maximum of 6000 characters total, of which no more than 3000 can be billed characters. For the <code>StartSpeechSynthesisTask</code> API, the maximum is 200,000 characters, of which no more than 100,000 can be billed characters. SSML tags are not counted as billed characters.</p>
@@ -1015,12 +1238,12 @@ class AsyncPollyClient:
         """<p>Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to which to add tags. Currently, the only supported resource is an Amazon Polly lexicon.</p>
+            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to add tags to. You can tag Amazon Polly lexicons and custom voices.</p>
             tags: <p>The tags to add to the resource, as key-value pairs. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
 
         Raises:
             capo_polly.errors.invalid_tag_parameter_exception.InvalidTagParameterException: <p>The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256 characters. Correct the ARN or the tags, and then try again.</p>
-            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN is spelled correctly, and then try again.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
             capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
             capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
             capo_polly.errors.too_many_tags_exception.TooManyTagsException: <p>The list of tags on the resource is over the limit. The maximum number of tags that can be applied to a resource is 50. Remove unused tags or reduce the number of tags in the request, and then try again.</p>
@@ -1075,12 +1298,12 @@ class AsyncPollyClient:
         """<p>Deletes specified tags from a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) of the resource from which to remove tags. Currently, the only supported resource is an Amazon Polly lexicon.</p>
+            resource_arn: <p>The Amazon Resource Name (ARN) of the resource to remove tags from. You can tag Amazon Polly lexicons and custom voices.</p>
             tag_keys: <p>The keys of the tags to be removed.</p>
 
         Raises:
             capo_polly.errors.invalid_tag_parameter_exception.InvalidTagParameterException: <p>The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256 characters. Correct the ARN or the tags, and then try again.</p>
-            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN is spelled correctly, and then try again.</p>
+            capo_polly.errors.resource_not_found_exception.ResourceNotFoundException: <p>Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the request and that its ARN or ID is spelled correctly, and then try again.</p>
             capo_polly.errors.service_failure_exception.ServiceFailureException: <p>An unknown condition has caused a service failure.</p>
             capo_polly.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling.</p>
             capo_polly.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>

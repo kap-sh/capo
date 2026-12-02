@@ -12,9 +12,11 @@ if TYPE_CHECKING:
 
 class Invitation(TypedDict, closed=True):
     message: "capo_partnercentral_selling.types.invitation_message.InvitationMessage"
-    """<p> A message accompanying the invitation. </p>"""
+    """<p>A message accompanying the invitation.</p>"""
     receiver: "capo_partnercentral_selling.types.receiver.Receiver"
+    """<p>Specifies the partner that receives the invitation.</p>"""
     payload: "capo_partnercentral_selling.types.payload.Payload"
+    """<p>Contains the details that the invitation carries, such as the opportunity or the account planning details that the partner receives.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

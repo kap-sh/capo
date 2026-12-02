@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_channel.types.program_management_account_identifier
     import capo_partnercentral_channel.types.program_management_account_status_list
     import capo_partnercentral_channel.types.program_management_account_summary
+    import capo_partnercentral_channel.types.program_management_account_type
     import capo_partnercentral_channel.types.revision
     import capo_partnercentral_channel.types.tag_list
     import capo_partnercentral_channel.types.update_program_management_account_request
@@ -63,6 +64,9 @@ class ProgramManagementAccountResource:
             "capo_partnercentral_channel.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_partnercentral_channel.types.tag_list.TagList"] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.create_program_management_account_response.CreateProgramManagementAccountResponse":
         """<p>Creates a new program management account for managing partner relationships.</p>
 
@@ -73,6 +77,7 @@ class ProgramManagementAccountResource:
             account_id: <p>The AWS account ID to associate with the program management account.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
             tags: <p>Key-value pairs to associate with the program management account.</p>
+            type: <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -88,6 +93,9 @@ class ProgramManagementAccountResource:
             Example for CreateProgramManagementAccount
 
             >>> client.create(catalog='AWS', program='SOLUTION_PROVIDER', display_name='TestDisplayName', account_id='111122223333', client_token='clientToken')
+            Example for CreateProgramManagementAccount - MANAGED_SERVICES
+
+            >>> client.create(catalog='AWS', program='MANAGED_SERVICES_PROVIDER', display_name='TestManagedServices', account_id='111122223333', client_token='clientToken', type='MANAGED_SERVICES')
         """
 
         def _handler(
@@ -118,6 +126,8 @@ class ProgramManagementAccountResource:
         input_["client_token"] = client_token
         if tags is not None:
             input_["tags"] = tags
+        if type is not None:
+            input_["type"] = type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -286,6 +296,9 @@ class ProgramManagementAccountResource:
         next_token: Optional[
             "capo_partnercentral_channel.types.next_token.NextToken"
         ] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.list_program_management_accounts_response.ListProgramManagementAccountsResponse":
         """<p>Lists program management accounts based on specified criteria.</p>
 
@@ -298,6 +311,7 @@ class ProgramManagementAccountResource:
             statuses: <p>Filter by program management account statuses.</p>
             sort: <p>Sorting options for the results.</p>
             next_token: <p>Token for retrieving the next page of results.</p>
+            type: <p>Filter by program management account type.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -347,6 +361,8 @@ class ProgramManagementAccountResource:
             input_["sort"] = sort
         if next_token is not None:
             input_["next_token"] = next_token
+        if type is not None:
+            input_["type"] = type
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -373,6 +389,9 @@ class AsyncProgramManagementAccountResource:
             "capo_partnercentral_channel.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_partnercentral_channel.types.tag_list.TagList"] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.create_program_management_account_response.CreateProgramManagementAccountResponse":
         """<p>Creates a new program management account for managing partner relationships.</p>
 
@@ -383,6 +402,7 @@ class AsyncProgramManagementAccountResource:
             account_id: <p>The AWS account ID to associate with the program management account.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
             tags: <p>Key-value pairs to associate with the program management account.</p>
+            type: <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -398,6 +418,9 @@ class AsyncProgramManagementAccountResource:
             Example for CreateProgramManagementAccount
 
             >>> await client.create(catalog='AWS', program='SOLUTION_PROVIDER', display_name='TestDisplayName', account_id='111122223333', client_token='clientToken')
+            Example for CreateProgramManagementAccount - MANAGED_SERVICES
+
+            >>> await client.create(catalog='AWS', program='MANAGED_SERVICES_PROVIDER', display_name='TestManagedServices', account_id='111122223333', client_token='clientToken', type='MANAGED_SERVICES')
         """
 
         async def _handler(
@@ -429,6 +452,8 @@ class AsyncProgramManagementAccountResource:
         input_["client_token"] = client_token
         if tags is not None:
             input_["tags"] = tags
+        if type is not None:
+            input_["type"] = type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -599,6 +624,9 @@ class AsyncProgramManagementAccountResource:
         next_token: Optional[
             "capo_partnercentral_channel.types.next_token.NextToken"
         ] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.list_program_management_accounts_response.ListProgramManagementAccountsResponse":
         """<p>Lists program management accounts based on specified criteria.</p>
 
@@ -611,6 +639,7 @@ class AsyncProgramManagementAccountResource:
             statuses: <p>Filter by program management account statuses.</p>
             sort: <p>Sorting options for the results.</p>
             next_token: <p>Token for retrieving the next page of results.</p>
+            type: <p>Filter by program management account type.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -661,6 +690,8 @@ class AsyncProgramManagementAccountResource:
             input_["sort"] = sort
         if next_token is not None:
             input_["next_token"] = next_token
+        if type is not None:
+            input_["type"] = type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

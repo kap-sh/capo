@@ -13,13 +13,13 @@ class RetryPolicy(TypedDict, closed=True):
     max_retry_attempts: NotRequired[
         "capo_eventbridgev2.types.nullable_integer.NullableInteger"
     ]
-    """Maximum number of retry attempts (0-185, default: 5)."""
+    """<p>Maximum number of retry attempts (0-185, default: 5).</p>"""
     max_event_age_in_seconds: NotRequired[
         "capo_eventbridgev2.types.nullable_integer.NullableInteger"
     ]
-    """Maximum age of an event in seconds before it is discarded (60-86400, default: 300)."""
+    """<p>Maximum age of an event in seconds before it is discarded (60-86400, default: 300).</p>"""
     retry_strategy: NotRequired["capo_eventbridgev2.types.retry_strategy.RetryStrategy"]
-    """Strategy for determining which exceptions are retried. Default: ALL."""
+    """<p>Strategy for determining which exceptions are retried. Default: ALL.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

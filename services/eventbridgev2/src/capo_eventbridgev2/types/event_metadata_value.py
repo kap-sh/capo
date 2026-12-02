@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Customer-defined metadata field value."""
+"""<p>Customer-defined metadata field value.</p>"""
 EventMetadataValue: TypeAlias = str

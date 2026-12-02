@@ -23,6 +23,9 @@ from capo_redshift_serverless._pagination import resolve_path as _resolve_path
 from capo_redshift_serverless._resources.redshift_serverless.cross_vpc_endpoint_resource import (
     CrossVpcEndpointResource,
 )
+from capo_redshift_serverless._resources.redshift_serverless.express_configuration_resource import (
+    ExpressConfigurationResource,
+)
 from capo_redshift_serverless._resources.redshift_serverless.managed_workgroup_resource import (
     ManagedWorkgroupResource,
 )
@@ -78,6 +81,8 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.create_namespace_response
     import capo_redshift_serverless.types.create_reservation_request
     import capo_redshift_serverless.types.create_reservation_response
+    import capo_redshift_serverless.types.create_role_association_request
+    import capo_redshift_serverless.types.create_role_association_response
     import capo_redshift_serverless.types.create_scheduled_action_request
     import capo_redshift_serverless.types.create_scheduled_action_response
     import capo_redshift_serverless.types.create_snapshot_copy_configuration_request
@@ -101,6 +106,8 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.delete_namespace_response
     import capo_redshift_serverless.types.delete_resource_policy_request
     import capo_redshift_serverless.types.delete_resource_policy_response
+    import capo_redshift_serverless.types.delete_role_association_request
+    import capo_redshift_serverless.types.delete_role_association_response
     import capo_redshift_serverless.types.delete_scheduled_action_request
     import capo_redshift_serverless.types.delete_scheduled_action_response
     import capo_redshift_serverless.types.delete_snapshot_copy_configuration_request
@@ -118,6 +125,8 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.get_custom_domain_association_response
     import capo_redshift_serverless.types.get_endpoint_access_request
     import capo_redshift_serverless.types.get_endpoint_access_response
+    import capo_redshift_serverless.types.get_express_configuration_request
+    import capo_redshift_serverless.types.get_express_configuration_response
     import capo_redshift_serverless.types.get_identity_center_auth_token_request
     import capo_redshift_serverless.types.get_identity_center_auth_token_response
     import capo_redshift_serverless.types.get_namespace_request
@@ -144,6 +153,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.get_workgroup_response
     import capo_redshift_serverless.types.iam_role_arn
     import capo_redshift_serverless.types.iam_role_arn_list
+    import capo_redshift_serverless.types.identity_configuration
     import capo_redshift_serverless.types.ip_address_type
     import capo_redshift_serverless.types.kms_key_id
     import capo_redshift_serverless.types.lakehouse_idc_registration
@@ -162,6 +172,8 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.list_reservation_offerings_response
     import capo_redshift_serverless.types.list_reservations_request
     import capo_redshift_serverless.types.list_reservations_response
+    import capo_redshift_serverless.types.list_role_associations_request
+    import capo_redshift_serverless.types.list_role_associations_response
     import capo_redshift_serverless.types.list_scheduled_actions_request
     import capo_redshift_serverless.types.list_scheduled_actions_response
     import capo_redshift_serverless.types.list_snapshot_copy_configurations_request
@@ -180,6 +192,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.list_workgroups_response
     import capo_redshift_serverless.types.log_destination_type
     import capo_redshift_serverless.types.log_export_list
+    import capo_redshift_serverless.types.logging_configuration
     import capo_redshift_serverless.types.managed_workgroup_list_item
     import capo_redshift_serverless.types.namespace
     import capo_redshift_serverless.types.namespace_name
@@ -187,6 +200,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.owner_account
     import capo_redshift_serverless.types.pagination_token
     import capo_redshift_serverless.types.performance_target
+    import capo_redshift_serverless.types.principal_input
     import capo_redshift_serverless.types.put_resource_policy_request
     import capo_redshift_serverless.types.put_resource_policy_response
     import capo_redshift_serverless.types.recovery_point
@@ -202,6 +216,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.restore_table_from_recovery_point_response
     import capo_redshift_serverless.types.restore_table_from_snapshot_request
     import capo_redshift_serverless.types.restore_table_from_snapshot_response
+    import capo_redshift_serverless.types.role_type_name
     import capo_redshift_serverless.types.s3_table_action
     import capo_redshift_serverless.types.s3_table_granularity
     import capo_redshift_serverless.types.s3_table_name_list
@@ -227,6 +242,8 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.update_custom_domain_association_response
     import capo_redshift_serverless.types.update_endpoint_access_request
     import capo_redshift_serverless.types.update_endpoint_access_response
+    import capo_redshift_serverless.types.update_express_configuration_request
+    import capo_redshift_serverless.types.update_express_configuration_response
     import capo_redshift_serverless.types.update_lakehouse_configuration_request
     import capo_redshift_serverless.types.update_lakehouse_configuration_response
     import capo_redshift_serverless.types.update_namespace_request
@@ -333,6 +350,7 @@ class RedshiftServerlessClient:
 
         # resources
         self.cross_vpc_endpoint_resource = CrossVpcEndpointResource(self)
+        self.express_configuration_resource = ExpressConfigurationResource(self)
         self.managed_workgroup_resource = ManagedWorkgroupResource(self)
         self.namespace_resource = NamespaceResource(self)
         self.recovery_point_resource = RecoveryPointResource(self)
@@ -435,6 +453,62 @@ class RedshiftServerlessClient:
         response.response.close()
         return response.output
 
+    def create_role_association(
+        self,
+        target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
+        role_type: "capo_redshift_serverless.types.role_type_name.RoleTypeName",
+        principal: "capo_redshift_serverless.types.principal_input.PrincipalInput",
+        *,
+        config_overrides: Optional[RedshiftServerlessClientConfig] = None,
+    ) -> "capo_redshift_serverless.types.create_role_association_response.CreateRoleAssociationResponse":
+        """<p>Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type.</p>
+
+        Args:
+            target_arn: <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+            role_type: <p>The case-sensitive system-defined role to associate the principal with. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. On the express configuration, <code>sys:operator</code>, <code>sys:dba</code>, and <code>sys:superuser</code> give the same permissions.</p>
+            principal: <p>The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.</p>
+
+        Raises:
+            capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
+            capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_redshift_serverless.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_redshift_serverless.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
+            capo_redshift_serverless.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_redshift_serverless.types.create_role_association_request.CreateRoleAssociationRequest]",
+        ) -> OperationResponse[
+            "capo_redshift_serverless.types.create_role_association_response.CreateRoleAssociationResponse"
+        ]:
+            import capo_redshift_serverless._operations.redshift_serverless.create_role_association
+
+            output, http_response = (
+                capo_redshift_serverless._operations.redshift_serverless.create_role_association.create_role_association(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateRoleAssociation")
+        )
+        input_: capo_redshift_serverless.types.create_role_association_request.CreateRoleAssociationRequest = {
+            "target_arn": target_arn,
+            "role_type": role_type,
+            "principal": principal,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_custom_domain_association(
         self,
         workgroup_name: "capo_redshift_serverless.types.workgroup_name.WorkgroupName",
@@ -525,6 +599,61 @@ class RedshiftServerlessClient:
         )
         input_: capo_redshift_serverless.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
             "resource_arn": resource_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_role_association(
+        self,
+        target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
+        role_type: "capo_redshift_serverless.types.role_type_name.RoleTypeName",
+        principal: "capo_redshift_serverless.types.principal_input.PrincipalInput",
+        *,
+        config_overrides: Optional[RedshiftServerlessClientConfig] = None,
+    ) -> "capo_redshift_serverless.types.delete_role_association_response.DeleteRoleAssociationResponse":
+        """<p>Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds.</p>
+
+        Args:
+            target_arn: <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+            role_type: <p>The case-sensitive system-defined role to remove the principal from. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>.</p>
+            principal: <p>The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.</p>
+
+        Raises:
+            capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_redshift_serverless.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_redshift_serverless.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
+            capo_redshift_serverless.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_redshift_serverless.types.delete_role_association_request.DeleteRoleAssociationRequest]",
+        ) -> OperationResponse[
+            "capo_redshift_serverless.types.delete_role_association_response.DeleteRoleAssociationResponse"
+        ]:
+            import capo_redshift_serverless._operations.redshift_serverless.delete_role_association
+
+            output, http_response = (
+                capo_redshift_serverless._operations.redshift_serverless.delete_role_association.delete_role_association(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteRoleAssociation")
+        )
+        input_: capo_redshift_serverless.types.delete_role_association_request.DeleteRoleAssociationRequest = {
+            "target_arn": target_arn,
+            "role_type": role_type,
+            "principal": principal,
         }
 
         response = execute_pipeline(
@@ -909,6 +1038,61 @@ class RedshiftServerlessClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def list_role_associations(
+        self,
+        target_arn: "capo_redshift_serverless.types.amazon_resource_name.AmazonResourceName",
+        *,
+        config_overrides: Optional[RedshiftServerlessClientConfig] = None,
+        role_type: Optional[
+            "capo_redshift_serverless.types.role_type_name.RoleTypeName"
+        ] = None,
+    ) -> "capo_redshift_serverless.types.list_role_associations_response.ListRoleAssociationsResponse":
+        """<p>Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each.</p>
+
+        Args:
+            target_arn: <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+            role_type: <p>The case-sensitive system-defined role to list principals for. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. When omitted, returns all existing role associations for the target, grouped by role type.</p>
+
+        Raises:
+            capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_redshift_serverless.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_redshift_serverless.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
+            capo_redshift_serverless.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_redshift_serverless.types.list_role_associations_request.ListRoleAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_redshift_serverless.types.list_role_associations_response.ListRoleAssociationsResponse"
+        ]:
+            import capo_redshift_serverless._operations.redshift_serverless.list_role_associations
+
+            output, http_response = (
+                capo_redshift_serverless._operations.redshift_serverless.list_role_associations.list_role_associations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListRoleAssociations")
+        )
+        input_: capo_redshift_serverless.types.list_role_associations_request.ListRoleAssociationsRequest = {
+            "target_arn": target_arn
+        }
+        if role_type is not None:
+            input_["role_type"] = role_type
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
 
     def list_tags_for_resource(
         self,
@@ -1561,6 +1745,108 @@ class RedshiftServerlessClient:
         response.response.close()
         return response.output
 
+    def get_express_configuration(
+        self, *, config_overrides: Optional[RedshiftServerlessClientConfig] = None
+    ) -> "capo_redshift_serverless.types.get_express_configuration_response.GetExpressConfigurationResponse":
+        """<p>Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the <code>redshift-serverless:GetExpressConfiguration</code> permission, and the <code>iam:CreateServiceLinkedRole</code> permission if the account doesn't already have the Amazon Redshift service-linked role.</p>
+
+        Raises:
+            capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
+            capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_redshift_serverless.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
+            capo_redshift_serverless.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_redshift_serverless.types.get_express_configuration_request.GetExpressConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_redshift_serverless.types.get_express_configuration_response.GetExpressConfigurationResponse"
+        ]:
+            import capo_redshift_serverless._operations.redshift_serverless.get_express_configuration
+
+            output, http_response = (
+                capo_redshift_serverless._operations.redshift_serverless.get_express_configuration.get_express_configuration(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetExpressConfiguration")
+        )
+        input_: capo_redshift_serverless.types.get_express_configuration_request.GetExpressConfigurationRequest = {}
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_express_configuration(
+        self,
+        *,
+        config_overrides: Optional[RedshiftServerlessClientConfig] = None,
+        config_parameters: Optional[
+            "capo_redshift_serverless.types.config_parameter_list.ConfigParameterList"
+        ] = None,
+        max_capacity: Optional[int] = None,
+        logging_configuration: Optional[
+            "capo_redshift_serverless.types.logging_configuration.LoggingConfiguration"
+        ] = None,
+    ) -> "capo_redshift_serverless.types.update_express_configuration_response.UpdateExpressConfigurationResponse":
+        """<p>Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of <code>configParameters</code>, <code>maxCapacity</code>, or <code>loggingConfiguration</code>.</p>
+
+        Args:
+            config_parameters: <p>An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:</p> <ul> <li> <p> <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, and <code>use_fips_ssl</code>.</p> </li> <li> <p>Query monitoring rules. To remove a rule, set its value to <code>-1</code>. Setting <code>max_query_execution_time</code> to <code>-1</code> also removes its default limit. The rules and their valid ranges are as follows:</p> <ul> <li> <p> <code>max_io_skew</code> – 0–99</p> </li> <li> <p> <code>max_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_nested_loop_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_query_blocks_read</code> – 0–1,048,575 (1 MB blocks)</p> </li> <li> <p> <code>max_query_execution_time</code> – 0–86,399 seconds (default <code>14400</code>)</p> </li> <li> <p> <code>max_query_queue_time</code> – 0–86,399 seconds</p> </li> <li> <p> <code>max_query_temp_blocks_to_disk</code> – 0–319,815,679 (1 MB blocks)</p> </li> <li> <p> <code>max_return_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_scan_row_count</code> – 0–999,999,999,999,999</p> </li> </ul> </li> </ul> <p>The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: <code>wlm_json_configuration</code>, <code>require_ssl</code>, <code>max_query_cpu_time</code>, <code>max_query_cpu_usage_percent</code>, and <code>max_cpu_skew</code>. TLS is always required.</p>
+            max_capacity: <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify <code>-1</code>. Without a maximum capacity, capacity scales up to 512 RPUs.</p>
+            logging_configuration: <p>The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.</p>
+
+        Raises:
+            capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
+            capo_redshift_serverless.errors.internal_server_exception.InternalServerException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_redshift_serverless.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_redshift_serverless.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
+            capo_redshift_serverless.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_redshift_serverless.types.update_express_configuration_request.UpdateExpressConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_redshift_serverless.types.update_express_configuration_response.UpdateExpressConfigurationResponse"
+        ]:
+            import capo_redshift_serverless._operations.redshift_serverless.update_express_configuration
+
+            output, http_response = (
+                capo_redshift_serverless._operations.redshift_serverless.update_express_configuration.update_express_configuration(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateExpressConfiguration")
+        )
+        input_: capo_redshift_serverless.types.update_express_configuration_request.UpdateExpressConfigurationRequest = {}
+        if config_parameters is not None:
+            input_["config_parameters"] = config_parameters
+        if max_capacity is not None:
+            input_["max_capacity"] = max_capacity
+        if logging_configuration is not None:
+            input_["logging_configuration"] = logging_configuration
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def list_managed_workgroups(
         self,
         *,
@@ -1674,6 +1960,9 @@ class RedshiftServerlessClient:
         redshift_idc_application_arn: Optional[
             "capo_redshift_serverless.types.redshift_idc_application_arn.RedshiftIdcApplicationArn"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift_serverless.types.create_namespace_response.CreateNamespaceResponse":
         """<p>Creates a namespace in Amazon Redshift Serverless.</p>
 
@@ -1690,6 +1979,7 @@ class RedshiftServerlessClient:
             manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
             admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
             redshift_idc_application_arn: <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
+            identity_configuration: <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1766,6 +2056,8 @@ class RedshiftServerlessClient:
             )
         if redshift_idc_application_arn is not None:
             input_["redshift_idc_application_arn"] = redshift_idc_application_arn
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1872,6 +2164,9 @@ class RedshiftServerlessClient:
         s3_table_granularity: Optional[
             "capo_redshift_serverless.types.s3_table_granularity.S3TableGranularity"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift_serverless.types.update_namespace_response.UpdateNamespaceResponse":
         """<p>Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both <code>adminUsername</code> and <code>adminUserPassword</code> to update either field, but you can't update both <code>kmsKeyId</code> and <code>logExports</code> in a single request.</p> <p>Similarly, an S3 Tables log-publishing update (a request where <code>logDestinationType</code> is <code>s3table</code>) cannot be combined with any other namespace configuration change and must be submitted as its own request.</p>
 
@@ -1890,6 +2185,7 @@ class RedshiftServerlessClient:
             s3_table_names: <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
             s3_table_kms_key_id: <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
             s3_table_granularity: <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            identity_configuration: <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -1970,6 +2266,8 @@ class RedshiftServerlessClient:
             input_["s3_table_kms_key_id"] = s3_table_kms_key_id
         if s3_table_granularity is not None:
             input_["s3_table_granularity"] = s3_table_granularity
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -4442,7 +4740,7 @@ class RedshiftServerlessClient:
             namespace_name: <p>The name of the namespace to associate with the workgroup.</p>
             base_capacity: <p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>
             enhanced_vpc_routing: <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.</p>
-            config_parameters: <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+            config_parameters: <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
             security_group_ids: <p>An array of security group IDs to associate with the workgroup.</p>
             subnet_ids: <p>An array of VPC subnet IDs to associate with the workgroup.</p>
             publicly_accessible: <p>A value that specifies whether the workgroup can be accessed from a public network.</p>
@@ -4606,7 +4904,7 @@ class RedshiftServerlessClient:
             workgroup_name: <p>The name of the workgroup to update. You can't update the name of a workgroup once it is created.</p>
             base_capacity: <p>The new base data warehouse capacity in Redshift Processing Units (RPUs).</p>
             enhanced_vpc_routing: <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>
-            config_parameters: <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+            config_parameters: <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
             publicly_accessible: <p>A value that specifies whether the workgroup can be accessible from a public network.</p>
             subnet_ids: <p>An array of VPC subnet IDs to associate with the workgroup.</p>
             security_group_ids: <p>An array of security group IDs to associate with the workgroup.</p>

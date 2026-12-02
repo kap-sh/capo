@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class ListTagsForResourceRequest(TypedDict, closed=True):
     resource_arn: "capo_eventbridgev2.types.taggable_resource_arn.TaggableResourceArn"
+    """<p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

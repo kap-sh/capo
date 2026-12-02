@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_agent_registry_control.types.authorization_data
     import capo_agent_registry_control.types.creator_account_id
     import capo_agent_registry_control.types.custom_metadata_document
     import capo_agent_registry_control.types.custom_metadata_schema_compliance_status
@@ -12,6 +13,9 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.description
     import capo_agent_registry_control.types.descriptors
     import capo_agent_registry_control.types.provenance_list
+    import capo_agent_registry_control.types.quarantine_action_reason
+    import capo_agent_registry_control.types.quarantine_actor_account_id
+    import capo_agent_registry_control.types.quarantine_status
     import capo_agent_registry_control.types.record_type
     import capo_agent_registry_control.types.registry_arn
     import capo_agent_registry_control.types.registry_record_arn
@@ -54,7 +58,7 @@ class UpdateRegistryRecordResponse(TypedDict, closed=True):
     status: (
         "capo_agent_registry_control.types.registry_record_status.RegistryRecordStatus"
     )
-    """<p>The lifecycle status of the registry record.</p>"""
+    """<p>The lifecycle status of the registry record. <code>UPDATE_PENDING_AUTH</code> means that the update waits for a GitHub user to authorize access before the record synchronizes from its GitHub source. For the authorization link, see <code>authorizationData</code>.</p>"""
     created_at: "capo_agent_registry_control.types.date_timestamp.DateTimestamp"
     """<p>The timestamp when the registry record was created.</p>"""
     updated_at: "capo_agent_registry_control.types.date_timestamp.DateTimestamp"
@@ -79,6 +83,26 @@ class UpdateRegistryRecordResponse(TypedDict, closed=True):
         "capo_agent_registry_control.types.custom_metadata_schema_compliance_status.CustomMetadataSchemaComplianceStatus"
     ]
     """<p>Indicates whether this record's custom metadata conforms to the registry's current schema. This status is computed at read time against the latest schema.</p>"""
+    quarantine_status: NotRequired[
+        "capo_agent_registry_control.types.quarantine_status.QuarantineStatus"
+    ]
+    """<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>"""
+    quarantined_by: NotRequired[
+        "capo_agent_registry_control.types.quarantine_actor_account_id.QuarantineActorAccountId"
+    ]
+    """<p>The Amazon Web Services account ID that quarantined the workload.</p>"""
+    quarantined_at: NotRequired[
+        "capo_agent_registry_control.types.date_timestamp.DateTimestamp"
+    ]
+    """<p>The timestamp when the workload was quarantined.</p>"""
+    quarantine_reason: NotRequired[
+        "capo_agent_registry_control.types.quarantine_action_reason.QuarantineActionReason"
+    ]
+    """<p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>"""
+    authorization_data: NotRequired[
+        "capo_agent_registry_control.types.authorization_data.AuthorizationData"
+    ]
+    """<p>The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is <code>UPDATE_PENDING_AUTH</code>. If the status is <code>UPDATE_PENDING_AUTH</code> but this member is absent, call <code>UpdateRegistryRecord</code> again with <code>triggerSynchronization</code> to get a new authorization link.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -146,6 +170,34 @@ def serialize_json(value: UpdateRegistryRecordResponse) -> dict:
         out["customMetadataSchemaComplianceStatus"] = (
             capo_agent_registry_control.types.custom_metadata_schema_compliance_status.serialize_json(
                 value["custom_metadata_schema_compliance_status"]
+            )
+        )
+    if "quarantine_status" in value:
+        import capo_agent_registry_control.types.quarantine_status
+
+        out["quarantineStatus"] = (
+            capo_agent_registry_control.types.quarantine_status.serialize_json(
+                value["quarantine_status"]
+            )
+        )
+    if "quarantined_by" in value:
+        out["quarantinedBy"] = value["quarantined_by"]
+    if "quarantined_at" in value:
+        import capo_agent_registry_control.types.date_timestamp
+
+        out["quarantinedAt"] = (
+            capo_agent_registry_control.types.date_timestamp.serialize_json(
+                value["quarantined_at"]
+            )
+        )
+    if "quarantine_reason" in value:
+        out["quarantineReason"] = value["quarantine_reason"]
+    if "authorization_data" in value:
+        import capo_agent_registry_control.types.authorization_data
+
+        out["authorizationData"] = (
+            capo_agent_registry_control.types.authorization_data.serialize_json(
+                value["authorization_data"]
             )
         )
     return out
@@ -260,6 +312,34 @@ def deserialize_json(data: dict) -> UpdateRegistryRecordResponse:
                 data["customMetadataSchemaComplianceStatus"]
             )
         )
+    if data.get("quarantineStatus") is not None:
+        import capo_agent_registry_control.types.quarantine_status
+
+        out["quarantine_status"] = (
+            capo_agent_registry_control.types.quarantine_status.deserialize_json(
+                data["quarantineStatus"]
+            )
+        )
+    if data.get("quarantinedBy") is not None:
+        out["quarantined_by"] = data["quarantinedBy"]
+    if data.get("quarantinedAt") is not None:
+        import capo_agent_registry_control.types.date_timestamp
+
+        out["quarantined_at"] = (
+            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+                data["quarantinedAt"]
+            )
+        )
+    if data.get("quarantineReason") is not None:
+        out["quarantine_reason"] = data["quarantineReason"]
+    if data.get("authorizationData") is not None:
+        import capo_agent_registry_control.types.authorization_data
+
+        out["authorization_data"] = (
+            capo_agent_registry_control.types.authorization_data.deserialize_json(
+                data["authorizationData"]
+            )
+        )
     return out
 
 
@@ -277,4 +357,14 @@ def redact_sensitive(value: UpdateRegistryRecordResponse) -> dict[str, Any]:
         )
     if "custom_metadata" in value:
         out["custom_metadata"] = "*** Sensitive Data Redacted ***"
+    if "quarantine_reason" in value:
+        out["quarantine_reason"] = "*** Sensitive Data Redacted ***"
+    if "authorization_data" in value:
+        import capo_agent_registry_control.types.authorization_data
+
+        out["authorization_data"] = (
+            capo_agent_registry_control.types.authorization_data.redact_sensitive(
+                value["authorization_data"]
+            )
+        )
     return out

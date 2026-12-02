@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_rtbfabric.types.client_routing_policy
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.responder_gateway_status
+    import capo_rtbfabric.types.update_id
 
 
 class UpdateResponderGatewayResponse(TypedDict, closed=True):
@@ -19,6 +20,8 @@ class UpdateResponderGatewayResponse(TypedDict, closed=True):
         "capo_rtbfabric.types.client_routing_policy.ClientRoutingPolicy"
     ]
     """<p>The client routing policy of the gateway. If the operation changed this policy, the gateway uses the new policy after its status returns to <code>ACTIVE</code>. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>"""
+    update_id: NotRequired["capo_rtbfabric.types.update_id.UpdateId"]
+    """<p>The ID of the update this call started.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -38,6 +41,8 @@ def serialize_json(value: UpdateResponderGatewayResponse) -> dict:
                 value["client_routing_policy"]
             )
         )
+    if "update_id" in value:
+        out["updateId"] = value["update_id"]
     return out
 
 
@@ -67,4 +72,6 @@ def deserialize_json(data: dict) -> UpdateResponderGatewayResponse:
                 data["clientRoutingPolicy"]
             )
         )
+    if data.get("updateId") is not None:
+        out["update_id"] = data["updateId"]
     return out

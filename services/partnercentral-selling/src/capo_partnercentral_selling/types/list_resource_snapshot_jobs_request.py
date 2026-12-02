@@ -16,19 +16,19 @@ class ListResourceSnapshotJobsRequest(TypedDict, closed=True):
     catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier"
     """<p> Specifies the catalog related to the request. </p>"""
     max_results: NotRequired["capo_partnercentral_selling.types.page_size.PageSize"]
-    """<p> The maximum number of results to return in a single call. If omitted, defaults to 50. </p>"""
+    """<p>The maximum number of results to return in a single call. If omitted, defaults to 50.</p>"""
     next_token: NotRequired["str"]
-    """<p> The token for the next set of results. </p>"""
+    """<p>The token for the next set of results.</p>"""
     engagement_identifier: NotRequired[
         "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier"
     ]
-    """<p> The identifier of the engagement to filter the response. </p>"""
+    """<p>The identifier of the engagement to filter the response.</p>"""
     status: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_job_status.ResourceSnapshotJobStatus"
     ]
     """<p> The status of the jobs to filter the response. </p>"""
     sort: NotRequired["capo_partnercentral_selling.types.sort_object.SortObject"]
-    """<p> Configures the sorting of the response. If omitted, results are sorted by <code>CreatedDate</code> in descending order. </p>"""
+    """<p>Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

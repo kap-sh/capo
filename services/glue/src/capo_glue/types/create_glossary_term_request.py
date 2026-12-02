@@ -6,9 +6,9 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_glue.types.glossary_id
-    import capo_glue.types.glossary_long_description
-    import capo_glue.types.glossary_short_description
+    import capo_glue.types.glossary_term_long_description
     import capo_glue.types.glossary_term_name
+    import capo_glue.types.glossary_term_short_description
     import capo_glue.types.hash_string
 
 
@@ -18,11 +18,11 @@ class CreateGlossaryTermRequest(TypedDict, closed=True):
     name: "capo_glue.types.glossary_term_name.GlossaryTermName"
     """<p>The name of the glossary term.</p>"""
     short_description: NotRequired[
-        "capo_glue.types.glossary_short_description.GlossaryShortDescription"
+        "capo_glue.types.glossary_term_short_description.GlossaryTermShortDescription"
     ]
     """<p>A short description of the glossary term.</p>"""
     long_description: NotRequired[
-        "capo_glue.types.glossary_long_description.GlossaryLongDescription"
+        "capo_glue.types.glossary_term_long_description.GlossaryTermLongDescription"
     ]
     """<p>A long description of the glossary term.</p>"""
     client_token: NotRequired["capo_glue.types.hash_string.HashString"]

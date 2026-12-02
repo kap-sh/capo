@@ -16,8 +16,8 @@ class QueryExecutionContext(TypedDict, closed=True):
     """<p>The name of the data catalog used in the query execution.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryExecutionContext) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryExecutionContext) -> dict:
     out: dict = {}
     if "database" in value:
         out["Database"] = value["database"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: QueryExecutionContext) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryExecutionContext:
+def deserialize_json(data: dict) -> QueryExecutionContext:
     out: QueryExecutionContext = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         out["database"] = data["Database"]

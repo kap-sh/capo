@@ -51,6 +51,7 @@
 - [AttributeValue](attribute_value.md)
 - [AwsQueryErrorMessage](aws_query_error_message.md)
 - [BatchFailures](batch_failures.md)
+- [Boolean](boolean.md)
 - [ComparisonOperator](comparison_operator.md)
 - [CompositeAlarm](composite_alarm.md)
 - [CompositeAlarms](composite_alarms.md)

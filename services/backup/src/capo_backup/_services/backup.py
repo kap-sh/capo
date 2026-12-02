@@ -75,6 +75,8 @@ if TYPE_CHECKING:
     import capo_backup.types.create_framework_output
     import capo_backup.types.create_legal_hold_input
     import capo_backup.types.create_legal_hold_output
+    import capo_backup.types.create_local_backup_vault_input
+    import capo_backup.types.create_local_backup_vault_output
     import capo_backup.types.create_logically_air_gapped_backup_vault_input
     import capo_backup.types.create_logically_air_gapped_backup_vault_output
     import capo_backup.types.create_report_plan_input
@@ -269,10 +271,12 @@ if TYPE_CHECKING:
     import capo_backup.types.report_plan_description
     import capo_backup.types.report_plan_name
     import capo_backup.types.report_setting
+    import capo_backup.types.reports_in_s3_configuration
     import capo_backup.types.requester_comment
     import capo_backup.types.resource_arn
     import capo_backup.types.resource_type
     import capo_backup.types.resource_type_management_preference
+    import capo_backup.types.resource_type_opt_in_incremental
     import capo_backup.types.resource_type_opt_in_preference
     import capo_backup.types.restore_access_backup_vault_list_member
     import capo_backup.types.restore_job_id
@@ -998,6 +1002,81 @@ class BackupClient:
         response.response.close()
         return response.output
 
+    def create_local_backup_vault(
+        self,
+        appliance_arn: "capo_backup.types.string.string",
+        backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
+        encryption_key_arn: "capo_backup.types.arn.ARN",
+        *,
+        config_overrides: Optional[BackupClientConfig] = None,
+        backup_vault_tags: Optional["capo_backup.types.tags.Tags"] = None,
+        creator_request_id: Optional["capo_backup.types.string.string"] = None,
+    ) -> "capo_backup.types.create_local_backup_vault_output.CreateLocalBackupVaultOutput":
+        """<p>Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance.</p> <p>Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault.</p> <p>Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you can't change the key after you create the vault.</p> <note> <p>Do not include sensitive data, such as passport numbers, in the name of a backup vault.</p> </note>
+
+        Args:
+            appliance_arn: <p>The Amazon Resource Name (ARN) of the backup appliance to associate with the local backup vault. The appliance must be activated and exist in the same account and Region. You cannot create a local backup vault for an appliance that is pending activation or being deleted.</p>
+            backup_vault_name: <p>The name of the local backup vault. The local backup vault represents, in the Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud. Backup vault names are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens.</p>
+            backup_vault_tags: <p>The tags to assign to the local backup vault.</p>
+            encryption_key_arn: <p>The ARN of the customer managed KMS key that is used to encrypt backups in the local backup vault; for example, <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p> <p>A local backup vault can't use an Amazon Web Services owned key. You can't change the key after the vault is created.</p>
+            creator_request_id: <p>A unique string that identifies the request and allows failed requests to be retried without the risk of running the operation twice. This parameter is optional.</p> <p>If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.</p>
+
+        Raises:
+            capo_backup.errors.already_exists_exception.AlreadyExistsException: <p>The required resource already exists.</p>
+            capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>Indicates that something is wrong with a parameter's value. For example, the value is out of range.</p>
+            capo_backup.errors.limit_exceeded_exception.LimitExceededException: <p>A limit in the request has been exceeded; for example, a maximum number of items allowed in a request.</p>
+            capo_backup.errors.missing_parameter_value_exception.MissingParameterValueException: <p>Indicates that a required parameter is missing.</p>
+            capo_backup.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource that is required for the action doesn't exist.</p>
+            capo_backup.errors.service_unavailable_exception.ServiceUnavailableException: <p>The request failed due to a temporary failure of the server.</p>
+            capo_backup.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_backup.types.create_local_backup_vault_input.CreateLocalBackupVaultInput]",
+        ) -> OperationResponse[
+            "capo_backup.types.create_local_backup_vault_output.CreateLocalBackupVaultOutput"
+        ]:
+            import capo_backup._operations.cryo_controller_user_manager.create_local_backup_vault
+
+            output, http_response = (
+                capo_backup._operations.cryo_controller_user_manager.create_local_backup_vault.create_local_backup_vault(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_backup.types.create_local_backup_vault_input.CreateLocalBackupVaultInput",
+        ) -> dict[str, Any]:
+            import capo_backup.types.create_local_backup_vault_input
+
+            return capo_backup.types.create_local_backup_vault_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateLocalBackupVault", redact_input=_redact_input),
+        )
+        input_: capo_backup.types.create_local_backup_vault_input.CreateLocalBackupVaultInput = {
+            "appliance_arn": appliance_arn,
+            "backup_vault_name": backup_vault_name,
+            "encryption_key_arn": encryption_key_arn,
+        }
+        if backup_vault_tags is not None:
+            input_["backup_vault_tags"] = backup_vault_tags
+        if creator_request_id is None:
+            creator_request_id = str(uuid.uuid4())
+        input_["creator_request_id"] = creator_request_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_logically_air_gapped_backup_vault(
         self,
         backup_vault_name: "capo_backup.types.backup_vault_name.BackupVaultName",
@@ -1602,6 +1681,7 @@ class BackupClient:
             backup_vault_name: <p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>
 
         Raises:
+            capo_backup.errors.conflict_exception.ConflictException: <p>Backup can't perform the action that you requested until it finishes performing a previous action. Try again later.</p>
             capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>Indicates that something is wrong with a parameter's value. For example, the value is out of range.</p>
             capo_backup.errors.invalid_request_exception.InvalidRequestException: <p>Indicates that something is wrong with the input to the request. For example, a parameter is of the wrong type.</p>
             capo_backup.errors.missing_parameter_value_exception.MissingParameterValueException: <p>Indicates that a required parameter is missing.</p>
@@ -6938,6 +7018,9 @@ class BackupClient:
         backup_vault_events: "capo_backup.types.backup_vault_events.BackupVaultEvents",
         *,
         config_overrides: Optional[BackupClientConfig] = None,
+        reports_in_s3: Optional[
+            "capo_backup.types.reports_in_s3_configuration.ReportsInS3Configuration"
+        ] = None,
     ) -> None:
         """<p>Turns on notifications on a backup vault for the specified topic and events.</p>
 
@@ -6945,6 +7028,7 @@ class BackupClient:
             backup_vault_name: <p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>
             sns_topic_arn: <p>The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events; for example, <code>arn:aws:sns:us-west-2:111122223333:MyVaultTopic</code>.</p>
             backup_vault_events: <p>An array of events that indicate the status of jobs to back up resources to the backup vault. For the list of supported events, common use cases, and code samples, see <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html">Notification options with Backup</a>.</p>
+            reports_in_s3: <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p> <p>This parameter is supported only for local backup vaults.</p>
 
         Raises:
             capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>Indicates that something is wrong with a parameter's value. For example, the value is out of range.</p>
@@ -6974,6 +7058,8 @@ class BackupClient:
             "sns_topic_arn": sns_topic_arn,
             "backup_vault_events": backup_vault_events,
         }
+        if reports_in_s3 is not None:
+            input_["reports_in_s3"] = reports_in_s3
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -7952,12 +8038,16 @@ class BackupClient:
         resource_type_management_preference: Optional[
             "capo_backup.types.resource_type_management_preference.ResourceTypeManagementPreference"
         ] = None,
+        resource_type_opt_in_incremental: Optional[
+            "capo_backup.types.resource_type_opt_in_incremental.ResourceTypeOptInIncremental"
+        ] = None,
     ) -> None:
         """<p>Updates the current service opt-in settings for the Region.</p> <p>Use the <code>DescribeRegionSettings</code> API to determine the resource types that are supported.</p>
 
         Args:
             resource_type_opt_in_preference: <p>Updates the list of services along with the opt-in preferences for the Region.</p> <p>If resource assignments are only based on tags, then service opt-in settings are applied. If a resource type is explicitly assigned to a backup plan, such as Amazon S3, Amazon EC2, or Amazon RDS, it will be included in the backup even if the opt-in is not enabled for that particular service. If both a resource type and tags are specified in a resource assignment, the resource type specified in the backup plan takes priority over the tag condition. Service opt-in settings are disregarded in this situation.</p>
             resource_type_management_preference: <p>Enables or disables full Backup management of backups for a resource type. To enable full Backup management for DynamoDB along with <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html"> Backup's advanced DynamoDB backup features</a>, follow the procedure to <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli"> enable advanced DynamoDB backup programmatically</a>.</p>
+            resource_type_opt_in_incremental: <p>Specifies whether you opt in to incremental backups for each resource type in the Region. Opt in when you want to reduce backup storage and backup time for large resources that change infrequently. Incremental backup opt-in is currently available for Amazon DynamoDB.</p> <p>To view your current incremental backup settings, use the <code>DescribeRegionSettings</code> API. For the resource types that each Backup feature supports, see the <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource">Feature availability by resource</a> table.</p>
 
         Raises:
             capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>Indicates that something is wrong with a parameter's value. For example, the value is out of range.</p>
@@ -7987,6 +8077,10 @@ class BackupClient:
         if resource_type_management_preference is not None:
             input_["resource_type_management_preference"] = (
                 resource_type_management_preference
+            )
+        if resource_type_opt_in_incremental is not None:
+            input_["resource_type_opt_in_incremental"] = (
+                resource_type_opt_in_incremental
             )
 
         response = execute_pipeline(

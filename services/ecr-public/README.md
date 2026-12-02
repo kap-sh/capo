@@ -18,9 +18,9 @@ from capo_ecr_public import AsyncECRPUBLICClient
 
 async def main():
     async with AsyncECRPUBLICClient() as ecrpublic:
-        # Example: call the batch_check_layer_availability operation
-        response = await ecrpublic.batch_check_layer_availability()
-        print(response["layers"])
+        # Example: call the associate_repositories operation
+        response = await ecrpublic.associate_repositories()
+        print(response["registry_id"])
 ```
 
 ## Pagination
@@ -33,8 +33,8 @@ from capo_ecr_public import AsyncECRPUBLICClient
 
 async def main():
     async with AsyncECRPUBLICClient() as ecrpublic:
-        # Example: paginate over describe_images
-        async for item in ecrpublic.iter_describe_images():
+        # Example: paginate over describe_entitled_images
+        async for item in ecrpublic.iter_describe_entitled_images():
             print(item)
 ```
 
@@ -44,14 +44,14 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_ecr_public import AsyncECRPUBLICClient
-from capo_ecr_public.error import InvalidParameterException
+from capo_ecr_public.error import AssociationAlreadyExistsException
 
 
 async def main():
     async with AsyncECRPUBLICClient() as ecrpublic:
         try:
-            await ecrpublic.batch_check_layer_availability()
-        except InvalidParameterException as e:
+            await ecrpublic.associate_repositories()
+        except AssociationAlreadyExistsException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
 ```
@@ -71,11 +71,11 @@ from capo_ecr_public import AsyncECRPUBLICClient
 async def main():
     async with AsyncECRPUBLICClient() as ecrpublic:
         # Default: 3 attempts for every operation
-        response = await ecrpublic.batch_check_layer_availability()
+        response = await ecrpublic.associate_repositories()
 
         # Override per operation
-        response = await ecrpublic.batch_check_layer_availability(config_overrides={"retry_max_attempts": 5})
+        response = await ecrpublic.associate_repositories(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await ecrpublic.batch_check_layer_availability(config_overrides={"retry_max_attempts": 1})
+        response = await ecrpublic.associate_repositories(config_overrides={"retry_max_attempts": 1})
 ```

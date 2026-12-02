@@ -33,8 +33,8 @@ class EngineConfiguration(TypedDict, closed=True):
     """<p>The configuration classifications that can be specified for the engine.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: EngineConfiguration) -> dict:
     out: dict = {}
     if "coordinator_dpu_size" in value:
         out["CoordinatorDpuSize"] = value["coordinator_dpu_size"]
@@ -44,31 +44,25 @@ def serialize_aws_json_1_1(value: EngineConfiguration) -> dict:
     if "additional_configs" in value:
         import capo_athena.types.parameters_map
 
-        out["AdditionalConfigs"] = (
-            capo_athena.types.parameters_map.serialize_aws_json_1_1(
-                value["additional_configs"]
-            )
+        out["AdditionalConfigs"] = capo_athena.types.parameters_map.serialize_json(
+            value["additional_configs"]
         )
     if "spark_properties" in value:
         import capo_athena.types.parameters_map
 
-        out["SparkProperties"] = (
-            capo_athena.types.parameters_map.serialize_aws_json_1_1(
-                value["spark_properties"]
-            )
+        out["SparkProperties"] = capo_athena.types.parameters_map.serialize_json(
+            value["spark_properties"]
         )
     if "classifications" in value:
         import capo_athena.types.classification_list
 
-        out["Classifications"] = (
-            capo_athena.types.classification_list.serialize_aws_json_1_1(
-                value["classifications"]
-            )
+        out["Classifications"] = capo_athena.types.classification_list.serialize_json(
+            value["classifications"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EngineConfiguration:
+def deserialize_json(data: dict) -> EngineConfiguration:
     out: EngineConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CoordinatorDpuSize") is not None:
         out["coordinator_dpu_size"] = data["CoordinatorDpuSize"]
@@ -81,25 +75,19 @@ def deserialize_aws_json_1_1(data: dict) -> EngineConfiguration:
     if data.get("AdditionalConfigs") is not None:
         import capo_athena.types.parameters_map
 
-        out["additional_configs"] = (
-            capo_athena.types.parameters_map.deserialize_aws_json_1_1(
-                data["AdditionalConfigs"]
-            )
+        out["additional_configs"] = capo_athena.types.parameters_map.deserialize_json(
+            data["AdditionalConfigs"]
         )
     if data.get("SparkProperties") is not None:
         import capo_athena.types.parameters_map
 
-        out["spark_properties"] = (
-            capo_athena.types.parameters_map.deserialize_aws_json_1_1(
-                data["SparkProperties"]
-            )
+        out["spark_properties"] = capo_athena.types.parameters_map.deserialize_json(
+            data["SparkProperties"]
         )
     if data.get("Classifications") is not None:
         import capo_athena.types.classification_list
 
-        out["classifications"] = (
-            capo_athena.types.classification_list.deserialize_aws_json_1_1(
-                data["Classifications"]
-            )
+        out["classifications"] = capo_athena.types.classification_list.deserialize_json(
+            data["Classifications"]
         )
     return out

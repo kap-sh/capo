@@ -1,5 +1,7 @@
 # Errors
 
+- [AccessDeniedException](AccessDeniedException.md)
+- [ConflictException](ConflictException.md)
 - [DeserializationError](DeserializationError.md)
 - [EMRError](EMRError.md)
 - [InternalServerError](InternalServerError.md)
@@ -7,6 +9,8 @@
 - [InvalidRequestException](InvalidRequestException.md)
 - [SerializationError](SerializationError.md)
 - [ServiceError](ServiceError.md)
+- [ThrottlingException](ThrottlingException.md)
 - [UnknownServiceError](UnknownServiceError.md)
+- [ValidationException](ValidationException.md)
 - [WaiterFailedError](WaiterFailedError.md)
 - [WaiterTimeoutError](WaiterTimeoutError.md)

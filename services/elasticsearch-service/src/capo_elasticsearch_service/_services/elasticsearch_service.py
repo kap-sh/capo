@@ -53,6 +53,7 @@ if TYPE_CHECKING:
     import capo_elasticsearch_service.types.cancel_domain_config_change_response
     import capo_elasticsearch_service.types.cancel_elasticsearch_service_software_update_request
     import capo_elasticsearch_service.types.cancel_elasticsearch_service_software_update_response
+    import capo_elasticsearch_service.types.catalog_options
     import capo_elasticsearch_service.types.client_token
     import capo_elasticsearch_service.types.cognito_options
     import capo_elasticsearch_service.types.commit_message
@@ -649,6 +650,9 @@ class ElasticsearchServiceClient:
         log_publishing_options: Optional[
             "capo_elasticsearch_service.types.log_publishing_options.LogPublishingOptions"
         ] = None,
+        catalog_options: Optional[
+            "capo_elasticsearch_service.types.catalog_options.CatalogOptions"
+        ] = None,
         domain_endpoint_options: Optional[
             "capo_elasticsearch_service.types.domain_endpoint_options.DomainEndpointOptions"
         ] = None,
@@ -687,6 +691,7 @@ class ElasticsearchServiceClient:
             node_to_node_encryption_options: <p>Specifies the NodeToNodeEncryptionOptions.</p>
             advanced_options: <p> Option to allow references to indices in an HTTP request body. Must be <code>false</code> when configuring access to individual sub-resources. By default, the value is <code>true</code>. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomain-configure-advanced-options" target="_blank">Configuration Advanced Options</a> for more information.</p>
             log_publishing_options: <p>Map of <code>LogType</code> and <code>LogPublishingOption</code>, each containing options to publish a given type of Elasticsearch log.</p>
+            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
             domain_endpoint_options: <p>Options to specify configuration that will be applied to the domain endpoint.</p>
             advanced_security_options: <p>Specifies advanced security options.</p>
             auto_tune_options: <p>Specifies Auto-Tune options.</p>
@@ -759,6 +764,8 @@ class ElasticsearchServiceClient:
             input_["advanced_options"] = advanced_options
         if log_publishing_options is not None:
             input_["log_publishing_options"] = log_publishing_options
+        if catalog_options is not None:
+            input_["catalog_options"] = catalog_options
         if domain_endpoint_options is not None:
             input_["domain_endpoint_options"] = domain_endpoint_options
         if advanced_security_options is not None:
@@ -3342,6 +3349,9 @@ class ElasticsearchServiceClient:
         log_publishing_options: Optional[
             "capo_elasticsearch_service.types.log_publishing_options.LogPublishingOptions"
         ] = None,
+        catalog_options: Optional[
+            "capo_elasticsearch_service.types.catalog_options.CatalogOptions"
+        ] = None,
         domain_endpoint_options: Optional[
             "capo_elasticsearch_service.types.domain_endpoint_options.DomainEndpointOptions"
         ] = None,
@@ -3383,6 +3393,7 @@ class ElasticsearchServiceClient:
             advanced_options: <p>Modifies the advanced option to allow references to indices in an HTTP request body. Must be <code>false</code> when configuring access to individual sub-resources. By default, the value is <code>true</code>. See <a href="http://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-createupdatedomains.html#es-createdomain-configure-advanced-options" target="_blank">Configuration Advanced Options</a> for more information.</p>
             access_policies: <p>IAM access policy as a JSON-formatted string.</p>
             log_publishing_options: <p>Map of <code>LogType</code> and <code>LogPublishingOption</code>, each containing options to publish a given type of Elasticsearch log.</p>
+            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
             domain_endpoint_options: <p>Options to specify configuration that will be applied to the domain endpoint.</p>
             advanced_security_options: <p>Specifies advanced security options.</p>
             node_to_node_encryption_options: <p>Specifies the NodeToNodeEncryptionOptions.</p>
@@ -3452,6 +3463,8 @@ class ElasticsearchServiceClient:
             input_["access_policies"] = access_policies
         if log_publishing_options is not None:
             input_["log_publishing_options"] = log_publishing_options
+        if catalog_options is not None:
+            input_["catalog_options"] = catalog_options
         if domain_endpoint_options is not None:
             input_["domain_endpoint_options"] = domain_endpoint_options
         if advanced_security_options is not None:

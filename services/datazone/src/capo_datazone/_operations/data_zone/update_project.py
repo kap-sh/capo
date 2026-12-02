@@ -24,6 +24,7 @@ import capo_datazone.types.environment_configuration_user_parameters_list
 import capo_datazone.types.environment_deployment_details
 import capo_datazone.types.failure_reasons
 import capo_datazone.types.glossary_terms
+import capo_datazone.types.project_profile_action
 import capo_datazone.types.project_status
 import capo_datazone.types.resource_tags
 import capo_datazone.types.tags

@@ -1,0 +1,8 @@
+---
+title: CreateSupplyChainPolicyRequest
+---
+
+::: capo_continuum.types.create_supply_chain_policy_request.CreateSupplyChainPolicyRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

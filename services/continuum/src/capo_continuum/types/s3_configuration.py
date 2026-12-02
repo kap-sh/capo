@@ -14,11 +14,11 @@ class S3Configuration(TypedDict, closed=True):
     bucket: "capo_continuum.types.integration_s3_bucket_name.IntegrationS3BucketName"
     """Customer-managed source bucket name."""
     role_arn: "capo_continuum.types.integration_s3_role_arn.IntegrationS3RoleArn"
-    """Role Continuum will assume to read from the source bucket."""
+    """IAM role Continuum assumes to read from the source bucket."""
     external_id: (
         "capo_continuum.types.integration_s3_external_id.IntegrationS3ExternalId"
     )
-    """Caller-provided external ID required by the role trust policy."""
+    """Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations."""
 
 
 # --- restJson1 ser/de ---

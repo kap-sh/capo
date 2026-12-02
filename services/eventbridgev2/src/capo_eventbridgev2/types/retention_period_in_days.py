@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Number of days events are retained on the event bus."""
+"""<p>Number of days events are retained on the event bus.</p>"""
 RetentionPeriodInDays: TypeAlias = int

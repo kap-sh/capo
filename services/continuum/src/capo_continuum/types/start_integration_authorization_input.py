@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class StartIntegrationAuthorizationInput(TypedDict, closed=True):
     provider_type: "capo_continuum.types.integration_authorization_provider_type.IntegrationAuthorizationProviderType"
-    """The provider to authorize. Only GITHUB is supported."""
+    """Provider to authorize."""
     name: NotRequired["capo_continuum.types.integration_name.IntegrationName"]
-    """The name the integration will be created with. When specified, the request fails with ConflictException if an integration with this name already exists in the account, before the caller leaves for the provider. The name is only checked: it is not reserved, stored, or authorized. CreateIntegration requires its own name, checks it again, and may use a different one."""
+    """Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account."""
 
 
 # --- restJson1 ser/de ---

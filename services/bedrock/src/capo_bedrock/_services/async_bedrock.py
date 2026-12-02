@@ -42,6 +42,9 @@ from capo_bedrock._resources.amazon_bedrock_control_plane_service.custom_model_r
 from capo_bedrock._resources.amazon_bedrock_control_plane_service.data_retention_resource import (
     AsyncDataRetentionResource,
 )
+from capo_bedrock._resources.amazon_bedrock_control_plane_service.data_retention_storage_resource import (
+    AsyncDataRetentionStorageResource,
+)
 from capo_bedrock._resources.amazon_bedrock_control_plane_service.enforced_guardrail_configuration_resource import (
     AsyncEnforcedGuardrailConfigurationResource,
 )
@@ -69,6 +72,9 @@ from capo_bedrock._resources.amazon_bedrock_control_plane_service.model_invocati
 from capo_bedrock._resources.amazon_bedrock_control_plane_service.model_resource import (
     AsyncModelResource,
 )
+from capo_bedrock._resources.amazon_bedrock_control_plane_service.project_resource import (
+    AsyncProjectResource,
+)
 from capo_bedrock._resources.amazon_bedrock_control_plane_service.prompt_router_resource import (
     AsyncPromptRouterResource,
 )
@@ -86,6 +92,9 @@ from capo_bedrock._resources.amazon_bedrock_control_plane_service.tagging_resour
 )
 from capo_bedrock._resources.amazon_bedrock_control_plane_service.training_resource import (
     AsyncTrainingResource,
+)
+from capo_bedrock._resources.amazon_bedrock_control_plane_service.trusted_access_program_resource import (
+    AsyncTrustedAccessProgramResource,
 )
 from capo_bedrock._services._aws_config import aaws_config
 from capo_bedrock._services._pipeline import (
@@ -117,6 +126,8 @@ if TYPE_CHECKING:
     import capo_bedrock.types.advanced_prompt_optimization_job_summary
     import capo_bedrock.types.advanced_prompt_optimization_output_config
     import capo_bedrock.types.application_type
+    import capo_bedrock.types.archive_project_request
+    import capo_bedrock.types.archive_project_response
     import capo_bedrock.types.arn
     import capo_bedrock.types.automated_reasoning_check_result
     import capo_bedrock.types.automated_reasoning_check_translation_confidence
@@ -180,6 +191,8 @@ if TYPE_CHECKING:
     import capo_bedrock.types.create_model_import_job_response
     import capo_bedrock.types.create_model_invocation_job_request
     import capo_bedrock.types.create_model_invocation_job_response
+    import capo_bedrock.types.create_project_request
+    import capo_bedrock.types.create_project_response
     import capo_bedrock.types.create_prompt_router_request
     import capo_bedrock.types.create_prompt_router_response
     import capo_bedrock.types.create_provisioned_model_throughput_request
@@ -195,6 +208,11 @@ if TYPE_CHECKING:
     import capo_bedrock.types.customization_config
     import capo_bedrock.types.customization_type
     import capo_bedrock.types.data_retention_mode
+    import capo_bedrock.types.data_retention_storage_configuration
+    import capo_bedrock.types.data_retention_storage_destination
+    import capo_bedrock.types.data_retention_storage_model_provider
+    import capo_bedrock.types.delete_account_data_retention_storage_request
+    import capo_bedrock.types.delete_account_data_retention_storage_response
     import capo_bedrock.types.delete_automated_reasoning_policy_build_workflow_request
     import capo_bedrock.types.delete_automated_reasoning_policy_build_workflow_response
     import capo_bedrock.types.delete_automated_reasoning_policy_request
@@ -219,6 +237,10 @@ if TYPE_CHECKING:
     import capo_bedrock.types.delete_marketplace_model_endpoint_response
     import capo_bedrock.types.delete_model_invocation_logging_configuration_request
     import capo_bedrock.types.delete_model_invocation_logging_configuration_response
+    import capo_bedrock.types.delete_organization_data_retention_storage_request
+    import capo_bedrock.types.delete_organization_data_retention_storage_response
+    import capo_bedrock.types.delete_project_data_retention_storage_request
+    import capo_bedrock.types.delete_project_data_retention_storage_response
     import capo_bedrock.types.delete_prompt_router_request
     import capo_bedrock.types.delete_prompt_router_response
     import capo_bedrock.types.delete_provisioned_model_throughput_request
@@ -244,6 +266,8 @@ if TYPE_CHECKING:
     import capo_bedrock.types.foundation_model_arn
     import capo_bedrock.types.get_account_data_retention_request
     import capo_bedrock.types.get_account_data_retention_response
+    import capo_bedrock.types.get_account_data_retention_storage_request
+    import capo_bedrock.types.get_account_data_retention_storage_response
     import capo_bedrock.types.get_advanced_prompt_optimization_job_request
     import capo_bedrock.types.get_advanced_prompt_optimization_job_response
     import capo_bedrock.types.get_automated_reasoning_policy_annotations_request
@@ -289,12 +313,26 @@ if TYPE_CHECKING:
     import capo_bedrock.types.get_model_invocation_job_response
     import capo_bedrock.types.get_model_invocation_logging_configuration_request
     import capo_bedrock.types.get_model_invocation_logging_configuration_response
+    import capo_bedrock.types.get_organization_data_retention_storage_request
+    import capo_bedrock.types.get_organization_data_retention_storage_response
+    import capo_bedrock.types.get_project_data_retention_storage_request
+    import capo_bedrock.types.get_project_data_retention_storage_response
+    import capo_bedrock.types.get_project_request
+    import capo_bedrock.types.get_project_response
     import capo_bedrock.types.get_prompt_router_request
     import capo_bedrock.types.get_prompt_router_response
     import capo_bedrock.types.get_provisioned_model_throughput_request
     import capo_bedrock.types.get_provisioned_model_throughput_response
     import capo_bedrock.types.get_resource_policy_request
     import capo_bedrock.types.get_resource_policy_response
+    import capo_bedrock.types.get_trusted_access_program_account_enrollment_request
+    import capo_bedrock.types.get_trusted_access_program_account_enrollment_response
+    import capo_bedrock.types.get_trusted_access_program_organization_enrollment_request
+    import capo_bedrock.types.get_trusted_access_program_organization_enrollment_response
+    import capo_bedrock.types.get_trusted_access_program_project_enrollment_request
+    import capo_bedrock.types.get_trusted_access_program_project_enrollment_response
+    import capo_bedrock.types.get_trusted_access_program_request
+    import capo_bedrock.types.get_trusted_access_program_response
     import capo_bedrock.types.get_use_case_for_model_access_request
     import capo_bedrock.types.get_use_case_for_model_access_response
     import capo_bedrock.types.guardrail_automated_reasoning_policy_config
@@ -363,12 +401,16 @@ if TYPE_CHECKING:
     import capo_bedrock.types.list_model_import_jobs_response
     import capo_bedrock.types.list_model_invocation_jobs_request
     import capo_bedrock.types.list_model_invocation_jobs_response
+    import capo_bedrock.types.list_projects_request
+    import capo_bedrock.types.list_projects_response
     import capo_bedrock.types.list_prompt_routers_request
     import capo_bedrock.types.list_prompt_routers_response
     import capo_bedrock.types.list_provisioned_model_throughputs_request
     import capo_bedrock.types.list_provisioned_model_throughputs_response
     import capo_bedrock.types.list_tags_for_resource_request
     import capo_bedrock.types.list_tags_for_resource_response
+    import capo_bedrock.types.list_trusted_access_programs_request
+    import capo_bedrock.types.list_trusted_access_programs_response
     import capo_bedrock.types.logging_config
     import capo_bedrock.types.marketplace_model_endpoint_summary
     import capo_bedrock.types.max_results
@@ -405,6 +447,12 @@ if TYPE_CHECKING:
     import capo_bedrock.types.output_data_config
     import capo_bedrock.types.pagination_token
     import capo_bedrock.types.positive_integer
+    import capo_bedrock.types.project_data_retention
+    import capo_bedrock.types.project_identifier
+    import capo_bedrock.types.project_max_results
+    import capo_bedrock.types.project_name
+    import capo_bedrock.types.project_status
+    import capo_bedrock.types.project_summary
     import capo_bedrock.types.prompt_router_arn
     import capo_bedrock.types.prompt_router_description
     import capo_bedrock.types.prompt_router_name
@@ -419,12 +467,24 @@ if TYPE_CHECKING:
     import capo_bedrock.types.provisioned_model_summary
     import capo_bedrock.types.put_account_data_retention_request
     import capo_bedrock.types.put_account_data_retention_response
+    import capo_bedrock.types.put_account_data_retention_storage_request
+    import capo_bedrock.types.put_account_data_retention_storage_response
     import capo_bedrock.types.put_enforced_guardrail_configuration_request
     import capo_bedrock.types.put_enforced_guardrail_configuration_response
     import capo_bedrock.types.put_model_invocation_logging_configuration_request
     import capo_bedrock.types.put_model_invocation_logging_configuration_response
+    import capo_bedrock.types.put_organization_data_retention_storage_request
+    import capo_bedrock.types.put_organization_data_retention_storage_response
+    import capo_bedrock.types.put_project_data_retention_storage_request
+    import capo_bedrock.types.put_project_data_retention_storage_response
     import capo_bedrock.types.put_resource_policy_request
     import capo_bedrock.types.put_resource_policy_response
+    import capo_bedrock.types.put_trusted_access_program_account_enrollment_request
+    import capo_bedrock.types.put_trusted_access_program_account_enrollment_response
+    import capo_bedrock.types.put_trusted_access_program_organization_enrollment_request
+    import capo_bedrock.types.put_trusted_access_program_organization_enrollment_response
+    import capo_bedrock.types.put_trusted_access_program_project_enrollment_request
+    import capo_bedrock.types.put_trusted_access_program_project_enrollment_response
     import capo_bedrock.types.put_use_case_for_model_access_request
     import capo_bedrock.types.put_use_case_for_model_access_response
     import capo_bedrock.types.register_marketplace_model_endpoint_request
@@ -441,6 +501,12 @@ if TYPE_CHECKING:
     import capo_bedrock.types.start_automated_reasoning_policy_build_workflow_response
     import capo_bedrock.types.start_automated_reasoning_policy_test_workflow_request
     import capo_bedrock.types.start_automated_reasoning_policy_test_workflow_response
+    import capo_bedrock.types.start_trusted_access_program_account_application_request
+    import capo_bedrock.types.start_trusted_access_program_account_application_response
+    import capo_bedrock.types.start_trusted_access_program_organization_application_request
+    import capo_bedrock.types.start_trusted_access_program_organization_application_response
+    import capo_bedrock.types.start_trusted_access_program_project_application_request
+    import capo_bedrock.types.start_trusted_access_program_project_application_response
     import capo_bedrock.types.stop_advanced_prompt_optimization_job_request
     import capo_bedrock.types.stop_advanced_prompt_optimization_job_response
     import capo_bedrock.types.stop_evaluation_job_request
@@ -456,6 +522,9 @@ if TYPE_CHECKING:
     import capo_bedrock.types.taggable_resources_arn
     import capo_bedrock.types.timestamp
     import capo_bedrock.types.training_data_config
+    import capo_bedrock.types.trusted_access_program_identifier
+    import capo_bedrock.types.trusted_access_program_opt_in
+    import capo_bedrock.types.trusted_access_program_summary
     import capo_bedrock.types.untag_resource_request
     import capo_bedrock.types.untag_resource_response
     import capo_bedrock.types.update_automated_reasoning_policy_annotations_request
@@ -470,6 +539,8 @@ if TYPE_CHECKING:
     import capo_bedrock.types.update_guardrail_response
     import capo_bedrock.types.update_marketplace_model_endpoint_request
     import capo_bedrock.types.update_marketplace_model_endpoint_response
+    import capo_bedrock.types.update_project_request
+    import capo_bedrock.types.update_project_response
     import capo_bedrock.types.update_provisioned_model_throughput_request
     import capo_bedrock.types.update_provisioned_model_throughput_response
     import capo_bedrock.types.validation_data_config
@@ -585,6 +656,7 @@ class AsyncBedrockClient:
         self.custom_model_deployment_resource = AsyncCustomModelDeploymentResource(self)
         self.custom_model_resource = AsyncCustomModelResource(self)
         self.data_retention_resource = AsyncDataRetentionResource(self)
+        self.data_retention_storage_resource = AsyncDataRetentionStorageResource(self)
         self.enforced_guardrail_configuration_resource = (
             AsyncEnforcedGuardrailConfigurationResource(self)
         )
@@ -596,6 +668,7 @@ class AsyncBedrockClient:
         self.model_import_resource = AsyncModelImportResource(self)
         self.model_invocation_job_resource = AsyncModelInvocationJobResource(self)
         self.model_resource = AsyncModelResource(self)
+        self.project_resource = AsyncProjectResource(self)
         self.prompt_router_resource = AsyncPromptRouterResource(self)
         self.provisioned_model_throughput_resource = (
             AsyncProvisionedModelThroughputResource(self)
@@ -604,6 +677,7 @@ class AsyncBedrockClient:
         self.subscription_resource = AsyncSubscriptionResource(self)
         self.tagging_resource = AsyncTaggingResource(self)
         self.training_resource = AsyncTrainingResource(self)
+        self.trusted_access_program_resource = AsyncTrustedAccessProgramResource(self)
 
     def operation_options(
         self,
@@ -4091,6 +4165,491 @@ class AsyncBedrockClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_account_data_retention_storage(
+        self,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.delete_account_data_retention_storage_response.DeleteAccountDataRetentionStorageResponse":
+        """<p>Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.</p>
+
+        Args:
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.delete_account_data_retention_storage_request.DeleteAccountDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.delete_account_data_retention_storage_response.DeleteAccountDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.delete_account_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.delete_account_data_retention_storage.async_delete_account_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAccountDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.delete_account_data_retention_storage_request.DeleteAccountDataRetentionStorageRequest = {
+            "model_provider": model_provider
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_organization_data_retention_storage(
+        self,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.delete_organization_data_retention_storage_response.DeleteOrganizationDataRetentionStorageResponse":
+        """<p>Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.</p>
+
+        Args:
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.delete_organization_data_retention_storage_request.DeleteOrganizationDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.delete_organization_data_retention_storage_response.DeleteOrganizationDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.delete_organization_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.delete_organization_data_retention_storage.async_delete_organization_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteOrganizationDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.delete_organization_data_retention_storage_request.DeleteOrganizationDataRetentionStorageRequest = {
+            "model_provider": model_provider
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_project_data_retention_storage(
+        self,
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.delete_project_data_retention_storage_response.DeleteProjectDataRetentionStorageResponse":
+        """<p>Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns <code>ResourceNotFoundException</code>. For an archived project, the operation returns <code>ValidationException</code>. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.</p>
+
+        Args:
+            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.delete_project_data_retention_storage_request.DeleteProjectDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.delete_project_data_retention_storage_response.DeleteProjectDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.delete_project_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.delete_project_data_retention_storage.async_delete_project_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteProjectDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.delete_project_data_retention_storage_request.DeleteProjectDataRetentionStorageRequest = {
+            "project_identifier": project_identifier,
+            "model_provider": model_provider,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_account_data_retention_storage(
+        self,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_account_data_retention_storage_response.GetAccountDataRetentionStorageResponse":
+        """<p>Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns <code>ResourceNotFoundException</code> when no configuration exists.</p>
+
+        Args:
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_account_data_retention_storage_request.GetAccountDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_account_data_retention_storage_response.GetAccountDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_account_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_account_data_retention_storage.async_get_account_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetAccountDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.get_account_data_retention_storage_request.GetAccountDataRetentionStorageRequest = {
+            "model_provider": model_provider
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_organization_data_retention_storage(
+        self,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_organization_data_retention_storage_response.GetOrganizationDataRetentionStorageResponse":
+        """<p>Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.</p>
+
+        Args:
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_organization_data_retention_storage_request.GetOrganizationDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_organization_data_retention_storage_response.GetOrganizationDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_organization_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_organization_data_retention_storage.async_get_organization_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetOrganizationDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.get_organization_data_retention_storage_request.GetOrganizationDataRetentionStorageRequest = {
+            "model_provider": model_provider
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_project_data_retention_storage(
+        self,
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_project_data_retention_storage_response.GetProjectDataRetentionStorageResponse":
+        """<p>Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.</p>
+
+        Args:
+            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_project_data_retention_storage_request.GetProjectDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_project_data_retention_storage_response.GetProjectDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_project_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_project_data_retention_storage.async_get_project_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetProjectDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.get_project_data_retention_storage_request.GetProjectDataRetentionStorageRequest = {
+            "project_identifier": project_identifier,
+            "model_provider": model_provider,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_account_data_retention_storage(
+        self,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        storage_configuration: Optional[
+            "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
+        ] = None,
+    ) -> "capo_bedrock.types.put_account_data_retention_storage_response.PutAccountDataRetentionStorageResponse":
+        """<p>Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
+
+        Args:
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.put_account_data_retention_storage_request.PutAccountDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.put_account_data_retention_storage_response.PutAccountDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.put_account_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.put_account_data_retention_storage.async_put_account_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutAccountDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.put_account_data_retention_storage_request.PutAccountDataRetentionStorageRequest = {
+            "model_provider": model_provider,
+            "storage_destination": storage_destination,
+        }
+        if storage_configuration is not None:
+            input_["storage_configuration"] = storage_configuration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_organization_data_retention_storage(
+        self,
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        storage_configuration: Optional[
+            "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
+        ] = None,
+    ) -> "capo_bedrock.types.put_organization_data_retention_storage_response.PutOrganizationDataRetentionStorageResponse":
+        """<p>Creates or replaces the organization's retention storage record for a model provider. The organization is resolved from the authenticated caller's management context; the caller must be the organization's management account or a delegated administrator. Requires resolved organization-scope trusted access eligibility for a storage-capable program of the provider; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
+
+        Args:
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.put_organization_data_retention_storage_request.PutOrganizationDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.put_organization_data_retention_storage_response.PutOrganizationDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.put_organization_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.put_organization_data_retention_storage.async_put_organization_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutOrganizationDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.put_organization_data_retention_storage_request.PutOrganizationDataRetentionStorageRequest = {
+            "model_provider": model_provider,
+            "storage_destination": storage_destination,
+        }
+        if storage_configuration is not None:
+            input_["storage_configuration"] = storage_configuration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_project_data_retention_storage(
+        self,
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        model_provider: "capo_bedrock.types.data_retention_storage_model_provider.DataRetentionStorageModelProvider",
+        storage_destination: "capo_bedrock.types.data_retention_storage_destination.DataRetentionStorageDestination",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        storage_configuration: Optional[
+            "capo_bedrock.types.data_retention_storage_configuration.DataRetentionStorageConfiguration"
+        ] = None,
+    ) -> "capo_bedrock.types.put_project_data_retention_storage_response.PutProjectDataRetentionStorageResponse":
+        """<p>Creates or replaces a project's retention storage record for a model provider. The project must be active in this AWS Region and owned by the calling account. A missing or unowned project returns <code>ResourceNotFoundException</code>; an archived project returns <code>ValidationException</code>.</p> <p>Requires applicable project, account, or organization approval for a storage-capable trusted access program of the provider, with no applicable revocation. Otherwise, the operation returns <code>ConflictException</code>. Enrollment is not required to save the configuration.</p> <p>The request replaces the complete stored configuration. The last successful write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
+
+        Args:
+            project_identifier: <p>The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.</p>
+            model_provider: <p>The model provider whose retention storage configuration is addressed by this request.</p>
+            storage_destination: <p>Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.</p>
+            storage_configuration: <p>Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.put_project_data_retention_storage_request.PutProjectDataRetentionStorageRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.put_project_data_retention_storage_response.PutProjectDataRetentionStorageResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.put_project_data_retention_storage
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.put_project_data_retention_storage.async_put_project_data_retention_storage(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutProjectDataRetentionStorage")
+        )
+        input_: capo_bedrock.types.put_project_data_retention_storage_request.PutProjectDataRetentionStorageRequest = {
+            "project_identifier": project_identifier,
+            "model_provider": model_provider,
+            "storage_destination": storage_destination,
+        }
+        if storage_configuration is not None:
+            input_["storage_configuration"] = storage_configuration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_enforced_guardrail_configuration(
         self,
         config_id: "capo_bedrock.types.account_enforced_guardrail_configuration_id.AccountEnforcedGuardrailConfigurationId",
@@ -5369,6 +5928,9 @@ class AsyncBedrockClient:
         inference_profile_identifier: "capo_bedrock.types.inference_profile_identifier.InferenceProfileIdentifier",
         *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> (
         "capo_bedrock.types.get_inference_profile_response.GetInferenceProfileResponse"
     ):
@@ -5376,6 +5938,7 @@ class AsyncBedrockClient:
 
         Args:
             inference_profile_identifier: <p>The ID or Amazon Resource Name (ARN) of the inference profile.</p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> for an application inference profile also causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5417,6 +5980,8 @@ class AsyncBedrockClient:
         input_: capo_bedrock.types.get_inference_profile_request.GetInferenceProfileRequest = {
             "inference_profile_identifier": inference_profile_identifier
         }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5488,6 +6053,9 @@ class AsyncBedrockClient:
         type_equals: Optional[
             "capo_bedrock.types.inference_profile_type.InferenceProfileType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.list_inference_profiles_response.ListInferenceProfilesResponse":
         """<p>Returns a list of inference profiles that you can use. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
@@ -5495,6 +6063,7 @@ class AsyncBedrockClient:
             max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
             next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
             type_equals: <p>Filters for inference profiles that match the type you specify.</p> <ul> <li> <p> <code>SYSTEM_DEFINED</code> – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.</p> </li> <li> <p> <code>APPLICATION</code> – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.</p> </li> </ul>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> with <code>typeEquals</code> set to <code>APPLICATION</code> also causes a <code>ValidationException</code>. Omit <code>typeEquals</code> or set it to <code>SYSTEM_DEFINED</code> to list system-defined inference profiles for the project.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -5539,6 +6108,8 @@ class AsyncBedrockClient:
             input_["next_token"] = next_token
         if type_equals is not None:
             input_["type_equals"] = type_equals
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5559,6 +6130,9 @@ class AsyncBedrockClient:
         type_equals: Optional[
             "capo_bedrock.types.inference_profile_type.InferenceProfileType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "AsyncIterator[capo_bedrock.types.inference_profile_summary.InferenceProfileSummary]":
         _token = next_token
         while True:
@@ -5567,6 +6141,7 @@ class AsyncBedrockClient:
                 max_results=max_results,
                 next_token=_token,
                 type_equals=type_equals,
+                project_identifier=project_identifier,
             )
             _page = _resolve_path(_response, ("inference_profile_summaries",))
             for _item in _page or []:
@@ -6781,11 +7356,15 @@ class AsyncBedrockClient:
         model_identifier: "capo_bedrock.types.get_foundation_model_identifier.GetFoundationModelIdentifier",
         *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.get_foundation_model_response.GetFoundationModelResponse":
         """<p>Get details about a Amazon Bedrock foundation model.</p>
 
         Args:
             model_identifier: <p>The model identifier. </p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. A model outside the project's available model catalog causes a <code>ResourceNotFoundException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6817,6 +7396,8 @@ class AsyncBedrockClient:
         input_: capo_bedrock.types.get_foundation_model_request.GetFoundationModelRequest = {
             "model_identifier": model_identifier
         }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -6840,6 +7421,9 @@ class AsyncBedrockClient:
         by_inference_type: Optional[
             "capo_bedrock.types.inference_type.InferenceType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.list_foundation_models_response.ListFoundationModelsResponse":
         """<p>Lists Amazon Bedrock foundation models that you can use. You can filter the results with the request parameters. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models.html">Foundation models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
@@ -6848,6 +7432,7 @@ class AsyncBedrockClient:
             by_customization_type: <p>Return models that support the customization type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
             by_output_modality: <p>Return models that support the output modality that you specify.</p>
             by_inference_type: <p>Return models that support the inference type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -6884,6 +7469,386 @@ class AsyncBedrockClient:
             input_["by_output_modality"] = by_output_modality
         if by_inference_type is not None:
             input_["by_inference_type"] = by_inference_type
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def archive_project(
+        self,
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.archive_project_response.ArchiveProjectResponse":
+        """<p>Archives a project. Archiving is terminal; there is no delete. Archiving an already-archived project succeeds without effect. The default project cannot be archived.</p>
+
+        Args:
+            project_identifier: <p>The id or ARN of the project to archive.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.archive_project_request.ArchiveProjectRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.archive_project_response.ArchiveProjectResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.archive_project
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.archive_project.async_archive_project(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_bedrock.types.archive_project_response.ArchiveProjectResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.archive_project_response
+
+            return capo_bedrock.types.archive_project_response.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ArchiveProject", redact_output=_redact_output),
+        )
+        input_: capo_bedrock.types.archive_project_request.ArchiveProjectRequest = {
+            "project_identifier": project_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_project(
+        self,
+        name: "capo_bedrock.types.project_name.ProjectName",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        tags: Optional["capo_bedrock.types.tag_list.TagList"] = None,
+        data_retention: Optional[
+            "capo_bedrock.types.project_data_retention.ProjectDataRetention"
+        ] = None,
+    ) -> "capo_bedrock.types.create_project_response.CreateProjectResponse":
+        """<p>Creates a project: a workload boundary within the account that inference requests can be associated with.</p>
+
+        Args:
+            name: <p>The display name for the project. Project names do not have to be unique.</p>
+            tags: <p>The tags to associate with the project.</p>
+            data_retention: <p>The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to <code>inherit</code>. The project then uses the account setting or the model default.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The number of requests exceeds the service quota. Resubmit your request later.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.too_many_tags_exception.TooManyTagsException: <p>The request contains more tags than can be associated with a resource (50 tags per resource). The maximum number of tags includes both existing tags and those included in your current request. </p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.create_project_request.CreateProjectRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.create_project_response.CreateProjectResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.create_project
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.create_project.async_create_project(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_bedrock.types.create_project_request.CreateProjectRequest",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.create_project_request
+
+            return capo_bedrock.types.create_project_request.redact_sensitive(input_)
+
+        def _redact_output(
+            output: "capo_bedrock.types.create_project_response.CreateProjectResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.create_project_response
+
+            return capo_bedrock.types.create_project_response.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateProject",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_bedrock.types.create_project_request.CreateProjectRequest = {
+            "name": name
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if data_retention is not None:
+            input_["data_retention"] = data_retention
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_project(
+        self,
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_project_response.GetProjectResponse":
+        """<p>Retrieves a project.</p>
+
+        Args:
+            project_identifier: <p>The id or ARN of the project to retrieve.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_project_request.GetProjectRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_project_response.GetProjectResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_project
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_project.async_get_project(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_bedrock.types.get_project_response.GetProjectResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.get_project_response
+
+            return capo_bedrock.types.get_project_response.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetProject", redact_output=_redact_output),
+        )
+        input_: capo_bedrock.types.get_project_request.GetProjectRequest = {
+            "project_identifier": project_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_projects(
+        self,
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        next_token: Optional[
+            "capo_bedrock.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional[
+            "capo_bedrock.types.project_max_results.ProjectMaxResults"
+        ] = None,
+        status_filter: Optional[
+            "capo_bedrock.types.project_status.ProjectStatus"
+        ] = None,
+    ) -> "capo_bedrock.types.list_projects_response.ListProjectsResponse":
+        """<p>Lists the account's projects. Results are paginated: when the response includes <code>nextToken</code>, pass it in the next request to fetch the following page. Page size is 1-100, default 20. By default every project is returned regardless of status; set <code>statusFilter</code> to list only active or only archived projects.</p>
+
+        Args:
+            next_token: <p>Continuation token from a previous ListProjects response.</p>
+            max_results: <p>The maximum number of projects to return in one response, from 1 to 100. The default is 20.</p>
+            status_filter: <p>Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the <code>ProjectStatus</code> enum, and with it this filter, compatibly.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.list_projects_request.ListProjectsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.list_projects_response.ListProjectsResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.list_projects
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.list_projects.async_list_projects(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_bedrock.types.list_projects_response.ListProjectsResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.list_projects_response
+
+            return capo_bedrock.types.list_projects_response.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListProjects", redact_output=_redact_output),
+        )
+        input_: capo_bedrock.types.list_projects_request.ListProjectsRequest = {}
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if status_filter is not None:
+            input_["status_filter"] = status_filter
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_projects(
+        self,
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        next_token: Optional[
+            "capo_bedrock.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional[
+            "capo_bedrock.types.project_max_results.ProjectMaxResults"
+        ] = None,
+        status_filter: Optional[
+            "capo_bedrock.types.project_status.ProjectStatus"
+        ] = None,
+    ) -> "AsyncIterator[capo_bedrock.types.project_summary.ProjectSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_projects(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                status_filter=status_filter,
+            )
+            _page = _resolve_path(_response, ("project_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def update_project(
+        self,
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        name: Optional["capo_bedrock.types.project_name.ProjectName"] = None,
+        data_retention: Optional[
+            "capo_bedrock.types.project_data_retention.ProjectDataRetention"
+        ] = None,
+    ) -> "capo_bedrock.types.update_project_response.UpdateProjectResponse":
+        """<p>Updates one mutable project field per call: exactly one of <code>name</code> or <code>dataRetention</code> must be set. The default project and archived projects cannot be updated.</p>
+
+        Args:
+            project_identifier: <p>The id or ARN of the project to update.</p>
+            name: <p>The project's new display name. Specify this field only when <code>dataRetention</code> is omitted. Project names do not have to be unique.</p>
+            data_retention: <p>The project's new data-retention mode. Must be set on its own.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.update_project_request.UpdateProjectRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.update_project_response.UpdateProjectResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.update_project
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.update_project.async_update_project(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_bedrock.types.update_project_request.UpdateProjectRequest",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.update_project_request
+
+            return capo_bedrock.types.update_project_request.redact_sensitive(input_)
+
+        def _redact_output(
+            output: "capo_bedrock.types.update_project_response.UpdateProjectResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.update_project_response
+
+            return capo_bedrock.types.update_project_response.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "UpdateProject",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_bedrock.types.update_project_request.UpdateProjectRequest = {
+            "project_identifier": project_identifier
+        }
+        if name is not None:
+            input_["name"] = name
+        if data_retention is not None:
+            input_["data_retention"] = data_retention
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -8423,6 +9388,667 @@ class AsyncBedrockClient:
         )
         input_: capo_bedrock.types.stop_model_customization_job_request.StopModelCustomizationJobRequest = {
             "job_identifier": job_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_trusted_access_program(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
+    ) -> "capo_bedrock.types.get_trusted_access_program_response.GetTrustedAccessProgramResponse":
+        """<p>Gets trusted access program details and resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Returns the same flat summary as a ListTrustedAccessPrograms item. An absent or invisible program returns ResourceNotFoundException.</p>
+
+        Args:
+            program_identifier: <p>Identifier of the trusted access program.</p>
+            project_identifier: <p>The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_trusted_access_program_request.GetTrustedAccessProgramRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_trusted_access_program_response.GetTrustedAccessProgramResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program.async_get_trusted_access_program(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetTrustedAccessProgram")
+        )
+        input_: capo_bedrock.types.get_trusted_access_program_request.GetTrustedAccessProgramRequest = {
+            "program_identifier": program_identifier
+        }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_trusted_access_program_account_enrollment(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_trusted_access_program_account_enrollment_response.GetTrustedAccessProgramAccountEnrollmentResponse":
+        """<p>Gets the calling account's stored enrollment setting for a trusted access program. The account is derived from the authenticated caller. Use GetTrustedAccessProgram to retrieve the resolved participation status, including organization inheritance. If no enrollment is stored, returns inherit without timestamps.</p>
+
+        Args:
+            program_identifier: <p>The identifier of the trusted access program.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_trusted_access_program_account_enrollment_request.GetTrustedAccessProgramAccountEnrollmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_trusted_access_program_account_enrollment_response.GetTrustedAccessProgramAccountEnrollmentResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program_account_enrollment
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program_account_enrollment.async_get_trusted_access_program_account_enrollment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetTrustedAccessProgramAccountEnrollment"),
+        )
+        input_: capo_bedrock.types.get_trusted_access_program_account_enrollment_request.GetTrustedAccessProgramAccountEnrollmentRequest = {
+            "program_identifier": program_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_trusted_access_program_organization_enrollment(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_trusted_access_program_organization_enrollment_response.GetTrustedAccessProgramOrganizationEnrollmentResponse":
+        """<p>Gets the current organization's stored enrollment setting for a trusted access program. The organization and payer account are derived from the authenticated context. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. The setting can differ from the caller's resolved status returned by GetTrustedAccessProgram. If no enrollment is stored, returns inherit without timestamps.</p>
+
+        Args:
+            program_identifier: <p>The identifier of the trusted access program.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_trusted_access_program_organization_enrollment_request.GetTrustedAccessProgramOrganizationEnrollmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_trusted_access_program_organization_enrollment_response.GetTrustedAccessProgramOrganizationEnrollmentResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program_organization_enrollment
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program_organization_enrollment.async_get_trusted_access_program_organization_enrollment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetTrustedAccessProgramOrganizationEnrollment"),
+        )
+        input_: capo_bedrock.types.get_trusted_access_program_organization_enrollment_request.GetTrustedAccessProgramOrganizationEnrollmentRequest = {
+            "program_identifier": program_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_trusted_access_program_project_enrollment(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.get_trusted_access_program_project_enrollment_response.GetTrustedAccessProgramProjectEnrollmentResponse":
+        """<p>Gets a named project's stored enrollment setting for a trusted access program. The project must exist in this Region and be owned by the calling account. Archived projects remain readable until they expire. Use GetTrustedAccessProgram with projectIdentifier to retrieve resolved participation, including account and organization inheritance. If no enrollment is stored, returns inherit without timestamps.</p>
+
+        Args:
+            program_identifier: <p>The identifier of the trusted access program.</p>
+            project_identifier: <p>The id or ARN of the named Bedrock project. The default project is not supported; use GetTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.get_trusted_access_program_project_enrollment_request.GetTrustedAccessProgramProjectEnrollmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.get_trusted_access_program_project_enrollment_response.GetTrustedAccessProgramProjectEnrollmentResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program_project_enrollment
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.get_trusted_access_program_project_enrollment.async_get_trusted_access_program_project_enrollment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetTrustedAccessProgramProjectEnrollment"),
+        )
+        input_: capo_bedrock.types.get_trusted_access_program_project_enrollment_request.GetTrustedAccessProgramProjectEnrollmentRequest = {
+            "program_identifier": program_identifier,
+            "project_identifier": project_identifier,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_trusted_access_programs(
+        self,
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
+        max_results: Optional["capo_bedrock.types.max_results.MaxResults"] = None,
+        next_token: Optional[
+            "capo_bedrock.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_bedrock.types.list_trusted_access_programs_response.ListTrustedAccessProgramsResponse":
+        """<p>Lists all trusted access programs visible to your account, ordered by program ID. Amazon Bedrock resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Amazon Bedrock returns all visible programs in one response.</p>
+
+        Args:
+            project_identifier: <p>The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            max_results: <p>Reserved for future pagination support. Currently ignored; the response includes all visible programs.</p>
+            next_token: <p>Reserved for future pagination support. Omit this field.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.list_trusted_access_programs_request.ListTrustedAccessProgramsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.list_trusted_access_programs_response.ListTrustedAccessProgramsResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.list_trusted_access_programs
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.list_trusted_access_programs.async_list_trusted_access_programs(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListTrustedAccessPrograms")
+        )
+        input_: capo_bedrock.types.list_trusted_access_programs_request.ListTrustedAccessProgramsRequest = {}
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_trusted_access_programs(
+        self,
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
+        max_results: Optional["capo_bedrock.types.max_results.MaxResults"] = None,
+        next_token: Optional[
+            "capo_bedrock.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_bedrock.types.trusted_access_program_summary.TrustedAccessProgramSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_trusted_access_programs(
+                config_overrides=config_overrides,
+                project_identifier=project_identifier,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("program_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def put_trusted_access_program_account_enrollment(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.put_trusted_access_program_account_enrollment_response.PutTrustedAccessProgramAccountEnrollmentResponse":
+        """<p>Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns <code>ConflictException</code> and preserves the stored setting. With the required permissions, you can set <code>disabled</code> or <code>inherit</code> even if your account is ineligible or its eligibility is revoked.</p>
+
+        Args:
+            program_identifier: <p>The identifier of the trusted access program.</p>
+            opt_in: <p>The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.put_trusted_access_program_account_enrollment_request.PutTrustedAccessProgramAccountEnrollmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.put_trusted_access_program_account_enrollment_response.PutTrustedAccessProgramAccountEnrollmentResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.put_trusted_access_program_account_enrollment
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.put_trusted_access_program_account_enrollment.async_put_trusted_access_program_account_enrollment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutTrustedAccessProgramAccountEnrollment"),
+        )
+        input_: capo_bedrock.types.put_trusted_access_program_account_enrollment_request.PutTrustedAccessProgramAccountEnrollmentRequest = {
+            "program_identifier": program_identifier,
+            "opt_in": opt_in,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_trusted_access_program_organization_enrollment(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse":
+        """<p>Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to <code>disabled</code> or <code>inherit</code> even if your organization is ineligible or its eligibility is revoked.</p>
+
+        Args:
+            program_identifier: <p>The identifier of the trusted access program.</p>
+            opt_in: <p>The enrollment preference to store for the organization. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.put_trusted_access_program_organization_enrollment_request.PutTrustedAccessProgramOrganizationEnrollmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.put_trusted_access_program_organization_enrollment_response.PutTrustedAccessProgramOrganizationEnrollmentResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.put_trusted_access_program_organization_enrollment
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.put_trusted_access_program_organization_enrollment.async_put_trusted_access_program_organization_enrollment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutTrustedAccessProgramOrganizationEnrollment"),
+        )
+        input_: capo_bedrock.types.put_trusted_access_program_organization_enrollment_request.PutTrustedAccessProgramOrganizationEnrollmentRequest = {
+            "program_identifier": program_identifier,
+            "opt_in": opt_in,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_trusted_access_program_project_enrollment(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        opt_in: "capo_bedrock.types.trusted_access_program_opt_in.TrustedAccessProgramOptIn",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.put_trusted_access_program_project_enrollment_response.PutTrustedAccessProgramProjectEnrollmentResponse":
+        """<p>Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.</p>
+
+        Args:
+            program_identifier: <p>The identifier of the trusted access program.</p>
+            project_identifier: <p>The id or ARN of the named Bedrock project. The default project is not supported; use PutTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+            opt_in: <p>The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.conflict_exception.ConflictException: <p>Error occurred because of a conflict while performing an operation.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.put_trusted_access_program_project_enrollment_request.PutTrustedAccessProgramProjectEnrollmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.put_trusted_access_program_project_enrollment_response.PutTrustedAccessProgramProjectEnrollmentResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.put_trusted_access_program_project_enrollment
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.put_trusted_access_program_project_enrollment.async_put_trusted_access_program_project_enrollment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutTrustedAccessProgramProjectEnrollment"),
+        )
+        input_: capo_bedrock.types.put_trusted_access_program_project_enrollment_request.PutTrustedAccessProgramProjectEnrollmentRequest = {
+            "program_identifier": program_identifier,
+            "project_identifier": project_identifier,
+            "opt_in": opt_in,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def start_trusted_access_program_account_application(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.start_trusted_access_program_account_application_response.StartTrustedAccessProgramAccountApplicationResponse":
+        """<p>Prepare a provider application handoff for the calling account. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.</p>
+
+        Args:
+            program_identifier: <p>Identifier of the trusted access program.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.start_trusted_access_program_account_application_request.StartTrustedAccessProgramAccountApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.start_trusted_access_program_account_application_response.StartTrustedAccessProgramAccountApplicationResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.start_trusted_access_program_account_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.start_trusted_access_program_account_application.async_start_trusted_access_program_account_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_bedrock.types.start_trusted_access_program_account_application_response.StartTrustedAccessProgramAccountApplicationResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.start_trusted_access_program_account_application_response
+
+            return capo_bedrock.types.start_trusted_access_program_account_application_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "StartTrustedAccessProgramAccountApplication",
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_bedrock.types.start_trusted_access_program_account_application_request.StartTrustedAccessProgramAccountApplicationRequest = {
+            "program_identifier": program_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def start_trusted_access_program_organization_application(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.start_trusted_access_program_organization_application_response.StartTrustedAccessProgramOrganizationApplicationResponse":
+        """<p>Prepare a provider application handoff for the calling account's current organization. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.</p>
+
+        Args:
+            program_identifier: <p>Identifier of the trusted access program.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.start_trusted_access_program_organization_application_request.StartTrustedAccessProgramOrganizationApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.start_trusted_access_program_organization_application_response.StartTrustedAccessProgramOrganizationApplicationResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.start_trusted_access_program_organization_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.start_trusted_access_program_organization_application.async_start_trusted_access_program_organization_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_bedrock.types.start_trusted_access_program_organization_application_response.StartTrustedAccessProgramOrganizationApplicationResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.start_trusted_access_program_organization_application_response
+
+            return capo_bedrock.types.start_trusted_access_program_organization_application_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "StartTrustedAccessProgramOrganizationApplication",
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_bedrock.types.start_trusted_access_program_organization_application_request.StartTrustedAccessProgramOrganizationApplicationRequest = {
+            "program_identifier": program_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def start_trusted_access_program_project_application(
+        self,
+        program_identifier: "capo_bedrock.types.trusted_access_program_identifier.TrustedAccessProgramIdentifier",
+        project_identifier: "capo_bedrock.types.project_identifier.ProjectIdentifier",
+        *,
+        config_overrides: Optional[AsyncBedrockClientConfig] = None,
+    ) -> "capo_bedrock.types.start_trusted_access_program_project_application_response.StartTrustedAccessProgramProjectApplicationResponse":
+        """<p>Prepare a provider application handoff for a named project. The project must be active in this Region and owned by the calling account. Archived projects return ValidationException. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.</p>
+
+        Args:
+            program_identifier: <p>Identifier of the trusted access program.</p>
+            project_identifier: <p>The id or ARN of the named Bedrock project. The default project is not supported; use StartTrustedAccessProgramAccountApplication for an account-level application. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.</p>
+
+        Raises:
+            capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
+            capo_bedrock.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_bedrock.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource Amazon Resource Name (ARN) was not found. Check the Amazon Resource Name (ARN) and try your request again.</p>
+            capo_bedrock.errors.throttling_exception.ThrottlingException: <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+            capo_bedrock.errors.validation_exception.ValidationException: <p>Input validation failed. Check your request parameters and retry the request.</p>
+            capo_bedrock.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_bedrock.types.start_trusted_access_program_project_application_request.StartTrustedAccessProgramProjectApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_bedrock.types.start_trusted_access_program_project_application_response.StartTrustedAccessProgramProjectApplicationResponse"
+        ]:
+            import capo_bedrock._operations.amazon_bedrock_control_plane_service.start_trusted_access_program_project_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_bedrock._operations.amazon_bedrock_control_plane_service.start_trusted_access_program_project_application.async_start_trusted_access_program_project_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_bedrock.types.start_trusted_access_program_project_application_response.StartTrustedAccessProgramProjectApplicationResponse",
+        ) -> dict[str, Any]:
+            import capo_bedrock.types.start_trusted_access_program_project_application_response
+
+            return capo_bedrock.types.start_trusted_access_program_project_application_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "StartTrustedAccessProgramProjectApplication",
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_bedrock.types.start_trusted_access_program_project_application_request.StartTrustedAccessProgramProjectApplicationRequest = {
+            "program_identifier": program_identifier,
+            "project_identifier": project_identifier,
         }
 
         response = await aexecute_pipeline(

@@ -24,8 +24,8 @@ class CloudWatchLoggingConfiguration(TypedDict, closed=True):
     """<p>The types of logs that you want to publish to CloudWatch.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLoggingConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CloudWatchLoggingConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "log_group" in value:
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: CloudWatchLoggingConfiguration) -> dict:
     if "log_types" in value:
         import capo_athena.types.log_types_map
 
-        out["LogTypes"] = capo_athena.types.log_types_map.serialize_aws_json_1_1(
+        out["LogTypes"] = capo_athena.types.log_types_map.serialize_json(
             value["log_types"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchLoggingConfiguration:
+def deserialize_json(data: dict) -> CloudWatchLoggingConfiguration:
     out: CloudWatchLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> CloudWatchLoggingConfiguration:
     if data.get("LogTypes") is not None:
         import capo_athena.types.log_types_map
 
-        out["log_types"] = capo_athena.types.log_types_map.deserialize_aws_json_1_1(
+        out["log_types"] = capo_athena.types.log_types_map.deserialize_json(
             data["LogTypes"]
         )
     return out

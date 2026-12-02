@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from typing import Any
+from urllib.parse import quote
 
 import zapros
 from typing_extensions import Never
@@ -33,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_athena.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_athena.errors.internal_server_exception.InternalServerException.from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_athena.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_athena.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
                 data, message, response=response
             )
         case _:
@@ -52,7 +53,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.list_executors_response.ListExecutorsResponse:
     out: capo_athena.types.list_executors_response.ListExecutorsResponse = (
-        capo_athena.types.list_executors_response.deserialize_aws_json_1_1(
+        capo_athena.types.list_executors_response.deserialize_json(
             json.loads(response.read())
         )
     )
@@ -63,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.list_executors_response.ListExecutorsResponse:
     out: capo_athena.types.list_executors_response.ListExecutorsResponse = (
-        capo_athena.types.list_executors_response.deserialize_aws_json_1_1(
+        capo_athena.types.list_executors_response.deserialize_json(
             json.loads(await response.aread())
         )
     )
@@ -110,15 +111,26 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    import capo_athena.types.executor_state
+
+    url = endpoint.url.rstrip("/") + "/sessions/{SessionId}/executors"
+    url = url.replace("{SessionId}", quote(input_["session_id"], safe=""))
     params: list[tuple[str, str]] = []
+    if "executor_state_filter" in input_:
+        params.append(
+            (
+                "ExecutorStateFilter",
+                capo_athena.types.executor_state.serialize_json(
+                    input_["executor_state_filter"]
+                ),
+            )
+        )
+    if "max_results" in input_:
+        params.append(("MaxResults", str(input_["max_results"])))
+    if "next_token" in input_:
+        params.append(("NextToken", input_["next_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    headers["X-Amz-Target"] = "AmazonAthena.ListExecutors"
-    body: bytes | None = json.dumps(
-        capo_athena.types.list_executors_request.serialize_aws_json_1_1(input_),
-        allow_nan=False,
-    ).encode()
-    headers["content-type"] = "application/x-amz-json-1.1"
+    body: bytes | None = b""
     signer = (
         None
         if options.anonymous
@@ -128,7 +140,7 @@ def build_request(
     for k, v in params:
         normalized_url.search_params.append(k, v)
     return zapros.Request(
-        normalized_url, "POST", headers=headers, body=body, context={"signer": signer}
+        normalized_url, "GET", headers=headers, body=body, context={"signer": signer}
     )
 
 

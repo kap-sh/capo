@@ -23,6 +23,7 @@ import capo_efs.errors.no_free_addresses_in_subnet
 import capo_efs.errors.security_group_limit_exceeded
 import capo_efs.errors.security_group_not_found
 import capo_efs.errors.subnet_not_found
+import capo_efs.errors.throttling_exception
 import capo_efs.errors.unsupported_availability_zone
 import capo_efs.types.create_mount_target_request
 import capo_efs.types.ip_address_type
@@ -89,6 +90,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "SubnetNotFound":
             raise capo_efs.errors.subnet_not_found.SubnetNotFound.from_json(
+                data, message, response=response
+            )
+        case "ThrottlingException":
+            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
                 data, message, response=response
             )
         case "UnsupportedAvailabilityZone":

@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_mediaconvert.types.chroma_position_mode
     import capo_mediaconvert.types.color_metadata
     import capo_mediaconvert.types.drop_frame_timecode
+    import capo_mediaconvert.types.dynamic_multiview_settings
     import capo_mediaconvert.types.rectangle
     import capo_mediaconvert.types.respond_to_afd
     import capo_mediaconvert.types.scaling_behavior
@@ -43,6 +44,10 @@ class VideoDescription(TypedDict, closed=True):
         "capo_mediaconvert.types.drop_frame_timecode.DropFrameTimecode"
     ]
     """Applies only to 29.97 fps outputs. When this feature is enabled, the service will use drop-frame timecode on outputs. If it is not possible to use drop-frame timecode, the system will fall back to non-drop-frame. This setting is enabled by default when Timecode insertion or Timecode track is enabled."""
+    dynamic_multiview_settings: NotRequired[
+        "capo_mediaconvert.types.dynamic_multiview_settings.DynamicMultiviewSettings"
+    ]
+    """Dynamic Multiview settings. Encodes this video output so that a downstream packager can combine it with other outputs in a Dynamic Multiview presentation, or replace parts of it. Available for H.264 and H.265 outputs. Enabling Dynamic Multiview reduces compression efficiency."""
     fixed_afd: NotRequired[
         "capo_mediaconvert.types.__integer_min0_max15.__integerMin0Max15"
     ]
@@ -126,6 +131,14 @@ def serialize_json(value: VideoDescription) -> dict:
         out["dropFrameTimecode"] = (
             capo_mediaconvert.types.drop_frame_timecode.serialize_json(
                 value["drop_frame_timecode"]
+            )
+        )
+    if "dynamic_multiview_settings" in value:
+        import capo_mediaconvert.types.dynamic_multiview_settings
+
+        out["dynamicMultiviewSettings"] = (
+            capo_mediaconvert.types.dynamic_multiview_settings.serialize_json(
+                value["dynamic_multiview_settings"]
             )
         )
     if "fixed_afd" in value:
@@ -227,6 +240,14 @@ def deserialize_json(data: dict) -> VideoDescription:
         out["drop_frame_timecode"] = (
             capo_mediaconvert.types.drop_frame_timecode.deserialize_json(
                 data["dropFrameTimecode"]
+            )
+        )
+    if data.get("dynamicMultiviewSettings") is not None:
+        import capo_mediaconvert.types.dynamic_multiview_settings
+
+        out["dynamic_multiview_settings"] = (
+            capo_mediaconvert.types.dynamic_multiview_settings.deserialize_json(
+                data["dynamicMultiviewSettings"]
             )
         )
     if data.get("fixedAfd") is not None:

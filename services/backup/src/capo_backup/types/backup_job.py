@@ -32,7 +32,7 @@ class BackupJob(TypedDict, closed=True):
     backup_vault_arn: NotRequired["capo_backup.types.arn.ARN"]
     """<p>An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>"""
     vault_type: NotRequired["capo_backup.types.string.string"]
-    """<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>"""
+    """<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>"""
     vault_lock_state: NotRequired["capo_backup.types.string.string"]
     """<p>The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include <code>LOCKED</code> and <code>UNLOCKED</code>.</p>"""
     recovery_point_arn: NotRequired["capo_backup.types.arn.ARN"]

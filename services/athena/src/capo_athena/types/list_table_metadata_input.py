@@ -35,54 +35,12 @@ class ListTableMetadataInput(TypedDict, closed=True):
     """<p>Specifies the table properties returned by the <code>ListTableMetadata</code> call. This parameter doesn't accept an empty list, and the request must include <code>NAME</code>. The valid combinations of values are <code>NAME</code>, which returns the name of each table, and <code>NAME</code> and <code>TABLE_TYPE</code>, which return the name and table type of each table. The remaining properties are omitted. If you omit this parameter, all table properties are returned.</p> <p>Requesting only the properties you need can reduce response time for databases that contain many tables.</p> <p>This parameter applies only to the Glue Data Catalog. For other data catalog types, it is ignored.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTableMetadataInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListTableMetadataInput) -> dict:
     out: dict = {}
-    out["CatalogName"] = value["catalog_name"]
-    out["DatabaseName"] = value["database_name"]
-    if "expression" in value:
-        out["Expression"] = value["expression"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
-    if "attributes_to_get" in value:
-        import capo_athena.types.table_attributes_list
-
-        out["AttributesToGet"] = (
-            capo_athena.types.table_attributes_list.serialize_aws_json_1_1(
-                value["attributes_to_get"]
-            )
-        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListTableMetadataInput:
+def deserialize_json(data: dict) -> ListTableMetadataInput:
     out: ListTableMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("CatalogName") is not None:
-        out["catalog_name"] = data["CatalogName"]
-    else:
-        out["catalog_name"] = ""
-    if data.get("DatabaseName") is not None:
-        out["database_name"] = data["DatabaseName"]
-    else:
-        out["database_name"] = ""
-    if data.get("Expression") is not None:
-        out["expression"] = data["Expression"]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    if data.get("AttributesToGet") is not None:
-        import capo_athena.types.table_attributes_list
-
-        out["attributes_to_get"] = (
-            capo_athena.types.table_attributes_list.deserialize_aws_json_1_1(
-                data["AttributesToGet"]
-            )
-        )
     return out

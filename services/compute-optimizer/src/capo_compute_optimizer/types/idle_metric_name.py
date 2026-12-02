@@ -31,6 +31,7 @@ IdleMetricName: TypeAlias = Literal[
     "SetTypeCmds",
     "ElastiCacheProcessingUnits",
     "CurrConnections",
+    "VolumeConsumedBytes",
 ]
 
 

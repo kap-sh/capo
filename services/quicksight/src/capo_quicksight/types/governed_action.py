@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-GovernedAction: TypeAlias = Literal["SHARE",]
+GovernedAction: TypeAlias = Literal[
+    "SHARE",
+    "PUBLISH",
+]
 
 
 # --- restJson1 ser/de ---

@@ -14,6 +14,8 @@ if TYPE_CHECKING:
     import capo_bedrock_agent.types.name
     import capo_bedrock_agent.types.storage_configuration
     import capo_bedrock_agent.types.tags_map
+    import capo_bedrock_agent.types.trusted_identity_sources
+    import capo_bedrock_agent.types.user_context_mode_for_retrieval
 
 
 class CreateKnowledgeBaseRequest(TypedDict, closed=True):
@@ -31,6 +33,14 @@ class CreateKnowledgeBaseRequest(TypedDict, closed=True):
         "capo_bedrock_agent.types.storage_configuration.StorageConfiguration"
     ]
     """<p>Contains details about the configuration of the vector database used for the knowledge base.</p>"""
+    user_context_mode_for_retrieval: NotRequired[
+        "capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval"
+    ]
+    """<p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>"""
+    trusted_identity_sources: NotRequired[
+        "capo_bedrock_agent.types.trusted_identity_sources.TrustedIdentitySources"
+    ]
+    """<p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>"""
     tags: NotRequired["capo_bedrock_agent.types.tags_map.TagsMap"]
     """<p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>"""
 
@@ -57,6 +67,22 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         out["storageConfiguration"] = (
             capo_bedrock_agent.types.storage_configuration.serialize_json(
                 value["storage_configuration"]
+            )
+        )
+    if "user_context_mode_for_retrieval" in value:
+        import capo_bedrock_agent.types.user_context_mode_for_retrieval
+
+        out["userContextModeForRetrieval"] = (
+            capo_bedrock_agent.types.user_context_mode_for_retrieval.serialize_json(
+                value["user_context_mode_for_retrieval"]
+            )
+        )
+    if "trusted_identity_sources" in value:
+        import capo_bedrock_agent.types.trusted_identity_sources
+
+        out["trustedIdentitySources"] = (
+            capo_bedrock_agent.types.trusted_identity_sources.serialize_json(
+                value["trusted_identity_sources"]
             )
         )
     if "tags" in value:
@@ -98,6 +124,22 @@ def deserialize_json(data: dict) -> CreateKnowledgeBaseRequest:
         out["storage_configuration"] = (
             capo_bedrock_agent.types.storage_configuration.deserialize_json(
                 data["storageConfiguration"]
+            )
+        )
+    if data.get("userContextModeForRetrieval") is not None:
+        import capo_bedrock_agent.types.user_context_mode_for_retrieval
+
+        out["user_context_mode_for_retrieval"] = (
+            capo_bedrock_agent.types.user_context_mode_for_retrieval.deserialize_json(
+                data["userContextModeForRetrieval"]
+            )
+        )
+    if data.get("trustedIdentitySources") is not None:
+        import capo_bedrock_agent.types.trusted_identity_sources
+
+        out["trusted_identity_sources"] = (
+            capo_bedrock_agent.types.trusted_identity_sources.deserialize_json(
+                data["trustedIdentitySources"]
             )
         )
     if data.get("tags") is not None:

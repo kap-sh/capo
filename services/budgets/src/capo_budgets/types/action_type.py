@@ -6,6 +6,7 @@ ActionType: TypeAlias = Literal[
     "APPLY_IAM_POLICY",
     "APPLY_SCP_POLICY",
     "RUN_SSM_DOCUMENTS",
+    "BLOCK_SERVICE",
 ]
 
 

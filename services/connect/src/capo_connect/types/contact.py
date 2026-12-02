@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     import capo_connect.types.timestamp
     import capo_connect.types.total_pause_count
     import capo_connect.types.total_pause_duration_in_seconds
+    import capo_connect.types.voicemail_info
     import capo_connect.types.wisdom_info
 
 
@@ -171,6 +172,8 @@ class Contact(TypedDict, closed=True):
     """<p>Information about the global resiliency configuration for the contact, including traffic distribution details.</p>"""
     contact_lens: NotRequired["capo_connect.types.contact_lens.ContactLens"]
     """<p>Information about the conversational analytics configuration applied to the contact. This field is present only for contacts where conversational analytics is enabled in the contact flow.</p>"""
+    voicemail_info: NotRequired["capo_connect.types.voicemail_info.VoicemailInfo"]
+    """<p>If one or more voicemails were recorded for the contact, this contains information about the voicemails.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -423,6 +426,12 @@ def serialize_json(value: Contact) -> dict:
 
         out["ContactLens"] = capo_connect.types.contact_lens.serialize_json(
             value["contact_lens"]
+        )
+    if "voicemail_info" in value:
+        import capo_connect.types.voicemail_info
+
+        out["VoicemailInfo"] = capo_connect.types.voicemail_info.serialize_json(
+            value["voicemail_info"]
         )
     return out
 
@@ -684,6 +693,12 @@ def deserialize_json(data: dict) -> Contact:
 
         out["contact_lens"] = capo_connect.types.contact_lens.deserialize_json(
             data["ContactLens"]
+        )
+    if data.get("VoicemailInfo") is not None:
+        import capo_connect.types.voicemail_info
+
+        out["voicemail_info"] = capo_connect.types.voicemail_info.deserialize_json(
+            data["VoicemailInfo"]
         )
     return out
 

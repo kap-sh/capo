@@ -12,7 +12,7 @@ class DeleteResourcePolicyResponse(TypedDict, closed=True):
     revision_id: NotRequired[
         "capo_eventbridgev2.types.policy_revision_id.PolicyRevisionId"
     ]
-    """Revision ID of the policy that was deleted. Absent when no policy was deleted."""
+    """<p>Revision ID of the policy that was deleted. Absent when no policy was deleted.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

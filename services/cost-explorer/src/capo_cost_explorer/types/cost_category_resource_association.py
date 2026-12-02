@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class CostCategoryResourceAssociation(TypedDict, closed=True):
     resource_arn: NotRequired["capo_cost_explorer.types.generic_arn.GenericArn"]
-    """<p> The unique identifier for an associated resource. </p>"""
+    """<p> The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted></code> or <code>arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId></code>. For a Reserved Instance, <code><accountId></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId></code>. </p>"""
     cost_category_name: NotRequired[
         "capo_cost_explorer.types.cost_category_name.CostCategoryName"
     ]

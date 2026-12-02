@@ -8,7 +8,7 @@ from capo_continuum.errors import ServiceError
 
 class InternalServerException_(TypedDict, closed=True):
     message: "str"
-    """Error description."""
+    """<p>Error description.</p>"""
 
 
 # --- restJson1 ser/de ---

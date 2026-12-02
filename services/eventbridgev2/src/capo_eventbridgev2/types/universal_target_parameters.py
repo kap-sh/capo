@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class UniversalTargetParameters(TypedDict, closed=True):
     input: "capo_eventbridgev2.types.universal_target_input.UniversalTargetInput"
-    """JSON string or JSONata expression that produces the API request. Supports {% ... %} JSONata expressions for dynamic values from the event."""
+    """<p>JSON string or JSONata expression that produces the API request. Supports {% ... %} JSONata expressions for dynamic values from the event.</p>"""
     invocation_timeout_seconds: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Timeout in seconds for each invocation of the target (1-30, default 30). Accepts a literal integer or a {% ... %} JSONata expression evaluated against the event at invocation time. A JSONata expression is syntax-checked at create time. Resolved values outside of the range [1, 30] will be constrained to the nearest bound at delivery time. Defaults to 30 seconds when unset."""
+    """<p>Timeout in seconds for each invocation of the target (1-30, default 30). Must be a literal integer; JSONata expressions are not supported for this field. String-typed to match the other targets' timeout fields. Defaults to 30s when unset.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

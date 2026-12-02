@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_channel.types.client_token
     import capo_partnercentral_channel.types.program
     import capo_partnercentral_channel.types.program_management_account_display_name
+    import capo_partnercentral_channel.types.program_management_account_type
     import capo_partnercentral_channel.types.tag_list
 
 
@@ -28,6 +29,10 @@ class CreateProgramManagementAccountRequest(TypedDict, closed=True):
     """<p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>"""
     tags: NotRequired["capo_partnercentral_channel.types.tag_list.TagList"]
     """<p>Key-value pairs to associate with the program management account.</p>"""
+    type: NotRequired[
+        "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+    ]
+    """<p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -48,6 +53,14 @@ def serialize_aws_json_1_0(value: CreateProgramManagementAccountRequest) -> dict
 
         out["tags"] = capo_partnercentral_channel.types.tag_list.serialize_aws_json_1_0(
             value["tags"]
+        )
+    if "type" in value:
+        import capo_partnercentral_channel.types.program_management_account_type
+
+        out["type"] = (
+            capo_partnercentral_channel.types.program_management_account_type.serialize_aws_json_1_0(
+                value["type"]
+            )
         )
     return out
 
@@ -88,6 +101,14 @@ def deserialize_aws_json_1_0(data: dict) -> CreateProgramManagementAccountReques
         out["tags"] = (
             capo_partnercentral_channel.types.tag_list.deserialize_aws_json_1_0(
                 data["tags"]
+            )
+        )
+    if data.get("type") is not None:
+        import capo_partnercentral_channel.types.program_management_account_type
+
+        out["type"] = (
+            capo_partnercentral_channel.types.program_management_account_type.deserialize_aws_json_1_0(
+                data["type"]
             )
         )
     return out

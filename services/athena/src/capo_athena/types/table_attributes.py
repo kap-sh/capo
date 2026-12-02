@@ -9,10 +9,10 @@ TableAttributes: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableAttributes) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: TableAttributes) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TableAttributes:
+def deserialize_json(data: str) -> TableAttributes:
     return cast(TableAttributes, data)

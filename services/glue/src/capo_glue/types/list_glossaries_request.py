@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_glue.types.page_size
+    import capo_glue.types.glossary_max_results
     import capo_glue.types.token
 
 
 class ListGlossariesRequest(TypedDict, closed=True):
-    max_results: NotRequired["capo_glue.types.page_size.PageSize"]
+    max_results: NotRequired["capo_glue.types.glossary_max_results.GlossaryMaxResults"]
     """<p>The maximum number of results to return in the response.</p>"""
     next_token: NotRequired["capo_glue.types.token.Token"]
     """<p>A continuation token, if this is a continuation call.</p>"""

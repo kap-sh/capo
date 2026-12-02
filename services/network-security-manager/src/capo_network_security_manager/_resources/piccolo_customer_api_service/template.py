@@ -38,6 +38,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.template_firewall_type
     import capo_network_security_manager.types.template_identifier
     import capo_network_security_manager.types.template_name
+    import capo_network_security_manager.types.template_owner
     import capo_network_security_manager.types.template_summary
     import capo_network_security_manager.types.update_template_input
     import capo_network_security_manager.types.update_template_output
@@ -346,6 +347,9 @@ class Template:
         status: Optional[
             "capo_network_security_manager.types.entity_status_filter.EntityStatusFilter"
         ] = None,
+        template_owner: Optional[
+            "capo_network_security_manager.types.template_owner.TemplateOwner"
+        ] = None,
     ) -> (
         "capo_network_security_manager.types.list_templates_output.ListTemplatesOutput"
     ):
@@ -355,6 +359,7 @@ class Template:
             max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
             next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
             status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            template_owner: <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -394,6 +399,8 @@ class Template:
             input_["next_token"] = next_token
         if status is not None:
             input_["status"] = status
+        if template_owner is not None:
+            input_["template_owner"] = template_owner
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -426,6 +433,7 @@ class Template:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -837,6 +845,9 @@ class AsyncTemplate:
         status: Optional[
             "capo_network_security_manager.types.entity_status_filter.EntityStatusFilter"
         ] = None,
+        template_owner: Optional[
+            "capo_network_security_manager.types.template_owner.TemplateOwner"
+        ] = None,
     ) -> (
         "capo_network_security_manager.types.list_templates_output.ListTemplatesOutput"
     ):
@@ -846,6 +857,7 @@ class AsyncTemplate:
             max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
             next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
             status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            template_owner: <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -886,6 +898,8 @@ class AsyncTemplate:
             input_["next_token"] = next_token
         if status is not None:
             input_["status"] = status
+        if template_owner is not None:
+            input_["template_owner"] = template_owner
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -918,6 +932,7 @@ class AsyncTemplate:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.

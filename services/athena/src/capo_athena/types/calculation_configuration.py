@@ -13,15 +13,15 @@ class CalculationConfiguration(TypedDict, closed=True):
     """<p>A string that contains the code for the calculation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CalculationConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CalculationConfiguration) -> dict:
     out: dict = {}
     if "code_block" in value:
         out["CodeBlock"] = value["code_block"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CalculationConfiguration:
+def deserialize_json(data: dict) -> CalculationConfiguration:
     out: CalculationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CodeBlock") is not None:
         out["code_block"] = data["CodeBlock"]

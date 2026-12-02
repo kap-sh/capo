@@ -15,28 +15,24 @@ class GetNotebookMetadataOutput(TypedDict, closed=True):
     """<p>The metadata that is returned for the specified notebook ID.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetNotebookMetadataOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetNotebookMetadataOutput) -> dict:
     out: dict = {}
     if "notebook_metadata" in value:
         import capo_athena.types.notebook_metadata
 
-        out["NotebookMetadata"] = (
-            capo_athena.types.notebook_metadata.serialize_aws_json_1_1(
-                value["notebook_metadata"]
-            )
+        out["NotebookMetadata"] = capo_athena.types.notebook_metadata.serialize_json(
+            value["notebook_metadata"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetNotebookMetadataOutput:
+def deserialize_json(data: dict) -> GetNotebookMetadataOutput:
     out: GetNotebookMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookMetadata") is not None:
         import capo_athena.types.notebook_metadata
 
-        out["notebook_metadata"] = (
-            capo_athena.types.notebook_metadata.deserialize_aws_json_1_1(
-                data["NotebookMetadata"]
-            )
+        out["notebook_metadata"] = capo_athena.types.notebook_metadata.deserialize_json(
+            data["NotebookMetadata"]
         )
     return out

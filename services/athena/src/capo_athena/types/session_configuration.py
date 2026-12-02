@@ -30,8 +30,8 @@ class SessionConfiguration(TypedDict, closed=True):
     ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: SessionConfiguration) -> dict:
     out: dict = {}
     if "execution_role" in value:
         out["ExecutionRole"] = value["execution_role"]
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: SessionConfiguration) -> dict:
         import capo_athena.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_athena.types.encryption_configuration.serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionConfiguration:
+def deserialize_json(data: dict) -> SessionConfiguration:
     out: SessionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionRole") is not None:
         out["execution_role"] = data["ExecutionRole"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionConfiguration:
         import capo_athena.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_athena.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.encryption_configuration.deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )

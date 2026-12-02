@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class DescribeKeyValueStoreRequest(TypedDict, closed=True):
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
 
 
 # --- restJson1 ser/de ---

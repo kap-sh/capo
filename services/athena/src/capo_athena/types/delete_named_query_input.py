@@ -13,17 +13,12 @@ class DeleteNamedQueryInput(TypedDict, closed=True):
     """<p>The unique ID of the query to delete.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteNamedQueryInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: DeleteNamedQueryInput) -> dict:
     out: dict = {}
-    out["NamedQueryId"] = value["named_query_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteNamedQueryInput:
+def deserialize_json(data: dict) -> DeleteNamedQueryInput:
     out: DeleteNamedQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("NamedQueryId") is not None:
-        out["named_query_id"] = data["NamedQueryId"]
-    else:
-        out["named_query_id"] = ""
     return out

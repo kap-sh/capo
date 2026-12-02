@@ -38,7 +38,9 @@ if TYPE_CHECKING:
     import capo_kafka.types.__integer
     import capo_kafka.types.__integer_min1
     import capo_kafka.types.__integer_min1_max15
+    import capo_kafka.types.__integer_min1_max500
     import capo_kafka.types.__list_of__string
+    import capo_kafka.types.__list_of__string_min1_max256
     import capo_kafka.types.__list_of_broker_ebs_volume_info
     import capo_kafka.types.__list_of_kafka_cluster
     import capo_kafka.types.__list_of_replication_info
@@ -50,6 +52,11 @@ if TYPE_CHECKING:
     import capo_kafka.types.__string_min1_max64
     import capo_kafka.types.__string_min1_max128
     import capo_kafka.types.__string_min1_max128_pattern09_a_za_z09_a_za_z0
+    import capo_kafka.types.__string_min1_max256
+    import capo_kafka.types.assessment_finding
+    import capo_kafka.types.assessment_info
+    import capo_kafka.types.assessment_parameters
+    import capo_kafka.types.assessment_type
     import capo_kafka.types.batch_associate_scram_secret_request
     import capo_kafka.types.batch_associate_scram_secret_response
     import capo_kafka.types.batch_disassociate_scram_secret_request
@@ -67,6 +74,8 @@ if TYPE_CHECKING:
     import capo_kafka.types.configuration_revision
     import capo_kafka.types.connectivity_info
     import capo_kafka.types.consumer_group_replication_update
+    import capo_kafka.types.create_assessment_request
+    import capo_kafka.types.create_assessment_response
     import capo_kafka.types.create_channel_request
     import capo_kafka.types.create_channel_response
     import capo_kafka.types.create_cluster_request
@@ -81,6 +90,8 @@ if TYPE_CHECKING:
     import capo_kafka.types.create_topic_response
     import capo_kafka.types.create_vpc_connection_request
     import capo_kafka.types.create_vpc_connection_response
+    import capo_kafka.types.delete_assessment_request
+    import capo_kafka.types.delete_assessment_response
     import capo_kafka.types.delete_channel_request
     import capo_kafka.types.delete_channel_response
     import capo_kafka.types.delete_cluster_policy_request
@@ -95,6 +106,8 @@ if TYPE_CHECKING:
     import capo_kafka.types.delete_topic_response
     import capo_kafka.types.delete_vpc_connection_request
     import capo_kafka.types.delete_vpc_connection_response
+    import capo_kafka.types.describe_assessment_request
+    import capo_kafka.types.describe_assessment_response
     import capo_kafka.types.describe_channel_request
     import capo_kafka.types.describe_channel_response
     import capo_kafka.types.describe_cluster_operation_request
@@ -113,6 +126,8 @@ if TYPE_CHECKING:
     import capo_kafka.types.describe_replicator_response
     import capo_kafka.types.describe_topic_partitions_request
     import capo_kafka.types.describe_topic_partitions_response
+    import capo_kafka.types.describe_topic_reassignment_request
+    import capo_kafka.types.describe_topic_reassignment_response
     import capo_kafka.types.describe_topic_request
     import capo_kafka.types.describe_topic_response
     import capo_kafka.types.describe_vpc_connection_request
@@ -129,6 +144,10 @@ if TYPE_CHECKING:
     import capo_kafka.types.iceberg_destination_configuration
     import capo_kafka.types.iceberg_destination_update
     import capo_kafka.types.kafka_version
+    import capo_kafka.types.list_assessment_findings_request
+    import capo_kafka.types.list_assessment_findings_response
+    import capo_kafka.types.list_assessments_request
+    import capo_kafka.types.list_assessments_response
     import capo_kafka.types.list_channels_request
     import capo_kafka.types.list_channels_response
     import capo_kafka.types.list_client_vpc_connections_request
@@ -155,6 +174,8 @@ if TYPE_CHECKING:
     import capo_kafka.types.list_scram_secrets_response
     import capo_kafka.types.list_tags_for_resource_request
     import capo_kafka.types.list_tags_for_resource_response
+    import capo_kafka.types.list_topic_reassignments_request
+    import capo_kafka.types.list_topic_reassignments_response
     import capo_kafka.types.list_topics_request
     import capo_kafka.types.list_topics_response
     import capo_kafka.types.list_vpc_connections_request
@@ -177,10 +198,16 @@ if TYPE_CHECKING:
     import capo_kafka.types.s3_destination_configuration
     import capo_kafka.types.s3_destination_update
     import capo_kafka.types.serverless_request
+    import capo_kafka.types.start_topic_reassignment_request
+    import capo_kafka.types.start_topic_reassignment_response
+    import capo_kafka.types.stop_topic_reassignment_request
+    import capo_kafka.types.stop_topic_reassignment_response
     import capo_kafka.types.storage_mode
     import capo_kafka.types.tag_resource_request
     import capo_kafka.types.topic_info
     import capo_kafka.types.topic_partition_info
+    import capo_kafka.types.topic_reassignment
+    import capo_kafka.types.topic_reassignment_info
     import capo_kafka.types.topic_replication_update
     import capo_kafka.types.untag_resource_request
     import capo_kafka.types.update_broker_count_request
@@ -439,6 +466,75 @@ class AsyncKafkaClient:
         }
         if secret_arn_list is not None:
             input_["secret_arn_list"] = secret_arn_list
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_assessment(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        assessment_parameters: Optional[
+            "capo_kafka.types.assessment_parameters.AssessmentParameters"
+        ] = None,
+        assessment_type: Optional[
+            "capo_kafka.types.assessment_type.AssessmentType"
+        ] = None,
+        tags: Optional["capo_kafka.types.__map_of__string.__mapOf__string"] = None,
+    ) -> "capo_kafka.types.create_assessment_response.CreateAssessmentResponse":
+        """<p>Creates a new assessment for the specified cluster. Kicks off an asynchronous scan.</p>
+
+        Args:
+            assessment_parameters: <p>Optional type-specific parameters for the assessment.</p>
+            assessment_type: <p>The type of assessment to perform.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to assess.</p>
+            tags: <p>The tags to attach to the assessment.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.conflict_exception.ConflictException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.create_assessment_request.CreateAssessmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.create_assessment_response.CreateAssessmentResponse"
+        ]:
+            import capo_kafka._operations.kafka.create_assessment
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.create_assessment.async_create_assessment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateAssessment")
+        )
+        input_: capo_kafka.types.create_assessment_request.CreateAssessmentRequest = {
+            "cluster_arn": cluster_arn
+        }
+        if assessment_parameters is not None:
+            input_["assessment_parameters"] = assessment_parameters
+        if assessment_type is not None:
+            input_["assessment_type"] = assessment_type
+        if tags is not None:
+            input_["tags"] = tags
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1037,6 +1133,62 @@ class AsyncKafkaClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_assessment(
+        self,
+        assessment_arn: "capo_kafka.types.__string.__string",
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+    ) -> "capo_kafka.types.delete_assessment_response.DeleteAssessmentResponse":
+        """<p>Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota.</p>
+
+        Args:
+            assessment_arn: <p>The Amazon Resource Name (ARN) of the assessment to delete.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.conflict_exception.ConflictException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.delete_assessment_request.DeleteAssessmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.delete_assessment_response.DeleteAssessmentResponse"
+        ]:
+            import capo_kafka._operations.kafka.delete_assessment
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.delete_assessment.async_delete_assessment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAssessment")
+        )
+        input_: capo_kafka.types.delete_assessment_request.DeleteAssessmentRequest = {
+            "assessment_arn": assessment_arn,
+            "cluster_arn": cluster_arn,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_channel(
         self,
         channel_arn: "capo_kafka.types.__string.__string",
@@ -1398,6 +1550,61 @@ class AsyncKafkaClient:
         )
         input_: capo_kafka.types.delete_vpc_connection_request.DeleteVpcConnectionRequest = {
             "arn": arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def describe_assessment(
+        self,
+        assessment_arn: "capo_kafka.types.__string.__string",
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+    ) -> "capo_kafka.types.describe_assessment_response.DescribeAssessmentResponse":
+        """<p>Returns the status and summary of an assessment.</p>
+
+        Args:
+            assessment_arn: <p>The Amazon Resource Name (ARN) of the assessment.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.describe_assessment_request.DescribeAssessmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.describe_assessment_response.DescribeAssessmentResponse"
+        ]:
+            import capo_kafka._operations.kafka.describe_assessment
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.describe_assessment.async_describe_assessment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeAssessment")
+        )
+        input_: capo_kafka.types.describe_assessment_request.DescribeAssessmentRequest = {
+            "assessment_arn": assessment_arn,
+            "cluster_arn": cluster_arn,
         }
 
         response = await aexecute_pipeline(
@@ -1963,6 +2170,61 @@ class AsyncKafkaClient:
             if not _token:
                 break
 
+    async def describe_topic_reassignment(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        topic_reassignment_operation_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+    ) -> "capo_kafka.types.describe_topic_reassignment_response.DescribeTopicReassignmentResponse":
+        """<p>Returns the status and progress of a topic reassignment operation.</p>
+
+        Args:
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            topic_reassignment_operation_arn: <p>The Amazon Resource Name (ARN) of the topic reassignment operation.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.describe_topic_reassignment_request.DescribeTopicReassignmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.describe_topic_reassignment_response.DescribeTopicReassignmentResponse"
+        ]:
+            import capo_kafka._operations.kafka.describe_topic_reassignment
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.describe_topic_reassignment.async_describe_topic_reassignment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeTopicReassignment")
+        )
+        input_: capo_kafka.types.describe_topic_reassignment_request.DescribeTopicReassignmentRequest = {
+            "cluster_arn": cluster_arn,
+            "topic_reassignment_operation_arn": topic_reassignment_operation_arn,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def describe_vpc_connection(
         self,
         arn: "capo_kafka.types.__string.__string",
@@ -2164,6 +2426,200 @@ class AsyncKafkaClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def list_assessment_findings(
+        self,
+        assessment_arn: "capo_kafka.types.__string.__string",
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        category: Optional["capo_kafka.types.__string.__string"] = None,
+        max_results: Optional[
+            "capo_kafka.types.__integer_min1_max500.__integerMin1Max500"
+        ] = None,
+        next_token: Optional["capo_kafka.types.__string.__string"] = None,
+        severity: Optional["capo_kafka.types.__string.__string"] = None,
+    ) -> "capo_kafka.types.list_assessment_findings_response.ListAssessmentFindingsResponse":
+        """<p>Returns the findings for a completed assessment. Paginated.</p>
+
+        Args:
+            assessment_arn: <p>The Amazon Resource Name (ARN) of the assessment.</p>
+            category: <p>Optional filter. Only return findings matching this category.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_results: <p>Maximum number of findings to return. Default 100, maximum 500.</p>
+            next_token: <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
+            severity: <p>Optional filter. Only return findings matching this severity.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.conflict_exception.ConflictException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.list_assessment_findings_request.ListAssessmentFindingsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.list_assessment_findings_response.ListAssessmentFindingsResponse"
+        ]:
+            import capo_kafka._operations.kafka.list_assessment_findings
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.list_assessment_findings.async_list_assessment_findings(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAssessmentFindings")
+        )
+        input_: capo_kafka.types.list_assessment_findings_request.ListAssessmentFindingsRequest = {
+            "assessment_arn": assessment_arn,
+            "cluster_arn": cluster_arn,
+        }
+        if category is not None:
+            input_["category"] = category
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if severity is not None:
+            input_["severity"] = severity
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_assessment_findings(
+        self,
+        assessment_arn: "capo_kafka.types.__string.__string",
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        category: Optional["capo_kafka.types.__string.__string"] = None,
+        max_results: Optional[
+            "capo_kafka.types.__integer_min1_max500.__integerMin1Max500"
+        ] = None,
+        next_token: Optional["capo_kafka.types.__string.__string"] = None,
+        severity: Optional["capo_kafka.types.__string.__string"] = None,
+    ) -> "AsyncIterator[capo_kafka.types.assessment_finding.AssessmentFinding]":
+        _token = next_token
+        while True:
+            _response = await self.list_assessment_findings(
+                assessment_arn,
+                cluster_arn,
+                config_overrides=config_overrides,
+                category=category,
+                max_results=max_results,
+                next_token=_token,
+                severity=severity,
+            )
+            _page = _resolve_path(_response, ("findings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_assessments(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        assessment_type: Optional["capo_kafka.types.__string.__string"] = None,
+        max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_kafka.types.__string.__string"] = None,
+    ) -> "capo_kafka.types.list_assessments_response.ListAssessmentsResponse":
+        """<p>Returns a list of assessments for the specified cluster. Optionally filterable by assessment type.</p>
+
+        Args:
+            assessment_type: <p>Optional filter. The type of assessment to filter by.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster to list assessments for.</p>
+            max_results: <p>Maximum number of assessments to return. Default 25, maximum 100.</p>
+            next_token: <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.list_assessments_request.ListAssessmentsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.list_assessments_response.ListAssessmentsResponse"
+        ]:
+            import capo_kafka._operations.kafka.list_assessments
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.list_assessments.async_list_assessments(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAssessments")
+        )
+        input_: capo_kafka.types.list_assessments_request.ListAssessmentsRequest = {
+            "cluster_arn": cluster_arn
+        }
+        if assessment_type is not None:
+            input_["assessment_type"] = assessment_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_assessments(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        assessment_type: Optional["capo_kafka.types.__string.__string"] = None,
+        max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_kafka.types.__string.__string"] = None,
+    ) -> "AsyncIterator[capo_kafka.types.assessment_info.AssessmentInfo]":
+        _token = next_token
+        while True:
+            _response = await self.list_assessments(
+                cluster_arn,
+                config_overrides=config_overrides,
+                assessment_type=assessment_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("assessments",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def list_channels(
         self,
@@ -3164,6 +3620,97 @@ class AsyncKafkaClient:
         await response.response.aclose()
         return response.output
 
+    async def list_topic_reassignments(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_kafka.types.__string.__string"] = None,
+        status_filter: Optional["capo_kafka.types.__string.__string"] = None,
+    ) -> "capo_kafka.types.list_topic_reassignments_response.ListTopicReassignmentsResponse":
+        """<p>Lists topic reassignment operations for a cluster.</p>
+
+        Args:
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_results: <p>Maximum number of reassignment operations to return. Default 50, maximum 100.</p>
+            next_token: <p>If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.</p>
+            status_filter: <p>Optional filter. Only return reassignments matching these statuses.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.list_topic_reassignments_request.ListTopicReassignmentsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.list_topic_reassignments_response.ListTopicReassignmentsResponse"
+        ]:
+            import capo_kafka._operations.kafka.list_topic_reassignments
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.list_topic_reassignments.async_list_topic_reassignments(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListTopicReassignments")
+        )
+        input_: capo_kafka.types.list_topic_reassignments_request.ListTopicReassignmentsRequest = {
+            "cluster_arn": cluster_arn
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if status_filter is not None:
+            input_["status_filter"] = status_filter
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_topic_reassignments(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        max_results: Optional["capo_kafka.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_kafka.types.__string.__string"] = None,
+        status_filter: Optional["capo_kafka.types.__string.__string"] = None,
+    ) -> (
+        "AsyncIterator[capo_kafka.types.topic_reassignment_info.TopicReassignmentInfo]"
+    ):
+        _token = next_token
+        while True:
+            _response = await self.list_topic_reassignments(
+                cluster_arn,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                status_filter=status_filter,
+            )
+            _page = _resolve_path(_response, ("reassignments",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_topics(
         self,
         cluster_arn: "capo_kafka.types.__string.__string",
@@ -3494,6 +4041,138 @@ class AsyncKafkaClient:
         await response.response.aclose()
         return response.output
 
+    async def start_topic_reassignment(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+        client_token: Optional[
+            "capo_kafka.types.__string_min1_max64.__stringMin1Max64"
+        ] = None,
+        target_instance_type: Optional[
+            "capo_kafka.types.__string_min1_max256.__stringMin1Max256"
+        ] = None,
+        topics_to_exclude: Optional[
+            "capo_kafka.types.__list_of__string_min1_max256.__listOf__stringMin1Max256"
+        ] = None,
+        topics_to_include: Optional[
+            "capo_kafka.types.__list_of__string_min1_max256.__listOf__stringMin1Max256"
+        ] = None,
+    ) -> "capo_kafka.types.start_topic_reassignment_response.StartTopicReassignmentResponse":
+        """<p>Initiates topic partition reassignment between broker types in a mixed-mode cluster.</p>
+
+        Args:
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token within 24 hours, the API returns the original response without creating a duplicate operation.</p>
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            target_instance_type: <p>Instance type of the target brokers. Must exist in the cluster. Use Express instance type (e.g., express.m7g.large) for Standard-to-Express migration. Use Standard instance type (e.g., kafka.m7g.large) to move topics back to Standard.</p>
+            topics_to_exclude: <p>Regex patterns for topics to exclude from reassignment. Evaluated after include patterns.</p>
+            topics_to_include: <p>Regex patterns for topics to reassign. Use ['.*'] for all topics. Max 10 patterns.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.conflict_exception.ConflictException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.start_topic_reassignment_request.StartTopicReassignmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.start_topic_reassignment_response.StartTopicReassignmentResponse"
+        ]:
+            import capo_kafka._operations.kafka.start_topic_reassignment
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.start_topic_reassignment.async_start_topic_reassignment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartTopicReassignment")
+        )
+        input_: capo_kafka.types.start_topic_reassignment_request.StartTopicReassignmentRequest = {
+            "cluster_arn": cluster_arn
+        }
+        if client_token is not None:
+            input_["client_token"] = client_token
+        if target_instance_type is not None:
+            input_["target_instance_type"] = target_instance_type
+        if topics_to_exclude is not None:
+            input_["topics_to_exclude"] = topics_to_exclude
+        if topics_to_include is not None:
+            input_["topics_to_include"] = topics_to_include
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def stop_topic_reassignment(
+        self,
+        cluster_arn: "capo_kafka.types.__string.__string",
+        topic_reassignment_operation_arn: "capo_kafka.types.__string.__string",
+        *,
+        config_overrides: Optional[AsyncKafkaClientConfig] = None,
+    ) -> "capo_kafka.types.stop_topic_reassignment_response.StopTopicReassignmentResponse":
+        """<p>Stops an active topic reassignment operation.</p>
+
+        Args:
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            topic_reassignment_operation_arn: <p>The Amazon Resource Name (ARN) of the topic reassignment operation to stop.</p>
+
+        Raises:
+            capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
+            capo_kafka.errors.forbidden_exception.ForbiddenException: <p>Returns information about an error.</p>
+            capo_kafka.errors.internal_server_error_exception.InternalServerErrorException: <p>Returns information about an error.</p>
+            capo_kafka.errors.not_found_exception.NotFoundException: <p>Returns information about an error.</p>
+            capo_kafka.errors.service_unavailable_exception.ServiceUnavailableException: <p>Returns information about an error.</p>
+            capo_kafka.errors.too_many_requests_exception.TooManyRequestsException: <p>Returns information about an error.</p>
+            capo_kafka.errors.unauthorized_exception.UnauthorizedException: <p>Returns information about an error.</p>
+            capo_kafka.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_kafka.types.stop_topic_reassignment_request.StopTopicReassignmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_kafka.types.stop_topic_reassignment_response.StopTopicReassignmentResponse"
+        ]:
+            import capo_kafka._operations.kafka.stop_topic_reassignment
+
+            (
+                output,
+                http_response,
+            ) = await capo_kafka._operations.kafka.stop_topic_reassignment.async_stop_topic_reassignment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StopTopicReassignment")
+        )
+        input_: capo_kafka.types.stop_topic_reassignment_request.StopTopicReassignmentRequest = {
+            "cluster_arn": cluster_arn,
+            "topic_reassignment_operation_arn": topic_reassignment_operation_arn,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def tag_resource(
         self,
         resource_arn: "capo_kafka.types.__string.__string",
@@ -3723,13 +4402,17 @@ class AsyncKafkaClient:
         config_overrides: Optional[AsyncKafkaClientConfig] = None,
         current_version: Optional["capo_kafka.types.__string.__string"] = None,
         target_instance_type: Optional["capo_kafka.types.__string.__string"] = None,
+        topic_reassignment: Optional[
+            "capo_kafka.types.topic_reassignment.TopicReassignment"
+        ] = None,
     ) -> "capo_kafka.types.update_broker_type_response.UpdateBrokerTypeResponse":
         """<p>Updates EC2 instance type.</p>
 
         Args:
             cluster_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies the cluster.</p>
             current_version: <p>The cluster version that you want to change. After this operation completes successfully, the cluster will have a new version.</p>
-            target_instance_type: <p>The Amazon MSK broker type that you want all of the brokers in this cluster to be.</p>
+            target_instance_type: <p>The type of Amazon EC2 instances to use for Kafka brokers. For in-place upgrades to Express, use the composite format to initiate mixed mode, the Express instance type to complete the upgrade, or the Standard instance type to rollback.</p>
+            topic_reassignment: <p>Controls automatic topic reassignment when entering mixed broker mode. When set to AUTO, MSK automatically reassigns all topics to the target broker type after adding new brokers. When set to MANUAL (default), customers manage topic reassignment using the StartTopicReassignment API. Only valid when targetInstanceType is a composite mixed-mode value. Must be set to MANUAL before completing the upgrade or rolling back.</p>
 
         Raises:
             capo_kafka.errors.bad_request_exception.BadRequestException: <p>Returns information about an error.</p>
@@ -3767,6 +4450,8 @@ class AsyncKafkaClient:
             input_["current_version"] = current_version
         if target_instance_type is not None:
             input_["target_instance_type"] = target_instance_type
+        if topic_reassignment is not None:
+            input_["topic_reassignment"] = topic_reassignment
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

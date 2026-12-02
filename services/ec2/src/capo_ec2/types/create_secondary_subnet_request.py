@@ -21,15 +21,15 @@ class CreateSecondarySubnetRequest(TypedDict, closed=True):
     availability_zone: NotRequired[
         "capo_ec2.types.availability_zone_name.AvailabilityZoneName"
     ]
-    """<p>The Availability Zone for the secondary subnet. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>"""
+    """<p>The Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network.</p>"""
     availability_zone_id: NotRequired[
         "capo_ec2.types.availability_zone_id.AvailabilityZoneId"
     ]
-    """<p>The ID of the Availability Zone for the secondary subnet. This option is preferred over <code>AvailabilityZone</code> as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>"""
+    """<p>The ID of the Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts.</p>"""
     dry_run: NotRequired["capo_ec2.types.boolean.Boolean"]
     """<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>"""
     ipv4_cidr_block: NotRequired["capo_ec2.types.string.String"]
-    """<p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.</p>"""
+    """<p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.</p>"""
     secondary_network_id: NotRequired[
         "capo_ec2.types.secondary_network_id.SecondaryNetworkId"
     ]
@@ -38,6 +38,8 @@ class CreateSecondarySubnetRequest(TypedDict, closed=True):
         "capo_ec2.types.tag_specification_list.TagSpecificationList"
     ]
     """<p>The tags to assign to the secondary subnet.</p>"""
+    ipv6_cidr_block: NotRequired["capo_ec2.types.string.String"]
+    """<p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for <code>virtual-edge</code> secondary networks.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -67,6 +69,8 @@ def serialize_ec2_query(
         capo_ec2.types.tag_specification_list.serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
+    if "ipv6_cidr_block" in value:
+        pairs.append((f"{key_prefix}Ipv6CidrBlock", str(value["ipv6_cidr_block"])))
 
 
 def deserialize_ec2_query(el: Element) -> CreateSecondarySubnetRequest:
@@ -98,4 +102,7 @@ def deserialize_ec2_query(el: Element) -> CreateSecondarySubnetRequest:
                 child_tag_specifications
             )
         )
+    child_ipv6_cidr_block = el.find("Ipv6CidrBlock")
+    if child_ipv6_cidr_block is not None:
+        out["ipv6_cidr_block"] = str(child_ipv6_cidr_block.text or "")
     return out

@@ -10,6 +10,7 @@ ImageFailureCode: TypeAlias = Literal[
     "MissingDigestAndTag",
     "ImageReferencedByManifestList",
     "KmsError",
+    "ImageNotEligibleForDeletion",
 ]
 
 

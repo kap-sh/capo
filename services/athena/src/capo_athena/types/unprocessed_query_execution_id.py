@@ -21,8 +21,8 @@ class UnprocessedQueryExecutionId(TypedDict, closed=True):
     """<p>The error message returned when the query execution failed to process, if applicable.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnprocessedQueryExecutionId) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UnprocessedQueryExecutionId) -> dict:
     out: dict = {}
     if "query_execution_id" in value:
         out["QueryExecutionId"] = value["query_execution_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: UnprocessedQueryExecutionId) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UnprocessedQueryExecutionId:
+def deserialize_json(data: dict) -> UnprocessedQueryExecutionId:
     out: UnprocessedQueryExecutionId = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionId") is not None:
         out["query_execution_id"] = data["QueryExecutionId"]

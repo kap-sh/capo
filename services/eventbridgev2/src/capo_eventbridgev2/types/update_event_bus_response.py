@@ -17,18 +17,25 @@ if TYPE_CHECKING:
 
 class UpdateEventBusResponse(TypedDict, closed=True):
     event_bus_arn: NotRequired["capo_eventbridgev2.types.event_bus_arn.EventBusArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     name: NotRequired["capo_eventbridgev2.types.event_bus_name.EventBusName"]
+    """<p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>"""
     description: NotRequired["capo_eventbridgev2.types.description.Description"]
+    """<p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>"""
     encryption_configuration: NotRequired[
         "capo_eventbridgev2.types.encryption_configuration.EncryptionConfiguration"
     ]
+    """<p>Encryption configuration for an event bus.</p>"""
     storage_configuration: NotRequired[
         "capo_eventbridgev2.types.storage_configuration_output.StorageConfigurationOutput"
     ]
+    """<p>Event storage configuration of an event bus, as returned on reads.</p>"""
     state: NotRequired["capo_eventbridgev2.types.bus_state.BusState"]
+    """<p>Lifecycle state of an event bus.</p> <ul> <li> <p>CREATING: Bus creation is in progress.</p> </li> <li> <p>CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.</p> </li> <li> <p>ACTIVE: Bus is fully operational and can accept events.</p> </li> <li> <p>UPDATING: Bus update is in progress.</p> </li> <li> <p>UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.</p> </li> <li> <p>DELETING: Bus deletion is actively in progress.</p> </li> <li> <p>DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.</p> </li> </ul>"""
     state_reason: NotRequired["capo_eventbridgev2.types.state_reason.StateReason"]
+    """<p>Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.</p>"""
     last_modified_time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the event bus was last modified."""
+    """<p>The time the event bus was last modified.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

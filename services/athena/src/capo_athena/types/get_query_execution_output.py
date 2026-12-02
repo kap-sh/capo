@@ -13,28 +13,24 @@ class GetQueryExecutionOutput(TypedDict, closed=True):
     """<p>Information about the query execution.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQueryExecutionOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetQueryExecutionOutput) -> dict:
     out: dict = {}
     if "query_execution" in value:
         import capo_athena.types.query_execution
 
-        out["QueryExecution"] = (
-            capo_athena.types.query_execution.serialize_aws_json_1_1(
-                value["query_execution"]
-            )
+        out["QueryExecution"] = capo_athena.types.query_execution.serialize_json(
+            value["query_execution"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetQueryExecutionOutput:
+def deserialize_json(data: dict) -> GetQueryExecutionOutput:
     out: GetQueryExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecution") is not None:
         import capo_athena.types.query_execution
 
-        out["query_execution"] = (
-            capo_athena.types.query_execution.deserialize_aws_json_1_1(
-                data["QueryExecution"]
-            )
+        out["query_execution"] = capo_athena.types.query_execution.deserialize_json(
+            data["QueryExecution"]
         )
     return out

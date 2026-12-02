@@ -33,8 +33,8 @@ from capo_partnercentral_selling import AsyncPartnerCentralSellingClient
 
 async def main():
     async with AsyncPartnerCentralSellingClient() as partner_central_selling:
-        # Example: paginate over list_engagements
-        async for item in partner_central_selling.iter_list_engagements():
+        # Example: paginate over search_customer_accounts
+        async for item in partner_central_selling.iter_search_customer_accounts():
             print(item)
 ```
 

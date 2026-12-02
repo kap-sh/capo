@@ -13,13 +13,13 @@ class StepFunctionsParameters(TypedDict, closed=True):
     invocation_type: NotRequired[
         "capo_eventbridgev2.types.invocation_type.InvocationType"
     ]
-    """Selects StartExecution (EVENT) or StartSyncExecution (REQUEST_RESPONSE) at delivery."""
+    """<p>Selects StartExecution (EVENT) or StartSyncExecution (REQUEST_RESPONSE) at delivery.</p>"""
     name: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Name for the execution. Must be unique per account/region/state machine. Accepts JSONata expression."""
+    """<p>Name for the execution. Must be unique per account/region/state machine. Accepts JSONata expression.</p>"""
     trace_header: NotRequired["capo_eventbridgev2.types.string.String"]
-    """X-Ray trace header for distributed tracing. Accepts JSONata expression."""
+    """<p>X-Ray trace header for distributed tracing. Accepts JSONata expression.</p>"""
     invocation_timeout_seconds: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression."""
+    """<p>Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

@@ -151,6 +151,8 @@
 - [CloudConnectorMaxResults](cloud_connector_max_results.md)
 - [CloudConnectorSummary](cloud_connector_summary.md)
 - [CloudConnectorSummaryList](cloud_connector_summary_list.md)
+- [CloudProvider](cloud_provider.md)
+- [CloudProviderList](cloud_provider_list.md)
 - [CloudWatchLogGroupName](cloud_watch_log_group_name.md)
 - [CloudWatchOutputConfig](cloud_watch_output_config.md)
 - [CloudWatchOutputEnabled](cloud_watch_output_enabled.md)

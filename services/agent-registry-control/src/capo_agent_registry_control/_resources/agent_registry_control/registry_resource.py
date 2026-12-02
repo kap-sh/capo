@@ -33,6 +33,8 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.list_registries_response
     import capo_agent_registry_control.types.max_results
     import capo_agent_registry_control.types.next_token
+    import capo_agent_registry_control.types.record_visibility_configuration_document
+    import capo_agent_registry_control.types.record_visibility_configuration_update
     import capo_agent_registry_control.types.registry_filter_list
     import capo_agent_registry_control.types.registry_identifier
     import capo_agent_registry_control.types.registry_name
@@ -86,6 +88,9 @@ class RegistryResource:
         auto_detection_configuration: Optional[
             "capo_agent_registry_control.types.auto_detection_configuration.AutoDetectionConfiguration"
         ] = None,
+        record_visibility_configuration: Optional[
+            "capo_agent_registry_control.types.record_visibility_configuration_document.RecordVisibilityConfigurationDocument"
+        ] = None,
     ) -> "capo_agent_registry_control.types.create_registry_response.CreateRegistryResponse":
         """<p>Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY.</p>
 
@@ -99,6 +104,7 @@ class RegistryResource:
             approval_configuration: <p>Approval configuration for registry records</p>
             custom_metadata_schema_configuration: <p>The optional custom metadata schema configuration for the registry. When provided, registry records can carry structured metadata validated against this schema.</p>
             auto_detection_configuration: <p>The optional auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. Omit this field for registries whose records are managed exclusively through the Agent Registry Control API.</p>
+            record_visibility_configuration: <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -159,6 +165,8 @@ class RegistryResource:
             )
         if auto_detection_configuration is not None:
             input_["auto_detection_configuration"] = auto_detection_configuration
+        if record_visibility_configuration is not None:
+            input_["record_visibility_configuration"] = record_visibility_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -250,6 +258,9 @@ class RegistryResource:
         auto_detection_configuration: Optional[
             "capo_agent_registry_control.types.updated_auto_detection_configuration.UpdatedAutoDetectionConfiguration"
         ] = None,
+        record_visibility_configuration: Optional[
+            "capo_agent_registry_control.types.record_visibility_configuration_update.RecordVisibilityConfigurationUpdate"
+        ] = None,
     ) -> "capo_agent_registry_control.types.update_registry_response.UpdateRegistryResponse":
         """<p>Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed.</p>
 
@@ -261,6 +272,7 @@ class RegistryResource:
             approval_configuration: <p>The updated approval configuration. The change applies only to records that move to PENDING_APPROVAL after the update; records already in PENDING_APPROVAL are unaffected.</p>
             custom_metadata_schema_configuration: <p>The new custom metadata schema configuration, which replaces the current one. You can add fields and allowed values, but you can't remove a field or an allowed value, or change a field's type.</p>
             auto_detection_configuration: <p>The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply <code>optionalValue</code> to replace it.</p>
+            record_visibility_configuration: <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -330,6 +342,8 @@ class RegistryResource:
             )
         if auto_detection_configuration is not None:
             input_["auto_detection_configuration"] = auto_detection_configuration
+        if record_visibility_configuration is not None:
+            input_["record_visibility_configuration"] = record_visibility_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -493,6 +507,9 @@ class AsyncRegistryResource:
         auto_detection_configuration: Optional[
             "capo_agent_registry_control.types.auto_detection_configuration.AutoDetectionConfiguration"
         ] = None,
+        record_visibility_configuration: Optional[
+            "capo_agent_registry_control.types.record_visibility_configuration_document.RecordVisibilityConfigurationDocument"
+        ] = None,
     ) -> "capo_agent_registry_control.types.create_registry_response.CreateRegistryResponse":
         """<p>Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY.</p>
 
@@ -506,6 +523,7 @@ class AsyncRegistryResource:
             approval_configuration: <p>Approval configuration for registry records</p>
             custom_metadata_schema_configuration: <p>The optional custom metadata schema configuration for the registry. When provided, registry records can carry structured metadata validated against this schema.</p>
             auto_detection_configuration: <p>The optional auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. Omit this field for registries whose records are managed exclusively through the Agent Registry Control API.</p>
+            record_visibility_configuration: <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -567,6 +585,8 @@ class AsyncRegistryResource:
             )
         if auto_detection_configuration is not None:
             input_["auto_detection_configuration"] = auto_detection_configuration
+        if record_visibility_configuration is not None:
+            input_["record_visibility_configuration"] = record_visibility_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -659,6 +679,9 @@ class AsyncRegistryResource:
         auto_detection_configuration: Optional[
             "capo_agent_registry_control.types.updated_auto_detection_configuration.UpdatedAutoDetectionConfiguration"
         ] = None,
+        record_visibility_configuration: Optional[
+            "capo_agent_registry_control.types.record_visibility_configuration_update.RecordVisibilityConfigurationUpdate"
+        ] = None,
     ) -> "capo_agent_registry_control.types.update_registry_response.UpdateRegistryResponse":
         """<p>Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed.</p>
 
@@ -670,6 +693,7 @@ class AsyncRegistryResource:
             approval_configuration: <p>The updated approval configuration. The change applies only to records that move to PENDING_APPROVAL after the update; records already in PENDING_APPROVAL are unaffected.</p>
             custom_metadata_schema_configuration: <p>The new custom metadata schema configuration, which replaces the current one. You can add fields and allowed values, but you can't remove a field or an allowed value, or change a field's type.</p>
             auto_detection_configuration: <p>The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply <code>optionalValue</code> to replace it.</p>
+            record_visibility_configuration: <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -740,6 +764,8 @@ class AsyncRegistryResource:
             )
         if auto_detection_configuration is not None:
             input_["auto_detection_configuration"] = auto_detection_configuration
+        if record_visibility_configuration is not None:
+            input_["record_visibility_configuration"] = record_visibility_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

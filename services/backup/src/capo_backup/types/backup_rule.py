@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_backup.types.cron_expression
     import capo_backup.types.index_actions
     import capo_backup.types.lifecycle
+    import capo_backup.types.local_backup_configuration
     import capo_backup.types.scan_actions
     import capo_backup.types.string
     import capo_backup.types.tags
@@ -53,6 +54,10 @@ class BackupRule(TypedDict, closed=True):
     """<p>IndexActions is an array you use to specify how backup data should be indexed.</p> <p>eEach BackupRule can have 0 or 1 IndexAction, as each backup can have up to one index associated with it.</p> <p>Within the array is ResourceType. Only one will be accepted for each BackupRule.</p>"""
     scan_actions: NotRequired["capo_backup.types.scan_actions.ScanActions"]
     """<p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>"""
+    local_backup_configuration: NotRequired[
+        "capo_backup.types.local_backup_configuration.LocalBackupConfiguration"
+    ]
+    """<p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -105,6 +110,14 @@ def serialize_json(value: BackupRule) -> dict:
 
         out["ScanActions"] = capo_backup.types.scan_actions.serialize_json(
             value["scan_actions"]
+        )
+    if "local_backup_configuration" in value:
+        import capo_backup.types.local_backup_configuration
+
+        out["LocalBackupConfiguration"] = (
+            capo_backup.types.local_backup_configuration.serialize_json(
+                value["local_backup_configuration"]
+            )
         )
     return out
 
@@ -164,6 +177,14 @@ def deserialize_json(data: dict) -> BackupRule:
 
         out["scan_actions"] = capo_backup.types.scan_actions.deserialize_json(
             data["ScanActions"]
+        )
+    if data.get("LocalBackupConfiguration") is not None:
+        import capo_backup.types.local_backup_configuration
+
+        out["local_backup_configuration"] = (
+            capo_backup.types.local_backup_configuration.deserialize_json(
+                data["LocalBackupConfiguration"]
+            )
         )
     return out
 

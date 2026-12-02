@@ -12,7 +12,7 @@ class BatchDeleteWorkloadEstimateUsageResponse(TypedDict, closed=True):
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_delete_workload_estimate_usage_errors.BatchDeleteWorkloadEstimateUsageErrors"
     ]
-    """<p> Returns the list of errors reason and the usage item keys that cannot be deleted from the Workload estimate. </p>"""
+    """<p> Returns the list of errors reason and the usage item keys that can't be deleted from the Workload estimate. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

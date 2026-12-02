@@ -13,6 +13,8 @@ import capo_ec2._auth._sigv4
 import capo_ec2._protocol.eventstream
 import capo_ec2.types.modify_volume_request
 import capo_ec2.types.modify_volume_result
+import capo_ec2.types.multi_availability_zone_volume_configuration_modify_request
+import capo_ec2.types.trim_on_attach
 import capo_ec2.types.volume_modification
 import capo_ec2.types.volume_type
 from capo_ec2._protocol.errors import parse_error_metadata

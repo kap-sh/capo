@@ -14,13 +14,13 @@ class Exclusions(TypedDict, closed=True):
     exclude_boot_volumes: NotRequired[
         "capo_dlm.types.exclude_boot_volumes.ExcludeBootVolumes"
     ]
-    """<p> <b>[Default policies for EBS snapshots only]</b> Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify <code>true</code>.</p>"""
+    """<p> <b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify <code>true</code>.</p>"""
     exclude_volume_types: NotRequired[
         "capo_dlm.types.exclude_volume_types_list.ExcludeVolumeTypesList"
     ]
-    """<p> <b>[Default policies for EBS snapshots only]</b> Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy.</p>"""
+    """<p> <b>[Default and MultiAvailabilityZone policies for EBS snapshots only]</b> Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy.</p>"""
     exclude_tags: NotRequired["capo_dlm.types.exclude_tags_list.ExcludeTagsList"]
-    """<p> <b>[Default policies for EBS-backed AMIs only]</b> Specifies whether to exclude volumes that have specific tags. </p>"""
+    """<p> <b>[Default and MultiAvailabilityZone policies only]</b> Specifies the tags of the volumes or instances to exclude. Resources that have any of the specified tags are not targeted by the policy.</p>"""
 
 
 # --- restJson1 ser/de ---

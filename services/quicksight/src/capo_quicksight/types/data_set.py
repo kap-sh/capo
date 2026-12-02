@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     import capo_quicksight.types.row_level_permission_tag_configuration
     import capo_quicksight.types.semantic_model_configuration
     import capo_quicksight.types.timestamp
+    import capo_quicksight.types.unmaterialized_calculated_column_list
 
 
 class DataSet(TypedDict, closed=True):
@@ -96,6 +97,10 @@ class DataSet(TypedDict, closed=True):
         "capo_quicksight.types.semantic_model_configuration.SemanticModelConfiguration"
     ]
     """<p>The semantic model configuration associated with this dataset.</p>"""
+    unmaterialized_calculated_columns: NotRequired[
+        "capo_quicksight.types.unmaterialized_calculated_column_list.UnmaterializedCalculatedColumnList"
+    ]
+    """<p>The unmaterialized calculated columns associated with this dataset. You can only use this with the new data preparation experience.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -228,6 +233,14 @@ def serialize_json(value: DataSet) -> dict:
         out["SemanticModelConfiguration"] = (
             capo_quicksight.types.semantic_model_configuration.serialize_json(
                 value["semantic_model_configuration"]
+            )
+        )
+    if "unmaterialized_calculated_columns" in value:
+        import capo_quicksight.types.unmaterialized_calculated_column_list
+
+        out["UnmaterializedCalculatedColumns"] = (
+            capo_quicksight.types.unmaterialized_calculated_column_list.serialize_json(
+                value["unmaterialized_calculated_columns"]
             )
         )
     return out
@@ -371,6 +384,14 @@ def deserialize_json(data: dict) -> DataSet:
                 data["SemanticModelConfiguration"]
             )
         )
+    if data.get("UnmaterializedCalculatedColumns") is not None:
+        import capo_quicksight.types.unmaterialized_calculated_column_list
+
+        out["unmaterialized_calculated_columns"] = (
+            capo_quicksight.types.unmaterialized_calculated_column_list.deserialize_json(
+                data["UnmaterializedCalculatedColumns"]
+            )
+        )
     return out
 
 
@@ -422,6 +443,14 @@ def redact_sensitive(value: DataSet) -> dict[str, Any]:
         out["semantic_model_configuration"] = (
             capo_quicksight.types.semantic_model_configuration.redact_sensitive(
                 value["semantic_model_configuration"]
+            )
+        )
+    if "unmaterialized_calculated_columns" in value:
+        import capo_quicksight.types.unmaterialized_calculated_column_list
+
+        out["unmaterialized_calculated_columns"] = (
+            capo_quicksight.types.unmaterialized_calculated_column_list.redact_sensitive(
+                value["unmaterialized_calculated_columns"]
             )
         )
     return out

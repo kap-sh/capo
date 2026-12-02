@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The Amazon Resource Name (ARN) that uniquely identifies an event bus."""
+"""<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
 EventBusArn: TypeAlias = str

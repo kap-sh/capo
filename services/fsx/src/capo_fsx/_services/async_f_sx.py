@@ -36,6 +36,8 @@ from capo_fsx._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_fsx.types.admin_password
+    import capo_fsx.types.allowed_svm_ids
+    import capo_fsx.types.allowed_svm_mode
     import capo_fsx.types.alternate_dns_names
     import capo_fsx.types.archive_path
     import capo_fsx.types.associate_file_system_aliases_request
@@ -47,6 +49,10 @@ if TYPE_CHECKING:
     import capo_fsx.types.cancel_data_repository_task_response
     import capo_fsx.types.capacity_to_release
     import capo_fsx.types.client_request_token
+    import capo_fsx.types.cluster_peer
+    import capo_fsx.types.cluster_peer_filters
+    import capo_fsx.types.cluster_peer_id
+    import capo_fsx.types.cluster_peer_ids
     import capo_fsx.types.completion_report
     import capo_fsx.types.copy_backup_request
     import capo_fsx.types.copy_backup_response
@@ -60,6 +66,8 @@ if TYPE_CHECKING:
     import capo_fsx.types.create_and_attach_s3_access_point_s3_configuration
     import capo_fsx.types.create_backup_request
     import capo_fsx.types.create_backup_response
+    import capo_fsx.types.create_cluster_peer_request
+    import capo_fsx.types.create_cluster_peer_response
     import capo_fsx.types.create_data_repository_association_request
     import capo_fsx.types.create_data_repository_association_response
     import capo_fsx.types.create_data_repository_task_request
@@ -76,10 +84,21 @@ if TYPE_CHECKING:
     import capo_fsx.types.create_file_system_request
     import capo_fsx.types.create_file_system_response
     import capo_fsx.types.create_file_system_windows_configuration
+    import capo_fsx.types.create_ontap_snapshot_configuration
     import capo_fsx.types.create_ontap_volume_configuration
     import capo_fsx.types.create_open_zfs_volume_configuration
+    import capo_fsx.types.create_snapmirror_destination
+    import capo_fsx.types.create_snapmirror_policy_request
+    import capo_fsx.types.create_snapmirror_policy_response
+    import capo_fsx.types.create_snapmirror_relationship_request
+    import capo_fsx.types.create_snapmirror_relationship_response
+    import capo_fsx.types.create_snapmirror_source
+    import capo_fsx.types.create_snapshot_policy_request
+    import capo_fsx.types.create_snapshot_policy_response
     import capo_fsx.types.create_snapshot_request
     import capo_fsx.types.create_snapshot_response
+    import capo_fsx.types.create_storage_virtual_machine_peer_request
+    import capo_fsx.types.create_storage_virtual_machine_peer_response
     import capo_fsx.types.create_storage_virtual_machine_request
     import capo_fsx.types.create_storage_virtual_machine_response
     import capo_fsx.types.create_svm_active_directory_configuration
@@ -87,6 +106,7 @@ if TYPE_CHECKING:
     import capo_fsx.types.create_volume_from_backup_response
     import capo_fsx.types.create_volume_request
     import capo_fsx.types.create_volume_response
+    import capo_fsx.types.customer_secrets_manager_arn
     import capo_fsx.types.data_repository_association_id
     import capo_fsx.types.data_repository_association_ids
     import capo_fsx.types.data_repository_task_filters
@@ -94,6 +114,8 @@ if TYPE_CHECKING:
     import capo_fsx.types.data_repository_task_type
     import capo_fsx.types.delete_backup_request
     import capo_fsx.types.delete_backup_response
+    import capo_fsx.types.delete_cluster_peer_request
+    import capo_fsx.types.delete_cluster_peer_response
     import capo_fsx.types.delete_data_in_file_system
     import capo_fsx.types.delete_data_repository_association_request
     import capo_fsx.types.delete_data_repository_association_response
@@ -104,8 +126,16 @@ if TYPE_CHECKING:
     import capo_fsx.types.delete_file_system_request
     import capo_fsx.types.delete_file_system_response
     import capo_fsx.types.delete_file_system_windows_configuration
+    import capo_fsx.types.delete_snapmirror_policy_request
+    import capo_fsx.types.delete_snapmirror_policy_response
+    import capo_fsx.types.delete_snapmirror_relationship_request
+    import capo_fsx.types.delete_snapmirror_relationship_response
+    import capo_fsx.types.delete_snapshot_policy_request
+    import capo_fsx.types.delete_snapshot_policy_response
     import capo_fsx.types.delete_snapshot_request
     import capo_fsx.types.delete_snapshot_response
+    import capo_fsx.types.delete_storage_virtual_machine_peer_request
+    import capo_fsx.types.delete_storage_virtual_machine_peer_response
     import capo_fsx.types.delete_storage_virtual_machine_request
     import capo_fsx.types.delete_storage_virtual_machine_response
     import capo_fsx.types.delete_volume_ontap_configuration
@@ -114,6 +144,8 @@ if TYPE_CHECKING:
     import capo_fsx.types.delete_volume_response
     import capo_fsx.types.describe_backups_request
     import capo_fsx.types.describe_backups_response
+    import capo_fsx.types.describe_cluster_peers_request
+    import capo_fsx.types.describe_cluster_peers_response
     import capo_fsx.types.describe_data_repository_associations_request
     import capo_fsx.types.describe_data_repository_associations_response
     import capo_fsx.types.describe_data_repository_tasks_request
@@ -128,8 +160,16 @@ if TYPE_CHECKING:
     import capo_fsx.types.describe_s3_access_point_attachments_response
     import capo_fsx.types.describe_shared_vpc_configuration_request
     import capo_fsx.types.describe_shared_vpc_configuration_response
+    import capo_fsx.types.describe_snapmirror_policies_request
+    import capo_fsx.types.describe_snapmirror_policies_response
+    import capo_fsx.types.describe_snapmirror_relationships_request
+    import capo_fsx.types.describe_snapmirror_relationships_response
+    import capo_fsx.types.describe_snapshot_policies_request
+    import capo_fsx.types.describe_snapshot_policies_response
     import capo_fsx.types.describe_snapshots_request
     import capo_fsx.types.describe_snapshots_response
+    import capo_fsx.types.describe_storage_virtual_machine_peers_request
+    import capo_fsx.types.describe_storage_virtual_machine_peers_response
     import capo_fsx.types.describe_storage_virtual_machines_request
     import capo_fsx.types.describe_storage_virtual_machines_response
     import capo_fsx.types.describe_volumes_request
@@ -158,6 +198,10 @@ if TYPE_CHECKING:
     import capo_fsx.types.network_type
     import capo_fsx.types.next_token
     import capo_fsx.types.open_zfs_copy_strategy
+    import capo_fsx.types.peer_addresses
+    import capo_fsx.types.peer_cluster_name
+    import capo_fsx.types.peer_svm_alias
+    import capo_fsx.types.peer_svm_name
     import capo_fsx.types.region
     import capo_fsx.types.release_configuration
     import capo_fsx.types.release_file_system_nfs_v3_locks_request
@@ -173,11 +217,29 @@ if TYPE_CHECKING:
     import capo_fsx.types.s3_access_point_attachments_filters
     import capo_fsx.types.s3_data_repository_configuration
     import capo_fsx.types.security_group_ids
+    import capo_fsx.types.snapmirror_policy
+    import capo_fsx.types.snapmirror_policy_filters
+    import capo_fsx.types.snapmirror_policy_id
+    import capo_fsx.types.snapmirror_policy_ids
+    import capo_fsx.types.snapmirror_policy_name
+    import capo_fsx.types.snapmirror_policy_retention_rules
+    import capo_fsx.types.snapmirror_policy_snapshot_copy_mode
+    import capo_fsx.types.snapmirror_relationship
+    import capo_fsx.types.snapmirror_relationship_filters
+    import capo_fsx.types.snapmirror_relationship_id
+    import capo_fsx.types.snapmirror_relationship_ids
+    import capo_fsx.types.snapmirror_transfer_schedule_name
     import capo_fsx.types.snapshot
     import capo_fsx.types.snapshot_filters
     import capo_fsx.types.snapshot_id
     import capo_fsx.types.snapshot_ids
     import capo_fsx.types.snapshot_name
+    import capo_fsx.types.snapshot_policy
+    import capo_fsx.types.snapshot_policy_filters
+    import capo_fsx.types.snapshot_policy_id
+    import capo_fsx.types.snapshot_policy_ids
+    import capo_fsx.types.snapshot_policy_name
+    import capo_fsx.types.snapshot_policy_schedule_list
     import capo_fsx.types.source_backup_id
     import capo_fsx.types.start_misconfigured_state_recovery_request
     import capo_fsx.types.start_misconfigured_state_recovery_response
@@ -188,6 +250,12 @@ if TYPE_CHECKING:
     import capo_fsx.types.storage_virtual_machine_id
     import capo_fsx.types.storage_virtual_machine_ids
     import capo_fsx.types.storage_virtual_machine_name
+    import capo_fsx.types.storage_virtual_machine_peer
+    import capo_fsx.types.storage_virtual_machine_peer_applications
+    import capo_fsx.types.storage_virtual_machine_peer_filters
+    import capo_fsx.types.storage_virtual_machine_peer_id
+    import capo_fsx.types.storage_virtual_machine_peer_ids
+    import capo_fsx.types.storage_virtual_machine_peer_update_state
     import capo_fsx.types.storage_virtual_machine_root_volume_security_style
     import capo_fsx.types.subnet_ids
     import capo_fsx.types.tag_keys
@@ -196,8 +264,12 @@ if TYPE_CHECKING:
     import capo_fsx.types.tags
     import capo_fsx.types.task_id
     import capo_fsx.types.task_ids
+    import capo_fsx.types.throttle_in_kbps
     import capo_fsx.types.untag_resource_request
     import capo_fsx.types.untag_resource_response
+    import capo_fsx.types.updatable_snapmirror_relationship_state
+    import capo_fsx.types.update_cluster_peer_request
+    import capo_fsx.types.update_cluster_peer_response
     import capo_fsx.types.update_data_repository_association_request
     import capo_fsx.types.update_data_repository_association_response
     import capo_fsx.types.update_file_cache_lustre_configuration
@@ -209,13 +281,22 @@ if TYPE_CHECKING:
     import capo_fsx.types.update_file_system_request
     import capo_fsx.types.update_file_system_response
     import capo_fsx.types.update_file_system_windows_configuration
+    import capo_fsx.types.update_ontap_snapshot_configuration
     import capo_fsx.types.update_ontap_volume_configuration
     import capo_fsx.types.update_open_zfs_volume_configuration
     import capo_fsx.types.update_open_zfs_volume_options
     import capo_fsx.types.update_shared_vpc_configuration_request
     import capo_fsx.types.update_shared_vpc_configuration_response
+    import capo_fsx.types.update_snapmirror_policy_request
+    import capo_fsx.types.update_snapmirror_policy_response
+    import capo_fsx.types.update_snapmirror_relationship_request
+    import capo_fsx.types.update_snapmirror_relationship_response
+    import capo_fsx.types.update_snapshot_policy_request
+    import capo_fsx.types.update_snapshot_policy_response
     import capo_fsx.types.update_snapshot_request
     import capo_fsx.types.update_snapshot_response
+    import capo_fsx.types.update_storage_virtual_machine_peer_request
+    import capo_fsx.types.update_storage_virtual_machine_peer_response
     import capo_fsx.types.update_storage_virtual_machine_request
     import capo_fsx.types.update_storage_virtual_machine_response
     import capo_fsx.types.update_svm_active_directory_configuration
@@ -654,11 +735,11 @@ class AsyncFSxClient:
             "capo_fsx.types.create_and_attach_s3_access_point_s3_configuration.CreateAndAttachS3AccessPointS3Configuration"
         ] = None,
     ) -> "capo_fsx.types.create_and_attach_s3_access_point_response.CreateAndAttachS3AccessPointResponse":
-        """<p>Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/s3accesspoints-for-FSx.html">Accessing your data using Amazon S3 access points</a>. in the Amazon FSx for OpenZFS User Guide. </p> <p>The requester requires the following permissions to perform these actions:</p> <ul> <li> <p> <code>fsx:CreateAndAttachS3AccessPoint</code> </p> </li> <li> <p> <code>s3:CreateAccessPoint</code> </p> </li> <li> <p> <code>s3:GetAccessPoint</code> </p> </li> <li> <p> <code>s3:PutAccessPointPolicy</code> </p> </li> <li> <p> <code>s3:DeleteAccessPoint</code> </p> </li> </ul> <p>The following actions are related to <code>CreateAndAttachS3AccessPoint</code>:</p> <ul> <li> <p> <a>DescribeS3AccessPointAttachments</a> </p> </li> <li> <p> <a>DetachAndDeleteS3AccessPoint</a> </p> </li> </ul>
+        """<p>Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/s3accesspoints-for-FSx.html">Accessing your data using Amazon S3 access points</a> in the Amazon FSx for OpenZFS User Guide. For FSx for ONTAP file systems, see <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/s3-access-points.html">Accessing data using Amazon S3 access points</a> in the Amazon FSx for NetApp ONTAP User Guide. </p> <p>The requester requires the following permissions to perform these actions:</p> <ul> <li> <p> <code>fsx:CreateAndAttachS3AccessPoint</code> </p> </li> <li> <p> <code>s3:CreateAccessPoint</code> </p> </li> <li> <p> <code>s3:GetAccessPoint</code> </p> </li> <li> <p> <code>s3:PutAccessPointPolicy</code> </p> </li> <li> <p> <code>s3:DeleteAccessPoint</code> </p> </li> </ul> <p>The following actions are related to <code>CreateAndAttachS3AccessPoint</code>:</p> <ul> <li> <p> <a>DescribeS3AccessPointAttachments</a> </p> </li> <li> <p> <a>DetachAndDeleteS3AccessPoint</a> </p> </li> </ul>
 
         Args:
             name: <p>The name you want to assign to this S3 access point.</p>
-            type: <p>The type of S3 access point you want to create. Only <code>OpenZFS</code> is supported.</p>
+            type: <p>The type of S3 access point you want to create. Valid values are <code>OPENZFS</code> and <code>ONTAP</code>.</p>
             open_zfs_configuration: <p>Specifies the configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume.</p>
             s3_access_point: <p>Specifies the virtual private cloud (VPC) configuration if you're creating an access point that is restricted to a VPC. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/access-points-vpc.html">Creating access points restricted to a virtual private cloud</a>.</p>
 
@@ -792,6 +873,94 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def create_cluster_peer(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        file_system_id: Optional["capo_fsx.types.file_system_id.FileSystemId"] = None,
+        peer_addresses: Optional["capo_fsx.types.peer_addresses.PeerAddresses"] = None,
+        passphrase_secret_arn: Optional[
+            "capo_fsx.types.customer_secrets_manager_arn.CustomerSecretsManagerARN"
+        ] = None,
+        peer_cluster_name: Optional[
+            "capo_fsx.types.peer_cluster_name.PeerClusterName"
+        ] = None,
+        allowed_svm_mode: Optional[
+            "capo_fsx.types.allowed_svm_mode.AllowedSvmMode"
+        ] = None,
+        allowed_svm_ids: Optional[
+            "capo_fsx.types.allowed_svm_ids.AllowedSvmIds"
+        ] = None,
+        tags: Optional["capo_fsx.types.tags.Tags"] = None,
+    ) -> "capo_fsx.types.create_cluster_peer_response.CreateClusterPeerResponse":
+        """<p>Creates a cluster peer relationship between an Amazon FSx for NetApp ONTAP file system and another ONTAP cluster.</p> <p>The <code>CreateClusterPeer</code> operation returns while the cluster peer's lifecycle state is still <code>CREATING</code>. You can check the cluster peer creation status by calling the DescribeClusterPeers operation.</p>
+
+        Args:
+            file_system_id: <p>Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the cluster peer relationship.</p>
+            peer_addresses: <p>Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster.</p>
+            passphrase_secret_arn: <p>Specifies the Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the cluster peering passphrase. Store the passphrase as a plaintext secret value, not as a key-value pair. The secret must be in the same Amazon Web Services Region as the file system. You must use the same passphrase when you create the cluster peer relationship on the peer cluster.</p>
+            peer_cluster_name: <p>Specifies the name that the file system uses to identify the peer cluster.</p>
+            allowed_svm_mode: <p>Specifies which SVMs on the file system are preauthorized for SVM peering with the peer cluster.</p> <ul> <li> <p> <code>ALL</code> – All SVMs on the file system are preauthorized. You can't specify <code>AllowedSvmIds</code> along with this property.</p> </li> <li> <p> <code>NONE</code> – No SVMs on the file system are preauthorized. You can't specify <code>AllowedSvmIds</code> along with this property.</p> </li> <li> <p> <code>SPECIFIED</code> – Only the SVMs in <code>AllowedSvmIds</code> are preauthorized. You must specify <code>AllowedSvmIds</code> along with this property.</p> </li> </ul>
+            allowed_svm_ids: <p>Specifies the IDs of the SVMs on the file system that are preauthorized for SVM peering with the peer cluster. You can specify <code>AllowedSvmIds</code> only when <code>AllowedSvmMode</code> is <code>SPECIFIED</code>.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.file_system_not_found.FileSystemNotFound: <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
+            capo_fsx.errors.unsupported_operation.UnsupportedOperation: <p>The requested operation is not supported for this resource or API.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.create_cluster_peer_request.CreateClusterPeerRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.create_cluster_peer_response.CreateClusterPeerResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.create_cluster_peer
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.create_cluster_peer.async_create_cluster_peer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateClusterPeer")
+        )
+        input_: capo_fsx.types.create_cluster_peer_request.CreateClusterPeerRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if file_system_id is not None:
+            input_["file_system_id"] = file_system_id
+        if peer_addresses is not None:
+            input_["peer_addresses"] = peer_addresses
+        if passphrase_secret_arn is not None:
+            input_["passphrase_secret_arn"] = passphrase_secret_arn
+        if peer_cluster_name is not None:
+            input_["peer_cluster_name"] = peer_cluster_name
+        if allowed_svm_mode is not None:
+            input_["allowed_svm_mode"] = allowed_svm_mode
+        if allowed_svm_ids is not None:
+            input_["allowed_svm_ids"] = allowed_svm_ids
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_data_repository_association(
         self,
         *,
@@ -816,7 +985,7 @@ class AsyncFSxClient:
         """<p>Creates an Amazon FSx for Lustre data repository association (DRA). A data repository association is a link between a directory on the file system and an Amazon S3 bucket or prefix. You can have a maximum of 8 data repository associations on a file system. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding <code>scratch_1</code> deployment type.</p> <p>Each data repository association must have a unique Amazon FSx file system directory and a unique S3 bucket or prefix associated with it. You can configure a data repository association for automatic import only, for automatic export only, or for both. To learn more about linking a data repository to your file system, see <a href="https://docs.aws.amazon.com/fsx/latest/LustreGuide/create-dra-linked-data-repo.html">Linking your file system to an S3 bucket</a>.</p> <note> <p> <code>CreateDataRepositoryAssociation</code> isn't supported on Amazon File Cache resources. To create a DRA on Amazon File Cache, use the <code>CreateFileCache</code> operation.</p> </note>
 
         Args:
-            file_system_path: <p>A path on the file system that points to a high-level directory (such as <code>/ns1/</code>) or subdirectory (such as <code>/ns1/subdir/</code>) that will be mapped 1-1 with <code>DataRepositoryPath</code>. The leading forward slash in the name is required. Two data repository associations cannot have overlapping file system paths. For example, if a data repository is associated with file system path <code>/ns1/</code>, then you cannot link another data repository with file system path <code>/ns1/ns2</code>.</p> <p>This path specifies where in your file system files will be exported from or imported to. This file system directory can be linked to only one Amazon S3 bucket, and no other S3 bucket can be linked to the directory.</p> <note> <p>If you specify only a forward slash (<code>/</code>) as the file system path, you can link only one data repository to the file system. You can only specify "/" as the file system path for the first data repository associated with a file system.</p> </note>
+            file_system_path: <p>A path on the file system that points to a high-level directory (such as <code>/ns1/</code>) or subdirectory (such as <code>/ns1/subdir/</code>) that will be mapped 1-1 with <code>DataRepositoryPath</code>. The leading forward slash in the name is required. Two data repository associations cannot have overlapping file system paths. For example, if a data repository is associated with file system path <code>/ns1/</code>, then you cannot link another data repository with file system path <code>/ns1/ns2</code>.</p> <p>You must specify this path when you create a data repository association. There is no default value; a request that omits it fails with a <code>BadRequest</code> error.</p> <p>This path specifies where in your file system files will be exported from or imported to. This file system directory can be linked to only one Amazon S3 bucket, and no other S3 bucket can be linked to the directory.</p> <note> <p>If you specify only a forward slash (<code>/</code>) as the file system path, you can link only one data repository to the file system. You can only specify "/" as the file system path for the first data repository associated with a file system.</p> </note>
             data_repository_path: <p>The path to the Amazon S3 data repository that will be linked to the file system. The path can be an S3 bucket or prefix in the format <code>s3://bucket-name/prefix/</code> (where <code>prefix</code> is optional). This path specifies where in the S3 data repository files will be imported from or exported to.</p>
             batch_import_meta_data_on_create: <p>Set to <code>true</code> to run an import data repository task to import metadata from the data repository to the file system after the data repository association is created. Default is <code>false</code>.</p>
             imported_file_chunk_size: <p>For files imported from a data repository, this value determines the stripe count and maximum amount of data per file (in MiB) stored on a single physical disk. The maximum number of disks that a single file can be striped across is limited by the total number of disks that make up the file system.</p> <p>The default chunk size is 1,024 MiB (1 GiB) and can go as high as 512,000 MiB (500 GiB). Amazon S3 objects have a maximum size of 5 TB.</p>
@@ -1359,6 +1528,192 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def create_snapmirror_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        file_system_id: Optional["capo_fsx.types.file_system_id.FileSystemId"] = None,
+        storage_virtual_machine_id: Optional[
+            "capo_fsx.types.storage_virtual_machine_id.StorageVirtualMachineId"
+        ] = None,
+        name: Optional[
+            "capo_fsx.types.snapmirror_policy_name.SnapmirrorPolicyName"
+        ] = None,
+        snapshot_copy_mode: Optional[
+            "capo_fsx.types.snapmirror_policy_snapshot_copy_mode.SnapmirrorPolicySnapshotCopyMode"
+        ] = None,
+        retention_rules: Optional[
+            "capo_fsx.types.snapmirror_policy_retention_rules.SnapmirrorPolicyRetentionRules"
+        ] = None,
+        transfer_schedule: Optional[
+            "capo_fsx.types.snapmirror_transfer_schedule_name.SnapmirrorTransferScheduleName"
+        ] = None,
+        network_compression_enabled: Optional["capo_fsx.types.flag.Flag"] = None,
+        throttle_in_kbps: Optional[
+            "capo_fsx.types.throttle_in_kbps.ThrottleInKbps"
+        ] = None,
+        tags: Optional["capo_fsx.types.tags.Tags"] = None,
+    ) -> "capo_fsx.types.create_snapmirror_policy_response.CreateSnapmirrorPolicyResponse":
+        """<p>Creates a SnapMirror policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A SnapMirror policy defines how the SnapMirror relationships that use the policy replicate data, including which snapshots to transfer, the maximum number of snapshots to retain on the destination volume, and when to transfer data.</p> <p>The <code>CreateSnapmirrorPolicy</code> operation returns while the SnapMirror policy's lifecycle state is still <code>CREATING</code>. You can check the SnapMirror policy creation status by calling the DescribeSnapmirrorPolicies operation.</p>
+
+        Args:
+            file_system_id: <p>Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the SnapMirror policy. You must specify either a <code>FileSystemId</code> or a <code>StorageVirtualMachineId</code>, but not both.</p>
+            storage_virtual_machine_id: <p>Specifies the ID of the SVM on which to create the SnapMirror policy. You must specify either a <code>FileSystemId</code> or a <code>StorageVirtualMachineId</code>, but not both.</p>
+            name: <p>Specifies the name of the SnapMirror policy.</p>
+            snapshot_copy_mode: <p>Specifies which snapshots SnapMirror transfers to the destination volume:</p> <ul> <li> <p> <code>COPY_ALL_SOURCE_SNAPSHOTS</code> – SnapMirror copies all snapshots of the source volume to the destination volume on a transfer. You can't specify <code>RetentionRules</code> along with this property.</p> </li> <li> <p> <code>COPY_LATEST_SOURCE_SNAPSHOT</code> – SnapMirror copies the latest snapshot of the source volume to the destination volume on a transfer. You can't specify <code>RetentionRules</code> along with this property.</p> </li> <li> <p> <code>NO_CREATE_SNAPSHOT_ON_SOURCE</code> – SnapMirror doesn't create a snapshot on the source volume at beginning of an update or resync operation. You must specify <code>RetentionRules</code> along with this property.</p> </li> </ul> <p>If you don't specify a <code>SnapshotCopyMode</code>, SnapMirror creates a new snapshot of the source volume and copies it, along with any snapshots that match <code>RetentionRules</code>, to the destination volume on a transfer. <code>RetentionRules</code> is optional.</p>
+            retention_rules: <p>Specifies the rules that determine which snapshots SnapMirror retains on the destination volume, based on their SnapMirror labels.</p>
+            transfer_schedule: <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data.</p>
+            network_compression_enabled: <p>Specifies whether SnapMirror compresses data when it transfers the data over the network. This value defaults to <code>false</code>.</p>
+            throttle_in_kbps: <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of <code>0</code> means that the bandwidth is unlimited.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.file_system_not_found.FileSystemNotFound: <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
+            capo_fsx.errors.storage_virtual_machine_not_found.StorageVirtualMachineNotFound: <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.create_snapmirror_policy_request.CreateSnapmirrorPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.create_snapmirror_policy_response.CreateSnapmirrorPolicyResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.create_snapmirror_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.create_snapmirror_policy.async_create_snapmirror_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSnapmirrorPolicy")
+        )
+        input_: capo_fsx.types.create_snapmirror_policy_request.CreateSnapmirrorPolicyRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if file_system_id is not None:
+            input_["file_system_id"] = file_system_id
+        if storage_virtual_machine_id is not None:
+            input_["storage_virtual_machine_id"] = storage_virtual_machine_id
+        if name is not None:
+            input_["name"] = name
+        if snapshot_copy_mode is not None:
+            input_["snapshot_copy_mode"] = snapshot_copy_mode
+        if retention_rules is not None:
+            input_["retention_rules"] = retention_rules
+        if transfer_schedule is not None:
+            input_["transfer_schedule"] = transfer_schedule
+        if network_compression_enabled is not None:
+            input_["network_compression_enabled"] = network_compression_enabled
+        if throttle_in_kbps is not None:
+            input_["throttle_in_kbps"] = throttle_in_kbps
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_snapmirror_relationship(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        source: Optional[
+            "capo_fsx.types.create_snapmirror_source.CreateSnapmirrorSource"
+        ] = None,
+        destination: Optional[
+            "capo_fsx.types.create_snapmirror_destination.CreateSnapmirrorDestination"
+        ] = None,
+        policy_id: Optional[
+            "capo_fsx.types.snapmirror_policy_id.SnapmirrorPolicyId"
+        ] = None,
+        transfer_schedule: Optional[
+            "capo_fsx.types.snapmirror_transfer_schedule_name.SnapmirrorTransferScheduleName"
+        ] = None,
+        throttle_in_kbps: Optional[
+            "capo_fsx.types.throttle_in_kbps.ThrottleInKbps"
+        ] = None,
+        tags: Optional["capo_fsx.types.tags.Tags"] = None,
+    ) -> "capo_fsx.types.create_snapmirror_relationship_response.CreateSnapmirrorRelationshipResponse":
+        """<p>Creates a SnapMirror relationship that replicates data from a source volume to a destination volume on an Amazon FSx for NetApp ONTAP file system.</p> <p>The <code>CreateSnapmirrorRelationship</code> operation returns while the SnapMirror relationship's lifecycle state is still <code>CREATING</code>. You can check the SnapMirror relationship creation status by calling the DescribeSnapmirrorRelationships operation.</p>
+
+        Args:
+            source: <p>Specifies the source endpoint of the SnapMirror relationship.</p>
+            destination: <p>Specifies the destination endpoint of the SnapMirror relationship.</p>
+            policy_id: <p>Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.</p>
+            transfer_schedule: <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.</p>
+            throttle_in_kbps: <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of <code>0</code> means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
+            capo_fsx.errors.unsupported_operation.UnsupportedOperation: <p>The requested operation is not supported for this resource or API.</p>
+            capo_fsx.errors.volume_not_found.VolumeNotFound: <p>No Amazon FSx volumes were found based upon the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.create_snapmirror_relationship_request.CreateSnapmirrorRelationshipRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.create_snapmirror_relationship_response.CreateSnapmirrorRelationshipResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.create_snapmirror_relationship
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.create_snapmirror_relationship.async_create_snapmirror_relationship(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSnapmirrorRelationship")
+        )
+        input_: capo_fsx.types.create_snapmirror_relationship_request.CreateSnapmirrorRelationshipRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if source is not None:
+            input_["source"] = source
+        if destination is not None:
+            input_["destination"] = destination
+        if policy_id is not None:
+            input_["policy_id"] = policy_id
+        if transfer_schedule is not None:
+            input_["transfer_schedule"] = transfer_schedule
+        if throttle_in_kbps is not None:
+            input_["throttle_in_kbps"] = throttle_in_kbps
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_snapshot(
         self,
         *,
@@ -1369,15 +1724,20 @@ class AsyncFSxClient:
         name: Optional["capo_fsx.types.snapshot_name.SnapshotName"] = None,
         volume_id: Optional["capo_fsx.types.volume_id.VolumeId"] = None,
         tags: Optional["capo_fsx.types.tags.Tags"] = None,
+        ontap_configuration: Optional[
+            "capo_fsx.types.create_ontap_snapshot_configuration.CreateOntapSnapshotConfiguration"
+        ] = None,
     ) -> "capo_fsx.types.create_snapshot_response.CreateSnapshotResponse":
-        """<p>Creates a snapshot of an existing Amazon FSx for OpenZFS volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version.</p> <p>If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns <code>IncompatibleParameterError</code>. If a snapshot with the specified client request token doesn't exist, <code>CreateSnapshot</code> does the following:</p> <ul> <li> <p>Creates a new OpenZFS snapshot with an assigned ID, and an initial lifecycle state of <code>CREATING</code>.</p> </li> <li> <p>Returns the description of the snapshot.</p> </li> </ul> <p>By using the idempotent operation, you can retry a <code>CreateSnapshot</code> operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same.</p> <p>The <code>CreateSnapshot</code> operation returns while the snapshot's lifecycle state is still <code>CREATING</code>. You can check the snapshot creation status by calling the <a href="https://docs.aws.amazon.com/fsx/latest/APIReference/API_DescribeSnapshots.html">DescribeSnapshots</a> operation, which returns the snapshot state along with other information.</p>
+        """<p>Creates a snapshot of an existing Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version.</p> <p>If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns <code>IncompatibleParameterError</code>. If a snapshot with the specified client request token doesn't exist, <code>CreateSnapshot</code> does the following:</p> <ul> <li> <p>Creates a new snapshot with an assigned ID, and an initial lifecycle state of <code>CREATING</code>.</p> </li> <li> <p>Returns the description of the snapshot.</p> </li> </ul> <p>By using the idempotent operation, you can retry a <code>CreateSnapshot</code> operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same.</p> <p>The <code>CreateSnapshot</code> operation returns while the snapshot's lifecycle state is still <code>CREATING</code>. You can check the snapshot creation status by calling the <a href="https://docs.aws.amazon.com/fsx/latest/APIReference/API_DescribeSnapshots.html">DescribeSnapshots</a> operation, which returns the snapshot state along with other information.</p>
 
         Args:
             name: <p>The name of the snapshot. </p>
             volume_id: <p>The ID of the volume that you are taking a snapshot of.</p>
+            ontap_configuration: <p>Specifies the configuration to use when creating the ONTAP snapshot.</p>
 
         Raises:
             capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
             capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
             capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
             capo_fsx.errors.volume_not_found.VolumeNotFound: <p>No Amazon FSx volumes were found based upon the supplied parameters.</p>
@@ -1418,6 +1778,88 @@ class AsyncFSxClient:
             input_["name"] = name
         if volume_id is not None:
             input_["volume_id"] = volume_id
+        if tags is not None:
+            input_["tags"] = tags
+        if ontap_configuration is not None:
+            input_["ontap_configuration"] = ontap_configuration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_snapshot_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        file_system_id: Optional["capo_fsx.types.file_system_id.FileSystemId"] = None,
+        storage_virtual_machine_id: Optional[
+            "capo_fsx.types.storage_virtual_machine_id.StorageVirtualMachineId"
+        ] = None,
+        name: Optional["capo_fsx.types.snapshot_policy_name.SnapshotPolicyName"] = None,
+        enabled: Optional["capo_fsx.types.flag.Flag"] = None,
+        schedules: Optional[
+            "capo_fsx.types.snapshot_policy_schedule_list.SnapshotPolicyScheduleList"
+        ] = None,
+        tags: Optional["capo_fsx.types.tags.Tags"] = None,
+    ) -> "capo_fsx.types.create_snapshot_policy_response.CreateSnapshotPolicyResponse":
+        """<p>Creates a snapshot policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A snapshot policy defines the schedules on which ONTAP automatically creates snapshots of the volumes that use the policy, and the maximum number of snapshots to retain for each schedule.</p> <p>The <code>CreateSnapshotPolicy</code> operation returns while the snapshot policy's lifecycle state is still <code>CREATING</code>. You can check the snapshot policy creation status by calling the DescribeSnapshotPolicies operation.</p>
+
+        Args:
+            file_system_id: <p>Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the snapshot policy. You must specify either a <code>FileSystemId</code> or a <code>StorageVirtualMachineId</code>, but not both.</p>
+            storage_virtual_machine_id: <p>Specifies the ID of the SVM on which to create the snapshot policy. You must specify either a <code>FileSystemId</code> or a <code>StorageVirtualMachineId</code>, but not both.</p>
+            name: <p>Specifies the name of the snapshot policy.</p>
+            enabled: <p>Specifies whether the snapshot policy is enabled. This value defaults to <code>true</code>.</p>
+            schedules: <p>Specifies the schedules on which ONTAP creates snapshots for the snapshot policy.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.file_system_not_found.FileSystemNotFound: <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
+            capo_fsx.errors.storage_virtual_machine_not_found.StorageVirtualMachineNotFound: <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.create_snapshot_policy_request.CreateSnapshotPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.create_snapshot_policy_response.CreateSnapshotPolicyResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.create_snapshot_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.create_snapshot_policy.async_create_snapshot_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSnapshotPolicy")
+        )
+        input_: capo_fsx.types.create_snapshot_policy_request.CreateSnapshotPolicyRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if file_system_id is not None:
+            input_["file_system_id"] = file_system_id
+        if storage_virtual_machine_id is not None:
+            input_["storage_virtual_machine_id"] = storage_virtual_machine_id
+        if name is not None:
+            input_["name"] = name
+        if enabled is not None:
+            input_["enabled"] = enabled
+        if schedules is not None:
+            input_["schedules"] = schedules
         if tags is not None:
             input_["tags"] = tags
 
@@ -1525,6 +1967,88 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def create_storage_virtual_machine_peer(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        storage_virtual_machine_id: Optional[
+            "capo_fsx.types.storage_virtual_machine_id.StorageVirtualMachineId"
+        ] = None,
+        peer_svm_name: Optional["capo_fsx.types.peer_svm_name.PeerSvmName"] = None,
+        peer_cluster_name: Optional[
+            "capo_fsx.types.peer_cluster_name.PeerClusterName"
+        ] = None,
+        applications: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_applications.StorageVirtualMachinePeerApplications"
+        ] = None,
+        peer_svm_alias: Optional["capo_fsx.types.peer_svm_alias.PeerSvmAlias"] = None,
+        tags: Optional["capo_fsx.types.tags.Tags"] = None,
+    ) -> "capo_fsx.types.create_storage_virtual_machine_peer_response.CreateStorageVirtualMachinePeerResponse":
+        """<p>Creates a storage virtual machine (SVM) peer relationship between an SVM on an Amazon FSx for NetApp ONTAP file system and another SVM.</p> <p>The <code>CreateStorageVirtualMachinePeer</code> operation returns while the SVM peer's lifecycle state is still <code>CREATING</code>. You can check the SVM peer creation status by calling the DescribeStorageVirtualMachinePeers operation.</p>
+
+        Args:
+            storage_virtual_machine_id: <p>Specifies the ID of the SVM on which to create the SVM peer relationship.</p>
+            peer_svm_name: <p>Specifies the name of the SVM to peer with.</p>
+            peer_cluster_name: <p>Specifies the name of the peer cluster that the peer SVM is on.</p>
+            applications: <p>Specifies the applications that the SVM peer relationship authorizes.</p>
+            peer_svm_alias: <p>Specifies the name that the local cluster uses to identify the peer SVM.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
+            capo_fsx.errors.storage_virtual_machine_not_found.StorageVirtualMachineNotFound: <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+            capo_fsx.errors.unsupported_operation.UnsupportedOperation: <p>The requested operation is not supported for this resource or API.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.create_storage_virtual_machine_peer_request.CreateStorageVirtualMachinePeerRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.create_storage_virtual_machine_peer_response.CreateStorageVirtualMachinePeerResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.create_storage_virtual_machine_peer
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.create_storage_virtual_machine_peer.async_create_storage_virtual_machine_peer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateStorageVirtualMachinePeer")
+        )
+        input_: capo_fsx.types.create_storage_virtual_machine_peer_request.CreateStorageVirtualMachinePeerRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if storage_virtual_machine_id is not None:
+            input_["storage_virtual_machine_id"] = storage_virtual_machine_id
+        if peer_svm_name is not None:
+            input_["peer_svm_name"] = peer_svm_name
+        if peer_cluster_name is not None:
+            input_["peer_cluster_name"] = peer_cluster_name
+        if applications is not None:
+            input_["applications"] = applications
+        if peer_svm_alias is not None:
+            input_["peer_svm_alias"] = peer_svm_alias
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_volume(
         self,
         *,
@@ -1559,6 +2083,7 @@ class AsyncFSxClient:
             capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded: <p>An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.</p>
             capo_fsx.errors.storage_virtual_machine_not_found.StorageVirtualMachineNotFound: <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
             capo_fsx.errors.unsupported_operation.UnsupportedOperation: <p>The requested operation is not supported for this resource or API.</p>
+            capo_fsx.errors.volume_not_found.VolumeNotFound: <p>No Amazon FSx volumes were found based upon the supplied parameters.</p>
             capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1748,6 +2273,63 @@ class AsyncFSxClient:
         if client_request_token is None:
             client_request_token = str(uuid.uuid4())
         input_["client_request_token"] = client_request_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_cluster_peer(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        cluster_peer_id: Optional[
+            "capo_fsx.types.cluster_peer_id.ClusterPeerId"
+        ] = None,
+    ) -> "capo_fsx.types.delete_cluster_peer_response.DeleteClusterPeerResponse":
+        """<p>Deletes an Amazon FSx for NetApp ONTAP cluster peer relationship.</p>
+
+        Args:
+            cluster_peer_id: <p>The ID of the cluster peer that you are deleting.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.cluster_peer_not_found.ClusterPeerNotFound: <p>No Amazon FSx cluster peers were found based on the supplied parameters.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.delete_cluster_peer_request.DeleteClusterPeerRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.delete_cluster_peer_response.DeleteClusterPeerResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.delete_cluster_peer
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.delete_cluster_peer.async_delete_cluster_peer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteClusterPeer")
+        )
+        input_: capo_fsx.types.delete_cluster_peer_request.DeleteClusterPeerRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if cluster_peer_id is not None:
+            input_["cluster_peer_id"] = cluster_peer_id
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1956,6 +2538,120 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_snapmirror_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        snapmirror_policy_id: Optional[
+            "capo_fsx.types.snapmirror_policy_id.SnapmirrorPolicyId"
+        ] = None,
+    ) -> "capo_fsx.types.delete_snapmirror_policy_response.DeleteSnapmirrorPolicyResponse":
+        """<p>Deletes an Amazon FSx for NetApp ONTAP SnapMirror policy.</p>
+
+        Args:
+            snapmirror_policy_id: <p>The ID of the SnapMirror policy that you are deleting.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapmirror_policy_not_found.SnapmirrorPolicyNotFound: <p>No Amazon FSx SnapMirror policies were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.delete_snapmirror_policy_request.DeleteSnapmirrorPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.delete_snapmirror_policy_response.DeleteSnapmirrorPolicyResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.delete_snapmirror_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.delete_snapmirror_policy.async_delete_snapmirror_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSnapmirrorPolicy")
+        )
+        input_: capo_fsx.types.delete_snapmirror_policy_request.DeleteSnapmirrorPolicyRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if snapmirror_policy_id is not None:
+            input_["snapmirror_policy_id"] = snapmirror_policy_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_snapmirror_relationship(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        snapmirror_relationship_id: Optional[
+            "capo_fsx.types.snapmirror_relationship_id.SnapmirrorRelationshipId"
+        ] = None,
+    ) -> "capo_fsx.types.delete_snapmirror_relationship_response.DeleteSnapmirrorRelationshipResponse":
+        """<p>Deletes an Amazon FSx for NetApp ONTAP SnapMirror relationship.</p>
+
+        Args:
+            snapmirror_relationship_id: <p>The ID of the SnapMirror relationship that you are deleting.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapmirror_relationship_not_found.SnapmirrorRelationshipNotFound: <p>No Amazon FSx SnapMirror relationships were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.delete_snapmirror_relationship_request.DeleteSnapmirrorRelationshipRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.delete_snapmirror_relationship_response.DeleteSnapmirrorRelationshipResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.delete_snapmirror_relationship
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.delete_snapmirror_relationship.async_delete_snapmirror_relationship(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSnapmirrorRelationship")
+        )
+        input_: capo_fsx.types.delete_snapmirror_relationship_request.DeleteSnapmirrorRelationshipRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if snapmirror_relationship_id is not None:
+            input_["snapmirror_relationship_id"] = snapmirror_relationship_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_snapshot(
         self,
         *,
@@ -1965,13 +2661,14 @@ class AsyncFSxClient:
         ] = None,
         snapshot_id: Optional["capo_fsx.types.snapshot_id.SnapshotId"] = None,
     ) -> "capo_fsx.types.delete_snapshot_response.DeleteSnapshotResponse":
-        """<p>Deletes an Amazon FSx for OpenZFS snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup. </p> <p>The <code>DeleteSnapshot</code> operation returns instantly. The snapshot appears with the lifecycle status of <code>DELETING</code> until the deletion is complete.</p>
+        """<p>Deletes an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup.</p> <p>The <code>DeleteSnapshot</code> operation returns instantly. The snapshot appears with the lifecycle status of <code>DELETING</code> until the deletion is complete.</p>
 
         Args:
             snapshot_id: <p>The ID of the snapshot that you want to delete.</p>
 
         Raises:
             capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
             capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
             capo_fsx.errors.snapshot_not_found.SnapshotNotFound: <p>No Amazon FSx snapshots were found based on the supplied parameters.</p>
             capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2001,6 +2698,63 @@ class AsyncFSxClient:
         input_["client_request_token"] = client_request_token
         if snapshot_id is not None:
             input_["snapshot_id"] = snapshot_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_snapshot_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        snapshot_policy_id: Optional[
+            "capo_fsx.types.snapshot_policy_id.SnapshotPolicyId"
+        ] = None,
+    ) -> "capo_fsx.types.delete_snapshot_policy_response.DeleteSnapshotPolicyResponse":
+        """<p>Deletes an Amazon FSx for NetApp ONTAP snapshot policy.</p>
+
+        Args:
+            snapshot_policy_id: <p>The ID of the snapshot policy that you are deleting.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapshot_policy_not_found.SnapshotPolicyNotFound: <p>No Amazon FSx snapshot policies were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.delete_snapshot_policy_request.DeleteSnapshotPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.delete_snapshot_policy_response.DeleteSnapshotPolicyResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.delete_snapshot_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.delete_snapshot_policy.async_delete_snapshot_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSnapshotPolicy")
+        )
+        input_: capo_fsx.types.delete_snapshot_policy_request.DeleteSnapshotPolicyRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if snapshot_policy_id is not None:
+            input_["snapshot_policy_id"] = snapshot_policy_id
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2058,6 +2812,63 @@ class AsyncFSxClient:
         input_["client_request_token"] = client_request_token
         if storage_virtual_machine_id is not None:
             input_["storage_virtual_machine_id"] = storage_virtual_machine_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_storage_virtual_machine_peer(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        storage_virtual_machine_peer_id: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_id.StorageVirtualMachinePeerId"
+        ] = None,
+    ) -> "capo_fsx.types.delete_storage_virtual_machine_peer_response.DeleteStorageVirtualMachinePeerResponse":
+        """<p>Deletes an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer relationship.</p>
+
+        Args:
+            storage_virtual_machine_peer_id: <p>The ID of the SVM peer that you are deleting.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.storage_virtual_machine_peer_not_found.StorageVirtualMachinePeerNotFound: <p>No Amazon FSx storage virtual machine (SVM) peers were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.delete_storage_virtual_machine_peer_request.DeleteStorageVirtualMachinePeerRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.delete_storage_virtual_machine_peer_response.DeleteStorageVirtualMachinePeerResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.delete_storage_virtual_machine_peer
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.delete_storage_virtual_machine_peer.async_delete_storage_virtual_machine_peer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteStorageVirtualMachinePeer")
+        )
+        input_: capo_fsx.types.delete_storage_virtual_machine_peer_request.DeleteStorageVirtualMachinePeerRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if storage_virtual_machine_peer_id is not None:
+            input_["storage_virtual_machine_peer_id"] = storage_virtual_machine_peer_id
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2224,6 +3035,98 @@ class AsyncFSxClient:
                 next_token=_token,
             )
             yield _response
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def describe_cluster_peers(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        cluster_peer_ids: Optional[
+            "capo_fsx.types.cluster_peer_ids.ClusterPeerIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.cluster_peer_filters.ClusterPeerFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "capo_fsx.types.describe_cluster_peers_response.DescribeClusterPeersResponse":
+        """<p>Returns the description of specific Amazon FSx for NetApp ONTAP cluster peers, if a <code>ClusterPeerIds</code> value is provided. Otherwise, this operation returns all cluster peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all cluster peers, you can optionally specify the <code>MaxResults</code> parameter to limit the number of cluster peers in a response. If more cluster peers remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response.</p>
+
+        Args:
+            cluster_peer_ids: <p>The IDs of the cluster peers that you want to retrieve. If you also specify <code>Filters</code>, only cluster peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>ClusterPeerNotFound</code> error occurs.</p>
+            filters: <p>The filters structure. The supported name is <code>file-system-id</code>.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.cluster_peer_not_found.ClusterPeerNotFound: <p>No Amazon FSx cluster peers were found based on the supplied parameters.</p>
+            capo_fsx.errors.file_system_not_found.FileSystemNotFound: <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.describe_cluster_peers_request.DescribeClusterPeersRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.describe_cluster_peers_response.DescribeClusterPeersResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.describe_cluster_peers
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.describe_cluster_peers.async_describe_cluster_peers(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeClusterPeers")
+        )
+        input_: capo_fsx.types.describe_cluster_peers_request.DescribeClusterPeersRequest = {}
+        if cluster_peer_ids is not None:
+            input_["cluster_peer_ids"] = cluster_peer_ids
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_cluster_peers(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        cluster_peer_ids: Optional[
+            "capo_fsx.types.cluster_peer_ids.ClusterPeerIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.cluster_peer_filters.ClusterPeerFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_fsx.types.cluster_peer.ClusterPeer]":
+        _token = next_token
+        while True:
+            _response = await self.describe_cluster_peers(
+                config_overrides=config_overrides,
+                cluster_peer_ids=cluster_peer_ids,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("cluster_peers",))
+            for _item in _page or []:
+                yield _item
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
@@ -2789,6 +3692,280 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def describe_snapmirror_policies(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        snapmirror_policy_ids: Optional[
+            "capo_fsx.types.snapmirror_policy_ids.SnapmirrorPolicyIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.snapmirror_policy_filters.SnapmirrorPolicyFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "capo_fsx.types.describe_snapmirror_policies_response.DescribeSnapmirrorPoliciesResponse":
+        """<p>Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror policies, if a <code>SnapmirrorPolicyIds</code> value is provided. Otherwise, this operation returns all SnapMirror policies owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all SnapMirror policies, you can optionally specify the <code>MaxResults</code> parameter to limit the number of SnapMirror policies in a response. If more SnapMirror policies remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response.</p>
+
+        Args:
+            snapmirror_policy_ids: <p>The IDs of the SnapMirror policies that you want to retrieve. If you also specify <code>Filters</code>, only SnapMirror policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>SnapmirrorPolicyNotFound</code> error occurs.</p>
+            filters: <p>The filters structure. The supported names are <code>file-system-id</code> or <code>storage-virtual-machine-id</code>.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapmirror_policy_not_found.SnapmirrorPolicyNotFound: <p>No Amazon FSx SnapMirror policies were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.describe_snapmirror_policies_request.DescribeSnapmirrorPoliciesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.describe_snapmirror_policies_response.DescribeSnapmirrorPoliciesResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.describe_snapmirror_policies
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.describe_snapmirror_policies.async_describe_snapmirror_policies(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeSnapmirrorPolicies")
+        )
+        input_: capo_fsx.types.describe_snapmirror_policies_request.DescribeSnapmirrorPoliciesRequest = {}
+        if snapmirror_policy_ids is not None:
+            input_["snapmirror_policy_ids"] = snapmirror_policy_ids
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_snapmirror_policies(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        snapmirror_policy_ids: Optional[
+            "capo_fsx.types.snapmirror_policy_ids.SnapmirrorPolicyIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.snapmirror_policy_filters.SnapmirrorPolicyFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_fsx.types.snapmirror_policy.SnapmirrorPolicy]":
+        _token = next_token
+        while True:
+            _response = await self.describe_snapmirror_policies(
+                config_overrides=config_overrides,
+                snapmirror_policy_ids=snapmirror_policy_ids,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("snapmirror_policies",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def describe_snapmirror_relationships(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        snapmirror_relationship_ids: Optional[
+            "capo_fsx.types.snapmirror_relationship_ids.SnapmirrorRelationshipIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.snapmirror_relationship_filters.SnapmirrorRelationshipFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "capo_fsx.types.describe_snapmirror_relationships_response.DescribeSnapmirrorRelationshipsResponse":
+        """<p>Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror relationships, if a <code>SnapmirrorRelationshipIds</code> value is provided. Otherwise, this operation returns all SnapMirror relationships owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all SnapMirror relationships, you can optionally specify the <code>MaxResults</code> parameter to limit the number of SnapMirror relationships in a response. If more SnapMirror relationships remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response.</p>
+
+        Args:
+            snapmirror_relationship_ids: <p>The IDs of the SnapMirror relationships that you want to retrieve. If you also specify <code>Filters</code>, only SnapMirror relationships that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>SnapmirrorRelationshipNotFound</code> error occurs.</p>
+            filters: <p>The filters structure. The supported names are <code>file-system-id</code> or <code>destination-volume-id</code>.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapmirror_relationship_not_found.SnapmirrorRelationshipNotFound: <p>No Amazon FSx SnapMirror relationships were found based on the supplied parameters.</p>
+            capo_fsx.errors.volume_not_found.VolumeNotFound: <p>No Amazon FSx volumes were found based upon the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.describe_snapmirror_relationships_request.DescribeSnapmirrorRelationshipsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.describe_snapmirror_relationships_response.DescribeSnapmirrorRelationshipsResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.describe_snapmirror_relationships
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.describe_snapmirror_relationships.async_describe_snapmirror_relationships(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeSnapmirrorRelationships")
+        )
+        input_: capo_fsx.types.describe_snapmirror_relationships_request.DescribeSnapmirrorRelationshipsRequest = {}
+        if snapmirror_relationship_ids is not None:
+            input_["snapmirror_relationship_ids"] = snapmirror_relationship_ids
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_snapmirror_relationships(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        snapmirror_relationship_ids: Optional[
+            "capo_fsx.types.snapmirror_relationship_ids.SnapmirrorRelationshipIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.snapmirror_relationship_filters.SnapmirrorRelationshipFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_fsx.types.snapmirror_relationship.SnapmirrorRelationship]":
+        _token = next_token
+        while True:
+            _response = await self.describe_snapmirror_relationships(
+                config_overrides=config_overrides,
+                snapmirror_relationship_ids=snapmirror_relationship_ids,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("snapmirror_relationships",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def describe_snapshot_policies(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        snapshot_policy_ids: Optional[
+            "capo_fsx.types.snapshot_policy_ids.SnapshotPolicyIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.snapshot_policy_filters.SnapshotPolicyFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "capo_fsx.types.describe_snapshot_policies_response.DescribeSnapshotPoliciesResponse":
+        """<p>Returns the description of specific Amazon FSx for NetApp ONTAP snapshot policies, if a <code>SnapshotPolicyIds</code> value is provided. Otherwise, this operation returns all snapshot policies owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all snapshot policies, you can optionally specify the <code>MaxResults</code> parameter to limit the number of snapshot policies in a response. If more snapshot policies remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response.</p>
+
+        Args:
+            snapshot_policy_ids: <p>The IDs of the snapshot policies that you want to retrieve. If you also specify <code>Filters</code>, only snapshot policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>SnapshotPolicyNotFound</code> error occurs.</p>
+            filters: <p>The filters structure. The supported names are <code>file-system-id</code> or <code>storage-virtual-machine-id</code>.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapshot_policy_not_found.SnapshotPolicyNotFound: <p>No Amazon FSx snapshot policies were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.describe_snapshot_policies_request.DescribeSnapshotPoliciesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.describe_snapshot_policies_response.DescribeSnapshotPoliciesResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.describe_snapshot_policies
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.describe_snapshot_policies.async_describe_snapshot_policies(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeSnapshotPolicies")
+        )
+        input_: capo_fsx.types.describe_snapshot_policies_request.DescribeSnapshotPoliciesRequest = {}
+        if snapshot_policy_ids is not None:
+            input_["snapshot_policy_ids"] = snapshot_policy_ids
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_snapshot_policies(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        snapshot_policy_ids: Optional[
+            "capo_fsx.types.snapshot_policy_ids.SnapshotPolicyIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.snapshot_policy_filters.SnapshotPolicyFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_fsx.types.snapshot_policy.SnapshotPolicy]":
+        _token = next_token
+        while True:
+            _response = await self.describe_snapshot_policies(
+                config_overrides=config_overrides,
+                snapshot_policy_ids=snapshot_policy_ids,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("snapshot_policies",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_snapshots(
         self,
         *,
@@ -2799,10 +3976,10 @@ class AsyncFSxClient:
         next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
         include_shared: Optional["capo_fsx.types.include_shared.IncludeShared"] = None,
     ) -> "capo_fsx.types.describe_snapshots_response.DescribeSnapshotsResponse":
-        """<p>Returns the description of specific Amazon FSx for OpenZFS snapshots, if a <code>SnapshotIds</code> value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all snapshots, you can optionally specify the <code>MaxResults</code> parameter to limit the number of snapshots in a response. If more backups remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response. </p> <p>Use this operation in an iterative process to retrieve a list of your snapshots. <code>DescribeSnapshots</code> is called first without a <code>NextToken</code> value. Then the operation continues to be called with the <code>NextToken</code> parameter set to the value of the last <code>NextToken</code> value until a response has no <code>NextToken</code> value.</p> <p>When using this operation, keep the following in mind:</p> <ul> <li> <p>The operation might return fewer than the <code>MaxResults</code> value of snapshot descriptions while still including a <code>NextToken</code> value.</p> </li> <li> <p>The order of snapshots returned in the response of one <code>DescribeSnapshots</code> call and the order of backups returned across the responses of a multi-call iteration is unspecified. </p> </li> </ul>
+        """<p>Returns the description of specific Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP snapshots, if a <code>SnapshotIds</code> value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all snapshots, you can optionally specify the <code>MaxResults</code> parameter to limit the number of snapshots in a response. If more snapshots remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response. </p> <p>Use this operation in an iterative process to retrieve a list of your snapshots. <code>DescribeSnapshots</code> is called first without a <code>NextToken</code> value. Then the operation continues to be called with the <code>NextToken</code> parameter set to the value of the last <code>NextToken</code> value until a response has no <code>NextToken</code> value.</p> <p>When using this operation, keep the following in mind:</p> <ul> <li> <p>The operation might return fewer than the <code>MaxResults</code> value of snapshot descriptions while still including a <code>NextToken</code> value.</p> </li> <li> <p>The order of snapshots returned in the response of one <code>DescribeSnapshots</code> call and the order of snapshots returned across the responses of a multi-call iteration is unspecified. </p> </li> </ul>
 
         Args:
-            snapshot_ids: <p>The IDs of the snapshots that you want to retrieve. This parameter value overrides any filters. If any IDs aren't found, a <code>SnapshotNotFound</code> error occurs.</p>
+            snapshot_ids: <p>The IDs of the snapshots that you want to retrieve. You can include snapshots of Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same request. If you also specify <code>Filters</code>, only snapshots that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>SnapshotNotFound</code> error occurs.</p>
             filters: <p>The filters structure. The supported names are <code>file-system-id</code> or <code>volume-id</code>.</p>
             include_shared: <p>Set to <code>false</code> (default) if you want to only see the snapshots owned by your Amazon Web Services account. Set to <code>true</code> if you want to see the snapshots in your account and the ones shared with you from another account.</p>
 
@@ -2880,6 +4057,101 @@ class AsyncFSxClient:
                 include_shared=include_shared,
             )
             _page = _resolve_path(_response, ("snapshots",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def describe_storage_virtual_machine_peers(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        storage_virtual_machine_peer_ids: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_ids.StorageVirtualMachinePeerIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_filters.StorageVirtualMachinePeerFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "capo_fsx.types.describe_storage_virtual_machine_peers_response.DescribeStorageVirtualMachinePeersResponse":
+        """<p>Returns the description of specific Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peers, if a <code>StorageVirtualMachinePeerIds</code> value is provided. Otherwise, this operation returns all SVM peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling.</p> <p>When retrieving all SVM peers, you can optionally specify the <code>MaxResults</code> parameter to limit the number of SVM peers in a response. If more SVM peers remain, Amazon FSx returns a <code>NextToken</code> value in the response. In this case, send a later request with the <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from the last response.</p>
+
+        Args:
+            storage_virtual_machine_peer_ids: <p>The IDs of the SVM peers that you want to retrieve. If you also specify <code>Filters</code>, only SVM peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a <code>StorageVirtualMachinePeerNotFound</code> error occurs.</p>
+            filters: <p>The filters structure. The supported names are <code>file-system-id</code> or <code>storage-virtual-machine-id</code>.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.file_system_not_found.FileSystemNotFound: <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.storage_virtual_machine_not_found.StorageVirtualMachineNotFound: <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+            capo_fsx.errors.storage_virtual_machine_peer_not_found.StorageVirtualMachinePeerNotFound: <p>No Amazon FSx storage virtual machine (SVM) peers were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.describe_storage_virtual_machine_peers_request.DescribeStorageVirtualMachinePeersRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.describe_storage_virtual_machine_peers_response.DescribeStorageVirtualMachinePeersResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.describe_storage_virtual_machine_peers
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.describe_storage_virtual_machine_peers.async_describe_storage_virtual_machine_peers(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeStorageVirtualMachinePeers")
+        )
+        input_: capo_fsx.types.describe_storage_virtual_machine_peers_request.DescribeStorageVirtualMachinePeersRequest = {}
+        if storage_virtual_machine_peer_ids is not None:
+            input_["storage_virtual_machine_peer_ids"] = (
+                storage_virtual_machine_peer_ids
+            )
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_storage_virtual_machine_peers(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        storage_virtual_machine_peer_ids: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_ids.StorageVirtualMachinePeerIds"
+        ] = None,
+        filters: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_filters.StorageVirtualMachinePeerFilters"
+        ] = None,
+        max_results: Optional["capo_fsx.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_fsx.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_fsx.types.storage_virtual_machine_peer.StorageVirtualMachinePeer]":
+        _token = next_token
+        while True:
+            _response = await self.describe_storage_virtual_machine_peers(
+                config_overrides=config_overrides,
+                storage_virtual_machine_peer_ids=storage_virtual_machine_peer_ids,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("storage_virtual_machine_peers",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -3595,6 +4867,73 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def update_cluster_peer(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        cluster_peer_id: Optional[
+            "capo_fsx.types.cluster_peer_id.ClusterPeerId"
+        ] = None,
+        peer_cluster_name: Optional[
+            "capo_fsx.types.peer_cluster_name.PeerClusterName"
+        ] = None,
+        peer_addresses: Optional["capo_fsx.types.peer_addresses.PeerAddresses"] = None,
+    ) -> "capo_fsx.types.update_cluster_peer_response.UpdateClusterPeerResponse":
+        """<p>Updates an Amazon FSx for NetApp ONTAP cluster peer relationship.</p>
+
+        Args:
+            cluster_peer_id: <p>The ID of the cluster peer that you want to update.</p>
+            peer_cluster_name: <p>Specifies the name that the file system uses to identify the peer cluster.</p>
+            peer_addresses: <p>Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster. The addresses that you specify replace the existing peer addresses.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.cluster_peer_not_found.ClusterPeerNotFound: <p>No Amazon FSx cluster peers were found based on the supplied parameters.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.update_cluster_peer_request.UpdateClusterPeerRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.update_cluster_peer_response.UpdateClusterPeerResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.update_cluster_peer
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.update_cluster_peer.async_update_cluster_peer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateClusterPeer")
+        )
+        input_: capo_fsx.types.update_cluster_peer_request.UpdateClusterPeerRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if cluster_peer_id is not None:
+            input_["cluster_peer_id"] = cluster_peer_id
+        if peer_cluster_name is not None:
+            input_["peer_cluster_name"] = peer_cluster_name
+        if peer_addresses is not None:
+            input_["peer_addresses"] = peer_addresses
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_data_repository_association(
         self,
         *,
@@ -3761,7 +5100,7 @@ class AsyncFSxClient:
         Args:
             file_system_id: <p>The ID of the file system that you are updating.</p>
             client_request_token: <p>A string of up to 63 ASCII characters that Amazon FSx uses to ensure idempotent updates. This string is automatically filled on your behalf when you use the Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
-            storage_capacity: <p>Use this parameter to increase the storage capacity of an FSx for Windows File Server, FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system. For second-generation FSx for ONTAP file systems, you can also decrease the storage capacity. Specifies the storage capacity target value, in GiB, for the file system that you're updating. </p> <note> <p>You can't make a storage capacity increase request if there is an existing storage capacity increase request in progress.</p> </note> <p>For Lustre file systems, the storage capacity target value can be the following:</p> <ul> <li> <p>For <code>SCRATCH_2</code>, <code>PERSISTENT_1</code>, and <code>PERSISTENT_2 SSD</code> deployment types, valid values are in multiples of 2400 GiB. The value must be greater than the current storage capacity.</p> </li> <li> <p>For <code>PERSISTENT HDD</code> file systems, valid values are multiples of 6000 GiB for 12-MBps throughput per TiB file systems and multiples of 1800 GiB for 40-MBps throughput per TiB file systems. The values must be greater than the current storage capacity.</p> </li> <li> <p>For <code>SCRATCH_1</code> file systems, you can't increase the storage capacity.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/LustreGuide/managing-storage-capacity.html">Managing storage and throughput capacity</a> in the <i>FSx for Lustre User Guide</i>.</p> <p>For FSx for OpenZFS file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/managing-storage-capacity.html">Managing storage capacity</a> in the <i>FSx for OpenZFS User Guide</i>.</p> <p>For Windows file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. To increase storage capacity, the file system must have at least 16 MBps of throughput capacity. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html">Managing storage capacity</a> in the <i>Amazon FSxfor Windows File Server User Guide</i>.</p> <p>For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. When decreasing storage capacity on second-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/storage-capacity-and-IOPS.html">File system storage capacity and IOPS</a> in the Amazon FSx for NetApp ONTAP User Guide.</p>
+            storage_capacity: <p>Use this parameter to increase the storage capacity of an FSx for Windows File Server, FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system. For second-generation and third-generation FSx for ONTAP file systems, you can also decrease the storage capacity. Specifies the storage capacity target value, in GiB, for the file system that you're updating. </p> <note> <p>You can't make a storage capacity increase request if there is an existing storage capacity increase request in progress.</p> </note> <p>For Lustre file systems, the storage capacity target value can be the following:</p> <ul> <li> <p>For <code>SCRATCH_2</code>, <code>PERSISTENT_1</code>, and <code>PERSISTENT_2 SSD</code> deployment types, valid values are in multiples of 2400 GiB. The value must be greater than the current storage capacity.</p> </li> <li> <p>For <code>PERSISTENT HDD</code> file systems, valid values are multiples of 6000 GiB for 12-MBps throughput per TiB file systems and multiples of 1800 GiB for 40-MBps throughput per TiB file systems. The values must be greater than the current storage capacity.</p> </li> <li> <p>For <code>SCRATCH_1</code> file systems, you can't increase the storage capacity.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/LustreGuide/managing-storage-capacity.html">Managing storage and throughput capacity</a> in the <i>FSx for Lustre User Guide</i>.</p> <p>For FSx for OpenZFS file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/managing-storage-capacity.html">Managing storage capacity</a> in the <i>FSx for OpenZFS User Guide</i>.</p> <p>For Windows file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. To increase storage capacity, the file system must have at least 16 MBps of throughput capacity. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-storage-capacity.html">Managing storage capacity</a> in the <i>Amazon FSxfor Windows File Server User Guide</i>.</p> <p>For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. If that increase would reach or exceed the maximum SSD storage capacity for your file system's configuration, you can specify any greater value up to that maximum. When decreasing storage capacity on second-generation and third-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/storage-capacity-and-IOPS.html">File system storage capacity and IOPS</a> in the Amazon FSx for NetApp ONTAP User Guide.</p>
             windows_configuration: <p>The configuration updates for an Amazon FSx for Windows File Server file system.</p>
             open_zfs_configuration: <p>The configuration updates for an FSx for OpenZFS file system.</p>
             file_system_type_version: <p>The Lustre version you are updating an FSx for Lustre file system to. Valid values are <code>2.12</code> and <code>2.15</code>. The value you choose must be newer than the file system's current Lustre version.</p>
@@ -3905,6 +5244,166 @@ class AsyncFSxClient:
         await response.response.aclose()
         return response.output
 
+    async def update_snapmirror_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        snapmirror_policy_id: Optional[
+            "capo_fsx.types.snapmirror_policy_id.SnapmirrorPolicyId"
+        ] = None,
+        retention_rules: Optional[
+            "capo_fsx.types.snapmirror_policy_retention_rules.SnapmirrorPolicyRetentionRules"
+        ] = None,
+        transfer_schedule: Optional[
+            "capo_fsx.types.snapmirror_transfer_schedule_name.SnapmirrorTransferScheduleName"
+        ] = None,
+        network_compression_enabled: Optional["capo_fsx.types.flag.Flag"] = None,
+        throttle_in_kbps: Optional[
+            "capo_fsx.types.throttle_in_kbps.ThrottleInKbps"
+        ] = None,
+    ) -> "capo_fsx.types.update_snapmirror_policy_response.UpdateSnapmirrorPolicyResponse":
+        """<p>Updates an Amazon FSx for NetApp ONTAP SnapMirror policy.</p>
+
+        Args:
+            snapmirror_policy_id: <p>The ID of the SnapMirror policy that you want to update.</p>
+            retention_rules: <p>Specifies the rules that determine which snapshots SnapMirror retains on the destination volume, based on their SnapMirror labels. The rules that you specify replace all the SnapMirror policy's existing retention rules. To keep an existing rule, include it in the list. To remove all retention rules, specify an empty list.</p>
+            transfer_schedule: <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data. To remove the transfer schedule, specify an empty string.</p>
+            network_compression_enabled: <p>Specifies whether SnapMirror compresses data when it transfers the data over the network.</p>
+            throttle_in_kbps: <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of <code>0</code> means that the bandwidth is unlimited.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapmirror_policy_not_found.SnapmirrorPolicyNotFound: <p>No Amazon FSx SnapMirror policies were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.update_snapmirror_policy_request.UpdateSnapmirrorPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.update_snapmirror_policy_response.UpdateSnapmirrorPolicyResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.update_snapmirror_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.update_snapmirror_policy.async_update_snapmirror_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSnapmirrorPolicy")
+        )
+        input_: capo_fsx.types.update_snapmirror_policy_request.UpdateSnapmirrorPolicyRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if snapmirror_policy_id is not None:
+            input_["snapmirror_policy_id"] = snapmirror_policy_id
+        if retention_rules is not None:
+            input_["retention_rules"] = retention_rules
+        if transfer_schedule is not None:
+            input_["transfer_schedule"] = transfer_schedule
+        if network_compression_enabled is not None:
+            input_["network_compression_enabled"] = network_compression_enabled
+        if throttle_in_kbps is not None:
+            input_["throttle_in_kbps"] = throttle_in_kbps
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_snapmirror_relationship(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        snapmirror_relationship_id: Optional[
+            "capo_fsx.types.snapmirror_relationship_id.SnapmirrorRelationshipId"
+        ] = None,
+        policy_id: Optional[
+            "capo_fsx.types.snapmirror_policy_id.SnapmirrorPolicyId"
+        ] = None,
+        transfer_schedule: Optional[
+            "capo_fsx.types.snapmirror_transfer_schedule_name.SnapmirrorTransferScheduleName"
+        ] = None,
+        throttle_in_kbps: Optional[
+            "capo_fsx.types.throttle_in_kbps.ThrottleInKbps"
+        ] = None,
+        state: Optional[
+            "capo_fsx.types.updatable_snapmirror_relationship_state.UpdatableSnapmirrorRelationshipState"
+        ] = None,
+    ) -> "capo_fsx.types.update_snapmirror_relationship_response.UpdateSnapmirrorRelationshipResponse":
+        """<p>Updates an Amazon FSx for NetApp ONTAP SnapMirror relationship.</p>
+
+        Args:
+            snapmirror_relationship_id: <p>The ID of the SnapMirror relationship that you want to update.</p>
+            policy_id: <p>Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.</p>
+            transfer_schedule: <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.</p>
+            throttle_in_kbps: <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of <code>0</code> means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.</p>
+            state: <p>Specifies the state to set for the SnapMirror relationship:</p> <ul> <li> <p> <code>SNAPMIRRORED</code> – Resumes a paused SnapMirror relationship, or resynchronizes a broken-off SnapMirror relationship.</p> </li> <li> <p> <code>PAUSED</code> – Pauses SnapMirror transfers for the relationship.</p> </li> <li> <p> <code>BROKEN_OFF</code> – Breaks off the SnapMirror relationship, which makes the destination volume writable.</p> </li> </ul> <important> <p>Setting <code>State</code> to <code>SNAPMIRRORED</code> on a relationship that is <code>BROKEN_OFF</code> might resynchronize the relationship. A resync overwrites the destination volume with data from the source volume, and discards any data written to the destination volume that isn't present on the source volume. Use caution when you resynchronize a relationship.</p> </important>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapmirror_relationship_not_found.SnapmirrorRelationshipNotFound: <p>No Amazon FSx SnapMirror relationships were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.update_snapmirror_relationship_request.UpdateSnapmirrorRelationshipRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.update_snapmirror_relationship_response.UpdateSnapmirrorRelationshipResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.update_snapmirror_relationship
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.update_snapmirror_relationship.async_update_snapmirror_relationship(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSnapmirrorRelationship")
+        )
+        input_: capo_fsx.types.update_snapmirror_relationship_request.UpdateSnapmirrorRelationshipRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if snapmirror_relationship_id is not None:
+            input_["snapmirror_relationship_id"] = snapmirror_relationship_id
+        if policy_id is not None:
+            input_["policy_id"] = policy_id
+        if transfer_schedule is not None:
+            input_["transfer_schedule"] = transfer_schedule
+        if throttle_in_kbps is not None:
+            input_["throttle_in_kbps"] = throttle_in_kbps
+        if state is not None:
+            input_["state"] = state
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_snapshot(
         self,
         *,
@@ -3914,15 +5413,20 @@ class AsyncFSxClient:
         ] = None,
         name: Optional["capo_fsx.types.snapshot_name.SnapshotName"] = None,
         snapshot_id: Optional["capo_fsx.types.snapshot_id.SnapshotId"] = None,
+        ontap_configuration: Optional[
+            "capo_fsx.types.update_ontap_snapshot_configuration.UpdateOntapSnapshotConfiguration"
+        ] = None,
     ) -> "capo_fsx.types.update_snapshot_response.UpdateSnapshotResponse":
-        """<p>Updates the name of an Amazon FSx for OpenZFS snapshot.</p>
+        """<p>Updates an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot.</p> <p>For Amazon FSx for OpenZFS snapshots, you can update only the name. For Amazon FSx for NetApp ONTAP snapshots, you can update the name and the properties in <code>OntapConfiguration</code>.</p>
 
         Args:
             name: <p>The name of the snapshot to update.</p>
             snapshot_id: <p>The ID of the snapshot that you want to update, in the format <code>fsvolsnap-0123456789abcdef0</code>.</p>
+            ontap_configuration: <p>The configuration of the ONTAP snapshot that you are updating.</p>
 
         Raises:
             capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
             capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
             capo_fsx.errors.snapshot_not_found.SnapshotNotFound: <p>No Amazon FSx snapshots were found based on the supplied parameters.</p>
             capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3962,6 +5466,69 @@ class AsyncFSxClient:
             input_["name"] = name
         if snapshot_id is not None:
             input_["snapshot_id"] = snapshot_id
+        if ontap_configuration is not None:
+            input_["ontap_configuration"] = ontap_configuration
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_snapshot_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        snapshot_policy_id: Optional[
+            "capo_fsx.types.snapshot_policy_id.SnapshotPolicyId"
+        ] = None,
+        enabled: Optional["capo_fsx.types.flag.Flag"] = None,
+    ) -> "capo_fsx.types.update_snapshot_policy_response.UpdateSnapshotPolicyResponse":
+        """<p>Updates an Amazon FSx for NetApp ONTAP snapshot policy. You can enable or disable the snapshot policy.</p>
+
+        Args:
+            snapshot_policy_id: <p>The ID of the snapshot policy that you want to update.</p>
+            enabled: <p>Specifies whether the snapshot policy is enabled.</p>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.snapshot_policy_not_found.SnapshotPolicyNotFound: <p>No Amazon FSx snapshot policies were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.update_snapshot_policy_request.UpdateSnapshotPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.update_snapshot_policy_response.UpdateSnapshotPolicyResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.update_snapshot_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.update_snapshot_policy.async_update_snapshot_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSnapshotPolicy")
+        )
+        input_: capo_fsx.types.update_snapshot_policy_request.UpdateSnapshotPolicyRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if snapshot_policy_id is not None:
+            input_["snapshot_policy_id"] = snapshot_policy_id
+        if enabled is not None:
+            input_["enabled"] = enabled
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4044,6 +5611,79 @@ class AsyncFSxClient:
             input_["storage_virtual_machine_id"] = storage_virtual_machine_id
         if svm_admin_password is not None:
             input_["svm_admin_password"] = svm_admin_password
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_storage_virtual_machine_peer(
+        self,
+        *,
+        config_overrides: Optional[AsyncFSxClientConfig] = None,
+        client_request_token: Optional[
+            "capo_fsx.types.client_request_token.ClientRequestToken"
+        ] = None,
+        storage_virtual_machine_peer_id: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_id.StorageVirtualMachinePeerId"
+        ] = None,
+        applications: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_applications.StorageVirtualMachinePeerApplications"
+        ] = None,
+        peer_svm_alias: Optional["capo_fsx.types.peer_svm_alias.PeerSvmAlias"] = None,
+        state: Optional[
+            "capo_fsx.types.storage_virtual_machine_peer_update_state.StorageVirtualMachinePeerUpdateState"
+        ] = None,
+    ) -> "capo_fsx.types.update_storage_virtual_machine_peer_response.UpdateStorageVirtualMachinePeerResponse":
+        """<p>Updates an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer relationship.</p>
+
+        Args:
+            storage_virtual_machine_peer_id: <p>The ID of the SVM peer that you want to update.</p>
+            applications: <p>Specifies the applications that the SVM peer relationship authorizes. The applications that you specify replace the existing applications.</p>
+            peer_svm_alias: <p>Specifies the name that the local cluster uses to identify the peer SVM.</p>
+            state: <p>Specifies the state to set for the SVM peer relationship:</p> <ul> <li> <p> <code>PEERED</code> – Accepts a pending peering request, or resumes a suspended SVM peer relationship.</p> </li> <li> <p> <code>SUSPENDED</code> – Suspends the SVM peer relationship.</p> </li> <li> <p> <code>REJECTED</code> – Rejects a pending peering request.</p> </li> </ul>
+
+        Raises:
+            capo_fsx.errors.bad_request.BadRequest: <p>A generic error indicating a failure with a client request.</p>
+            capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError: <p>The error returned when a second request is received with the same client request token but different parameters settings. A client request token should always uniquely identify a single request.</p>
+            capo_fsx.errors.internal_server_error.InternalServerError: <p>A generic error indicating a server-side failure.</p>
+            capo_fsx.errors.storage_virtual_machine_peer_not_found.StorageVirtualMachinePeerNotFound: <p>No Amazon FSx storage virtual machine (SVM) peers were found based on the supplied parameters.</p>
+            capo_fsx.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_fsx.types.update_storage_virtual_machine_peer_request.UpdateStorageVirtualMachinePeerRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_fsx.types.update_storage_virtual_machine_peer_response.UpdateStorageVirtualMachinePeerResponse"
+        ]:
+            import capo_fsx._operations.aws_simba_api_service_v20180301.update_storage_virtual_machine_peer
+
+            (
+                output,
+                http_response,
+            ) = await capo_fsx._operations.aws_simba_api_service_v20180301.update_storage_virtual_machine_peer.async_update_storage_virtual_machine_peer(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateStorageVirtualMachinePeer")
+        )
+        input_: capo_fsx.types.update_storage_virtual_machine_peer_request.UpdateStorageVirtualMachinePeerRequest = {}
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if storage_virtual_machine_peer_id is not None:
+            input_["storage_virtual_machine_peer_id"] = storage_virtual_machine_peer_id
+        if applications is not None:
+            input_["applications"] = applications
+        if peer_svm_alias is not None:
+            input_["peer_svm_alias"] = peer_svm_alias
+        if state is not None:
+            input_["state"] = state
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

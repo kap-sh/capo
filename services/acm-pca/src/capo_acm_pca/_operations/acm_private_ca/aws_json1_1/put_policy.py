@@ -14,6 +14,7 @@ import capo_acm_pca._protocol.eventstream
 import capo_acm_pca.errors.concurrent_modification_exception
 import capo_acm_pca.errors.invalid_arn_exception
 import capo_acm_pca.errors.invalid_policy_exception
+import capo_acm_pca.errors.invalid_request_exception
 import capo_acm_pca.errors.invalid_state_exception
 import capo_acm_pca.errors.lockout_prevented_exception
 import capo_acm_pca.errors.request_failed_exception
@@ -43,6 +44,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidPolicyException":
             raise capo_acm_pca.errors.invalid_policy_exception.InvalidPolicyException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "InvalidRequestException":
+            raise capo_acm_pca.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidStateException":

@@ -21,7 +21,7 @@ class UpdateDevicePoolRequest(TypedDict, closed=True):
     description: NotRequired["capo_device_farm.types.message.Message"]
     """<p>A description of the device pool to update.</p>"""
     rules: NotRequired["capo_device_farm.types.rules.Rules"]
-    """<p>Represents the rules to modify for the device pool. Updating rules is optional. If you update rules for your request, the update replaces the existing rules.</p>"""
+    """<p>Represents the rules to modify for the device pool. Updating rules is optional. If you update rules for your request, the update replaces the existing rules.</p> <note> <p>A device pool contains either physical devices or virtual devices, but not both. If you define the pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool contains only physical devices. If you define the pool by listing device ARNs, the pool contains the devices you list.</p> </note>"""
     max_devices: NotRequired["capo_device_farm.types.integer.Integer"]
     """<p>The number of devices that Device Farm can add to your device pool. Device Farm adds devices that are available and that meet the criteria that you assign for the <code>rules</code> parameter. Depending on how many devices meet these constraints, your device pool might contain fewer devices than the value for this parameter.</p> <p>By specifying the maximum number of devices, you can control the costs that you incur by running tests.</p> <p>If you use this parameter in your request, you cannot use the <code>clearMaxDevices</code> parameter in the same request.</p>"""
     clear_max_devices: NotRequired["capo_device_farm.types.boolean.Boolean"]

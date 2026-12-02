@@ -47,6 +47,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.attribution_summary
     import capo_partnercentral_revenue_measurement.types.catalog_name
     import capo_partnercentral_revenue_measurement.types.client_token
+    import capo_partnercentral_revenue_measurement.types.context_filter_list
     import capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_allocation_input
     import capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_allocation_output
     import capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input
@@ -76,20 +77,22 @@ if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.list_revenue_attributions_output
     import capo_partnercentral_revenue_measurement.types.list_tags_for_resource_input
     import capo_partnercentral_revenue_measurement.types.list_tags_for_resource_output
-    import capo_partnercentral_revenue_measurement.types.marketplace_product_id
     import capo_partnercentral_revenue_measurement.types.marketplace_product_id_list
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_summary
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_sort_by
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_summary
-    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_tag_list
     import capo_partnercentral_revenue_measurement.types.next_token
     import capo_partnercentral_revenue_measurement.types.product_code_list
     import capo_partnercentral_revenue_measurement.types.resource_arn
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_id
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_sort_field
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_summary
+    import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier_list
     import capo_partnercentral_revenue_measurement.types.revenue_share_allocation_change_list
@@ -105,6 +108,8 @@ if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.untag_resource_input
     import capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_allocation_input
     import capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_allocation_output
+    import capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input
+    import capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_output
     import capo_partnercentral_revenue_measurement.types.update_revenue_attribution_input
     import capo_partnercentral_revenue_measurement.types.update_revenue_attribution_output
 
@@ -376,14 +381,16 @@ class PartnerCentralRevenueMeasurementClient:
     def create_marketplace_revenue_share(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
         ] = None,
+        products: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.MarketplaceRevenueShareProductEntryList"
+        ] = None,
         tags: Optional[
-            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_tag_list.MarketplaceRevenueShareTagList"
+            "capo_partnercentral_revenue_measurement.types.tag_list.TagList"
         ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_output.CreateMarketplaceRevenueShareOutput":
         """<p>Creates a new marketplace revenue share resource in the specified catalog.</p>
@@ -391,7 +398,7 @@ class PartnerCentralRevenueMeasurementClient:
         Args:
             catalog: <p>The catalog in which to create the marketplace revenue share.</p>
             client_token: <p>A unique token to ensure idempotency of the create request.</p>
-            product_id: <p>The AWS Marketplace product identifier for this revenue share.</p>
+            products: <p>The products in the marketplace revenue share, each with its typed account lists. 1 to 25 products.</p>
             tags: <p>Tags to associate with the marketplace revenue share upon creation.</p>
 
         Raises:
@@ -407,7 +414,7 @@ class PartnerCentralRevenueMeasurementClient:
         Examples:
             Example for CreateMarketplaceRevenueShare
 
-            >>> client.create_marketplace_revenue_share(catalog='AWS', product_id='prod-abc123def4567')
+            >>> client.create_marketplace_revenue_share(catalog='AWS', products=[{'ProductId': 'prod-abc123def4567', 'Accounts': [{'AccountType': 'DEPLOYMENT', 'AccountIds': ['111122223333']}]}])
         """
 
         def _handler(
@@ -424,16 +431,29 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input.CreateMarketplaceRevenueShareInput",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input
+
+            return capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input.redact_sensitive(
+                input_
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateMarketplaceRevenueShare")
+            config_overrides,
+            OperationLogging(
+                "CreateMarketplaceRevenueShare", redact_input=_redact_input
+            ),
         )
         input_: capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_input.CreateMarketplaceRevenueShareInput = {
-            "catalog": catalog,
-            "product_id": product_id,
+            "catalog": catalog
         }
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if products is not None:
+            input_["products"] = products
         if tags is not None:
             input_["tags"] = tags
 
@@ -448,16 +468,20 @@ class PartnerCentralRevenueMeasurementClient:
     def get_marketplace_revenue_share(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
-        revision: Optional[int] = None,
+        identifier: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+        ] = None,
+        revision: Optional[
+            "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
+        ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output.GetMarketplaceRevenueShareOutput":
         """<p>Retrieves the details of a specific marketplace revenue share.</p>
 
         Args:
             catalog: <p>The catalog that the marketplace revenue share belongs to.</p>
-            product_id: <p>The AWS Marketplace product identifier of the revenue share to retrieve.</p>
+            identifier: <p>The marketplace revenue share to retrieve, by ID (mrs-...) or ARN.</p>
             revision: <p>The revision of the marketplace revenue share to retrieve. Omit to return the latest revision.</p>
 
         Raises:
@@ -472,7 +496,7 @@ class PartnerCentralRevenueMeasurementClient:
         Examples:
             Example for GetMarketplaceRevenueShare
 
-            >>> client.get_marketplace_revenue_share(catalog='AWS', product_id='prod-abc123def4567')
+            >>> client.get_marketplace_revenue_share(catalog='AWS', identifier='mrs-abc123def4567')
         """
 
         def _handler(
@@ -489,15 +513,115 @@ class PartnerCentralRevenueMeasurementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output.GetMarketplaceRevenueShareOutput",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output
+
+            return capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_output.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetMarketplaceRevenueShare")
+            config_overrides,
+            OperationLogging(
+                "GetMarketplaceRevenueShare", redact_output=_redact_output
+            ),
         )
         input_: capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_input.GetMarketplaceRevenueShareInput = {
-            "catalog": catalog,
-            "product_id": product_id,
+            "catalog": catalog
         }
+        if identifier is not None:
+            input_["identifier"] = identifier
         if revision is not None:
             input_["revision"] = revision
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_marketplace_revenue_share(
+        self,
+        catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
+        identifier: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier",
+        revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
+        products: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_entry_list.MarketplaceRevenueShareProductEntryList",
+        *,
+        config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_output.UpdateMarketplaceRevenueShareOutput":
+        """<p>Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way.</p>
+
+        Args:
+            catalog: <p>The catalog that the marketplace revenue share belongs to.</p>
+            identifier: <p>The marketplace revenue share to update, by ID (mrs-...) or ARN.</p>
+            client_token: <p>A unique token to ensure idempotency of the update request.</p>
+            revision: <p>The current revision of the marketplace revenue share, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.</p>
+            products: <p>The complete desired set of products in the marketplace revenue share, each with its typed account lists. 0 to 25 products; an empty list closes the marketplace revenue share.</p>
+
+        Raises:
+            capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
+            capo_partnercentral_revenue_measurement.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the resource.</p>
+            capo_partnercentral_revenue_measurement.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_partnercentral_revenue_measurement.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_partnercentral_revenue_measurement.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota limit.</p>
+            capo_partnercentral_revenue_measurement.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests. Retry your request.</p>
+            capo_partnercentral_revenue_measurement.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
+            capo_partnercentral_revenue_measurement.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example for UpdateMarketplaceRevenueShare
+
+            >>> client.update_marketplace_revenue_share(catalog='AWS', identifier='mrs-abc123def4567', revision='1', products=[{'ProductId': 'prod-abc123def4567', 'Accounts': [{'AccountType': 'DEPLOYMENT', 'AccountIds': ['111122223333']}]}])
+            Example for closing a marketplace revenue share
+
+            >>> client.update_marketplace_revenue_share(catalog='AWS', identifier='mrs-abc123def4567', revision='2', products=[])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input.UpdateMarketplaceRevenueShareInput]",
+        ) -> OperationResponse[
+            "capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_output.UpdateMarketplaceRevenueShareOutput"
+        ]:
+            import capo_partnercentral_revenue_measurement._operations.partner_central_revenue_measurement.update_marketplace_revenue_share
+
+            output, http_response = (
+                capo_partnercentral_revenue_measurement._operations.partner_central_revenue_measurement.update_marketplace_revenue_share.update_marketplace_revenue_share(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input.UpdateMarketplaceRevenueShareInput",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input
+
+            return capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "UpdateMarketplaceRevenueShare", redact_input=_redact_input
+            ),
+        )
+        input_: capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_input.UpdateMarketplaceRevenueShareInput = {
+            "catalog": catalog,
+            "identifier": identifier,
+            "revision": revision,
+            "products": products,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -512,6 +636,9 @@ class PartnerCentralRevenueMeasurementClient:
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
+        identifiers: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.MarketplaceRevenueShareIdentifierList"
+        ] = None,
         product_ids: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_product_id_list.MarketplaceProductIdList"
         ] = None,
@@ -535,18 +662,20 @@ class PartnerCentralRevenueMeasurementClient:
 
         Args:
             catalog: <p>The catalog to list marketplace revenue shares from.</p>
-            product_ids: <p>Filter results to only include shares with these product identifiers.</p>
-            product_codes: <p>Filter results to only include shares with these product codes.</p>
+            identifiers: <p>Filter results to only include these marketplace revenue shares, by ID or ARN. 1 to 100 identifiers. When several filters are sent, a share must match all of them.</p>
+            product_ids: <p>Filter results to the marketplace revenue shares that contain any of these products. 1 to 10 product IDs or product ARNs. Shares the caller does not own are never returned.</p>
+            product_codes: <p>Filter results to the marketplace revenue shares that contain a product with any of these product codes. 1 to 10 product codes.</p>
             max_results: <p>The maximum number of results to return in a single call.</p>
             next_token: <p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>
             sort_by: <p>The field to sort marketplace revenue shares by.</p>
             sort_order: <p>The direction to sort results.</p>
-            created_after: <p>Filter results to only include marketplace revenue shares created after this timestamp.</p>
-            created_before: <p>Filter results to only include marketplace revenue shares created before this timestamp.</p>
+            created_after: <p>Filter results to marketplace revenue shares created at or after this timestamp (inclusive).</p>
+            created_before: <p>Filter results to marketplace revenue shares created before this timestamp (exclusive).</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
             capo_partnercentral_revenue_measurement.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
+            capo_partnercentral_revenue_measurement.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
             capo_partnercentral_revenue_measurement.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests. Retry your request.</p>
             capo_partnercentral_revenue_measurement.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
             capo_partnercentral_revenue_measurement.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -577,6 +706,8 @@ class PartnerCentralRevenueMeasurementClient:
         input_: capo_partnercentral_revenue_measurement.types.list_marketplace_revenue_shares_input.ListMarketplaceRevenueSharesInput = {
             "catalog": catalog
         }
+        if identifiers is not None:
+            input_["identifiers"] = identifiers
         if product_ids is not None:
             input_["product_ids"] = product_ids
         if product_codes is not None:
@@ -607,6 +738,9 @@ class PartnerCentralRevenueMeasurementClient:
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
+        identifiers: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier_list.MarketplaceRevenueShareIdentifierList"
+        ] = None,
         product_ids: Optional[
             "capo_partnercentral_revenue_measurement.types.marketplace_product_id_list.MarketplaceProductIdList"
         ] = None,
@@ -631,6 +765,7 @@ class PartnerCentralRevenueMeasurementClient:
             _response = self.list_marketplace_revenue_shares(
                 catalog,
                 config_overrides=config_overrides,
+                identifiers=identifiers,
                 product_ids=product_ids,
                 product_codes=product_codes,
                 max_results=max_results,
@@ -650,26 +785,30 @@ class PartnerCentralRevenueMeasurementClient:
     def create_marketplace_revenue_share_allocation(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         effective_from: "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString",
+        effective_until: "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString",
         revenue_share_percent: "capo_partnercentral_revenue_measurement.types.revenue_share_percent.RevenueSharePercent",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
+        marketplace_revenue_share_identifier: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+        ] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
         ] = None,
-        effective_until: Optional[
-            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+        marketplace_revenue_share_revision: Optional[
+            "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
         ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_allocation_output.CreateMarketplaceRevenueShareAllocationOutput":
-        """<p>Creates a new marketplace revenue share allocation for the specified product.</p>
+        """<p>Creates a new allocation under the specified marketplace revenue share.</p>
 
         Args:
             catalog: <p>The catalog in which to create the allocation.</p>
-            product_id: <p>The AWS Marketplace product identifier for the parent revenue share.</p>
+            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
             client_token: <p>A unique token to ensure idempotency of the create request.</p>
+            marketplace_revenue_share_revision: <p>The revision of the parent marketplace revenue share that the caller last read, for optimistic concurrency control. A stale value returns ConflictException with Reason REVISION_MISMATCH.</p>
             effective_from: <p>The effective start date for the allocation. Must be the first day of a month.</p>
-            effective_until: <p>The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD). Omit for open-ended allocations.</p>
+            effective_until: <p>The effective end date for the allocation. Must be the last day of a month (YYYY-MM-DD).</p>
             revenue_share_percent: <p>The revenue share percentage for this allocation.</p>
 
         Raises:
@@ -677,6 +816,7 @@ class PartnerCentralRevenueMeasurementClient:
             capo_partnercentral_revenue_measurement.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the resource.</p>
             capo_partnercentral_revenue_measurement.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred. Retry your request.</p>
             capo_partnercentral_revenue_measurement.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_partnercentral_revenue_measurement.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota limit.</p>
             capo_partnercentral_revenue_measurement.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests. Retry your request.</p>
             capo_partnercentral_revenue_measurement.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
             capo_partnercentral_revenue_measurement.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -684,7 +824,7 @@ class PartnerCentralRevenueMeasurementClient:
         Examples:
             Example for CreateMarketplaceRevenueShareAllocation
 
-            >>> client.create_marketplace_revenue_share_allocation(catalog='AWS', product_id='prod-abc123def4567', effective_from='2026-07-01', revenue_share_percent='15.50')
+            >>> client.create_marketplace_revenue_share_allocation(catalog='AWS', marketplace_revenue_share_identifier='mrs-abc123def4567', marketplace_revenue_share_revision='1', effective_from='2026-07-01', effective_until='2026-12-31', revenue_share_percent='15.50')
         """
 
         def _handler(
@@ -707,15 +847,21 @@ class PartnerCentralRevenueMeasurementClient:
         )
         input_: capo_partnercentral_revenue_measurement.types.create_marketplace_revenue_share_allocation_input.CreateMarketplaceRevenueShareAllocationInput = {
             "catalog": catalog,
-            "product_id": product_id,
             "effective_from": effective_from,
+            "effective_until": effective_until,
             "revenue_share_percent": revenue_share_percent,
         }
+        if marketplace_revenue_share_identifier is not None:
+            input_["marketplace_revenue_share_identifier"] = (
+                marketplace_revenue_share_identifier
+            )
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
-        if effective_until is not None:
-            input_["effective_until"] = effective_until
+        if marketplace_revenue_share_revision is not None:
+            input_["marketplace_revenue_share_revision"] = (
+                marketplace_revenue_share_revision
+            )
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -728,10 +874,12 @@ class PartnerCentralRevenueMeasurementClient:
     def get_marketplace_revenue_share_allocation(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
+        marketplace_revenue_share_identifier: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+        ] = None,
         marketplace_revenue_share_revision: Optional[
             "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
         ] = None,
@@ -740,7 +888,7 @@ class PartnerCentralRevenueMeasurementClient:
 
         Args:
             catalog: <p>The catalog that the allocation belongs to.</p>
-            product_id: <p>The AWS Marketplace product identifier of the parent revenue share.</p>
+            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
             marketplace_revenue_share_allocation_id: <p>The unique identifier of the allocation to retrieve.</p>
             marketplace_revenue_share_revision: <p>The revision of the parent marketplace revenue share at which to retrieve the allocation. Omit to return the latest.</p>
 
@@ -755,7 +903,7 @@ class PartnerCentralRevenueMeasurementClient:
         Examples:
             Example for GetMarketplaceRevenueShareAllocation
 
-            >>> client.get_marketplace_revenue_share_allocation(catalog='AWS', product_id='prod-abc123def4567', marketplace_revenue_share_allocation_id='mrsa-abc123def4567')
+            >>> client.get_marketplace_revenue_share_allocation(catalog='AWS', marketplace_revenue_share_identifier='mrs-abc123def4567', marketplace_revenue_share_allocation_id='mrsa-abc123def4567')
         """
 
         def _handler(
@@ -777,9 +925,12 @@ class PartnerCentralRevenueMeasurementClient:
         )
         input_: capo_partnercentral_revenue_measurement.types.get_marketplace_revenue_share_allocation_input.GetMarketplaceRevenueShareAllocationInput = {
             "catalog": catalog,
-            "product_id": product_id,
             "marketplace_revenue_share_allocation_id": marketplace_revenue_share_allocation_id,
         }
+        if marketplace_revenue_share_identifier is not None:
+            input_["marketplace_revenue_share_identifier"] = (
+                marketplace_revenue_share_identifier
+            )
         if marketplace_revenue_share_revision is not None:
             input_["marketplace_revenue_share_revision"] = (
                 marketplace_revenue_share_revision
@@ -796,16 +947,24 @@ class PartnerCentralRevenueMeasurementClient:
     def list_marketplace_revenue_share_allocations(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
-        status: Optional[
+        marketplace_revenue_share_identifier: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+        ] = None,
+        status_filter: Optional[
             "capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus"
         ] = None,
         after_effective_from: Optional[
             "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
         ] = None,
         before_effective_from: Optional[
+            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+        ] = None,
+        after_effective_until: Optional[
+            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+        ] = None,
+        before_effective_until: Optional[
             "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
         ] = None,
         sort_by: Optional[
@@ -826,12 +985,14 @@ class PartnerCentralRevenueMeasurementClient:
 
         Args:
             catalog: <p>The catalog containing the allocations.</p>
-            product_id: <p>The AWS Marketplace product identifier for the parent revenue share.</p>
-            status: <p>Filter by allocation status.</p>
+            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
+            status_filter: <p>Filter by allocation status.</p>
             after_effective_from: <p>Inclusive lower bound for EffectiveFrom date filter.</p>
             before_effective_from: <p>Exclusive upper bound for EffectiveFrom date filter (half-open range).</p>
+            after_effective_until: <p>Inclusive lower bound for EffectiveUntil date filter.</p>
+            before_effective_until: <p>Exclusive upper bound for EffectiveUntil date filter (half-open range).</p>
             sort_by: <p>The field to sort marketplace revenue share allocations by.</p>
-            sort_order: <p>The direction to sort results. Defaults to DESCENDING.</p>
+            sort_order: <p>The direction to sort results. Defaults to ASCENDING.</p>
             max_results: <p>Maximum number of results per page.</p>
             next_token: <p>Pagination token from a previous response.</p>
             marketplace_revenue_share_revision: <p>Optional share revision for historical list. Returns allocations as they existed at this revision.</p>
@@ -847,7 +1008,7 @@ class PartnerCentralRevenueMeasurementClient:
         Examples:
             Example for ListMarketplaceRevenueShareAllocations
 
-            >>> client.list_marketplace_revenue_share_allocations(catalog='AWS', product_id='prod-abc123def4567')
+            >>> client.list_marketplace_revenue_share_allocations(catalog='AWS', marketplace_revenue_share_identifier='mrs-abc123def4567', status_filter='ACTIVE')
         """
 
         def _handler(
@@ -868,15 +1029,22 @@ class PartnerCentralRevenueMeasurementClient:
             config_overrides, OperationLogging("ListMarketplaceRevenueShareAllocations")
         )
         input_: capo_partnercentral_revenue_measurement.types.list_marketplace_revenue_share_allocations_input.ListMarketplaceRevenueShareAllocationsInput = {
-            "catalog": catalog,
-            "product_id": product_id,
+            "catalog": catalog
         }
-        if status is not None:
-            input_["status"] = status
+        if marketplace_revenue_share_identifier is not None:
+            input_["marketplace_revenue_share_identifier"] = (
+                marketplace_revenue_share_identifier
+            )
+        if status_filter is not None:
+            input_["status_filter"] = status_filter
         if after_effective_from is not None:
             input_["after_effective_from"] = after_effective_from
         if before_effective_from is not None:
             input_["before_effective_from"] = before_effective_from
+        if after_effective_until is not None:
+            input_["after_effective_until"] = after_effective_until
+        if before_effective_until is not None:
+            input_["before_effective_until"] = before_effective_until
         if sort_by is not None:
             input_["sort_by"] = sort_by
         if sort_order is not None:
@@ -901,16 +1069,24 @@ class PartnerCentralRevenueMeasurementClient:
     def iter_list_marketplace_revenue_share_allocations(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
-        status: Optional[
+        marketplace_revenue_share_identifier: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+        ] = None,
+        status_filter: Optional[
             "capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus"
         ] = None,
         after_effective_from: Optional[
             "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
         ] = None,
         before_effective_from: Optional[
+            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+        ] = None,
+        after_effective_until: Optional[
+            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+        ] = None,
+        before_effective_until: Optional[
             "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
         ] = None,
         sort_by: Optional[
@@ -931,11 +1107,13 @@ class PartnerCentralRevenueMeasurementClient:
         while True:
             _response = self.list_marketplace_revenue_share_allocations(
                 catalog,
-                product_id,
                 config_overrides=config_overrides,
-                status=status,
+                marketplace_revenue_share_identifier=marketplace_revenue_share_identifier,
+                status_filter=status_filter,
                 after_effective_from=after_effective_from,
                 before_effective_from=before_effective_from,
+                after_effective_until=after_effective_until,
+                before_effective_until=before_effective_until,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 max_results=max_results,
@@ -954,19 +1132,15 @@ class PartnerCentralRevenueMeasurementClient:
     def update_marketplace_revenue_share_allocation(
         self,
         catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName",
-        product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId",
         marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId",
         marketplace_revenue_share_revision: "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken",
         *,
         config_overrides: Optional[PartnerCentralRevenueMeasurementClientConfig] = None,
+        marketplace_revenue_share_identifier: Optional[
+            "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+        ] = None,
         client_token: Optional[
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
-        ] = None,
-        effective_from: Optional[
-            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
-        ] = None,
-        effective_until: Optional[
-            "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
         ] = None,
         revenue_share_percent: Optional[
             "capo_partnercentral_revenue_measurement.types.revenue_share_percent.RevenueSharePercent"
@@ -975,16 +1149,14 @@ class PartnerCentralRevenueMeasurementClient:
             "capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus"
         ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_allocation_output.UpdateMarketplaceRevenueShareAllocationOutput":
-        """<p>Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules.</p>
+        """<p>Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules.</p>
 
         Args:
             catalog: <p>The catalog containing the allocation.</p>
-            product_id: <p>The AWS Marketplace product identifier for the parent revenue share.</p>
+            marketplace_revenue_share_identifier: <p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>
             marketplace_revenue_share_allocation_id: <p>The identifier of the allocation to update.</p>
             marketplace_revenue_share_revision: <p>The current revision of the parent share. Must match for optimistic concurrency control.</p>
             client_token: <p>A unique token to ensure idempotency of the update request.</p>
-            effective_from: <p>The new effective start date. Must be the first day of a month. Only modifiable on future-dated allocations.</p>
-            effective_until: <p>The new effective end date. Must be the last day of a month and on or after today.</p>
             revenue_share_percent: <p>The new revenue share percentage. Only modifiable on future-dated allocations.</p>
             status: <p>The new status. Set to INACTIVE for soft-delete. Only modifiable on future-dated allocations.</p>
 
@@ -1000,7 +1172,7 @@ class PartnerCentralRevenueMeasurementClient:
         Examples:
             Example for UpdateMarketplaceRevenueShareAllocation
 
-            >>> client.update_marketplace_revenue_share_allocation(catalog='AWS', product_id='prod-abc123def4567', marketplace_revenue_share_allocation_id='mrsa-abc123def4567', marketplace_revenue_share_revision='1', revenue_share_percent='20.00')
+            >>> client.update_marketplace_revenue_share_allocation(catalog='AWS', marketplace_revenue_share_identifier='mrs-abc123def4567', marketplace_revenue_share_allocation_id='mrsa-abc123def4567', marketplace_revenue_share_revision='2', revenue_share_percent='20.00')
         """
 
         def _handler(
@@ -1023,17 +1195,16 @@ class PartnerCentralRevenueMeasurementClient:
         )
         input_: capo_partnercentral_revenue_measurement.types.update_marketplace_revenue_share_allocation_input.UpdateMarketplaceRevenueShareAllocationInput = {
             "catalog": catalog,
-            "product_id": product_id,
             "marketplace_revenue_share_allocation_id": marketplace_revenue_share_allocation_id,
             "marketplace_revenue_share_revision": marketplace_revenue_share_revision,
         }
+        if marketplace_revenue_share_identifier is not None:
+            input_["marketplace_revenue_share_identifier"] = (
+                marketplace_revenue_share_identifier
+            )
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
-        if effective_from is not None:
-            input_["effective_from"] = effective_from
-        if effective_until is not None:
-            input_["effective_until"] = effective_until
         if revenue_share_percent is not None:
             input_["revenue_share_percent"] = revenue_share_percent
         if status is not None:
@@ -1062,6 +1233,9 @@ class PartnerCentralRevenueMeasurementClient:
         tags: Optional[
             "capo_partnercentral_revenue_measurement.types.tag_list.TagList"
         ] = None,
+        context: Optional[
+            "capo_partnercentral_revenue_measurement.types.revenue_attribution_context.RevenueAttributionContext"
+        ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.create_revenue_attribution_output.CreateRevenueAttributionOutput":
         """<p>Creates a new revenue attribution record in the specified catalog.</p>
 
@@ -1073,6 +1247,7 @@ class PartnerCentralRevenueMeasurementClient:
             tenancy_model: <p>The tenancy model for this revenue attribution.</p>
             product_identifier: <p>The unique product identifier in AWS Marketplace. Accepts a product entity ID (e.g., prod-abc123def4567) or a product ARN.</p>
             tags: <p>Tags to associate with the revenue attribution upon creation.</p>
+            context: <p>Program-defined key-value attributes for the revenue attribution.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1121,6 +1296,8 @@ class PartnerCentralRevenueMeasurementClient:
             input_["product_identifier"] = product_identifier
         if tags is not None:
             input_["tags"] = tags
+        if context is not None:
+            input_["context"] = context
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1204,6 +1381,9 @@ class PartnerCentralRevenueMeasurementClient:
             "capo_partnercentral_revenue_measurement.types.client_token.ClientToken"
         ] = None,
         description: Optional[str] = None,
+        context: Optional[
+            "capo_partnercentral_revenue_measurement.types.revenue_attribution_context.RevenueAttributionContext"
+        ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.update_revenue_attribution_output.UpdateRevenueAttributionOutput":
         """<p>Updates an existing revenue attribution record.</p>
 
@@ -1213,6 +1393,7 @@ class PartnerCentralRevenueMeasurementClient:
             client_token: <p>A unique token to ensure idempotency of the update request.</p>
             description: <p>The updated description of the revenue attribution.</p>
             revision: <p>The current revision of the revenue attribution. Must match the server's current value.</p>
+            context: <p>Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1256,6 +1437,8 @@ class PartnerCentralRevenueMeasurementClient:
         input_["client_token"] = client_token
         if description is not None:
             input_["description"] = description
+        if context is not None:
+            input_["context"] = context
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1285,6 +1468,9 @@ class PartnerCentralRevenueMeasurementClient:
         next_token: Optional[
             "capo_partnercentral_revenue_measurement.types.next_token.NextToken"
         ] = None,
+        context_filters: Optional[
+            "capo_partnercentral_revenue_measurement.types.context_filter_list.ContextFilterList"
+        ] = None,
     ) -> "capo_partnercentral_revenue_measurement.types.list_revenue_attributions_output.ListRevenueAttributionsOutput":
         """<p>Returns a paginated list of revenue attributions with optional filters.</p>
 
@@ -1297,6 +1483,7 @@ class PartnerCentralRevenueMeasurementClient:
             sort_order: <p>The direction to sort results.</p>
             max_results: <p>The maximum number of results to return in a single call.</p>
             next_token: <p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>
+            context_filters: <p>Filter results by context. Filters are combined with AND; values within a filter are combined with OR.</p>
 
         Raises:
             capo_partnercentral_revenue_measurement.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1346,6 +1533,8 @@ class PartnerCentralRevenueMeasurementClient:
             input_["max_results"] = max_results
         if next_token is not None:
             input_["next_token"] = next_token
+        if context_filters is not None:
+            input_["context_filters"] = context_filters
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1375,6 +1564,9 @@ class PartnerCentralRevenueMeasurementClient:
         next_token: Optional[
             "capo_partnercentral_revenue_measurement.types.next_token.NextToken"
         ] = None,
+        context_filters: Optional[
+            "capo_partnercentral_revenue_measurement.types.context_filter_list.ContextFilterList"
+        ] = None,
     ) -> "Iterator[capo_partnercentral_revenue_measurement.types.attribution_summary.AttributionSummary]":
         _token = next_token
         while True:
@@ -1388,6 +1580,7 @@ class PartnerCentralRevenueMeasurementClient:
                 sort_order=sort_order,
                 max_results=max_results,
                 next_token=_token,
+                context_filters=context_filters,
             )
             _page = _resolve_path(_response, ("revenue_attribution_summaries",))
             for _item in _page or []:

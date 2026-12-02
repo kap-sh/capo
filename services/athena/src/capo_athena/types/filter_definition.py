@@ -13,15 +13,15 @@ class FilterDefinition(TypedDict, closed=True):
     """<p>The name of the notebook to search for.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterDefinition) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: FilterDefinition) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterDefinition:
+def deserialize_json(data: dict) -> FilterDefinition:
     out: FilterDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

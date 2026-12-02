@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_glue.types.glossary_term_id_list
+    import capo_glue.types.glossary_term_id_output_list
     import capo_glue.types.item_description
     import capo_glue.types.item_id
     import capo_glue.types.item_name
@@ -19,7 +19,7 @@ class IterableFormListItem(TypedDict, closed=True):
     description: NotRequired["capo_glue.types.item_description.ItemDescription"]
     """<p>The description of the item.</p>"""
     glossary_terms: NotRequired[
-        "capo_glue.types.glossary_term_id_list.GlossaryTermIdList"
+        "capo_glue.types.glossary_term_id_output_list.GlossaryTermIdOutputList"
     ]
     """<p>The identifiers of the glossary terms associated with the item.</p>"""
 
@@ -34,10 +34,10 @@ def serialize_aws_json_1_1(value: IterableFormListItem) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     if "glossary_terms" in value:
-        import capo_glue.types.glossary_term_id_list
+        import capo_glue.types.glossary_term_id_output_list
 
         out["GlossaryTerms"] = (
-            capo_glue.types.glossary_term_id_list.serialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list.serialize_aws_json_1_1(
                 value["glossary_terms"]
             )
         )
@@ -53,10 +53,10 @@ def deserialize_aws_json_1_1(data: dict) -> IterableFormListItem:
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("GlossaryTerms") is not None:
-        import capo_glue.types.glossary_term_id_list
+        import capo_glue.types.glossary_term_id_output_list
 
         out["glossary_terms"] = (
-            capo_glue.types.glossary_term_id_list.deserialize_aws_json_1_1(
+            capo_glue.types.glossary_term_id_output_list.deserialize_aws_json_1_1(
                 data["GlossaryTerms"]
             )
         )

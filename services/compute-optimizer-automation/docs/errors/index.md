@@ -2,6 +2,7 @@
 
 - [AccessDeniedException](AccessDeniedException.md)
 - [ComputeOptimizerAutomationError](ComputeOptimizerAutomationError.md)
+- [ConflictException](ConflictException.md)
 - [DeserializationError](DeserializationError.md)
 - [ForbiddenException](ForbiddenException.md)
 - [IdempotencyTokenInUseException](IdempotencyTokenInUseException.md)

@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_bedrock_runtime.types.messages
     import capo_bedrock_runtime.types.output_config
     import capo_bedrock_runtime.types.performance_configuration
+    import capo_bedrock_runtime.types.project_identifier
     import capo_bedrock_runtime.types.prompt_variable_map
     import capo_bedrock_runtime.types.request_metadata
     import capo_bedrock_runtime.types.service_tier
@@ -40,6 +41,10 @@ class ConverseRequest(TypedDict, closed=True):
         "capo_bedrock_runtime.types.guardrail_configuration.GuardrailConfiguration"
     ]
     """<p>Configuration information for a guardrail that you want to use in the request. If you include <code>guardContent</code> blocks in the <code>content</code> field in the <code>messages</code> field, the guardrail operates only on those messages. If you include no <code>guardContent</code> blocks, the guardrail operates on all messages in the request body and in any included prompt resource.</p>"""
+    project_identifier: NotRequired[
+        "capo_bedrock_runtime.types.project_identifier.ProjectIdentifier"
+    ]
+    """<p>The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong to your AWS account and the AWS Region to which you send the request. Specify <code>default</code> or omit this field to use the default project for your account.</p> <p>For a non-default project, the inference target must resolve to a foundation model or system-defined inference profile. Application inference profiles don't support non-default projects.</p>"""
     additional_model_request_fields: NotRequired["object"]
     """<p>Additional inference parameters that the model supports, beyond the base set of inference parameters that <code>Converse</code> and <code>ConverseStream</code> support in the <code>inferenceConfig</code> field. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html">Model parameters</a>.</p>"""
     prompt_variables: NotRequired[
@@ -103,6 +108,8 @@ def serialize_json(value: ConverseRequest) -> dict:
                 value["guardrail_config"]
             )
         )
+    if "project_identifier" in value:
+        out["projectIdentifier"] = value["project_identifier"]
     if "additional_model_request_fields" in value:
         out["additionalModelRequestFields"] = value["additional_model_request_fields"]
     if "prompt_variables" in value:
@@ -192,6 +199,8 @@ def deserialize_json(data: dict) -> ConverseRequest:
                 data["guardrailConfig"]
             )
         )
+    if data.get("projectIdentifier") is not None:
+        out["project_identifier"] = data["projectIdentifier"]
     if data.get("additionalModelRequestFields") is not None:
         out["additional_model_request_fields"] = data["additionalModelRequestFields"]
     if data.get("promptVariables") is not None:

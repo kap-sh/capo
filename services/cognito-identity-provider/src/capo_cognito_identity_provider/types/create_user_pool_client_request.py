@@ -124,6 +124,10 @@ class CreateUserPoolClientRequest(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.refresh_token_rotation_type.RefreshTokenRotationType"
     ]
     """<p>The configuration of your app client for refresh token rotation. When enabled, your app client issues new ID, access, and refresh tokens when users renew their sessions with refresh tokens. When disabled, token refresh issues only ID and access tokens.</p>"""
+    publish_secrets_in_aws_secrets_manager: NotRequired[
+        "capo_cognito_identity_provider.types.wrapped_boolean_type.WrappedBooleanType"
+    ]
+    """<p>Specifies whether Amazon Cognito stores and manages this app client's secret in <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services Secrets Manager</a> instead of returning the plaintext value. Applies only when <code>GenerateSecret</code> is <code>true</code>. When you set this parameter to <code>true</code>, the response returns <code>ClientSecretArn</code> instead of <code>ClientSecret</code>. Amazon Cognito starts the first rotation of the secret right away, and then rotates the secret every 7 days by default. You can change the rotation schedule in Secrets Manager.</p> <p>Defaults to <code>false</code>. If you don't set this parameter, Amazon Cognito doesn't manage the secret in Secrets Manager and returns the plaintext <code>ClientSecret</code> value. The Amazon Cognito console turns on this option by default when it creates an app client with a generated client secret.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -251,6 +255,10 @@ def serialize_aws_json_1_1(value: CreateUserPoolClientRequest) -> dict:
                 value["refresh_token_rotation"]
             )
         )
+    if "publish_secrets_in_aws_secrets_manager" in value:
+        out["PublishSecretsInAWSSecretsManager"] = value[
+            "publish_secrets_in_aws_secrets_manager"
+        ]
     return out
 
 
@@ -384,6 +392,10 @@ def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolClientRequest:
                 data["RefreshTokenRotation"]
             )
         )
+    if data.get("PublishSecretsInAWSSecretsManager") is not None:
+        out["publish_secrets_in_aws_secrets_manager"] = data[
+            "PublishSecretsInAWSSecretsManager"
+        ]
     return out
 
 

@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The type of AWS involvement in an opportunity. Valid values are <code>For Visibility Only</code> and <code>Co-Sell</code>.</p>"""
 SalesInvolvementType: TypeAlias = Literal[
     "For Visibility Only",
     "Co-Sell",

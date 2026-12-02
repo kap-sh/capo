@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 CertificateAuthorityUsageMode: TypeAlias = Literal[
     "GENERAL_PURPOSE",
     "SHORT_LIVED_CERTIFICATE",
+    "SERVICE_AFFILIATED",
 ]
 
 

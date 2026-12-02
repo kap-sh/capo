@@ -13,17 +13,12 @@ class CancelCapacityReservationInput(TypedDict, closed=True):
     """<p>The name of the capacity reservation to cancel.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelCapacityReservationInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CancelCapacityReservationInput) -> dict:
     out: dict = {}
-    out["Name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CancelCapacityReservationInput:
+def deserialize_json(data: dict) -> CancelCapacityReservationInput:
     out: CancelCapacityReservationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
     return out

@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_kafka.types.__list_of__string
-    import capo_kafka.types.__string_min5_max32
+    import capo_kafka.types.__string_min5_max64
     import capo_kafka.types.broker_az_distribution
     import capo_kafka.types.connectivity_info
     import capo_kafka.types.storage_info
@@ -19,7 +19,7 @@ class BrokerNodeGroupInfo(TypedDict, closed=True):
     """<p>The distribution of broker nodes across Availability Zones. This is an optional parameter. If you don't specify it, Amazon MSK gives it the value DEFAULT. You can also explicitly set this parameter to the value DEFAULT. No other values are currently allowed.</p> <p>Amazon MSK distributes the broker nodes evenly across the Availability Zones that correspond to the subnets you provide when you create the cluster.</p>"""
     client_subnets: NotRequired["capo_kafka.types.__list_of__string.__listOf__string"]
     """<p>The list of subnets to connect to in the client virtual private cloud (VPC). AWS creates elastic network interfaces inside these subnets. Client applications use elastic network interfaces to produce and consume data. Client subnets can't occupy the Availability Zone with ID use use1-az3.</p>"""
-    instance_type: NotRequired["capo_kafka.types.__string_min5_max32.__stringMin5Max32"]
+    instance_type: NotRequired["capo_kafka.types.__string_min5_max64.__stringMin5Max64"]
     """<p>The type of Amazon EC2 instances to use for Apache Kafka brokers. The following instance types are allowed: kafka.m5.large, kafka.m5.xlarge, kafka.m5.2xlarge, kafka.m5.4xlarge, kafka.m5.12xlarge, and kafka.m5.24xlarge.</p>"""
     security_groups: NotRequired["capo_kafka.types.__list_of__string.__listOf__string"]
     """<p>The AWS security groups to associate with the elastic network interfaces in order to specify who can connect to and communicate with the Amazon MSK cluster. If you don't specify a security group, Amazon MSK uses the default security group associated with the VPC.</p>"""

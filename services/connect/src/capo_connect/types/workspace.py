@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
 class Workspace(TypedDict, closed=True):
     visibility: NotRequired["capo_connect.types.visibility.Visibility"]
-    """<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), and <code>NONE</code> (not visible).</p>"""
+    """<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>"""
     id: "capo_connect.types.workspace_id.WorkspaceId"
     """<p>The unique identifier of the workspace.</p>"""
     name: "capo_connect.types.workspace_name.WorkspaceName"

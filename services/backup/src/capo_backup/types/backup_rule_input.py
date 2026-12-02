@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_backup.types.cron_expression
     import capo_backup.types.index_actions
     import capo_backup.types.lifecycle
+    import capo_backup.types.local_backup_configuration
     import capo_backup.types.scan_actions
     import capo_backup.types.tags
     import capo_backup.types.timezone
@@ -50,6 +51,10 @@ class BackupRuleInput(TypedDict, closed=True):
     """<p>There can up to one IndexAction in each BackupRule, as each backup can have 0 or 1 backup index associated with it.</p> <p>Within the array is ResourceTypes. Only 1 resource type will be accepted for each BackupRule. Valid values:</p> <ul> <li> <p> <code>EBS</code> for Amazon Elastic Block Store</p> </li> <li> <p> <code>S3</code> for Amazon Simple Storage Service (Amazon S3)</p> </li> </ul>"""
     scan_actions: NotRequired["capo_backup.types.scan_actions.ScanActions"]
     """<p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>"""
+    local_backup_configuration: NotRequired[
+        "capo_backup.types.local_backup_configuration.LocalBackupConfiguration"
+    ]
+    """<p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p> <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -100,6 +105,14 @@ def serialize_json(value: BackupRuleInput) -> dict:
 
         out["ScanActions"] = capo_backup.types.scan_actions.serialize_json(
             value["scan_actions"]
+        )
+    if "local_backup_configuration" in value:
+        import capo_backup.types.local_backup_configuration
+
+        out["LocalBackupConfiguration"] = (
+            capo_backup.types.local_backup_configuration.serialize_json(
+                value["local_backup_configuration"]
+            )
         )
     return out
 
@@ -157,6 +170,14 @@ def deserialize_json(data: dict) -> BackupRuleInput:
 
         out["scan_actions"] = capo_backup.types.scan_actions.deserialize_json(
             data["ScanActions"]
+        )
+    if data.get("LocalBackupConfiguration") is not None:
+        import capo_backup.types.local_backup_configuration
+
+        out["local_backup_configuration"] = (
+            capo_backup.types.local_backup_configuration.deserialize_json(
+                data["LocalBackupConfiguration"]
+            )
         )
     return out
 

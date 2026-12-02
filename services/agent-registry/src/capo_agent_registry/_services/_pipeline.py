@@ -42,7 +42,10 @@ from capo_agent_registry.errors import ServiceError, UnknownServiceError
 
 if TYPE_CHECKING:
     from capo_agent_registry._auth._identity import Credentials
-    from capo_agent_registry._auth._providers import IdentityProvider
+    from capo_agent_registry._auth._providers import (
+        BearerTokenProvider,
+        IdentityProvider,
+    )
 
 logger = logging.getLogger("capo_agent_registry.operation")
 
@@ -216,6 +219,7 @@ class OperationOptions:
     retry_max_attempts: int | None = None
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
+    bearer_provider: BearerTokenProvider | None = None
     anonymous: bool | None = None
 
 
@@ -229,6 +233,7 @@ class AsyncOperationOptions:
     retry_max_attempts: int | None = None
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
+    bearer_provider: BearerTokenProvider | None = None
     anonymous: bool | None = None
 
 

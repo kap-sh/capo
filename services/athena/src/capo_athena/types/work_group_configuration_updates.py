@@ -75,8 +75,8 @@ class WorkGroupConfigurationUpdates(TypedDict, closed=True):
     ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: WorkGroupConfigurationUpdates) -> dict:
     out: dict = {}
     if "enforce_work_group_configuration" in value:
         out["EnforceWorkGroupConfiguration"] = value["enforce_work_group_configuration"]
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.result_configuration_updates
 
         out["ResultConfigurationUpdates"] = (
-            capo_athena.types.result_configuration_updates.serialize_aws_json_1_1(
+            capo_athena.types.result_configuration_updates.serialize_json(
                 value["result_configuration_updates"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.managed_query_results_configuration_updates
 
         out["ManagedQueryResultsConfigurationUpdates"] = (
-            capo_athena.types.managed_query_results_configuration_updates.serialize_aws_json_1_1(
+            capo_athena.types.managed_query_results_configuration_updates.serialize_json(
                 value["managed_query_results_configuration_updates"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
     if "engine_version" in value:
         import capo_athena.types.engine_version
 
-        out["EngineVersion"] = capo_athena.types.engine_version.serialize_aws_json_1_1(
+        out["EngineVersion"] = capo_athena.types.engine_version.serialize_json(
             value["engine_version"]
         )
     if "remove_customer_content_encryption_configuration" in value:
@@ -126,7 +126,7 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.customer_content_encryption_configuration
 
         out["CustomerContentEncryptionConfiguration"] = (
-            capo_athena.types.customer_content_encryption_configuration.serialize_aws_json_1_1(
+            capo_athena.types.customer_content_encryption_configuration.serialize_json(
                 value["customer_content_encryption_configuration"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.query_results_s3_access_grants_configuration
 
         out["QueryResultsS3AccessGrantsConfiguration"] = (
-            capo_athena.types.query_results_s3_access_grants_configuration.serialize_aws_json_1_1(
+            capo_athena.types.query_results_s3_access_grants_configuration.serialize_json(
                 value["query_results_s3_access_grants_configuration"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_athena.types.monitoring_configuration.serialize_aws_json_1_1(
+            capo_athena.types.monitoring_configuration.serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -154,14 +154,14 @@ def serialize_aws_json_1_1(value: WorkGroupConfigurationUpdates) -> dict:
         import capo_athena.types.engine_configuration
 
         out["EngineConfiguration"] = (
-            capo_athena.types.engine_configuration.serialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.serialize_json(
                 value["engine_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
+def deserialize_json(data: dict) -> WorkGroupConfigurationUpdates:
     out: WorkGroupConfigurationUpdates = {}  # type: ignore[typeddict-item]
     if data.get("EnforceWorkGroupConfiguration") is not None:
         out["enforce_work_group_configuration"] = data["EnforceWorkGroupConfiguration"]
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
         import capo_athena.types.result_configuration_updates
 
         out["result_configuration_updates"] = (
-            capo_athena.types.result_configuration_updates.deserialize_aws_json_1_1(
+            capo_athena.types.result_configuration_updates.deserialize_json(
                 data["ResultConfigurationUpdates"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
         import capo_athena.types.managed_query_results_configuration_updates
 
         out["managed_query_results_configuration_updates"] = (
-            capo_athena.types.managed_query_results_configuration_updates.deserialize_aws_json_1_1(
+            capo_athena.types.managed_query_results_configuration_updates.deserialize_json(
                 data["ManagedQueryResultsConfigurationUpdates"]
             )
         )
@@ -196,10 +196,8 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
     if data.get("EngineVersion") is not None:
         import capo_athena.types.engine_version
 
-        out["engine_version"] = (
-            capo_athena.types.engine_version.deserialize_aws_json_1_1(
-                data["EngineVersion"]
-            )
+        out["engine_version"] = capo_athena.types.engine_version.deserialize_json(
+            data["EngineVersion"]
         )
     if data.get("RemoveCustomerContentEncryptionConfiguration") is not None:
         out["remove_customer_content_encryption_configuration"] = data[
@@ -213,7 +211,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
         import capo_athena.types.customer_content_encryption_configuration
 
         out["customer_content_encryption_configuration"] = (
-            capo_athena.types.customer_content_encryption_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.customer_content_encryption_configuration.deserialize_json(
                 data["CustomerContentEncryptionConfiguration"]
             )
         )
@@ -225,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
         import capo_athena.types.query_results_s3_access_grants_configuration
 
         out["query_results_s3_access_grants_configuration"] = (
-            capo_athena.types.query_results_s3_access_grants_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.query_results_s3_access_grants_configuration.deserialize_json(
                 data["QueryResultsS3AccessGrantsConfiguration"]
             )
         )
@@ -233,7 +231,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
         import capo_athena.types.monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_athena.types.monitoring_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.monitoring_configuration.deserialize_json(
                 data["MonitoringConfiguration"]
             )
         )
@@ -241,7 +239,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupConfigurationUpdates:
         import capo_athena.types.engine_configuration
 
         out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.deserialize_json(
                 data["EngineConfiguration"]
             )
         )

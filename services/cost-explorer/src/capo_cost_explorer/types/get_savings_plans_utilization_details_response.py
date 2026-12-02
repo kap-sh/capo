@@ -19,8 +19,9 @@ class GetSavingsPlansUtilizationDetailsResponse(TypedDict, closed=True):
     total: NotRequired[
         "capo_cost_explorer.types.savings_plans_utilization_aggregates.SavingsPlansUtilizationAggregates"
     ]
-    """<p>The total Savings Plans utilization, regardless of time period.</p>"""
+    """<p>The total Savings Plans utilization for the Savings Plans in this page of results. <code>Total</code> covers only the current page, not the whole query. If the response includes a <code>NextToken</code>, add <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages, and then compute the utilization percentage from those sums.</p>"""
     time_period: "capo_cost_explorer.types.date_interval.DateInterval"
+    """<p>The time period that the response covers. <code>End</code> can be earlier than the <code>End</code> date in the request if utilization data isn't complete for the whole period.</p>"""
     next_token: NotRequired["capo_cost_explorer.types.next_page_token.NextPageToken"]
     """<p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.</p>"""
 

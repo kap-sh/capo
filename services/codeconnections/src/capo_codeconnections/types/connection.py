@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_codeconnections.types.connection_status
     import capo_codeconnections.types.host_arn
     import capo_codeconnections.types.provider_type
+    import capo_codeconnections.types.url
 
 
 class Connection(TypedDict, closed=True):
@@ -32,6 +33,8 @@ class Connection(TypedDict, closed=True):
     """<p>The current status of the connection. </p>"""
     host_arn: NotRequired["capo_codeconnections.types.host_arn.HostArn"]
     """<p>The Amazon Resource Name (ARN) of the host associated with the connection.</p>"""
+    provider_endpoint: NotRequired["capo_codeconnections.types.url.Url"]
+    """<p>The endpoint of the ghe.com tenant where your organization resides. This value is populated only for a connection with a <code>ProviderType</code> of <code>GitHubEnterpriseCloudDataResidency</code>. It is empty for all other provider types.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -61,6 +64,8 @@ def serialize_aws_json_1_0(value: Connection) -> dict:
         )
     if "host_arn" in value:
         out["HostArn"] = value["host_arn"]
+    if "provider_endpoint" in value:
+        out["ProviderEndpoint"] = value["provider_endpoint"]
     return out
 
 
@@ -90,6 +95,8 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         )
     if data.get("HostArn") is not None:
         out["host_arn"] = data["HostArn"]
+    if data.get("ProviderEndpoint") is not None:
+        out["provider_endpoint"] = data["ProviderEndpoint"]
     return out
 
 
@@ -118,6 +125,8 @@ def serialize_cbor(value: Connection) -> dict:
         )
     if "host_arn" in value:
         out["HostArn"] = value["host_arn"]
+    if "provider_endpoint" in value:
+        out["ProviderEndpoint"] = value["provider_endpoint"]
     return out
 
 
@@ -147,4 +156,6 @@ def deserialize_cbor(data: dict) -> Connection:
         )
     if data.get("HostArn") is not None:
         out["host_arn"] = data["HostArn"]
+    if data.get("ProviderEndpoint") is not None:
+        out["provider_endpoint"] = data["ProviderEndpoint"]
     return out

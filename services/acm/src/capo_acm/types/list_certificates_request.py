@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_acm.types.filters
     import capo_acm.types.max_items
     import capo_acm.types.next_token
+    import capo_acm.types.root_hierarchy_types
     import capo_acm.types.sort_by
     import capo_acm.types.sort_order
 
@@ -23,6 +24,10 @@ class ListCertificatesRequest(TypedDict, closed=True):
         "capo_acm.types.certificate_key_pair_origins.CertificateKeyPairOrigins"
     ]
     """<p>Filter the certificate list by certificate key pair origin. Specify one or more <code>CertificateKeyPairOrigin</code> values. Default filtering returns only certificates with key pair origin of <code>AWS_MANAGED</code> and <code>CUSTOMER_PROVIDED</code>.</p>"""
+    root_hierarchy_types: NotRequired[
+        "capo_acm.types.root_hierarchy_types.RootHierarchyTypes"
+    ]
+    """<p>Filter the certificate list by root hierarchy type. Specify one or more <code>RootHierarchyType</code> values. By default, this action does not return certificates with a <code>RootHierarchyType</code> of <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code>. To list only Amazon N2 certificates, specify one or both of these values in the <code>RootHierarchyTypes</code> filter.</p>"""
     includes: NotRequired["capo_acm.types.filters.Filters"]
     """<p>Filter the certificate list. For more information, see the <a>Filters</a> structure.</p>"""
     next_token: NotRequired["capo_acm.types.next_token.NextToken"]
@@ -52,6 +57,14 @@ def serialize_aws_json_1_1(value: ListCertificatesRequest) -> dict:
         out["CertificateKeyPairOrigins"] = (
             capo_acm.types.certificate_key_pair_origins.serialize_aws_json_1_1(
                 value["certificate_key_pair_origins"]
+            )
+        )
+    if "root_hierarchy_types" in value:
+        import capo_acm.types.root_hierarchy_types
+
+        out["RootHierarchyTypes"] = (
+            capo_acm.types.root_hierarchy_types.serialize_aws_json_1_1(
+                value["root_hierarchy_types"]
             )
         )
     if "includes" in value:
@@ -93,6 +106,14 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificatesRequest:
         out["certificate_key_pair_origins"] = (
             capo_acm.types.certificate_key_pair_origins.deserialize_aws_json_1_1(
                 data["CertificateKeyPairOrigins"]
+            )
+        )
+    if data.get("RootHierarchyTypes") is not None:
+        import capo_acm.types.root_hierarchy_types
+
+        out["root_hierarchy_types"] = (
+            capo_acm.types.root_hierarchy_types.deserialize_aws_json_1_1(
+                data["RootHierarchyTypes"]
             )
         )
     if data.get("Includes") is not None:

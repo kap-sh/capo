@@ -23,7 +23,7 @@ class OpportunitySummary(TypedDict, closed=True):
     ]
     """<p>Read-only, system-generated <code>Opportunity</code> unique identifier.</p>"""
     arn: NotRequired["capo_partnercentral_selling.types.opportunity_arn.OpportunityArn"]
-    """<p> The Amazon Resource Name (ARN) for the opportunity. This globally unique identifier can be used for IAM policies and cross-service references. </p>"""
+    """<p>The Amazon Resource Name (ARN) for the opportunity. This globally unique identifier can be used for IAM policies and cross-service references. </p>"""
     partner_opportunity_identifier: NotRequired["str"]
     """<p>Specifies the <code>Opportunity</code>'s unique identifier in the partner's CRM system. This value is essential to track and reconcile because it's included in the outbound payload sent back to the partner. It allows partners to link an opportunity to their CRM.</p>"""
     opportunity_type: NotRequired[

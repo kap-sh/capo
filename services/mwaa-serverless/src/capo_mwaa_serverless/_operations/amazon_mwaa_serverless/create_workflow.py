@@ -27,6 +27,7 @@ import capo_mwaa_serverless.types.engine_version
 import capo_mwaa_serverless.types.environment
 import capo_mwaa_serverless.types.logging_configuration
 import capo_mwaa_serverless.types.network_configuration
+import capo_mwaa_serverless.types.on_behalf_of_identity
 import capo_mwaa_serverless.types.tags
 import capo_mwaa_serverless.types.timestamp_value
 import capo_mwaa_serverless.types.warning_messages

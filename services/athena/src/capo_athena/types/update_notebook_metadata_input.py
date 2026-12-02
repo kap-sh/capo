@@ -21,22 +21,17 @@ class UpdateNotebookMetadataInput(TypedDict, closed=True):
     """<p>The name to update the notebook to.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNotebookMetadataInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UpdateNotebookMetadataInput) -> dict:
     out: dict = {}
-    out["NotebookId"] = value["notebook_id"]
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     out["Name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateNotebookMetadataInput:
+def deserialize_json(data: dict) -> UpdateNotebookMetadataInput:
     out: UpdateNotebookMetadataInput = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookId") is not None:
-        out["notebook_id"] = data["NotebookId"]
-    else:
-        out["notebook_id"] = ""
     if data.get("ClientRequestToken") is not None:
         out["client_request_token"] = data["ClientRequestToken"]
     if data.get("Name") is not None:

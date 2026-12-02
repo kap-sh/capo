@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from typing import Any
+from urllib.parse import quote
 
 import zapros
 from typing_extensions import Never
@@ -32,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_athena.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_athena.errors.internal_server_exception.InternalServerException.from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_athena.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_athena.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.list_tags_for_resource_output.ListTagsForResourceOutput:
     out: capo_athena.types.list_tags_for_resource_output.ListTagsForResourceOutput = (
-        capo_athena.types.list_tags_for_resource_output.deserialize_aws_json_1_1(
+        capo_athena.types.list_tags_for_resource_output.deserialize_json(
             json.loads(response.read())
         )
     )
@@ -62,7 +63,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.list_tags_for_resource_output.ListTagsForResourceOutput:
     out: capo_athena.types.list_tags_for_resource_output.ListTagsForResourceOutput = (
-        capo_athena.types.list_tags_for_resource_output.deserialize_aws_json_1_1(
+        capo_athena.types.list_tags_for_resource_output.deserialize_json(
             json.loads(await response.aread())
         )
     )
@@ -109,15 +110,15 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = endpoint.url.rstrip("/") + "/tags/{ResourceARN}"
+    url = url.replace("{ResourceARN}", quote(input_["resource_arn"], safe=""))
     params: list[tuple[str, str]] = []
+    if "next_token" in input_:
+        params.append(("NextToken", input_["next_token"]))
+    if "max_results" in input_:
+        params.append(("MaxResults", str(input_["max_results"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    headers["X-Amz-Target"] = "AmazonAthena.ListTagsForResource"
-    body: bytes | None = json.dumps(
-        capo_athena.types.list_tags_for_resource_input.serialize_aws_json_1_1(input_),
-        allow_nan=False,
-    ).encode()
-    headers["content-type"] = "application/x-amz-json-1.1"
+    body: bytes | None = b""
     signer = (
         None
         if options.anonymous
@@ -127,7 +128,7 @@ def build_request(
     for k, v in params:
         normalized_url.search_params.append(k, v)
     return zapros.Request(
-        normalized_url, "POST", headers=headers, body=body, context={"signer": signer}
+        normalized_url, "GET", headers=headers, body=body, context={"signer": signer}
     )
 
 

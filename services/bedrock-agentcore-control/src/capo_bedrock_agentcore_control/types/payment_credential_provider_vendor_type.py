@@ -6,6 +6,9 @@ from typing import Literal, TypeAlias, cast
 PaymentCredentialProviderVendorType: TypeAlias = Literal[
     "CoinbaseCDP",
     "StripePrivy",
+    "Stripe",
+    "PayPal",
+    "AmazonPay",
 ]
 
 

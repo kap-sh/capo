@@ -187,6 +187,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.consent_portal_sources
     import capo_bedrock_agentcore_control.types.consent_portal_summary
     import capo_bedrock_agentcore_control.types.content
+    import capo_bedrock_agentcore_control.types.cpu_configurations
     import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_request
     import capo_bedrock_agentcore_control.types.create_agent_runtime_endpoint_response
     import capo_bedrock_agentcore_control.types.create_agent_runtime_request
@@ -237,6 +238,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.create_payment_manager_response
     import capo_bedrock_agentcore_control.types.create_policy_engine_request
     import capo_bedrock_agentcore_control.types.create_policy_engine_response
+    import capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations
     import capo_bedrock_agentcore_control.types.create_policy_request
     import capo_bedrock_agentcore_control.types.create_policy_response
     import capo_bedrock_agentcore_control.types.create_registry_record_request
@@ -698,6 +700,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.update_payment_manager_response
     import capo_bedrock_agentcore_control.types.update_policy_engine_request
     import capo_bedrock_agentcore_control.types.update_policy_engine_response
+    import capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations
     import capo_bedrock_agentcore_control.types.update_policy_request
     import capo_bedrock_agentcore_control.types.update_policy_response
     import capo_bedrock_agentcore_control.types.update_registry_record_request
@@ -720,6 +723,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.version_filter
     import capo_bedrock_agentcore_control.types.waf_configuration
     import capo_bedrock_agentcore_control.types.workload_identity_name_type
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
     import capo_bedrock_agentcore_control.types.workload_identity_type
 
 
@@ -2028,6 +2032,9 @@ class BedrockAgentCoreControlClient:
         capacity_provider_configuration: Optional[
             "capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration"
         ] = None,
+        cpu_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+        ] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
         platform_version: Optional[
             "capo_bedrock_agentcore_control.types.platform_version.PlatformVersion"
@@ -2037,6 +2044,9 @@ class BedrockAgentCoreControlClient:
         ] = None,
         resource_configurations: Optional[
             "capo_bedrock_agentcore_control.types.resource_configurations.ResourceConfigurations"
+        ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
         ] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_agent_runtime_response.CreateAgentRuntimeResponse":
         """<p>Creates an Amazon Bedrock AgentCore Runtime.</p>
@@ -2056,10 +2066,12 @@ class BedrockAgentCoreControlClient:
             environment_variables: <p>Environment variables to set in the AgentCore Runtime environment.</p>
             filesystem_configurations: <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
             capacity_provider_configuration: <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
+            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
             tags: <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
             platform_version: <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
             allowed_ports: <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
             resource_configurations: <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2126,6 +2138,8 @@ class BedrockAgentCoreControlClient:
             input_["filesystem_configurations"] = filesystem_configurations
         if capacity_provider_configuration is not None:
             input_["capacity_provider_configuration"] = capacity_provider_configuration
+        if cpu_configurations is not None:
+            input_["cpu_configurations"] = cpu_configurations
         if tags is not None:
             input_["tags"] = tags
         if platform_version is not None:
@@ -2134,6 +2148,8 @@ class BedrockAgentCoreControlClient:
             input_["allowed_ports"] = allowed_ports
         if resource_configurations is not None:
             input_["resource_configurations"] = resource_configurations
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2260,6 +2276,12 @@ class BedrockAgentCoreControlClient:
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
         ] = None,
+        cpu_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+        ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_agent_runtime_response.UpdateAgentRuntimeResponse":
         """<p>Updates an existing Amazon Secure Agent.</p>
 
@@ -2282,6 +2304,8 @@ class BedrockAgentCoreControlClient:
             allowed_ports: <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
             resource_configurations: <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -2357,6 +2381,10 @@ class BedrockAgentCoreControlClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if cpu_configurations is not None:
+            input_["cpu_configurations"] = cpu_configurations
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -6870,6 +6898,9 @@ class BedrockAgentCoreControlClient:
         domain_override: Optional[
             "capo_bedrock_agentcore_control.types.domain_override.DomainOverride"
         ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_gateway_response.CreateGatewayResponse":
         """<p>Creates a gateway for Amazon Bedrock Agent. A gateway serves as an integration point between your agent and external services.</p> <p>If you specify <code>CUSTOM_JWT</code> as the <code>authorizerType</code>, you must provide an <code>authorizerConfiguration</code>.</p>
 
@@ -6888,6 +6919,7 @@ class BedrockAgentCoreControlClient:
             exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
             tags: <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
             domain_override: <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -6967,6 +6999,8 @@ class BedrockAgentCoreControlClient:
             input_["tags"] = tags
         if domain_override is not None:
             input_["domain_override"] = domain_override
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -7219,6 +7253,9 @@ class BedrockAgentCoreControlClient:
         domain_override: Optional[
             "capo_bedrock_agentcore_control.types.domain_override.DomainOverride"
         ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_gateway_response.UpdateGatewayResponse":
         """<p>Updates an existing gateway.</p> <p>Replaces the entire gateway configuration. Any optional field that you omit, including fields in <code>protocolConfiguration</code>, is reset. For information about retrieving the current configuration, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetGateway.html">GetGateway</a>.</p>
 
@@ -7237,6 +7274,7 @@ class BedrockAgentCoreControlClient:
             exception_level: <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
             waf_configuration: <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
             domain_override: <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+            workload_identity_template_arn: <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -7317,6 +7355,8 @@ class BedrockAgentCoreControlClient:
             input_["waf_configuration"] = waf_configuration
         if domain_override is not None:
             input_["domain_override"] = domain_override
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -11174,11 +11214,13 @@ class BedrockAgentCoreControlClient:
         payment_manager_id: "capo_bedrock_agentcore_control.types.payment_manager_id.PaymentManagerId",
         name: "capo_bedrock_agentcore_control.types.payment_connector_name.PaymentConnectorName",
         type: "capo_bedrock_agentcore_control.types.payment_connector_type.PaymentConnectorType",
-        credential_provider_configurations: "capo_bedrock_agentcore_control.types.credentials_provider_configurations.CredentialsProviderConfigurations",
         *,
         config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
         description: Optional[
             "capo_bedrock_agentcore_control.types.payments_description.PaymentsDescription"
+        ] = None,
+        credential_provider_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.credentials_provider_configurations.CredentialsProviderConfigurations"
         ] = None,
         provision_mode: Optional[
             "capo_bedrock_agentcore_control.types.payment_connector_provision_mode.PaymentConnectorProvisionMode"
@@ -11194,7 +11236,7 @@ class BedrockAgentCoreControlClient:
             name: <p>The name of the payment connector.</p>
             description: <p>A description of the payment connector.</p>
             type: <p>The type of payment connector, which determines the payment provider integration.</p>
-            credential_provider_configurations: <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p>
+            credential_provider_configurations: <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
             provision_mode: <p>The provision mode for creating the payment connector. If you don't specify a value, the default is <code>MANUAL</code>.</p> <ul> <li> <p> <code>MANUAL</code> - You provide the credential provider configurations directly.</p> </li> <li> <p> <code>QUICK_CREATE</code> - The service orchestrates OAuth consent and provisions the credential provider for you.</p> </li> </ul>
             client_token: <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
 
@@ -11231,10 +11273,13 @@ class BedrockAgentCoreControlClient:
             "payment_manager_id": payment_manager_id,
             "name": name,
             "type": type,
-            "credential_provider_configurations": credential_provider_configurations,
         }
         if description is not None:
             input_["description"] = description
+        if credential_provider_configurations is not None:
+            input_["credential_provider_configurations"] = (
+                credential_provider_configurations
+            )
         if provision_mode is not None:
             input_["provision_mode"] = provision_mode
         if client_token is None:
@@ -11607,6 +11652,9 @@ class BedrockAgentCoreControlClient:
             "capo_bedrock_agentcore_control.types.kms_key_arn.KmsKeyArn"
         ] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
+        policy_information_provider_configuration: Optional[
+            "capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations.CreatePolicyInformationProviderConfigurations"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_policy_engine_response.CreatePolicyEngineResponse":
         """<p>Creates a new policy engine within the AgentCore Policy system. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with Gateways (each Gateway can be associated with at most one policy engine, but multiple Gateways can be associated with the same engine), the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies. This is an asynchronous operation. Use the <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPolicyEngine.html">GetPolicyEngine</a> operation to poll the <code>status</code> field to track completion.</p>
 
@@ -11616,11 +11664,13 @@ class BedrockAgentCoreControlClient:
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy engine.</p>
             encryption_key_arn: <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
             tags: <p>A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+            policy_information_provider_configuration: <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
             capo_bedrock_agentcore_control.errors.conflict_exception.ConflictException: <p>This exception is thrown when there is a conflict performing an operation</p>
             capo_bedrock_agentcore_control.errors.internal_server_exception.InternalServerException: <p>This exception is thrown if there was an unexpected error during processing of request</p>
+            capo_bedrock_agentcore_control.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when a resource referenced by the operation does not exist</p>
             capo_bedrock_agentcore_control.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>This exception is thrown when a request is made beyond the service quota</p>
             capo_bedrock_agentcore_control.errors.throttling_exception.ThrottlingException: <p>This exception is thrown when the number of requests exceeds the limit</p>
             capo_bedrock_agentcore_control.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
@@ -11679,6 +11729,10 @@ class BedrockAgentCoreControlClient:
             input_["encryption_key_arn"] = encryption_key_arn
         if tags is not None:
             input_["tags"] = tags
+        if policy_information_provider_configuration is not None:
+            input_["policy_information_provider_configuration"] = (
+                policy_information_provider_configuration
+            )
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -11755,18 +11809,23 @@ class BedrockAgentCoreControlClient:
         description: Optional[
             "capo_bedrock_agentcore_control.types.updated_description.UpdatedDescription"
         ] = None,
+        policy_information_provider_configuration: Optional[
+            "capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations.UpdatePolicyInformationProviderConfigurations"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_policy_engine_response.UpdatePolicyEngineResponse":
         """<p>Updates an existing policy engine within the AgentCore Policy system. This operation allows modification of the policy engine description while maintaining its identity. This is an asynchronous operation. Use the <code>GetPolicyEngine</code> operation to poll the <code>status</code> field to track completion.</p>
 
         Args:
             policy_engine_id: <p>The unique identifier of the policy engine to be updated.</p>
             description: <p>The new description for the policy engine.</p>
+            policy_information_provider_configuration: <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
             capo_bedrock_agentcore_control.errors.conflict_exception.ConflictException: <p>This exception is thrown when there is a conflict performing an operation</p>
             capo_bedrock_agentcore_control.errors.internal_server_exception.InternalServerException: <p>This exception is thrown if there was an unexpected error during processing of request</p>
             capo_bedrock_agentcore_control.errors.resource_not_found_exception.ResourceNotFoundException: <p>This exception is thrown when a resource referenced by the operation does not exist</p>
+            capo_bedrock_agentcore_control.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>This exception is thrown when a request is made beyond the service quota</p>
             capo_bedrock_agentcore_control.errors.throttling_exception.ThrottlingException: <p>This exception is thrown when the number of requests exceeds the limit</p>
             capo_bedrock_agentcore_control.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
             capo_bedrock_agentcore_control.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -11817,6 +11876,10 @@ class BedrockAgentCoreControlClient:
         }
         if description is not None:
             input_["description"] = description
+        if policy_information_provider_configuration is not None:
+            input_["policy_information_provider_configuration"] = (
+                policy_information_provider_configuration
+            )
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

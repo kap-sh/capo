@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 UpstreamRegistry: TypeAlias = Literal[
     "ecr",
     "ecr-public",
+    "ecr-public-premium",
     "quay",
     "k8s",
     "docker-hub",

@@ -13,9 +13,13 @@ if TYPE_CHECKING:
 
 class GetResourcePolicyResponse(TypedDict, closed=True):
     resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     policy_document: "capo_eventbridgev2.types.policy_document.PolicyDocument"
+    """<p>A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.</p>"""
     policy_name: "capo_eventbridgev2.types.policy_name.PolicyName"
+    """<p>Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.</p>"""
     revision_id: "capo_eventbridgev2.types.policy_revision_id.PolicyRevisionId"
+    """<p>Revision ID of a resource policy. A new revision ID is generated on every successful write.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

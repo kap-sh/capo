@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_qconnect.types.context_configuration
     import capo_qconnect.types.generic_arn
     import capo_qconnect.types.json_document_list
     import capo_qconnect.types.multi_agent_configuration_list
@@ -26,6 +27,10 @@ class OrchestrationAIAgentConfiguration(TypedDict, closed=True):
         "capo_qconnect.types.tool_configuration_list.ToolConfigurationList"
     ]
     """<p>The tool configurations used by the Orchestration AI Agent.</p>"""
+    context_configuration: NotRequired[
+        "capo_qconnect.types.context_configuration.ContextConfiguration"
+    ]
+    """<p>The context sources that are hydrated before the reasoning loop runs.</p>"""
     multi_agent_configurations: NotRequired[
         "capo_qconnect.types.multi_agent_configuration_list.MultiAgentConfigurationList"
     ]
@@ -57,6 +62,14 @@ def serialize_json(value: OrchestrationAIAgentConfiguration) -> dict:
         out["toolConfigurations"] = (
             capo_qconnect.types.tool_configuration_list.serialize_json(
                 value["tool_configurations"]
+            )
+        )
+    if "context_configuration" in value:
+        import capo_qconnect.types.context_configuration
+
+        out["contextConfiguration"] = (
+            capo_qconnect.types.context_configuration.serialize_json(
+                value["context_configuration"]
             )
         )
     if "multi_agent_configurations" in value:
@@ -100,6 +113,14 @@ def deserialize_json(data: dict) -> OrchestrationAIAgentConfiguration:
                 data["toolConfigurations"]
             )
         )
+    if data.get("contextConfiguration") is not None:
+        import capo_qconnect.types.context_configuration
+
+        out["context_configuration"] = (
+            capo_qconnect.types.context_configuration.deserialize_json(
+                data["contextConfiguration"]
+            )
+        )
     if data.get("multiAgentConfigurations") is not None:
         import capo_qconnect.types.multi_agent_configuration_list
 
@@ -135,6 +156,14 @@ def redact_sensitive(value: OrchestrationAIAgentConfiguration) -> dict[str, Any]
         out["tool_configurations"] = (
             capo_qconnect.types.tool_configuration_list.redact_sensitive(
                 value["tool_configurations"]
+            )
+        )
+    if "context_configuration" in value:
+        import capo_qconnect.types.context_configuration
+
+        out["context_configuration"] = (
+            capo_qconnect.types.context_configuration.redact_sensitive(
+                value["context_configuration"]
             )
         )
     if "multi_agent_configurations" in value:

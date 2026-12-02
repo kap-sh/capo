@@ -47,7 +47,7 @@ class StartSpeechSynthesisTaskInput(TypedDict, closed=True):
     text_type: NotRequired["capo_polly.types.text_type.TextType"]
     """<p>Specifies whether the input text is plain text or SSML. The default value is plain text. </p>"""
     voice_id: "capo_polly.types.voice_id.VoiceId"
-    """<p>Voice ID to use for the synthesis. </p>"""
+    """<p>The voice ID to use for the synthesis. To use a custom voice, specify the voice ID that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of a voice.</p>"""
 
 
 # --- restJson1 ser/de ---

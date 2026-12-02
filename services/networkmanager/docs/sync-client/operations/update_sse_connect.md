@@ -1,0 +1,7 @@
+---
+title: update_sse_connect
+---
+
+::: capo_networkmanager._services.network_manager.NetworkManagerClient.update_sse_connect
+    options:
+      show_source: true

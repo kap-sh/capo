@@ -8,22 +8,22 @@ if TYPE_CHECKING:
 ColumnInfoList: TypeAlias = list["capo_athena.types.column_info.ColumnInfo"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnInfoList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: ColumnInfoList) -> list:
     import capo_athena.types.column_info
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.column_info.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.column_info.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ColumnInfoList:
+def deserialize_json(data: list) -> ColumnInfoList:
     import capo_athena.types.column_info
 
     out: ColumnInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.column_info.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.column_info.deserialize_json(item))
     return out

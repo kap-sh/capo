@@ -17,7 +17,7 @@ class GetDelegatedAccessTokenResponse(TypedDict, closed=True):
     packed_policy_size: NotRequired[
         "capo_sts.types.non_negative_integer_type.nonNegativeIntegerType"
     ]
-    """<p>The percentage of the maximum policy size that is used by the session policy. The policy size is calculated as the sum of all the session policies and permission boundaries attached to the session. If the packed size exceeds 100%, the request fails.</p>"""
+    """<p>This field is deprecated. It is not populated for <code>GetDelegatedAccessToken</code>.</p>"""
     assumed_principal: NotRequired["capo_sts.types.arn_type.arnType"]
     """<p>The Amazon Resource Name (ARN) of the principal that was assumed when obtaining the delegated access token. This ARN identifies the IAM entity whose permissions are granted by the temporary credentials.</p>"""
 

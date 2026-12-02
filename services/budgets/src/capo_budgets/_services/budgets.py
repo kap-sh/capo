@@ -76,6 +76,10 @@ if TYPE_CHECKING:
     import capo_budgets.types.describe_budget_performance_history_response
     import capo_budgets.types.describe_budget_request
     import capo_budgets.types.describe_budget_response
+    import capo_budgets.types.describe_budget_spend_for_principal_request
+    import capo_budgets.types.describe_budget_spend_for_principal_response
+    import capo_budgets.types.describe_budget_spend_request
+    import capo_budgets.types.describe_budget_spend_response
     import capo_budgets.types.describe_budgets_request
     import capo_budgets.types.describe_budgets_response
     import capo_budgets.types.describe_notifications_for_budget_request
@@ -85,19 +89,26 @@ if TYPE_CHECKING:
     import capo_budgets.types.execute_budget_action_request
     import capo_budgets.types.execute_budget_action_response
     import capo_budgets.types.execution_type
+    import capo_budgets.types.expression
     import capo_budgets.types.generic_string
+    import capo_budgets.types.group_definitions
     import capo_budgets.types.list_tags_for_resource_request
     import capo_budgets.types.list_tags_for_resource_response
     import capo_budgets.types.max_results
     import capo_budgets.types.max_results_budget_notifications
     import capo_budgets.types.max_results_describe_budgets
+    import capo_budgets.types.metrics_filter
     import capo_budgets.types.notification
     import capo_budgets.types.notification_type
     import capo_budgets.types.notification_with_subscribers_list
     import capo_budgets.types.nullable_boolean
+    import capo_budgets.types.per_budget_spend_item
     import capo_budgets.types.resource_tag_key_list
     import capo_budgets.types.resource_tag_list
     import capo_budgets.types.role_arn
+    import capo_budgets.types.spend_group
+    import capo_budgets.types.spend_pagination_token
+    import capo_budgets.types.spend_principal
     import capo_budgets.types.subscriber
     import capo_budgets.types.subscribers
     import capo_budgets.types.tag_resource_request
@@ -809,8 +820,16 @@ class BudgetsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_budgets.types.describe_budget_response.DescribeBudgetResponse",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budget_response
+
+            return capo_budgets.types.describe_budget_response.redact_sensitive(output)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeBudget")
+            config_overrides,
+            OperationLogging("DescribeBudget", redact_output=_redact_output),
         )
         input_: capo_budgets.types.describe_budget_request.DescribeBudgetRequest = {
             "account_id": account_id,
@@ -1001,8 +1020,12 @@ class BudgetsClient:
         config_overrides: Optional[BudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
+        metrics: Optional["capo_budgets.types.metrics_filter.MetricsFilter"] = None,
     ) -> "capo_budgets.types.describe_budget_actions_for_account_response.DescribeBudgetActionsForAccountResponse":
         """<p> Describes all of the budget actions for an account. </p>
+
+        Args:
+            metrics: <p> The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics. </p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1049,6 +1072,8 @@ class BudgetsClient:
             input_["max_results"] = max_results
         if next_token is not None:
             input_["next_token"] = next_token
+        if metrics is not None:
+            input_["metrics"] = metrics
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1065,6 +1090,7 @@ class BudgetsClient:
         config_overrides: Optional[BudgetsClientConfig] = None,
         max_results: Optional["capo_budgets.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
+        metrics: Optional["capo_budgets.types.metrics_filter.MetricsFilter"] = None,
     ) -> "Iterator[capo_budgets.types.action.Action]":
         _token = next_token
         while True:
@@ -1073,6 +1099,7 @@ class BudgetsClient:
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                metrics=metrics,
             )
             _page = _resolve_path(_response, ("actions",))
             for _item in _page or []:
@@ -1182,11 +1209,13 @@ class BudgetsClient:
             "capo_budgets.types.max_results_budget_notifications.MaxResultsBudgetNotifications"
         ] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
+        metrics: Optional["capo_budgets.types.metrics_filter.MetricsFilter"] = None,
     ) -> "capo_budgets.types.describe_budget_notifications_for_account_response.DescribeBudgetNotificationsForAccountResponse":
         """<p> Lists the budget names and notifications that are associated with an account. </p>
 
         Args:
             max_results: <p> An integer that represents how many budgets a paginated response contains. The default is 50. </p>
+            metrics: <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1223,6 +1252,8 @@ class BudgetsClient:
             input_["max_results"] = max_results
         if next_token is not None:
             input_["next_token"] = next_token
+        if metrics is not None:
+            input_["metrics"] = metrics
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1241,6 +1272,7 @@ class BudgetsClient:
             "capo_budgets.types.max_results_budget_notifications.MaxResultsBudgetNotifications"
         ] = None,
         next_token: Optional["capo_budgets.types.generic_string.GenericString"] = None,
+        metrics: Optional["capo_budgets.types.metrics_filter.MetricsFilter"] = None,
     ) -> "Iterator[capo_budgets.types.budget_notifications_for_account.BudgetNotificationsForAccount]":
         _token = next_token
         while True:
@@ -1249,6 +1281,7 @@ class BudgetsClient:
                 config_overrides=config_overrides,
                 max_results=max_results,
                 next_token=_token,
+                metrics=metrics,
             )
             _page = _resolve_path(_response, ("budget_notifications_for_account",))
             for _item in _page or []:
@@ -1298,8 +1331,20 @@ class BudgetsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_budgets.types.describe_budget_performance_history_response.DescribeBudgetPerformanceHistoryResponse",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budget_performance_history_response
+
+            return capo_budgets.types.describe_budget_performance_history_response.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeBudgetPerformanceHistory")
+            config_overrides,
+            OperationLogging(
+                "DescribeBudgetPerformanceHistory", redact_output=_redact_output
+            ),
         )
         input_: capo_budgets.types.describe_budget_performance_history_request.DescribeBudgetPerformanceHistoryRequest = {
             "account_id": account_id,
@@ -1357,6 +1402,7 @@ class BudgetsClient:
         show_filter_expression: Optional[
             "capo_budgets.types.nullable_boolean.NullableBoolean"
         ] = None,
+        metrics: Optional["capo_budgets.types.metrics_filter.MetricsFilter"] = None,
     ) -> "capo_budgets.types.describe_budgets_response.DescribeBudgetsResponse":
         """<p>Lists the budgets that are associated with an account.</p> <important> <p>The Request Syntax section shows the <code>BudgetLimit</code> syntax. For <code>PlannedBudgetLimits</code>, see the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_DescribeBudgets.html#API_DescribeBudgets_Examples">Examples</a> section.</p> </important>
 
@@ -1365,6 +1411,7 @@ class BudgetsClient:
             max_results: <p>An integer that represents how many budgets a paginated response contains. The default is 100.</p>
             next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
             show_filter_expression: <p>Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.</p>
+            metrics: <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
 
         Raises:
             capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
@@ -1391,8 +1438,16 @@ class BudgetsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_budgets.types.describe_budgets_response.DescribeBudgetsResponse",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budgets_response
+
+            return capo_budgets.types.describe_budgets_response.redact_sensitive(output)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeBudgets")
+            config_overrides,
+            OperationLogging("DescribeBudgets", redact_output=_redact_output),
         )
         input_: capo_budgets.types.describe_budgets_request.DescribeBudgetsRequest = {
             "account_id": account_id
@@ -1403,6 +1458,8 @@ class BudgetsClient:
             input_["next_token"] = next_token
         if show_filter_expression is not None:
             input_["show_filter_expression"] = show_filter_expression
+        if metrics is not None:
+            input_["metrics"] = metrics
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1424,6 +1481,7 @@ class BudgetsClient:
         show_filter_expression: Optional[
             "capo_budgets.types.nullable_boolean.NullableBoolean"
         ] = None,
+        metrics: Optional["capo_budgets.types.metrics_filter.MetricsFilter"] = None,
     ) -> "Iterator[capo_budgets.types.budget.Budget]":
         _token = next_token
         while True:
@@ -1433,8 +1491,262 @@ class BudgetsClient:
                 max_results=max_results,
                 next_token=_token,
                 show_filter_expression=show_filter_expression,
+                metrics=metrics,
             )
             _page = _resolve_path(_response, ("budgets",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_budget_spend(
+        self,
+        account_id: "capo_budgets.types.account_id.AccountId",
+        budget_name: "capo_budgets.types.budget_name.BudgetName",
+        *,
+        config_overrides: Optional[BudgetsClientConfig] = None,
+        group_by: Optional[
+            "capo_budgets.types.group_definitions.GroupDefinitions"
+        ] = None,
+        filter_expression: Optional["capo_budgets.types.expression.Expression"] = None,
+        max_results: Optional[
+            "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
+        ] = None,
+        next_token: Optional[
+            "capo_budgets.types.spend_pagination_token.SpendPaginationToken"
+        ] = None,
+    ) -> (
+        "capo_budgets.types.describe_budget_spend_response.DescribeBudgetSpendResponse"
+    ):
+        """<p>Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.</p> <p>By default, the response has one row for each budget limit. If the budget has <code>BudgetLimitDimensions</code>, set <code>GroupBy</code> to the budget's <code>SpendAttributions</code> key to get one row for each principal instead. Use <code>FilterExpression</code> to return only some principals. Rows are sorted by spend, from highest to lowest.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
+
+        Args:
+            account_id: <p>The <code>accountId</code> that is associated with the budget.</p>
+            budget_name: <p>The name of the budget whose spend you want to describe.</p>
+            group_by: <p>How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one <code>DIMENSION</code> entry whose key is the budget's <code>SpendAttributions</code> value. If you don't specify <code>GroupBy</code>, the response uses the budget's <code>BudgetLimitDimensions</code>.</p>
+            filter_expression: <p>The principals to return spend for. Specify one <code>Dimensions</code> clause whose key is the budget's <code>SpendAttributions</code> value, with the <code>EQUALS</code> match option and 1 to 20 principal IDs. If you don't specify <code>FilterExpression</code>, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.</p>
+            max_results: <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>
+            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+
+        Raises:
+            capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
+            capo_budgets.errors.expired_next_token_exception.ExpiredNextTokenException: <p>The pagination token expired.</p>
+            capo_budgets.errors.internal_error_exception.InternalErrorException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
+            capo_budgets.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The pagination token is invalid.</p>
+            capo_budgets.errors.invalid_parameter_exception.InvalidParameterException: <p>An error on the client occurred. Typically, the cause is an invalid input value.</p>
+            capo_budgets.errors.not_found_exception.NotFoundException: <p>We can’t locate the resource that you specified.</p>
+            capo_budgets.errors.throttling_exception.ThrottlingException: <p>The number of API requests has exceeded the maximum allowed API request throttling limit for the account.</p>
+            capo_budgets.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_budgets.types.describe_budget_spend_request.DescribeBudgetSpendRequest]",
+        ) -> OperationResponse[
+            "capo_budgets.types.describe_budget_spend_response.DescribeBudgetSpendResponse"
+        ]:
+            import capo_budgets._operations.aws_budget_service_gateway.describe_budget_spend
+
+            output, http_response = (
+                capo_budgets._operations.aws_budget_service_gateway.describe_budget_spend.describe_budget_spend(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_budgets.types.describe_budget_spend_request.DescribeBudgetSpendRequest",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budget_spend_request
+
+            return capo_budgets.types.describe_budget_spend_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_budgets.types.describe_budget_spend_response.DescribeBudgetSpendResponse",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budget_spend_response
+
+            return capo_budgets.types.describe_budget_spend_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "DescribeBudgetSpend",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_budgets.types.describe_budget_spend_request.DescribeBudgetSpendRequest = {
+            "account_id": account_id,
+            "budget_name": budget_name,
+        }
+        if group_by is not None:
+            input_["group_by"] = group_by
+        if filter_expression is not None:
+            input_["filter_expression"] = filter_expression
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_budget_spend(
+        self,
+        account_id: "capo_budgets.types.account_id.AccountId",
+        budget_name: "capo_budgets.types.budget_name.BudgetName",
+        *,
+        config_overrides: Optional[BudgetsClientConfig] = None,
+        group_by: Optional[
+            "capo_budgets.types.group_definitions.GroupDefinitions"
+        ] = None,
+        filter_expression: Optional["capo_budgets.types.expression.Expression"] = None,
+        max_results: Optional[
+            "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
+        ] = None,
+        next_token: Optional[
+            "capo_budgets.types.spend_pagination_token.SpendPaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_budgets.types.spend_group.SpendGroup]":
+        _token = next_token
+        while True:
+            _response = self.describe_budget_spend(
+                account_id,
+                budget_name,
+                config_overrides=config_overrides,
+                group_by=group_by,
+                filter_expression=filter_expression,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("spend_by_group",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_budget_spend_for_principal(
+        self,
+        account_id: "capo_budgets.types.account_id.AccountId",
+        principal: "capo_budgets.types.spend_principal.SpendPrincipal",
+        *,
+        config_overrides: Optional[BudgetsClientConfig] = None,
+        max_results: Optional[
+            "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
+        ] = None,
+        next_token: Optional[
+            "capo_budgets.types.spend_pagination_token.SpendPaginationToken"
+        ] = None,
+    ) -> "capo_budgets.types.describe_budget_spend_for_principal_response.DescribeBudgetSpendForPrincipalResponse":
+        """<p>Describes one principal's spend in each user-based budget in the account, for each budget's current period. A user-based budget uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>
+
+        Args:
+            account_id: <p>The <code>accountId</code> that is associated with the budgets.</p>
+            principal: <p>The principal whose spend you want to describe.</p>
+            max_results: <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify <code>MaxResults</code>, the default is 100.</p>
+            next_token: <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+
+        Raises:
+            capo_budgets.errors.access_denied_exception.AccessDeniedException: <p>You are not authorized to use this operation with the given parameters.</p>
+            capo_budgets.errors.expired_next_token_exception.ExpiredNextTokenException: <p>The pagination token expired.</p>
+            capo_budgets.errors.internal_error_exception.InternalErrorException: <p>An error on the server occurred during the processing of your request. Try again later.</p>
+            capo_budgets.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The pagination token is invalid.</p>
+            capo_budgets.errors.invalid_parameter_exception.InvalidParameterException: <p>An error on the client occurred. Typically, the cause is an invalid input value.</p>
+            capo_budgets.errors.throttling_exception.ThrottlingException: <p>The number of API requests has exceeded the maximum allowed API request throttling limit for the account.</p>
+            capo_budgets.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_budgets.types.describe_budget_spend_for_principal_request.DescribeBudgetSpendForPrincipalRequest]",
+        ) -> OperationResponse[
+            "capo_budgets.types.describe_budget_spend_for_principal_response.DescribeBudgetSpendForPrincipalResponse"
+        ]:
+            import capo_budgets._operations.aws_budget_service_gateway.describe_budget_spend_for_principal
+
+            output, http_response = (
+                capo_budgets._operations.aws_budget_service_gateway.describe_budget_spend_for_principal.describe_budget_spend_for_principal(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_budgets.types.describe_budget_spend_for_principal_request.DescribeBudgetSpendForPrincipalRequest",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budget_spend_for_principal_request
+
+            return capo_budgets.types.describe_budget_spend_for_principal_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_budgets.types.describe_budget_spend_for_principal_response.DescribeBudgetSpendForPrincipalResponse",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.describe_budget_spend_for_principal_response
+
+            return capo_budgets.types.describe_budget_spend_for_principal_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "DescribeBudgetSpendForPrincipal",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_budgets.types.describe_budget_spend_for_principal_request.DescribeBudgetSpendForPrincipalRequest = {
+            "account_id": account_id,
+            "principal": principal,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_budget_spend_for_principal(
+        self,
+        account_id: "capo_budgets.types.account_id.AccountId",
+        principal: "capo_budgets.types.spend_principal.SpendPrincipal",
+        *,
+        config_overrides: Optional[BudgetsClientConfig] = None,
+        max_results: Optional[
+            "capo_budgets.types.max_results_describe_budgets.MaxResultsDescribeBudgets"
+        ] = None,
+        next_token: Optional[
+            "capo_budgets.types.spend_pagination_token.SpendPaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_budgets.types.per_budget_spend_item.PerBudgetSpendItem]":
+        _token = next_token
+        while True:
+            _response = self.describe_budget_spend_for_principal(
+                account_id,
+                principal,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("spend_by_budget",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -1885,8 +2197,16 @@ class BudgetsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_budgets.types.update_budget_request.UpdateBudgetRequest",
+        ) -> dict[str, Any]:
+            import capo_budgets.types.update_budget_request
+
+            return capo_budgets.types.update_budget_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateBudget")
+            config_overrides,
+            OperationLogging("UpdateBudget", redact_input=_redact_input),
         )
         input_: capo_budgets.types.update_budget_request.UpdateBudgetRequest = {
             "account_id": account_id,

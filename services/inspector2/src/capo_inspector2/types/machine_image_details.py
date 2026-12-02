@@ -14,37 +14,37 @@ if TYPE_CHECKING:
 
 class MachineImageDetails(TypedDict, closed=True):
     machine_image_id: "capo_inspector2.types.non_empty_string.NonEmptyString"
-    """The machine image ID (e.g., ami-0abcdef1234567890)"""
+    """<p>The ID of the machine image, for example <code>ami-0abcdef1234567890</code>.</p>"""
     name: NotRequired["capo_inspector2.types.non_empty_string.NonEmptyString"]
-    """Human-readable image name"""
+    """<p>The name of the machine image.</p>"""
     owner_account_id: NotRequired[
         "capo_inspector2.types.provider_account_id.ProviderAccountId"
     ]
-    """Account ID that owns the image"""
+    """<p>The ID of the account that owns the machine image.</p>"""
     platform: NotRequired["capo_inspector2.types.platform.Platform"]
-    """OS platform (Linux/Windows)"""
+    """<p>The operating system platform of the machine image.</p>"""
     architecture: NotRequired["capo_inspector2.types.architecture.Architecture"]
-    """CPU architecture (x86_64/arm64)"""
+    """<p>The CPU architecture of the machine image, for example <code>x86_64</code> or <code>arm64</code>.</p>"""
     creation_date: NotRequired[
         "capo_inspector2.types.date_time_timestamp.DateTimeTimestamp"
     ]
-    """When the image was created"""
+    """<p>The date and time that the machine image was created.</p>"""
     state: NotRequired["capo_inspector2.types.non_empty_string.NonEmptyString"]
-    """Image state (available/pending/deregistered)"""
+    """<p>The state of the machine image, for example <code>available</code>, <code>pending</code>, or <code>deregistered</code>.</p>"""
     is_public: NotRequired["bool"]
-    """Whether the image is publicly shared"""
+    """<p>Indicates whether the machine image is shared publicly.</p>"""
     root_device_type: NotRequired[
         "capo_inspector2.types.non_empty_string.NonEmptyString"
     ]
-    """Root device type (ebs/instance-store) — AWS-specific"""
+    """<p>The root device type of the machine image, either <code>ebs</code> or <code>instance-store</code>.</p>"""
     virtualization_type: NotRequired[
         "capo_inspector2.types.non_empty_string.NonEmptyString"
     ]
-    """Virtualization type (hvm/paravirtual) — AWS-specific"""
+    """<p>The virtualization type of the machine image, either <code>hvm</code> or <code>paravirtual</code>.</p>"""
     source_resource_id: NotRequired[
         "capo_inspector2.types.non_empty_string.NonEmptyString"
     ]
-    """Source resource the image was created from (nullable)"""
+    """<p>The ID of the Amazon EC2 instance that the machine image was created from, if available.</p>"""
 
 
 # --- restJson1 ser/de ---

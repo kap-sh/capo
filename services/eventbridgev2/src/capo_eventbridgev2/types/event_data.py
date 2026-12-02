@@ -2,7 +2,7 @@
 
 from typing import TypeAlias
 
-"""The event data of a raw publish entry, as a base64-encoded blob."""
+"""<p>The event data of a raw publish entry, as a base64-encoded blob.</p>"""
 EventData: TypeAlias = bytes
 
 

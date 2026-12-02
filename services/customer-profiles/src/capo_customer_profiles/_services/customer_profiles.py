@@ -46,6 +46,9 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_request
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_response
+    import capo_customer_profiles.types.batch_get_intent_for_profile_request
+    import capo_customer_profiles.types.batch_get_intent_for_profile_request_key_name_string
+    import capo_customer_profiles.types.batch_get_intent_for_profile_response
     import capo_customer_profiles.types.batch_get_profile_id_list
     import capo_customer_profiles.types.batch_get_profile_request
     import capo_customer_profiles.types.batch_get_profile_response
@@ -102,6 +105,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.delete_event_trigger_response
     import capo_customer_profiles.types.delete_integration_request
     import capo_customer_profiles.types.delete_integration_response
+    import capo_customer_profiles.types.delete_intent_definition_request
+    import capo_customer_profiles.types.delete_intent_definition_response
     import capo_customer_profiles.types.delete_profile_key_request
     import capo_customer_profiles.types.delete_profile_key_response
     import capo_customer_profiles.types.delete_profile_object_request
@@ -165,6 +170,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.get_identity_resolution_job_response
     import capo_customer_profiles.types.get_integration_request
     import capo_customer_profiles.types.get_integration_response
+    import capo_customer_profiles.types.get_intent_definition_request
+    import capo_customer_profiles.types.get_intent_definition_response
     import capo_customer_profiles.types.get_matches_request
     import capo_customer_profiles.types.get_matches_response
     import capo_customer_profiles.types.get_object_type_attribute_statistics_request
@@ -207,7 +214,13 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.get_workflow_steps_request
     import capo_customer_profiles.types.get_workflow_steps_response
     import capo_customer_profiles.types.integration_config
+    import capo_customer_profiles.types.intent_config_list
+    import capo_customer_profiles.types.intent_domain
+    import capo_customer_profiles.types.intent_filter_definition
+    import capo_customer_profiles.types.intent_type_group
+    import capo_customer_profiles.types.intent_type_list
     import capo_customer_profiles.types.key_map
+    import capo_customer_profiles.types.key_values
     import capo_customer_profiles.types.key_values_list
     import capo_customer_profiles.types.layout_item
     import capo_customer_profiles.types.layout_type
@@ -231,6 +244,9 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.list_identity_resolution_jobs_response
     import capo_customer_profiles.types.list_integrations_request
     import capo_customer_profiles.types.list_integrations_response
+    import capo_customer_profiles.types.list_intent_types_request
+    import capo_customer_profiles.types.list_intent_types_request_max_results_integer
+    import capo_customer_profiles.types.list_intent_types_response
     import capo_customer_profiles.types.list_object_type_attribute_item
     import capo_customer_profiles.types.list_object_type_attribute_values_request
     import capo_customer_profiles.types.list_object_type_attribute_values_response
@@ -290,6 +306,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.put_domain_object_type_response
     import capo_customer_profiles.types.put_integration_request
     import capo_customer_profiles.types.put_integration_response
+    import capo_customer_profiles.types.put_intent_definition_request
+    import capo_customer_profiles.types.put_intent_definition_response
     import capo_customer_profiles.types.put_profile_object_request
     import capo_customer_profiles.types.put_profile_object_response
     import capo_customer_profiles.types.put_profile_object_type_request
@@ -684,6 +702,90 @@ class CustomerProfilesClient:
         }
         if condition_overrides is not None:
             input_["condition_overrides"] = condition_overrides
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_intent_for_profile(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
+        intents: "capo_customer_profiles.types.intent_type_list.IntentTypeList",
+        key_name: "capo_customer_profiles.types.batch_get_intent_for_profile_request_key_name_string.BatchGetIntentForProfileRequestKeyNameString",
+        key_values: "capo_customer_profiles.types.key_values.KeyValues",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+    ) -> "capo_customer_profiles.types.batch_get_intent_for_profile_response.BatchGetIntentForProfileResponse":
+        """<p>Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list.</p> <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>.</p> <p>The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in <code>Errors</code>.</p>
+
+        Args:
+            domain_name: <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+            intents: <p>A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in <code>Errors</code> with the <code>INTENT_NOT_ENABLED</code> error code.</p>
+            key_name: <p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys">Key definitions in Customer Profiles object type mappings</a>.</p>
+            key_values: <p>A list of key values. Provide one value for each field of the search key.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.batch_get_intent_for_profile_request.BatchGetIntentForProfileRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.batch_get_intent_for_profile_response.BatchGetIntentForProfileResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.batch_get_intent_for_profile
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.batch_get_intent_for_profile.batch_get_intent_for_profile(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_customer_profiles.types.batch_get_intent_for_profile_request.BatchGetIntentForProfileRequest",
+        ) -> dict[str, Any]:
+            import capo_customer_profiles.types.batch_get_intent_for_profile_request
+
+            return capo_customer_profiles.types.batch_get_intent_for_profile_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_customer_profiles.types.batch_get_intent_for_profile_response.BatchGetIntentForProfileResponse",
+        ) -> dict[str, Any]:
+            import capo_customer_profiles.types.batch_get_intent_for_profile_response
+
+            return capo_customer_profiles.types.batch_get_intent_for_profile_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "BatchGetIntentForProfile",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_customer_profiles.types.batch_get_intent_for_profile_request.BatchGetIntentForProfileRequest = {
+            "domain_name": domain_name,
+            "intent_domain": intent_domain,
+            "intents": intents,
+            "key_name": key_name,
+            "key_values": key_values,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1185,6 +1287,9 @@ class CustomerProfilesClient:
             "capo_customer_profiles.types.sensitive_text.sensitiveText"
         ] = None,
         segment_filter: Optional["capo_customer_profiles.types.name.name"] = None,
+        intent_filter_definition: Optional[
+            "capo_customer_profiles.types.intent_filter_definition.IntentFilterDefinition"
+        ] = None,
         event_trigger_limits: Optional[
             "capo_customer_profiles.types.event_trigger_limits.EventTriggerLimits"
         ] = None,
@@ -1199,6 +1304,7 @@ class CustomerProfilesClient:
             description: <p>The description of the event trigger.</p>
             event_trigger_conditions: <p>A list of conditions that determine when an event should trigger the destination.</p>
             segment_filter: <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
+            intent_filter_definition: <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
             event_trigger_limits: <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
             tags: <p>An array of key-value pairs to apply to this resource.</p>
 
@@ -1261,6 +1367,8 @@ class CustomerProfilesClient:
             input_["description"] = description
         if segment_filter is not None:
             input_["segment_filter"] = segment_filter
+        if intent_filter_definition is not None:
+            input_["intent_filter_definition"] = intent_filter_definition
         if event_trigger_limits is not None:
             input_["event_trigger_limits"] = event_trigger_limits
         if tags is not None:
@@ -2456,6 +2564,58 @@ class CustomerProfilesClient:
         input_: capo_customer_profiles.types.delete_integration_request.DeleteIntegrationRequest = {
             "domain_name": domain_name,
             "uri": uri,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_intent_definition(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+    ) -> "capo_customer_profiles.types.delete_intent_definition_response.DeleteIntentDefinitionResponse":
+        """<p>Deletes the intent definition for an intent domain in a domain.</p>
+
+        Args:
+            domain_name: <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.delete_intent_definition_request.DeleteIntentDefinitionRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.delete_intent_definition_response.DeleteIntentDefinitionResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.delete_intent_definition
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.delete_intent_definition.delete_intent_definition(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteIntentDefinition")
+        )
+        input_: capo_customer_profiles.types.delete_intent_definition_request.DeleteIntentDefinitionRequest = {
+            "domain_name": domain_name,
+            "intent_domain": intent_domain,
         }
 
         response = execute_pipeline(
@@ -3687,6 +3847,58 @@ class CustomerProfilesClient:
         input_: capo_customer_profiles.types.get_integration_request.GetIntegrationRequest = {
             "domain_name": domain_name,
             "uri": uri,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_intent_definition(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+    ) -> "capo_customer_profiles.types.get_intent_definition_response.GetIntentDefinitionResponse":
+        """<p>Returns the intent definition for an intent domain in a domain.</p>
+
+        Args:
+            domain_name: <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.get_intent_definition_request.GetIntentDefinitionRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.get_intent_definition_response.GetIntentDefinitionResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.get_intent_definition
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.get_intent_definition.get_intent_definition(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetIntentDefinition")
+        )
+        input_: capo_customer_profiles.types.get_intent_definition_request.GetIntentDefinitionRequest = {
+            "domain_name": domain_name,
+            "intent_domain": intent_domain,
         }
 
         response = execute_pipeline(
@@ -5712,6 +5924,93 @@ class CustomerProfilesClient:
         response.response.close()
         return response.output
 
+    def list_intent_types(
+        self,
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+        intent_domain: Optional[
+            "capo_customer_profiles.types.intent_domain.IntentDomain"
+        ] = None,
+        max_results: Optional[
+            "capo_customer_profiles.types.list_intent_types_request_max_results_integer.ListIntentTypesRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional["capo_customer_profiles.types.token.token"] = None,
+    ) -> "capo_customer_profiles.types.list_intent_types_response.ListIntentTypesResponse":
+        """<p>Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.</p>
+
+        Args:
+            intent_domain: <p>The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.</p>
+            max_results: <p>The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.</p>
+            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.list_intent_types_request.ListIntentTypesRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.list_intent_types_response.ListIntentTypesResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.list_intent_types
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.list_intent_types.list_intent_types(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListIntentTypes")
+        )
+        input_: capo_customer_profiles.types.list_intent_types_request.ListIntentTypesRequest = {}
+        if intent_domain is not None:
+            input_["intent_domain"] = intent_domain
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_intent_types(
+        self,
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+        intent_domain: Optional[
+            "capo_customer_profiles.types.intent_domain.IntentDomain"
+        ] = None,
+        max_results: Optional[
+            "capo_customer_profiles.types.list_intent_types_request_max_results_integer.ListIntentTypesRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional["capo_customer_profiles.types.token.token"] = None,
+    ) -> "Iterator[capo_customer_profiles.types.intent_type_group.IntentTypeGroup]":
+        _token = next_token
+        while True:
+            _response = self.list_intent_types(
+                config_overrides=config_overrides,
+                intent_domain=intent_domain,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_object_type_attributes(
         self,
         domain_name: "capo_customer_profiles.types.name.name",
@@ -7302,6 +7601,65 @@ class CustomerProfilesClient:
         response.response.close()
         return response.output
 
+    def put_intent_definition(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        intent_domain: "capo_customer_profiles.types.intent_domain.IntentDomain",
+        intents: "capo_customer_profiles.types.intent_config_list.IntentConfigList",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+        tags: Optional["capo_customer_profiles.types.tag_map.TagMap"] = None,
+    ) -> "capo_customer_profiles.types.put_intent_definition_response.PutIntentDefinitionResponse":
+        """<p>Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep.</p> <p>To add or remove tags on an existing intent definition, see <a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html">TagResource</a>/<a href="https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html">UntagResource</a>.</p>
+
+        Args:
+            domain_name: <p>The unique name of the Customer Profiles domain.</p>
+            intent_domain: <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+            intents: <p>A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.</p>
+            tags: <p>The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a <code>BadRequestException</code>.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.put_intent_definition_request.PutIntentDefinitionRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.put_intent_definition_response.PutIntentDefinitionResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.put_intent_definition
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.put_intent_definition.put_intent_definition(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutIntentDefinition")
+        )
+        input_: capo_customer_profiles.types.put_intent_definition_request.PutIntentDefinitionRequest = {
+            "domain_name": domain_name,
+            "intent_domain": intent_domain,
+            "intents": intents,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def put_profile_object(
         self,
         object_type_name: "capo_customer_profiles.types.type_name.typeName",
@@ -8370,6 +8728,9 @@ class CustomerProfilesClient:
             "capo_customer_profiles.types.event_trigger_conditions.EventTriggerConditions"
         ] = None,
         segment_filter: Optional["capo_customer_profiles.types.name.name"] = None,
+        intent_filter_definition: Optional[
+            "capo_customer_profiles.types.intent_filter_definition.IntentFilterDefinition"
+        ] = None,
         event_trigger_limits: Optional[
             "capo_customer_profiles.types.event_trigger_limits.EventTriggerLimits"
         ] = None,
@@ -8383,6 +8744,7 @@ class CustomerProfilesClient:
             description: <p>The description of the event trigger.</p>
             event_trigger_conditions: <p>A list of conditions that determine when an event should trigger the destination.</p>
             segment_filter: <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
+            intent_filter_definition: <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
             event_trigger_limits: <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
 
         Raises:
@@ -8446,6 +8808,8 @@ class CustomerProfilesClient:
             input_["event_trigger_conditions"] = event_trigger_conditions
         if segment_filter is not None:
             input_["segment_filter"] = segment_filter
+        if intent_filter_definition is not None:
+            input_["intent_filter_definition"] = intent_filter_definition
         if event_trigger_limits is not None:
             input_["event_trigger_limits"] = event_trigger_limits
 

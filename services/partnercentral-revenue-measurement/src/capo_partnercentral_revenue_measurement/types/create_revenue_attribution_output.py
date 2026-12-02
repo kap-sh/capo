@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.marketplace_product_summary
+    import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_id
     import capo_partnercentral_revenue_measurement.types.revision_token
     import capo_partnercentral_revenue_measurement.types.tenancy_model
@@ -32,6 +33,10 @@ class CreateRevenueAttributionOutput(TypedDict, closed=True):
         "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
     ]
     """<p>The revision of the newly created attribution resource.</p>"""
+    context: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.revenue_attribution_context.RevenueAttributionContext"
+    ]
+    """<p>Program-defined key-value attributes for the revenue attribution.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -60,6 +65,14 @@ def serialize_cbor(value: CreateRevenueAttributionOutput) -> dict:
         )
     if "revision" in value:
         out["Revision"] = value["revision"]
+    if "context" in value:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["Context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
+                value["context"]
+            )
+        )
     return out
 
 
@@ -102,4 +115,12 @@ def deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
         )
     if data.get("Revision") is not None:
         out["revision"] = data["Revision"]
+    if data.get("Context") is not None:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.deserialize_cbor(
+                data["Context"]
+            )
+        )
     return out

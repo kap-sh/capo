@@ -6,10 +6,10 @@ from typing import Literal, TypeAlias, cast
 ThrottleReason: TypeAlias = Literal["CONCURRENT_QUERY_LIMIT_EXCEEDED",]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThrottleReason) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: ThrottleReason) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ThrottleReason:
+def deserialize_json(data: str) -> ThrottleReason:
     return cast(ThrottleReason, data)

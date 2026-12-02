@@ -5,10 +5,10 @@ from typing import Literal, TypeAlias, cast
 SystemTableType: TypeAlias = Literal["QUERY_EXECUTIONS",]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTableType) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: SystemTableType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SystemTableType:
+def deserialize_json(data: str) -> SystemTableType:
     return cast(SystemTableType, data)

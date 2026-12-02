@@ -23,6 +23,8 @@ import capo_bedrock_agent.types.knowledge_base
 import capo_bedrock_agent.types.knowledge_base_configuration
 import capo_bedrock_agent.types.storage_configuration
 import capo_bedrock_agent.types.tags_map
+import capo_bedrock_agent.types.trusted_identity_sources
+import capo_bedrock_agent.types.user_context_mode_for_retrieval
 from capo_bedrock_agent._protocol.errors import parse_error_metadata_json
 from capo_bedrock_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_bedrock_agent._services._pipeline import (

@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 DomainListType: TypeAlias = Literal[
     "THREAT",
     "CONTENT",
+    "AUTOALLOWLIST",
 ]
 
 

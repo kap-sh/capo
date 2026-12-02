@@ -45,7 +45,7 @@ class ModifyListenerInput(TypedDict, closed=True):
     mutual_authentication: NotRequired[
         "capo_elastic_load_balancing_v2.types.mutual_authentication_attributes.MutualAuthenticationAttributes"
     ]
-    """<p>[HTTPS listeners] The mutual authentication configuration information.</p>"""
+    """<p>[HTTPS and TLS listeners] The mutual authentication configuration information.</p>"""
 
 
 # --- awsQuery ser/de ---

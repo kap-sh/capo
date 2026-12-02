@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import datetime
 
+    import capo_continuum.types.delivered_change_request
     import capo_continuum.types.delivery_status
     import capo_continuum.types.destination_target
 
@@ -18,6 +19,10 @@ class PatchDelivery(TypedDict, closed=True):
     """Where the patch was or will be delivered. Absent while the destination is still being resolved, or when delivery was skipped before a destination was known."""
     updated_at: "datetime.datetime"
     """When the delivery status last changed."""
+    change_request: NotRequired[
+        "capo_continuum.types.delivered_change_request.DeliveredChangeRequest"
+    ]
+    """The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request."""
 
 
 # --- restJson1 ser/de ---
@@ -37,6 +42,14 @@ def serialize_json(value: PatchDelivery) -> dict:
     out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
         value["updated_at"]
     )
+    if "change_request" in value:
+        import capo_continuum.types.delivered_change_request
+
+        out["changeRequest"] = (
+            capo_continuum.types.delivered_change_request.serialize_json(
+                value["change_request"]
+            )
+        )
     return out
 
 
@@ -70,4 +83,12 @@ def deserialize_json(data: dict) -> PatchDelivery:
         import datetime
 
         out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("changeRequest") is not None:
+        import capo_continuum.types.delivered_change_request
+
+        out["change_request"] = (
+            capo_continuum.types.delivered_change_request.deserialize_json(
+                data["changeRequest"]
+            )
+        )
     return out

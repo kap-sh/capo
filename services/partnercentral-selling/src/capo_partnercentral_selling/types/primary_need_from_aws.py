@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A type of help that the partner needs from AWS on an opportunity.</p>"""
 PrimaryNeedFromAws: TypeAlias = Literal[
     "Co-Sell - Architectural Validation",
     "Co-Sell - Business Presentation",

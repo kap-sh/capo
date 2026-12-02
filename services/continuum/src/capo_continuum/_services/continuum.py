@@ -1,5 +1,6 @@
-"""Generated from Smithy shape ``com.amazonaws.continuum#ContinuumControlPlane``."""
+"""Generated from Smithy shape ``com.amazonaws.continuum#Continuum``."""
 
+import datetime
 import uuid
 import warnings
 from collections.abc import Iterator
@@ -19,9 +20,9 @@ from capo_continuum._auth._providers import (
 )
 from capo_continuum._auth._zapros_handler import AuthMiddleware
 from capo_continuum._pagination import resolve_path as _resolve_path
-from capo_continuum._resources.continuum_control_plane.collector import Collector
-from capo_continuum._resources.continuum_control_plane.environment import Environment
-from capo_continuum._resources.continuum_control_plane.integration import Integration
+from capo_continuum._resources.continuum.collector import Collector
+from capo_continuum._resources.continuum.environment import Environment
+from capo_continuum._resources.continuum.integration import Integration
 from capo_continuum._services._aws_config import aws_config
 from capo_continuum._services._pipeline import (
     Interceptor,
@@ -43,9 +44,10 @@ if TYPE_CHECKING:
     import capo_continuum.types.associated_collector
     import capo_continuum.types.associated_environment
     import capo_continuum.types.association_client_token
+    import capo_continuum.types.association_collector_arn
     import capo_continuum.types.aws_account_id
+    import capo_continuum.types.client_token
     import capo_continuum.types.code_scan_summary
-    import capo_continuum.types.collector_arn
     import capo_continuum.types.collector_client_token
     import capo_continuum.types.collector_id
     import capo_continuum.types.collector_name
@@ -61,9 +63,19 @@ if TYPE_CHECKING:
     import capo_continuum.types.create_environment_output
     import capo_continuum.types.create_integration_input
     import capo_continuum.types.create_integration_output
+    import capo_continuum.types.create_package_decision_request
+    import capo_continuum.types.create_package_decision_response
+    import capo_continuum.types.create_supply_chain_policy_exception_request
+    import capo_continuum.types.create_supply_chain_policy_exception_response
+    import capo_continuum.types.create_supply_chain_policy_request
+    import capo_continuum.types.create_supply_chain_policy_response
+    import capo_continuum.types.decision_evidence
+    import capo_continuum.types.decision_id
     import capo_continuum.types.delete_collector_input
     import capo_continuum.types.delete_environment_input
     import capo_continuum.types.delete_integration_input
+    import capo_continuum.types.delete_supply_chain_policy_exception_request
+    import capo_continuum.types.delete_supply_chain_policy_request
     import capo_continuum.types.disassociate_collector_input
     import capo_continuum.types.environment_arn
     import capo_continuum.types.environment_id
@@ -89,8 +101,18 @@ if TYPE_CHECKING:
     import capo_continuum.types.get_environment_output
     import capo_continuum.types.get_integration_input
     import capo_continuum.types.get_integration_output
+    import capo_continuum.types.get_package_decision_request
+    import capo_continuum.types.get_package_decision_response
     import capo_continuum.types.get_resource_policy_input
     import capo_continuum.types.get_resource_policy_output
+    import capo_continuum.types.get_supply_chain_managed_policy_request
+    import capo_continuum.types.get_supply_chain_managed_policy_response
+    import capo_continuum.types.get_supply_chain_policy_exception_request
+    import capo_continuum.types.get_supply_chain_policy_exception_response
+    import capo_continuum.types.get_supply_chain_policy_request
+    import capo_continuum.types.get_supply_chain_policy_response
+    import capo_continuum.types.get_vulnerability_request
+    import capo_continuum.types.get_vulnerability_response
     import capo_continuum.types.integration_authorization_provider_type
     import capo_continuum.types.integration_client_token
     import capo_continuum.types.integration_id
@@ -101,6 +123,7 @@ if TYPE_CHECKING:
     import capo_continuum.types.issue_artifact_type
     import capo_continuum.types.issue_id
     import capo_continuum.types.issue_summary
+    import capo_continuum.types.kms_key_id
     import capo_continuum.types.kubernetes_cluster_role_configuration
     import capo_continuum.types.kubernetes_cluster_role_update
     import capo_continuum.types.list_associated_collectors_input
@@ -117,12 +140,29 @@ if TYPE_CHECKING:
     import capo_continuum.types.list_code_scans_output
     import capo_continuum.types.list_collectors_input
     import capo_continuum.types.list_collectors_output
+    import capo_continuum.types.list_decision_evidence_request
+    import capo_continuum.types.list_decision_evidence_response
     import capo_continuum.types.list_environments_input
     import capo_continuum.types.list_environments_output
     import capo_continuum.types.list_integrations_input
     import capo_continuum.types.list_integrations_output
+    import capo_continuum.types.list_package_decisions_request
+    import capo_continuum.types.list_package_decisions_response
+    import capo_continuum.types.list_supply_chain_policies_request
+    import capo_continuum.types.list_supply_chain_policies_response
+    import capo_continuum.types.list_supply_chain_policy_exceptions_request
+    import capo_continuum.types.list_supply_chain_policy_exceptions_response
+    import capo_continuum.types.list_tags_for_resource_input
+    import capo_continuum.types.list_tags_for_resource_output
+    import capo_continuum.types.managed_policy_id
     import capo_continuum.types.max_results
     import capo_continuum.types.next_token
+    import capo_continuum.types.package_decision_summary
+    import capo_continuum.types.package_url
+    import capo_continuum.types.policy_exception_id
+    import capo_continuum.types.policy_exception_summary
+    import capo_continuum.types.policy_id
+    import capo_continuum.types.policy_list_entry
     import capo_continuum.types.provider_configuration
     import capo_continuum.types.put_resource_policy_input
     import capo_continuum.types.put_resource_policy_output
@@ -133,6 +173,16 @@ if TYPE_CHECKING:
     import capo_continuum.types.scan_run_id
     import capo_continuum.types.start_integration_authorization_input
     import capo_continuum.types.start_integration_authorization_output
+    import capo_continuum.types.supply_chain_policy
+    import capo_continuum.types.supply_chain_policy_exception
+    import capo_continuum.types.supply_chain_policy_type
+    import capo_continuum.types.tag_key_list
+    import capo_continuum.types.tag_map
+    import capo_continuum.types.tag_resource_input
+    import capo_continuum.types.tag_resource_output
+    import capo_continuum.types.taggable_resource_arn
+    import capo_continuum.types.untag_resource_input
+    import capo_continuum.types.untag_resource_output
     import capo_continuum.types.update_collector_input
     import capo_continuum.types.update_collector_output
     import capo_continuum.types.update_environment_configuration
@@ -141,6 +191,11 @@ if TYPE_CHECKING:
     import capo_continuum.types.update_integration_input
     import capo_continuum.types.update_integration_output
     import capo_continuum.types.update_provider_configuration
+    import capo_continuum.types.update_supply_chain_policy_exception_request
+    import capo_continuum.types.update_supply_chain_policy_exception_response
+    import capo_continuum.types.update_supply_chain_policy_request
+    import capo_continuum.types.update_supply_chain_policy_response
+    import capo_continuum.types.vulnerability_id
 
 
 class ContinuumClientConfig(TypedDict, total=False, closed=True):
@@ -258,6 +313,321 @@ class ContinuumClient:
         )
         return interceptors_, options_
 
+    def create_package_decision(
+        self,
+        purl: "capo_continuum.types.package_url.PackageUrl",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        client_token: Optional["capo_continuum.types.client_token.ClientToken"] = None,
+    ) -> "capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse":
+        """<p>Evaluates one package against the service-managed malicious-package baseline and the calling account's policies, and records an immutable decision. Call it before installing a package to learn whether to allow or deny it.</p>
+
+        Args:
+            purl: <p>The package URL (purl) of the package version to evaluate, such as <code>pkg:npm/lodash@4.17.21</code>.</p>
+            client_token: <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same parameters returns the original decision, and the same token with different parameters returns ValidationException. Requests without a token are rejected with ValidationException.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.create_package_decision_request.CreatePackageDecisionRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.create_package_decision_response.CreatePackageDecisionResponse"
+        ]:
+            import capo_continuum._operations.continuum.create_package_decision
+
+            output, http_response = (
+                capo_continuum._operations.continuum.create_package_decision.create_package_decision(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreatePackageDecision")
+        )
+        input_: capo_continuum.types.create_package_decision_request.CreatePackageDecisionRequest = {
+            "purl": purl
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_supply_chain_policy(
+        self,
+        policy: "capo_continuum.types.supply_chain_policy.SupplyChainPolicy",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
+        client_token: Optional["capo_continuum.types.client_token.ClientToken"] = None,
+    ) -> "capo_continuum.types.create_supply_chain_policy_response.CreateSupplyChainPolicyResponse":
+        """<p>Creates a Supply Chain policy in the calling account and Region. A policy holds up to five deny rules, which CreatePackageDecision evaluates for every package.</p>
+
+        Args:
+            policy: <p>The policy to create: its name, description, and rules.</p>
+            tags: <p>Tags to add to the policy when it's created.</p>
+            client_token: <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same policy returns the policy it created. The same token with a different policy, or after that policy was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the policy's tags unchanged.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.create_supply_chain_policy_request.CreateSupplyChainPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.create_supply_chain_policy_response.CreateSupplyChainPolicyResponse"
+        ]:
+            import capo_continuum._operations.continuum.create_supply_chain_policy
+
+            output, http_response = (
+                capo_continuum._operations.continuum.create_supply_chain_policy.create_supply_chain_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSupplyChainPolicy")
+        )
+        input_: capo_continuum.types.create_supply_chain_policy_request.CreateSupplyChainPolicyRequest = {
+            "policy": policy
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_supply_chain_policy_exception(
+        self,
+        exception: "capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
+        client_token: Optional["capo_continuum.types.client_token.ClientToken"] = None,
+    ) -> "capo_continuum.types.create_supply_chain_policy_exception_response.CreateSupplyChainPolicyExceptionResponse":
+        """<p>Creates a policy exception that suppresses specific rules of one policy, customer-managed or service-managed, for packages that match a package identity, until the exception expires. An exception never produces an allow decision on its own.</p>
+
+        Args:
+            exception: <p>The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.</p>
+            tags: <p>Tags to add to the policy exception when it's created.</p>
+            client_token: <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same exception returns the exception it created. The same token with a different exception, or after that exception was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the exception's tags unchanged.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.create_supply_chain_policy_exception_request.CreateSupplyChainPolicyExceptionRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.create_supply_chain_policy_exception_response.CreateSupplyChainPolicyExceptionResponse"
+        ]:
+            import capo_continuum._operations.continuum.create_supply_chain_policy_exception
+
+            output, http_response = (
+                capo_continuum._operations.continuum.create_supply_chain_policy_exception.create_supply_chain_policy_exception(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSupplyChainPolicyException")
+        )
+        input_: capo_continuum.types.create_supply_chain_policy_exception_request.CreateSupplyChainPolicyExceptionRequest = {
+            "exception": exception
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_supply_chain_policy(
+        self,
+        id: "capo_continuum.types.policy_id.PolicyId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> None:
+        """<p>Deletes a policy and every policy exception that references it.</p>
+
+        Args:
+            id: <p>The ID of the policy to delete.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.delete_supply_chain_policy_request.DeleteSupplyChainPolicyRequest]",
+        ) -> OperationResponse[None]:
+            import capo_continuum._operations.continuum.delete_supply_chain_policy
+
+            output, http_response = (
+                capo_continuum._operations.continuum.delete_supply_chain_policy.delete_supply_chain_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSupplyChainPolicy")
+        )
+        input_: capo_continuum.types.delete_supply_chain_policy_request.DeleteSupplyChainPolicyRequest = {
+            "id": id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_supply_chain_policy_exception(
+        self,
+        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> None:
+        """<p>Deletes a policy exception. Subsequent decisions no longer consider this exception.</p>
+
+        Args:
+            id: <p>The ID of the policy exception to delete.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.delete_supply_chain_policy_exception_request.DeleteSupplyChainPolicyExceptionRequest]",
+        ) -> OperationResponse[None]:
+            import capo_continuum._operations.continuum.delete_supply_chain_policy_exception
+
+            output, http_response = (
+                capo_continuum._operations.continuum.delete_supply_chain_policy_exception.delete_supply_chain_policy_exception(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSupplyChainPolicyException")
+        )
+        input_: capo_continuum.types.delete_supply_chain_policy_exception_request.DeleteSupplyChainPolicyExceptionRequest = {
+            "id": id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_package_decision(
+        self,
+        decision_id: "capo_continuum.types.decision_id.DecisionId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> (
+        "capo_continuum.types.get_package_decision_response.GetPackageDecisionResponse"
+    ):
+        """<p>Returns one package decision owned by the calling account. Never re-evaluates. Use ListDecisionEvidence to read the evidence recorded for the decision.</p>
+
+        Args:
+            decision_id: <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.get_package_decision_request.GetPackageDecisionRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.get_package_decision_response.GetPackageDecisionResponse"
+        ]:
+            import capo_continuum._operations.continuum.get_package_decision
+
+            output, http_response = (
+                capo_continuum._operations.continuum.get_package_decision.get_package_decision(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetPackageDecision")
+        )
+        input_: capo_continuum.types.get_package_decision_request.GetPackageDecisionRequest = {
+            "decision_id": decision_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_resource_policy(
         self,
         arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
@@ -270,11 +640,11 @@ class ContinuumClient:
             arn: The ARN of a resource in the caller's account.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -283,10 +653,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_resource_policy_output.GetResourcePolicyOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_resource_policy
+            import capo_continuum._operations.continuum.get_resource_policy
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_resource_policy.get_resource_policy(
+                capo_continuum._operations.continuum.get_resource_policy.get_resource_policy(
                     req.options, req.input
                 )
             )
@@ -317,6 +687,576 @@ class ContinuumClient:
         response.response.close()
         return response.output
 
+    def get_supply_chain_managed_policy(
+        self,
+        id: "capo_continuum.types.managed_policy_id.ManagedPolicyId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.get_supply_chain_managed_policy_response.GetSupplyChainManagedPolicyResponse":
+        """<p>Returns one read-only policy created and managed by an AWS service, such as the malicious-package baseline. You can read a service-managed policy and create policy exceptions for it, but you can't change or delete it.</p>
+
+        Args:
+            id: <p>The ID of the service-managed policy. ListSupplyChainPolicies returns the IDs.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.get_supply_chain_managed_policy_request.GetSupplyChainManagedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.get_supply_chain_managed_policy_response.GetSupplyChainManagedPolicyResponse"
+        ]:
+            import capo_continuum._operations.continuum.get_supply_chain_managed_policy
+
+            output, http_response = (
+                capo_continuum._operations.continuum.get_supply_chain_managed_policy.get_supply_chain_managed_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSupplyChainManagedPolicy")
+        )
+        input_: capo_continuum.types.get_supply_chain_managed_policy_request.GetSupplyChainManagedPolicyRequest = {
+            "id": id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_supply_chain_policy(
+        self,
+        id: "capo_continuum.types.policy_id.PolicyId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.get_supply_chain_policy_response.GetSupplyChainPolicyResponse":
+        """<p>Returns one policy owned by the calling account. The path identifier is the opaque ID returned by CreateSupplyChainPolicy.</p>
+
+        Args:
+            id: <p>The ID of the policy.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.get_supply_chain_policy_request.GetSupplyChainPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.get_supply_chain_policy_response.GetSupplyChainPolicyResponse"
+        ]:
+            import capo_continuum._operations.continuum.get_supply_chain_policy
+
+            output, http_response = (
+                capo_continuum._operations.continuum.get_supply_chain_policy.get_supply_chain_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSupplyChainPolicy")
+        )
+        input_: capo_continuum.types.get_supply_chain_policy_request.GetSupplyChainPolicyRequest = {
+            "id": id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_supply_chain_policy_exception(
+        self,
+        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.get_supply_chain_policy_exception_response.GetSupplyChainPolicyExceptionResponse":
+        """<p>Returns one policy exception owned by the calling account, with its status computed from expiresAt. The path identifier is the opaque ID returned by CreateSupplyChainPolicyException.</p>
+
+        Args:
+            id: <p>The ID of the policy exception.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.get_supply_chain_policy_exception_request.GetSupplyChainPolicyExceptionRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.get_supply_chain_policy_exception_response.GetSupplyChainPolicyExceptionResponse"
+        ]:
+            import capo_continuum._operations.continuum.get_supply_chain_policy_exception
+
+            output, http_response = (
+                capo_continuum._operations.continuum.get_supply_chain_policy_exception.get_supply_chain_policy_exception(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSupplyChainPolicyException")
+        )
+        input_: capo_continuum.types.get_supply_chain_policy_exception_request.GetSupplyChainPolicyExceptionRequest = {
+            "id": id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_vulnerability(
+        self,
+        vulnerability_id: "capo_continuum.types.vulnerability_id.VulnerabilityId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.get_vulnerability_response.GetVulnerabilityResponse":
+        """<p>Returns metadata for one vulnerability ID, such as an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
+
+        Args:
+            vulnerability_id: <p>The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.get_vulnerability_request.GetVulnerabilityRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.get_vulnerability_response.GetVulnerabilityResponse"
+        ]:
+            import capo_continuum._operations.continuum.get_vulnerability
+
+            output, http_response = (
+                capo_continuum._operations.continuum.get_vulnerability.get_vulnerability(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetVulnerability")
+        )
+        input_: capo_continuum.types.get_vulnerability_request.GetVulnerabilityRequest = {
+            "vulnerability_id": vulnerability_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_decision_evidence(
+        self,
+        decision_id: "capo_continuum.types.decision_id.DecisionId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_decision_evidence_response.ListDecisionEvidenceResponse":
+        """<p>Returns the immutable evidence recorded for one decision: which baseline, rules, and policy exceptions applied to the package. Never re-evaluates.</p>
+
+        Args:
+            decision_id: <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+            max_results: <p>The maximum number of evidence items to return, from 1 to 100.</p>
+            next_token: <p>The token returned by a previous call, to get the next page of evidence.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_decision_evidence_request.ListDecisionEvidenceRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_decision_evidence_response.ListDecisionEvidenceResponse"
+        ]:
+            import capo_continuum._operations.continuum.list_decision_evidence
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_decision_evidence.list_decision_evidence(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListDecisionEvidence")
+        )
+        input_: capo_continuum.types.list_decision_evidence_request.ListDecisionEvidenceRequest = {
+            "decision_id": decision_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_decision_evidence(
+        self,
+        decision_id: "capo_continuum.types.decision_id.DecisionId",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.decision_evidence.DecisionEvidence]":
+        _token = next_token
+        while True:
+            _response = self.list_decision_evidence(
+                decision_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("evidence",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_package_decisions(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        completed_after: Optional[datetime.datetime] = None,
+        completed_before: Optional[datetime.datetime] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_package_decisions_response.ListPackageDecisionsResponse":
+        """<p>Lists the package decisions made for the calling account, newest first by completedAt. Decisions are retained for 45 days.</p>
+
+        Args:
+            completed_after: <p>Only return decisions completed at or after this time.</p>
+            completed_before: <p>Only return decisions completed before this time.</p>
+            max_results: <p>The maximum number of decisions to return, from 1 to 100.</p>
+            next_token: <p>The token returned by a previous call, to get the next page of decisions.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_package_decisions_request.ListPackageDecisionsRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_package_decisions_response.ListPackageDecisionsResponse"
+        ]:
+            import capo_continuum._operations.continuum.list_package_decisions
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_package_decisions.list_package_decisions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPackageDecisions")
+        )
+        input_: capo_continuum.types.list_package_decisions_request.ListPackageDecisionsRequest = {}
+        if completed_after is not None:
+            input_["completed_after"] = completed_after
+        if completed_before is not None:
+            input_["completed_before"] = completed_before
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_package_decisions(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        completed_after: Optional[datetime.datetime] = None,
+        completed_before: Optional[datetime.datetime] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> (
+        "Iterator[capo_continuum.types.package_decision_summary.PackageDecisionSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.list_package_decisions(
+                config_overrides=config_overrides,
+                completed_after=completed_after,
+                completed_before=completed_before,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("decisions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_supply_chain_policies(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        policy_type: Optional[
+            "capo_continuum.types.supply_chain_policy_type.SupplyChainPolicyType"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_supply_chain_policies_response.ListSupplyChainPoliciesResponse":
+        """<p>Lists customer-managed and service-managed policies visible to the calling account in the current Region.</p>
+
+        Args:
+            policy_type: <p>Filters the response by policy ownership. When omitted, both customer-managed and service-managed policies are returned.</p>
+            max_results: <p>The maximum number of policies to return, from 1 to 100.</p>
+            next_token: <p>The token returned by a previous call, to get the next page of policies.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_supply_chain_policies_request.ListSupplyChainPoliciesRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_supply_chain_policies_response.ListSupplyChainPoliciesResponse"
+        ]:
+            import capo_continuum._operations.continuum.list_supply_chain_policies
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_supply_chain_policies.list_supply_chain_policies(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListSupplyChainPolicies")
+        )
+        input_: capo_continuum.types.list_supply_chain_policies_request.ListSupplyChainPoliciesRequest = {}
+        if policy_type is not None:
+            input_["policy_type"] = policy_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_supply_chain_policies(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        policy_type: Optional[
+            "capo_continuum.types.supply_chain_policy_type.SupplyChainPolicyType"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_continuum.types.policy_list_entry.PolicyListEntry]":
+        _token = next_token
+        while True:
+            _response = self.list_supply_chain_policies(
+                config_overrides=config_overrides,
+                policy_type=policy_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("policies",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_supply_chain_policy_exceptions(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> "capo_continuum.types.list_supply_chain_policy_exceptions_response.ListSupplyChainPolicyExceptionsResponse":
+        """<p>Lists policy exceptions owned by the calling account in the current Region.</p>
+
+        Args:
+            max_results: <p>The maximum number of policy exceptions to return, from 1 to 100.</p>
+            next_token: <p>The token returned by a previous call, to get the next page of policy exceptions.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_supply_chain_policy_exceptions_request.ListSupplyChainPolicyExceptionsRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_supply_chain_policy_exceptions_response.ListSupplyChainPolicyExceptionsResponse"
+        ]:
+            import capo_continuum._operations.continuum.list_supply_chain_policy_exceptions
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_supply_chain_policy_exceptions.list_supply_chain_policy_exceptions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListSupplyChainPolicyExceptions")
+        )
+        input_: capo_continuum.types.list_supply_chain_policy_exceptions_request.ListSupplyChainPolicyExceptionsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_supply_chain_policy_exceptions(
+        self,
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
+    ) -> (
+        "Iterator[capo_continuum.types.policy_exception_summary.PolicyExceptionSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.list_supply_chain_policy_exceptions(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("exceptions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_tags_for_resource(
+        self,
+        resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.list_tags_for_resource_output.ListTagsForResourceOutput":
+        """<p>Returns the tags on a Continuum resource.</p>
+
+        Args:
+            resource_arn: <p>The ARN of the resource whose tags to return.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.list_tags_for_resource_input.ListTagsForResourceInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.list_tags_for_resource_output.ListTagsForResourceOutput"
+        ]:
+            import capo_continuum._operations.continuum.list_tags_for_resource
+
+            output, http_response = (
+                capo_continuum._operations.continuum.list_tags_for_resource.list_tags_for_resource(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListTagsForResource")
+        )
+        input_: capo_continuum.types.list_tags_for_resource_input.ListTagsForResourceInput = {
+            "resource_arn": resource_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def put_resource_policy(
         self,
         arn: "capo_continuum.types.resource_policy_target_arn.ResourcePolicyTargetArn",
@@ -337,12 +1277,12 @@ class ContinuumClient:
             expected_revision_id: Optional optimistic-concurrency token for the currently observed policy.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -351,10 +1291,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.put_resource_policy_output.PutResourcePolicyOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.put_resource_policy
+            import capo_continuum._operations.continuum.put_resource_policy
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.put_resource_policy.put_resource_policy(
+                capo_continuum._operations.continuum.put_resource_policy.put_resource_policy(
                     req.options, req.input
                 )
             )
@@ -409,18 +1349,18 @@ class ContinuumClient:
         config_overrides: Optional[ContinuumClientConfig] = None,
         name: Optional["capo_continuum.types.integration_name.IntegrationName"] = None,
     ) -> "capo_continuum.types.start_integration_authorization_output.StartIntegrationAuthorizationOutput":
-        """Starts an OAuth authorization for a new integration and returns the values the caller sends to the provider's authorization endpoint. The authorization belongs to the calling AWS account, can be redeemed once by CreateIntegration from that same account, and expires after ten minutes.
+        """Starts an OAuth authorization for a new Continuum integration. Returns a server-stored OAuth `state` nonce and the PKCE code challenge for the matching code verifier HoFES retains. The caller sends the state and code challenge to the provider's authorize endpoint; CreateIntegration redeems the authorization code with the matching state.
 
         Args:
-            provider_type: The provider to authorize. Only GITHUB is supported.
-            name: The name the integration will be created with. When specified, the request fails with ConflictException if an integration with this name already exists in the account, before the caller leaves for the provider. The name is only checked: it is not reserved, stored, or authorized. CreateIntegration requires its own name, checks it again, and may use a different one.
+            provider_type: Provider to authorize.
+            name: Optional name the resulting integration will be created with. When set, the service pre-reserves the name against the forwarded customer account.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -429,10 +1369,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.start_integration_authorization_output.StartIntegrationAuthorizationOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.start_integration_authorization
+            import capo_continuum._operations.continuum.start_integration_authorization
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.start_integration_authorization.start_integration_authorization(
+                capo_continuum._operations.continuum.start_integration_authorization.start_integration_authorization(
                     req.options, req.input
                 )
             )
@@ -467,6 +1407,216 @@ class ContinuumClient:
         response.response.close()
         return response.output
 
+    def tag_resource(
+        self,
+        resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
+        tags: "capo_continuum.types.tag_map.TagMap",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.tag_resource_output.TagResourceOutput":
+        """<p>Adds tags to a Continuum resource, or changes the values of tags that it already has. Tags that the request doesn't name stay as they are.</p>
+
+        Args:
+            resource_arn: <p>The ARN of the resource to tag.</p>
+            tags: <p>The tags to add, as a map of tag keys to tag values.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.tag_resource_input.TagResourceInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.tag_resource_output.TagResourceOutput"
+        ]:
+            import capo_continuum._operations.continuum.tag_resource
+
+            output, http_response = (
+                capo_continuum._operations.continuum.tag_resource.tag_resource(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("TagResource")
+        )
+        input_: capo_continuum.types.tag_resource_input.TagResourceInput = {
+            "resource_arn": resource_arn,
+            "tags": tags,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def untag_resource(
+        self,
+        resource_arn: "capo_continuum.types.taggable_resource_arn.TaggableResourceArn",
+        tag_keys: "capo_continuum.types.tag_key_list.TagKeyList",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.untag_resource_output.UntagResourceOutput":
+        """<p>Removes tags from a Continuum resource. A key that the resource doesn't have is ignored.</p>
+
+        Args:
+            resource_arn: <p>The ARN of the resource to untag.</p>
+            tag_keys: <p>The keys of the tags to remove.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.untag_resource_input.UntagResourceInput]",
+        ) -> OperationResponse[
+            "capo_continuum.types.untag_resource_output.UntagResourceOutput"
+        ]:
+            import capo_continuum._operations.continuum.untag_resource
+
+            output, http_response = (
+                capo_continuum._operations.continuum.untag_resource.untag_resource(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UntagResource")
+        )
+        input_: capo_continuum.types.untag_resource_input.UntagResourceInput = {
+            "resource_arn": resource_arn,
+            "tag_keys": tag_keys,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_supply_chain_policy(
+        self,
+        id: "capo_continuum.types.policy_id.PolicyId",
+        policy: "capo_continuum.types.supply_chain_policy.SupplyChainPolicy",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.update_supply_chain_policy_response.UpdateSupplyChainPolicyResponse":
+        """<p>Updates an existing policy. You can change the description, add rules, and change rules that have no active policy exception. The name can't be changed, existing rules can't be removed, and rules with an active policy exception can't be changed until the exception expires or is deleted. The policy's ID, ARN, and tags don't change.</p>
+
+        Args:
+            id: <p>The ID of the policy to update.</p>
+            policy: <p>The updated policy. The name must match the existing name, and the rules must include every existing rule ID.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.update_supply_chain_policy_request.UpdateSupplyChainPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.update_supply_chain_policy_response.UpdateSupplyChainPolicyResponse"
+        ]:
+            import capo_continuum._operations.continuum.update_supply_chain_policy
+
+            output, http_response = (
+                capo_continuum._operations.continuum.update_supply_chain_policy.update_supply_chain_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSupplyChainPolicy")
+        )
+        input_: capo_continuum.types.update_supply_chain_policy_request.UpdateSupplyChainPolicyRequest = {
+            "id": id,
+            "policy": policy,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_supply_chain_policy_exception(
+        self,
+        id: "capo_continuum.types.policy_exception_id.PolicyExceptionId",
+        exception: "capo_continuum.types.supply_chain_policy_exception.SupplyChainPolicyException",
+        *,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.update_supply_chain_policy_exception_response.UpdateSupplyChainPolicyExceptionResponse":
+        """<p>Replaces the mutable fields of an active policy exception: the rules it suppresses, the package it applies to, the justification, and the expiry time. The name and the referenced policy can't be changed, and an expired exception can't be updated. The exception's ID, ARN, and tags don't change.</p>
+
+        Args:
+            id: <p>The ID of the policy exception to update.</p>
+            exception: <p>The updated policy exception. The name and policyArn must match the existing exception.</p>
+
+        Raises:
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
+            capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_continuum.types.update_supply_chain_policy_exception_request.UpdateSupplyChainPolicyExceptionRequest]",
+        ) -> OperationResponse[
+            "capo_continuum.types.update_supply_chain_policy_exception_response.UpdateSupplyChainPolicyExceptionResponse"
+        ]:
+            import capo_continuum._operations.continuum.update_supply_chain_policy_exception
+
+            output, http_response = (
+                capo_continuum._operations.continuum.update_supply_chain_policy_exception.update_supply_chain_policy_exception(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSupplyChainPolicyException")
+        )
+        input_: capo_continuum.types.update_supply_chain_policy_exception_request.UpdateSupplyChainPolicyExceptionRequest = {
+            "id": id,
+            "exception": exception,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_collector(
         self,
         *,
@@ -487,12 +1637,12 @@ class ContinuumClient:
             client_token: Caller-provided token that makes retried create requests return the original Collector rather than creating a duplicate.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: The request would exceed a service quota. Review your quota and request an increase if needed.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -501,10 +1651,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.create_collector_output.CreateCollectorOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.create_collector
+            import capo_continuum._operations.continuum.create_collector
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.create_collector.create_collector(
+                capo_continuum._operations.continuum.create_collector.create_collector(
                     req.options, req.input
                 )
             )
@@ -550,11 +1700,11 @@ class ContinuumClient:
             collector_id: The unique identifier of the Collector to retrieve.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -563,10 +1713,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_collector_output.GetCollectorOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_collector
+            import capo_continuum._operations.continuum.get_collector
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_collector.get_collector(
+                capo_continuum._operations.continuum.get_collector.get_collector(
                     req.options, req.input
                 )
             )
@@ -605,12 +1755,12 @@ class ContinuumClient:
             kubernetes_cluster_role: Atomic update to the IAM role configuration used to collect Kubernetes cluster metadata. The set variant requires a complete configuration; the authenticated caller must be allowed to pass its exact roleArn to Continuum. The remove variant clears both the role and external ID.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -619,10 +1769,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.update_collector_output.UpdateCollectorOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.update_collector
+            import capo_continuum._operations.continuum.update_collector
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.update_collector.update_collector(
+                capo_continuum._operations.continuum.update_collector.update_collector(
                     req.options, req.input
                 )
             )
@@ -667,22 +1817,22 @@ class ContinuumClient:
             collector_id: The unique identifier of the Collector to delete.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
         def _handler(
             req: "OperationRequest[capo_continuum.types.delete_collector_input.DeleteCollectorInput]",
         ) -> OperationResponse[None]:
-            import capo_continuum._operations.continuum_control_plane.delete_collector
+            import capo_continuum._operations.continuum.delete_collector
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.delete_collector.delete_collector(
+                capo_continuum._operations.continuum.delete_collector.delete_collector(
                     req.options, req.input
                 )
             )
@@ -709,10 +1859,10 @@ class ContinuumClient:
         """Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -721,10 +1871,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_collectors_output.ListCollectorsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_collectors
+            import capo_continuum._operations.continuum.list_collectors
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_collectors.list_collectors(
+                capo_continuum._operations.continuum.list_collectors.list_collectors(
                     req.options, req.input
                 )
             )
@@ -761,10 +1911,10 @@ class ContinuumClient:
             environment_arn: The full ARN of the Environment requesting the Collector's data. The Environment must be in the caller's account. Continuum supplies this value as the continuum:EnvironmentArn condition key.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -773,10 +1923,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_collector_data_access_authorization_output.GetCollectorDataAccessAuthorizationOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_collector_data_access_authorization
+            import capo_continuum._operations.continuum.get_collector_data_access_authorization
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_collector_data_access_authorization.get_collector_data_access_authorization(
+                capo_continuum._operations.continuum.get_collector_data_access_authorization.get_collector_data_access_authorization(
                     req.options, req.input
                 )
             )
@@ -816,11 +1966,11 @@ class ContinuumClient:
             next_token: Pagination token returned by a prior request.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -829,10 +1979,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_associated_environments_output.ListAssociatedEnvironmentsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_associated_environments
+            import capo_continuum._operations.continuum.list_associated_environments
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_associated_environments.list_associated_environments(
+                capo_continuum._operations.continuum.list_associated_environments.list_associated_environments(
                     req.options, req.input
                 )
             )
@@ -896,13 +2046,13 @@ class ContinuumClient:
             configuration: Type-specific configuration. Omission creates a code environment with the default operating policy and no sources.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: The request would exceed a service quota. Review your quota and request an increase if needed.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -911,10 +2061,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.create_environment_output.CreateEnvironmentOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.create_environment
+            import capo_continuum._operations.continuum.create_environment
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.create_environment.create_environment(
+                capo_continuum._operations.continuum.create_environment.create_environment(
                     req.options, req.input
                 )
             )
@@ -949,11 +2099,11 @@ class ContinuumClient:
             environment_id: The unique identifier of the environment to retrieve.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -962,10 +2112,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_environment_output.GetEnvironmentOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_environment
+            import capo_continuum._operations.continuum.get_environment
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_environment.get_environment(
+                capo_continuum._operations.continuum.get_environment.get_environment(
                     req.options, req.input
                 )
             )
@@ -996,7 +2146,7 @@ class ContinuumClient:
             "capo_continuum.types.update_environment_configuration.UpdateEnvironmentConfiguration"
         ] = None,
     ) -> "capo_continuum.types.update_environment_output.UpdateEnvironmentOutput":
-        """Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.
+        """Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
 
         Args:
             environment_id: The unique identifier of the environment to update.
@@ -1004,12 +2154,12 @@ class ContinuumClient:
             configuration: Type-specific configuration changes. Omission preserves the configuration.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1018,10 +2168,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.update_environment_output.UpdateEnvironmentOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.update_environment
+            import capo_continuum._operations.continuum.update_environment
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.update_environment.update_environment(
+                capo_continuum._operations.continuum.update_environment.update_environment(
                     req.options, req.input
                 )
             )
@@ -1058,22 +2208,22 @@ class ContinuumClient:
             environment_id: The unique identifier of the environment to delete.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
         def _handler(
             req: "OperationRequest[capo_continuum.types.delete_environment_input.DeleteEnvironmentInput]",
         ) -> OperationResponse[None]:
-            import capo_continuum._operations.continuum_control_plane.delete_environment
+            import capo_continuum._operations.continuum.delete_environment
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.delete_environment.delete_environment(
+                capo_continuum._operations.continuum.delete_environment.delete_environment(
                     req.options, req.input
                 )
             )
@@ -1108,10 +2258,10 @@ class ContinuumClient:
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1120,10 +2270,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_environments_output.ListEnvironmentsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_environments
+            import capo_continuum._operations.continuum.list_environments
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_environments.list_environments(
+                capo_continuum._operations.continuum.list_environments.list_environments(
                     req.options, req.input
                 )
             )
@@ -1170,7 +2320,7 @@ class ContinuumClient:
     def associate_collector(
         self,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
-        collector_arn: "capo_continuum.types.collector_arn.CollectorArn",
+        collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
         collector_data_access_role_arn: "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn",
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
@@ -1187,12 +2337,12 @@ class ContinuumClient:
             collector_data_access_role_arn: IAM role in the Environment account that Continuum assumes before authorizing access to associated Collector inventory. Every association, including a same-account association, requires this role. The supplied ARN replaces the Environment's previously stored role. The customer is responsible for granting the role access to every Collector that should contribute data.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1201,10 +2351,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.associate_collector_output.AssociateCollectorOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.associate_collector
+            import capo_continuum._operations.continuum.associate_collector
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.associate_collector.associate_collector(
+                capo_continuum._operations.continuum.associate_collector.associate_collector(
                     req.options, req.input
                 )
             )
@@ -1233,7 +2383,7 @@ class ContinuumClient:
     def disassociate_collector(
         self,
         environment_id: "capo_continuum.types.environment_id.EnvironmentId",
-        collector_arn: "capo_continuum.types.collector_arn.CollectorArn",
+        collector_arn: "capo_continuum.types.association_collector_arn.AssociationCollectorArn",
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
@@ -1244,21 +2394,21 @@ class ContinuumClient:
             collector_arn: The ARN of the Collector to disassociate from this Environment.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
         def _handler(
             req: "OperationRequest[capo_continuum.types.disassociate_collector_input.DisassociateCollectorInput]",
         ) -> OperationResponse[None]:
-            import capo_continuum._operations.continuum_control_plane.disassociate_collector
+            import capo_continuum._operations.continuum.disassociate_collector
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.disassociate_collector.disassociate_collector(
+                capo_continuum._operations.continuum.disassociate_collector.disassociate_collector(
                     req.options, req.input
                 )
             )
@@ -1296,11 +2446,11 @@ class ContinuumClient:
             next_token: Pagination token returned by a prior request.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1309,10 +2459,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_associated_collectors_output.ListAssociatedCollectorsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_associated_collectors
+            import capo_continuum._operations.continuum.list_associated_collectors
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_associated_collectors.list_associated_collectors(
+                capo_continuum._operations.continuum.list_associated_collectors.list_associated_collectors(
                     req.options, req.input
                 )
             )
@@ -1378,12 +2528,12 @@ class ContinuumClient:
             client_token: Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1392,10 +2542,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.create_code_finding_output.CreateCodeFindingOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.create_code_finding
+            import capo_continuum._operations.continuum.create_code_finding
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.create_code_finding.create_code_finding(
+                capo_continuum._operations.continuum.create_code_finding.create_code_finding(
                     req.options, req.input
                 )
             )
@@ -1434,11 +2584,11 @@ class ContinuumClient:
             finding_id: The unique identifier of the finding to retrieve.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1447,10 +2597,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_code_finding_output.GetCodeFindingOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_code_finding
+            import capo_continuum._operations.continuum.get_code_finding
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_code_finding.get_code_finding(
+                capo_continuum._operations.continuum.get_code_finding.get_code_finding(
                     req.options, req.input
                 )
             )
@@ -1488,11 +2638,11 @@ class ContinuumClient:
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1501,10 +2651,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_code_findings_output.ListCodeFindingsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_code_findings
+            import capo_continuum._operations.continuum.list_code_findings
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_code_findings.list_code_findings(
+                capo_continuum._operations.continuum.list_code_findings.list_code_findings(
                     req.options, req.input
                 )
             )
@@ -1566,11 +2716,11 @@ class ContinuumClient:
             issue_id: The unique identifier of the issue to retrieve.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1579,10 +2729,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_code_issue_output.GetCodeIssueOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_code_issue
+            import capo_continuum._operations.continuum.get_code_issue
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_code_issue.get_code_issue(
+                capo_continuum._operations.continuum.get_code_issue.get_code_issue(
                     req.options, req.input
                 )
             )
@@ -1620,11 +2770,11 @@ class ContinuumClient:
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1633,10 +2783,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_code_issues_output.ListCodeIssuesOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_code_issues
+            import capo_continuum._operations.continuum.list_code_issues
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_code_issues.list_code_issues(
+                capo_continuum._operations.continuum.list_code_issues.list_code_issues(
                     req.options, req.input
                 )
             )
@@ -1702,11 +2852,11 @@ class ContinuumClient:
             artifact_id: The unique identifier of the artifact to retrieve.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1715,10 +2865,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_code_issue_artifact_output.GetCodeIssueArtifactOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_code_issue_artifact
+            import capo_continuum._operations.continuum.get_code_issue_artifact
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_code_issue_artifact.get_code_issue_artifact(
+                capo_continuum._operations.continuum.get_code_issue_artifact.get_code_issue_artifact(
                     req.options, req.input
                 )
             )
@@ -1763,11 +2913,11 @@ class ContinuumClient:
             next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1776,10 +2926,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_code_issue_artifacts_output.ListCodeIssueArtifactsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_code_issue_artifacts
+            import capo_continuum._operations.continuum.list_code_issue_artifacts
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_code_issue_artifacts.list_code_issue_artifacts(
+                capo_continuum._operations.continuum.list_code_issue_artifacts.list_code_issue_artifacts(
                     req.options, req.input
                 )
             )
@@ -1852,13 +3002,13 @@ class ContinuumClient:
             client_token: An optional token identifying one scan request for this environment. SDKs generate a token when omitted. If a request reaches the service without a token, the service generates one for that request, so each request without a token starts a new scan. To retry a request after a lost response, supply the same token on the same environment; once a request with that token has succeeded, a retry returns the original scan. Concurrent requests with the same token, or a retry after a request that failed partway through, can leave an additional scan, which may end FAILED as superseded. A token is bound to its scan for as long as the service retains the scan's build record, with no shorter expiry. Deleting the environment makes the binding inaccessible: a later request with the token returns ResourceNotFoundException.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: The request would exceed a service quota. Review your quota and request an increase if needed.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1867,10 +3017,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.create_code_scan_output.CreateCodeScanOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.create_code_scan
+            import capo_continuum._operations.continuum.create_code_scan
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.create_code_scan.create_code_scan(
+                capo_continuum._operations.continuum.create_code_scan.create_code_scan(
                     req.options, req.input
                 )
             )
@@ -1908,11 +3058,11 @@ class ContinuumClient:
             scan_run_id: Scan to retrieve.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1921,10 +3071,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_code_scan_output.GetCodeScanOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_code_scan
+            import capo_continuum._operations.continuum.get_code_scan
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_code_scan.get_code_scan(
+                capo_continuum._operations.continuum.get_code_scan.get_code_scan(
                     req.options, req.input
                 )
             )
@@ -1962,11 +3112,11 @@ class ContinuumClient:
             next_token: Pagination token returned by a prior request.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1975,10 +3125,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_code_scans_output.ListCodeScansOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_code_scans
+            import capo_continuum._operations.continuum.list_code_scans
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_code_scans.list_code_scans(
+                capo_continuum._operations.continuum.list_code_scans.list_code_scans(
                     req.options, req.input
                 )
             )
@@ -2035,21 +3185,25 @@ class ContinuumClient:
         client_token: Optional[
             "capo_continuum.types.integration_client_token.IntegrationClientToken"
         ] = None,
+        kms_key_id: Optional["capo_continuum.types.kms_key_id.KmsKeyId"] = None,
+        tags: Optional["capo_continuum.types.tag_map.TagMap"] = None,
     ) -> "capo_continuum.types.create_integration_output.CreateIntegrationOutput":
-        """Creates a new integration with an external source provider. Repeating an identical request with the same clientToken returns the original integrationId, integrationArn, and createdAt. Token records are retained for eight hours after success or terminal failure, including after the integration is deleted; replaying a deleted integration's token does not recreate it. An identical request with a retained terminal failure returns the recorded error. Reusing a token with different parameters returns ValidationException. A fresh token starts a new create attempt; if the name is already owned by another integration, ConflictException includes that integration's identifier. An attempt still in progress may return ThrottlingException with retryAfterSeconds set to 1; retry with the same token and identical parameters. GitHub authorization codes are single use. Retry an unresolved attempt with its original token and unchanged parameters first. If the service reports a terminal failure, an expired attempt, or a successful token exchange whose integration could not be saved, restart GitHub authorization with a fresh token and authorization code. The service does not checkpoint provider results for recovery by another request.
+        """Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards the API Gateway event (customer identity + FAS) to HoFES, which executes this operation.
 
         Args:
-            client_token: An optional token identifying one create attempt within the caller's account, Region, and operation. SDKs generate a token when omitted. If a request reaches the service without a token, the service generates one for that request. Each request without a token starts a new attempt. To replay an attempt, supply the same token and identical input. Authorized users and roles in the same account can retry an attempt this way. Token records are retained for eight hours after success or terminal failure, including after deletion of a successfully created integration. Different input with the same token returns ValidationException.
-            name: The name for the integration.
-            provider_configuration: The provider-specific configuration required to create the integration. Only one member may be specified.
+            client_token: Optional idempotency token identifying one create attempt within the caller's account, Region, and operation. The service treats requests with the same token and identical input as replays of the first attempt.
+            name: Caller-provided name for the new integration. Unique per account.
+            provider_configuration: Provider-specific configuration. Exactly one union member is set.
+            kms_key_id: Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets to it.
+            tags: Tags to add to the integration when it's created.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: The request would exceed a service quota. Review your quota and request an increase if needed.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -2058,10 +3212,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.create_integration_output.CreateIntegrationOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.create_integration
+            import capo_continuum._operations.continuum.create_integration
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.create_integration.create_integration(
+                capo_continuum._operations.continuum.create_integration.create_integration(
                     req.options, req.input
                 )
             )
@@ -2087,6 +3241,10 @@ class ContinuumClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if kms_key_id is not None:
+            input_["kms_key_id"] = kms_key_id
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2102,17 +3260,17 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.get_integration_output.GetIntegrationOutput":
-        """Retrieves information about an integration.
+        """Reads a Continuum integration owned by the forwarded customer account.
 
         Args:
-            integration_id: The unique identifier of the integration to retrieve.
+            integration_id: <p>The unique identifier of the integration to retrieve.</p>
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -2121,10 +3279,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.get_integration_output.GetIntegrationOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.get_integration
+            import capo_continuum._operations.continuum.get_integration
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.get_integration.get_integration(
+                capo_continuum._operations.continuum.get_integration.get_integration(
                     req.options, req.input
                 )
             )
@@ -2152,19 +3310,19 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> "capo_continuum.types.update_integration_output.UpdateIntegrationOutput":
-        """Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed. The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.
+        """Updates a Continuum integration. Only S3 integrations can be updated today; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.
 
         Args:
-            integration_id: The unique identifier of the S3 integration to update.
-            provider_configuration: The provider-specific changes to apply. The member must match the integration's provider type, and only S3 integrations can be updated.
+            integration_id: <p>The unique identifier of the S3 integration to update.</p>
+            provider_configuration: Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -2173,10 +3331,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.update_integration_output.UpdateIntegrationOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.update_integration
+            import capo_continuum._operations.continuum.update_integration
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.update_integration.update_integration(
+                capo_continuum._operations.continuum.update_integration.update_integration(
                     req.options, req.input
                 )
             )
@@ -2214,28 +3372,28 @@ class ContinuumClient:
         *,
         config_overrides: Optional[ContinuumClientConfig] = None,
     ) -> None:
-        """Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.
+        """Deletes a Continuum integration owned by the forwarded customer account.
 
         Args:
-            integration_id: The unique identifier of the integration to delete.
+            integration_id: <p>The unique identifier of the integration to delete.</p>
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.conflict_exception.ConflictException: The request could not be completed due to a conflict with the current state of the resource.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+            capo_continuum.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
         def _handler(
             req: "OperationRequest[capo_continuum.types.delete_integration_input.DeleteIntegrationInput]",
         ) -> OperationResponse[None]:
-            import capo_continuum._operations.continuum_control_plane.delete_integration
+            import capo_continuum._operations.continuum.delete_integration
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.delete_integration.delete_integration(
+                capo_continuum._operations.continuum.delete_integration.delete_integration(
                     req.options, req.input
                 )
             )
@@ -2263,17 +3421,17 @@ class ContinuumClient:
         max_results: Optional["capo_continuum.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_continuum.types.next_token.NextToken"] = None,
     ) -> "capo_continuum.types.list_integrations_output.ListIntegrationsOutput":
-        """Lists the integrations in your account in descending integrationId order.
+        """Lists Continuum integrations owned by the forwarded customer account.
 
         Args:
-            max_results: The maximum number of results to return in a single call.
-            next_token: A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+            max_results: Maximum number of integrations to return per page.
+            next_token: Pagination token returned by a previous call. Omit for the first request.
 
         Raises:
-            capo_continuum.errors.access_denied_exception.AccessDeniedException: The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
-            capo_continuum.errors.internal_server_exception.InternalServerException: The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
-            capo_continuum.errors.throttling_exception.ThrottlingException: The request was denied due to request throttling.
-            capo_continuum.errors.validation_exception.ValidationException
+            capo_continuum.errors.access_denied_exception.AccessDeniedException: <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+            capo_continuum.errors.internal_server_exception.InternalServerException: <p>An unexpected error occurred on the server. Try the request again.</p>
+            capo_continuum.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_continuum.errors.validation_exception.ValidationException: <p>The request isn't valid. Check the request parameters and try again.</p>
             capo_continuum.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -2282,10 +3440,10 @@ class ContinuumClient:
         ) -> OperationResponse[
             "capo_continuum.types.list_integrations_output.ListIntegrationsOutput"
         ]:
-            import capo_continuum._operations.continuum_control_plane.list_integrations
+            import capo_continuum._operations.continuum.list_integrations
 
             output, http_response = (
-                capo_continuum._operations.continuum_control_plane.list_integrations.list_integrations(
+                capo_continuum._operations.continuum.list_integrations.list_integrations(
                     req.options, req.input
                 )
             )

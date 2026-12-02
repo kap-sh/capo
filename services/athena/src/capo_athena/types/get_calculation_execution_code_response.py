@@ -13,15 +13,15 @@ class GetCalculationExecutionCodeResponse(TypedDict, closed=True):
     """<p>The unencrypted code that was executed for the calculation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCalculationExecutionCodeResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetCalculationExecutionCodeResponse) -> dict:
     out: dict = {}
     if "code_block" in value:
         out["CodeBlock"] = value["code_block"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetCalculationExecutionCodeResponse:
+def deserialize_json(data: dict) -> GetCalculationExecutionCodeResponse:
     out: GetCalculationExecutionCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeBlock") is not None:
         out["code_block"] = data["CodeBlock"]

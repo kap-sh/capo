@@ -8,11 +8,11 @@ from capo_continuum.errors import ServiceError
 
 class ServiceQuotaExceededException_(TypedDict, closed=True):
     message: "str"
-    """Description of the quota that was exceeded."""
+    """<p>Error description.</p>"""
     quota_code: NotRequired["str"]
-    """The quota code for the exceeded limit."""
+    """<p>Code identifying the quota that would be exceeded.</p>"""
     service_code: NotRequired["str"]
-    """The service code for the exceeded limit."""
+    """<p>Code identifying the service that owns the quota.</p>"""
 
 
 # --- restJson1 ser/de ---

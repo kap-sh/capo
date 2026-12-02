@@ -1,0 +1,8 @@
+---
+title: IdentityProviderArn
+---
+
+::: capo_bedrock_agent.types.identity_provider_arn.IdentityProviderArn
+    options:
+      show_source: true
+      merge_init_into_class: false

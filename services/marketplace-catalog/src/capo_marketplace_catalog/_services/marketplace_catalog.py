@@ -47,6 +47,7 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.change_set_summary_list_item
     import capo_marketplace_catalog.types.client_request_token
     import capo_marketplace_catalog.types.control_assessment
+    import capo_marketplace_catalog.types.control_input_list
     import capo_marketplace_catalog.types.delete_resource_policy_request
     import capo_marketplace_catalog.types.delete_resource_policy_response
     import capo_marketplace_catalog.types.describe_assessment_max_result_integer
@@ -87,10 +88,13 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.resource_id
     import capo_marketplace_catalog.types.resource_policy_json
     import capo_marketplace_catalog.types.sort
+    import capo_marketplace_catalog.types.start_assessment_request
+    import capo_marketplace_catalog.types.start_assessment_response
     import capo_marketplace_catalog.types.start_change_set_request
     import capo_marketplace_catalog.types.start_change_set_response
     import capo_marketplace_catalog.types.tag_key_list
     import capo_marketplace_catalog.types.tag_list
+    import capo_marketplace_catalog.types.tag_map
     import capo_marketplace_catalog.types.tag_resource_request
     import capo_marketplace_catalog.types.tag_resource_response
     import capo_marketplace_catalog.types.untag_resource_request
@@ -640,7 +644,7 @@ class MarketplaceCatalogClient:
 
         Args:
             catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
-            framework_id: <p>The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, <code>AMISecurity</code>.</p>
+            framework_id: <p>The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, <code>AMISecurity</code>. Required when you use <code>EntityIds</code> in <code>AssessmentTargetFilter</code>.</p>
             assessment_target_filter: <p>Filters the list of assessments to those performed against a specific entity or change set.</p>
             framework_filters: <p>Framework-specific filters. Set exactly one member to filter results to assessments performed against that framework.</p>
             max_results: <p>Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20. Valid values range from 1 to 100.</p>
@@ -1068,6 +1072,80 @@ class MarketplaceCatalogClient:
             "resource_arn": resource_arn,
             "policy": policy,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_assessment(
+        self,
+        catalog: "capo_marketplace_catalog.types.catalog.Catalog",
+        framework_id: "capo_marketplace_catalog.types.framework_id.FrameworkId",
+        entity_id: "capo_marketplace_catalog.types.resource_id.ResourceId",
+        *,
+        config_overrides: Optional[MarketplaceCatalogClientConfig] = None,
+        client_token: Optional[
+            "capo_marketplace_catalog.types.client_request_token.ClientRequestToken"
+        ] = None,
+        controls: Optional[
+            "capo_marketplace_catalog.types.control_input_list.ControlInputList"
+        ] = None,
+        tags: Optional["capo_marketplace_catalog.types.tag_map.TagMap"] = None,
+    ) -> "capo_marketplace_catalog.types.start_assessment_response.StartAssessmentResponse":
+        """<p>Starts an assessment of a product entity against a framework. An <i>assessment</i> is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs.</p> <p>The assessment runs asynchronously. This action returns the ID of the assessment immediately. To get its status and the results of each control, use the <code>DescribeAssessment</code> action. To find assessments that you started earlier, use the <code>ListAssessments</code> action.</p>
+
+        Args:
+            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            client_token: <p>A unique token to identify the request to ensure idempotency.</p>
+            framework_id: <p>The unique identifier of the framework that defines the controls to run.</p>
+            entity_id: <p>The unique ID of the product entity to assess.</p>
+            controls: <p>The controls to provide input for. Every control in the framework is included in the assessment, and a control that you don't specify gets no input. You can specify 1–100 controls.</p>
+            tags: <p>A map of tags to apply to the assessment when you create it. Each tag is a key-value pair. You can specify 1–200 tags.</p>
+
+        Raises:
+            capo_marketplace_catalog.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p> <p>HTTP status code: 403</p>
+            capo_marketplace_catalog.errors.internal_service_exception.InternalServiceException: <p>There was an internal service exception.</p> <p>HTTP status code: 500</p>
+            capo_marketplace_catalog.errors.resource_in_use_exception.ResourceInUseException: <p>The resource is currently in use.</p>
+            capo_marketplace_catalog.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource wasn't found.</p> <p>HTTP status code: 404</p>
+            capo_marketplace_catalog.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The maximum number of open requests per account has been exceeded.</p>
+            capo_marketplace_catalog.errors.throttling_exception.ThrottlingException: <p>Too many requests.</p> <p>HTTP status code: 429</p>
+            capo_marketplace_catalog.errors.validation_exception.ValidationException: <p>An error occurred during validation.</p> <p>HTTP status code: 422</p>
+            capo_marketplace_catalog.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_marketplace_catalog.types.start_assessment_request.StartAssessmentRequest]",
+        ) -> OperationResponse[
+            "capo_marketplace_catalog.types.start_assessment_response.StartAssessmentResponse"
+        ]:
+            import capo_marketplace_catalog._operations.awsmp_seymour.start_assessment
+
+            output, http_response = (
+                capo_marketplace_catalog._operations.awsmp_seymour.start_assessment.start_assessment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartAssessment")
+        )
+        input_: capo_marketplace_catalog.types.start_assessment_request.StartAssessmentRequest = {
+            "catalog": catalog,
+            "framework_id": framework_id,
+            "entity_id": entity_id,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if controls is not None:
+            input_["controls"] = controls
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

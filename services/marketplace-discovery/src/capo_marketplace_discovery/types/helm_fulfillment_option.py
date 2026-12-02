@@ -28,7 +28,7 @@ class HelmFulfillmentOption(TypedDict, closed=True):
     ]
     """<p>The operating systems supported by this Helm chart.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     aws_supported_services: NotRequired[
         "capo_marketplace_discovery.types.aws_supported_service_list.AwsSupportedServiceList"
     ]

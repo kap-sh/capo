@@ -16,6 +16,7 @@ import capo_efs.errors.bad_request
 import capo_efs.errors.dependency_timeout
 import capo_efs.errors.internal_server_error
 import capo_efs.errors.mount_target_not_found
+import capo_efs.errors.throttling_exception
 import capo_efs.types.delete_mount_target_request
 from capo_efs._protocol.errors import parse_error_metadata_json
 from capo_efs._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -45,6 +46,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "MountTargetNotFound":
             raise capo_efs.errors.mount_target_not_found.MountTargetNotFound.from_json(
+                data, message, response=response
+            )
+        case "ThrottlingException":
+            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
                 data, message, response=response
             )
         case _:

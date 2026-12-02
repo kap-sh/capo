@@ -8,6 +8,7 @@ ValidationExceptionReason: TypeAlias = Literal[
     "IdempotentParameterMismatchException",
     "EventInOtherSession",
     "ResourceConflict",
+    "UnsupportedInRegion",
 ]
 
 

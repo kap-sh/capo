@@ -12,6 +12,7 @@ TranscriptionLanguage: TypeAlias = Literal[
     "deu",
     "spa",
     "por",
+    "ara",
 ]
 
 

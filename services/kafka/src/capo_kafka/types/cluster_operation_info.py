@@ -8,12 +8,17 @@ if TYPE_CHECKING:
     import capo_kafka.types.__list_of_cluster_operation_step
     import capo_kafka.types.__string
     import capo_kafka.types.__timestamp_iso8601
+    import capo_kafka.types.broker_type_upgrade_info
     import capo_kafka.types.error_info
     import capo_kafka.types.mutable_cluster_info
     import capo_kafka.types.vpc_connection_info
 
 
 class ClusterOperationInfo(TypedDict, closed=True):
+    broker_type_upgrade_info: NotRequired[
+        "capo_kafka.types.broker_type_upgrade_info.BrokerTypeUpgradeInfo"
+    ]
+    """<p>Topic reassignment details of the UpdateBrokerType operation that started an upgrade from Standard brokers to Express brokers.</p>"""
     client_request_id: NotRequired["capo_kafka.types.__string.__string"]
     """<p>The ID of the API request that triggered this operation.</p>"""
     cluster_arn: NotRequired["capo_kafka.types.__string.__string"]
@@ -53,6 +58,14 @@ class ClusterOperationInfo(TypedDict, closed=True):
 # --- restJson1 ser/de ---
 def serialize_json(value: ClusterOperationInfo) -> dict:
     out: dict = {}
+    if "broker_type_upgrade_info" in value:
+        import capo_kafka.types.broker_type_upgrade_info
+
+        out["brokerTypeUpgradeInfo"] = (
+            capo_kafka.types.broker_type_upgrade_info.serialize_json(
+                value["broker_type_upgrade_info"]
+            )
+        )
     if "client_request_id" in value:
         out["clientRequestId"] = value["client_request_id"]
     if "cluster_arn" in value:
@@ -112,6 +125,14 @@ def serialize_json(value: ClusterOperationInfo) -> dict:
 
 def deserialize_json(data: dict) -> ClusterOperationInfo:
     out: ClusterOperationInfo = {}  # type: ignore[typeddict-item]
+    if data.get("brokerTypeUpgradeInfo") is not None:
+        import capo_kafka.types.broker_type_upgrade_info
+
+        out["broker_type_upgrade_info"] = (
+            capo_kafka.types.broker_type_upgrade_info.deserialize_json(
+                data["brokerTypeUpgradeInfo"]
+            )
+        )
     if data.get("clientRequestId") is not None:
         out["client_request_id"] = data["clientRequestId"]
     if data.get("clusterArn") is not None:

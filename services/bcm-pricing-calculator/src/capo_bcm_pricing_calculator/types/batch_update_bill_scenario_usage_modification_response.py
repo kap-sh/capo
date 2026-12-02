@@ -17,7 +17,7 @@ class BatchUpdateBillScenarioUsageModificationResponse(TypedDict, closed=True):
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_errors.BatchUpdateBillScenarioUsageModificationErrors"
     ]
-    """<p> Returns the list of error reasons and usage line item IDs that could not be updated for the Bill Scenario. </p>"""
+    """<p> Returns the list of error reasons and usage line item IDs that couldn't be updated for the Bill Scenario. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

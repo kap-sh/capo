@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 QuotaCode: TypeAlias = Literal[
     "input-stream-inbound-event-timeout",
     "input-stream-timeout",
+    "custom-voice-max-count",
 ]
 
 

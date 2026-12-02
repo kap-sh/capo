@@ -187,6 +187,8 @@ def build_request(
         capo_route_53.types.resettable_element_name_list.serialize_xml(
             input_["reset_elements"], root, "ResetElements"
         )
+    if "health_check_source_id" in input_:
+        SubElement(root, "HealthCheckSourceId").text = input_["health_check_source_id"]
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 class DeleteKeyRequest(TypedDict, closed=True):
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
     key: "capo_cloudfront_keyvaluestore.types.key.Key"
     """<p>The key to delete.</p>"""
     if_match: "capo_cloudfront_keyvaluestore.types.etag.Etag"
-    """<p>The current version (ETag) of the Key Value Store that you are deleting keys from, which you can get using DescribeKeyValueStore.</p>"""
+    """<p>The current version (<code>ETag</code>) of the key value store that you are deleting keys from, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>"""
 
 
 # --- restJson1 ser/de ---

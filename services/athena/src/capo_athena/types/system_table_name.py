@@ -5,10 +5,10 @@ from typing import Literal, TypeAlias, cast
 SystemTableName: TypeAlias = Literal["ALL",]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemTableName) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: SystemTableName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SystemTableName:
+def deserialize_json(data: str) -> SystemTableName:
     return cast(SystemTableName, data)

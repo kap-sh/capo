@@ -19,6 +19,7 @@ import capo_fsx.errors.missing_volume_configuration
 import capo_fsx.errors.service_limit_exceeded
 import capo_fsx.errors.storage_virtual_machine_not_found
 import capo_fsx.errors.unsupported_operation
+import capo_fsx.errors.volume_not_found
 import capo_fsx.types.create_ontap_volume_configuration
 import capo_fsx.types.create_open_zfs_volume_configuration
 import capo_fsx.types.create_volume_request
@@ -70,6 +71,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "UnsupportedOperation":
             raise capo_fsx.errors.unsupported_operation.UnsupportedOperation.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "VolumeNotFound":
+            raise capo_fsx.errors.volume_not_found.VolumeNotFound.from_aws_json_1_1(
                 data, message, response=response
             )
         case _:

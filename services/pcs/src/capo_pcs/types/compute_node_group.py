@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_pcs.types.compute_node_group_status
     import capo_pcs.types.custom_launch_template
     import capo_pcs.types.error_info_list
+    import capo_pcs.types.instance_health_checks
     import capo_pcs.types.instance_list
     import capo_pcs.types.instance_profile_arn
     import capo_pcs.types.key_pair_name
@@ -73,6 +74,10 @@ class ComputeNodeGroup(TypedDict, closed=True):
         "capo_pcs.types.node_lifecycle_actions.NodeLifecycleActions"
     ]
     """<p>The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.</p>"""
+    instance_health_checks: NotRequired[
+        "capo_pcs.types.instance_health_checks.InstanceHealthChecks"
+    ]
+    """<p>The instance health check settings of the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose.</p>"""
     error_info: NotRequired["capo_pcs.types.error_info_list.ErrorInfoList"]
     """<p>The list of errors that occurred during compute node group provisioning.</p>"""
 
@@ -166,6 +171,14 @@ def serialize_aws_json_1_0(value: ComputeNodeGroup) -> dict:
         out["nodeLifecycleActions"] = (
             capo_pcs.types.node_lifecycle_actions.serialize_aws_json_1_0(
                 value["node_lifecycle_actions"]
+            )
+        )
+    if "instance_health_checks" in value:
+        import capo_pcs.types.instance_health_checks
+
+        out["instanceHealthChecks"] = (
+            capo_pcs.types.instance_health_checks.serialize_aws_json_1_0(
+                value["instance_health_checks"]
             )
         )
     if "error_info" in value:
@@ -319,6 +332,14 @@ def deserialize_aws_json_1_0(data: dict) -> ComputeNodeGroup:
         out["node_lifecycle_actions"] = (
             capo_pcs.types.node_lifecycle_actions.deserialize_aws_json_1_0(
                 data["nodeLifecycleActions"]
+            )
+        )
+    if data.get("instanceHealthChecks") is not None:
+        import capo_pcs.types.instance_health_checks
+
+        out["instance_health_checks"] = (
+            capo_pcs.types.instance_health_checks.deserialize_aws_json_1_0(
+                data["instanceHealthChecks"]
             )
         )
     if data.get("errorInfo") is not None:

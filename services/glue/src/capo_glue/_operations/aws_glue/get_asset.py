@@ -20,7 +20,7 @@ import capo_glue.types.asset_form_map
 import capo_glue.types.created_at
 import capo_glue.types.get_asset_input
 import capo_glue.types.get_asset_output
-import capo_glue.types.glossary_term_id_list
+import capo_glue.types.glossary_term_id_output_list
 import capo_glue.types.iterable_form_map
 import capo_glue.types.updated_at
 from capo_glue._protocol.errors import parse_error_metadata_json

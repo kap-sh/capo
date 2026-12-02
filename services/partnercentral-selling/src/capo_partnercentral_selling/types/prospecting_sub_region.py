@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The sub-region of the prospected customer.</p>"""
 ProspectingSubRegion: TypeAlias = str

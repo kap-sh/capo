@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The Amazon Resource Name (ARN) of an Integration resource, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}."""
+"""<p>ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.</p>"""
 IntegrationArn: TypeAlias = str

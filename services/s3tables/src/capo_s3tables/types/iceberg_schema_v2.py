@@ -16,9 +16,9 @@ class IcebergSchemaV2(TypedDict, closed=True):
     fields: "capo_s3tables.types.schema_v2_field_list.SchemaV2FieldList"
     """<p>The schema fields for the table. Each field defines a column in the table, including its name, type, and whether it is required.</p>"""
     schema_id: NotRequired["int"]
-    """<p>An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg to track schema evolution.</p>"""
+    """<p>An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.</p>"""
     identifier_field_ids: NotRequired["capo_s3tables.types.integer_list.IntegerList"]
-    """<p>A list of field IDs that are used as the identifier fields for the table. Identifier fields uniquely identify a row in the table.</p>"""
+    """<p>The IDs of the fields that uniquely identify each row in the table.</p>"""
 
 
 # --- restJson1 ser/de ---

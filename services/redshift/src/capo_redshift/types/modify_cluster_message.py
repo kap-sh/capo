@@ -9,6 +9,7 @@ from capo_redshift._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_redshift.types.boolean_optional
     import capo_redshift.types.cluster_security_group_name_list
+    import capo_redshift.types.identity_configuration
     import capo_redshift.types.integer_optional
     import capo_redshift.types.sensitive_string
     import capo_redshift.types.string
@@ -35,7 +36,7 @@ class ModifyClusterMessage(TypedDict, closed=True):
     master_user_password: NotRequired[
         "capo_redshift.types.sensitive_string.SensitiveString"
     ]
-    r"""<p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response. </p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <note> <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p> </note> <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>"</code> (double quote), <code>\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>"""
+    r"""<p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response. </p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p> <note> <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p> </note> <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>"</code> (double quote), <code>\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>"""
     cluster_parameter_group_name: NotRequired["capo_redshift.types.string.String"]
     """<p>The name of the cluster parameter group to apply to this cluster. This change is applied only after the cluster is rebooted. To reboot a cluster use <a>RebootCluster</a>. </p> <p>Default: Uses existing setting.</p> <p>Constraints: The cluster parameter group must be in the same parameter group family that matches the cluster version.</p>"""
     automated_snapshot_retention_period: NotRequired[
@@ -98,6 +99,10 @@ class ModifyClusterMessage(TypedDict, closed=True):
         "capo_redshift.types.boolean_optional.BooleanOptional"
     ]
     """<p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration for the cluster.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -252,6 +257,12 @@ def serialize_query(
                 else "false",
             )
         )
+    if "identity_configuration" in value:
+        import capo_redshift.types.identity_configuration
+
+        capo_redshift.types.identity_configuration.serialize_query(
+            value["identity_configuration"], pairs, f"{key_prefix}IdentityConfiguration"
+        )
 
 
 def deserialize_query(el: Element) -> ModifyClusterMessage:
@@ -388,6 +399,15 @@ def deserialize_query(el: Element) -> ModifyClusterMessage:
         out["extra_compute_for_automatic_optimization"] = (
             child_extra_compute_for_automatic_optimization.text or ""
         ).lower() == "true"
+    child_identity_configuration = el.find("IdentityConfiguration")
+    if child_identity_configuration is not None:
+        import capo_redshift.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift.types.identity_configuration.deserialize_query(
+                child_identity_configuration
+            )
+        )
     return out
 
 

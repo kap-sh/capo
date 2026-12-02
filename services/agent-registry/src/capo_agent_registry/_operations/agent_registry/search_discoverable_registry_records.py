@@ -21,6 +21,7 @@ import capo_agent_registry.types.registry_id_list
 import capo_agent_registry.types.registry_record_summary_list
 import capo_agent_registry.types.search_discoverable_registry_records_request
 import capo_agent_registry.types.search_discoverable_registry_records_response
+import capo_agent_registry.types.search_type
 from capo_agent_registry._protocol.errors import parse_error_metadata_json
 from capo_agent_registry._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_agent_registry._services._pipeline import (
@@ -106,6 +107,10 @@ def get_signer(
                 return capo_agent_registry._auth._signers.SigV4Signer(
                     options.credentials_provider, auth_scheme=sigv4_config
                 )
+    if options.bearer_provider is not None:
+        return capo_agent_registry._auth._signers.HttpBearerSigner(
+            options.bearer_provider
+        )
     raise RuntimeError("Auth was not resolved")
 
 

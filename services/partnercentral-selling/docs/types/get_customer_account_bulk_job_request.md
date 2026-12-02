@@ -1,0 +1,8 @@
+---
+title: GetCustomerAccountBulkJobRequest
+---
+
+::: capo_partnercentral_selling.types.get_customer_account_bulk_job_request.GetCustomerAccountBulkJobRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

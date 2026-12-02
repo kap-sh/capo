@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-AutoDetectionScope: TypeAlias = Literal["ORGANIZATION",]
+AutoDetectionScope: TypeAlias = Literal[
+    "ORGANIZATION",
+    "ACCOUNT",
+]
 
 
 # --- restJson1 ser/de ---

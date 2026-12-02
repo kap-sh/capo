@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The reason that AWS gives for closing an opportunity as lost.</p>"""
 AwsClosedLostReason: TypeAlias = Literal[
     "Administrative",
     "Business Associate Agreement",

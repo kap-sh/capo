@@ -1,0 +1,7 @@
+---
+title: update_publisher_association_approval_status
+---
+
+::: capo_agent_registry_control._services.agent_registry_control.AgentRegistryControlClient.update_publisher_association_approval_status
+    options:
+      show_source: true

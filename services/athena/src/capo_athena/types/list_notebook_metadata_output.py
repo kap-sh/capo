@@ -18,8 +18,8 @@ class ListNotebookMetadataOutput(TypedDict, closed=True):
     """<p>The list of notebook metadata for the specified workgroup.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNotebookMetadataOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListNotebookMetadataOutput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ListNotebookMetadataOutput) -> dict:
         import capo_athena.types.notebook_metadata_array
 
         out["NotebookMetadataList"] = (
-            capo_athena.types.notebook_metadata_array.serialize_aws_json_1_1(
+            capo_athena.types.notebook_metadata_array.serialize_json(
                 value["notebook_metadata_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListNotebookMetadataOutput:
+def deserialize_json(data: dict) -> ListNotebookMetadataOutput:
     out: ListNotebookMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListNotebookMetadataOutput:
         import capo_athena.types.notebook_metadata_array
 
         out["notebook_metadata_list"] = (
-            capo_athena.types.notebook_metadata_array.deserialize_aws_json_1_1(
+            capo_athena.types.notebook_metadata_array.deserialize_json(
                 data["NotebookMetadataList"]
             )
         )

@@ -7,6 +7,7 @@ from capo_iam._protocol.xml import Element
 FeatureType: TypeAlias = Literal[
     "RootCredentialsManagement",
     "RootSessions",
+    "OrganizationIamResources",
 ]
 
 

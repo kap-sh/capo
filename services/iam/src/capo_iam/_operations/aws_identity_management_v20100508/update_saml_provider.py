@@ -17,6 +17,7 @@ import capo_iam.errors.limit_exceeded_exception
 import capo_iam.errors.no_such_entity_exception
 import capo_iam.errors.service_failure_exception
 import capo_iam.types.assertion_encryption_mode_type
+import capo_iam.types.context_provider
 import capo_iam.types.update_saml_provider_request
 import capo_iam.types.update_saml_provider_response
 from capo_iam._protocol.errors import find_error_element, parse_error_metadata

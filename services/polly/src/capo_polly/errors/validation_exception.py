@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 class ValidationException_(TypedDict, closed=True):
     message: "capo_polly.types.error_message.ErrorMessage"
     reason: "capo_polly.types.validation_exception_reason.ValidationExceptionReason"
-    """<p>The reason the request failed validation.</p>"""
+    """<p>The reason the request failed validation. If Amazon Polly can't use the Amazon Web Services KMS key that you specified in <code>CreateVoice</code>, <code>fields</code> names <code>CustomerManagedEncryption.KmsKeyArn</code> and the reason is one of the following:</p> <dl> <dt>kmsKeyNotFound</dt> <dd> <p>No key with the specified ARN exists.</p> </dd> <dt>kmsKeyUnusable</dt> <dd> <p>The key is disabled, scheduled for deletion, or missing its key material, or it isn't a symmetric encryption key.</p> </dd> </dl>"""
     fields: NotRequired[
         "capo_polly.types.validation_exception_field_list.ValidationExceptionFieldList"
     ]

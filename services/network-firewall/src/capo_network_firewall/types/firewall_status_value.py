@@ -7,6 +7,7 @@ FirewallStatusValue: TypeAlias = Literal[
     "DELETING",
     "READY",
     "FAILED",
+    "STANDBY",
 ]
 
 

@@ -31,6 +31,12 @@ from .entity_not_found_exception import (
     EntityNotFoundException as EntityNotFoundException,
 )
 from .expired_exception import ExpiredException as ExpiredException
+from .federation_source_exception import (
+    FederationSourceException as FederationSourceException,
+)
+from .federation_source_retryable_exception import (
+    FederationSourceRetryableException as FederationSourceRetryableException,
+)
 from .glue_encryption_exception import (
     GlueEncryptionException as GlueEncryptionException,
 )

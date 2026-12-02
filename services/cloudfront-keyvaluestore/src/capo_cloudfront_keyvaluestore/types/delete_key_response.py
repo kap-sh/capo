@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class DeleteKeyResponse(TypedDict, closed=True):
     item_count: "int"
-    """<p>Number of key value pairs in the Key Value Store after the successful delete.</p>"""
+    """<p>Number of key-value pairs in the key value store after the successful delete.</p>"""
     total_size_in_bytes: "int"
-    """<p>Total size of the Key Value Store after the successful delete, in bytes.</p>"""
+    """<p>Total size of the key value store after the successful delete, in bytes.</p>"""
     e_tag: "capo_cloudfront_keyvaluestore.types.etag.Etag"
-    """<p>The current version identifier of the Key Value Store after the successful delete.</p>"""
+    """<p>The current version identifier of the key value store after the successful delete.</p>"""
 
 
 # --- restJson1 ser/de ---

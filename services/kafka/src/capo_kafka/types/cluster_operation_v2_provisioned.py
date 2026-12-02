@@ -6,11 +6,16 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_kafka.types.__list_of_cluster_operation_step
+    import capo_kafka.types.broker_type_upgrade_info
     import capo_kafka.types.mutable_cluster_info
     import capo_kafka.types.vpc_connection_info
 
 
 class ClusterOperationV2Provisioned(TypedDict, closed=True):
+    broker_type_upgrade_info: NotRequired[
+        "capo_kafka.types.broker_type_upgrade_info.BrokerTypeUpgradeInfo"
+    ]
+    """<p>Topic reassignment details of the UpdateBrokerType operation that started an upgrade from Standard brokers to Express brokers.</p>"""
     operation_steps: NotRequired[
         "capo_kafka.types.__list_of_cluster_operation_step.__listOfClusterOperationStep"
     ]
@@ -32,6 +37,14 @@ class ClusterOperationV2Provisioned(TypedDict, closed=True):
 # --- restJson1 ser/de ---
 def serialize_json(value: ClusterOperationV2Provisioned) -> dict:
     out: dict = {}
+    if "broker_type_upgrade_info" in value:
+        import capo_kafka.types.broker_type_upgrade_info
+
+        out["brokerTypeUpgradeInfo"] = (
+            capo_kafka.types.broker_type_upgrade_info.serialize_json(
+                value["broker_type_upgrade_info"]
+            )
+        )
     if "operation_steps" in value:
         import capo_kafka.types.__list_of_cluster_operation_step
 
@@ -63,6 +76,14 @@ def serialize_json(value: ClusterOperationV2Provisioned) -> dict:
 
 def deserialize_json(data: dict) -> ClusterOperationV2Provisioned:
     out: ClusterOperationV2Provisioned = {}  # type: ignore[typeddict-item]
+    if data.get("brokerTypeUpgradeInfo") is not None:
+        import capo_kafka.types.broker_type_upgrade_info
+
+        out["broker_type_upgrade_info"] = (
+            capo_kafka.types.broker_type_upgrade_info.deserialize_json(
+                data["brokerTypeUpgradeInfo"]
+            )
+        )
     if data.get("operationSteps") is not None:
         import capo_kafka.types.__list_of_cluster_operation_step
 

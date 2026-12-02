@@ -15,17 +15,12 @@ class StopCalculationExecutionRequest(TypedDict, closed=True):
     """<p>The calculation execution UUID.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopCalculationExecutionRequest) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: StopCalculationExecutionRequest) -> dict:
     out: dict = {}
-    out["CalculationExecutionId"] = value["calculation_execution_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StopCalculationExecutionRequest:
+def deserialize_json(data: dict) -> StopCalculationExecutionRequest:
     out: StopCalculationExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculationExecutionId") is not None:
-        out["calculation_execution_id"] = data["CalculationExecutionId"]
-    else:
-        out["calculation_execution_id"] = ""
     return out

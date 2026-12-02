@@ -58,7 +58,7 @@ class DeploymentParameter:
             catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
             product_id: <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
             agreement_id: <p>The unique identifier of the agreement.</p>
-            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secret Manager resource.</p>
+            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
             tags: <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
             expiration_date: <p>The date when deployment parameters expire and are scheduled for deletion.</p>
             client_token: <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
@@ -158,7 +158,7 @@ class AsyncDeploymentParameter:
             catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
             product_id: <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
             agreement_id: <p>The unique identifier of the agreement.</p>
-            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secret Manager resource.</p>
+            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
             tags: <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
             expiration_date: <p>The date when deployment parameters expire and are scheduled for deletion.</p>
             client_token: <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>

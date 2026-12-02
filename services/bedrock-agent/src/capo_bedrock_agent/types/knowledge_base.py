@@ -18,6 +18,8 @@ if TYPE_CHECKING:
     import capo_bedrock_agent.types.metadata_configurations
     import capo_bedrock_agent.types.name
     import capo_bedrock_agent.types.storage_configuration
+    import capo_bedrock_agent.types.trusted_identity_sources
+    import capo_bedrock_agent.types.user_context_mode_for_retrieval
 
 
 class KnowledgeBase(TypedDict, closed=True):
@@ -51,6 +53,14 @@ class KnowledgeBase(TypedDict, closed=True):
         "capo_bedrock_agent.types.metadata_configurations.MetadataConfigurations"
     ]
     """<p>The custom metadata field configurations of the knowledge base. Each configuration specifies whether its field is searchable (<code>ENABLED</code> or <code>DISABLED</code>).</p> <p>If the update fails, the knowledge base status becomes <code>UPDATE_UNSUCCESSFUL</code>, the field configurations revert to their previous values, and <code>failureReasons</code> describes the cause. You can retry the update from <code>UPDATE_UNSUCCESSFUL</code>.</p>"""
+    user_context_mode_for_retrieval: NotRequired[
+        "capo_bedrock_agent.types.user_context_mode_for_retrieval.UserContextModeForRetrieval"
+    ]
+    """<p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>"""
+    trusted_identity_sources: NotRequired[
+        "capo_bedrock_agent.types.trusted_identity_sources.TrustedIdentitySources"
+    ]
+    """<p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -104,6 +114,22 @@ def serialize_json(value: KnowledgeBase) -> dict:
         out["metadataConfigurations"] = (
             capo_bedrock_agent.types.metadata_configurations.serialize_json(
                 value["metadata_configurations"]
+            )
+        )
+    if "user_context_mode_for_retrieval" in value:
+        import capo_bedrock_agent.types.user_context_mode_for_retrieval
+
+        out["userContextModeForRetrieval"] = (
+            capo_bedrock_agent.types.user_context_mode_for_retrieval.serialize_json(
+                value["user_context_mode_for_retrieval"]
+            )
+        )
+    if "trusted_identity_sources" in value:
+        import capo_bedrock_agent.types.trusted_identity_sources
+
+        out["trustedIdentitySources"] = (
+            capo_bedrock_agent.types.trusted_identity_sources.serialize_json(
+                value["trusted_identity_sources"]
             )
         )
     return out
@@ -195,6 +221,22 @@ def deserialize_json(data: dict) -> KnowledgeBase:
         out["metadata_configurations"] = (
             capo_bedrock_agent.types.metadata_configurations.deserialize_json(
                 data["metadataConfigurations"]
+            )
+        )
+    if data.get("userContextModeForRetrieval") is not None:
+        import capo_bedrock_agent.types.user_context_mode_for_retrieval
+
+        out["user_context_mode_for_retrieval"] = (
+            capo_bedrock_agent.types.user_context_mode_for_retrieval.deserialize_json(
+                data["userContextModeForRetrieval"]
+            )
+        )
+    if data.get("trustedIdentitySources") is not None:
+        import capo_bedrock_agent.types.trusted_identity_sources
+
+        out["trusted_identity_sources"] = (
+            capo_bedrock_agent.types.trusted_identity_sources.deserialize_json(
+                data["trustedIdentitySources"]
             )
         )
     return out

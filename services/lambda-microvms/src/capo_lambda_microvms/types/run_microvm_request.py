@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_lambda_microvms.types.idle_policy
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.logging
     import capo_lambda_microvms.types.microvm_image_identifier
     import capo_lambda_microvms.types.network_connector_list
@@ -35,6 +36,10 @@ class RunMicrovmRequest(TypedDict, closed=True):
     """<p>Configuration to control auto-suspend and auto-resume behavior.</p>"""
     logging: NotRequired["capo_lambda_microvms.types.logging.Logging"]
     """<p>The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.</p>"""
+    kms_key_identifier: NotRequired[
+        "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+    ]
+    """<p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>"""
     run_hook_payload: NotRequired[
         "capo_lambda_microvms.types.run_hook_payload.RunHookPayload"
     ]
@@ -81,6 +86,8 @@ def serialize_json(value: RunMicrovmRequest) -> dict:
         out["logging"] = capo_lambda_microvms.types.logging.serialize_json(
             value["logging"]
         )
+    if "kms_key_identifier" in value:
+        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     if "run_hook_payload" in value:
         out["runHookPayload"] = value["run_hook_payload"]
     if "maximum_duration_in_seconds" in value:
@@ -128,6 +135,8 @@ def deserialize_json(data: dict) -> RunMicrovmRequest:
         out["logging"] = capo_lambda_microvms.types.logging.deserialize_json(
             data["logging"]
         )
+    if data.get("kmsKeyIdentifier") is not None:
+        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("runHookPayload") is not None:
         out["run_hook_payload"] = data["runHookPayload"]
     if data.get("maximumDurationInSeconds") is not None:

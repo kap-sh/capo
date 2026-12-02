@@ -23,17 +23,17 @@ class SageMakerModelFulfillmentOption(TypedDict, closed=True):
     fulfillment_option_version: NotRequired["str"]
     """<p>The version identifier of the fulfillment option.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to use this SageMaker model.</p>"""
     recommendation: NotRequired[
         "capo_marketplace_discovery.types.sage_maker_model_recommendation.SageMakerModelRecommendation"
     ]
-    """<p>Recommended instance types for inference with this model.</p>"""
+    """<p>The recommended instance types for inference with this model.</p>"""
     supported_content_types: NotRequired[
         "capo_marketplace_discovery.types.sage_maker_model_content_type_list.SageMakerModelContentTypeList"
     ]
-    """<p>The MIME types that this model accepts as input.</p>"""
+    """<p>The Multipurpose Internet Mail Extensions (MIME) types that this model accepts as input.</p>"""
     supported_response_mime_types: NotRequired[
         "capo_marketplace_discovery.types.sage_maker_model_response_mime_type_list.SageMakerModelResponseMimeTypeList"
     ]

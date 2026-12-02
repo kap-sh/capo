@@ -19,19 +19,19 @@ class CreateCapacityReservationInput(TypedDict, closed=True):
     """<p>The tags for the capacity reservation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCapacityReservationInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateCapacityReservationInput) -> dict:
     out: dict = {}
     out["TargetDpus"] = value["target_dpus"]
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateCapacityReservationInput:
+def deserialize_json(data: dict) -> CreateCapacityReservationInput:
     out: CreateCapacityReservationInput = {}  # type: ignore[typeddict-item]
     if data.get("TargetDpus") is not None:
         out["target_dpus"] = data["TargetDpus"]
@@ -44,5 +44,5 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCapacityReservationInput:
     if data.get("Tags") is not None:
         import capo_athena.types.tag_list
 
-        out["tags"] = capo_athena.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
     return out

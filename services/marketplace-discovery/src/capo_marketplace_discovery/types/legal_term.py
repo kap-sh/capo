@@ -16,7 +16,7 @@ class LegalTerm(TypedDict, closed=True):
     type: "capo_marketplace_discovery.types.term_type.TermType"
     """<p>The category of the term.</p>"""
     documents: "capo_marketplace_discovery.types.document_list.DocumentList"
-    """<p>The legal documents proposed to the buyer as part of this term.</p>"""
+    """<p>The legal documents proposed to you as part of this term.</p>"""
 
 
 # --- restJson1 ser/de ---

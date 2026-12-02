@@ -1,0 +1,8 @@
+---
+title: EventNextMarker
+---
+
+::: capo_wafv2.types.event_next_marker.EventNextMarker
+    options:
+      show_source: true
+      merge_init_into_class: false

@@ -40,13 +40,13 @@ if TYPE_CHECKING:
     import capo_glue.types.api_version
     import capo_glue.types.arn_string
     import capo_glue.types.asset_description
-    import capo_glue.types.asset_form_map
+    import capo_glue.types.asset_form_input_map
     import capo_glue.types.asset_id
     import capo_glue.types.asset_name
-    import capo_glue.types.asset_type_forms_map
     import capo_glue.types.asset_type_id
     import capo_glue.types.asset_type_item
-    import capo_glue.types.asset_type_name
+    import capo_glue.types.asset_type_max_results
+    import capo_glue.types.assets_export
     import capo_glue.types.associate_glossary_terms_request
     import capo_glue.types.associate_glossary_terms_response
     import capo_glue.types.attachment_name
@@ -115,6 +115,7 @@ if TYPE_CHECKING:
     import capo_glue.types.cancel_ml_task_run_response
     import capo_glue.types.cancel_statement_request
     import capo_glue.types.cancel_statement_response
+    import capo_glue.types.catalog_discovery_mode
     import capo_glue.types.catalog_entries
     import capo_glue.types.catalog_entry
     import capo_glue.types.catalog_getter_page_size
@@ -228,6 +229,7 @@ if TYPE_CHECKING:
     import capo_glue.types.data_quality_evaluation_config_schedule_expression
     import capo_glue.types.data_quality_evaluation_config_triggers
     import capo_glue.types.data_quality_evaluation_run_additional_run_options
+    import capo_glue.types.data_quality_export
     import capo_glue.types.data_quality_observations
     import capo_glue.types.data_quality_result_filter_criteria
     import capo_glue.types.data_quality_result_ids
@@ -250,8 +252,6 @@ if TYPE_CHECKING:
     import capo_glue.types.database_name
     import capo_glue.types.delete_asset_request
     import capo_glue.types.delete_asset_response
-    import capo_glue.types.delete_asset_type_request
-    import capo_glue.types.delete_asset_type_response
     import capo_glue.types.delete_attachment_request
     import capo_glue.types.delete_attachment_response
     import capo_glue.types.delete_blueprint_request
@@ -354,14 +354,13 @@ if TYPE_CHECKING:
     import capo_glue.types.execution_class
     import capo_glue.types.execution_property
     import capo_glue.types.exist_condition
-    import capo_glue.types.export_encryption_configuration
-    import capo_glue.types.export_setting
     import capo_glue.types.field
     import capo_glue.types.filter_predicate
     import capo_glue.types.filter_string
     import capo_glue.types.form_content
     import capo_glue.types.form_type_id
     import capo_glue.types.form_type_item
+    import capo_glue.types.form_type_max_results
     import capo_glue.types.form_type_name
     import capo_glue.types.form_type_schema
     import capo_glue.types.function_type
@@ -379,6 +378,8 @@ if TYPE_CHECKING:
     import capo_glue.types.get_blueprint_run_response
     import capo_glue.types.get_blueprint_runs_request
     import capo_glue.types.get_blueprint_runs_response
+    import capo_glue.types.get_catalog_discovery_input
+    import capo_glue.types.get_catalog_discovery_output
     import capo_glue.types.get_catalog_import_status_request
     import capo_glue.types.get_catalog_import_status_response
     import capo_glue.types.get_catalog_request
@@ -471,6 +472,8 @@ if TYPE_CHECKING:
     import capo_glue.types.get_job_upgrade_analysis_response
     import capo_glue.types.get_jobs_request
     import capo_glue.types.get_jobs_response
+    import capo_glue.types.get_lineage_node_request
+    import capo_glue.types.get_lineage_node_response
     import capo_glue.types.get_mapping_request
     import capo_glue.types.get_mapping_response
     import capo_glue.types.get_materialized_view_refresh_task_run_request
@@ -519,6 +522,8 @@ if TYPE_CHECKING:
     import capo_glue.types.get_system_logs_for_job_run_response
     import capo_glue.types.get_system_logs_for_session_request
     import capo_glue.types.get_system_logs_for_session_response
+    import capo_glue.types.get_system_table_request
+    import capo_glue.types.get_system_table_response
     import capo_glue.types.get_table_optimizer_request
     import capo_glue.types.get_table_optimizer_response
     import capo_glue.types.get_table_request
@@ -557,13 +562,15 @@ if TYPE_CHECKING:
     import capo_glue.types.get_workflow_runs_response
     import capo_glue.types.glossary_id
     import capo_glue.types.glossary_item
-    import capo_glue.types.glossary_long_description
+    import capo_glue.types.glossary_max_results
     import capo_glue.types.glossary_name
-    import capo_glue.types.glossary_short_description
     import capo_glue.types.glossary_term_id
     import capo_glue.types.glossary_term_id_list
     import capo_glue.types.glossary_term_item
+    import capo_glue.types.glossary_term_long_description
+    import capo_glue.types.glossary_term_max_results
     import capo_glue.types.glossary_term_name
+    import capo_glue.types.glossary_term_short_description
     import capo_glue.types.glue_policy
     import capo_glue.types.glue_resource_arn
     import capo_glue.types.glue_resource_type
@@ -603,6 +610,9 @@ if TYPE_CHECKING:
     import capo_glue.types.language
     import capo_glue.types.limit
     import capo_glue.types.lineage_configuration
+    import capo_glue.types.lineage_event
+    import capo_glue.types.lineage_export
+    import capo_glue.types.lineage_node_identifier
     import capo_glue.types.list_asset_types_request
     import capo_glue.types.list_asset_types_response
     import capo_glue.types.list_blueprints_request
@@ -717,6 +727,8 @@ if TYPE_CHECKING:
     import capo_glue.types.permission_list
     import capo_glue.types.permission_type_list
     import capo_glue.types.policy_json_string
+    import capo_glue.types.post_lineage_event_request
+    import capo_glue.types.post_lineage_event_response
     import capo_glue.types.predicate
     import capo_glue.types.predicate_string
     import capo_glue.types.profile_configuration
@@ -728,10 +740,10 @@ if TYPE_CHECKING:
     import capo_glue.types.publish_data_quality_result_v2_response
     import capo_glue.types.put_asset_request
     import capo_glue.types.put_asset_response
-    import capo_glue.types.put_asset_type_request
-    import capo_glue.types.put_asset_type_response
     import capo_glue.types.put_attachment_request
     import capo_glue.types.put_attachment_response
+    import capo_glue.types.put_catalog_discovery_input
+    import capo_glue.types.put_catalog_discovery_output
     import capo_glue.types.put_data_catalog_encryption_settings_request
     import capo_glue.types.put_data_catalog_encryption_settings_response
     import capo_glue.types.put_data_catalog_export_configuration_input
@@ -775,6 +787,7 @@ if TYPE_CHECKING:
     import capo_glue.types.run_id
     import capo_glue.types.run_statement_request
     import capo_glue.types.run_statement_response
+    import capo_glue.types.s3_tables_configuration
     import capo_glue.types.sample_size_percentage
     import capo_glue.types.schema_change_policy
     import capo_glue.types.schema_definition_string
@@ -865,6 +878,10 @@ if TYPE_CHECKING:
     import capo_glue.types.string4096
     import capo_glue.types.string_list
     import capo_glue.types.supported_dialect
+    import capo_glue.types.system_table_encryption_configuration
+    import capo_glue.types.system_table_type
+    import capo_glue.types.system_tables_configuration_map
+    import capo_glue.types.table_action
     import capo_glue.types.table_attributes_list
     import capo_glue.types.table_input
     import capo_glue.types.table_optimizer_configuration
@@ -928,10 +945,13 @@ if TYPE_CHECKING:
     import capo_glue.types.update_database_response
     import capo_glue.types.update_dev_endpoint_request
     import capo_glue.types.update_dev_endpoint_response
+    import capo_glue.types.update_glossary_description
     import capo_glue.types.update_glossary_request
     import capo_glue.types.update_glossary_response
+    import capo_glue.types.update_glossary_term_long_description
     import capo_glue.types.update_glossary_term_request
     import capo_glue.types.update_glossary_term_response
+    import capo_glue.types.update_glossary_term_short_description
     import capo_glue.types.update_glue_identity_center_configuration_request
     import capo_glue.types.update_glue_identity_center_configuration_response
     import capo_glue.types.update_grok_classifier_request
@@ -955,6 +975,8 @@ if TYPE_CHECKING:
     import capo_glue.types.update_schema_response
     import capo_glue.types.update_source_control_from_job_request
     import capo_glue.types.update_source_control_from_job_response
+    import capo_glue.types.update_system_table_request
+    import capo_glue.types.update_system_table_response
     import capo_glue.types.update_table_optimizer_request
     import capo_glue.types.update_table_optimizer_response
     import capo_glue.types.update_table_request
@@ -3619,10 +3641,10 @@ class AsyncGlueClient:
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         short_description: Optional[
-            "capo_glue.types.glossary_short_description.GlossaryShortDescription"
+            "capo_glue.types.glossary_term_short_description.GlossaryTermShortDescription"
         ] = None,
         long_description: Optional[
-            "capo_glue.types.glossary_long_description.GlossaryLongDescription"
+            "capo_glue.types.glossary_term_long_description.GlossaryTermLongDescription"
         ] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.create_glossary_term_response.CreateGlossaryTermResponse":
@@ -5266,56 +5288,6 @@ class AsyncGlueClient:
         await response.response.aclose()
         return response.output
 
-    async def delete_asset_type(
-        self,
-        identifier: "capo_glue.types.asset_type_id.AssetTypeId",
-        *,
-        config_overrides: Optional[AsyncGlueClientConfig] = None,
-    ) -> "capo_glue.types.delete_asset_type_response.DeleteAssetTypeResponse":
-        """<p>Deletes an asset type from Glue Data Catalog.</p>
-
-        Args:
-            identifier: <p>The identifier of the asset type to delete.</p>
-
-        Raises:
-            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
-            capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
-            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
-            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
-            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
-            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
-        """
-
-        async def _handler(
-            req: "AsyncOperationRequest[capo_glue.types.delete_asset_type_request.DeleteAssetTypeRequest]",
-        ) -> AsyncOperationResponse[
-            "capo_glue.types.delete_asset_type_response.DeleteAssetTypeResponse"
-        ]:
-            import capo_glue._operations.aws_glue.delete_asset_type
-
-            (
-                output,
-                http_response,
-            ) = await capo_glue._operations.aws_glue.delete_asset_type.async_delete_asset_type(
-                req.options, req.input
-            )
-            return AsyncOperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DeleteAssetType")
-        )
-        input_: capo_glue.types.delete_asset_type_request.DeleteAssetTypeRequest = {
-            "identifier": identifier
-        }
-
-        response = await aexecute_pipeline(
-            AsyncOperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        await response.response.aclose()
-        return response.output
-
     async def delete_attachment(
         self,
         asset_identifier: "capo_glue.types.asset_id.AssetId",
@@ -6239,6 +6211,7 @@ class AsyncGlueClient:
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
             capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
+            capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
             capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
             capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
@@ -6762,7 +6735,7 @@ class AsyncGlueClient:
             "capo_glue.types.glue_resource_arn.GlueResourceArn"
         ] = None,
     ) -> "capo_glue.types.delete_resource_policy_response.DeleteResourcePolicyResponse":
-        """<p>Deletes a specified policy.</p>
+        """<p>Deletes a specified policy.</p> <p>To restrict who can delete the Data Catalog resource policy, use a <code>Deny</code> statement for <code>glue:DeleteResourcePolicy</code> in an identity-based policy or a service control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy from blocking its own removal.</p>
 
         Args:
             policy_hash_condition: <p>The hash value returned when this policy was set.</p>
@@ -8106,6 +8079,46 @@ class AsyncGlueClient:
         await response.response.aclose()
         return response.output
 
+    async def get_catalog_discovery(
+        self, *, config_overrides: Optional[AsyncGlueClientConfig] = None
+    ) -> "capo_glue.types.get_catalog_discovery_output.GetCatalogDiscoveryOutput":
+        """<p>Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it.</p>
+
+        Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
+            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
+            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_glue.types.get_catalog_discovery_input.GetCatalogDiscoveryInput]",
+        ) -> AsyncOperationResponse[
+            "capo_glue.types.get_catalog_discovery_output.GetCatalogDiscoveryOutput"
+        ]:
+            import capo_glue._operations.aws_glue.get_catalog_discovery
+
+            (
+                output,
+                http_response,
+            ) = await capo_glue._operations.aws_glue.get_catalog_discovery.async_get_catalog_discovery(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetCatalogDiscovery")
+        )
+        input_: capo_glue.types.get_catalog_discovery_input.GetCatalogDiscoveryInput = {}
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def get_catalog_import_status(
         self,
         *,
@@ -9372,6 +9385,7 @@ class AsyncGlueClient:
         """<p>Retrieves the current export configuration for the Glue Data Catalog. The export configuration controls whether catalog metadata is exported to S3 Tables.</p>
 
         Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
             capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
@@ -10168,6 +10182,7 @@ class AsyncGlueClient:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
             capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
             capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -10217,6 +10232,7 @@ class AsyncGlueClient:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
             capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
             capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
             capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
             capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -10773,6 +10789,56 @@ class AsyncGlueClient:
         input_: capo_glue.types.get_job_upgrade_analysis_request.GetJobUpgradeAnalysisRequest = {
             "analysis_id": analysis_id,
             "job_name": job_name,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_lineage_node(
+        self,
+        identifier: "capo_glue.types.lineage_node_identifier.LineageNodeIdentifier",
+        *,
+        config_overrides: Optional[AsyncGlueClientConfig] = None,
+    ) -> "capo_glue.types.get_lineage_node_response.GetLineageNodeResponse":
+        """<p>Retrieves a lineage node from the Glue Data Catalog, with the nodes immediately upstream and downstream of it. A node represents one dataset or one run in the lineage graph.</p>
+
+        Args:
+            identifier: <p>The identifier of the lineage node that you want to get. Both a lineage node identifier and the <code>SourceIdentifier</code> of the lineage node are supported.</p>
+
+        Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
+            capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
+            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
+            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
+            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_glue.types.get_lineage_node_request.GetLineageNodeRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_glue.types.get_lineage_node_response.GetLineageNodeResponse"
+        ]:
+            import capo_glue._operations.aws_glue.get_lineage_node
+
+            (
+                output,
+                http_response,
+            ) = await capo_glue._operations.aws_glue.get_lineage_node.async_get_lineage_node(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetLineageNode")
+        )
+        input_: capo_glue.types.get_lineage_node_request.GetLineageNodeRequest = {
+            "identifier": identifier
         }
 
         response = await aexecute_pipeline(
@@ -12347,6 +12413,56 @@ class AsyncGlueClient:
         await response.response.aclose()
         return response.output
 
+    async def get_system_table(
+        self,
+        system_table_type: "capo_glue.types.system_table_type.SystemTableType",
+        *,
+        config_overrides: Optional[AsyncGlueClientConfig] = None,
+    ) -> "capo_glue.types.get_system_table_response.GetSystemTableResponse":
+        """<p>Retrieves the status and configuration of a single Glue system table for the account in the current Region.</p>
+
+        Args:
+            system_table_type: <p>The type of the system table to retrieve. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
+
+        Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
+            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
+            capo_glue.errors.operation_not_supported_exception.OperationNotSupportedException: <p>The operation is not available in the region.</p>
+            capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
+            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_glue.types.get_system_table_request.GetSystemTableRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_glue.types.get_system_table_response.GetSystemTableResponse"
+        ]:
+            import capo_glue._operations.aws_glue.get_system_table
+
+            (
+                output,
+                http_response,
+            ) = await capo_glue._operations.aws_glue.get_system_table.async_get_system_table(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSystemTable")
+        )
+        input_: capo_glue.types.get_system_table_request.GetSystemTableRequest = {
+            "system_table_type": system_table_type
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def get_table(
         self,
         database_name: "capo_glue.types.name_string.NameString",
@@ -13820,7 +13936,9 @@ class AsyncGlueClient:
         self,
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.asset_type_max_results.AssetTypeMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "capo_glue.types.list_asset_types_response.ListAssetTypesResponse":
         """<p>Lists the asset types defined in Glue Data Catalog.</p>
@@ -13873,7 +13991,9 @@ class AsyncGlueClient:
         self,
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.asset_type_max_results.AssetTypeMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "AsyncIterator[capo_glue.types.asset_type_item.AssetTypeItem]":
         _token = next_token
@@ -15162,7 +15282,9 @@ class AsyncGlueClient:
         self,
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.form_type_max_results.FormTypeMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "capo_glue.types.list_form_types_response.ListFormTypesResponse":
         """<p>Lists the form types defined in Glue Data Catalog.</p>
@@ -15215,7 +15337,9 @@ class AsyncGlueClient:
         self,
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.form_type_max_results.FormTypeMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "AsyncIterator[capo_glue.types.form_type_item.FormTypeItem]":
         _token = next_token
@@ -15236,7 +15360,9 @@ class AsyncGlueClient:
         self,
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.glossary_max_results.GlossaryMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "capo_glue.types.list_glossaries_response.ListGlossariesResponse":
         """<p>Lists business glossaries in Glue Data Catalog.</p>
@@ -15289,7 +15415,9 @@ class AsyncGlueClient:
         self,
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.glossary_max_results.GlossaryMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "AsyncIterator[capo_glue.types.glossary_item.GlossaryItem]":
         _token = next_token
@@ -15311,7 +15439,9 @@ class AsyncGlueClient:
         glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.glossary_term_max_results.GlossaryTermMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "capo_glue.types.list_glossary_terms_response.ListGlossaryTermsResponse":
         """<p>Lists glossary terms within a business glossary in Glue Data Catalog.</p>
@@ -15368,7 +15498,9 @@ class AsyncGlueClient:
         glossary_identifier: "capo_glue.types.glossary_id.GlossaryId",
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        max_results: Optional["capo_glue.types.page_size.PageSize"] = None,
+        max_results: Optional[
+            "capo_glue.types.glossary_term_max_results.GlossaryTermMaxResults"
+        ] = None,
         next_token: Optional["capo_glue.types.token.Token"] = None,
     ) -> "AsyncIterator[capo_glue.types.glossary_term_item.GlossaryTermItem]":
         _token = next_token
@@ -16715,6 +16847,65 @@ class AsyncGlueClient:
         await response.response.aclose()
         return response.output
 
+    async def post_lineage_event(
+        self,
+        event: "capo_glue.types.lineage_event.LineageEvent",
+        *,
+        config_overrides: Optional[AsyncGlueClientConfig] = None,
+    ) -> "capo_glue.types.post_lineage_event_response.PostLineageEventResponse":
+        """<p>Publishes a lineage event to the Glue Data Catalog. The event describes a run and the datasets that it reads and writes. Glue uses the event to build the lineage graph that you retrieve with <code>GetLineageNode</code>.</p>
+
+        Args:
+            event: <p>The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.</p>
+
+        Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
+            capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
+            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
+            capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException: <p>A resource numerical limit was exceeded.</p>
+            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
+            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_glue.types.post_lineage_event_request.PostLineageEventRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_glue.types.post_lineage_event_response.PostLineageEventResponse"
+        ]:
+            import capo_glue._operations.aws_glue.post_lineage_event
+
+            (
+                output,
+                http_response,
+            ) = await capo_glue._operations.aws_glue.post_lineage_event.async_post_lineage_event(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_glue.types.post_lineage_event_request.PostLineageEventRequest",
+        ) -> dict[str, Any]:
+            import capo_glue.types.post_lineage_event_request
+
+            return capo_glue.types.post_lineage_event_request.redact_sensitive(input_)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PostLineageEvent", redact_input=_redact_input),
+        )
+        input_: capo_glue.types.post_lineage_event_request.PostLineageEventRequest = {
+            "event": event
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def publish_data_quality_result_v2(
         self,
         dimensions: "capo_glue.types.publish_data_quality_result_dimensions.PublishDataQualityResultDimensions",
@@ -16863,12 +17054,14 @@ class AsyncGlueClient:
 
     async def put_asset(
         self,
-        asset_type_id: "capo_glue.types.asset_type_id.AssetTypeId",
         identifier: "capo_glue.types.asset_id.AssetId",
         name: "capo_glue.types.asset_name.AssetName",
-        forms: "capo_glue.types.asset_form_map.AssetFormMap",
+        forms: "capo_glue.types.asset_form_input_map.AssetFormInputMap",
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
+        asset_type_identifier: Optional[
+            "capo_glue.types.asset_type_id.AssetTypeId"
+        ] = None,
         description: Optional[
             "capo_glue.types.asset_description.AssetDescription"
         ] = None,
@@ -16877,7 +17070,7 @@ class AsyncGlueClient:
         """<p>Creates or updates an asset in Glue Data Catalog. If the asset already exists, this operation updates it; otherwise, a new asset is created.</p>
 
         Args:
-            asset_type_id: <p>The identifier of the asset type for the asset.</p>
+            asset_type_identifier: <p>The identifier of the asset type for the asset. This field is required.</p>
             identifier: <p>The unique identifier of the asset. If an asset with this identifier already exists, it is updated.</p>
             name: <p>The name of the asset.</p>
             description: <p>The description of the asset.</p>
@@ -16913,72 +17106,14 @@ class AsyncGlueClient:
             config_overrides, OperationLogging("PutAsset")
         )
         input_: capo_glue.types.put_asset_request.PutAssetRequest = {
-            "asset_type_id": asset_type_id,
             "identifier": identifier,
             "name": name,
             "forms": forms,
         }
+        if asset_type_identifier is not None:
+            input_["asset_type_identifier"] = asset_type_identifier
         if description is not None:
             input_["description"] = description
-        if client_token is None:
-            client_token = str(uuid.uuid4())
-        input_["client_token"] = client_token
-
-        response = await aexecute_pipeline(
-            AsyncOperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        await response.response.aclose()
-        return response.output
-
-    async def put_asset_type(
-        self,
-        name: "capo_glue.types.asset_type_name.AssetTypeName",
-        forms: "capo_glue.types.asset_type_forms_map.AssetTypeFormsMap",
-        *,
-        config_overrides: Optional[AsyncGlueClientConfig] = None,
-        client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
-    ) -> "capo_glue.types.put_asset_type_response.PutAssetTypeResponse":
-        """<p>Creates or updates an asset type in Glue Data Catalog. An asset type defines the structure of assets by specifying which forms they include. If an asset type with the given name already exists, it is updated.</p>
-
-        Args:
-            name: <p>The name of the asset type.</p>
-            forms: <p>The forms that make up the asset type, keyed by form name. Each entry references the form type that defines the form's schema.</p>
-            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-
-        Raises:
-            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
-            capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
-            capo_glue.errors.entity_not_found_exception.EntityNotFoundException: <p>A specified entity does not exist</p>
-            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
-            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
-            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
-            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
-        """
-
-        async def _handler(
-            req: "AsyncOperationRequest[capo_glue.types.put_asset_type_request.PutAssetTypeRequest]",
-        ) -> AsyncOperationResponse[
-            "capo_glue.types.put_asset_type_response.PutAssetTypeResponse"
-        ]:
-            import capo_glue._operations.aws_glue.put_asset_type
-
-            (
-                output,
-                http_response,
-            ) = await capo_glue._operations.aws_glue.put_asset_type.async_put_asset_type(
-                req.options, req.input
-            )
-            return AsyncOperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("PutAssetType")
-        )
-        input_: capo_glue.types.put_asset_type_request.PutAssetTypeRequest = {
-            "name": name,
-            "forms": forms,
-        }
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -16996,7 +17131,6 @@ class AsyncGlueClient:
         asset_identifier: "capo_glue.types.asset_id.AssetId",
         attachment_name: "capo_glue.types.attachment_name.AttachmentName",
         content: "capo_glue.types.form_content.FormContent",
-        form_type_id: "capo_glue.types.form_type_id.FormTypeId",
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         iterable_form_name: Optional[
@@ -17004,6 +17138,9 @@ class AsyncGlueClient:
         ] = None,
         item_identifier: Optional[
             "capo_glue.types.item_identifier.ItemIdentifier"
+        ] = None,
+        form_type_identifier: Optional[
+            "capo_glue.types.form_type_id.FormTypeId"
         ] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.put_attachment_response.PutAttachmentResponse":
@@ -17015,7 +17152,7 @@ class AsyncGlueClient:
             item_identifier: <p>The identifier of the item within the iterable form. Required when <code>iterableFormName</code> is specified.</p>
             attachment_name: <p>The name of the attachment.</p>
             content: <p>The JSON content of the form, conforming to the schema of the specified form type.</p>
-            form_type_id: <p>The identifier of the form type for this attachment.</p>
+            form_type_identifier: <p>The identifier of the form type for this attachment. This field is required.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
@@ -17050,15 +17187,68 @@ class AsyncGlueClient:
             "asset_identifier": asset_identifier,
             "attachment_name": attachment_name,
             "content": content,
-            "form_type_id": form_type_id,
         }
         if iterable_form_name is not None:
             input_["iterable_form_name"] = iterable_form_name
         if item_identifier is not None:
             input_["item_identifier"] = item_identifier
+        if form_type_identifier is not None:
+            input_["form_type_identifier"] = form_type_identifier
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_catalog_discovery(
+        self,
+        *,
+        config_overrides: Optional[AsyncGlueClientConfig] = None,
+        mode: Optional[
+            "capo_glue.types.catalog_discovery_mode.CatalogDiscoveryMode"
+        ] = None,
+    ) -> "capo_glue.types.put_catalog_discovery_output.PutCatalogDiscoveryOutput":
+        """<p>Turns business context and search on or off for the Glue Data Catalog in your account. Set <code>Mode</code> to <code>OPTED_IN</code> to turn it on, or to <code>OPTED_OUT</code> to turn it off.</p> <p>A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If an earlier change is still in progress, the call fails with a <code>ConflictException</code>.</p>
+
+        Args:
+            mode: <p>The catalog discovery mode to set. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>. This field is required.</p>
+
+        Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
+            capo_glue.errors.conflict_exception.ConflictException: <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled. </p>
+            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
+            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
+            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_glue.types.put_catalog_discovery_input.PutCatalogDiscoveryInput]",
+        ) -> AsyncOperationResponse[
+            "capo_glue.types.put_catalog_discovery_output.PutCatalogDiscoveryOutput"
+        ]:
+            import capo_glue._operations.aws_glue.put_catalog_discovery
+
+            (
+                output,
+                http_response,
+            ) = await capo_glue._operations.aws_glue.put_catalog_discovery.async_put_catalog_discovery(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutCatalogDiscovery")
+        )
+        input_: capo_glue.types.put_catalog_discovery_input.PutCatalogDiscoveryInput = {}
+        if mode is not None:
+            input_["mode"] = mode
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -17124,20 +17314,26 @@ class AsyncGlueClient:
 
     async def put_data_catalog_export_configuration(
         self,
-        export_setting: "capo_glue.types.export_setting.ExportSetting",
         *,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
-        encryption_configuration: Optional[
-            "capo_glue.types.export_encryption_configuration.ExportEncryptionConfiguration"
-        ] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
+        s3_tables_configuration: Optional[
+            "capo_glue.types.s3_tables_configuration.S3TablesConfiguration"
+        ] = None,
+        assets: Optional["capo_glue.types.assets_export.AssetsExport"] = None,
+        lineage: Optional["capo_glue.types.lineage_export.LineageExport"] = None,
+        data_quality: Optional[
+            "capo_glue.types.data_quality_export.DataQualityExport"
+        ] = None,
     ) -> "capo_glue.types.put_data_catalog_export_configuration_output.PutDataCatalogExportConfigurationOutput":
         """<p>Creates or updates the export configuration for the Glue Data Catalog. Use this operation to enable or disable the export of catalog metadata to S3 Tables.</p>
 
         Args:
-            export_setting: <p>The export setting for the data catalog. Specify <code>ENABLED</code> to start exporting catalog metadata to S3 Tables, or <code>DISABLED</code> to stop exporting. This field is required.</p>
-            encryption_configuration: <p>The encryption configuration for the exported data. If not specified, the default encryption settings are used.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+            s3_tables_configuration: <p>The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.</p>
+            assets: <p>The export setting for asset metadata. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting asset metadata to S3 Tables, or to <code>DISABLED</code> to stop exporting.</p>
+            lineage: <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+            data_quality: <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
 
         Raises:
             capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
@@ -17166,14 +17362,18 @@ class AsyncGlueClient:
         interceptors_, options_ = self.operation_options(
             config_overrides, OperationLogging("PutDataCatalogExportConfiguration")
         )
-        input_: capo_glue.types.put_data_catalog_export_configuration_input.PutDataCatalogExportConfigurationInput = {
-            "export_setting": export_setting
-        }
-        if encryption_configuration is not None:
-            input_["encryption_configuration"] = encryption_configuration
+        input_: capo_glue.types.put_data_catalog_export_configuration_input.PutDataCatalogExportConfigurationInput = {}
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if s3_tables_configuration is not None:
+            input_["s3_tables_configuration"] = s3_tables_configuration
+        if assets is not None:
+            input_["assets"] = assets
+        if lineage is not None:
+            input_["lineage"] = lineage
+        if data_quality is not None:
+            input_["data_quality"] = data_quality
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -17947,7 +18147,7 @@ class AsyncGlueClient:
             "capo_glue.types.search_filter_clause.SearchFilterClause"
         ] = None,
     ) -> "capo_glue.types.search_assets_output.SearchAssetsOutput":
-        """<p>Searches for assets in Glue Data Catalog using full-text search, filters, sorting, and aggregations. Returns matching assets with relevance-ranked results.</p>
+        """<p>Searches for assets in Glue Data Catalog using full-text search, filters, and sorting. Returns matching assets with relevance-ranked results.</p>
 
         Args:
             search_text: <p>The text to search for. At least one of <code>searchText</code> or <code>filterClause</code> must be provided.</p>
@@ -20887,7 +21087,7 @@ class AsyncGlueClient:
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         name: Optional["capo_glue.types.glossary_name.GlossaryName"] = None,
         description: Optional[
-            "capo_glue.types.metadata_description.MetadataDescription"
+            "capo_glue.types.update_glossary_description.UpdateGlossaryDescription"
         ] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.update_glossary_response.UpdateGlossaryResponse":
@@ -20896,7 +21096,7 @@ class AsyncGlueClient:
         Args:
             identifier: <p>The unique identifier of the glossary to update.</p>
             name: <p>The updated name of the glossary.</p>
-            description: <p>The updated description of the glossary.</p>
+            description: The new description. Omit it to keep the current description; set it to an empty string to clear it.
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
@@ -20954,10 +21154,10 @@ class AsyncGlueClient:
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         name: Optional["capo_glue.types.glossary_term_name.GlossaryTermName"] = None,
         short_description: Optional[
-            "capo_glue.types.glossary_short_description.GlossaryShortDescription"
+            "capo_glue.types.update_glossary_term_short_description.UpdateGlossaryTermShortDescription"
         ] = None,
         long_description: Optional[
-            "capo_glue.types.glossary_long_description.GlossaryLongDescription"
+            "capo_glue.types.update_glossary_term_long_description.UpdateGlossaryTermLongDescription"
         ] = None,
         client_token: Optional["capo_glue.types.hash_string.HashString"] = None,
     ) -> "capo_glue.types.update_glossary_term_response.UpdateGlossaryTermResponse":
@@ -20966,8 +21166,8 @@ class AsyncGlueClient:
         Args:
             identifier: <p>The unique identifier of the glossary term to update.</p>
             name: <p>The updated name of the glossary term.</p>
-            short_description: <p>The updated short description of the glossary term.</p>
-            long_description: <p>The updated long description of the glossary term.</p>
+            short_description: The new short description. Omit it to keep the current one; set it to an empty string to clear it.
+            long_description: The new long description. Omit it to keep the current one; set it to an empty string to clear it.
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
 
         Raises:
@@ -21727,6 +21927,74 @@ class AsyncGlueClient:
             input_["auth_strategy"] = auth_strategy
         if auth_token is not None:
             input_["auth_token"] = auth_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_system_table(
+        self,
+        system_table_type: "capo_glue.types.system_table_type.SystemTableType",
+        action: "capo_glue.types.table_action.TableAction",
+        *,
+        config_overrides: Optional[AsyncGlueClientConfig] = None,
+        encryption_configuration: Optional[
+            "capo_glue.types.system_table_encryption_configuration.SystemTableEncryptionConfiguration"
+        ] = None,
+        additional_configuration: Optional[
+            "capo_glue.types.system_tables_configuration_map.SystemTablesConfigurationMap"
+        ] = None,
+    ) -> "capo_glue.types.update_system_table_response.UpdateSystemTableResponse":
+        """<p>Updates the status of a single Glue system table for the account in the current Region. Provisioning happens asynchronously; use <code>GetSystemTable</code> to retrieve the resulting state of the table.</p>
+
+        Args:
+            system_table_type: <p>The type of the system table to update. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
+            action: <p>The action to perform on the system table. Valid values are <code>ENABLE</code> and <code>DISABLE</code>.</p>
+            encryption_configuration: <p>The encryption configuration to apply to the system table. This field is valid only when <code>Action</code> is <code>ENABLE</code>. If you don't specify it, the table is encrypted using <code>SSE_S3</code>.</p>
+            additional_configuration: <p>A map of additional configuration properties to apply to the system table.</p>
+
+        Raises:
+            capo_glue.errors.access_denied_exception.AccessDeniedException: <p>Access to a resource was denied.</p>
+            capo_glue.errors.concurrent_modification_exception.ConcurrentModificationException: <p>Two processes are trying to modify a resource simultaneously.</p>
+            capo_glue.errors.internal_service_exception.InternalServiceException: <p>An internal service error occurred.</p>
+            capo_glue.errors.invalid_input_exception.InvalidInputException: <p>The input provided was not valid.</p>
+            capo_glue.errors.operation_not_supported_exception.OperationNotSupportedException: <p>The operation is not available in the region.</p>
+            capo_glue.errors.operation_timeout_exception.OperationTimeoutException: <p>The operation timed out.</p>
+            capo_glue.errors.resource_number_limit_exceeded_exception.ResourceNumberLimitExceededException: <p>A resource numerical limit was exceeded.</p>
+            capo_glue.errors.throttling_exception.ThrottlingException: <p>The throttling threshhold was exceeded.</p>
+            capo_glue.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_glue.types.update_system_table_request.UpdateSystemTableRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_glue.types.update_system_table_response.UpdateSystemTableResponse"
+        ]:
+            import capo_glue._operations.aws_glue.update_system_table
+
+            (
+                output,
+                http_response,
+            ) = await capo_glue._operations.aws_glue.update_system_table.async_update_system_table(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateSystemTable")
+        )
+        input_: capo_glue.types.update_system_table_request.UpdateSystemTableRequest = {
+            "system_table_type": system_table_type,
+            "action": action,
+        }
+        if encryption_configuration is not None:
+            input_["encryption_configuration"] = encryption_configuration
+        if additional_configuration is not None:
+            input_["additional_configuration"] = additional_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

@@ -18,7 +18,7 @@ class Coverage(TypedDict, closed=True):
     ]
     """<p>The amount of instance usage that the reservation covered, in normalized units.</p>"""
     coverage_cost: NotRequired["capo_cost_explorer.types.coverage_cost.CoverageCost"]
-    """<p>The amount of cost that the reservation covered.</p>"""
+    """<p>The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

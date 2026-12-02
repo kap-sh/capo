@@ -22,6 +22,7 @@ EventSourceName: TypeAlias = Literal[
     "OnSchedulePublish",
     "OnScheduleUpdate",
     "OnScheduleTimeOffRequestActivity",
+    "OnAIAgentLogAvailable",
 ]
 
 

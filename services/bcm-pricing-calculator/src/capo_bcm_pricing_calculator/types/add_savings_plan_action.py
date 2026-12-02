@@ -15,7 +15,7 @@ class AddSavingsPlanAction(TypedDict, closed=True):
     commitment: NotRequired[
         "capo_bcm_pricing_calculator.types.savings_plan_commitment.SavingsPlanCommitment"
     ]
-    """<p> The hourly commitment, in the same currency of the <code>savingsPlanOfferingId</code>. This is a value between 0.001 and 1 million. You cannot specify more than five digits after the decimal point. </p>"""
+    """<p> The hourly commitment, in the same currency of the <code>savingsPlanOfferingId</code>. This is a value between 0.001 and 1 million. You can't specify more than five digits after the decimal point. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

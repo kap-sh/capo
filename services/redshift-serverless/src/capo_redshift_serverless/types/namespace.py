@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 
     import capo_redshift_serverless.types.db_user
     import capo_redshift_serverless.types.iam_role_arn_list
+    import capo_redshift_serverless.types.identity_configuration
     import capo_redshift_serverless.types.kms_key_id
     import capo_redshift_serverless.types.log_export_list
     import capo_redshift_serverless.types.namespace_name
@@ -61,6 +62,10 @@ class Namespace(TypedDict, closed=True):
         "capo_redshift_serverless.types.s3_table_publish_status.S3TablePublishStatus"
     ]
     """<p>The current Amazon S3 Tables log-publishing status for the namespace. Not returned when S3 Tables publishing has never been configured for the namespace.</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration of the namespace.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -122,6 +127,14 @@ def serialize_aws_json_1_1(value: Namespace) -> dict:
                 value["s3_table_publish_status"]
             )
         )
+    if "identity_configuration" in value:
+        import capo_redshift_serverless.types.identity_configuration
+
+        out["identityConfiguration"] = (
+            capo_redshift_serverless.types.identity_configuration.serialize_aws_json_1_1(
+                value["identity_configuration"]
+            )
+        )
     return out
 
 
@@ -179,6 +192,14 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         out["s3_table_publish_status"] = (
             capo_redshift_serverless.types.s3_table_publish_status.deserialize_aws_json_1_1(
                 data["s3TablePublishStatus"]
+            )
+        )
+    if data.get("identityConfiguration") is not None:
+        import capo_redshift_serverless.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift_serverless.types.identity_configuration.deserialize_aws_json_1_1(
+                data["identityConfiguration"]
             )
         )
     return out

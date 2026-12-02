@@ -27,14 +27,13 @@ class UpdateNotebookInput(TypedDict, closed=True):
     """<p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNotebookInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UpdateNotebookInput) -> dict:
     out: dict = {}
-    out["NotebookId"] = value["notebook_id"]
     out["Payload"] = value["payload"]
     import capo_athena.types.notebook_type
 
-    out["Type"] = capo_athena.types.notebook_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_athena.types.notebook_type.serialize_json(value["type"])
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
     if "client_request_token" in value:
@@ -42,12 +41,8 @@ def serialize_aws_json_1_1(value: UpdateNotebookInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateNotebookInput:
+def deserialize_json(data: dict) -> UpdateNotebookInput:
     out: UpdateNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("NotebookId") is not None:
-        out["notebook_id"] = data["NotebookId"]
-    else:
-        out["notebook_id"] = ""
     if data.get("Payload") is not None:
         out["payload"] = data["Payload"]
     else:
@@ -55,9 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateNotebookInput:
     if data.get("Type") is not None:
         import capo_athena.types.notebook_type
 
-        out["type"] = capo_athena.types.notebook_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
+        out["type"] = capo_athena.types.notebook_type.deserialize_json(data["Type"])
     else:
         import typing
 

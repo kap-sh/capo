@@ -26,10 +26,10 @@ ConnectionType: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionType) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: ConnectionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ConnectionType:
+def deserialize_json(data: str) -> ConnectionType:
     return cast(ConnectionType, data)

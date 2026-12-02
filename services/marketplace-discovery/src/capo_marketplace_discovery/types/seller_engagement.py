@@ -14,7 +14,7 @@ class SellerEngagement(TypedDict, closed=True):
     engagement_type: (
         "capo_marketplace_discovery.types.seller_engagement_type.SellerEngagementType"
     )
-    """<p>The type of engagement, such as <code>REQUEST_FOR_PRIVATE_OFFER</code> or <code>REQUEST_FOR_DEMO</code>.</p>"""
+    """<p>The type of engagement. This field has one of the following values:</p> <dl> <dt>BUY_NOW</dt> <dd> <p>The product is available for immediate purchase.</p> </dd> <dt>EXPRESS_PRIVATE_OFFER</dt> <dd> <p>You can request an express private offer and accept it immediately.</p> </dd> <dt>REQUEST_FOR_DEMO</dt> <dd> <p>You can request a demo from the seller.</p> </dd> <dt>REQUEST_FOR_PRIVATE_OFFER</dt> <dd> <p>You can request a private offer from the seller.</p> </dd> <dt>TRY_FOR_FREE</dt> <dd> <p>The product offers a free trial.</p> </dd> </dl>"""
     content_type: "capo_marketplace_discovery.types.seller_engagement_content_type.SellerEngagementContentType"
     """<p>The format of the engagement value, such as a URL.</p>"""
     value: "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"

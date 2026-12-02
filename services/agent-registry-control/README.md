@@ -33,8 +33,8 @@ from capo_agent_registry_control import AsyncAgentRegistryControlClient
 
 async def main():
     async with AsyncAgentRegistryControlClient() as agent_registry_control:
-        # Example: paginate over list_registry_records
-        async for item in agent_registry_control.iter_list_registry_records():
+        # Example: paginate over list_publisher_associations
+        async for item in agent_registry_control.iter_list_publisher_associations():
             print(item)
 ```
 

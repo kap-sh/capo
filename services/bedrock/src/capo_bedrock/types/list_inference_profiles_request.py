@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_bedrock.types.inference_profile_type
     import capo_bedrock.types.max_results
     import capo_bedrock.types.pagination_token
+    import capo_bedrock.types.project_identifier
 
 
 class ListInferenceProfilesRequest(TypedDict, closed=True):
@@ -19,6 +20,10 @@ class ListInferenceProfilesRequest(TypedDict, closed=True):
         "capo_bedrock.types.inference_profile_type.InferenceProfileType"
     ]
     """<p>Filters for inference profiles that match the type you specify.</p> <ul> <li> <p> <code>SYSTEM_DEFINED</code> – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.</p> </li> <li> <p> <code>APPLICATION</code> – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.</p> </li> </ul>"""
+    project_identifier: NotRequired[
+        "capo_bedrock.types.project_identifier.ProjectIdentifier"
+    ]
+    """<p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> with <code>typeEquals</code> set to <code>APPLICATION</code> also causes a <code>ValidationException</code>. Omit <code>typeEquals</code> or set it to <code>SYSTEM_DEFINED</code> to list system-defined inference profiles for the project.</p>"""
 
 
 # --- restJson1 ser/de ---

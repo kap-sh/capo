@@ -16,6 +16,7 @@ import capo_sagemaker.types.list_projects_output
 import capo_sagemaker.types.project_sort_by
 import capo_sagemaker.types.project_sort_order
 import capo_sagemaker.types.project_summary_list
+import capo_sagemaker.types.project_type
 import capo_sagemaker.types.timestamp
 from capo_sagemaker._protocol.errors import parse_error_metadata_json
 from capo_sagemaker._rule_engine._endpoint_rule_set import EndpointParams, resolve

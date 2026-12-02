@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>Specifies whether the opportunity involves national security. The value is <code>Yes</code> if it does, or <code>No</code> if it doesn't.</p>"""
 NationalSecurity: TypeAlias = Literal[
     "Yes",
     "No",

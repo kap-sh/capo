@@ -10,22 +10,22 @@ PreparedStatementDetailsList: TypeAlias = list[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreparedStatementDetailsList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: PreparedStatementDetailsList) -> list:
     import capo_athena.types.prepared_statement
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.prepared_statement.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.prepared_statement.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> PreparedStatementDetailsList:
+def deserialize_json(data: list) -> PreparedStatementDetailsList:
     import capo_athena.types.prepared_statement
 
     out: PreparedStatementDetailsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.prepared_statement.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.prepared_statement.deserialize_json(item))
     return out

@@ -48,6 +48,7 @@ from .invalid_write_offset import InvalidWriteOffset as InvalidWriteOffset
 from .no_such_annotation import NoSuchAnnotation as NoSuchAnnotation
 from .no_such_bucket import NoSuchBucket as NoSuchBucket
 from .no_such_key import NoSuchKey as NoSuchKey
+from .no_such_part import NoSuchPart as NoSuchPart
 from .no_such_upload import NoSuchUpload as NoSuchUpload
 from .not_found import NotFound as NotFound
 from .object_already_in_active_tier_error import (

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class RevokeResourceRequest(TypedDict, closed=True):
     arn: "capo_eventbridgev2.types.revocable_resource_arn.RevocableResourceArn"
+    """<p>ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

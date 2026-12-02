@@ -60,7 +60,7 @@ class CreateFileSystemLustreConfiguration(TypedDict, closed=True):
     ]
     """<p>Sets the data compression configuration for the file system. <code>DataCompressionType</code> can have the following values:</p> <ul> <li> <p> <code>NONE</code> - (Default) Data compression is turned off when the file system is created.</p> </li> <li> <p> <code>LZ4</code> - Data compression is turned on with the LZ4 algorithm.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/LustreGuide/data-compression.html">Lustre data compression</a> in the <i>Amazon FSx for Lustre User Guide</i>.</p>"""
     efa_enabled: NotRequired["capo_fsx.types.flag.Flag"]
-    """<p>(Optional) Specifies whether Elastic Fabric Adapter (EFA) and GPUDirect Storage (GDS) support is enabled for the Amazon FSx for Lustre file system.</p> <p>(Default = <code>false</code>)</p>"""
+    """<p>(Optional) Specifies whether Elastic Fabric Adapter (EFA) and GPUDirect Storage (GDS) support is enabled for the Amazon FSx for Lustre file system.</p> <p>On file systems that use the Intelligent-Tiering storage class, you can enable EFA only when <code>ThroughputCapacity</code> is 4000 MBps or a multiple of 4000 MBps.</p> <p>(Default = <code>false</code>)</p>"""
     log_configuration: NotRequired[
         "capo_fsx.types.lustre_log_create_configuration.LustreLogCreateConfiguration"
     ]
@@ -76,7 +76,7 @@ class CreateFileSystemLustreConfiguration(TypedDict, closed=True):
     throughput_capacity: NotRequired[
         "capo_fsx.types.throughput_capacity_mbps.ThroughputCapacityMbps"
     ]
-    """<p>Specifies the throughput of an FSx for Lustre file system using the Intelligent-Tiering storage class, measured in megabytes per second (MBps). Valid values are 4000 MBps or multiples of 4000 MBps. You pay for the amount of throughput that you provision.</p>"""
+    """<p>Specifies the throughput of an FSx for Lustre file system using the Intelligent-Tiering storage class, measured in megabytes per second (MBps). Valid values are 1000 MBps, 2000 MBps, and multiples of 4000 MBps, up to a maximum of 2000000 MBps. You pay for the amount of throughput that you provision.</p>"""
     data_read_cache_configuration: NotRequired[
         "capo_fsx.types.lustre_read_cache_configuration.LustreReadCacheConfiguration"
     ]

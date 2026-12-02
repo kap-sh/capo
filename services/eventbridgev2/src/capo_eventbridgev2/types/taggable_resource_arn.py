@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources."""
+"""<p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>"""
 TaggableResourceArn: TypeAlias = str

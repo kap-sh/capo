@@ -5,14 +5,16 @@ from typing import TYPE_CHECKING
 from typing_extensions import TypedDict
 
 if TYPE_CHECKING:
-    import capo_continuum.types.collector_arn
+    import capo_continuum.types.association_collector_arn
     import capo_continuum.types.environment_id
 
 
 class DisassociateCollectorInput(TypedDict, closed=True):
     environment_id: "capo_continuum.types.environment_id.EnvironmentId"
     """The unique identifier of the Environment whose associations are updated."""
-    collector_arn: "capo_continuum.types.collector_arn.CollectorArn"
+    collector_arn: (
+        "capo_continuum.types.association_collector_arn.AssociationCollectorArn"
+    )
     """The ARN of the Collector to disassociate from this Environment."""
 
 

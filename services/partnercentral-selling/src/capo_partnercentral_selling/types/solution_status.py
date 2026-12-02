@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The status of a partner solution. <code>Active</code> means the solution is available, <code>Inactive</code> means it is no longer available, and <code>Draft</code> means it isn't published yet.</p>"""
 SolutionStatus: TypeAlias = Literal[
     "Active",
     "Inactive",

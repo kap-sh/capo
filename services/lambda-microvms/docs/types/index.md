@@ -36,6 +36,7 @@
 - [Hooks](hooks.md)
 - [IdlePolicy](idle_policy.md)
 - [ImageName](image_name.md)
+- [KmsKeyIdentifier](kms_key_identifier.md)
 - [ListManagedMicrovmImageVersionsInput](list_managed_microvm_image_versions_input.md)
 - [ListManagedMicrovmImageVersionsOutput](list_managed_microvm_image_versions_output.md)
 - [ListManagedMicrovmImagesInput](list_managed_microvm_images_input.md)

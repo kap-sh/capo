@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The name of a GitHub organization."""
+"""GitHub organization name."""
 GitHubOrganizationName: TypeAlias = str

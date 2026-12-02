@@ -16,6 +16,7 @@ import capo_dlm.errors.internal_server_exception
 import capo_dlm.errors.invalid_request_exception
 import capo_dlm.errors.limit_exceeded_exception
 import capo_dlm.errors.resource_not_found_exception
+import capo_dlm.types.cross_region_copy_configuration
 import capo_dlm.types.cross_region_copy_target_list
 import capo_dlm.types.exclusions
 import capo_dlm.types.policy_details

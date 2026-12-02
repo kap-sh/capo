@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class Transformer(TypedDict, closed=True):
     type: NotRequired["capo_eventbridgev2.types.transformer_type.TransformerType"]
-    """Transform type."""
+    """<p>Transform type.</p>"""
     jsonata_configuration: NotRequired[
         "capo_eventbridgev2.types.jsonata_configuration.JsonataConfiguration"
     ]
-    """JSONata expression configuration. Required when Type is JSONATA."""
+    """<p>JSONata expression configuration. Required when Type is JSONATA.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

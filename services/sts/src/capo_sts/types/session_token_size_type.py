@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The size, in bytes, of the session token returned in the Credentials for this response."""
+"""<p>The size, in bytes, of the session token returned in the Credentials for this response.</p>"""
 sessionTokenSizeType: TypeAlias = int

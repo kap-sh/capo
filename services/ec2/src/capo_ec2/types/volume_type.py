@@ -12,6 +12,8 @@ VolumeType: TypeAlias = Literal[
     "sc1",
     "st1",
     "gp3",
+    "gp3a",
+    "io2a",
 ]
 
 

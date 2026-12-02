@@ -17,7 +17,7 @@ class BatchUpdateWorkloadEstimateUsageResponse(TypedDict, closed=True):
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_errors.BatchUpdateWorkloadEstimateUsageErrors"
     ]
-    """<p> Returns the list of error reasons and usage line item IDs that could not be updated for the Workload estimate. </p>"""
+    """<p> Returns the list of error reasons and usage line item IDs that couldn't be updated for the Workload estimate. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

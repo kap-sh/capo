@@ -15,19 +15,21 @@ class VietnamAdditionalInfo(TypedDict, closed=True):
     enterprise_identification_number: NotRequired[
         "capo_taxsettings.types.enterprise_identification_number.EnterpriseIdentificationNumber"
     ]
-    """<p>The enterprise identification number for tax registration. This field must be provided for successful API operation.</p>"""
+    """<p>The enterprise identification number for tax registration. Required when <code>vatCreditMethod</code> is <code>true</code>; must not be specified when it is <code>false</code>.</p>"""
     electronic_transaction_code_number: NotRequired[
         "capo_taxsettings.types.electronic_transaction_code_number.ElectronicTransactionCodeNumber"
     ]
-    """<p>The electronic transaction code number on the tax return document. This field must be provided for successful API operation.</p>"""
+    """<p>The electronic transaction code number on the tax return document. Required when <code>vatCreditMethod</code> is <code>true</code>; must not be specified when it is <code>false</code>.</p>"""
     payment_voucher_number: NotRequired[
         "capo_taxsettings.types.payment_voucher_number.PaymentVoucherNumber"
     ]
-    """<p>The payment voucher number on the tax return payment document. This field must be provided for successful API operation.</p>"""
+    """<p>The payment voucher number on the tax return payment document. Required when <code>vatCreditMethod</code> is <code>true</code>; must not be specified when it is <code>false</code>.</p>"""
     payment_voucher_number_date: NotRequired[
         "capo_taxsettings.types.date_string.DateString"
     ]
-    """<p>The date on the tax return payment document. This field must be provided for successful API operation.</p>"""
+    """<p>The date on the tax return payment document. Required when <code>vatCreditMethod</code> is <code>true</code>; must not be specified when it is <code>false</code>.</p>"""
+    vat_credit_method: NotRequired["bool"]
+    """<p>Whether your business applies the VAT credit method in Vietnam. Specify <code>true</code> for a business (sector <code>Business</code>) or <code>false</code> for an individual (sector <code>Individual</code>).</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -45,6 +47,8 @@ def serialize_json(value: VietnamAdditionalInfo) -> dict:
         out["paymentVoucherNumber"] = value["payment_voucher_number"]
     if "payment_voucher_number_date" in value:
         out["paymentVoucherNumberDate"] = value["payment_voucher_number_date"]
+    if "vat_credit_method" in value:
+        out["vatCreditMethod"] = value["vat_credit_method"]
     return out
 
 
@@ -60,4 +64,6 @@ def deserialize_json(data: dict) -> VietnamAdditionalInfo:
         out["payment_voucher_number"] = data["paymentVoucherNumber"]
     if data.get("paymentVoucherNumberDate") is not None:
         out["payment_voucher_number_date"] = data["paymentVoucherNumberDate"]
+    if data.get("vatCreditMethod") is not None:
+        out["vat_credit_method"] = data["vatCreditMethod"]
     return out

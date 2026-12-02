@@ -12,6 +12,12 @@ SearchFilterType: TypeAlias = Literal[
     "PRICING_UNIT",
     "DEPLOYED_ON_AWS",
     "NUMBER_OF_PRODUCTS",
+    "CERTIFICATES",
+    "PRODUCT_ID",
+    "SPECIALIZATION",
+    "SPECIALIZATION_CATEGORY",
+    "SELLER_ENGAGEMENT",
+    "TRUST_CENTER",
 ]
 
 

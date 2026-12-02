@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 class MigrationOutputOverview(TypedDict, closed=True):
     bucket: "capo_s3tables.types.s3_bucket_arn.S3BucketARN"
-    """<p>The general purpose bucket that the migration writes every report to.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to.</p>"""
     table_compatibility_report: "capo_s3tables.types.report_overview.ReportOverview"
     """<p>The table compatibility report: the sample object that the schema is inferred from, the table-level findings, and one row for each destination column with its type change and how the migration policies apply to it. The migration writes it when planning finishes, before any data migrates. If planning fails, the report might not be written.</p>"""
     object_compatibility_report: "capo_s3tables.types.report_overview.ReportOverview"

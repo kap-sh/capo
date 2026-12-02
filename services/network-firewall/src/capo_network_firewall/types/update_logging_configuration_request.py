@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_network_firewall.types.enable_monitoring_dashboard
+    import capo_network_firewall.types.firewall_type
     import capo_network_firewall.types.logging_configuration
     import capo_network_firewall.types.resource_arn
     import capo_network_firewall.types.resource_name
@@ -16,6 +17,8 @@ class UpdateLoggingConfigurationRequest(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>"""
     firewall_name: NotRequired["capo_network_firewall.types.resource_name.ResourceName"]
     """<p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>"""
+    firewall_type: NotRequired["capo_network_firewall.types.firewall_type.FirewallType"]
+    """<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"""
     logging_configuration: NotRequired[
         "capo_network_firewall.types.logging_configuration.LoggingConfiguration"
     ]
@@ -33,6 +36,14 @@ def serialize_aws_json_1_0(value: UpdateLoggingConfigurationRequest) -> dict:
         out["FirewallArn"] = value["firewall_arn"]
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = (
+            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+                value["firewall_type"]
+            )
+        )
     if "logging_configuration" in value:
         import capo_network_firewall.types.logging_configuration
 
@@ -52,6 +63,14 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateLoggingConfigurationRequest:
         out["firewall_arn"] = data["FirewallArn"]
     if data.get("FirewallName") is not None:
         out["firewall_name"] = data["FirewallName"]
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
+                data["FirewallType"]
+            )
+        )
     if data.get("LoggingConfiguration") is not None:
         import capo_network_firewall.types.logging_configuration
 
@@ -72,6 +91,12 @@ def serialize_cbor(value: UpdateLoggingConfigurationRequest) -> dict:
         out["FirewallArn"] = value["firewall_arn"]
     if "firewall_name" in value:
         out["FirewallName"] = value["firewall_name"]
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+            value["firewall_type"]
+        )
     if "logging_configuration" in value:
         import capo_network_firewall.types.logging_configuration
 
@@ -91,6 +116,14 @@ def deserialize_cbor(data: dict) -> UpdateLoggingConfigurationRequest:
         out["firewall_arn"] = data["FirewallArn"]
     if data.get("FirewallName") is not None:
         out["firewall_name"] = data["FirewallName"]
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_cbor(
+                data["FirewallType"]
+            )
+        )
     if data.get("LoggingConfiguration") is not None:
         import capo_network_firewall.types.logging_configuration
 

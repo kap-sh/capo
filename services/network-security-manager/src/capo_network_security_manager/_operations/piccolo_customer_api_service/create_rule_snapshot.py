@@ -17,6 +17,7 @@ import capo_network_security_manager.errors.conflict_exception
 import capo_network_security_manager.errors.internal_server_exception
 import capo_network_security_manager.errors.resource_not_found_exception
 import capo_network_security_manager.errors.service_quota_exceeded_exception
+import capo_network_security_manager.errors.tag_policy_violation_exception
 import capo_network_security_manager.errors.throttling_exception
 import capo_network_security_manager.errors.validation_exception
 import capo_network_security_manager.types.create_rule_snapshot_input
@@ -61,6 +62,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ServiceQuotaExceededException":
             raise capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+                data, message, response=response
+            )
+        case "TagPolicyViolationException":
+            raise capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException.from_json(
                 data, message, response=response
             )
         case "ThrottlingException":

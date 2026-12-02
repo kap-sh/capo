@@ -22,8 +22,8 @@ class AthenaError(TypedDict, closed=True):
     """<p>Contains a short description of the error that occurred.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AthenaError) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: AthenaError) -> dict:
     out: dict = {}
     if "error_category" in value:
         out["ErrorCategory"] = value["error_category"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: AthenaError) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AthenaError:
+def deserialize_json(data: dict) -> AthenaError:
     out: AthenaError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCategory") is not None:
         out["error_category"] = data["ErrorCategory"]

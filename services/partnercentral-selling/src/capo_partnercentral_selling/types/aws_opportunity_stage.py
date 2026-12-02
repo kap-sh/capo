@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The stage of an AWS opportunity in its lifecycle.</p>"""
 AwsOpportunityStage: TypeAlias = Literal[
     "Not Started",
     "In Progress",

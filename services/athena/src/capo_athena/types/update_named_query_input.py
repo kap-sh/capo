@@ -24,10 +24,9 @@ class UpdateNamedQueryInput(TypedDict, closed=True):
     """<p>The contents of the query with all query statements.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateNamedQueryInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UpdateNamedQueryInput) -> dict:
     out: dict = {}
-    out["NamedQueryId"] = value["named_query_id"]
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
@@ -35,12 +34,8 @@ def serialize_aws_json_1_1(value: UpdateNamedQueryInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateNamedQueryInput:
+def deserialize_json(data: dict) -> UpdateNamedQueryInput:
     out: UpdateNamedQueryInput = {}  # type: ignore[typeddict-item]
-    if data.get("NamedQueryId") is not None:
-        out["named_query_id"] = data["NamedQueryId"]
-    else:
-        out["named_query_id"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

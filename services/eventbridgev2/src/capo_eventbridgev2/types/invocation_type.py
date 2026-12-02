@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""How a compute target is invoked: EVENT invokes asynchronously and returns once the target has accepted the request; REQUEST_RESPONSE waits for the target to finish and surfaces its result."""
+"""<p>How a compute target is invoked: EVENT invokes asynchronously and returns once the target has accepted the request; REQUEST_RESPONSE waits for the target to finish and surfaces its result.</p>"""
 InvocationType: TypeAlias = Literal[
     "EVENT",
     "REQUEST_RESPONSE",

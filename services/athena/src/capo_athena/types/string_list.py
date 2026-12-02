@@ -8,10 +8,10 @@ if TYPE_CHECKING:
 StringList: TypeAlias = list["capo_athena.types.string.String"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StringList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: StringList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> StringList:
+def deserialize_json(data: list) -> StringList:
     return [item for item in data if item is not None]

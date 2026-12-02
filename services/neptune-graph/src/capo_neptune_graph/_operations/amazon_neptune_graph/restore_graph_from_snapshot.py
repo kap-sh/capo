@@ -18,6 +18,7 @@ import capo_neptune_graph.errors.resource_not_found_exception
 import capo_neptune_graph.errors.service_quota_exceeded_exception
 import capo_neptune_graph.errors.throttling_exception
 import capo_neptune_graph.errors.validation_exception
+import capo_neptune_graph.types.compute_configuration
 import capo_neptune_graph.types.graph_status
 import capo_neptune_graph.types.restore_graph_from_snapshot_input
 import capo_neptune_graph.types.restore_graph_from_snapshot_output

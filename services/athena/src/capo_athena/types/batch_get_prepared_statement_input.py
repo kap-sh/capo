@@ -18,34 +18,29 @@ class BatchGetPreparedStatementInput(TypedDict, closed=True):
     """<p>The name of the workgroup to which the prepared statements belong.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetPreparedStatementInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: BatchGetPreparedStatementInput) -> dict:
     out: dict = {}
     import capo_athena.types.prepared_statement_name_list
 
     out["PreparedStatementNames"] = (
-        capo_athena.types.prepared_statement_name_list.serialize_aws_json_1_1(
+        capo_athena.types.prepared_statement_name_list.serialize_json(
             value["prepared_statement_names"]
         )
     )
-    out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetPreparedStatementInput:
+def deserialize_json(data: dict) -> BatchGetPreparedStatementInput:
     out: BatchGetPreparedStatementInput = {}  # type: ignore[typeddict-item]
     if data.get("PreparedStatementNames") is not None:
         import capo_athena.types.prepared_statement_name_list
 
         out["prepared_statement_names"] = (
-            capo_athena.types.prepared_statement_name_list.deserialize_aws_json_1_1(
+            capo_athena.types.prepared_statement_name_list.deserialize_json(
                 data["PreparedStatementNames"]
             )
         )
     else:
         out["prepared_statement_names"] = []
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     return out

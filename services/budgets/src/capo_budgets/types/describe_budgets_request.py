@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_budgets.types.account_id
     import capo_budgets.types.generic_string
     import capo_budgets.types.max_results_describe_budgets
+    import capo_budgets.types.metrics_filter
     import capo_budgets.types.nullable_boolean
 
 
@@ -24,6 +25,8 @@ class DescribeBudgetsRequest(TypedDict, closed=True):
         "capo_budgets.types.nullable_boolean.NullableBoolean"
     ]
     """<p>Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.</p>"""
+    metrics: NotRequired["capo_budgets.types.metrics_filter.MetricsFilter"]
+    """<p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -36,6 +39,12 @@ def serialize_aws_json_1_1(value: DescribeBudgetsRequest) -> dict:
         out["NextToken"] = value["next_token"]
     if "show_filter_expression" in value:
         out["ShowFilterExpression"] = value["show_filter_expression"]
+    if "metrics" in value:
+        import capo_budgets.types.metrics_filter
+
+        out["Metrics"] = capo_budgets.types.metrics_filter.serialize_aws_json_1_1(
+            value["metrics"]
+        )
     return out
 
 
@@ -51,4 +60,10 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetsRequest:
         out["next_token"] = data["NextToken"]
     if data.get("ShowFilterExpression") is not None:
         out["show_filter_expression"] = data["ShowFilterExpression"]
+    if data.get("Metrics") is not None:
+        import capo_budgets.types.metrics_filter
+
+        out["metrics"] = capo_budgets.types.metrics_filter.deserialize_aws_json_1_1(
+            data["Metrics"]
+        )
     return out

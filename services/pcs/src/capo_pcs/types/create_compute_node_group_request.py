@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_pcs.types.compute_node_group_name
     import capo_pcs.types.compute_node_group_slurm_configuration_request
     import capo_pcs.types.custom_launch_template
+    import capo_pcs.types.instance_health_checks_request
     import capo_pcs.types.instance_list
     import capo_pcs.types.instance_profile_arn
     import capo_pcs.types.key_pair_name
@@ -70,6 +71,10 @@ class CreateComputeNodeGroupRequest(TypedDict, closed=True):
         "capo_pcs.types.node_lifecycle_actions_request.NodeLifecycleActionsRequest"
     ]
     """<p>The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.</p>"""
+    instance_health_checks: NotRequired[
+        "capo_pcs.types.instance_health_checks_request.InstanceHealthChecksRequest"
+    ]
+    """<p>The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object (<code>{}</code>). Instance health checks require Slurm version 26.05 or later.</p>"""
     client_token: NotRequired["capo_pcs.types.sb_client_token.SBClientToken"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.</p>"""
     tags: NotRequired["capo_pcs.types.request_tag_map.RequestTagMap"]
@@ -153,6 +158,14 @@ def serialize_aws_json_1_0(value: CreateComputeNodeGroupRequest) -> dict:
         out["nodeLifecycleActions"] = (
             capo_pcs.types.node_lifecycle_actions_request.serialize_aws_json_1_0(
                 value["node_lifecycle_actions"]
+            )
+        )
+    if "instance_health_checks" in value:
+        import capo_pcs.types.instance_health_checks_request
+
+        out["instanceHealthChecks"] = (
+            capo_pcs.types.instance_health_checks_request.serialize_aws_json_1_0(
+                value["instance_health_checks"]
             )
         )
     if "client_token" in value:
@@ -264,6 +277,14 @@ def deserialize_aws_json_1_0(data: dict) -> CreateComputeNodeGroupRequest:
         out["node_lifecycle_actions"] = (
             capo_pcs.types.node_lifecycle_actions_request.deserialize_aws_json_1_0(
                 data["nodeLifecycleActions"]
+            )
+        )
+    if data.get("instanceHealthChecks") is not None:
+        import capo_pcs.types.instance_health_checks_request
+
+        out["instance_health_checks"] = (
+            capo_pcs.types.instance_health_checks_request.deserialize_aws_json_1_0(
+                data["instanceHealthChecks"]
             )
         )
     if data.get("clientToken") is not None:

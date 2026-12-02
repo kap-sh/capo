@@ -9,6 +9,7 @@ RecordType: TypeAlias = Literal[
     "CUSTOM",
     "SKILL",
     "GATEWAY",
+    "WEB_BOT",
 ]
 
 

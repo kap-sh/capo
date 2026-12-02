@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class LogConfiguration(TypedDict, closed=True):
     level: NotRequired["capo_eventbridgev2.types.log_level.LogLevel"]
-    """Minimum log level. Records below this level are not emitted. Defaults to OFF."""
+    """<p>Minimum log level. Records below this level are not emitted. Defaults to OFF.</p>"""
     include_payload: NotRequired[
         "capo_eventbridgev2.types.include_payload.IncludePayload"
     ]
-    """Whether the customer event payload is embedded in log records. Defaults to ON_ERROR_ONLY."""
+    """<p>Whether the customer event payload is embedded in log records. Defaults to ON_ERROR_ONLY.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

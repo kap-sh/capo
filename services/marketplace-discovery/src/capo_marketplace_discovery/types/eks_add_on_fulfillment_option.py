@@ -28,7 +28,7 @@ class EksAddOnFulfillmentOption(TypedDict, closed=True):
     ]
     """<p>The operating systems supported by this EKS add-on.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to deploy and use this EKS add-on.</p>"""
     aws_supported_services: NotRequired[

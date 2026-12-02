@@ -10,16 +10,20 @@ from typing_extensions import Never
 import capo_acm_pca._auth._signers
 import capo_acm_pca._auth._sigv4
 import capo_acm_pca._protocol.eventstream
+import capo_acm_pca.errors.conflict_exception
 import capo_acm_pca.errors.invalid_args_exception
 import capo_acm_pca.errors.invalid_arn_exception
 import capo_acm_pca.errors.invalid_state_exception
 import capo_acm_pca.errors.limit_exceeded_exception
 import capo_acm_pca.errors.malformed_csr_exception
+import capo_acm_pca.errors.request_failed_exception
+import capo_acm_pca.errors.request_in_progress_exception
 import capo_acm_pca.errors.resource_not_found_exception
 import capo_acm_pca.types.api_passthrough
 import capo_acm_pca.types.csr_blob
 import capo_acm_pca.types.issue_certificate_request
 import capo_acm_pca.types.issue_certificate_response
+import capo_acm_pca.types.issue_certificate_return_value
 import capo_acm_pca.types.signing_algorithm
 import capo_acm_pca.types.validity
 from capo_acm_pca._protocol import cbor
@@ -35,6 +39,10 @@ from capo_acm_pca.errors import UnknownServiceError
 def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
+        case "ConflictException":
+            raise capo_acm_pca.errors.conflict_exception.ConflictException.from_cbor(
+                data, message, response=response
+            )
         case "InvalidArgsException":
             raise capo_acm_pca.errors.invalid_args_exception.InvalidArgsException.from_cbor(
                 data, message, response=response
@@ -53,6 +61,14 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "MalformedCSRException":
             raise capo_acm_pca.errors.malformed_csr_exception.MalformedCSRException.from_cbor(
+                data, message, response=response
+            )
+        case "RequestFailedException":
+            raise capo_acm_pca.errors.request_failed_exception.RequestFailedException.from_cbor(
+                data, message, response=response
+            )
+        case "RequestInProgressException":
+            raise capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException.from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":

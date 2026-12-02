@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class PutKeyRequestListItem(TypedDict, closed=True):
     key: "capo_cloudfront_keyvaluestore.types.key.Key"
-    """<p>The key of the key value pair list item to put.</p>"""
+    """<p>The key of the key-value pair list item to put.</p>"""
     value: "capo_cloudfront_keyvaluestore.types.value.Value"
-    """<p>The value for the key value pair to put.</p>"""
+    """<p>The value for the key-value pair to put.</p>"""
 
 
 # --- restJson1 ser/de ---

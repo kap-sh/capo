@@ -24,41 +24,12 @@ class GetQueryResultsInput(TypedDict, closed=True):
     """<p> When you set this to <code>DATA_ROWS</code> or empty, <code>GetQueryResults</code> returns the query results in rows. If set to <code>DATA_MANIFEST</code>, it returns the manifest file in rows. Only the query types <code>CREATE TABLE AS SELECT</code>, <code>UNLOAD</code>, and <code>INSERT</code> can generate a manifest file. If you use <code>DATA_MANIFEST</code> for other query types, the query will fail. </p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQueryResultsInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetQueryResultsInput) -> dict:
     out: dict = {}
-    out["QueryExecutionId"] = value["query_execution_id"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "query_result_type" in value:
-        import capo_athena.types.query_result_type
-
-        out["QueryResultType"] = (
-            capo_athena.types.query_result_type.serialize_aws_json_1_1(
-                value["query_result_type"]
-            )
-        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetQueryResultsInput:
+def deserialize_json(data: dict) -> GetQueryResultsInput:
     out: GetQueryResultsInput = {}  # type: ignore[typeddict-item]
-    if data.get("QueryExecutionId") is not None:
-        out["query_execution_id"] = data["QueryExecutionId"]
-    else:
-        out["query_execution_id"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("QueryResultType") is not None:
-        import capo_athena.types.query_result_type
-
-        out["query_result_type"] = (
-            capo_athena.types.query_result_type.deserialize_aws_json_1_1(
-                data["QueryResultType"]
-            )
-        )
     return out

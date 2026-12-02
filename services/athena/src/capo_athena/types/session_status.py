@@ -27,78 +27,72 @@ class SessionStatus(TypedDict, closed=True):
     """<p>The reason for the session state change (for example, canceled because the session was terminated).</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionStatus) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: SessionStatus) -> dict:
     out: dict = {}
     if "start_date_time" in value:
         import capo_athena.types.date
 
-        out["StartDateTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["StartDateTime"] = capo_athena.types.date.serialize_json(
             value["start_date_time"]
         )
     if "last_modified_date_time" in value:
         import capo_athena.types.date
 
-        out["LastModifiedDateTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["LastModifiedDateTime"] = capo_athena.types.date.serialize_json(
             value["last_modified_date_time"]
         )
     if "end_date_time" in value:
         import capo_athena.types.date
 
-        out["EndDateTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["EndDateTime"] = capo_athena.types.date.serialize_json(
             value["end_date_time"]
         )
     if "idle_since_date_time" in value:
         import capo_athena.types.date
 
-        out["IdleSinceDateTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["IdleSinceDateTime"] = capo_athena.types.date.serialize_json(
             value["idle_since_date_time"]
         )
     if "state" in value:
         import capo_athena.types.session_state
 
-        out["State"] = capo_athena.types.session_state.serialize_aws_json_1_1(
-            value["state"]
-        )
+        out["State"] = capo_athena.types.session_state.serialize_json(value["state"])
     if "state_change_reason" in value:
         out["StateChangeReason"] = value["state_change_reason"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionStatus:
+def deserialize_json(data: dict) -> SessionStatus:
     out: SessionStatus = {}  # type: ignore[typeddict-item]
     if data.get("StartDateTime") is not None:
         import capo_athena.types.date
 
-        out["start_date_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["start_date_time"] = capo_athena.types.date.deserialize_json(
             data["StartDateTime"]
         )
     if data.get("LastModifiedDateTime") is not None:
         import capo_athena.types.date
 
-        out["last_modified_date_time"] = (
-            capo_athena.types.date.deserialize_aws_json_1_1(
-                data["LastModifiedDateTime"]
-            )
+        out["last_modified_date_time"] = capo_athena.types.date.deserialize_json(
+            data["LastModifiedDateTime"]
         )
     if data.get("EndDateTime") is not None:
         import capo_athena.types.date
 
-        out["end_date_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["end_date_time"] = capo_athena.types.date.deserialize_json(
             data["EndDateTime"]
         )
     if data.get("IdleSinceDateTime") is not None:
         import capo_athena.types.date
 
-        out["idle_since_date_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["idle_since_date_time"] = capo_athena.types.date.deserialize_json(
             data["IdleSinceDateTime"]
         )
     if data.get("State") is not None:
         import capo_athena.types.session_state
 
-        out["state"] = capo_athena.types.session_state.deserialize_aws_json_1_1(
-            data["State"]
-        )
+        out["state"] = capo_athena.types.session_state.deserialize_json(data["State"])
     if data.get("StateChangeReason") is not None:
         out["state_change_reason"] = data["StateChangeReason"]
     return out

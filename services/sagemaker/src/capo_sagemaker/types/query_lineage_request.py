@@ -23,6 +23,8 @@ class QueryLineageRequest(TypedDict, closed=True):
     """<p>Associations between lineage entities have a direction. This parameter determines the direction from the StartArn(s) that the query traverses.</p>"""
     include_edges: NotRequired["capo_sagemaker.types.boolean.Boolean"]
     """<p> Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>"""
+    include_source: NotRequired["capo_sagemaker.types.boolean.Boolean"]
+    """<p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>"""
     filters: NotRequired["capo_sagemaker.types.query_filters.QueryFilters"]
     """<p>A set of filtering parameters that allow you to specify which entities should be returned.</p> <ul> <li> <p>Properties - Key-value pairs to match on the lineage entities' properties.</p> </li> <li> <p>LineageTypes - A set of lineage entity types to match on. For example: <code>TrialComponent</code>, <code>Artifact</code>, or <code>Context</code>.</p> </li> <li> <p>CreatedBefore - Filter entities created before this date.</p> </li> <li> <p>ModifiedBefore - Filter entities modified before this date.</p> </li> <li> <p>ModifiedAfter - Filter entities modified after this date.</p> </li> </ul>"""
     max_depth: NotRequired[
@@ -56,6 +58,8 @@ def serialize_aws_json_1_1(value: QueryLineageRequest) -> dict:
         )
     if "include_edges" in value:
         out["IncludeEdges"] = value["include_edges"]
+    if "include_source" in value:
+        out["IncludeSource"] = value["include_source"]
     if "filters" in value:
         import capo_sagemaker.types.query_filters
 
@@ -89,6 +93,8 @@ def deserialize_aws_json_1_1(data: dict) -> QueryLineageRequest:
         )
     if data.get("IncludeEdges") is not None:
         out["include_edges"] = data["IncludeEdges"]
+    if data.get("IncludeSource") is not None:
+        out["include_source"] = data["IncludeSource"]
     if data.get("Filters") is not None:
         import capo_sagemaker.types.query_filters
 

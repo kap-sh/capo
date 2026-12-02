@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class DescribeSubscriberRequest(TypedDict, closed=True):
     subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.scope_identifier
     import capo_network_security_manager.types.scope_name
     import capo_network_security_manager.types.scope_summary
+    import capo_network_security_manager.types.specialized_scope_type
     import capo_network_security_manager.types.tag_map
     import capo_network_security_manager.types.update_scope_input
     import capo_network_security_manager.types.update_scope_output
@@ -67,6 +68,9 @@ class Scope:
         scope_description: Optional[
             "capo_network_security_manager.types.description.Description"
         ] = None,
+        specialized_scope_type: Optional[
+            "capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType"
+        ] = None,
         is_published: Optional[
             "capo_network_security_manager.types.is_published.IsPublished"
         ] = None,
@@ -79,6 +83,7 @@ class Scope:
             scope_name: <p>The name of the scope.</p>
             scope_description: <p>A description of the scope.</p>
             scope_configuration: <p>The configuration that defines which accounts and resources are in scope.</p>
+            specialized_scope_type: <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
             is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
             tags: <p>The tags to add to the resource when it is created.</p>
 
@@ -126,6 +131,8 @@ class Scope:
         input_["client_token"] = client_token
         if scope_description is not None:
             input_["scope_description"] = scope_description
+        if specialized_scope_type is not None:
+            input_["specialized_scope_type"] = specialized_scope_type
         if is_published is not None:
             input_["is_published"] = is_published
         if tags is not None:
@@ -420,6 +427,7 @@ class Scope:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -549,6 +557,9 @@ class AsyncScope:
         scope_description: Optional[
             "capo_network_security_manager.types.description.Description"
         ] = None,
+        specialized_scope_type: Optional[
+            "capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType"
+        ] = None,
         is_published: Optional[
             "capo_network_security_manager.types.is_published.IsPublished"
         ] = None,
@@ -561,6 +572,7 @@ class AsyncScope:
             scope_name: <p>The name of the scope.</p>
             scope_description: <p>A description of the scope.</p>
             scope_configuration: <p>The configuration that defines which accounts and resources are in scope.</p>
+            specialized_scope_type: <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
             is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
             tags: <p>The tags to add to the resource when it is created.</p>
 
@@ -609,6 +621,8 @@ class AsyncScope:
         input_["client_token"] = client_token
         if scope_description is not None:
             input_["scope_description"] = scope_description
+        if specialized_scope_type is not None:
+            input_["specialized_scope_type"] = specialized_scope_type
         if is_published is not None:
             input_["is_published"] = is_published
         if tags is not None:
@@ -907,6 +921,7 @@ class AsyncScope:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.

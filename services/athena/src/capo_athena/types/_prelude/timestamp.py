@@ -3,8 +3,8 @@
 import datetime
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: datetime.datetime) -> float:
+# --- restJson1 ser/de ---
+def serialize_json(value: datetime.datetime) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -13,5 +13,5 @@ def serialize_aws_json_1_1(value: datetime.datetime) -> float:
     return value.timestamp()
 
 
-def deserialize_aws_json_1_1(data: float) -> datetime.datetime:
+def deserialize_json(data: float) -> datetime.datetime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class DeleteEventBusRequest(TypedDict, closed=True):
     event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

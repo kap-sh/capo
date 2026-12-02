@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A score that AWS assigns to show how likely an opportunity is to succeed. Valid values are <code>High</code>, <code>Medium</code>, and <code>Low</code>.</p>"""
 EngagementScore: TypeAlias = Literal[
     "High",
     "Medium",

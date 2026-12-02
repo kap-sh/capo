@@ -268,6 +268,8 @@
 - [SlaStatus](sla_status.md)
 - [SlaTargetTime](sla_target_time.md)
 - [SlaType](sla_type.md)
+- [SlaUpdateConfiguration](sla_update_configuration.md)
+- [SlaUpdateContent](sla_update_content.md)
 - [Sort](sort.md)
 - [SortList](sort_list.md)
 - [StartMergeCasesRequest](start_merge_cases_request.md)

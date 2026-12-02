@@ -15,6 +15,7 @@ import capo_backup.errors.invalid_parameter_value_exception
 import capo_backup.errors.missing_parameter_value_exception
 import capo_backup.errors.service_unavailable_exception
 import capo_backup.types.resource_type_management_preference
+import capo_backup.types.resource_type_opt_in_incremental
 import capo_backup.types.resource_type_opt_in_preference
 import capo_backup.types.update_region_settings_input
 from capo_backup._protocol.errors import parse_error_metadata_json

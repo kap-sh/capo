@@ -8,6 +8,7 @@ GranteeType: TypeAlias = Literal[
     "DIRECTORY_USER",
     "DIRECTORY_GROUP",
     "IAM",
+    "ATTRIBUTE",
 ]
 
 

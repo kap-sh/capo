@@ -24,7 +24,7 @@ class PutDeploymentParameterRequest(TypedDict, closed=True):
     agreement_id: "capo_marketplace_deployment.types.resource_id.ResourceId"
     """<p>The unique identifier of the agreement.</p>"""
     deployment_parameter: "capo_marketplace_deployment.types.deployment_parameter_input.DeploymentParameterInput"
-    """<p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secret Manager resource.</p>"""
+    """<p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>"""
     tags: NotRequired["capo_marketplace_deployment.types.tags_map.TagsMap"]
     """<p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>"""
     expiration_date: NotRequired["datetime.datetime"]

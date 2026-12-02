@@ -16,7 +16,7 @@ class PublishedDateFilter(TypedDict, closed=True):
     published_before: NotRequired[
         "capo_bedrock_agentcore.types.date_timestamp.DateTimestamp"
     ]
-    """<p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>"""
+    """<p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

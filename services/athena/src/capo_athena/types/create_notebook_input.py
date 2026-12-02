@@ -21,22 +21,17 @@ class CreateNotebookInput(TypedDict, closed=True):
     """<p>A unique case-sensitive string used to ensure the request to create the notebook is idempotent (executes only once).</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for you. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotebookInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateNotebookInput) -> dict:
     out: dict = {}
-    out["WorkGroup"] = value["work_group"]
     out["Name"] = value["name"]
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateNotebookInput:
+def deserialize_json(data: dict) -> CreateNotebookInput:
     out: CreateNotebookInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     else:

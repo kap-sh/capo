@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The website URL of a lead's company.</p>"""
 LeadWebsiteUrl: TypeAlias = str

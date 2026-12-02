@@ -15,17 +15,12 @@ class GetCapacityAssignmentConfigurationInput(TypedDict, closed=True):
     """<p>The name of the capacity reservation to retrieve the capacity assignment configuration for.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCapacityAssignmentConfigurationInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetCapacityAssignmentConfigurationInput) -> dict:
     out: dict = {}
-    out["CapacityReservationName"] = value["capacity_reservation_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetCapacityAssignmentConfigurationInput:
+def deserialize_json(data: dict) -> GetCapacityAssignmentConfigurationInput:
     out: GetCapacityAssignmentConfigurationInput = {}  # type: ignore[typeddict-item]
-    if data.get("CapacityReservationName") is not None:
-        out["capacity_reservation_name"] = data["CapacityReservationName"]
-    else:
-        out["capacity_reservation_name"] = ""
     return out

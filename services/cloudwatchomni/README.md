@@ -18,9 +18,9 @@ from capo_cloudwatchomni import AsyncCloudWatchOmniClient
 
 async def main():
     async with AsyncCloudWatchOmniClient() as cloud_watch_omni:
-        # Example: call the create_access_grant operation
-        response = await cloud_watch_omni.create_access_grant()
-        print(response["access_grant"])
+        # Example: call the batch_get_omni_slo_report operation
+        response = await cloud_watch_omni.batch_get_omni_slo_report()
+        print(response["reports"])
 ```
 
 ## Pagination
@@ -50,7 +50,7 @@ from capo_cloudwatchomni.error import AccessDeniedException
 async def main():
     async with AsyncCloudWatchOmniClient() as cloud_watch_omni:
         try:
-            await cloud_watch_omni.create_access_grant()
+            await cloud_watch_omni.batch_get_omni_slo_report()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -71,11 +71,11 @@ from capo_cloudwatchomni import AsyncCloudWatchOmniClient
 async def main():
     async with AsyncCloudWatchOmniClient() as cloud_watch_omni:
         # Default: 3 attempts for every operation
-        response = await cloud_watch_omni.create_access_grant()
+        response = await cloud_watch_omni.batch_get_omni_slo_report()
 
         # Override per operation
-        response = await cloud_watch_omni.create_access_grant(config_overrides={"retry_max_attempts": 5})
+        response = await cloud_watch_omni.batch_get_omni_slo_report(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await cloud_watch_omni.create_access_grant(config_overrides={"retry_max_attempts": 1})
+        response = await cloud_watch_omni.batch_get_omni_slo_report(config_overrides={"retry_max_attempts": 1})
 ```

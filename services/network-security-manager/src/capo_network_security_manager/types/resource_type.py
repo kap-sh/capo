@@ -11,6 +11,7 @@ ResourceType: TypeAlias = Literal[
     "AWS::WAFv2::WebACL",
     "AWS::Shield::Protection",
     "AWS::ShieldRegional::Protection",
+    "AWS::EC2::VPC",
 ]
 
 

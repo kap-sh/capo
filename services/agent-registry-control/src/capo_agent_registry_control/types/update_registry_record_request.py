@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.updated_description
     import capo_agent_registry_control.types.updated_descriptors
     import capo_agent_registry_control.types.updated_display_name
+    import capo_agent_registry_control.types.updated_registry_record_artifact
 
 
 class UpdateRegistryRecordRequest(TypedDict, closed=True):
@@ -42,6 +43,10 @@ class UpdateRegistryRecordRequest(TypedDict, closed=True):
         "capo_agent_registry_control.types.updated_descriptors.UpdatedDescriptors"
     ]
     """<p>The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.</p>"""
+    artifact: NotRequired[
+        "capo_agent_registry_control.types.updated_registry_record_artifact.UpdatedRegistryRecordArtifact"
+    ]
+    """<p>The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify <code>optionalValue</code> to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove <code>skillPackage</code>. A request that changes <code>skillMd.data</code> replaces the record's package with that text, even if you omit this member.</p>"""
     record_version: NotRequired[
         "capo_agent_registry_control.types.registry_record_version.RegistryRecordVersion"
     ]
@@ -51,7 +56,9 @@ class UpdateRegistryRecordRequest(TypedDict, closed=True):
     ]
     """<p>The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (<code>true</code> or <code>false</code>). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.</p>"""
     trigger_synchronization: NotRequired["bool"]
-    """<p>Whether to trigger synchronization of the record's descriptor content from its source</p>"""
+    """<p>Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored <code>skillMd.source</code> or <code>skillPackage.source</code> again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.</p>"""
+    force_authentication: NotRequired["bool"]
+    """<p>Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with <code>triggerSynchronization</code>, for a GitHub source whose credential provider uses the <code>AUTHORIZATION_CODE</code> grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.</p>"""
     provenance: NotRequired[
         "capo_agent_registry_control.types.provenance_list.ProvenanceList"
     ]
@@ -95,6 +102,14 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
                 value["descriptors"]
             )
         )
+    if "artifact" in value:
+        import capo_agent_registry_control.types.updated_registry_record_artifact
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.updated_registry_record_artifact.serialize_json(
+                value["artifact"]
+            )
+        )
     if "record_version" in value:
         out["recordVersion"] = value["record_version"]
     if "custom_metadata" in value:
@@ -107,6 +122,8 @@ def serialize_json(value: UpdateRegistryRecordRequest) -> dict:
         )
     if "trigger_synchronization" in value:
         out["triggerSynchronization"] = value["trigger_synchronization"]
+    if "force_authentication" in value:
+        out["forceAuthentication"] = value["force_authentication"]
     if "provenance" in value:
         import capo_agent_registry_control.types.provenance_list
 
@@ -154,6 +171,14 @@ def deserialize_json(data: dict) -> UpdateRegistryRecordRequest:
                 data["descriptors"]
             )
         )
+    if data.get("artifact") is not None:
+        import capo_agent_registry_control.types.updated_registry_record_artifact
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.updated_registry_record_artifact.deserialize_json(
+                data["artifact"]
+            )
+        )
     if data.get("recordVersion") is not None:
         out["record_version"] = data["recordVersion"]
     if data.get("customMetadata") is not None:
@@ -166,6 +191,8 @@ def deserialize_json(data: dict) -> UpdateRegistryRecordRequest:
         )
     if data.get("triggerSynchronization") is not None:
         out["trigger_synchronization"] = data["triggerSynchronization"]
+    if data.get("forceAuthentication") is not None:
+        out["force_authentication"] = data["forceAuthentication"]
     if data.get("provenance") is not None:
         import capo_agent_registry_control.types.provenance_list
 
@@ -193,6 +220,14 @@ def redact_sensitive(value: UpdateRegistryRecordRequest) -> dict[str, Any]:
         out["descriptors"] = (
             capo_agent_registry_control.types.updated_descriptors.redact_sensitive(
                 value["descriptors"]
+            )
+        )
+    if "artifact" in value:
+        import capo_agent_registry_control.types.updated_registry_record_artifact
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.updated_registry_record_artifact.redact_sensitive(
+                value["artifact"]
             )
         )
     if "custom_metadata" in value:

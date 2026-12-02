@@ -9,9 +9,9 @@ from capo_bcm_pricing_calculator.errors import ServiceError
 class ConflictException_(TypedDict, closed=True):
     message: "str"
     resource_id: "str"
-    """<p> The identifier of the resource that was not found. </p>"""
+    """<p> The identifier of the resource that is in a conflicting state. </p>"""
     resource_type: "str"
-    """<p> The type of the resource that was not found. </p>"""
+    """<p> The type of the resource that is in a conflicting state. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

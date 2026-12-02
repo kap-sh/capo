@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 from capo_cloudformation._protocol.xml import Element
 
 if TYPE_CHECKING:
+    import capo_cloudformation.types.hook_category
     import capo_cloudformation.types.hook_result_id
     import capo_cloudformation.types.hook_status
     import capo_cloudformation.types.hook_type_arn
@@ -27,6 +28,8 @@ class ListHookResultsInput(TypedDict, closed=True):
     """<p>Filters results by the status of Hook invocations. Can only be used in combination with <code>TypeArn</code>. Valid values are:</p> <ul> <li> <p> <code>HOOK_IN_PROGRESS</code>: The Hook is currently running.</p> </li> <li> <p> <code>HOOK_COMPLETE_SUCCEEDED</code>: The Hook completed successfully.</p> </li> <li> <p> <code>HOOK_COMPLETE_FAILED</code>: The Hook completed but failed validation.</p> </li> <li> <p> <code>HOOK_FAILED</code>: The Hook encountered an error during execution.</p> </li> </ul>"""
     next_token: NotRequired["capo_cloudformation.types.next_token.NextToken"]
     """<p>The token for the next set of items to return. (You received this token from a previous call.)</p>"""
+    hook_category: NotRequired["capo_cloudformation.types.hook_category.HookCategory"]
+    """<p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p> <dl> <dt> MANAGED </dt> <dd> <p>Results from Hooks managed by Amazon Web Services.</p> </dd> <dt> CUSTOM </dt> <dd> <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p> </dd> </dl>"""
 
 
 # --- awsQuery ser/de ---
@@ -52,6 +55,12 @@ def serialize_query(
         )
     if "next_token" in value:
         pairs.append((f"{key_prefix}NextToken", str(value["next_token"])))
+    if "hook_category" in value:
+        import capo_cloudformation.types.hook_category
+
+        capo_cloudformation.types.hook_category.serialize_query(
+            value["hook_category"], pairs, f"{key_prefix}HookCategory"
+        )
 
 
 def deserialize_query(el: Element) -> ListHookResultsInput:
@@ -81,4 +90,13 @@ def deserialize_query(el: Element) -> ListHookResultsInput:
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
         out["next_token"] = str(child_next_token.text or "")
+    child_hook_category = el.find("HookCategory")
+    if child_hook_category is not None:
+        import capo_cloudformation.types.hook_category
+
+        out["hook_category"] = (
+            capo_cloudformation.types.hook_category.deserialize_query(
+                child_hook_category
+            )
+        )
     return out

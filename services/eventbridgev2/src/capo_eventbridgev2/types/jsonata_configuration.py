@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class JsonataConfiguration(TypedDict, closed=True):
     expression: "capo_eventbridgev2.types.string.String"
-    """JSONata expression to transform the event. Must be wrapped in {% %} delimiters."""
+    """<p>JSONata expression to transform the event. Must be wrapped in {% %} delimiters.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

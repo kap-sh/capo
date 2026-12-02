@@ -15,15 +15,17 @@ class PartnerEventsSourceConfiguration(TypedDict, closed=True):
     partner_event_source_arn: (
         "capo_eventbridgev2.types.partner_event_source_arn.PartnerEventSourceArn"
     )
+    """<p>ARN of the partner event source to forward. It is a partner-owned resource, so the account segment is empty: arn:aws:events:&lt;region&gt;::event-source/aws.partner/&lt;name&gt;.</p>"""
     pattern: NotRequired["capo_eventbridgev2.types.event_pattern.EventPattern"]
-    """A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no pattern is specified, all events from the partner event source are forwarded."""
+    """<p>A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no pattern is specified, all events from the partner event source are forwarded.</p>"""
     partner_bus_kms_key_identifier: NotRequired[
         "capo_eventbridgev2.types.kms_key_identifier.KmsKeyIdentifier"
     ]
+    """<p>Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events are encrypted with an AWS owned key.</p>"""
     on_failure_configuration: NotRequired[
         "capo_eventbridgev2.types.on_failure_configuration.OnFailureConfiguration"
     ]
-    """The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus."""
+    """<p>The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

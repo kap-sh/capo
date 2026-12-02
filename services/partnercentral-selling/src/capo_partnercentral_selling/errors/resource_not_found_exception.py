@@ -8,6 +8,7 @@ from capo_partnercentral_selling.errors import ServiceError
 
 class ResourceNotFoundException_(TypedDict, closed=True):
     message: NotRequired["str"]
+    """<p>A message that describes which resource the service couldn't find.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

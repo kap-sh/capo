@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A marketing channel that the partner uses for a marketing activity.</p>"""
 Channel: TypeAlias = Literal[
     "AWS Marketing Central",
     "Content Syndication",

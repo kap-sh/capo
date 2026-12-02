@@ -7,6 +7,8 @@ ValidationExceptionReason: TypeAlias = Literal[
     "fieldValidationFailed",
     "other",
     "invalidInboundEvent",
+    "kmsKeyNotFound",
+    "kmsKeyUnusable",
 ]
 
 

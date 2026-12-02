@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""An event pattern, as a JSON string, that selects which events match."""
+"""<p>An event pattern, as a JSON string, that selects which events match.</p>"""
 EventPattern: TypeAlias = str

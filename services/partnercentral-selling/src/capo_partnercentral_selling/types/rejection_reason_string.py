@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The reason for rejecting an engagement invitation.</p>"""
 RejectionReasonString: TypeAlias = str

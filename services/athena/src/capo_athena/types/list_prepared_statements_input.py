@@ -21,25 +21,12 @@ class ListPreparedStatementsInput(TypedDict, closed=True):
     """<p>The maximum number of results to return in this request.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPreparedStatementsInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListPreparedStatementsInput) -> dict:
     out: dict = {}
-    out["WorkGroup"] = value["work_group"]
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListPreparedStatementsInput:
+def deserialize_json(data: dict) -> ListPreparedStatementsInput:
     out: ListPreparedStatementsInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

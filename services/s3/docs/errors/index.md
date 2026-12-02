@@ -18,6 +18,7 @@
 - [NoSuchAnnotation](NoSuchAnnotation.md)
 - [NoSuchBucket](NoSuchBucket.md)
 - [NoSuchKey](NoSuchKey.md)
+- [NoSuchPart](NoSuchPart.md)
 - [NoSuchUpload](NoSuchUpload.md)
 - [NotFound](NotFound.md)
 - [ObjectAlreadyInActiveTierError](ObjectAlreadyInActiveTierError.md)

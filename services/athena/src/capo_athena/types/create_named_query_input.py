@@ -30,8 +30,8 @@ class CreateNamedQueryInput(TypedDict, closed=True):
     """<p>The name of the workgroup in which the named query is being created.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNamedQueryInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateNamedQueryInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CreateNamedQueryInput) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateNamedQueryInput:
+def deserialize_json(data: dict) -> CreateNamedQueryInput:
     out: CreateNamedQueryInput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

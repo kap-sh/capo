@@ -12,10 +12,10 @@ CapacityReservationStatus: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationStatus) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: CapacityReservationStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CapacityReservationStatus:
+def deserialize_json(data: str) -> CapacityReservationStatus:
     return cast(CapacityReservationStatus, data)

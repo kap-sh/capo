@@ -28,6 +28,12 @@ class CrawlerMetrics(TypedDict, closed=True):
     """<p>The number of tables updated by this crawler.</p>"""
     tables_deleted: "capo_glue.types.non_negative_integer.NonNegativeInteger"
     """<p>The number of tables deleted by this crawler.</p>"""
+    assets_created: "capo_glue.types.non_negative_integer.NonNegativeInteger"
+    """<p>The number of assets created by this crawler.</p>"""
+    assets_updated: "capo_glue.types.non_negative_integer.NonNegativeInteger"
+    """<p>The number of assets updated by this crawler.</p>"""
+    assets_deleted: "capo_glue.types.non_negative_integer.NonNegativeInteger"
+    """<p>The number of assets deleted by this crawler.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -67,6 +73,9 @@ def serialize_aws_json_1_1(value: CrawlerMetrics) -> dict:
     out["TablesCreated"] = value.get("tables_created", 0)
     out["TablesUpdated"] = value.get("tables_updated", 0)
     out["TablesDeleted"] = value.get("tables_deleted", 0)
+    out["AssetsCreated"] = value.get("assets_created", 0)
+    out["AssetsUpdated"] = value.get("assets_updated", 0)
+    out["AssetsDeleted"] = value.get("assets_deleted", 0)
     return out
 
 
@@ -102,4 +111,16 @@ def deserialize_aws_json_1_1(data: dict) -> CrawlerMetrics:
         out["tables_deleted"] = data["TablesDeleted"]
     else:
         out["tables_deleted"] = 0
+    if data.get("AssetsCreated") is not None:
+        out["assets_created"] = data["AssetsCreated"]
+    else:
+        out["assets_created"] = 0
+    if data.get("AssetsUpdated") is not None:
+        out["assets_updated"] = data["AssetsUpdated"]
+    else:
+        out["assets_updated"] = 0
+    if data.get("AssetsDeleted") is not None:
+        out["assets_deleted"] = data["AssetsDeleted"]
+    else:
+        out["assets_deleted"] = 0
     return out

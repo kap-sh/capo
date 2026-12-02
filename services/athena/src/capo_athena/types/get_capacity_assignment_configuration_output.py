@@ -15,26 +15,26 @@ class GetCapacityAssignmentConfigurationOutput(TypedDict, closed=True):
     """<p>The requested capacity assignment configuration for the specified capacity reservation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCapacityAssignmentConfigurationOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetCapacityAssignmentConfigurationOutput) -> dict:
     out: dict = {}
     import capo_athena.types.capacity_assignment_configuration
 
     out["CapacityAssignmentConfiguration"] = (
-        capo_athena.types.capacity_assignment_configuration.serialize_aws_json_1_1(
+        capo_athena.types.capacity_assignment_configuration.serialize_json(
             value["capacity_assignment_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetCapacityAssignmentConfigurationOutput:
+def deserialize_json(data: dict) -> GetCapacityAssignmentConfigurationOutput:
     out: GetCapacityAssignmentConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapacityAssignmentConfiguration") is not None:
         import capo_athena.types.capacity_assignment_configuration
 
         out["capacity_assignment_configuration"] = (
-            capo_athena.types.capacity_assignment_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.capacity_assignment_configuration.deserialize_json(
                 data["CapacityAssignmentConfiguration"]
             )
         )

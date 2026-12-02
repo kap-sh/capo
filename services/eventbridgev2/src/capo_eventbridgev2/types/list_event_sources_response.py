@@ -13,7 +13,9 @@ class ListEventSourcesResponse(TypedDict, closed=True):
     event_sources: NotRequired[
         "capo_eventbridgev2.types.event_source_summary_list.EventSourceSummaryList"
     ]
+    """<p>List of EventSource summaries.</p>"""
     next_token: NotRequired["capo_eventbridgev2.types.next_token.NextToken"]
+    """<p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

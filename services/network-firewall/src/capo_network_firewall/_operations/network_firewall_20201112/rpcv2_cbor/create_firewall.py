@@ -23,6 +23,7 @@ import capo_network_firewall.types.enabled_analysis_types
 import capo_network_firewall.types.encryption_configuration
 import capo_network_firewall.types.firewall
 import capo_network_firewall.types.firewall_status
+import capo_network_firewall.types.igw_firewall_configuration
 import capo_network_firewall.types.nat_gateway_create_mappings_list
 import capo_network_firewall.types.proxy_settings
 import capo_network_firewall.types.subnet_mappings

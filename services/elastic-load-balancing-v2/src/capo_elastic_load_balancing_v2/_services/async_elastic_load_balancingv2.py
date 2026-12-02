@@ -558,7 +558,7 @@ class AsyncElasticLoadBalancingv2Client:
             default_actions: <p>The actions for the default rule.</p>
             alpn_policy: <p>[TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:</p> <ul> <li> <p> <code>HTTP1Only</code> </p> </li> <li> <p> <code>HTTP2Only</code> </p> </li> <li> <p> <code>HTTP2Optional</code> </p> </li> <li> <p> <code>HTTP2Preferred</code> </p> </li> <li> <p> <code>None</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies">ALPN policies</a> in the <i>Network Load Balancers Guide</i>.</p>
             tags: <p>The tags to assign to the listener.</p>
-            mutual_authentication: <p>[HTTPS listeners] The mutual authentication configuration information.</p>
+            mutual_authentication: <p>[HTTPS and TLS listeners] The mutual authentication configuration information.</p>
 
         Raises:
             capo_elastic_load_balancing_v2.errors.alpn_policy_not_supported_exception.ALPNPolicyNotSupportedException: <p>The specified ALPN policy is not supported.</p>
@@ -1041,7 +1041,7 @@ class AsyncElasticLoadBalancingv2Client:
         ] = None,
         tags: Optional["capo_elastic_load_balancing_v2.types.tag_list.TagList"] = None,
     ) -> "capo_elastic_load_balancing_v2.types.create_trust_store_output.CreateTrustStoreOutput":
-        """<p>Creates a trust store.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html">Mutual TLS for Application Load Balancers</a>.</p>
+        """<p>Creates a trust store.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html">Mutual TLS for Application Load Balancers</a> or <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/mutual-authentication.html">Mutual TLS for Network Load Balancers</a>.</p>
 
         Args:
             name: <p>The name of the trust store.</p> <p>This name must be unique per region and can't be changed after creation.</p>
@@ -3148,7 +3148,7 @@ class AsyncElasticLoadBalancingv2Client:
             certificates: <p>[HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set <code>CertificateArn</code> to the certificate ARN but do not set <code>IsDefault</code>.</p>
             default_actions: <p>The actions for the default rule.</p>
             alpn_policy: <p>[TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:</p> <ul> <li> <p> <code>HTTP1Only</code> </p> </li> <li> <p> <code>HTTP2Only</code> </p> </li> <li> <p> <code>HTTP2Optional</code> </p> </li> <li> <p> <code>HTTP2Preferred</code> </p> </li> <li> <p> <code>None</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies">ALPN policies</a> in the <i>Network Load Balancers Guide</i>.</p>
-            mutual_authentication: <p>[HTTPS listeners] The mutual authentication configuration information.</p>
+            mutual_authentication: <p>[HTTPS and TLS listeners] The mutual authentication configuration information.</p>
 
         Raises:
             capo_elastic_load_balancing_v2.errors.alpn_policy_not_supported_exception.ALPNPolicyNotSupportedException: <p>The specified ALPN policy is not supported.</p>

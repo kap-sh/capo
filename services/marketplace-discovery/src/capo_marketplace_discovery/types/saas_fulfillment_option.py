@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import datetime
 
     import capo_marketplace_discovery.types.fulfillment_option_type
+    import capo_marketplace_discovery.types.saas_deployment_template_list
     import capo_marketplace_discovery.types.saas_quick_launch_status
     import capo_marketplace_discovery.types.url
 
@@ -24,13 +25,15 @@ class SaasFulfillmentOption(TypedDict, closed=True):
     fulfillment_url: NotRequired["str"]
     """<p>The URL of the seller's software registration landing page.</p>"""
     usage_instructions: NotRequired["str"]
-    """<p>Instructions on how to access and use this SaaS product.</p>"""
+    """<p>Instructions on how you access and use this SaaS product.</p>"""
     available_from_time: NotRequired["datetime.datetime"]
     """<p>The date and time when the SaaS product became available for fulfillment.</p>"""
     launch_url: NotRequired["capo_marketplace_discovery.types.url.URL"]
-    """<p>The URL that a buyer uses to launch the seller's SaaS product. This URL is distinct from <code>fulfillmentUrl</code>, which is the seller's software registration landing page.</p>"""
+    """<p>The URL that you use to launch the seller's SaaS product. This URL is distinct from <code>fulfillmentUrl</code>, which is the seller's software registration landing page.</p>"""
     quick_launch: "capo_marketplace_discovery.types.saas_quick_launch_status.SaasQuickLaunchStatus"
-    """<p>Specifies whether the SaaS product supports quick-launch deployment.</p>"""
+    """<p>Specifies whether the SaaS product supports Quick Launch deployment. This field has one of the following values:</p> <dl> <dt>DISABLED</dt> <dd> <p>The product does not support Quick Launch.</p> </dd> <dt>ENABLED</dt> <dd> <p>The product supports Quick Launch.</p> </dd> </dl>"""
+    deployment_templates: "capo_marketplace_discovery.types.saas_deployment_template_list.SaasDeploymentTemplateList"
+    """<p>The AWS CloudFormation deployment templates available for this SaaS product. The list is empty when no deployment templates are available.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -64,6 +67,13 @@ def serialize_json(value: SaasFulfillmentOption) -> dict:
     out["quickLaunch"] = (
         capo_marketplace_discovery.types.saas_quick_launch_status.serialize_json(
             value["quick_launch"]
+        )
+    )
+    import capo_marketplace_discovery.types.saas_deployment_template_list
+
+    out["deploymentTemplates"] = (
+        capo_marketplace_discovery.types.saas_deployment_template_list.serialize_json(
+            value.get("deployment_templates", [])
         )
     )
     return out
@@ -123,4 +133,14 @@ def deserialize_json(data: dict) -> SaasFulfillmentOption:
             "capo_marketplace_discovery.types.saas_quick_launch_status.SaasQuickLaunchStatus",
             "",
         )
+    if data.get("deploymentTemplates") is not None:
+        import capo_marketplace_discovery.types.saas_deployment_template_list
+
+        out["deployment_templates"] = (
+            capo_marketplace_discovery.types.saas_deployment_template_list.deserialize_json(
+                data["deploymentTemplates"]
+            )
+        )
+    else:
+        out["deployment_templates"] = []
     return out

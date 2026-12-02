@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 PolicyFirewallType: TypeAlias = Literal[
     "WAF",
     "SHIELD_ADVANCED",
+    "IGW_FIREWALL",
 ]
 
 

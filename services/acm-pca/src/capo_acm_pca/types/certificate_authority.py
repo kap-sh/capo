@@ -13,7 +13,9 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.certificate_authority_usage_mode
     import capo_acm_pca.types.failure_reason
     import capo_acm_pca.types.key_storage_security_standard
+    import capo_acm_pca.types.multi_region_configuration
     import capo_acm_pca.types.revocation_configuration
+    import capo_acm_pca.types.service_affiliation
     import capo_acm_pca.types.string
     import capo_acm_pca.types.t_stamp
 
@@ -60,7 +62,15 @@ class CertificateAuthority(TypedDict, closed=True):
     usage_mode: NotRequired[
         "capo_acm_pca.types.certificate_authority_usage_mode.CertificateAuthorityUsageMode"
     ]
-    """<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>"""
+    """<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>"""
+    service_affiliation: NotRequired[
+        "capo_acm_pca.types.service_affiliation.ServiceAffiliation"
+    ]
+    """<p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>"""
+    multi_region_configuration: NotRequired[
+        "capo_acm_pca.types.multi_region_configuration.MultiRegionConfiguration"
+    ]
+    """<p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -154,6 +164,22 @@ def serialize_aws_json_1_1(value: CertificateAuthority) -> dict:
         out["UsageMode"] = (
             capo_acm_pca.types.certificate_authority_usage_mode.serialize_aws_json_1_1(
                 value["usage_mode"]
+            )
+        )
+    if "service_affiliation" in value:
+        import capo_acm_pca.types.service_affiliation
+
+        out["ServiceAffiliation"] = (
+            capo_acm_pca.types.service_affiliation.serialize_aws_json_1_1(
+                value["service_affiliation"]
+            )
+        )
+    if "multi_region_configuration" in value:
+        import capo_acm_pca.types.multi_region_configuration
+
+        out["MultiRegionConfiguration"] = (
+            capo_acm_pca.types.multi_region_configuration.serialize_aws_json_1_1(
+                value["multi_region_configuration"]
             )
         )
     return out
@@ -255,6 +281,22 @@ def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
                 data["UsageMode"]
             )
         )
+    if data.get("ServiceAffiliation") is not None:
+        import capo_acm_pca.types.service_affiliation
+
+        out["service_affiliation"] = (
+            capo_acm_pca.types.service_affiliation.deserialize_aws_json_1_1(
+                data["ServiceAffiliation"]
+            )
+        )
+    if data.get("MultiRegionConfiguration") is not None:
+        import capo_acm_pca.types.multi_region_configuration
+
+        out["multi_region_configuration"] = (
+            capo_acm_pca.types.multi_region_configuration.deserialize_aws_json_1_1(
+                data["MultiRegionConfiguration"]
+            )
+        )
     return out
 
 
@@ -343,6 +385,22 @@ def serialize_cbor(value: CertificateAuthority) -> dict:
         out["UsageMode"] = (
             capo_acm_pca.types.certificate_authority_usage_mode.serialize_cbor(
                 value["usage_mode"]
+            )
+        )
+    if "service_affiliation" in value:
+        import capo_acm_pca.types.service_affiliation
+
+        out["ServiceAffiliation"] = (
+            capo_acm_pca.types.service_affiliation.serialize_cbor(
+                value["service_affiliation"]
+            )
+        )
+    if "multi_region_configuration" in value:
+        import capo_acm_pca.types.multi_region_configuration
+
+        out["MultiRegionConfiguration"] = (
+            capo_acm_pca.types.multi_region_configuration.serialize_cbor(
+                value["multi_region_configuration"]
             )
         )
     return out
@@ -434,6 +492,22 @@ def deserialize_cbor(data: dict) -> CertificateAuthority:
         out["usage_mode"] = (
             capo_acm_pca.types.certificate_authority_usage_mode.deserialize_cbor(
                 data["UsageMode"]
+            )
+        )
+    if data.get("ServiceAffiliation") is not None:
+        import capo_acm_pca.types.service_affiliation
+
+        out["service_affiliation"] = (
+            capo_acm_pca.types.service_affiliation.deserialize_cbor(
+                data["ServiceAffiliation"]
+            )
+        )
+    if data.get("MultiRegionConfiguration") is not None:
+        import capo_acm_pca.types.multi_region_configuration
+
+        out["multi_region_configuration"] = (
+            capo_acm_pca.types.multi_region_configuration.deserialize_cbor(
+                data["MultiRegionConfiguration"]
             )
         )
     return out

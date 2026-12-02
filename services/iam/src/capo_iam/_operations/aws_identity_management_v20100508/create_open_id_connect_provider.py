@@ -18,6 +18,7 @@ import capo_iam.errors.limit_exceeded_exception
 import capo_iam.errors.open_id_idp_communication_error_exception
 import capo_iam.errors.service_failure_exception
 import capo_iam.types.client_id_list_type
+import capo_iam.types.context_provider
 import capo_iam.types.create_open_id_connect_provider_request
 import capo_iam.types.create_open_id_connect_provider_response
 import capo_iam.types.tag_list_type

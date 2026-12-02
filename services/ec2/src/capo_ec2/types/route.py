@@ -9,6 +9,7 @@ from capo_ec2._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_ec2.types.carrier_gateway_id
     import capo_ec2.types.core_network_arn
+    import capo_ec2.types.igw_firewall
     import capo_ec2.types.odb_network_arn
     import capo_ec2.types.route_origin
     import capo_ec2.types.route_state
@@ -54,6 +55,8 @@ class Route(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the ODB network.</p>"""
     ip_address: NotRequired["capo_ec2.types.string.String"]
     """<p>The next hop IP address for routes propagated by VPC Route Server into VPC route tables.</p>"""
+    igw_firewall: NotRequired["capo_ec2.types.igw_firewall.IgwFirewall"]
+    """<p>Information about the Automated Internet Firewall that inspects traffic for this route. The response includes this value only for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target remains the internet gateway or egress-only internet gateway.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -133,6 +136,12 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}OdbNetworkArn", str(value["odb_network_arn"])))
     if "ip_address" in value:
         pairs.append((f"{key_prefix}IpAddress", str(value["ip_address"])))
+    if "igw_firewall" in value:
+        import capo_ec2.types.igw_firewall
+
+        capo_ec2.types.igw_firewall.serialize_ec2_query(
+            value["igw_firewall"], pairs, f"{key_prefix}IgwFirewall"
+        )
 
 
 def deserialize_ec2_query(el: Element) -> Route:
@@ -203,4 +212,11 @@ def deserialize_ec2_query(el: Element) -> Route:
     child_ip_address = el.find("ipAddress")
     if child_ip_address is not None:
         out["ip_address"] = str(child_ip_address.text or "")
+    child_igw_firewall = el.find("igwFirewall")
+    if child_igw_firewall is not None:
+        import capo_ec2.types.igw_firewall
+
+        out["igw_firewall"] = capo_ec2.types.igw_firewall.deserialize_ec2_query(
+            child_igw_firewall
+        )
     return out

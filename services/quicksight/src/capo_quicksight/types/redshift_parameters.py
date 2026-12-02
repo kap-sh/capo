@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_quicksight.types.cluster_id
     import capo_quicksight.types.database
+    import capo_quicksight.types.federated_catalog
     import capo_quicksight.types.host
     import capo_quicksight.types.identity_center_configuration
     import capo_quicksight.types.optional_port
@@ -20,6 +21,10 @@ class RedshiftParameters(TypedDict, closed=True):
     """<p>Port. This field can be blank if the <code>ClusterId</code> is provided.</p>"""
     database: "capo_quicksight.types.database.Database"
     """<p>Database.</p>"""
+    federated_catalog: NotRequired[
+        "capo_quicksight.types.federated_catalog.FederatedCatalog"
+    ]
+    """<p>The federated database to use for table and schema discovery. Specify the exact database name returned by <code>SHOW DATABASES</code>, such as <code>producer_database@catalog_name</code>. This value must differ from <code>Database</code>, which specifies the database used for the connection.</p> <p>For <code>UpdateDataSource</code>, omit this parameter to keep the current catalog, or specify an empty string to clear the configured catalog.</p>"""
     cluster_id: NotRequired["capo_quicksight.types.cluster_id.ClusterId"]
     """<p>Cluster ID. This field can be blank if the <code>Host</code> and <code>Port</code> are provided.</p>"""
     iam_parameters: NotRequired[
@@ -39,6 +44,8 @@ def serialize_json(value: RedshiftParameters) -> dict:
         out["Host"] = value["host"]
     out["Port"] = value.get("port", 0)
     out["Database"] = value["database"]
+    if "federated_catalog" in value:
+        out["FederatedCatalog"] = value["federated_catalog"]
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
     if "iam_parameters" in value:
@@ -72,6 +79,8 @@ def deserialize_json(data: dict) -> RedshiftParameters:
         out["database"] = data["Database"]
     else:
         out["database"] = ""
+    if data.get("FederatedCatalog") is not None:
+        out["federated_catalog"] = data["FederatedCatalog"]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
     if data.get("IAMParameters") is not None:

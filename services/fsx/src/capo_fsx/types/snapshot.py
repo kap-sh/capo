@@ -8,10 +8,12 @@ if TYPE_CHECKING:
     import capo_fsx.types.administrative_actions
     import capo_fsx.types.creation_time
     import capo_fsx.types.lifecycle_transition_reason
+    import capo_fsx.types.ontap_snapshot_configuration
     import capo_fsx.types.resource_arn
     import capo_fsx.types.snapshot_id
     import capo_fsx.types.snapshot_lifecycle
     import capo_fsx.types.snapshot_name
+    import capo_fsx.types.snapshot_type
     import capo_fsx.types.tags
     import capo_fsx.types.volume_id
 
@@ -26,15 +28,22 @@ class Snapshot(TypedDict, closed=True):
     """<p>The ID of the volume that the snapshot is of.</p>"""
     creation_time: NotRequired["capo_fsx.types.creation_time.CreationTime"]
     lifecycle: NotRequired["capo_fsx.types.snapshot_lifecycle.SnapshotLifecycle"]
-    """<p>The lifecycle status of the snapshot.</p> <ul> <li> <p> <code>PENDING</code> - Amazon FSx hasn't started creating the snapshot.</p> </li> <li> <p> <code>CREATING</code> - Amazon FSx is creating the snapshot.</p> </li> <li> <p> <code>DELETING</code> - Amazon FSx is deleting the snapshot.</p> </li> <li> <p> <code>AVAILABLE</code> - The snapshot is fully available.</p> </li> </ul>"""
+    """<p>The lifecycle status of the snapshot.</p> <ul> <li> <p> <code>PENDING</code> - Amazon FSx hasn't started creating the snapshot.</p> </li> <li> <p> <code>CREATING</code> - Amazon FSx is creating the snapshot.</p> </li> <li> <p> <code>DELETING</code> - Amazon FSx is deleting the snapshot.</p> </li> <li> <p> <code>AVAILABLE</code> - The snapshot is fully available.</p> </li> <li> <p> <code>FAILED</code> - Amazon FSx was unable to create the snapshot.</p> </li> </ul>"""
+    snapshot_type: NotRequired["capo_fsx.types.snapshot_type.SnapshotType"]
+    """<p>The type of the snapshot.</p>"""
     lifecycle_transition_reason: NotRequired[
         "capo_fsx.types.lifecycle_transition_reason.LifecycleTransitionReason"
     ]
+    """<p>The reason why the snapshot lifecycle status changed.</p>"""
     tags: NotRequired["capo_fsx.types.tags.Tags"]
     administrative_actions: NotRequired[
         "capo_fsx.types.administrative_actions.AdministrativeActions"
     ]
     """<p>A list of administrative actions for the file system that are in process or waiting to be processed. Administrative actions describe changes to the Amazon FSx system.</p>"""
+    ontap_configuration: NotRequired[
+        "capo_fsx.types.ontap_snapshot_configuration.OntapSnapshotConfiguration"
+    ]
+    """<p>The configuration of an Amazon FSx for NetApp ONTAP snapshot.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -60,6 +69,12 @@ def serialize_aws_json_1_1(value: Snapshot) -> dict:
         out["Lifecycle"] = capo_fsx.types.snapshot_lifecycle.serialize_aws_json_1_1(
             value["lifecycle"]
         )
+    if "snapshot_type" in value:
+        import capo_fsx.types.snapshot_type
+
+        out["SnapshotType"] = capo_fsx.types.snapshot_type.serialize_aws_json_1_1(
+            value["snapshot_type"]
+        )
     if "lifecycle_transition_reason" in value:
         import capo_fsx.types.lifecycle_transition_reason
 
@@ -78,6 +93,14 @@ def serialize_aws_json_1_1(value: Snapshot) -> dict:
         out["AdministrativeActions"] = (
             capo_fsx.types.administrative_actions.serialize_aws_json_1_1(
                 value["administrative_actions"]
+            )
+        )
+    if "ontap_configuration" in value:
+        import capo_fsx.types.ontap_snapshot_configuration
+
+        out["OntapConfiguration"] = (
+            capo_fsx.types.ontap_snapshot_configuration.serialize_aws_json_1_1(
+                value["ontap_configuration"]
             )
         )
     return out
@@ -105,6 +128,12 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         out["lifecycle"] = capo_fsx.types.snapshot_lifecycle.deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
+    if data.get("SnapshotType") is not None:
+        import capo_fsx.types.snapshot_type
+
+        out["snapshot_type"] = capo_fsx.types.snapshot_type.deserialize_aws_json_1_1(
+            data["SnapshotType"]
+        )
     if data.get("LifecycleTransitionReason") is not None:
         import capo_fsx.types.lifecycle_transition_reason
 
@@ -123,6 +152,14 @@ def deserialize_aws_json_1_1(data: dict) -> Snapshot:
         out["administrative_actions"] = (
             capo_fsx.types.administrative_actions.deserialize_aws_json_1_1(
                 data["AdministrativeActions"]
+            )
+        )
+    if data.get("OntapConfiguration") is not None:
+        import capo_fsx.types.ontap_snapshot_configuration
+
+        out["ontap_configuration"] = (
+            capo_fsx.types.ontap_snapshot_configuration.deserialize_aws_json_1_1(
+                data["OntapConfiguration"]
             )
         )
     return out

@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class CreateEngagementInvitationResponse(TypedDict, closed=True):
     id: "capo_partnercentral_selling.types.engagement_invitation_identifier.EngagementInvitationIdentifier"
-    """<p> Unique identifier assigned to the newly created engagement invitation. </p>"""
+    """<p>Unique identifier assigned to the newly created engagement invitation.</p>"""
     arn: "capo_partnercentral_selling.types.engagement_invitation_arn.EngagementInvitationArn"
-    """<p> The Amazon Resource Name (ARN) that uniquely identifies the engagement invitation. </p>"""
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies the engagement invitation.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

@@ -25,6 +25,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.authorizer_configuration
     import capo_bedrock_agentcore_control.types.capacity_provider_configuration
     import capo_bedrock_agentcore_control.types.client_token
+    import capo_bedrock_agentcore_control.types.cpu_configurations
     import capo_bedrock_agentcore_control.types.create_agent_runtime_request
     import capo_bedrock_agentcore_control.types.create_agent_runtime_response
     import capo_bedrock_agentcore_control.types.delete_agent_runtime_request
@@ -52,6 +53,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.tags_map
     import capo_bedrock_agentcore_control.types.update_agent_runtime_request
     import capo_bedrock_agentcore_control.types.update_agent_runtime_response
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
     from capo_bedrock_agentcore_control._services.async_bedrock_agent_core_control import (
         AsyncBedrockAgentCoreControlClient,
         AsyncBedrockAgentCoreControlClientConfig,
@@ -106,6 +108,9 @@ class AgentResource:
         capacity_provider_configuration: Optional[
             "capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration"
         ] = None,
+        cpu_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+        ] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
         platform_version: Optional[
             "capo_bedrock_agentcore_control.types.platform_version.PlatformVersion"
@@ -115,6 +120,9 @@ class AgentResource:
         ] = None,
         resource_configurations: Optional[
             "capo_bedrock_agentcore_control.types.resource_configurations.ResourceConfigurations"
+        ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
         ] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_agent_runtime_response.CreateAgentRuntimeResponse":
         """<p>Creates an Amazon Bedrock AgentCore Runtime.</p>
@@ -134,10 +142,12 @@ class AgentResource:
             environment_variables: <p>Environment variables to set in the AgentCore Runtime environment.</p>
             filesystem_configurations: <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
             capacity_provider_configuration: <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
+            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
             tags: <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
             platform_version: <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
             allowed_ports: <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
             resource_configurations: <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -204,6 +214,8 @@ class AgentResource:
             input_["filesystem_configurations"] = filesystem_configurations
         if capacity_provider_configuration is not None:
             input_["capacity_provider_configuration"] = capacity_provider_configuration
+        if cpu_configurations is not None:
+            input_["cpu_configurations"] = cpu_configurations
         if tags is not None:
             input_["tags"] = tags
         if platform_version is not None:
@@ -212,6 +224,8 @@ class AgentResource:
             input_["allowed_ports"] = allowed_ports
         if resource_configurations is not None:
             input_["resource_configurations"] = resource_configurations
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -338,6 +352,12 @@ class AgentResource:
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
         ] = None,
+        cpu_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+        ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_agent_runtime_response.UpdateAgentRuntimeResponse":
         """<p>Updates an existing Amazon Secure Agent.</p>
 
@@ -360,6 +380,8 @@ class AgentResource:
             allowed_ports: <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
             resource_configurations: <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -435,6 +457,10 @@ class AgentResource:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if cpu_configurations is not None:
+            input_["cpu_configurations"] = cpu_configurations
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -688,6 +714,9 @@ class AsyncAgentResource:
         capacity_provider_configuration: Optional[
             "capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration"
         ] = None,
+        cpu_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+        ] = None,
         tags: Optional["capo_bedrock_agentcore_control.types.tags_map.TagsMap"] = None,
         platform_version: Optional[
             "capo_bedrock_agentcore_control.types.platform_version.PlatformVersion"
@@ -697,6 +726,9 @@ class AsyncAgentResource:
         ] = None,
         resource_configurations: Optional[
             "capo_bedrock_agentcore_control.types.resource_configurations.ResourceConfigurations"
+        ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
         ] = None,
     ) -> "capo_bedrock_agentcore_control.types.create_agent_runtime_response.CreateAgentRuntimeResponse":
         """<p>Creates an Amazon Bedrock AgentCore Runtime.</p>
@@ -716,10 +748,12 @@ class AsyncAgentResource:
             environment_variables: <p>Environment variables to set in the AgentCore Runtime environment.</p>
             filesystem_configurations: <p>The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.</p>
             capacity_provider_configuration: <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
+            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
             tags: <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
             platform_version: <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
             allowed_ports: <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
             resource_configurations: <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -787,6 +821,8 @@ class AsyncAgentResource:
             input_["filesystem_configurations"] = filesystem_configurations
         if capacity_provider_configuration is not None:
             input_["capacity_provider_configuration"] = capacity_provider_configuration
+        if cpu_configurations is not None:
+            input_["cpu_configurations"] = cpu_configurations
         if tags is not None:
             input_["tags"] = tags
         if platform_version is not None:
@@ -795,6 +831,8 @@ class AsyncAgentResource:
             input_["allowed_ports"] = allowed_ports
         if resource_configurations is not None:
             input_["resource_configurations"] = resource_configurations
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -922,6 +960,12 @@ class AsyncAgentResource:
         client_token: Optional[
             "capo_bedrock_agentcore_control.types.client_token.ClientToken"
         ] = None,
+        cpu_configurations: Optional[
+            "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+        ] = None,
+        workload_identity_template_arn: Optional[
+            "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+        ] = None,
     ) -> "capo_bedrock_agentcore_control.types.update_agent_runtime_response.UpdateAgentRuntimeResponse":
         """<p>Updates an existing Amazon Secure Agent.</p>
 
@@ -944,6 +988,8 @@ class AsyncAgentResource:
             allowed_ports: <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
             resource_configurations: <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            cpu_configurations: <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
 
         Raises:
             capo_bedrock_agentcore_control.errors.access_denied_exception.AccessDeniedException: <p>This exception is thrown when a request is denied per access permissions</p>
@@ -1020,6 +1066,10 @@ class AsyncAgentResource:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if cpu_configurations is not None:
+            input_["cpu_configurations"] = cpu_configurations
+        if workload_identity_template_arn is not None:
+            input_["workload_identity_template_arn"] = workload_identity_template_arn
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

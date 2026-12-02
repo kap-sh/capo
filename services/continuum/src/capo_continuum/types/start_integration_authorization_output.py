@@ -14,15 +14,15 @@ if TYPE_CHECKING:
 
 class StartIntegrationAuthorizationOutput(TypedDict, closed=True):
     state: "capo_continuum.types.o_auth_state.OAuthState"
-    """An opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `authorization.state`."""
+    """Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`."""
     code_challenge: "capo_continuum.types.o_auth_code_challenge.OAuthCodeChallenge"
-    """The PKCE code challenge to send as the OAuth `code_challenge` parameter."""
+    """PKCE code challenge to send as the OAuth `code_challenge` parameter."""
     code_challenge_method: (
         "capo_continuum.types.o_auth_code_challenge_method.OAuthCodeChallengeMethod"
     )
-    """The PKCE challenge method to send as the OAuth `code_challenge_method` parameter."""
+    """PKCE challenge method to send as the OAuth `code_challenge_method` parameter."""
     expires_at: "datetime.datetime"
-    """The time after which CreateIntegration no longer accepts this authorization."""
+    """Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp."""
 
 
 # --- restJson1 ser/de ---

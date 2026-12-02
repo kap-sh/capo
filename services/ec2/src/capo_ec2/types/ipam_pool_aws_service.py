@@ -7,6 +7,7 @@ from capo_ec2._protocol.xml import Element
 IpamPoolAwsService: TypeAlias = Literal[
     "ec2",
     "global-services",
+    "virtual-edge-network",
 ]
 
 

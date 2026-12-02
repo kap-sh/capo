@@ -6,6 +6,7 @@ DeviceAttribute: TypeAlias = Literal[
     "ARN",
     "PLATFORM",
     "FORM_FACTOR",
+    "DEVICE_TYPE",
     "MANUFACTURER",
     "REMOTE_ACCESS_ENABLED",
     "REMOTE_DEBUG_ENABLED",

@@ -19,6 +19,7 @@ import capo_datazone.errors.throttling_exception
 import capo_datazone.errors.unauthorized_exception
 import capo_datazone.errors.validation_exception
 import capo_datazone.types.asset_listing_details
+import capo_datazone.types.asset_ownership_transfer
 import capo_datazone.types.created_at
 import capo_datazone.types.form_output_list
 import capo_datazone.types.get_asset_input

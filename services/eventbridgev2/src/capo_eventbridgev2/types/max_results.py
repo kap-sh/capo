@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Maximum number of results to return in one page of a List operation."""
+"""<p>Maximum number of results to return in one page of a List operation.</p>"""
 MaxResults: TypeAlias = int

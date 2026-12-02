@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 class GetOfferSetOutput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
-    """<p>The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See <code>Locale</code> for details.</p>"""
+    """<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>"""
     offer_set_id: "capo_marketplace_discovery.types.offer_set_id.OfferSetId"
     """<p>The unique identifier of the offer set.</p>"""
     catalog: "capo_marketplace_discovery.types.catalog.Catalog"
@@ -31,19 +31,19 @@ class GetOfferSetOutput(TypedDict, closed=True):
     ]
     """<p>The display name of the offer set.</p>"""
     available_from_time: NotRequired["datetime.datetime"]
-    """<p>The date and time when the offer set became available to the buyer.</p>"""
+    """<p>The date and time when the offer set became available to you.</p>"""
     expiration_time: NotRequired["datetime.datetime"]
     """<p>The date and time when the offer set expires and is no longer available for procurement.</p>"""
     buyer_notes: NotRequired[
         "capo_marketplace_discovery.types.nullable_string.NullableString"
     ]
-    """<p>Detailed information about the offer set that helps buyers understand its purpose and contents.</p>"""
+    """<p>Detailed information about the offer set that helps you understand its purpose and contents.</p>"""
     seller_of_record: (
         "capo_marketplace_discovery.types.seller_information.SellerInformation"
     )
     """<p>The entity responsible for selling the products under this offer set.</p>"""
     badges: "capo_marketplace_discovery.types.purchase_option_badge_list.PurchaseOptionBadgeList"
-    """<p>Badges indicating special attributes of the offer set, such as private pricing or future dated.</p>"""
+    """<p>Badges indicating special attributes of the offer set, such as private pricing or future-dated.</p>"""
     associated_entities: "capo_marketplace_discovery.types.offer_set_associated_entity_list.OfferSetAssociatedEntityList"
     """<p>The products and offers included in this offer set.</p>"""
 

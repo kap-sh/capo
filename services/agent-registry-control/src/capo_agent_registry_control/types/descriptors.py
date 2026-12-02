@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.custom_descriptor
     import capo_agent_registry_control.types.http_descriptor
     import capo_agent_registry_control.types.mcp_server_descriptor
+    import capo_agent_registry_control.types.signature_agent_card_descriptor
 
 
 class Descriptors(TypedDict, closed=True):
@@ -38,6 +39,10 @@ class Descriptors(TypedDict, closed=True):
         "capo_agent_registry_control.types.ag_ui_descriptor.AgUiDescriptor"
     ]
     """<p>The AG-UI descriptor, populated for records detected from an AG-UI protocol source.</p>"""
+    signature_agent_card: NotRequired[
+        "capo_agent_registry_control.types.signature_agent_card_descriptor.SignatureAgentCardDescriptor"
+    ]
+    """<p>The signature agent card descriptor, populated when the record type is WEB_BOT.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -86,6 +91,14 @@ def serialize_json(value: Descriptors) -> dict:
 
         out["agui"] = capo_agent_registry_control.types.ag_ui_descriptor.serialize_json(
             value["agui"]
+        )
+    if "signature_agent_card" in value:
+        import capo_agent_registry_control.types.signature_agent_card_descriptor
+
+        out["signatureAgentCard"] = (
+            capo_agent_registry_control.types.signature_agent_card_descriptor.serialize_json(
+                value["signature_agent_card"]
+            )
         )
     return out
 
@@ -140,6 +153,14 @@ def deserialize_json(data: dict) -> Descriptors:
                 data["agui"]
             )
         )
+    if data.get("signatureAgentCard") is not None:
+        import capo_agent_registry_control.types.signature_agent_card_descriptor
+
+        out["signature_agent_card"] = (
+            capo_agent_registry_control.types.signature_agent_card_descriptor.deserialize_json(
+                data["signatureAgentCard"]
+            )
+        )
     return out
 
 
@@ -175,6 +196,30 @@ def redact_sensitive(value: Descriptors) -> dict[str, Any]:
         out["custom"] = (
             capo_agent_registry_control.types.custom_descriptor.redact_sensitive(
                 value["custom"]
+            )
+        )
+    if "http" in value:
+        import capo_agent_registry_control.types.http_descriptor
+
+        out["http"] = (
+            capo_agent_registry_control.types.http_descriptor.redact_sensitive(
+                value["http"]
+            )
+        )
+    if "agui" in value:
+        import capo_agent_registry_control.types.ag_ui_descriptor
+
+        out["agui"] = (
+            capo_agent_registry_control.types.ag_ui_descriptor.redact_sensitive(
+                value["agui"]
+            )
+        )
+    if "signature_agent_card" in value:
+        import capo_agent_registry_control.types.signature_agent_card_descriptor
+
+        out["signature_agent_card"] = (
+            capo_agent_registry_control.types.signature_agent_card_descriptor.redact_sensitive(
+                value["signature_agent_card"]
             )
         )
     return out

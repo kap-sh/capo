@@ -13,10 +13,11 @@ class StorageConfigurationOutput(TypedDict, closed=True):
     retention_period_in_days: NotRequired[
         "capo_eventbridgev2.types.retention_period_in_days.RetentionPeriodInDays"
     ]
+    """<p>Number of days events are retained on the event bus.</p>"""
     retention_window_start_time: NotRequired[
         "capo_eventbridgev2.types.timestamp.Timestamp"
     ]
-    """The earliest point in time from which stored events are available. Events older than this have expired from retention."""
+    """<p>The earliest point in time from which stored events are available. Events older than this have expired from retention.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

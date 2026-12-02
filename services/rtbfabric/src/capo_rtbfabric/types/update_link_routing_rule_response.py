@@ -2,13 +2,14 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import datetime
 
     import capo_rtbfabric.types.rule_id
     import capo_rtbfabric.types.rule_status
+    import capo_rtbfabric.types.update_id
 
 
 class UpdateLinkRoutingRuleResponse(TypedDict, closed=True):
@@ -18,6 +19,8 @@ class UpdateLinkRoutingRuleResponse(TypedDict, closed=True):
     """<p>The status of the routing rule.</p>"""
     updated_at: "datetime.datetime"
     """<p>The timestamp of when the routing rule was last updated.</p>"""
+    update_id: NotRequired["capo_rtbfabric.types.update_id.UpdateId"]
+    """<p>The ID of the update this call started.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -32,6 +35,8 @@ def serialize_json(value: UpdateLinkRoutingRuleResponse) -> dict:
     out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
         value["updated_at"]
     )
+    if "update_id" in value:
+        out["updateId"] = value["update_id"]
     return out
 
 
@@ -61,4 +66,6 @@ def deserialize_json(data: dict) -> UpdateLinkRoutingRuleResponse:
         import datetime
 
         out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("updateId") is not None:
+        out["update_id"] = data["updateId"]
     return out

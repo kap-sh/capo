@@ -13,11 +13,14 @@ import capo_ec2._auth._sigv4
 import capo_ec2._protocol.eventstream
 import capo_ec2.types.create_volume_request
 import capo_ec2.types.date_time
+import capo_ec2.types.multi_availability_zone_volume_configuration
+import capo_ec2.types.multi_availability_zone_volume_configuration_request
 import capo_ec2.types.operator_request
 import capo_ec2.types.operator_response
 import capo_ec2.types.sse_type
 import capo_ec2.types.tag_list
 import capo_ec2.types.tag_specification_list
+import capo_ec2.types.trim_on_attach
 import capo_ec2.types.volume
 import capo_ec2.types.volume_attachment_list
 import capo_ec2.types.volume_state

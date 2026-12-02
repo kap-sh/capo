@@ -9,6 +9,7 @@ SoftwareUpdateStatus: TypeAlias = Literal[
     "Failed",
     "RollbackInProgress",
     "RollbackComplete",
+    "PartiallySucceeded",
 ]
 
 

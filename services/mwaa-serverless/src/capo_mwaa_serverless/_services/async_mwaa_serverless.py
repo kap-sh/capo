@@ -83,6 +83,7 @@ if TYPE_CHECKING:
     import capo_mwaa_serverless.types.name_string
     import capo_mwaa_serverless.types.network_configuration
     import capo_mwaa_serverless.types.object_map
+    import capo_mwaa_serverless.types.on_behalf_of_identity
     import capo_mwaa_serverless.types.role_arn
     import capo_mwaa_serverless.types.session_duration_in_seconds_integer
     import capo_mwaa_serverless.types.start_workflow_run_request
@@ -629,6 +630,9 @@ class AsyncMWAAServerlessClient:
         trigger_mode: Optional[
             "capo_mwaa_serverless.types.generic_string.GenericString"
         ] = None,
+        on_behalf_of: Optional[
+            "capo_mwaa_serverless.types.on_behalf_of_identity.OnBehalfOfIdentity"
+        ] = None,
     ) -> "capo_mwaa_serverless.types.create_workflow_response.CreateWorkflowResponse":
         """<p>Creates a new workflow in Amazon Managed Workflows for Apache Airflow Serverless. This operation initializes a workflow with the specified configuration including the workflow definition, execution role, and optional settings for encryption, logging, and networking. You must provide the workflow definition as a YAML file stored in Amazon S3 that defines the DAG structure using supported Amazon Web Services operators. Amazon Managed Workflows for Apache Airflow Serverless automatically creates the first version of the workflow and sets up the necessary execution environment with multi-tenant isolation and security controls.</p>
 
@@ -646,6 +650,7 @@ class AsyncMWAAServerlessClient:
             environment: <p>The environment variables to set for tasks in the workflow. If you don't specify this parameter, the workflow has no environment variables.</p>
             tags: <p>A map of tags to assign to the workflow resource. Tags are key-value pairs that are used for resource organization and cost allocation.</p>
             trigger_mode: <p>The trigger mode for the workflow execution.</p>
+            on_behalf_of: <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -712,6 +717,8 @@ class AsyncMWAAServerlessClient:
             input_["tags"] = tags
         if trigger_mode is not None:
             input_["trigger_mode"] = trigger_mode
+        if on_behalf_of is not None:
+            input_["on_behalf_of"] = on_behalf_of
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -814,6 +821,9 @@ class AsyncMWAAServerlessClient:
         trigger_mode: Optional[
             "capo_mwaa_serverless.types.generic_string.GenericString"
         ] = None,
+        on_behalf_of: Optional[
+            "capo_mwaa_serverless.types.on_behalf_of_identity.OnBehalfOfIdentity"
+        ] = None,
     ) -> "capo_mwaa_serverless.types.update_workflow_response.UpdateWorkflowResponse":
         """<p>Updates an existing workflow with new configuration settings. This operation allows you to modify the workflow definition, role, and other settings. When you update a workflow, Amazon Managed Workflows for Apache Airflow Serverless automatically creates a new version with the updated configuration and disables scheduling on all previous versions to ensure only one version is actively scheduled at a time. The update operation maintains workflow history while providing a clean transition to the new configuration.</p>
 
@@ -828,6 +838,7 @@ class AsyncMWAAServerlessClient:
             network_configuration: <p>Updated network configuration for the workflow execution environment.</p>
             environment: <p>The environment variables to set for tasks in the workflow.</p> <important> <p>The variables that you specify replace all existing environment variables for the workflow. If you don't specify this parameter, the workflow has no environment variables. To keep existing environment variables, include them in the request.</p> </important>
             trigger_mode: <p>The trigger mode for the workflow execution.</p>
+            on_behalf_of: <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <important> <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p> </important>
 
         Raises:
             capo_mwaa_serverless.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permission to perform this action.</p>
@@ -888,6 +899,8 @@ class AsyncMWAAServerlessClient:
             input_["environment"] = environment
         if trigger_mode is not None:
             input_["trigger_mode"] = trigger_mode
+        if on_behalf_of is not None:
+            input_["on_behalf_of"] = on_behalf_of
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -906,7 +919,7 @@ class AsyncMWAAServerlessClient:
             "capo_mwaa_serverless.types.workflow_version.WorkflowVersion"
         ] = None,
     ) -> "capo_mwaa_serverless.types.delete_workflow_response.DeleteWorkflowResponse":
-        """<p>Deletes a workflow and all its versions. This operation permanently removes the workflow and cannot be undone. Amazon Managed Workflows for Apache Airflow Serverless ensures that all associated resources are properly cleaned up, including stopping any running executions, removing scheduled triggers, and cleaning up execution history. The deletion process respects the multi-tenant isolation boundaries and ensures that no residual data or configurations remain that could affect other customers or workflows.</p>
+        """<p>Deletes a workflow. By default, this operation deletes the workflow and all of its versions. To delete only a specific version, provide the <code>WorkflowVersion</code> parameter. This operation is permanent and can't be undone.</p>
 
         Args:
             workflow_arn: <p>The Amazon Resource Name (ARN) of the workflow you want to delete.</p>

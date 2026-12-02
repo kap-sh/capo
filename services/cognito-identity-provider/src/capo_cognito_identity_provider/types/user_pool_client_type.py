@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_cognito_identity_provider.types.client_id_type
     import capo_cognito_identity_provider.types.client_name_type
     import capo_cognito_identity_provider.types.client_permission_list_type
+    import capo_cognito_identity_provider.types.client_secret_arn_type
     import capo_cognito_identity_provider.types.client_secret_type
     import capo_cognito_identity_provider.types.client_type_type
     import capo_cognito_identity_provider.types.date_type
@@ -48,6 +49,10 @@ class UserPoolClientType(TypedDict, closed=True):
         "capo_cognito_identity_provider.types.client_secret_type.ClientSecretType"
     ]
     """<p>The app client secret.</p>"""
+    client_secret_arn: NotRequired[
+        "capo_cognito_identity_provider.types.client_secret_arn_type.ClientSecretArnType"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services Secrets Manager</a> secret that stores this app client's secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN. The <code>SecretString</code> value is a JSON object with <code>userPoolId</code>, <code>userPoolClientId</code>, and <code>clientSecretValue</code> fields. Use <code>clientSecretValue</code> as the app client secret. Amazon Cognito returns this ARN instead of <code>ClientSecret</code> for app clients whose secret it manages in Secrets Manager.</p>"""
     last_modified_date: NotRequired[
         "capo_cognito_identity_provider.types.date_type.DateType"
     ]
@@ -151,6 +156,8 @@ def serialize_aws_json_1_1(value: UserPoolClientType) -> dict:
         out["ClientId"] = value["client_id"]
     if "client_secret" in value:
         out["ClientSecret"] = value["client_secret"]
+    if "client_secret_arn" in value:
+        out["ClientSecretArn"] = value["client_secret_arn"]
     if "last_modified_date" in value:
         import capo_cognito_identity_provider.types.date_type
 
@@ -303,6 +310,8 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolClientType:
         out["client_id"] = data["ClientId"]
     if data.get("ClientSecret") is not None:
         out["client_secret"] = data["ClientSecret"]
+    if data.get("ClientSecretArn") is not None:
+        out["client_secret_arn"] = data["ClientSecretArn"]
     if data.get("LastModifiedDate") is not None:
         import capo_cognito_identity_provider.types.date_type
 

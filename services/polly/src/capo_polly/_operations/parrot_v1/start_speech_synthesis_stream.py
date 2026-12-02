@@ -13,6 +13,8 @@ import capo_polly._auth._signers
 import capo_polly._auth._sigv4
 import capo_polly._iter
 import capo_polly._protocol.eventstream
+import capo_polly.errors.conflict_exception
+import capo_polly.errors.resource_not_found_exception
 import capo_polly.errors.service_failure_exception
 import capo_polly.errors.service_quota_exceeded_exception
 import capo_polly.errors.throttling_exception
@@ -45,6 +47,14 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "ConflictException":
+            raise capo_polly.errors.conflict_exception.ConflictException.from_json(
+                data, message, response=response
+            )
+        case "ResourceNotFoundException":
+            raise capo_polly.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+                data, message, response=response
+            )
         case "ServiceFailureException":
             raise capo_polly.errors.service_failure_exception.ServiceFailureException.from_json(
                 data, message, response=response

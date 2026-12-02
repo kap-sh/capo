@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     import capo_devops_agent.types.agent_space_name
     import capo_devops_agent.types.agent_space_preferences
     import capo_devops_agent.types.auth_flow
+    import capo_devops_agent.types.aws_source_mode
     import capo_devops_agent.types.create_agent_space_input
     import capo_devops_agent.types.create_agent_space_output
     import capo_devops_agent.types.delete_agent_space_input
@@ -74,6 +75,9 @@ class AgentSpaceResource:
         preferences: Optional[
             "capo_devops_agent.types.agent_space_preferences.AgentSpacePreferences"
         ] = None,
+        aws_source_mode: Optional[
+            "capo_devops_agent.types.aws_source_mode.AwsSourceMode"
+        ] = None,
     ) -> "capo_devops_agent.types.create_agent_space_output.CreateAgentSpaceOutput":
         """<p>Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.</p>
 
@@ -85,6 +89,7 @@ class AgentSpaceResource:
             client_token: <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
             tags: <p>Tags to add to the AgentSpace at creation time.</p>
             preferences: <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
+            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -155,6 +160,8 @@ class AgentSpaceResource:
             input_["tags"] = tags
         if preferences is not None:
             input_["preferences"] = preferences
+        if aws_source_mode is not None:
+            input_["aws_source_mode"] = aws_source_mode
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -246,6 +253,9 @@ class AgentSpaceResource:
         preferences: Optional[
             "capo_devops_agent.types.agent_space_preferences.AgentSpacePreferences"
         ] = None,
+        aws_source_mode: Optional[
+            "capo_devops_agent.types.aws_source_mode.AwsSourceMode"
+        ] = None,
     ) -> "capo_devops_agent.types.update_agent_space_output.UpdateAgentSpaceOutput":
         """<p>Updates the information of an existing AgentSpace.</p>
 
@@ -255,6 +265,7 @@ class AgentSpaceResource:
             description: <p>The updated description of the AgentSpace.</p>
             locale: <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
             preferences: <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
+            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -320,6 +331,8 @@ class AgentSpaceResource:
             input_["locale"] = locale
         if preferences is not None:
             input_["preferences"] = preferences
+        if aws_source_mode is not None:
+            input_["aws_source_mode"] = aws_source_mode
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -745,6 +758,9 @@ class AsyncAgentSpaceResource:
         preferences: Optional[
             "capo_devops_agent.types.agent_space_preferences.AgentSpacePreferences"
         ] = None,
+        aws_source_mode: Optional[
+            "capo_devops_agent.types.aws_source_mode.AwsSourceMode"
+        ] = None,
     ) -> "capo_devops_agent.types.create_agent_space_output.CreateAgentSpaceOutput":
         """<p>Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed.</p>
 
@@ -756,6 +772,7 @@ class AsyncAgentSpaceResource:
             client_token: <p>Client-provided token to ensure request idempotency. When the same token is provided in subsequent calls, the same response is returned within a 8-hour window.</p>
             tags: <p>Tags to add to the AgentSpace at creation time.</p>
             preferences: <p>The preferences to configure on the agent space. Preferences not provided take their default values.</p>
+            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -827,6 +844,8 @@ class AsyncAgentSpaceResource:
             input_["tags"] = tags
         if preferences is not None:
             input_["preferences"] = preferences
+        if aws_source_mode is not None:
+            input_["aws_source_mode"] = aws_source_mode
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -919,6 +938,9 @@ class AsyncAgentSpaceResource:
         preferences: Optional[
             "capo_devops_agent.types.agent_space_preferences.AgentSpacePreferences"
         ] = None,
+        aws_source_mode: Optional[
+            "capo_devops_agent.types.aws_source_mode.AwsSourceMode"
+        ] = None,
     ) -> "capo_devops_agent.types.update_agent_space_output.UpdateAgentSpaceOutput":
         """<p>Updates the information of an existing AgentSpace.</p>
 
@@ -928,6 +950,7 @@ class AsyncAgentSpaceResource:
             description: <p>The updated description of the AgentSpace.</p>
             locale: <p>The updated locale for the AgentSpace, which determines the language used in agent responses.</p>
             preferences: <p>The preferences to configure on the agent space. When provided, this replaces the full set of configured preferences; preferences not included revert to their default values. When omitted, the current preferences are left unchanged.</p>
+            aws_source_mode: <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
 
         Raises:
             capo_devops_agent.errors.access_denied_exception.AccessDeniedException: <p>Access to the requested resource is denied due to insufficient permissions.</p>
@@ -994,6 +1017,8 @@ class AsyncAgentSpaceResource:
             input_["locale"] = locale
         if preferences is not None:
             input_["preferences"] = preferences
+        if aws_source_mode is not None:
+            input_["aws_source_mode"] = aws_source_mode
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

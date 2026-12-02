@@ -16,6 +16,7 @@ import capo_network_firewall.errors.resource_not_found_exception
 import capo_network_firewall.errors.throttling_exception
 import capo_network_firewall.types.describe_logging_configuration_request
 import capo_network_firewall.types.describe_logging_configuration_response
+import capo_network_firewall.types.firewall_type
 import capo_network_firewall.types.logging_configuration
 from capo_network_firewall._protocol import cbor
 from capo_network_firewall._rule_engine._endpoint_rule_set import (

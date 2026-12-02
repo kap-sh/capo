@@ -13,21 +13,21 @@ if TYPE_CHECKING:
 
 class DescribeKeyValueStoreResponse(TypedDict, closed=True):
     item_count: "int"
-    """<p>Number of key value pairs in the Key Value Store.</p>"""
+    """<p>Number of key-value pairs in the key value store.</p>"""
     total_size_in_bytes: "int"
-    """<p>Total size of the Key Value Store in bytes.</p>"""
+    """<p>Total size of the key value store in bytes.</p>"""
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
     created: "datetime.datetime"
-    """<p>Date and time when the Key Value Store was created.</p>"""
+    """<p>Date and time when the key value store was created.</p>"""
     e_tag: "capo_cloudfront_keyvaluestore.types.etag.Etag"
-    """<p>The version identifier for the current version of the Key Value Store.</p>"""
+    """<p>The version identifier for the current version of the key value store.</p>"""
     last_modified: NotRequired["datetime.datetime"]
-    """<p>Date and time when the key value pairs in the Key Value Store was last modified.</p>"""
+    """<p>Date and time when the key-value pairs in the key value store was last modified.</p>"""
     status: NotRequired["str"]
-    """<p>The current status of the Key Value Store.</p>"""
+    """<p>The current status of the key value store.</p>"""
     failure_reason: NotRequired["str"]
-    """<p>The reason for Key Value Store creation failure.</p>"""
+    """<p>The reason why the key value store wasn't created.</p>"""
 
 
 # --- restJson1 ser/de ---

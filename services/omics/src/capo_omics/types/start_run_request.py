@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_omics.types.run_output_uri
     import capo_omics.types.run_output_uri_prefix_mode
     import capo_omics.types.run_parameters
+    import capo_omics.types.run_parameters_uri
     import capo_omics.types.run_request_id
     import capo_omics.types.run_retention_mode
     import capo_omics.types.run_role_arn
@@ -50,7 +51,7 @@ class StartRunRequest(TypedDict, closed=True):
     priority: NotRequired["int"]
     """<p>Use the run priority (highest: 1) to establish the order of runs in a run group when you start a run. If multiple runs share the same priority, the run that was initiated first will have the higher priority. Runs that do not belong to a run group can be assigned a priority. The priorities of these runs are ranked among other runs that are not in a run group. For more information, see <a href="https://docs.aws.amazon.com/omics/latest/dev/creating-run-groups.html#run-priority">Run priority</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>"""
     parameters: NotRequired["capo_omics.types.run_parameters.RunParameters"]
-    """<p>Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation.</p>"""
+    """<p>Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use <code>parametersUri</code>. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p>"""
     storage_capacity: NotRequired["int"]
     """<p>The <code>STATIC</code> storage capacity (in gibibytes, GiB) for this run. The default run storage capacity is 1200 GiB. If your requested storage capacity is unavailable, the system rounds up the value to the nearest 1200 GiB multiple. If the requested storage capacity is still unavailable, the system rounds up the value to the nearest 2400 GiB multiple. This field is not required if the storage type is <code>DYNAMIC</code> (the system ignores any value that you enter).</p>"""
     output_uri: "capo_omics.types.run_output_uri.RunOutputUri"
@@ -84,11 +85,15 @@ class StartRunRequest(TypedDict, closed=True):
     session_policy: NotRequired["capo_omics.types.session_policy.SessionPolicy"]
     """<p>Optional inline policy json for scoping down permissions via a session policy on the IAM role provided in the roleArn parameter.</p>"""
     engine_settings: NotRequired["capo_omics.types.engine_settings.EngineSettings"]
-    """<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).</p>"""
+    """<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).</p>"""
     output_uri_prefix_mode: NotRequired[
         "capo_omics.types.run_output_uri_prefix_mode.RunOutputUriPrefixMode"
     ]
     """<p>You can control the path prefixes that the service adds beneath <code>outputUri</code>. If you don't specify a value, the service uses <code>SERVICE_DEFINED</code>, which adds a run-specific prefix.</p>"""
+    requester_pays_enabled: NotRequired["bool"]
+    """<p>Specifies whether the workflow run that this request starts can read inputs from Amazon S3 buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is <code>false</code>.</p>"""
+    parameters_uri: NotRequired["capo_omics.types.run_parameters_uri.RunParametersUri"]
+    """<p>The S3 URI of a JSON file that contains the run parameters. Use this field instead of <code>parameters</code> when your parameters are too large for the request. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p> <p>Amazon Web Services HealthOmics validates the file after <code>StartRun</code> returns. If the file isn't valid, Amazon Web Services HealthOmics fails the run with the failure reason <code>INVALID_RUN_PARAMETERS</code>. For more information about permissions, limits, and other requirements, see <a href="https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html">Amazon Web Services HealthOmics run inputs</a> and <a href="https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html">Amazon Web Services HealthOmics service quotas</a> in the <i>Amazon Web Services HealthOmics User Guide</i>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -143,6 +148,10 @@ def serialize_json(value: StartRunRequest) -> dict:
         out["engineSettings"] = value["engine_settings"]
     if "output_uri_prefix_mode" in value:
         out["outputUriPrefixMode"] = value["output_uri_prefix_mode"]
+    if "requester_pays_enabled" in value:
+        out["requesterPaysEnabled"] = value["requester_pays_enabled"]
+    if "parameters_uri" in value:
+        out["parametersUri"] = value["parameters_uri"]
     return out
 
 
@@ -206,4 +215,8 @@ def deserialize_json(data: dict) -> StartRunRequest:
         out["engine_settings"] = data["engineSettings"]
     if data.get("outputUriPrefixMode") is not None:
         out["output_uri_prefix_mode"] = data["outputUriPrefixMode"]
+    if data.get("requesterPaysEnabled") is not None:
+        out["requester_pays_enabled"] = data["requesterPaysEnabled"]
+    if data.get("parametersUri") is not None:
+        out["parameters_uri"] = data["parametersUri"]
     return out

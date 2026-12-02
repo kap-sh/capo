@@ -44,6 +44,7 @@ import capo_redshift.types.cluster_security_group_name_list
 import capo_redshift.types.create_cluster_message
 import capo_redshift.types.create_cluster_result
 import capo_redshift.types.iam_role_arn_list
+import capo_redshift.types.identity_configuration
 import capo_redshift.types.tag_list
 import capo_redshift.types.vpc_security_group_id_list
 from capo_redshift._protocol.errors import find_error_element, parse_error_metadata

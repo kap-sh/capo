@@ -24,11 +24,15 @@ class CloudFormationFulfillmentOption(TypedDict, closed=True):
     fulfillment_option_version: NotRequired["str"]
     """<p>The version identifier of the fulfillment option.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to deploy and use this CloudFormation template.</p>"""
     available_from_time: NotRequired["datetime.datetime"]
     """<p>The date and time when the CloudFormation fulfillment option became available for fulfillment.</p>"""
+    architecture_diagram_url: NotRequired["str"]
+    """<p>The URL of the architecture diagram for the CloudFormation template.</p>"""
+    deployment_template_url: NotRequired["str"]
+    """<p>The URL of the CloudFormation template.</p>"""
     short_description: NotRequired["str"]
     """<p>A short description of the fulfillment option.</p>"""
     long_description: NotRequired["str"]
@@ -62,6 +66,10 @@ def serialize_json(value: CloudFormationFulfillmentOption) -> dict:
                 value["available_from_time"]
             )
         )
+    if "architecture_diagram_url" in value:
+        out["architectureDiagramUrl"] = value["architecture_diagram_url"]
+    if "deployment_template_url" in value:
+        out["deploymentTemplateUrl"] = value["deployment_template_url"]
     if "short_description" in value:
         out["shortDescription"] = value["short_description"]
     if "long_description" in value:
@@ -112,6 +120,10 @@ def deserialize_json(data: dict) -> CloudFormationFulfillmentOption:
                 data["availableFromTime"]
             )
         )
+    if data.get("architectureDiagramUrl") is not None:
+        out["architecture_diagram_url"] = data["architectureDiagramUrl"]
+    if data.get("deploymentTemplateUrl") is not None:
+        out["deployment_template_url"] = data["deploymentTemplateUrl"]
     if data.get("shortDescription") is not None:
         out["short_description"] = data["shortDescription"]
     if data.get("longDescription") is not None:

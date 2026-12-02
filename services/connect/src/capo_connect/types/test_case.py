@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.connect#TestCase``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_connect.types.arn
     import capo_connect.types.region_name
+    import capo_connect.types.synthetic_customer_configuration
     import capo_connect.types.tag_map
     import capo_connect.types.test_case_content
     import capo_connect.types.test_case_description
@@ -36,6 +37,10 @@ class TestCase(TypedDict, closed=True):
         "capo_connect.types.test_case_initialization_data.TestCaseInitializationData"
     ]
     """<p>Defines the test attributes for precise data representation. The value must be a valid JSON string.</p>"""
+    synthetic_customer_configuration: NotRequired[
+        "capo_connect.types.synthetic_customer_configuration.SyntheticCustomerConfiguration"
+    ]
+    """<p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>"""
     description: NotRequired[
         "capo_connect.types.test_case_description.TestCaseDescription"
     ]
@@ -71,6 +76,14 @@ def serialize_json(value: TestCase) -> dict:
         )
     if "initialization_data" in value:
         out["InitializationData"] = value["initialization_data"]
+    if "synthetic_customer_configuration" in value:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["SyntheticCustomerConfiguration"] = (
+            capo_connect.types.synthetic_customer_configuration.serialize_json(
+                value["synthetic_customer_configuration"]
+            )
+        )
     if "description" in value:
         out["Description"] = value["description"]
     if "status" in value:
@@ -114,6 +127,14 @@ def deserialize_json(data: dict) -> TestCase:
         )
     if data.get("InitializationData") is not None:
         out["initialization_data"] = data["InitializationData"]
+    if data.get("SyntheticCustomerConfiguration") is not None:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["synthetic_customer_configuration"] = (
+            capo_connect.types.synthetic_customer_configuration.deserialize_json(
+                data["SyntheticCustomerConfiguration"]
+            )
+        )
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("Status") is not None:
@@ -136,4 +157,17 @@ def deserialize_json(data: dict) -> TestCase:
         out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
     if data.get("TestCaseSha256") is not None:
         out["test_case_sha256"] = data["TestCaseSha256"]
+    return out
+
+
+def redact_sensitive(value: TestCase) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "synthetic_customer_configuration" in value:
+        import capo_connect.types.synthetic_customer_configuration
+
+        out["synthetic_customer_configuration"] = (
+            capo_connect.types.synthetic_customer_configuration.redact_sensitive(
+                value["synthetic_customer_configuration"]
+            )
+        )
     return out

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account."""
+"""<p>ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account.</p>"""
 TargetResourceArn: TypeAlias = str

@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.workspaces#WorkspacesService``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -37,23 +38,76 @@ if TYPE_CHECKING:
     import capo_workspaces.types.accept_account_link_invitation_request
     import capo_workspaces.types.accept_account_link_invitation_result
     import capo_workspaces.types.account_link
+    import capo_workspaces.types.account_model
+    import capo_workspaces.types.account_model_id_list
     import capo_workspaces.types.active_directory_config
     import capo_workspaces.types.add_in_name
     import capo_workspaces.types.add_in_url
+    import capo_workspaces.types.agent_enforced_policy_id
+    import capo_workspaces.types.agent_enforced_policy_list_summary
+    import capo_workspaces.types.agent_enforced_policy_lookup_id_list
+    import capo_workspaces.types.agent_runtime_lookup_id_list
+    import capo_workspaces.types.agentic_connector_activation_status
+    import capo_workspaces.types.agentic_connector_id
+    import capo_workspaces.types.agentic_connector_id_list
+    import capo_workspaces.types.agentic_connector_lookup_id_list
+    import capo_workspaces.types.agentic_connector_summary
+    import capo_workspaces.types.agentic_connector_target_activation_status
+    import capo_workspaces.types.agentic_context_body
+    import capo_workspaces.types.agentic_context_description
+    import capo_workspaces.types.agentic_context_id
+    import capo_workspaces.types.agentic_context_id_list
+    import capo_workspaces.types.agentic_context_lookup_id_list
+    import capo_workspaces.types.agentic_context_name
+    import capo_workspaces.types.agentic_context_summary
+    import capo_workspaces.types.agentic_context_target_file_path
+    import capo_workspaces.types.agentic_context_type
+    import capo_workspaces.types.agentic_model_id_list
+    import capo_workspaces.types.agentic_persona_configuration_description
+    import capo_workspaces.types.agentic_persona_configuration_id
+    import capo_workspaces.types.agentic_persona_configuration_lookup_id_list
+    import capo_workspaces.types.agentic_persona_configuration_name
+    import capo_workspaces.types.agentic_persona_configuration_summary
     import capo_workspaces.types.amazon_uuid
     import capo_workspaces.types.application_associated_resource_type_list
     import capo_workspaces.types.application_list
     import capo_workspaces.types.application_settings_request
     import capo_workspaces.types.arn
+    import capo_workspaces.types.associate_account_models_request
+    import capo_workspaces.types.associate_account_models_result
+    import capo_workspaces.types.associate_agent_enforced_policy_request
+    import capo_workspaces.types.associate_agent_enforced_policy_result
     import capo_workspaces.types.associate_connection_alias_request
     import capo_workspaces.types.associate_connection_alias_result
     import capo_workspaces.types.associate_ip_groups_request
     import capo_workspaces.types.associate_ip_groups_result
+    import capo_workspaces.types.associate_workspace_agentic_connectors_request
+    import capo_workspaces.types.associate_workspace_agentic_connectors_result
+    import capo_workspaces.types.associate_workspace_agentic_contexts_request
+    import capo_workspaces.types.associate_workspace_agentic_contexts_result
     import capo_workspaces.types.associate_workspace_application_request
     import capo_workspaces.types.associate_workspace_application_result
+    import capo_workspaces.types.associate_workspace_enforced_policy_request
+    import capo_workspaces.types.associate_workspace_enforced_policy_result
+    import capo_workspaces.types.associate_workspace_models_request
+    import capo_workspaces.types.associate_workspace_models_result
     import capo_workspaces.types.authorize_ip_rules_request
     import capo_workspaces.types.authorize_ip_rules_result
     import capo_workspaces.types.aws_account
+    import capo_workspaces.types.batch_get_agent_enforced_policy_request
+    import capo_workspaces.types.batch_get_agent_enforced_policy_result
+    import capo_workspaces.types.batch_get_agent_runtime_request
+    import capo_workspaces.types.batch_get_agent_runtime_result
+    import capo_workspaces.types.batch_get_agentic_connector_request
+    import capo_workspaces.types.batch_get_agentic_connector_result
+    import capo_workspaces.types.batch_get_agentic_context_metadata_request
+    import capo_workspaces.types.batch_get_agentic_context_metadata_result
+    import capo_workspaces.types.batch_get_agentic_persona_configuration_request
+    import capo_workspaces.types.batch_get_agentic_persona_configuration_result
+    import capo_workspaces.types.batch_get_model_request
+    import capo_workspaces.types.batch_get_model_result
+    import capo_workspaces.types.batch_get_workspace_enforced_policy_request
+    import capo_workspaces.types.batch_get_workspace_enforced_policy_result
     import capo_workspaces.types.boolean_object
     import capo_workspaces.types.bundle_associated_resource_type_list
     import capo_workspaces.types.bundle_id
@@ -74,6 +128,12 @@ if TYPE_CHECKING:
     import capo_workspaces.types.copy_workspace_image_result
     import capo_workspaces.types.create_account_link_invitation_request
     import capo_workspaces.types.create_account_link_invitation_result
+    import capo_workspaces.types.create_agent_enforced_policy_request
+    import capo_workspaces.types.create_agent_enforced_policy_result
+    import capo_workspaces.types.create_agentic_context_request
+    import capo_workspaces.types.create_agentic_context_result
+    import capo_workspaces.types.create_agentic_persona_configuration_request
+    import capo_workspaces.types.create_agentic_persona_configuration_result
     import capo_workspaces.types.create_connect_client_add_in_request
     import capo_workspaces.types.create_connect_client_add_in_result
     import capo_workspaces.types.create_connection_alias_request
@@ -88,6 +148,8 @@ if TYPE_CHECKING:
     import capo_workspaces.types.create_updated_workspace_image_result
     import capo_workspaces.types.create_workspace_bundle_request
     import capo_workspaces.types.create_workspace_bundle_result
+    import capo_workspaces.types.create_workspace_enforced_policy_request
+    import capo_workspaces.types.create_workspace_enforced_policy_result
     import capo_workspaces.types.create_workspace_image_request
     import capo_workspaces.types.create_workspace_image_result
     import capo_workspaces.types.create_workspaces_pool_request
@@ -103,6 +165,12 @@ if TYPE_CHECKING:
     import capo_workspaces.types.deletable_saml_properties_list
     import capo_workspaces.types.delete_account_link_invitation_request
     import capo_workspaces.types.delete_account_link_invitation_result
+    import capo_workspaces.types.delete_agent_enforced_policy_request
+    import capo_workspaces.types.delete_agent_enforced_policy_result
+    import capo_workspaces.types.delete_agentic_context_request
+    import capo_workspaces.types.delete_agentic_context_result
+    import capo_workspaces.types.delete_agentic_persona_configuration_request
+    import capo_workspaces.types.delete_agentic_persona_configuration_result
     import capo_workspaces.types.delete_client_branding_request
     import capo_workspaces.types.delete_client_branding_result
     import capo_workspaces.types.delete_connect_client_add_in_request
@@ -115,6 +183,8 @@ if TYPE_CHECKING:
     import capo_workspaces.types.delete_tags_result
     import capo_workspaces.types.delete_workspace_bundle_request
     import capo_workspaces.types.delete_workspace_bundle_result
+    import capo_workspaces.types.delete_workspace_enforced_policy_request
+    import capo_workspaces.types.delete_workspace_enforced_policy_result
     import capo_workspaces.types.delete_workspace_image_request
     import capo_workspaces.types.delete_workspace_image_result
     import capo_workspaces.types.deploy_workspace_applications_request
@@ -173,16 +243,33 @@ if TYPE_CHECKING:
     import capo_workspaces.types.describe_workspaces_result
     import capo_workspaces.types.directory_id
     import capo_workspaces.types.directory_id_list
+    import capo_workspaces.types.disassociate_account_models_request
+    import capo_workspaces.types.disassociate_account_models_result
     import capo_workspaces.types.disassociate_connection_alias_request
     import capo_workspaces.types.disassociate_connection_alias_result
     import capo_workspaces.types.disassociate_ip_groups_request
     import capo_workspaces.types.disassociate_ip_groups_result
+    import capo_workspaces.types.disassociate_workspace_agentic_connectors_request
+    import capo_workspaces.types.disassociate_workspace_agentic_connectors_result
+    import capo_workspaces.types.disassociate_workspace_agentic_contexts_request
+    import capo_workspaces.types.disassociate_workspace_agentic_contexts_result
     import capo_workspaces.types.disassociate_workspace_application_request
     import capo_workspaces.types.disassociate_workspace_application_result
+    import capo_workspaces.types.disassociate_workspace_models_request
+    import capo_workspaces.types.disassociate_workspace_models_result
     import capo_workspaces.types.ec2_image_id
     import capo_workspaces.types.endpoint_encryption_mode
+    import capo_workspaces.types.enforced_policy_body
+    import capo_workspaces.types.enforced_policy_name
     import capo_workspaces.types.get_account_link_request
     import capo_workspaces.types.get_account_link_result
+    import capo_workspaces.types.get_agentic_account_setup_request
+    import capo_workspaces.types.get_agentic_account_setup_result
+    import capo_workspaces.types.get_agentic_context_request
+    import capo_workspaces.types.get_agentic_context_result
+    import capo_workspaces.types.get_agentic_workspace_configuration_request
+    import capo_workspaces.types.get_agentic_workspace_configuration_result
+    import capo_workspaces.types.idempotency_token
     import capo_workspaces.types.image_associated_resource_type_list
     import capo_workspaces.types.image_compute_type
     import capo_workspaces.types.image_source_identifier
@@ -204,17 +291,34 @@ if TYPE_CHECKING:
     import capo_workspaces.types.ip_rule_list
     import capo_workspaces.types.limit
     import capo_workspaces.types.limit50
+    import capo_workspaces.types.limit100
     import capo_workspaces.types.link_id
     import capo_workspaces.types.link_status_filter_list
     import capo_workspaces.types.list_account_links_request
     import capo_workspaces.types.list_account_links_result
+    import capo_workspaces.types.list_account_models_request
+    import capo_workspaces.types.list_account_models_result
+    import capo_workspaces.types.list_agent_enforced_policies_request
+    import capo_workspaces.types.list_agent_enforced_policies_result
+    import capo_workspaces.types.list_agentic_connectors_request
+    import capo_workspaces.types.list_agentic_connectors_result
+    import capo_workspaces.types.list_agentic_contexts_request
+    import capo_workspaces.types.list_agentic_contexts_result
+    import capo_workspaces.types.list_agentic_persona_configurations_request
+    import capo_workspaces.types.list_agentic_persona_configurations_result
     import capo_workspaces.types.list_available_management_cidr_ranges_request
     import capo_workspaces.types.list_available_management_cidr_ranges_result
+    import capo_workspaces.types.list_supported_models_request
+    import capo_workspaces.types.list_supported_models_result
+    import capo_workspaces.types.list_workspace_enforced_policies_request
+    import capo_workspaces.types.list_workspace_enforced_policies_result
     import capo_workspaces.types.management_cidr_range_constraint
     import capo_workspaces.types.management_cidr_range_max_results
     import capo_workspaces.types.microsoft_entra_config
     import capo_workspaces.types.migrate_workspace_request
     import capo_workspaces.types.migrate_workspace_result
+    import capo_workspaces.types.model_lookup_id_list
+    import capo_workspaces.types.model_summary
     import capo_workspaces.types.modify_account_request
     import capo_workspaces.types.modify_account_result
     import capo_workspaces.types.modify_certificate_based_auth_properties_request
@@ -255,6 +359,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.reject_account_link_invitation_request
     import capo_workspaces.types.reject_account_link_invitation_result
     import capo_workspaces.types.resource_id_list
+    import capo_workspaces.types.resource_owner_type
     import capo_workspaces.types.restore_workspace_request
     import capo_workspaces.types.restore_workspace_result
     import capo_workspaces.types.revoke_ip_rules_request
@@ -263,6 +368,8 @@ if TYPE_CHECKING:
     import capo_workspaces.types.saml_properties
     import capo_workspaces.types.selfservice_permissions
     import capo_workspaces.types.standby_workspaces_list
+    import capo_workspaces.types.start_agentic_account_setup_request
+    import capo_workspaces.types.start_agentic_account_setup_result
     import capo_workspaces.types.start_workspace_requests
     import capo_workspaces.types.start_workspaces_pool_request
     import capo_workspaces.types.start_workspaces_pool_result
@@ -287,6 +394,8 @@ if TYPE_CHECKING:
     import capo_workspaces.types.terminate_workspaces_request
     import capo_workspaces.types.terminate_workspaces_result
     import capo_workspaces.types.timeout_settings
+    import capo_workspaces.types.update_agentic_connector_activation_status_request
+    import capo_workspaces.types.update_agentic_connector_activation_status_result
     import capo_workspaces.types.update_connect_client_add_in_request
     import capo_workspaces.types.update_connect_client_add_in_result
     import capo_workspaces.types.update_connection_alias_permission_request
@@ -310,6 +419,8 @@ if TYPE_CHECKING:
     import capo_workspaces.types.work_space_associated_resource_type_list
     import capo_workspaces.types.workspace
     import capo_workspaces.types.workspace_access_properties
+    import capo_workspaces.types.workspace_agentic_connector_id_list
+    import capo_workspaces.types.workspace_agentic_context_id_list
     import capo_workspaces.types.workspace_bundle
     import capo_workspaces.types.workspace_bundle_description
     import capo_workspaces.types.workspace_bundle_name
@@ -318,6 +429,9 @@ if TYPE_CHECKING:
     import capo_workspaces.types.workspace_directory_description
     import capo_workspaces.types.workspace_directory_name
     import capo_workspaces.types.workspace_directory_name_list
+    import capo_workspaces.types.workspace_enforced_policy_id
+    import capo_workspaces.types.workspace_enforced_policy_list_summary
+    import capo_workspaces.types.workspace_enforced_policy_lookup_id_list
     import capo_workspaces.types.workspace_id
     import capo_workspaces.types.workspace_id_list
     import capo_workspaces.types.workspace_image_description
@@ -325,6 +439,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.workspace_image_id_list
     import capo_workspaces.types.workspace_image_ingestion_process
     import capo_workspaces.types.workspace_image_name
+    import capo_workspaces.types.workspace_model_id_list
     import capo_workspaces.types.workspace_name
     import capo_workspaces.types.workspace_os_user_mode
     import capo_workspaces.types.workspace_properties
@@ -475,10 +590,10 @@ class WorkSpacesClient:
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
-            capo_workspaces.errors.conflict_exception.ConflictException: <p>The <code>TargetAccountId</code> is already linked or invited.</p>
-            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>Unexpected server error occured.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>An unexpected server error occurred. Retry your request.</p>
             capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
-            capo_workspaces.errors.validation_exception.ValidationException: <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -515,6 +630,143 @@ class WorkSpacesClient:
         }
         if client_token is not None:
             input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def associate_account_models(
+        self,
+        model_ids: "capo_workspaces.types.account_model_id_list.AccountModelIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.associate_account_models_result.AssociateAccountModelsResult":
+        """<p>Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            model_ids: <p>The identifiers of the models to add to your account's model list.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Adding models to an account's model list
+            The following example adds three models to the account's model list.
+
+            >>> client.associate_account_models(model_ids=['anthropic.claude-sonnet-5-5', 'anthropic.claude-opus-5-5', 'anthropic.claude-haiku-5-5'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.associate_account_models_request.AssociateAccountModelsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.associate_account_models_result.AssociateAccountModelsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.associate_account_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.associate_account_models.associate_account_models(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_account_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_account_models.associate_account_models(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateAccountModels")
+        )
+        input_: capo_workspaces.types.associate_account_models_request.AssociateAccountModelsRequest = {
+            "model_ids": model_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def associate_agent_enforced_policy(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        policy_id: "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.associate_agent_enforced_policy_result.AssociateAgentEnforcedPolicyResult":
+        """<p>Associates an agent-enforced policy with the specified WorkSpace, replacing its current agent-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's agent-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            policy_id: <p>The identifier of the policy.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.policy_apply_failed_exception.PolicyApplyFailedException: <p>The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call <code>GetAgenticWorkspaceConfiguration</code>.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Applying an agent-enforced policy to a WorkSpace
+            The following example applies an agent-enforced policy to a WorkSpace.
+
+            >>> client.associate_agent_enforced_policy(workspace_id='ws-dk1example1', policy_id='wsae-a1b2c3d4')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.associate_agent_enforced_policy_request.AssociateAgentEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.associate_agent_enforced_policy_result.AssociateAgentEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.associate_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.associate_agent_enforced_policy.associate_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_agent_enforced_policy.associate_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateAgentEnforcedPolicy")
+        )
+        input_: capo_workspaces.types.associate_agent_enforced_policy_request.AssociateAgentEnforcedPolicyRequest = {
+            "workspace_id": workspace_id,
+            "policy_id": policy_id,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -652,6 +904,146 @@ class WorkSpacesClient:
         response.response.close()
         return response.output
 
+    def associate_workspace_agentic_connectors(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        agentic_connector_ids: "capo_workspaces.types.workspace_agentic_connector_id_list.WorkspaceAgenticConnectorIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.associate_workspace_agentic_connectors_result.AssociateWorkspaceAgenticConnectorsResult":
+        """<p>Associates agentic connectors with the specified WorkSpace. The operation ignores connectors that are already associated with the WorkSpace. The connectors must be activated for your account. To activate a connector, call <code>UpdateAgenticConnectorActivationStatus</code>. A WorkSpace can have up to 25 connectors. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            agentic_connector_ids: <p>The identifiers of the connectors to associate.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Adding a connector to a WorkSpace
+            The following example adds an activated connector to an agentic WorkSpace.
+
+            >>> client.associate_workspace_agentic_connectors(workspace_id='ws-dk1example1', agentic_connector_ids=['wsacn-jira'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.associate_workspace_agentic_connectors_request.AssociateWorkspaceAgenticConnectorsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.associate_workspace_agentic_connectors_result.AssociateWorkspaceAgenticConnectorsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_agentic_connectors
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_agentic_connectors.associate_workspace_agentic_connectors(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_agentic_connectors
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_agentic_connectors.associate_workspace_agentic_connectors(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateWorkspaceAgenticConnectors")
+        )
+        input_: capo_workspaces.types.associate_workspace_agentic_connectors_request.AssociateWorkspaceAgenticConnectorsRequest = {
+            "workspace_id": workspace_id,
+            "agentic_connector_ids": agentic_connector_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def associate_workspace_agentic_contexts(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        agentic_context_ids: "capo_workspaces.types.workspace_agentic_context_id_list.WorkspaceAgenticContextIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.associate_workspace_agentic_contexts_result.AssociateWorkspaceAgenticContextsResult":
+        """<p>Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            agentic_context_ids: <p>The identifiers of the contexts to associate.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Adding a context to a WorkSpace
+            The following example adds a context to an agentic WorkSpace.
+
+            >>> client.associate_workspace_agentic_contexts(workspace_id='ws-dk1example1', agentic_context_ids=['wsactx-e5f6g7h8'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.associate_workspace_agentic_contexts_request.AssociateWorkspaceAgenticContextsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.associate_workspace_agentic_contexts_result.AssociateWorkspaceAgenticContextsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_agentic_contexts
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_agentic_contexts.associate_workspace_agentic_contexts(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_agentic_contexts
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_agentic_contexts.associate_workspace_agentic_contexts(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateWorkspaceAgenticContexts")
+        )
+        input_: capo_workspaces.types.associate_workspace_agentic_contexts_request.AssociateWorkspaceAgenticContextsRequest = {
+            "workspace_id": workspace_id,
+            "agentic_context_ids": agentic_context_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def associate_workspace_application(
         self,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
@@ -720,6 +1112,146 @@ class WorkSpacesClient:
         response.response.close()
         return response.output
 
+    def associate_workspace_enforced_policy(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        policy_id: "capo_workspaces.types.workspace_enforced_policy_id.WorkspaceEnforcedPolicyId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.associate_workspace_enforced_policy_result.AssociateWorkspaceEnforcedPolicyResult":
+        """<p>Associates a WorkSpace-enforced policy with the specified WorkSpace, replacing its current WorkSpace-enforced policy. If the WorkSpace can't apply the policy, the policy stays associated and the operation returns <code>PolicyApplyFailedException</code>. If the WorkSpace is in a state that doesn't allow the change, the policy is being deleted, or another request changed the WorkSpace's WorkSpace-enforced policy at the same time, the operation returns <code>ConflictException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            policy_id: <p>The identifier of the policy.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.policy_apply_failed_exception.PolicyApplyFailedException: <p>The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call <code>GetAgenticWorkspaceConfiguration</code>.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Applying a WorkSpace-enforced policy to a WorkSpace
+            The following example applies a WorkSpace-enforced policy to a WorkSpace.
+
+            >>> client.associate_workspace_enforced_policy(workspace_id='ws-dk1example1', policy_id='wsep-a1b2c3d4')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.associate_workspace_enforced_policy_request.AssociateWorkspaceEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.associate_workspace_enforced_policy_result.AssociateWorkspaceEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_enforced_policy.associate_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_enforced_policy.associate_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateWorkspaceEnforcedPolicy")
+        )
+        input_: capo_workspaces.types.associate_workspace_enforced_policy_request.AssociateWorkspaceEnforcedPolicyRequest = {
+            "workspace_id": workspace_id,
+            "policy_id": policy_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def associate_workspace_models(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        model_ids: "capo_workspaces.types.workspace_model_id_list.WorkspaceModelIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.associate_workspace_models_result.AssociateWorkspaceModelsResult":
+        """<p>Associates models with the specified WorkSpace. The models must be on your account's model list. The operation ignores models that are already associated with the WorkSpace. A WorkSpace can have up to 25 models. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            model_ids: <p>The identifiers of the models to associate.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Adding a model to a WorkSpace
+            The following example adds a model to an agentic WorkSpace. The model must already be on your account's model list. To add it, call AssociateAccountModels.
+
+            >>> client.associate_workspace_models(workspace_id='ws-dk1example1', model_ids=['anthropic.claude-opus-5-5'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.associate_workspace_models_request.AssociateWorkspaceModelsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.associate_workspace_models_result.AssociateWorkspaceModelsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.associate_workspace_models.associate_workspace_models(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.associate_workspace_models.associate_workspace_models(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateWorkspaceModels")
+        )
+        input_: capo_workspaces.types.associate_workspace_models_request.AssociateWorkspaceModelsRequest = {
+            "workspace_id": workspace_id,
+            "model_ids": model_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def authorize_ip_rules(
         self,
         group_id: "capo_workspaces.types.ip_group_id.IpGroupId",
@@ -773,6 +1305,478 @@ class WorkSpacesClient:
         input_: capo_workspaces.types.authorize_ip_rules_request.AuthorizeIpRulesRequest = {
             "group_id": group_id,
             "user_rules": user_rules,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_agent_enforced_policy(
+        self,
+        policy_ids: "capo_workspaces.types.agent_enforced_policy_lookup_id_list.AgentEnforcedPolicyLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_agent_enforced_policy_result.BatchGetAgentEnforcedPolicyResult":
+        """<p>Describes the specified agent-enforced policies.</p>
+
+        Args:
+            policy_ids: <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting an agent-enforced policy
+            The following example gets an agent-enforced policy, including its policy document.
+
+            >>> client.batch_get_agent_enforced_policy(policy_ids=['wsae-a1b2c3d4'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_agent_enforced_policy_request.BatchGetAgentEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_agent_enforced_policy_result.BatchGetAgentEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agent_enforced_policy.batch_get_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agent_enforced_policy.batch_get_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_workspaces.types.batch_get_agent_enforced_policy_result.BatchGetAgentEnforcedPolicyResult",
+        ) -> dict[str, Any]:
+            import capo_workspaces.types.batch_get_agent_enforced_policy_result
+
+            return capo_workspaces.types.batch_get_agent_enforced_policy_result.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "BatchGetAgentEnforcedPolicy", redact_output=_redact_output
+            ),
+        )
+        input_: capo_workspaces.types.batch_get_agent_enforced_policy_request.BatchGetAgentEnforcedPolicyRequest = {
+            "policy_ids": policy_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_agentic_connector(
+        self,
+        agentic_connector_ids: "capo_workspaces.types.agentic_connector_lookup_id_list.AgenticConnectorLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_agentic_connector_result.BatchGetAgenticConnectorResult":
+        """<p>Describes the specified agentic connectors.</p>
+
+        Args:
+            agentic_connector_ids: <p>The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting details for a connector
+            The following example gets the configuration of a connector.
+
+            >>> client.batch_get_agentic_connector(agentic_connector_ids=['wsacn-github'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_agentic_connector_request.BatchGetAgenticConnectorRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_agentic_connector_result.BatchGetAgenticConnectorResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agentic_connector
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agentic_connector.batch_get_agentic_connector(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agentic_connector
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agentic_connector.batch_get_agentic_connector(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetAgenticConnector")
+        )
+        input_: capo_workspaces.types.batch_get_agentic_connector_request.BatchGetAgenticConnectorRequest = {
+            "agentic_connector_ids": agentic_connector_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_agentic_context_metadata(
+        self,
+        agentic_context_ids: "capo_workspaces.types.agentic_context_lookup_id_list.AgenticContextLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_agentic_context_metadata_result.BatchGetAgenticContextMetadataResult":
+        """<p>Describes the specified agentic contexts, without their bodies. To get the body of a context, call <code>GetAgenticContext</code>. If you don't have permission to describe any one of the specified contexts, the operation returns <code>AccessDeniedException</code> and no results.</p>
+
+        Args:
+            agentic_context_ids: <p>The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting metadata for several contexts
+            The following example gets the metadata, without the body, of two contexts.
+
+            >>> client.batch_get_agentic_context_metadata(agentic_context_ids=['wsactx-a1b2c3d4', 'wsactx-e5f6g7h8'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_agentic_context_metadata_request.BatchGetAgenticContextMetadataRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_agentic_context_metadata_result.BatchGetAgenticContextMetadataResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agentic_context_metadata
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agentic_context_metadata.batch_get_agentic_context_metadata(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agentic_context_metadata
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agentic_context_metadata.batch_get_agentic_context_metadata(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetAgenticContextMetadata")
+        )
+        input_: capo_workspaces.types.batch_get_agentic_context_metadata_request.BatchGetAgenticContextMetadataRequest = {
+            "agentic_context_ids": agentic_context_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_agentic_persona_configuration(
+        self,
+        agentic_persona_configuration_ids: "capo_workspaces.types.agentic_persona_configuration_lookup_id_list.AgenticPersonaConfigurationLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_agentic_persona_configuration_result.BatchGetAgenticPersonaConfigurationResult":
+        """<p>Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns <code>AccessDeniedException</code> and no results.</p>
+
+        Args:
+            agentic_persona_configuration_ids: <p>The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting a persona configuration
+            The following example gets a persona configuration.
+
+            >>> client.batch_get_agentic_persona_configuration(agentic_persona_configuration_ids=['wsapc-a1b2c3d4'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_agentic_persona_configuration_request.BatchGetAgenticPersonaConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_agentic_persona_configuration_result.BatchGetAgenticPersonaConfigurationResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agentic_persona_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agentic_persona_configuration.batch_get_agentic_persona_configuration(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agentic_persona_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agentic_persona_configuration.batch_get_agentic_persona_configuration(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetAgenticPersonaConfiguration")
+        )
+        input_: capo_workspaces.types.batch_get_agentic_persona_configuration_request.BatchGetAgenticPersonaConfigurationRequest = {
+            "agentic_persona_configuration_ids": agentic_persona_configuration_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_agent_runtime(
+        self,
+        agent_runtime_ids: "capo_workspaces.types.agent_runtime_lookup_id_list.AgentRuntimeLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_agent_runtime_result.BatchGetAgentRuntimeResult":
+        """<p>Describes the specified agent runtimes.</p>
+
+        Args:
+            agent_runtime_ids: <p>The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting details for an agent runtime
+            The following example gets the name of an agent runtime.
+
+            >>> client.batch_get_agent_runtime(agent_runtime_ids=['wsart-claudecode'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_agent_runtime_request.BatchGetAgentRuntimeRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_agent_runtime_result.BatchGetAgentRuntimeResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agent_runtime
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_agent_runtime.batch_get_agent_runtime(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agent_runtime
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_agent_runtime.batch_get_agent_runtime(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetAgentRuntime")
+        )
+        input_: capo_workspaces.types.batch_get_agent_runtime_request.BatchGetAgentRuntimeRequest = {
+            "agent_runtime_ids": agent_runtime_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_model(
+        self,
+        model_ids: "capo_workspaces.types.model_lookup_id_list.ModelLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_model_result.BatchGetModelResult":
+        """<p>Describes the specified models from the supported model catalog.</p>
+
+        Args:
+            model_ids: <p>The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting details for several models
+            The following example gets two models. The second model ID doesn't exist, so it's returned in Errors.
+
+            >>> client.batch_get_model(model_ids=['anthropic.claude-sonnet-5-5', 'example.unknown-model'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_model_request.BatchGetModelRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_model_result.BatchGetModelResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_model
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_model.batch_get_model(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_model
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_model.batch_get_model(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetModel")
+        )
+        input_: capo_workspaces.types.batch_get_model_request.BatchGetModelRequest = {
+            "model_ids": model_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def batch_get_workspace_enforced_policy(
+        self,
+        policy_ids: "capo_workspaces.types.workspace_enforced_policy_lookup_id_list.WorkspaceEnforcedPolicyLookupIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.batch_get_workspace_enforced_policy_result.BatchGetWorkspaceEnforcedPolicyResult":
+        """<p>Describes the specified WorkSpace-enforced policies.</p>
+
+        Args:
+            policy_ids: <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting a WorkSpace-enforced policy
+            The following example gets a WorkSpace-enforced policy, including its policy document.
+
+            >>> client.batch_get_workspace_enforced_policy(policy_ids=['wsep-a1b2c3d4'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.batch_get_workspace_enforced_policy_request.BatchGetWorkspaceEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.batch_get_workspace_enforced_policy_result.BatchGetWorkspaceEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.batch_get_workspace_enforced_policy.batch_get_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.batch_get_workspace_enforced_policy.batch_get_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_workspaces.types.batch_get_workspace_enforced_policy_result.BatchGetWorkspaceEnforcedPolicyResult",
+        ) -> dict[str, Any]:
+            import capo_workspaces.types.batch_get_workspace_enforced_policy_result
+
+            return capo_workspaces.types.batch_get_workspace_enforced_policy_result.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "BatchGetWorkspaceEnforcedPolicy", redact_output=_redact_output
+            ),
+        )
+        input_: capo_workspaces.types.batch_get_workspace_enforced_policy_request.BatchGetWorkspaceEnforcedPolicyRequest = {
+            "policy_ids": policy_ids
         }
 
         response = execute_pipeline(
@@ -876,9 +1880,9 @@ class WorkSpacesClient:
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
-            capo_workspaces.errors.conflict_exception.ConflictException: <p>The <code>TargetAccountId</code> is already linked or invited.</p>
-            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>Unexpected server error occured.</p>
-            capo_workspaces.errors.validation_exception.ValidationException: <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>An unexpected server error occurred. Retry your request.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -915,6 +1919,317 @@ class WorkSpacesClient:
         }
         if client_token is not None:
             input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_agent_enforced_policy(
+        self,
+        name: "capo_workspaces.types.enforced_policy_name.EnforcedPolicyName",
+        policy_body: "capo_workspaces.types.enforced_policy_body.EnforcedPolicyBody",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        client_token: Optional[
+            "capo_workspaces.types.idempotency_token.IdempotencyToken"
+        ] = None,
+        tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
+    ) -> "capo_workspaces.types.create_agent_enforced_policy_result.CreateAgentEnforcedPolicyResult":
+        """<p>Creates an agent-enforced policy, which the agent on the WorkSpace applies. The name must be unique among the agent-enforced policies in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing policy. If your account would exceed its maximum number of agent-enforced policies, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
+            name: <p>The name of the agent-enforced policy.</p>
+            policy_body: <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
+            tags: <p>The tags to add to the agent-enforced policy. Each tag key can appear only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Creating an agent-enforced policy
+            The following example creates an agent-enforced policy that blocks user-installed extensions.
+
+            >>> client.create_agent_enforced_policy(client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111', name='no-user-extensions', policy_body='{"allowUserExtensions":false}')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.create_agent_enforced_policy_request.CreateAgentEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.create_agent_enforced_policy_result.CreateAgentEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.create_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.create_agent_enforced_policy.create_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_agent_enforced_policy.create_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_workspaces.types.create_agent_enforced_policy_request.CreateAgentEnforcedPolicyRequest",
+        ) -> dict[str, Any]:
+            import capo_workspaces.types.create_agent_enforced_policy_request
+
+            return capo_workspaces.types.create_agent_enforced_policy_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateAgentEnforcedPolicy", redact_input=_redact_input),
+        )
+        input_: capo_workspaces.types.create_agent_enforced_policy_request.CreateAgentEnforcedPolicyRequest = {
+            "name": name,
+            "policy_body": policy_body,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_agentic_context(
+        self,
+        name: "capo_workspaces.types.agentic_context_name.AgenticContextName",
+        context_type: "capo_workspaces.types.agentic_context_type.AgenticContextType",
+        target_file_path: "capo_workspaces.types.agentic_context_target_file_path.AgenticContextTargetFilePath",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        client_token: Optional[
+            "capo_workspaces.types.idempotency_token.IdempotencyToken"
+        ] = None,
+        description: Optional[
+            "capo_workspaces.types.agentic_context_description.AgenticContextDescription"
+        ] = None,
+        context_body: Optional[
+            "capo_workspaces.types.agentic_context_body.AgenticContextBody"
+        ] = None,
+        tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
+    ) -> (
+        "capo_workspaces.types.create_agentic_context_result.CreateAgenticContextResult"
+    ):
+        r"""<p>Creates an agentic context, which is Markdown content that the service writes to a file on the WorkSpace for the agent to use. The name must be unique among the contexts in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing context. If the tags would exceed the limit of 50 tags per resource, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the context created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
+            name: <p>The name of the context.</p>
+            description: <p>The description of the context.</p>
+            context_type: <p>The type of the context. Valid values:</p> <ul> <li> <p> <code>STEERING</code> – Guidance that shapes how the agent behaves.</p> </li> <li> <p> <code>SKILL</code> – A reusable capability that the agent can use.</p> </li> <li> <p> <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p> </li> </ul>
+            target_file_path: <p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be <code>.</code> or <code>..</code>.</p>
+            context_body: <p>The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.</p>
+            tags: <p>The tags to add to the context. Each tag key can appear only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Creating a steering context
+            The following example creates a steering context that agents read from the file coding-standards.md.
+
+            >>> client.create_agentic_context(client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111', name='coding-standards', description='Team coding standards for agents.', context_type='STEERING', target_file_path='coding-standards.md', context_body='# Coding standards\n\nWrite unit tests for every change.', tags=[{'Key': 'team', 'Value': 'platform'}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.create_agentic_context_request.CreateAgenticContextRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.create_agentic_context_result.CreateAgenticContextResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.create_agentic_context
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.create_agentic_context.create_agentic_context(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_agentic_context
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_agentic_context.create_agentic_context(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_workspaces.types.create_agentic_context_request.CreateAgenticContextRequest",
+        ) -> dict[str, Any]:
+            import capo_workspaces.types.create_agentic_context_request
+
+            return (
+                capo_workspaces.types.create_agentic_context_request.redact_sensitive(
+                    input_
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateAgenticContext", redact_input=_redact_input),
+        )
+        input_: capo_workspaces.types.create_agentic_context_request.CreateAgenticContextRequest = {
+            "name": name,
+            "context_type": context_type,
+            "target_file_path": target_file_path,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if description is not None:
+            input_["description"] = description
+        if context_body is not None:
+            input_["context_body"] = context_body
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_agentic_persona_configuration(
+        self,
+        name: "capo_workspaces.types.agentic_persona_configuration_name.AgenticPersonaConfigurationName",
+        model_ids: "capo_workspaces.types.agentic_model_id_list.AgenticModelIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        client_token: Optional[
+            "capo_workspaces.types.idempotency_token.IdempotencyToken"
+        ] = None,
+        description: Optional[
+            "capo_workspaces.types.agentic_persona_configuration_description.AgenticPersonaConfigurationDescription"
+        ] = None,
+        agentic_connector_ids: Optional[
+            "capo_workspaces.types.agentic_connector_id_list.AgenticConnectorIdList"
+        ] = None,
+        agentic_context_ids: Optional[
+            "capo_workspaces.types.agentic_context_id_list.AgenticContextIdList"
+        ] = None,
+        workspace_enforced_policy_id: Optional[
+            "capo_workspaces.types.workspace_enforced_policy_id.WorkspaceEnforcedPolicyId"
+        ] = None,
+        agent_enforced_policy_id: Optional[
+            "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId"
+        ] = None,
+        tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
+    ) -> "capo_workspaces.types.create_agentic_persona_configuration_result.CreateAgenticPersonaConfigurationResult":
+        """<p>Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account.</p> <p>If the name is in use, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing persona configuration. If you exceed the persona or tag limit, it returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the persona configuration created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
+            name: <p>The name of the persona configuration.</p>
+            description: <p>The description of the persona configuration.</p>
+            model_ids: <p>The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.</p>
+            agentic_connector_ids: <p>The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.</p>
+            agentic_context_ids: <p>The identifiers of the contexts to add to WorkSpaces created with this configuration.</p>
+            workspace_enforced_policy_id: <p>The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.</p>
+            agent_enforced_policy_id: <p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>
+            tags: <p>The tags to add to the persona configuration.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Creating a persona configuration
+            The following example creates a persona configuration with two models, a connector, a context, and both enforced policies.
+
+            >>> client.create_agentic_persona_configuration(client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111', name='backend-developer', description='Persona for backend developers.', model_ids=['anthropic.claude-sonnet-5-5', 'anthropic.claude-opus-5-5'], agentic_connector_ids=['wsacn-github'], agentic_context_ids=['wsactx-a1b2c3d4'], workspace_enforced_policy_id='wsep-a1b2c3d4', agent_enforced_policy_id='wsae-a1b2c3d4', tags=[{'Key': 'team', 'Value': 'platform'}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.create_agentic_persona_configuration_request.CreateAgenticPersonaConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.create_agentic_persona_configuration_result.CreateAgenticPersonaConfigurationResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.create_agentic_persona_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.create_agentic_persona_configuration.create_agentic_persona_configuration(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_agentic_persona_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_agentic_persona_configuration.create_agentic_persona_configuration(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateAgenticPersonaConfiguration")
+        )
+        input_: capo_workspaces.types.create_agentic_persona_configuration_request.CreateAgenticPersonaConfigurationRequest = {
+            "name": name,
+            "model_ids": model_ids,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if description is not None:
+            input_["description"] = description
+        if agentic_connector_ids is not None:
+            input_["agentic_connector_ids"] = agentic_connector_ids
+        if agentic_context_ids is not None:
+            input_["agentic_context_ids"] = agentic_context_ids
+        if workspace_enforced_policy_id is not None:
+            input_["workspace_enforced_policy_id"] = workspace_enforced_policy_id
+        if agent_enforced_policy_id is not None:
+            input_["agent_enforced_policy_id"] = agent_enforced_policy_id
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1200,7 +2515,7 @@ class WorkSpacesClient:
         """<p>Creates the specified tags for the specified WorkSpaces resource.</p>
 
         Args:
-            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>
+            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
             tags: <p>The tags. Each WorkSpaces resource can have a maximum of 50 tags.</p>
 
         Raises:
@@ -1390,6 +2705,98 @@ class WorkSpacesClient:
         }
         if root_storage is not None:
             input_["root_storage"] = root_storage
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_workspace_enforced_policy(
+        self,
+        name: "capo_workspaces.types.enforced_policy_name.EnforcedPolicyName",
+        policy_body: "capo_workspaces.types.enforced_policy_body.EnforcedPolicyBody",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        client_token: Optional[
+            "capo_workspaces.types.idempotency_token.IdempotencyToken"
+        ] = None,
+        tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
+    ) -> "capo_workspaces.types.create_workspace_enforced_policy_result.CreateWorkspaceEnforcedPolicyResult":
+        """<p>Creates a WorkSpace-enforced policy, which the WorkSpace applies. The name must be unique among the WorkSpace-enforced policies in your account. If it isn't, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing policy. If your account would exceed its maximum number of WorkSpace-enforced policies, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy.</p> <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
+            name: <p>The name of the WorkSpace-enforced policy.</p>
+            policy_body: <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
+            tags: <p>The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Creating a WorkSpace-enforced policy
+            The following example creates a WorkSpace-enforced policy that keeps internet access on.
+
+            >>> client.create_workspace_enforced_policy(client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111', name='default-network', policy_body='{"disableInternetAccess":false,"deniedPaths":[]}')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.create_workspace_enforced_policy_request.CreateWorkspaceEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.create_workspace_enforced_policy_result.CreateWorkspaceEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.create_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.create_workspace_enforced_policy.create_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.create_workspace_enforced_policy.create_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_workspaces.types.create_workspace_enforced_policy_request.CreateWorkspaceEnforcedPolicyRequest",
+        ) -> dict[str, Any]:
+            import capo_workspaces.types.create_workspace_enforced_policy_request
+
+            return capo_workspaces.types.create_workspace_enforced_policy_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateWorkspaceEnforcedPolicy", redact_input=_redact_input
+            ),
+        )
+        input_: capo_workspaces.types.create_workspace_enforced_policy_request.CreateWorkspaceEnforcedPolicyRequest = {
+            "name": name,
+            "policy_body": policy_body,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
         if tags is not None:
             input_["tags"] = tags
 
@@ -1644,10 +3051,10 @@ class WorkSpacesClient:
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
-            capo_workspaces.errors.conflict_exception.ConflictException: <p>The <code>TargetAccountId</code> is already linked or invited.</p>
-            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>Unexpected server error occured.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>An unexpected server error occurred. Retry your request.</p>
             capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
-            capo_workspaces.errors.validation_exception.ValidationException: <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -1684,6 +3091,206 @@ class WorkSpacesClient:
         }
         if client_token is not None:
             input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_agent_enforced_policy(
+        self,
+        policy_id: "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.delete_agent_enforced_policy_result.DeleteAgentEnforcedPolicyResult":
+        """<p>Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
+
+        Args:
+            policy_id: <p>The identifier of the policy.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Deleting an agent-enforced policy
+            The following example deletes an agent-enforced policy.
+
+            >>> client.delete_agent_enforced_policy(policy_id='wsae-a1b2c3d4')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.delete_agent_enforced_policy_request.DeleteAgentEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.delete_agent_enforced_policy_result.DeleteAgentEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.delete_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.delete_agent_enforced_policy.delete_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_agent_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_agent_enforced_policy.delete_agent_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAgentEnforcedPolicy")
+        )
+        input_: capo_workspaces.types.delete_agent_enforced_policy_request.DeleteAgentEnforcedPolicyRequest = {
+            "policy_id": policy_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_agentic_context(
+        self,
+        agentic_context_id: "capo_workspaces.types.agentic_context_id.AgenticContextId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> (
+        "capo_workspaces.types.delete_agentic_context_result.DeleteAgenticContextResult"
+    ):
+        """<p>Deletes an agentic context. You can't undo this action. You can't delete a context that a persona configuration or WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the context.</p>
+
+        Args:
+            agentic_context_id: <p>The identifier of the context.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Deleting a context
+            The following example deletes a context.
+
+            >>> client.delete_agentic_context(agentic_context_id='wsactx-e5f6g7h8')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.delete_agentic_context_request.DeleteAgenticContextRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.delete_agentic_context_result.DeleteAgenticContextResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.delete_agentic_context
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.delete_agentic_context.delete_agentic_context(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_agentic_context
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_agentic_context.delete_agentic_context(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAgenticContext")
+        )
+        input_: capo_workspaces.types.delete_agentic_context_request.DeleteAgenticContextRequest = {
+            "agentic_context_id": agentic_context_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_agentic_persona_configuration(
+        self,
+        agentic_persona_configuration_id: "capo_workspaces.types.agentic_persona_configuration_id.AgenticPersonaConfigurationId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.delete_agentic_persona_configuration_result.DeleteAgenticPersonaConfigurationResult":
+        """<p>Deletes an agentic persona configuration. You can't undo this action. Deleting a persona configuration doesn't affect WorkSpaces that you already created with it. If another request is already deleting the persona configuration, the operation returns <code>ConflictException</code>.</p>
+
+        Args:
+            agentic_persona_configuration_id: <p>The identifier of the persona configuration.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Deleting a persona configuration
+            The following example deletes a persona configuration.
+
+            >>> client.delete_agentic_persona_configuration(agentic_persona_configuration_id='wsapc-a1b2c3d4')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.delete_agentic_persona_configuration_request.DeleteAgenticPersonaConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.delete_agentic_persona_configuration_result.DeleteAgenticPersonaConfigurationResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.delete_agentic_persona_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.delete_agentic_persona_configuration.delete_agentic_persona_configuration(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_agentic_persona_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_agentic_persona_configuration.delete_agentic_persona_configuration(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAgenticPersonaConfiguration")
+        )
+        input_: capo_workspaces.types.delete_agentic_persona_configuration_request.DeleteAgenticPersonaConfigurationRequest = {
+            "agentic_persona_configuration_id": agentic_persona_configuration_id
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1947,7 +3554,7 @@ class WorkSpacesClient:
         """<p>Deletes the specified tags from the specified WorkSpaces resource.</p>
 
         Args:
-            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>
+            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
             tag_keys: <p>The tag keys.</p>
 
         Raises:
@@ -2047,6 +3654,72 @@ class WorkSpacesClient:
         input_: capo_workspaces.types.delete_workspace_bundle_request.DeleteWorkspaceBundleRequest = {}
         if bundle_id is not None:
             input_["bundle_id"] = bundle_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_workspace_enforced_policy(
+        self,
+        policy_id: "capo_workspaces.types.workspace_enforced_policy_id.WorkspaceEnforcedPolicyId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.delete_workspace_enforced_policy_result.DeleteWorkspaceEnforcedPolicyResult":
+        """<p>Deletes a WorkSpace-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
+
+        Args:
+            policy_id: <p>The identifier of the policy.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Deleting a WorkSpace-enforced policy
+            The following example deletes a WorkSpace-enforced policy.
+
+            >>> client.delete_workspace_enforced_policy(policy_id='wsep-a1b2c3d4')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.delete_workspace_enforced_policy_request.DeleteWorkspaceEnforcedPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.delete_workspace_enforced_policy_result.DeleteWorkspaceEnforcedPolicyResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.delete_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.delete_workspace_enforced_policy.delete_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_workspace_enforced_policy
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.delete_workspace_enforced_policy.delete_workspace_enforced_policy(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteWorkspaceEnforcedPolicy")
+        )
+        input_: capo_workspaces.types.delete_workspace_enforced_policy_request.DeleteWorkspaceEnforcedPolicyRequest = {
+            "policy_id": policy_id
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3170,7 +4843,7 @@ class WorkSpacesClient:
         """<p>Describes the specified tags for the specified WorkSpaces resource.</p>
 
         Args:
-            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.</p>
+            resource_id: <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
 
         Raises:
             capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
@@ -4025,6 +5698,71 @@ class WorkSpacesClient:
         response.response.close()
         return response.output
 
+    def disassociate_account_models(
+        self,
+        model_ids: "capo_workspaces.types.account_model_id_list.AccountModelIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.disassociate_account_models_result.DisassociateAccountModelsResult":
+        """<p>Removes models from your account's model list. The operation ignores models that aren't on the list. WorkSpaces and persona configurations that use a removed model continue to reference it in their configuration, but the service blocks requests to the model. Your account must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>.</p>
+
+        Args:
+            model_ids: <p>The identifiers of the models to remove from your account's model list.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Removing models from an account
+            The following example removes two models from the account's model list.
+
+            >>> client.disassociate_account_models(model_ids=['anthropic.claude-opus-5-5', 'anthropic.claude-haiku-5-5'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.disassociate_account_models_request.DisassociateAccountModelsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.disassociate_account_models_result.DisassociateAccountModelsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_account_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_account_models.disassociate_account_models(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_account_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_account_models.disassociate_account_models(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisassociateAccountModels")
+        )
+        input_: capo_workspaces.types.disassociate_account_models_request.DisassociateAccountModelsRequest = {
+            "model_ids": model_ids
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def disassociate_connection_alias(
         self,
         alias_id: "capo_workspaces.types.connection_alias_id.ConnectionAliasId",
@@ -4150,6 +5888,144 @@ class WorkSpacesClient:
         response.response.close()
         return response.output
 
+    def disassociate_workspace_agentic_connectors(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        agentic_connector_ids: "capo_workspaces.types.workspace_agentic_connector_id_list.WorkspaceAgenticConnectorIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.disassociate_workspace_agentic_connectors_result.DisassociateWorkspaceAgenticConnectorsResult":
+        """<p>Disassociates agentic connectors from the specified WorkSpace. The operation ignores connectors that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            agentic_connector_ids: <p>The identifiers of the connectors to disassociate.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Removing a connector from a WorkSpace
+            The following example removes a connector from an agentic WorkSpace.
+
+            >>> client.disassociate_workspace_agentic_connectors(workspace_id='ws-dk1example1', agentic_connector_ids=['wsacn-jira'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.disassociate_workspace_agentic_connectors_request.DisassociateWorkspaceAgenticConnectorsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.disassociate_workspace_agentic_connectors_result.DisassociateWorkspaceAgenticConnectorsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_workspace_agentic_connectors
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_workspace_agentic_connectors.disassociate_workspace_agentic_connectors(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_workspace_agentic_connectors
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_workspace_agentic_connectors.disassociate_workspace_agentic_connectors(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisassociateWorkspaceAgenticConnectors")
+        )
+        input_: capo_workspaces.types.disassociate_workspace_agentic_connectors_request.DisassociateWorkspaceAgenticConnectorsRequest = {
+            "workspace_id": workspace_id,
+            "agentic_connector_ids": agentic_connector_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def disassociate_workspace_agentic_contexts(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        agentic_context_ids: "capo_workspaces.types.workspace_agentic_context_id_list.WorkspaceAgenticContextIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.disassociate_workspace_agentic_contexts_result.DisassociateWorkspaceAgenticContextsResult":
+        """<p>Disassociates agentic contexts from the specified WorkSpace. The operation ignores contexts that aren't associated with the WorkSpace. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            agentic_context_ids: <p>The identifiers of the contexts to disassociate.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Removing a context from a WorkSpace
+            The following example removes a context from an agentic WorkSpace.
+
+            >>> client.disassociate_workspace_agentic_contexts(workspace_id='ws-dk1example1', agentic_context_ids=['wsactx-e5f6g7h8'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.disassociate_workspace_agentic_contexts_request.DisassociateWorkspaceAgenticContextsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.disassociate_workspace_agentic_contexts_result.DisassociateWorkspaceAgenticContextsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_workspace_agentic_contexts
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_workspace_agentic_contexts.disassociate_workspace_agentic_contexts(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_workspace_agentic_contexts
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_workspace_agentic_contexts.disassociate_workspace_agentic_contexts(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisassociateWorkspaceAgenticContexts")
+        )
+        input_: capo_workspaces.types.disassociate_workspace_agentic_contexts_request.DisassociateWorkspaceAgenticContextsRequest = {
+            "workspace_id": workspace_id,
+            "agentic_context_ids": agentic_context_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def disassociate_workspace_application(
         self,
         workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
@@ -4213,6 +6089,75 @@ class WorkSpacesClient:
         response.response.close()
         return response.output
 
+    def disassociate_workspace_models(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        model_ids: "capo_workspaces.types.workspace_model_id_list.WorkspaceModelIdList",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.disassociate_workspace_models_result.DisassociateWorkspaceModelsResult":
+        """<p>Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+            model_ids: <p>The identifiers of the models to disassociate.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Removing a model from a WorkSpace
+            The following example removes a model from an agentic WorkSpace.
+
+            >>> client.disassociate_workspace_models(workspace_id='ws-dk1example1', model_ids=['anthropic.claude-opus-5-5'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.disassociate_workspace_models_request.DisassociateWorkspaceModelsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.disassociate_workspace_models_result.DisassociateWorkspaceModelsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_workspace_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.disassociate_workspace_models.disassociate_workspace_models(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_workspace_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.disassociate_workspace_models.disassociate_workspace_models(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisassociateWorkspaceModels")
+        )
+        input_: capo_workspaces.types.disassociate_workspace_models_request.DisassociateWorkspaceModelsRequest = {
+            "workspace_id": workspace_id,
+            "model_ids": model_ids,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_account_link(
         self,
         *,
@@ -4230,9 +6175,9 @@ class WorkSpacesClient:
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
-            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>Unexpected server error occured.</p>
+            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>An unexpected server error occurred. Retry your request.</p>
             capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
-            capo_workspaces.errors.validation_exception.ValidationException: <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -4269,6 +6214,201 @@ class WorkSpacesClient:
             input_["link_id"] = link_id
         if linked_account_id is not None:
             input_["linked_account_id"] = linked_account_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_agentic_account_setup(
+        self, *, config_overrides: Optional[WorkSpacesClientConfig] = None
+    ) -> "capo_workspaces.types.get_agentic_account_setup_result.GetAgenticAccountSetupResult":
+        """<p>Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is <code>NOT_SET_UP</code>.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Checking the agentic setup status of an account
+            The following example returns the agentic setup status of the calling account.
+
+            >>> client.get_agentic_account_setup()
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.get_agentic_account_setup_request.GetAgenticAccountSetupRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.get_agentic_account_setup_result.GetAgenticAccountSetupResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.get_agentic_account_setup
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.get_agentic_account_setup.get_agentic_account_setup(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.get_agentic_account_setup
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.get_agentic_account_setup.get_agentic_account_setup(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetAgenticAccountSetup")
+        )
+        input_: capo_workspaces.types.get_agentic_account_setup_request.GetAgenticAccountSetupRequest = {}
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_agentic_context(
+        self,
+        agentic_context_id: "capo_workspaces.types.agentic_context_id.AgenticContextId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult":
+        """<p>Describes an agentic context, including its body.</p>
+
+        Args:
+            agentic_context_id: <p>The identifier of the context.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting a context
+            The following example gets a context, including its body.
+
+            >>> client.get_agentic_context(agentic_context_id='wsactx-a1b2c3d4')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.get_agentic_context_request.GetAgenticContextRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.get_agentic_context
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.get_agentic_context.get_agentic_context(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.get_agentic_context
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.get_agentic_context.get_agentic_context(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult",
+        ) -> dict[str, Any]:
+            import capo_workspaces.types.get_agentic_context_result
+
+            return capo_workspaces.types.get_agentic_context_result.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetAgenticContext", redact_output=_redact_output),
+        )
+        input_: capo_workspaces.types.get_agentic_context_request.GetAgenticContextRequest = {
+            "agentic_context_id": agentic_context_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_agentic_workspace_configuration(
+        self,
+        workspace_id: "capo_workspaces.types.workspace_id.WorkspaceId",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.get_agentic_workspace_configuration_result.GetAgenticWorkspaceConfigurationResult":
+        """<p>Describes the agentic configuration of the specified WorkSpace, including its models, agent runtime, connectors, contexts, enforced policies, and agent health.</p>
+
+        Args:
+            workspace_id: <p>The identifier of the WorkSpace.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting the agentic configuration of a WorkSpace
+            The following example gets the models, agent runtime, connectors, contexts, enforced policies, and agent health of a WorkSpace.
+
+            >>> client.get_agentic_workspace_configuration(workspace_id='ws-dk1example1')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.get_agentic_workspace_configuration_request.GetAgenticWorkspaceConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.get_agentic_workspace_configuration_result.GetAgenticWorkspaceConfigurationResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.get_agentic_workspace_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.get_agentic_workspace_configuration.get_agentic_workspace_configuration(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.get_agentic_workspace_configuration
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.get_agentic_workspace_configuration.get_agentic_workspace_configuration(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetAgenticWorkspaceConfiguration")
+        )
+        input_: capo_workspaces.types.get_agentic_workspace_configuration_request.GetAgenticWorkspaceConfigurationRequest = {
+            "workspace_id": workspace_id
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -4570,8 +6710,8 @@ class WorkSpacesClient:
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
-            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>Unexpected server error occured.</p>
-            capo_workspaces.errors.validation_exception.ValidationException: <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>An unexpected server error occurred. Retry your request.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -4646,6 +6786,505 @@ class WorkSpacesClient:
             if not _token:
                 break
 
+    def list_account_models(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_account_models_result.ListAccountModelsResult":
+        """<p>Lists the models on your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing the models on an account's model list
+            The following example lists the models on the calling account's model list.
+
+            >>> client.list_account_models(max_results=25)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_account_models_request.ListAccountModelsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_account_models_result.ListAccountModelsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_account_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_account_models.list_account_models(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_account_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_account_models.list_account_models(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAccountModels")
+        )
+        input_: capo_workspaces.types.list_account_models_request.ListAccountModelsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_account_models(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_workspaces.types.account_model.AccountModel]":
+        _token = next_token
+        while True:
+            _response = self.list_account_models(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("models",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_agent_enforced_policies(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        owner: Optional[
+            "capo_workspaces.types.resource_owner_type.ResourceOwnerType"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_agent_enforced_policies_result.ListAgentEnforcedPoliciesResult":
+        """<p>Lists the agent-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            owner: <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
+            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing your agent-enforced policies
+            The following example lists the agent-enforced policies that you created.
+
+            >>> client.list_agent_enforced_policies(owner='SELF', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_agent_enforced_policies_request.ListAgentEnforcedPoliciesRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_agent_enforced_policies_result.ListAgentEnforcedPoliciesResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_agent_enforced_policies
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_agent_enforced_policies.list_agent_enforced_policies(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agent_enforced_policies
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agent_enforced_policies.list_agent_enforced_policies(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAgentEnforcedPolicies")
+        )
+        input_: capo_workspaces.types.list_agent_enforced_policies_request.ListAgentEnforcedPoliciesRequest = {}
+        if owner is not None:
+            input_["owner"] = owner
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_agent_enforced_policies(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        owner: Optional[
+            "capo_workspaces.types.resource_owner_type.ResourceOwnerType"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_workspaces.types.agent_enforced_policy_list_summary.AgentEnforcedPolicyListSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_agent_enforced_policies(
+                config_overrides=config_overrides,
+                owner=owner,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("policy_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_agentic_connectors(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        activation_status: Optional[
+            "capo_workspaces.types.agentic_connector_activation_status.AgenticConnectorActivationStatus"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit.Limit"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_agentic_connectors_result.ListAgenticConnectorsResult":
+        """<p>Lists the agentic connectors available to your account, with their activation status. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            activation_status: <p>If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.</p>
+            max_results: <p>The maximum number of items to return. Valid range: 1–25. The default is 25.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing activated connectors
+            The following example lists the connectors that are activated in the account.
+
+            >>> client.list_agentic_connectors(activation_status='ACTIVATED', max_results=25)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_agentic_connectors_request.ListAgenticConnectorsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_agentic_connectors_result.ListAgenticConnectorsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_agentic_connectors
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_agentic_connectors.list_agentic_connectors(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agentic_connectors
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agentic_connectors.list_agentic_connectors(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAgenticConnectors")
+        )
+        input_: capo_workspaces.types.list_agentic_connectors_request.ListAgenticConnectorsRequest = {}
+        if activation_status is not None:
+            input_["activation_status"] = activation_status
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_agentic_connectors(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        activation_status: Optional[
+            "capo_workspaces.types.agentic_connector_activation_status.AgenticConnectorActivationStatus"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit.Limit"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_workspaces.types.agentic_connector_summary.AgenticConnectorSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_agentic_connectors(
+                config_overrides=config_overrides,
+                activation_status=activation_status,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("agentic_connector_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_agentic_contexts(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        context_type: Optional[
+            "capo_workspaces.types.agentic_context_type.AgenticContextType"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_agentic_contexts_result.ListAgenticContextsResult":
+        """<p>Lists the agentic contexts in your account. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            context_type: <p>If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than <code>MaxResults</code> items, or none, even when more results are available. Continue to call the operation until the response doesn't include a <code>NextToken</code>.</p>
+            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing steering contexts
+            The following example lists the steering contexts in the account.
+
+            >>> client.list_agentic_contexts(context_type='STEERING', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_agentic_contexts_request.ListAgenticContextsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_agentic_contexts_result.ListAgenticContextsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_agentic_contexts
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_agentic_contexts.list_agentic_contexts(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agentic_contexts
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agentic_contexts.list_agentic_contexts(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAgenticContexts")
+        )
+        input_: capo_workspaces.types.list_agentic_contexts_request.ListAgenticContextsRequest = {}
+        if context_type is not None:
+            input_["context_type"] = context_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_agentic_contexts(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        context_type: Optional[
+            "capo_workspaces.types.agentic_context_type.AgenticContextType"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> (
+        "Iterator[capo_workspaces.types.agentic_context_summary.AgenticContextSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.list_agentic_contexts(
+                config_overrides=config_overrides,
+                context_type=context_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("agentic_context_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_agentic_persona_configurations(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_agentic_persona_configurations_result.ListAgenticPersonaConfigurationsResult":
+        """<p>Lists the agentic persona configurations in your account. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing persona configurations
+            The following example lists the persona configurations in the account.
+
+            >>> client.list_agentic_persona_configurations(max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_agentic_persona_configurations_request.ListAgenticPersonaConfigurationsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_agentic_persona_configurations_result.ListAgenticPersonaConfigurationsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_agentic_persona_configurations
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_agentic_persona_configurations.list_agentic_persona_configurations(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agentic_persona_configurations
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_agentic_persona_configurations.list_agentic_persona_configurations(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAgenticPersonaConfigurations")
+        )
+        input_: capo_workspaces.types.list_agentic_persona_configurations_request.ListAgenticPersonaConfigurationsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_agentic_persona_configurations(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_workspaces.types.agentic_persona_configuration_summary.AgenticPersonaConfigurationSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_agentic_persona_configurations(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(
+                _response, ("agentic_persona_configuration_summaries",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_available_management_cidr_ranges(
         self,
         management_cidr_range_constraint: "capo_workspaces.types.management_cidr_range_constraint.ManagementCidrRangeConstraint",
@@ -4714,6 +7353,202 @@ class WorkSpacesClient:
         )
         response.response.close()
         return response.output
+
+    def list_supported_models(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_supported_models_result.ListSupportedModelsResult":
+        """<p>Lists the models that you can add to your account's model list, sorted by model ID. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing the models that Agentic WorkSpaces supports
+            The following example lists the first two models that you can add to your account's model list. To get the next page, call ListSupportedModels again with the returned NextToken.
+
+            >>> client.list_supported_models(max_results=2)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_supported_models_request.ListSupportedModelsRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_supported_models_result.ListSupportedModelsResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_supported_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_supported_models.list_supported_models(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_supported_models
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_supported_models.list_supported_models(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListSupportedModels")
+        )
+        input_: capo_workspaces.types.list_supported_models_request.ListSupportedModelsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_supported_models(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_workspaces.types.model_summary.ModelSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_supported_models(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("model_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_workspace_enforced_policies(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        owner: Optional[
+            "capo_workspaces.types.resource_owner_type.ResourceOwnerType"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_workspaces.types.list_workspace_enforced_policies_result.ListWorkspaceEnforcedPoliciesResult":
+        """<p>Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+
+        Args:
+            owner: <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
+            max_results: <p>The maximum number of items to return. Valid range: 1–100.</p>
+            next_token: <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing your WorkSpace-enforced policies
+            The following example lists the WorkSpace-enforced policies that you created.
+
+            >>> client.list_workspace_enforced_policies(owner='SELF', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.list_workspace_enforced_policies_request.ListWorkspaceEnforcedPoliciesRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.list_workspace_enforced_policies_result.ListWorkspaceEnforcedPoliciesResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.list_workspace_enforced_policies
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.list_workspace_enforced_policies.list_workspace_enforced_policies(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_workspace_enforced_policies
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.list_workspace_enforced_policies.list_workspace_enforced_policies(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListWorkspaceEnforcedPolicies")
+        )
+        input_: capo_workspaces.types.list_workspace_enforced_policies_request.ListWorkspaceEnforcedPoliciesRequest = {}
+        if owner is not None:
+            input_["owner"] = owner
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_workspace_enforced_policies(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        owner: Optional[
+            "capo_workspaces.types.resource_owner_type.ResourceOwnerType"
+        ] = None,
+        max_results: Optional["capo_workspaces.types.limit100.Limit100"] = None,
+        next_token: Optional[
+            "capo_workspaces.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "Iterator[capo_workspaces.types.workspace_enforced_policy_list_summary.WorkspaceEnforcedPolicyListSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_workspace_enforced_policies(
+                config_overrides=config_overrides,
+                owner=owner,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("policy_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def migrate_workspace(
         self,
@@ -5763,10 +8598,10 @@ class WorkSpacesClient:
 
         Raises:
             capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
-            capo_workspaces.errors.conflict_exception.ConflictException: <p>The <code>TargetAccountId</code> is already linked or invited.</p>
-            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>Unexpected server error occured.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.internal_server_exception.InternalServerException: <p>An unexpected server error occurred. Retry your request.</p>
             capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
-            capo_workspaces.errors.validation_exception.ValidationException: <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
             capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -5924,6 +8759,73 @@ class WorkSpacesClient:
             "group_id": group_id,
             "user_rules": user_rules,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_agentic_account_setup(
+        self,
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+        client_token: Optional[
+            "capo_workspaces.types.idempotency_token.IdempotencyToken"
+        ] = None,
+    ) -> "capo_workspaces.types.start_agentic_account_setup_result.StartAgenticAccountSetupResult":
+        """<p>Starts setting up Agentic WorkSpaces for your account in the current Region. Setup is asynchronous. To track its progress, call <code>GetAgenticAccountSetup</code>. If setup fails, this operation doesn't return an error. Instead, <code>GetAgenticAccountSetup</code> returns the <code>SETUP_FAILED</code> status.</p>
+
+        Args:
+            client_token: <p>A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is <code>NOT_SET_UP</code> or <code>SETUP_FAILED</code>; otherwise the current setup is returned.</p>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Setting up an account for Agentic WorkSpaces
+            The following example starts agentic setup for the calling account. Setup runs asynchronously. To track its progress, call GetAgenticAccountSetup.
+
+            >>> client.start_agentic_account_setup(client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.start_agentic_account_setup_request.StartAgenticAccountSetupRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.start_agentic_account_setup_result.StartAgenticAccountSetupResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.start_agentic_account_setup
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.start_agentic_account_setup.start_agentic_account_setup(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.start_agentic_account_setup
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.start_agentic_account_setup.start_agentic_account_setup(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartAgenticAccountSetup")
+        )
+        input_: capo_workspaces.types.start_agentic_account_setup_request.StartAgenticAccountSetupRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -6330,6 +9232,76 @@ class WorkSpacesClient:
         )
         input_: capo_workspaces.types.terminate_workspaces_pool_session_request.TerminateWorkspacesPoolSessionRequest = {
             "session_id": session_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_agentic_connector_activation_status(
+        self,
+        agentic_connector_id: "capo_workspaces.types.agentic_connector_id.AgenticConnectorId",
+        activation_status: "capo_workspaces.types.agentic_connector_target_activation_status.AgenticConnectorTargetActivationStatus",
+        *,
+        config_overrides: Optional[WorkSpacesClientConfig] = None,
+    ) -> "capo_workspaces.types.update_agentic_connector_activation_status_result.UpdateAgenticConnectorActivationStatusResult":
+        """<p>Activates or deactivates an agentic connector for your account. Your account setup must be <code>READY</code> first. The change is asynchronous. To track it, check the connector's <code>ActivationStatus</code>. You can repeat the same change safely. An account can have up to 25 activated connectors. If activating a connector would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+
+        Args:
+            agentic_connector_id: <p>The identifier of the connector.</p>
+            activation_status: <p>The activation status to set:</p> <ul> <li> <p> <code>ACTIVATED</code> – You activated the connector.</p> </li> <li> <p> <code>DEACTIVATED</code> – You deactivated the connector.</p> </li> </ul>
+
+        Raises:
+            capo_workspaces.errors.access_denied_exception.AccessDeniedException: <p>The user is not authorized to access a resource.</p>
+            capo_workspaces.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+            capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
+            capo_workspaces.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+            capo_workspaces.errors.throttling_exception.ThrottlingException: <p>The request was throttled. Retry the request with exponential backoff.</p>
+            capo_workspaces.errors.validation_exception.ValidationException: <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+            capo_workspaces.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Activating a connector
+            The following example activates a connector so that it can be associated with WorkSpaces and persona configurations.
+
+            >>> client.update_agentic_connector_activation_status(agentic_connector_id='wsacn-github', activation_status='ACTIVATED')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_workspaces.types.update_agentic_connector_activation_status_request.UpdateAgenticConnectorActivationStatusRequest]",
+        ) -> OperationResponse[
+            "capo_workspaces.types.update_agentic_connector_activation_status_result.UpdateAgenticConnectorActivationStatusResult"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_workspaces._operations.workspaces_service.aws_json1_1.update_agentic_connector_activation_status
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.aws_json1_1.update_agentic_connector_activation_status.update_agentic_connector_activation_status(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_workspaces._operations.workspaces_service.rpcv2_cbor.update_agentic_connector_activation_status
+
+                output, http_response = (
+                    capo_workspaces._operations.workspaces_service.rpcv2_cbor.update_agentic_connector_activation_status.update_agentic_connector_activation_status(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAgenticConnectorActivationStatus")
+        )
+        input_: capo_workspaces.types.update_agentic_connector_activation_status_request.UpdateAgenticConnectorActivationStatusRequest = {
+            "agentic_connector_id": agentic_connector_id,
+            "activation_status": activation_status,
         }
 
         response = execute_pipeline(

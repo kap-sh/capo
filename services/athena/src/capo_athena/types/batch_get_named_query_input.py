@@ -13,26 +13,24 @@ class BatchGetNamedQueryInput(TypedDict, closed=True):
     """<p>An array of query IDs.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetNamedQueryInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: BatchGetNamedQueryInput) -> dict:
     out: dict = {}
     import capo_athena.types.named_query_id_list
 
-    out["NamedQueryIds"] = capo_athena.types.named_query_id_list.serialize_aws_json_1_1(
+    out["NamedQueryIds"] = capo_athena.types.named_query_id_list.serialize_json(
         value["named_query_ids"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetNamedQueryInput:
+def deserialize_json(data: dict) -> BatchGetNamedQueryInput:
     out: BatchGetNamedQueryInput = {}  # type: ignore[typeddict-item]
     if data.get("NamedQueryIds") is not None:
         import capo_athena.types.named_query_id_list
 
-        out["named_query_ids"] = (
-            capo_athena.types.named_query_id_list.deserialize_aws_json_1_1(
-                data["NamedQueryIds"]
-            )
+        out["named_query_ids"] = capo_athena.types.named_query_id_list.deserialize_json(
+            data["NamedQueryIds"]
         )
     else:
         out["named_query_ids"] = []

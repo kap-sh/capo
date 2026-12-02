@@ -13,17 +13,12 @@ class GetSessionRequest(TypedDict, closed=True):
     """<p>The session ID.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionRequest) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetSessionRequest) -> dict:
     out: dict = {}
-    out["SessionId"] = value["session_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetSessionRequest:
+def deserialize_json(data: dict) -> GetSessionRequest:
     out: GetSessionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
     return out

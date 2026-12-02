@@ -2,7 +2,8 @@
 
 import uuid
 import warnings
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator
+from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 from typing_extensions import Self, TypedDict
@@ -119,6 +120,8 @@ if TYPE_CHECKING:
     import capo_athena.types.get_prepared_statement_output
     import capo_athena.types.get_query_execution_input
     import capo_athena.types.get_query_execution_output
+    import capo_athena.types.get_query_result_stream_input
+    import capo_athena.types.get_query_result_stream_output
     import capo_athena.types.get_query_results_input
     import capo_athena.types.get_query_results_output
     import capo_athena.types.get_query_runtime_statistics_input
@@ -210,6 +213,7 @@ if TYPE_CHECKING:
     import capo_athena.types.query_execution_id_list
     import capo_athena.types.query_result_type
     import capo_athena.types.query_string
+    import capo_athena.types.range_header_string
     import capo_athena.types.result_configuration
     import capo_athena.types.result_reuse_configuration
     import capo_athena.types.role_arn
@@ -943,7 +947,7 @@ class AsyncAthenaClient:
         Args:
             client_request_token: <p>A unique case-sensitive string used to ensure the request to create the system table configuration is idempotent (executes only once). If another <code>CreateSystemTableConfiguration</code> request is received with the same client token but different parameters, the request fails with an <code>InvalidRequestException</code>.</p>
             table_name: <p>The system table configuration to create. The only accepted value is <code>ALL</code>, the reserved keyword that enables all system tables for the account.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>
+            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
             tags: <p>The tags to add to the system table configuration.</p>
 
         Raises:
@@ -2075,6 +2079,74 @@ class AsyncAthenaClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    @asynccontextmanager
+    async def get_query_result_stream(
+        self,
+        query_execution_id: "capo_athena.types.query_execution_id.QueryExecutionId",
+        *,
+        config_overrides: Optional[AsyncAthenaClientConfig] = None,
+        range: Optional[
+            "capo_athena.types.range_header_string.RangeHeaderString"
+        ] = None,
+    ) -> "AsyncGenerator[capo_athena.types.get_query_result_stream_output.GetQueryResultStreamOutput]":
+        """<p>Returns query results as a raw binary stream for a single query execution specified by <code>QueryExecutionId</code>. Streams the raw result data in Apache Arrow Inter-Process Communication (IPC) Stream format without transformation. Use <a>StartQueryExecution</a> to run a query.</p>
+
+        Args:
+            query_execution_id: <p>The unique ID of the query execution.</p>
+            range: <p>An optional byte range header. Format: <code>bytes=N-M</code>. When specified, returns HTTP 206 with the requested byte slice.</p>
+
+        Raises:
+            capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
+            capo_athena.errors.invalid_request_exception.InvalidRequestException: <p>Indicates that something is wrong with the input to the request. For example, a required parameter may be missing or out of range.</p>
+            capo_athena.errors.range_not_satisfiable_exception.RangeNotSatisfiableException: <p>The byte range specified in the <code>Range</code> header cannot be satisfied for the query result. Returned with HTTP status code 416.</p>
+            capo_athena.errors.too_many_requests_exception.TooManyRequestsException: <p>Indicates that the request was throttled.</p>
+            capo_athena.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_athena.types.get_query_result_stream_input.GetQueryResultStreamInput]",
+        ) -> AsyncOperationResponse[
+            "capo_athena.types.get_query_result_stream_output.GetQueryResultStreamOutput"
+        ]:
+            import capo_athena._operations.amazon_athena.get_query_result_stream
+
+            (
+                output,
+                http_response,
+            ) = await capo_athena._operations.amazon_athena.get_query_result_stream.async_get_query_result_stream(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_athena.types.get_query_result_stream_output.GetQueryResultStreamOutput",
+        ) -> dict[str, Any]:
+            import capo_athena.types.get_query_result_stream_output
+
+            return capo_athena.types.get_query_result_stream_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetQueryResultStream", redact_output=_redact_output),
+        )
+        input_: capo_athena.types.get_query_result_stream_input.GetQueryResultStreamInput = {
+            "query_execution_id": query_execution_id
+        }
+        if range is not None:
+            input_["range"] = range
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        try:
+            yield response.output
+        finally:
+            await response.response.aclose()
 
     async def get_query_runtime_statistics(
         self,
@@ -4082,6 +4154,7 @@ class AsyncAthenaClient:
         engine_configuration: Optional[
             "capo_athena.types.engine_configuration.EngineConfiguration"
         ] = None,
+        engine_version: Optional["capo_athena.types.name_string.NameString"] = None,
     ) -> "capo_athena.types.start_query_execution_output.StartQueryExecutionOutput":
         """<p>Runs the SQL query statements contained in the <code>Query</code>. Requires you to have access to the workgroup in which the query ran. Running queries against an external catalog requires <a>GetDataCatalog</a> permission to the catalog. For code samples using the Amazon Web Services SDK for Java, see <a href="http://docs.aws.amazon.com/athena/latest/ug/code-samples.html">Examples and Code Samples</a> in the <i>Amazon Athena User Guide</i>.</p>
 
@@ -4094,6 +4167,7 @@ class AsyncAthenaClient:
             execution_parameters: <p>A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur.</p>
             result_reuse_configuration: <p>Specifies the query result reuse behavior for the query.</p>
             engine_configuration: <p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p> <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p> <p> <b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>
+            engine_version: <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>
@@ -4138,6 +4212,8 @@ class AsyncAthenaClient:
             input_["result_reuse_configuration"] = result_reuse_configuration
         if engine_configuration is not None:
             input_["engine_configuration"] = engine_configuration
+        if engine_version is not None:
+            input_["engine_version"] = engine_version
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4850,7 +4926,7 @@ class AsyncAthenaClient:
 
         Args:
             table_name: <p>The system table configuration to update. The only accepted value is <code>ALL</code>.</p>
-            kms_key_arn: <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+            kms_key_arn: <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
 
         Raises:
             capo_athena.errors.internal_server_exception.InternalServerException: <p>Indicates a platform issue, which may be due to a transient condition or outage.</p>

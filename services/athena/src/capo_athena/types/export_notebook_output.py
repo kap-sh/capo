@@ -18,31 +18,27 @@ class ExportNotebookOutput(TypedDict, closed=True):
     """<p>The content of the exported notebook.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExportNotebookOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ExportNotebookOutput) -> dict:
     out: dict = {}
     if "notebook_metadata" in value:
         import capo_athena.types.notebook_metadata
 
-        out["NotebookMetadata"] = (
-            capo_athena.types.notebook_metadata.serialize_aws_json_1_1(
-                value["notebook_metadata"]
-            )
+        out["NotebookMetadata"] = capo_athena.types.notebook_metadata.serialize_json(
+            value["notebook_metadata"]
         )
     if "payload" in value:
         out["Payload"] = value["payload"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExportNotebookOutput:
+def deserialize_json(data: dict) -> ExportNotebookOutput:
     out: ExportNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookMetadata") is not None:
         import capo_athena.types.notebook_metadata
 
-        out["notebook_metadata"] = (
-            capo_athena.types.notebook_metadata.deserialize_aws_json_1_1(
-                data["NotebookMetadata"]
-            )
+        out["notebook_metadata"] = capo_athena.types.notebook_metadata.deserialize_json(
+            data["NotebookMetadata"]
         )
     if data.get("Payload") is not None:
         out["payload"] = data["Payload"]

@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_sts.types.session_token_size_type
     import capo_sts.types.session_token_utilization_type
     import capo_sts.types.source_identity_type
+    import capo_sts.types.trusted_identity_propagation_context
     import capo_sts.types.web_identity_subject_type
 
 
@@ -30,7 +31,7 @@ class AssumeRoleWithWebIdentityResponse(TypedDict, closed=True):
     packed_policy_size: NotRequired[
         "capo_sts.types.non_negative_integer_type.nonNegativeIntegerType"
     ]
-    """<p>A percentage value that indicates the packed size of the session policies and session tags combined passed in the request. The request fails if the packed size is greater than 100 percent, which means the policies and tags exceeded the allowed space.</p>"""
+    """<p>The percentage (0-100) of the maximum allowed session token size that the returned session token consumes.</p> <p>This field is deprecated. Use <code>SessionTokenUtilization</code> instead.</p>"""
     provider: NotRequired["capo_sts.types.issuer.Issuer"]
     """<p> The issuing authority of the web identity token presented. For OpenID Connect ID tokens, this contains the value of the <code>iss</code> field. For OAuth 2.0 access tokens, this contains the value of the <code>ProviderId</code> parameter that was passed in the <code>AssumeRoleWithWebIdentity</code> request.</p>"""
     audience: NotRequired["capo_sts.types.audience.Audience"]
@@ -45,6 +46,10 @@ class AssumeRoleWithWebIdentityResponse(TypedDict, closed=True):
     session_token_size: NotRequired[
         "capo_sts.types.session_token_size_type.sessionTokenSizeType"
     ]
+    trusted_identity_propagation_context: NotRequired[
+        "capo_sts.types.trusted_identity_propagation_context.TrustedIdentityPropagationContext"
+    ]
+    """<p>The trusted identity propagation context that Amazon Web Services STS set in the session from the web identity token, through the context provider attached to the OpenID Connect identity provider. It is present only when Amazon Web Services STS set such context in the session. It contains the <code>aws:OriginIdentity/Subject</code>, <code>aws:OriginIdentity/SubjectType</code>, <code>aws:OriginIdentity/Issuer</code> and <code>aws:OriginIdentity/FederatedProviderArn</code> keys and the <code>aws:TransactionContext/IdentityProvider/*</code> keys that Amazon Web Services STS set in the session. Other keys in the session, such as <code>aws:IdentityCenterInstanceArn</code> and <code>aws:IdentityStoreArn</code> for an identity provider with an Identity Center instance attached, are not returned.</p> <p>This element contains information about the end user. Do not log it.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -92,6 +97,14 @@ def serialize_query(
         pairs.append(
             (f"{key_prefix}SessionTokenSize", str(value["session_token_size"]))
         )
+    if "trusted_identity_propagation_context" in value:
+        import capo_sts.types.trusted_identity_propagation_context
+
+        capo_sts.types.trusted_identity_propagation_context.serialize_query(
+            value["trusted_identity_propagation_context"],
+            pairs,
+            f"{key_prefix}TrustedIdentityPropagationContext",
+        )
 
 
 def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
@@ -135,6 +148,17 @@ def deserialize_query(el: Element) -> AssumeRoleWithWebIdentityResponse:
     child_session_token_size = el.find("SessionTokenSize")
     if child_session_token_size is not None:
         out["session_token_size"] = int(child_session_token_size.text or "")
+    child_trusted_identity_propagation_context = el.find(
+        "TrustedIdentityPropagationContext"
+    )
+    if child_trusted_identity_propagation_context is not None:
+        import capo_sts.types.trusted_identity_propagation_context
+
+        out["trusted_identity_propagation_context"] = (
+            capo_sts.types.trusted_identity_propagation_context.deserialize_query(
+                child_trusted_identity_propagation_context
+            )
+        )
     return out
 
 
@@ -146,4 +170,6 @@ def redact_sensitive(value: AssumeRoleWithWebIdentityResponse) -> dict[str, Any]
         out["credentials"] = capo_sts.types.credentials.redact_sensitive(
             value["credentials"]
         )
+    if "trusted_identity_propagation_context" in value:
+        out["trusted_identity_propagation_context"] = "*** Sensitive Data Redacted ***"
     return out

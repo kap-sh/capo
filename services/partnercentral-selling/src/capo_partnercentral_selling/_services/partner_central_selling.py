@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.partnercentralselling#AWSPartnerCentralSelling``."""
 
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -18,6 +19,12 @@ from capo_partnercentral_selling._auth._providers import (
 )
 from capo_partnercentral_selling._auth._zapros_handler import AuthMiddleware
 from capo_partnercentral_selling._pagination import resolve_path as _resolve_path
+from capo_partnercentral_selling._resources.aws_partner_central_selling.customer_account import (
+    CustomerAccount,
+)
+from capo_partnercentral_selling._resources.aws_partner_central_selling.customer_account_bulk_job import (
+    CustomerAccountBulkJob,
+)
 from capo_partnercentral_selling._resources.aws_partner_central_selling.engagement import (
     Engagement,
 )
@@ -27,11 +34,17 @@ from capo_partnercentral_selling._resources.aws_partner_central_selling.engageme
 from capo_partnercentral_selling._resources.aws_partner_central_selling.engagement_from_opportunity_task import (
     EngagementFromOpportunityTask,
 )
+from capo_partnercentral_selling._resources.aws_partner_central_selling.engagement_group import (
+    EngagementGroup,
+)
 from capo_partnercentral_selling._resources.aws_partner_central_selling.engagement_invitation import (
     EngagementInvitation,
 )
 from capo_partnercentral_selling._resources.aws_partner_central_selling.opportunity import (
     Opportunity,
+)
+from capo_partnercentral_selling._resources.aws_partner_central_selling.opportunity_bulk_job import (
+    OpportunityBulkJob,
 )
 from capo_partnercentral_selling._resources.aws_partner_central_selling.opportunity_from_engagement_task import (
     OpportunityFromEngagementTask,
@@ -65,6 +78,7 @@ from capo_partnercentral_selling._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_partnercentral_selling.types.accept_engagement_invitation_request
+    import capo_partnercentral_selling.types.aggregation_request_list
     import capo_partnercentral_selling.types.assign_opportunity_request
     import capo_partnercentral_selling.types.assignee_contact
     import capo_partnercentral_selling.types.associate_opportunity_request
@@ -73,10 +87,19 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.aws_account_list
     import capo_partnercentral_selling.types.aws_marketplace_solution_arn_list
     import capo_partnercentral_selling.types.aws_submission
+    import capo_partnercentral_selling.types.bulk_file_format
+    import capo_partnercentral_selling.types.bulk_job_arn_or_identifier
+    import capo_partnercentral_selling.types.bulk_job_id
+    import capo_partnercentral_selling.types.bulk_job_result
+    import capo_partnercentral_selling.types.bulk_job_status
+    import capo_partnercentral_selling.types.bulk_record_status
+    import capo_partnercentral_selling.types.bulk_report_type
     import capo_partnercentral_selling.types.catalog_identifier
     import capo_partnercentral_selling.types.client_token
     import capo_partnercentral_selling.types.context_identifier
     import capo_partnercentral_selling.types.context_identifiers
+    import capo_partnercentral_selling.types.create_customer_account_request
+    import capo_partnercentral_selling.types.create_customer_account_response
     import capo_partnercentral_selling.types.create_engagement_context_request
     import capo_partnercentral_selling.types.create_engagement_context_response
     import capo_partnercentral_selling.types.create_engagement_invitation_request
@@ -91,7 +114,16 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.create_resource_snapshot_response
     import capo_partnercentral_selling.types.created_date_filter
     import capo_partnercentral_selling.types.customer
+    import capo_partnercentral_selling.types.customer_account_arn_or_identifier
+    import capo_partnercentral_selling.types.customer_account_bulk_job_filter
+    import capo_partnercentral_selling.types.customer_account_bulk_job_summary
+    import capo_partnercentral_selling.types.customer_account_data
+    import capo_partnercentral_selling.types.customer_account_sort
+    import capo_partnercentral_selling.types.customer_account_summary
+    import capo_partnercentral_selling.types.customer_account_tag_list
     import capo_partnercentral_selling.types.date_time
+    import capo_partnercentral_selling.types.delete_customer_account_request
+    import capo_partnercentral_selling.types.delete_customer_account_response
     import capo_partnercentral_selling.types.delete_resource_snapshot_job_request
     import capo_partnercentral_selling.types.disassociate_opportunity_request
     import capo_partnercentral_selling.types.engagement_arn_or_identifier
@@ -101,6 +133,9 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.engagement_context_type_list
     import capo_partnercentral_selling.types.engagement_contexts
     import capo_partnercentral_selling.types.engagement_description
+    import capo_partnercentral_selling.types.engagement_group_identifiers
+    import capo_partnercentral_selling.types.engagement_group_sort
+    import capo_partnercentral_selling.types.engagement_group_summary
     import capo_partnercentral_selling.types.engagement_identifier
     import capo_partnercentral_selling.types.engagement_identifier_list
     import capo_partnercentral_selling.types.engagement_identifiers
@@ -111,19 +146,35 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.engagement_member
     import capo_partnercentral_selling.types.engagement_page_size
     import capo_partnercentral_selling.types.engagement_resource_association_summary
+    import capo_partnercentral_selling.types.engagement_search_filter
+    import capo_partnercentral_selling.types.engagement_search_keyword
+    import capo_partnercentral_selling.types.engagement_search_sort
+    import capo_partnercentral_selling.types.engagement_search_summary
     import capo_partnercentral_selling.types.engagement_sort
     import capo_partnercentral_selling.types.engagement_summary
     import capo_partnercentral_selling.types.engagement_title
+    import capo_partnercentral_selling.types.file_uri
+    import capo_partnercentral_selling.types.filter
     import capo_partnercentral_selling.types.filter_identifier
     import capo_partnercentral_selling.types.filter_life_cycle_review_status
     import capo_partnercentral_selling.types.filter_life_cycle_stage
     import capo_partnercentral_selling.types.filter_status
     import capo_partnercentral_selling.types.get_aws_opportunity_summary_request
     import capo_partnercentral_selling.types.get_aws_opportunity_summary_response
+    import capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_request
+    import capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_response
+    import capo_partnercentral_selling.types.get_customer_account_bulk_job_request
+    import capo_partnercentral_selling.types.get_customer_account_bulk_job_response
+    import capo_partnercentral_selling.types.get_customer_account_request
+    import capo_partnercentral_selling.types.get_customer_account_response
+    import capo_partnercentral_selling.types.get_customer_account_statistics_request
+    import capo_partnercentral_selling.types.get_customer_account_statistics_response
     import capo_partnercentral_selling.types.get_engagement_invitation_request
     import capo_partnercentral_selling.types.get_engagement_invitation_response
     import capo_partnercentral_selling.types.get_engagement_request
     import capo_partnercentral_selling.types.get_engagement_response
+    import capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_request
+    import capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response
     import capo_partnercentral_selling.types.get_opportunity_request
     import capo_partnercentral_selling.types.get_opportunity_response
     import capo_partnercentral_selling.types.get_prospecting_from_engagement_task_request
@@ -134,16 +185,24 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.get_resource_snapshot_response
     import capo_partnercentral_selling.types.get_selling_system_settings_request
     import capo_partnercentral_selling.types.get_selling_system_settings_response
+    import capo_partnercentral_selling.types.group_id
     import capo_partnercentral_selling.types.invitation
     import capo_partnercentral_selling.types.invitation_status_list
     import capo_partnercentral_selling.types.last_modified_date
+    import capo_partnercentral_selling.types.leads_next_token
     import capo_partnercentral_selling.types.life_cycle
+    import capo_partnercentral_selling.types.list_customer_account_bulk_job_results_request
+    import capo_partnercentral_selling.types.list_customer_account_bulk_job_results_response
+    import capo_partnercentral_selling.types.list_customer_account_bulk_jobs_request
+    import capo_partnercentral_selling.types.list_customer_account_bulk_jobs_response
     import capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_task_summary
     import capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_tasks_request
     import capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_tasks_response
     import capo_partnercentral_selling.types.list_engagement_from_opportunity_task_summary
     import capo_partnercentral_selling.types.list_engagement_from_opportunity_tasks_request
     import capo_partnercentral_selling.types.list_engagement_from_opportunity_tasks_response
+    import capo_partnercentral_selling.types.list_engagement_groups_request
+    import capo_partnercentral_selling.types.list_engagement_groups_response
     import capo_partnercentral_selling.types.list_engagement_invitations_request
     import capo_partnercentral_selling.types.list_engagement_invitations_response
     import capo_partnercentral_selling.types.list_engagement_members_request
@@ -154,6 +213,10 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.list_engagements_response
     import capo_partnercentral_selling.types.list_opportunities_request
     import capo_partnercentral_selling.types.list_opportunities_response
+    import capo_partnercentral_selling.types.list_opportunity_bulk_job_results_request
+    import capo_partnercentral_selling.types.list_opportunity_bulk_job_results_response
+    import capo_partnercentral_selling.types.list_opportunity_bulk_jobs_request
+    import capo_partnercentral_selling.types.list_opportunity_bulk_jobs_response
     import capo_partnercentral_selling.types.list_opportunity_from_engagement_task_summary
     import capo_partnercentral_selling.types.list_opportunity_from_engagement_tasks_request
     import capo_partnercentral_selling.types.list_opportunity_from_engagement_tasks_response
@@ -169,17 +232,24 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.list_tags_for_resource_response
     import capo_partnercentral_selling.types.list_tasks_sort_base
     import capo_partnercentral_selling.types.marketing
+    import capo_partnercentral_selling.types.max_results
     import capo_partnercentral_selling.types.member_page_size
     import capo_partnercentral_selling.types.national_security
+    import capo_partnercentral_selling.types.next_token
+    import capo_partnercentral_selling.types.opportunity_bulk_job_summary
     import capo_partnercentral_selling.types.opportunity_engagement_invitation_sort
     import capo_partnercentral_selling.types.opportunity_identifier
     import capo_partnercentral_selling.types.opportunity_identifiers
     import capo_partnercentral_selling.types.opportunity_origin
+    import capo_partnercentral_selling.types.opportunity_search_filter
+    import capo_partnercentral_selling.types.opportunity_search_sort
+    import capo_partnercentral_selling.types.opportunity_search_summary
     import capo_partnercentral_selling.types.opportunity_sort
     import capo_partnercentral_selling.types.opportunity_summary
     import capo_partnercentral_selling.types.opportunity_type
     import capo_partnercentral_selling.types.page_size
     import capo_partnercentral_selling.types.participant_type
+    import capo_partnercentral_selling.types.partner_account_identifier
     import capo_partnercentral_selling.types.partner_opportunity_team_members_list
     import capo_partnercentral_selling.types.primary_needs_from_aws
     import capo_partnercentral_selling.types.project
@@ -188,6 +258,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.prospecting_task_summary
     import capo_partnercentral_selling.types.put_selling_system_settings_request
     import capo_partnercentral_selling.types.put_selling_system_settings_response
+    import capo_partnercentral_selling.types.readiness_level
     import capo_partnercentral_selling.types.reject_engagement_invitation_request
     import capo_partnercentral_selling.types.rejection_reason_string
     import capo_partnercentral_selling.types.related_entity_type
@@ -201,15 +272,26 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.resource_template_name
     import capo_partnercentral_selling.types.resource_type
     import capo_partnercentral_selling.types.sales_involvement_type
+    import capo_partnercentral_selling.types.search_customer_accounts_request
+    import capo_partnercentral_selling.types.search_customer_accounts_response
+    import capo_partnercentral_selling.types.search_engagements_request
+    import capo_partnercentral_selling.types.search_engagements_response
+    import capo_partnercentral_selling.types.search_keyword
+    import capo_partnercentral_selling.types.search_opportunities_request
+    import capo_partnercentral_selling.types.search_opportunities_response
     import capo_partnercentral_selling.types.software_revenue
     import capo_partnercentral_selling.types.solution_base
     import capo_partnercentral_selling.types.solution_identifiers
     import capo_partnercentral_selling.types.solution_sort
     import capo_partnercentral_selling.types.sort_object
+    import capo_partnercentral_selling.types.start_customer_account_bulk_job_request
+    import capo_partnercentral_selling.types.start_customer_account_bulk_job_response
     import capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_request
     import capo_partnercentral_selling.types.start_engagement_by_accepting_invitation_task_response
     import capo_partnercentral_selling.types.start_engagement_from_opportunity_task_request
     import capo_partnercentral_selling.types.start_engagement_from_opportunity_task_response
+    import capo_partnercentral_selling.types.start_opportunity_bulk_job_request
+    import capo_partnercentral_selling.types.start_opportunity_bulk_job_response
     import capo_partnercentral_selling.types.start_opportunity_from_engagement_task_request
     import capo_partnercentral_selling.types.start_opportunity_from_engagement_task_response
     import capo_partnercentral_selling.types.start_prospecting_from_engagement_task_request
@@ -231,6 +313,8 @@ if TYPE_CHECKING:
     import capo_partnercentral_selling.types.task_statuses
     import capo_partnercentral_selling.types.untag_resource_request
     import capo_partnercentral_selling.types.untag_resource_response
+    import capo_partnercentral_selling.types.update_customer_account_request
+    import capo_partnercentral_selling.types.update_customer_account_response
     import capo_partnercentral_selling.types.update_engagement_context_payload
     import capo_partnercentral_selling.types.update_engagement_context_request
     import capo_partnercentral_selling.types.update_engagement_context_response
@@ -316,13 +400,17 @@ class PartnerCentralSellingClient:
         )
 
         # resources
+        self.customer_account = CustomerAccount(self)
+        self.customer_account_bulk_job = CustomerAccountBulkJob(self)
         self.engagement = Engagement(self)
         self.engagement_by_accepting_invitation_task = (
             EngagementByAcceptingInvitationTask(self)
         )
         self.engagement_from_opportunity_task = EngagementFromOpportunityTask(self)
+        self.engagement_group = EngagementGroup(self)
         self.engagement_invitation = EngagementInvitation(self)
         self.opportunity = Opportunity(self)
+        self.opportunity_bulk_job = OpportunityBulkJob(self)
         self.opportunity_from_engagement_task = OpportunityFromEngagementTask(self)
         self.prospecting_from_engagement_task = ProspectingFromEngagementTask(self)
         self.resource_snapshot = ResourceSnapshot(self)
@@ -380,6 +468,7 @@ class PartnerCentralSellingClient:
             engagement_identifier: <p>The unique identifier of the <code>Engagement</code> for which the context is being created. This parameter ensures the context is associated with the correct engagement and provides the necessary linkage between the engagement and its contextual information.</p>
             client_token: <p>A unique, case-sensitive identifier provided by the client to ensure that the request is handled exactly once. This token helps prevent duplicate context creations and must not exceed sixty-four alphanumeric characters. Use a UUID or other unique string to ensure idempotency.</p>
             type: <p>Specifies the type of context being created for the engagement. This field determines the structure and content of the context payload. Valid values include <code>CustomerProject</code> for customer project-related contexts. The type field ensures that the context is properly categorized and processed according to its intended purpose.</p>
+            payload: <p>Contains the contextual information to add to the engagement. The structure of this payload depends on the context type in the <code>Type</code> field.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -772,6 +861,836 @@ class PartnerCentralSellingClient:
         response.response.close()
         return response.output
 
+    def create_customer_account(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        partner_account_identifier: Optional[
+            "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
+        ] = None,
+        tags: Optional[
+            "capo_partnercentral_selling.types.customer_account_tag_list.CustomerAccountTagList"
+        ] = None,
+        client_token: Optional[
+            "capo_partnercentral_selling.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.create_customer_account_response.CreateCustomerAccountResponse":
+        """<p>Use <code>CreateCustomerAccount</code> to map a customer account from your records to an AWS customer. Provide details about the customer, such as the company name and website. AWS then matches the account to a customer and adds enrichment information about it.</p> <p>Matching runs asynchronously. The response returns the new customer account with a status of <code>PENDING</code>. Use <code>GetCustomerAccount</code> to check the result and read the enrichment information.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            account: <p>Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.</p>
+            partner_account_identifier: <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
+            tags: <p>Specifies the tags to add to the customer account. Each tag is a key-value pair.</p>
+            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.conflict_exception.ConflictException: <p>This error occurs when the request can’t be processed due to a conflict with the target resource's current state, which could result from updating or deleting the resource.</p> <p>Suggested action: Fetch the latest state of the resource, verify the state, and retry the request.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>This error occurs when the request would cause a service quota to be exceeded. Service quotas represent the maximum allowed use of a specific resource, and this error indicates that the request would surpass that limit.</p> <p>Suggested action: Review the <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> for the resource, and either reduce usage or request a quota increase.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.create_customer_account_request.CreateCustomerAccountRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.create_customer_account_response.CreateCustomerAccountResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.create_customer_account
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.create_customer_account.create_customer_account(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.create_customer_account_request.CreateCustomerAccountRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.create_customer_account_request
+
+            return capo_partnercentral_selling.types.create_customer_account_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateCustomerAccount", redact_input=_redact_input),
+        )
+        input_: capo_partnercentral_selling.types.create_customer_account_request.CreateCustomerAccountRequest = {
+            "catalog": catalog,
+            "account": account,
+        }
+        if partner_account_identifier is not None:
+            input_["partner_account_identifier"] = partner_account_identifier
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_customer_account(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+    ) -> "capo_partnercentral_selling.types.get_customer_account_response.GetCustomerAccountResponse":
+        """<p>Use <code>GetCustomerAccount</code> to retrieve the details of a customer account, including the customer information that you provided, the enrichment status, and the enrichment information that AWS provides when the status is <code>ENRICHED</code>.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.get_customer_account_request.GetCustomerAccountRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.get_customer_account_response.GetCustomerAccountResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account.get_customer_account(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.get_customer_account_response.GetCustomerAccountResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.get_customer_account_response
+
+            return capo_partnercentral_selling.types.get_customer_account_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetCustomerAccount", redact_output=_redact_output),
+        )
+        input_: capo_partnercentral_selling.types.get_customer_account_request.GetCustomerAccountRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_customer_account(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
+        account: "capo_partnercentral_selling.types.customer_account_data.CustomerAccountData",
+        last_modified_date: "capo_partnercentral_selling.types.date_time.DateTime",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        partner_account_identifier: Optional[
+            "capo_partnercentral_selling.types.partner_account_identifier.PartnerAccountIdentifier"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.update_customer_account_response.UpdateCustomerAccountResponse":
+        """<p>Use <code>UpdateCustomerAccount</code> to replace the customer information on an existing customer account. AWS matches the account again with the updated information.</p> <p>To prevent concurrent changes from overwriting each other, specify the <code>LastModifiedDate</code> value that you last read for the account. If the account changed since then, the request fails with a <code>ConflictException</code>.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+            account: <p>Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.</p>
+            partner_account_identifier: <p>Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.</p>
+            last_modified_date: <p>Specifies the <code>LastModifiedDate</code> of the customer account as you last read it. If it doesn't match the current value, the request fails with a <code>ConflictException</code>.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.conflict_exception.ConflictException: <p>This error occurs when the request can’t be processed due to a conflict with the target resource's current state, which could result from updating or deleting the resource.</p> <p>Suggested action: Fetch the latest state of the resource, verify the state, and retry the request.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.update_customer_account_request.UpdateCustomerAccountRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.update_customer_account_response.UpdateCustomerAccountResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.update_customer_account
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.update_customer_account.update_customer_account(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.update_customer_account_request.UpdateCustomerAccountRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.update_customer_account_request
+
+            return capo_partnercentral_selling.types.update_customer_account_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateCustomerAccount", redact_input=_redact_input),
+        )
+        input_: capo_partnercentral_selling.types.update_customer_account_request.UpdateCustomerAccountRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+            "account": account,
+            "last_modified_date": last_modified_date,
+        }
+        if partner_account_identifier is not None:
+            input_["partner_account_identifier"] = partner_account_identifier
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_customer_account(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.customer_account_arn_or_identifier.CustomerAccountArnOrIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+    ) -> "capo_partnercentral_selling.types.delete_customer_account_response.DeleteCustomerAccountResponse":
+        """<p>Use <code>DeleteCustomerAccount</code> to delete a customer account. This operation is idempotent. Deleting a customer account that was already deleted succeeds.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier: <p>Specifies the ARN or the identifier of the customer account.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.delete_customer_account_request.DeleteCustomerAccountRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.delete_customer_account_response.DeleteCustomerAccountResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.delete_customer_account
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.delete_customer_account.delete_customer_account(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteCustomerAccount")
+        )
+        input_: capo_partnercentral_selling.types.delete_customer_account_request.DeleteCustomerAccountRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def search_customer_accounts(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.customer_account_sort.CustomerAccountSort"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.search_customer_accounts_response.SearchCustomerAccountsResponse":
+        """<p>Use <code>SearchCustomerAccounts</code> to find customer accounts in the specified catalog. You can filter the results by fields such as enrichment status, industry, geography, and creation date, and sort them by company name, date, or score.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter: <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.</p>
+            sort: <p>Specifies the field and direction used to sort the results.</p>
+            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.search_customer_accounts_request.SearchCustomerAccountsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.search_customer_accounts_response.SearchCustomerAccountsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.search_customer_accounts
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.search_customer_accounts.search_customer_accounts(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.search_customer_accounts_response.SearchCustomerAccountsResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_customer_accounts_response
+
+            return capo_partnercentral_selling.types.search_customer_accounts_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("SearchCustomerAccounts", redact_output=_redact_output),
+        )
+        input_: capo_partnercentral_selling.types.search_customer_accounts_request.SearchCustomerAccountsRequest = {
+            "catalog": catalog
+        }
+        if filter is not None:
+            input_["filter"] = filter
+        if sort is not None:
+            input_["sort"] = sort
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_search_customer_accounts(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.customer_account_sort.CustomerAccountSort"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.customer_account_summary.CustomerAccountSummary]":
+        _token = next_token
+        while True:
+            _response = self.search_customer_accounts(
+                catalog,
+                config_overrides=config_overrides,
+                filter=filter,
+                sort=sort,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("customer_account_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def get_customer_account_statistics(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        filter: Optional["capo_partnercentral_selling.types.filter.Filter"] = None,
+        aggregations: Optional[
+            "capo_partnercentral_selling.types.aggregation_request_list.AggregationRequestList"
+        ] = None,
+        include_missing: Optional[bool] = None,
+    ) -> "capo_partnercentral_selling.types.get_customer_account_statistics_response.GetCustomerAccountStatisticsResponse":
+        """<p>Use <code>GetCustomerAccountStatistics</code> to count your customer accounts and group them by fields such as industry, geography, or enrichment status. You can use the same filters as <code>SearchCustomerAccounts</code>.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter: <p>Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.</p>
+            aggregations: <p>Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.</p>
+            include_missing: <p>Specifies whether to include a group for customer accounts that have no value for the grouped field.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.get_customer_account_statistics_request.GetCustomerAccountStatisticsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.get_customer_account_statistics_response.GetCustomerAccountStatisticsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account_statistics
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account_statistics.get_customer_account_statistics(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetCustomerAccountStatistics")
+        )
+        input_: capo_partnercentral_selling.types.get_customer_account_statistics_request.GetCustomerAccountStatisticsRequest = {
+            "catalog": catalog
+        }
+        if filter is not None:
+            input_["filter"] = filter
+        if aggregations is not None:
+            input_["aggregations"] = aggregations
+        if include_missing is not None:
+            input_["include_missing"] = include_missing
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_customer_account_bulk_job(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
+        file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+    ) -> "capo_partnercentral_selling.types.start_customer_account_bulk_job_response.StartCustomerAccountBulkJobResponse":
+        """<p>Use <code>StartCustomerAccountBulkJob</code> to create many customer accounts from a single file. The job starts processing as soon as it is created.</p> <p>Use <code>GetCustomerAccountBulkJob</code> to track progress, <code>ListCustomerAccountBulkJobResults</code> to review the outcome of each record, and <code>GetCustomerAccountBulkJobReportUrl</code> to download a report when the job finishes.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            client_token: <p>Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.</p>
+            file_uri: <p>Specifies the location of the file that contains the customer accounts to create.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.conflict_exception.ConflictException: <p>This error occurs when the request can’t be processed due to a conflict with the target resource's current state, which could result from updating or deleting the resource.</p> <p>Suggested action: Fetch the latest state of the resource, verify the state, and retry the request.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>This error occurs when the request would cause a service quota to be exceeded. Service quotas represent the maximum allowed use of a specific resource, and this error indicates that the request would surpass that limit.</p> <p>Suggested action: Review the <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> for the resource, and either reduce usage or request a quota increase.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.start_customer_account_bulk_job_request.StartCustomerAccountBulkJobRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.start_customer_account_bulk_job_response.StartCustomerAccountBulkJobResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.start_customer_account_bulk_job
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.start_customer_account_bulk_job.start_customer_account_bulk_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.start_customer_account_bulk_job_request.StartCustomerAccountBulkJobRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.start_customer_account_bulk_job_request
+
+            return capo_partnercentral_selling.types.start_customer_account_bulk_job_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("StartCustomerAccountBulkJob", redact_input=_redact_input),
+        )
+        input_: capo_partnercentral_selling.types.start_customer_account_bulk_job_request.StartCustomerAccountBulkJobRequest = {
+            "catalog": catalog,
+            "client_token": client_token,
+            "file_uri": file_uri,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_customer_account_bulk_job(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+    ) -> "capo_partnercentral_selling.types.get_customer_account_bulk_job_response.GetCustomerAccountBulkJobResponse":
+        """<p>Use <code>GetCustomerAccountBulkJob</code> to retrieve the status and record counts of a bulk job.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.get_customer_account_bulk_job_request.GetCustomerAccountBulkJobRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.get_customer_account_bulk_job_response.GetCustomerAccountBulkJobResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account_bulk_job
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account_bulk_job.get_customer_account_bulk_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetCustomerAccountBulkJob")
+        )
+        input_: capo_partnercentral_selling.types.get_customer_account_bulk_job_request.GetCustomerAccountBulkJobRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_customer_account_bulk_jobs(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.list_customer_account_bulk_jobs_response.ListCustomerAccountBulkJobsResponse":
+        """<p>Use <code>ListCustomerAccountBulkJobs</code> to list the bulk jobs in the specified catalog. You can filter the results by job identifier or status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            filter: <p>Specifies criteria to filter the bulk jobs, such as the job identifier or status.</p>
+            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.list_customer_account_bulk_jobs_request.ListCustomerAccountBulkJobsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.list_customer_account_bulk_jobs_response.ListCustomerAccountBulkJobsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.list_customer_account_bulk_jobs
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.list_customer_account_bulk_jobs.list_customer_account_bulk_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCustomerAccountBulkJobs")
+        )
+        input_: capo_partnercentral_selling.types.list_customer_account_bulk_jobs_request.ListCustomerAccountBulkJobsRequest = {
+            "catalog": catalog
+        }
+        if filter is not None:
+            input_["filter"] = filter
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_customer_account_bulk_jobs(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.customer_account_bulk_job_filter.CustomerAccountBulkJobFilter"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.customer_account_bulk_job_summary.CustomerAccountBulkJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_customer_account_bulk_jobs(
+                catalog,
+                config_overrides=config_overrides,
+                filter=filter,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def get_customer_account_bulk_job_report_url(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        report_type: Optional[
+            "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_response.GetCustomerAccountBulkJobReportUrlResponse":
+        """<p>Use <code>GetCustomerAccountBulkJobReportUrl</code> to get a temporary URL for downloading the report of a bulk job, such as the list of records that failed. A report is available only after the job is <code>COMPLETED</code> or <code>FAILED</code>. For a job that is still running, the request fails with a <code>ConflictException</code>.</p> <p>The report is generated on request. If <code>ReportStatus</code> is not <code>AVAILABLE</code>, call the operation again later.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
+            report_type: <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.conflict_exception.ConflictException: <p>This error occurs when the request can’t be processed due to a conflict with the target resource's current state, which could result from updating or deleting the resource.</p> <p>Suggested action: Fetch the latest state of the resource, verify the state, and retry the request.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_request.GetCustomerAccountBulkJobReportUrlRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_response.GetCustomerAccountBulkJobReportUrlResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account_bulk_job_report_url
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.get_customer_account_bulk_job_report_url.get_customer_account_bulk_job_report_url(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_response.GetCustomerAccountBulkJobReportUrlResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_response
+
+            return capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "GetCustomerAccountBulkJobReportUrl", redact_output=_redact_output
+            ),
+        )
+        input_: capo_partnercentral_selling.types.get_customer_account_bulk_job_report_url_request.GetCustomerAccountBulkJobReportUrlRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+        if report_type is not None:
+            input_["report_type"] = report_type
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_customer_account_bulk_job_results(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        status: Optional[
+            "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.list_customer_account_bulk_job_results_response.ListCustomerAccountBulkJobResultsResponse":
+        """<p>Use <code>ListCustomerAccountBulkJobResults</code> to list the outcome of each record in a bulk job. You can filter the results to records that succeeded or failed. A job that failed before it processed any records returns an empty list.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            identifier: <p>Specifies the ARN or the identifier of the bulk job.</p>
+            status: <p>Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.</p>
+            max_results: <p>Specifies the maximum number of results to return in a single call. Use this value together with <code>NextToken</code> to control pagination.</p>
+            next_token: <p>Specifies the token for the next page of results. Use the <code>NextToken</code> value from a previous response to retrieve the next page.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.list_customer_account_bulk_job_results_request.ListCustomerAccountBulkJobResultsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.list_customer_account_bulk_job_results_response.ListCustomerAccountBulkJobResultsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.list_customer_account_bulk_job_results
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.list_customer_account_bulk_job_results.list_customer_account_bulk_job_results(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCustomerAccountBulkJobResults")
+        )
+        input_: capo_partnercentral_selling.types.list_customer_account_bulk_job_results_request.ListCustomerAccountBulkJobResultsRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+        if status is not None:
+            input_["status"] = status
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_customer_account_bulk_job_results(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        identifier: "capo_partnercentral_selling.types.bulk_job_arn_or_identifier.BulkJobArnOrIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        status: Optional[
+            "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.bulk_job_result.BulkJobResult]":
+        _token = next_token
+        while True:
+            _response = self.list_customer_account_bulk_job_results(
+                catalog,
+                identifier,
+                config_overrides=config_overrides,
+                status=status,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("results",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def create_engagement(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
@@ -952,6 +1871,7 @@ class PartnerCentralSellingClient:
             exclude_created_by: <p>An array of strings representing AWS Account IDs. Use this to exclude engagements created by specific users. </p>
             context_types: <p>Filters engagements to include only those containing the specified context types, such as "CustomerProject" or "Lead". Use this to find engagements that have specific types of contextual information associated with them.</p>
             exclude_context_types: <p>Filters engagements to exclude those containing the specified context types. Use this to find engagements that do not have certain types of contextual information, helping to narrow results based on context exclusion criteria.</p>
+            sort: <p>Specifies how to sort the returned engagements.</p>
             max_results: <p>The maximum number of results to return in a single call.</p>
             next_token: <p>The token for the next set of results. This value is returned from a previous call.</p>
             engagement_identifier: <p>An array of strings representing engagement identifiers to retrieve.</p>
@@ -1183,6 +2103,158 @@ class PartnerCentralSellingClient:
             if not _token:
                 break
 
+    def search_engagements(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        keyword: Optional[
+            "capo_partnercentral_selling.types.engagement_search_keyword.EngagementSearchKeyword"
+        ] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.engagement_search_filter.EngagementSearchFilter"
+        ] = None,
+        group_id: Optional["capo_partnercentral_selling.types.group_id.GroupId"] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.engagement_search_sort.EngagementSearchSort"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.leads_next_token.LeadsNextToken"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.search_engagements_response.SearchEngagementsResponse":
+        """<p>Searches the engagements in AWS Partner Central that match your criteria, such as customer industry or geography. You can combine a free-text <code>Keyword</code>, a structured <code>Filter</code> tree, an engagement group (<code>GroupId</code>), and <code>Sort</code> options, and each search criterion that you specify narrows the results. Results are paginated, so use <code>NextToken</code> to retrieve additional results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog to search. The following values are valid:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            keyword: <p>An optional free-text query string matched against the engagement title, description, customer company name, and member company names. When provided together with <code>Filter</code> or <code>GroupId</code>, each one narrows the result set.</p>
+            filter: <p>A recursive, structured filter tree. Each node is either a boolean combinator (<code>AndAllFilters</code>, <code>OrAllFilters</code>, or <code>NotFilter</code>) or a leaf predicate (a single comparison such as <code>EqualsTo</code>). When provided together with <code>Keyword</code> or <code>GroupId</code>, each one narrows the result set.</p>
+            group_id: <p>The identifier of an engagement group that <code>ListEngagementGroups</code> returns. When you specify a group, the operation returns only the engagements that match the criteria that define the group. The group must be active and available to you in the specified catalog. Otherwise, the request fails with a <code>ValidationException</code>.</p>
+            sort: <p>Specifies the field and direction used to sort the search results. If you omit this field, results are sorted by creation time, newest first.</p>
+            max_results: <p>Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with <code>NextToken</code>.</p>
+            next_token: <p>A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Search engagements by keyword and customer country
+            Returns AWS catalog engagements whose text matches the keyword and whose prospected customer is in the United States, newest first.
+
+            >>> client.search_engagements(catalog='AWS', keyword='data analytics', filter={'EqualsTo': {'Key': 'ProspectingCustomerCountry', 'Value': {'StringValue': 'US'}}}, sort={'SortBy': 'CreatedAt', 'SortOrder': 'DESCENDING'}, max_results=20)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.search_engagements_request.SearchEngagementsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.search_engagements_response.SearchEngagementsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.search_engagements
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.search_engagements.search_engagements(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.search_engagements_request.SearchEngagementsRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_engagements_request
+
+            return capo_partnercentral_selling.types.search_engagements_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.search_engagements_response.SearchEngagementsResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_engagements_response
+
+            return capo_partnercentral_selling.types.search_engagements_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "SearchEngagements",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_partnercentral_selling.types.search_engagements_request.SearchEngagementsRequest = {
+            "catalog": catalog
+        }
+        if keyword is not None:
+            input_["keyword"] = keyword
+        if filter is not None:
+            input_["filter"] = filter
+        if group_id is not None:
+            input_["group_id"] = group_id
+        if sort is not None:
+            input_["sort"] = sort
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_search_engagements(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        keyword: Optional[
+            "capo_partnercentral_selling.types.engagement_search_keyword.EngagementSearchKeyword"
+        ] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.engagement_search_filter.EngagementSearchFilter"
+        ] = None,
+        group_id: Optional["capo_partnercentral_selling.types.group_id.GroupId"] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.engagement_search_sort.EngagementSearchSort"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.leads_next_token.LeadsNextToken"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.engagement_search_summary.EngagementSearchSummary]":
+        _token = next_token
+        while True:
+            _response = self.search_engagements(
+                catalog,
+                config_overrides=config_overrides,
+                keyword=keyword,
+                filter=filter,
+                group_id=group_id,
+                sort=sort,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("engagement_search_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def start_engagement_by_accepting_invitation_task(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
@@ -1268,17 +2340,17 @@ class PartnerCentralSellingClient:
             "capo_partnercentral_selling.types.task_identifiers.TaskIdentifiers"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_engagement_by_accepting_invitation_tasks_response.ListEngagementByAcceptingInvitationTasksResponse":
-        """<p> Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account. </p>
+        """<p>Lists all in-progress, completed, or failed StartEngagementByAcceptingInvitationTask tasks that were initiated by the caller's account. </p>
 
         Args:
-            max_results: <p> Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
-            next_token: <p> Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API. </p>
+            max_results: <p>Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
+            next_token: <p>Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API. </p>
             sort: <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
-            catalog: <p> Specifies the catalog related to the request. Valid values are: </p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             task_status: <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
-            opportunity_identifier: <p> Filters tasks by the identifiers of the opportunities they created or are associated with. </p>
-            engagement_invitation_identifier: <p> Filters tasks by the identifiers of the engagement invitations they are processing. </p>
-            task_identifier: <p> Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
+            opportunity_identifier: <p>Filters tasks by the identifiers of the opportunities they created or are associated with.</p>
+            engagement_invitation_identifier: <p>Filters tasks by the identifiers of the engagement invitations they are processing.</p>
+            task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -1394,6 +2466,7 @@ class PartnerCentralSellingClient:
             catalog: <p>Specifies the catalog in which the engagement is tracked. Acceptable values include <code>AWS</code> for production and <code>Sandbox</code> for testing environments.</p>
             client_token: <p>A unique token provided by the client to help ensure the idempotency of the request. It helps prevent the same task from being performed multiple times.</p>
             identifier: <p>The unique identifier of the opportunity from which the engagement task is to be initiated. This helps ensure that the task is applied to the correct opportunity.</p>
+            aws_submission: <p>Specifies the level of AWS involvement for the opportunity. The value includes the involvement type and the visibility of that involvement.</p>
             tags: <p>A map of the key-value pairs of the tag or tags to assign.</p>
 
         Raises:
@@ -1464,17 +2537,17 @@ class PartnerCentralSellingClient:
             "capo_partnercentral_selling.types.engagement_identifiers.EngagementIdentifiers"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_engagement_from_opportunity_tasks_response.ListEngagementFromOpportunityTasksResponse":
-        """<p> Lists all in-progress, completed, or failed <code>EngagementFromOpportunity</code> tasks that were initiated by the caller's account. </p>
+        """<p>Lists all in-progress, completed, or failed EngagementFromOpportunity tasks that were initiated by the caller's account. </p>
 
         Args:
-            max_results: <p> Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
-            next_token: <p> The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages. </p>
+            max_results: <p>Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets. </p>
+            next_token: <p>The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages. </p>
             sort: <p> Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes. </p>
-            catalog: <p> Specifies the catalog related to the request. Valid values are: </p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Retrieves the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             task_status: <p> Filters the tasks based on their current status. This allows you to focus on tasks in specific states. </p>
-            task_identifier: <p> Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
+            task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. </p>
             opportunity_identifier: <p> The identifier of the original opportunity associated with this task. </p>
-            engagement_identifier: <p> Filters tasks by the identifiers of the engagements they created or are associated with. </p>
+            engagement_identifier: <p>Filters tasks by the identifiers of the engagements they created or are associated with.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -1571,6 +2644,129 @@ class PartnerCentralSellingClient:
             if not _token:
                 break
 
+    def list_engagement_groups(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        readiness_level: Optional[
+            "capo_partnercentral_selling.types.readiness_level.ReadinessLevel"
+        ] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.engagement_group_sort.EngagementGroupSort"
+        ] = None,
+        engagement_group_identifiers: Optional[
+            "capo_partnercentral_selling.types.engagement_group_identifiers.EngagementGroupIdentifiers"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.leads_next_token.LeadsNextToken"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.list_engagement_groups_response.ListEngagementGroupsResponse":
+        """<p>Lists the active, fully curated AWS Partner Central engagement groups that are available to you in the specified catalog. An engagement group is a curated set of engagements that share common characteristics, such as customer geography, industry, or solution category. To retrieve the engagements in a group, pass the group <code>Id</code> to <code>SearchEngagements</code> as <code>GroupId</code>, and use <code>NextToken</code> to retrieve additional pages of groups.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog in which to list engagement groups. The following values are valid:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            readiness_level: <p>Filters the results to engagement groups with the specified readiness level. If you omit this field, the operation returns groups of all readiness levels.</p>
+            sort: <p>Specifies the field and direction used to sort the results. You can sort by <code>Count</code> or <code>UpdatedAt</code>. If you omit this field, the operation returns groups in recommended order.</p>
+            engagement_group_identifiers: <p>Filters the results to the specified engagement groups. Each entry can be an engagement group identifier or an engagement group ARN. You can specify 1 to 10 entries. Identifiers that don't match an active group available to you are ignored.</p>
+            max_results: <p>Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with <code>NextToken</code>.</p>
+            next_token: <p>A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List sales-ready engagement groups
+            Returns the sales-ready engagement groups available in the AWS catalog, largest first.
+
+            >>> client.list_engagement_groups(catalog='AWS', readiness_level='SalesReady', sort={'SortBy': 'Count', 'SortOrder': 'DESCENDING'}, max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.list_engagement_groups_request.ListEngagementGroupsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.list_engagement_groups_response.ListEngagementGroupsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.list_engagement_groups
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.list_engagement_groups.list_engagement_groups(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListEngagementGroups")
+        )
+        input_: capo_partnercentral_selling.types.list_engagement_groups_request.ListEngagementGroupsRequest = {
+            "catalog": catalog
+        }
+        if readiness_level is not None:
+            input_["readiness_level"] = readiness_level
+        if sort is not None:
+            input_["sort"] = sort
+        if engagement_group_identifiers is not None:
+            input_["engagement_group_identifiers"] = engagement_group_identifiers
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_engagement_groups(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        readiness_level: Optional[
+            "capo_partnercentral_selling.types.readiness_level.ReadinessLevel"
+        ] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.engagement_group_sort.EngagementGroupSort"
+        ] = None,
+        engagement_group_identifiers: Optional[
+            "capo_partnercentral_selling.types.engagement_group_identifiers.EngagementGroupIdentifiers"
+        ] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[
+            "capo_partnercentral_selling.types.leads_next_token.LeadsNextToken"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.engagement_group_summary.EngagementGroupSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_engagement_groups(
+                catalog,
+                config_overrides=config_overrides,
+                readiness_level=readiness_level,
+                sort=sort,
+                engagement_group_identifiers=engagement_group_identifiers,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("engagement_group_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def create_engagement_invitation(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
@@ -1580,13 +2776,13 @@ class PartnerCentralSellingClient:
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.create_engagement_invitation_response.CreateEngagementInvitationResponse":
-        """<p> This action creates an invitation from a sender to a single receiver to join an engagement. </p>
+        """<p>This action creates an invitation from a sender to a single receiver to join an engagement.</p>
 
         Args:
-            catalog: <p> Specifies the catalog related to the engagement. Accepted values are <code>AWS</code> and <code>Sandbox</code>, which determine the environment in which the engagement is managed. </p>
-            client_token: <p> Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate invitation creations. </p>
-            engagement_identifier: <p> The unique identifier of the <code>Engagement</code> associated with the invitation. This parameter ensures the invitation is created within the correct <code>Engagement</code> context. </p>
-            invitation: <p> The <code>Invitation</code> object all information necessary to initiate an engagement invitation to a partner. It contains a personalized message from the sender, the invitation's receiver, and a payload. The <code>Payload</code> can be the <code>OpportunityInvitation</code>, which includes detailed structures for sender contacts, partner responsibilities, customer information, and project details, or <code>LeadInvitation</code>, which includes structures for customer information and interaction details. </p>
+            catalog: <p>Specifies the catalog related to the engagement. Accepted values are <code>AWS</code> and <code>Sandbox</code>, which determine the environment in which the engagement is managed.</p>
+            client_token: <p>Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate invitation creations.</p>
+            engagement_identifier: <p>The unique identifier of the <code>Engagement</code> associated with the invitation. This parameter ensures the invitation is created within the correct <code>Engagement</code> context.</p>
+            invitation: <p>The <code>Invitation</code> object all information necessary to initiate an engagement invitation to a partner. It contains a personalized message from the sender, the invitation's receiver, and a payload. The <code>Payload</code> can be the <code>OpportunityInvitation</code>, which includes detailed structures for sender contacts, partner responsibilities, customer information, and project details, or <code>LeadInvitation</code>, which includes structures for customer information and interaction details.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -1739,8 +2935,8 @@ class PartnerCentralSellingClient:
             payload_type: <p>Defines the type of payload associated with the engagement invitations to be listed. The attributes in this payload help decide on acceptance or rejection of the invitation.</p>
             participant_type: <p>Specifies the type of participant for which to list engagement invitations. Identifies the role of the participant.</p>
             status: <p> Status values to filter the invitations. </p>
-            engagement_identifier: <p> Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days. </p>
-            sender_aws_account_id: <p> List of sender AWS account IDs to filter the invitations. </p>
+            engagement_identifier: <p>Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days. </p>
+            sender_aws_account_id: <p>List of sender AWS account IDs to filter the invitations.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -1876,7 +3072,7 @@ class PartnerCentralSellingClient:
 
         Args:
             catalog: <p>The <code>CatalogType</code> parameter specifies the catalog associated with the engagement invitation. Accepted values are <code>AWS</code> and <code>Sandbox</code>, which determine the environment in which the engagement invitation is managed.</p>
-            identifier: <p> The <code>Identifier</code> parameter in the <code>AcceptEngagementInvitationRequest</code> specifies the unique identifier of the <code>EngagementInvitation</code> to be accepted. Providing the correct identifier ensures that the intended invitation is accepted. </p>
+            identifier: <p>The <code>Identifier</code> parameter in the <code>AcceptEngagementInvitationRequest</code> specifies the unique identifier of the <code>EngagementInvitation</code> to be accepted. Providing the correct identifier ensures that the intended invitation is accepted.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -2750,6 +3946,489 @@ class PartnerCentralSellingClient:
         response.response.close()
         return response.output
 
+    def search_opportunities(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        keyword: Optional[
+            "capo_partnercentral_selling.types.search_keyword.SearchKeyword"
+        ] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_filter.OpportunitySearchFilter"
+        ] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_sort.OpportunitySearchSort"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse":
+        """<p>The <code>SearchOpportunities</code> operation in the AWS Partner Central Selling API searches and filters the opportunities available to you in AWS Partner Central.</p> <p>You can optionally provide a free-text <code>Keyword</code>, a structured <code>Filter</code> tree, and <code>Sort</code> options. The operation returns a curated summary view of each matching opportunity. If you supply both <code>Keyword</code> and <code>Filter</code>, the operation combines them with a logical AND, so each one narrows the result set.</p> <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional pages of results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog in which you run the search. Use <code>AWS</code> to search production opportunities, or use <code>Sandbox</code> to search opportunities in a testing environment.</p>
+            max_results: <p>The maximum number of results to return in a single call. Use this value to control pagination together with <code>NextToken</code>. If you omit this parameter, the service applies a default page size and returns the remaining results on subsequent pages.</p>
+            next_token: <p>A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.</p>
+            keyword: <p>An optional free-text query string matched against opportunity fields. When provided together with <code>Filter</code>, both narrow the result set.</p>
+            filter: <p>A recursive, structured filter tree. Each node is either a boolean combinator (<code>AndAllFilters</code>, <code>OrAllFilters</code>, or <code>NotFilter</code>) or a leaf predicate (a single comparison such as <code>EqualsTo</code>). When provided together with <code>Keyword</code>, both narrow the result set.</p>
+            sort: <p>Specifies the field and direction used to sort the search results.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.search_opportunities
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.search_opportunities.search_opportunities(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_opportunities_request
+
+            return capo_partnercentral_selling.types.search_opportunities_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.search_opportunities_response.SearchOpportunitiesResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.search_opportunities_response
+
+            return capo_partnercentral_selling.types.search_opportunities_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "SearchOpportunities",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_partnercentral_selling.types.search_opportunities_request.SearchOpportunitiesRequest = {
+            "catalog": catalog
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if keyword is not None:
+            input_["keyword"] = keyword
+        if filter is not None:
+            input_["filter"] = filter
+        if sort is not None:
+            input_["sort"] = sort
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_search_opportunities(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        keyword: Optional[
+            "capo_partnercentral_selling.types.search_keyword.SearchKeyword"
+        ] = None,
+        filter: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_filter.OpportunitySearchFilter"
+        ] = None,
+        sort: Optional[
+            "capo_partnercentral_selling.types.opportunity_search_sort.OpportunitySearchSort"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.opportunity_search_summary.OpportunitySearchSummary]":
+        _token = next_token
+        while True:
+            _response = self.search_opportunities(
+                catalog,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                keyword=keyword,
+                filter=filter,
+                sort=sort,
+            )
+            _page = _resolve_path(_response, ("opportunity_search_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_opportunity_bulk_jobs(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        job_id: Optional[
+            "capo_partnercentral_selling.types.bulk_job_id.BulkJobId"
+        ] = None,
+        status: Optional[
+            "capo_partnercentral_selling.types.bulk_job_status.BulkJobStatus"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.list_opportunity_bulk_jobs_response.ListOpportunityBulkJobsResponse":
+        """<p>Lists the opportunity bulk jobs in the specified catalog, newest first. You can filter the results by job identifier or status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            max_results: <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
+            next_token: <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
+            job_id: <p>Filters the results to the bulk job with this identifier.</p>
+            status: <p>Filters the results to bulk jobs with this status.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.list_opportunity_bulk_jobs_request.ListOpportunityBulkJobsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.list_opportunity_bulk_jobs_response.ListOpportunityBulkJobsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.list_opportunity_bulk_jobs
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.list_opportunity_bulk_jobs.list_opportunity_bulk_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListOpportunityBulkJobs")
+        )
+        input_: capo_partnercentral_selling.types.list_opportunity_bulk_jobs_request.ListOpportunityBulkJobsRequest = {
+            "catalog": catalog
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if job_id is not None:
+            input_["job_id"] = job_id
+        if status is not None:
+            input_["status"] = status
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_opportunity_bulk_jobs(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        job_id: Optional[
+            "capo_partnercentral_selling.types.bulk_job_id.BulkJobId"
+        ] = None,
+        status: Optional[
+            "capo_partnercentral_selling.types.bulk_job_status.BulkJobStatus"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.opportunity_bulk_job_summary.OpportunityBulkJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_opportunity_bulk_jobs(
+                catalog,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                job_id=job_id,
+                status=status,
+            )
+            _page = _resolve_path(_response, ("opportunity_bulk_job_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def get_opportunity_bulk_job_report_url(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
+        report_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        report_type: Optional[
+            "capo_partnercentral_selling.types.bulk_report_type.BulkReportType"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response.GetOpportunityBulkJobReportUrlResponse":
+        """<p>Gets the status of the failed-records report for a finished opportunity bulk job and, when the report is ready, a temporary URL to download it.</p> <p>A report is available only after the job is <code>COMPLETED</code> or <code>FAILED</code>. The URL expires after 15 minutes, and the report expires after about 7 days.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            job_id: <p>Specifies the identifier of the bulk job.</p>
+            report_format: <p>Specifies the format of the report. The only supported value is <code>CSV</code>.</p>
+            report_type: <p>Specifies which records the report covers. If you omit this field, the report covers the records that failed. <code>ALL_RECORDS</code> isn't supported yet, and a request for it fails with a <code>ValidationException</code>.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.conflict_exception.ConflictException: <p>This error occurs when the request can’t be processed due to a conflict with the target resource's current state, which could result from updating or deleting the resource.</p> <p>Suggested action: Fetch the latest state of the resource, verify the state, and retry the request.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_request.GetOpportunityBulkJobReportUrlRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response.GetOpportunityBulkJobReportUrlResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.get_opportunity_bulk_job_report_url
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.get_opportunity_bulk_job_report_url.get_opportunity_bulk_job_report_url(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response.GetOpportunityBulkJobReportUrlResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response
+
+            return capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "GetOpportunityBulkJobReportUrl", redact_output=_redact_output
+            ),
+        )
+        input_: capo_partnercentral_selling.types.get_opportunity_bulk_job_report_url_request.GetOpportunityBulkJobReportUrlRequest = {
+            "catalog": catalog,
+            "job_id": job_id,
+            "report_format": report_format,
+        }
+        if report_type is not None:
+            input_["report_type"] = report_type
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_opportunity_bulk_job_results(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        status: Optional[
+            "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
+        ] = None,
+    ) -> "capo_partnercentral_selling.types.list_opportunity_bulk_job_results_response.ListOpportunityBulkJobResultsResponse":
+        """<p>Lists the outcome of each record in an opportunity bulk job. You can filter the results by record status.</p> <p>Results are paginated. Use <code>NextToken</code> to retrieve additional results.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            max_results: <p>Specifies the maximum number of results to return in a single call.</p> <p>Default: 20</p>
+            next_token: <p>A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.</p>
+            job_id: <p>Specifies the identifier of the bulk job.</p>
+            status: <p>Filters the results to records with this status.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.resource_not_found_exception.ResourceNotFoundException: <p>This error occurs when the specified resource can't be found. The resource might not exist, or isn't visible with the current credentials.</p> <p>Suggested action: Verify that the resource ID is correct and the resource is in the expected AWS region. Check IAM permissions for accessing the resource.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.list_opportunity_bulk_job_results_request.ListOpportunityBulkJobResultsRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.list_opportunity_bulk_job_results_response.ListOpportunityBulkJobResultsResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.list_opportunity_bulk_job_results
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.list_opportunity_bulk_job_results.list_opportunity_bulk_job_results(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListOpportunityBulkJobResults")
+        )
+        input_: capo_partnercentral_selling.types.list_opportunity_bulk_job_results_request.ListOpportunityBulkJobResultsRequest = {
+            "catalog": catalog,
+            "job_id": job_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if status is not None:
+            input_["status"] = status
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_opportunity_bulk_job_results(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        job_id: "capo_partnercentral_selling.types.bulk_job_id.BulkJobId",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+        max_results: Optional[
+            "capo_partnercentral_selling.types.page_size.PageSize"
+        ] = None,
+        next_token: Optional[str] = None,
+        status: Optional[
+            "capo_partnercentral_selling.types.bulk_record_status.BulkRecordStatus"
+        ] = None,
+    ) -> "Iterator[capo_partnercentral_selling.types.bulk_job_result.BulkJobResult]":
+        _token = next_token
+        while True:
+            _response = self.list_opportunity_bulk_job_results(
+                catalog,
+                job_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                status=status,
+            )
+            _page = _resolve_path(_response, ("results",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def start_opportunity_bulk_job(
+        self,
+        catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
+        client_token: "capo_partnercentral_selling.types.client_token.ClientToken",
+        file_uri: "capo_partnercentral_selling.types.file_uri.FileUri",
+        file_format: "capo_partnercentral_selling.types.bulk_file_format.BulkFileFormat",
+        *,
+        config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
+    ) -> "capo_partnercentral_selling.types.start_opportunity_bulk_job_response.StartOpportunityBulkJobResponse":
+        """<p>The <code>StartOpportunityBulkJob</code> operation creates or updates many opportunities in AWS Partner Central (Partner Central) from a single CSV file. The column headers in the file determine whether the job creates or updates opportunities.</p> <p>Returns a <code>JobId</code> for the job. Use <code>ListOpportunityBulkJobs</code> to track the job, <code>ListOpportunityBulkJobResults</code> to review each record, and <code>GetOpportunityBulkJobReportUrl</code> to download a report of the failed records.</p>
+
+        Args:
+            catalog: <p>Specifies the catalog for the request. Valid values:</p> <ul> <li> <p> <code>AWS</code>: Production.</p> </li> <li> <p> <code>Sandbox</code>: Testing environments.</p> </li> </ul>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the <code>JobId</code> of the original job. If you reuse the token with different parameters, the request fails with a <code>ConflictException</code>.</p>
+            file_uri: <p>Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:</p> <ul> <li> <p>An <code>s3://</code> URI of a file that you uploaded to Partner Central for your account. You can add only the <code>versionId</code> query parameter.</p> </li> <li> <p>An <code>https://</code> presigned Amazon S3 URL</p> </li> </ul> <p>The file must be a plain-text CSV file no larger than 100 MB.</p>
+            file_format: <p>Specifies the format of the input file. The only supported value is <code>CSV</code>.</p>
+
+        Raises:
+            capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
+            capo_partnercentral_selling.errors.conflict_exception.ConflictException: <p>This error occurs when the request can’t be processed due to a conflict with the target resource's current state, which could result from updating or deleting the resource.</p> <p>Suggested action: Fetch the latest state of the resource, verify the state, and retry the request.</p>
+            capo_partnercentral_selling.errors.internal_server_exception.InternalServerException: <p>This error occurs when the specified resource can’t be found or doesn't exist. Resource ID and type might be incorrect.</p> <p>Suggested action: This is usually a transient error. Retry after the provided retry delay or a short interval. If the problem persists, contact AWS support.</p>
+            capo_partnercentral_selling.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>This error occurs when the request would cause a service quota to be exceeded. Service quotas represent the maximum allowed use of a specific resource, and this error indicates that the request would surpass that limit.</p> <p>Suggested action: Review the <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> for the resource, and either reduce usage or request a quota increase.</p>
+            capo_partnercentral_selling.errors.throttling_exception.ThrottlingException: <p>This error occurs when there are too many requests sent. Review the provided quotas and adapt your usage to avoid throttling.</p> <p>This error occurs when there are too many requests sent. Review the provided <a href="https://docs.aws.amazon.com/partner-central/latest/selling-api/quotas.html">Quotas</a> and retry after the provided delay.</p>
+            capo_partnercentral_selling.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service or business validation rules.</p> <p>Suggested action: Review the error message, including the failed fields and reasons, to correct the request payload.</p>
+            capo_partnercentral_selling.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest]",
+        ) -> OperationResponse[
+            "capo_partnercentral_selling.types.start_opportunity_bulk_job_response.StartOpportunityBulkJobResponse"
+        ]:
+            import capo_partnercentral_selling._operations.aws_partner_central_selling.start_opportunity_bulk_job
+
+            output, http_response = (
+                capo_partnercentral_selling._operations.aws_partner_central_selling.start_opportunity_bulk_job.start_opportunity_bulk_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_selling.types.start_opportunity_bulk_job_request
+
+            return capo_partnercentral_selling.types.start_opportunity_bulk_job_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("StartOpportunityBulkJob", redact_input=_redact_input),
+        )
+        input_: capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest = {
+            "catalog": catalog,
+            "client_token": client_token,
+            "file_uri": file_uri,
+            "file_format": file_format,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def start_opportunity_from_engagement_task(
         self,
         catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier",
@@ -2845,6 +4524,7 @@ class PartnerCentralSellingClient:
         Args:
             max_results: <p>Specifies the maximum number of results to return in a single page of the response. Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.</p>
             next_token: <p>The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages.</p>
+            sort: <p>Specifies how to sort the returned tasks. You can sort by the time that the tasks started.</p>
             catalog: <p>Specifies the catalog related to the request. Valid values are <code>AWS</code> for production environments and <code>Sandbox</code> for testing or development purposes. The catalog determines which environment the task data is retrieved from.</p>
             task_status: <p>Filters the tasks based on their current status. This allows you to focus on tasks in specific states. Valid values are <code>COMPLETE</code> for tasks that have finished successfully, <code>INPROGRESS</code> for tasks that are currently running, and <code>FAILED</code> for tasks that have encountered an error and failed to complete.</p>
             task_identifier: <p>Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. Provide the task ID to get details about a particular opportunity creation task.</p>
@@ -3208,15 +4888,15 @@ class PartnerCentralSellingClient:
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> "capo_partnercentral_selling.types.create_resource_snapshot_response.CreateResourceSnapshotResponse":
-        """<p> This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
+        """<p>This action allows you to create an immutable snapshot of a specific resource, such as an opportunity, within the context of an engagement. The snapshot captures a subset of the resource's data based on the schema defined by the provided template.</p>
 
         Args:
-            catalog: <p> Specifies the catalog where the snapshot is created. Valid values are <code>AWS</code> and <code>Sandbox</code>. </p>
-            engagement_identifier: <p> The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context. </p>
-            resource_type: <p> Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: <code>Opportunity</code>. </p>
-            resource_identifier: <p> The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the <code>ResourceType</code> specified. For example: For <code>Opportunity</code> type, it will be an opportunity ID. </p>
-            resource_snapshot_template_identifier: <p> The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified <code>ResourceType</code>. </p>
-            client_token: <p> Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations. </p>
+            catalog: <p>Specifies the catalog where the snapshot is created. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
+            engagement_identifier: <p>The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.</p>
+            resource_type: <p>Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: <code>Opportunity</code>.</p>
+            resource_identifier: <p>The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the <code>ResourceType</code> specified. For example: For <code>Opportunity</code> type, it will be an opportunity ID.</p>
+            resource_snapshot_template_identifier: <p>The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified <code>ResourceType</code>.</p>
+            client_token: <p>Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -3772,11 +5452,11 @@ class PartnerCentralSellingClient:
         *,
         config_overrides: Optional[PartnerCentralSellingClientConfig] = None,
     ) -> None:
-        """<p> Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted. </p>
+        """<p>Use this action to deletes a previously created resource snapshot job. The job must be in a stopped state before it can be deleted.</p>
 
         Args:
-            catalog: <p> Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>. </p>
-            resource_snapshot_job_identifier: <p> The unique identifier of the resource snapshot job to be deleted. </p>
+            catalog: <p>Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>
+            resource_snapshot_job_identifier: <p>The unique identifier of the resource snapshot job to be deleted.</p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -3835,15 +5515,15 @@ class PartnerCentralSellingClient:
             "capo_partnercentral_selling.types.sort_object.SortObject"
         ] = None,
     ) -> "capo_partnercentral_selling.types.list_resource_snapshot_jobs_response.ListResourceSnapshotJobsResponse":
-        """<p> Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters. </p>
+        """<p>Lists resource snapshot jobs owned by the customer. This operation supports various filtering scenarios, including listing all jobs owned by the caller, jobs for a specific engagement, jobs with a specific status, or any combination of these filters. </p>
 
         Args:
             catalog: <p> Specifies the catalog related to the request. </p>
-            max_results: <p> The maximum number of results to return in a single call. If omitted, defaults to 50. </p>
-            next_token: <p> The token for the next set of results. </p>
-            engagement_identifier: <p> The identifier of the engagement to filter the response. </p>
+            max_results: <p>The maximum number of results to return in a single call. If omitted, defaults to 50.</p>
+            next_token: <p>The token for the next set of results.</p>
+            engagement_identifier: <p>The identifier of the engagement to filter the response.</p>
             status: <p> The status of the jobs to filter the response. </p>
-            sort: <p> Configures the sorting of the response. If omitted, results are sorted by <code>CreatedDate</code> in descending order. </p>
+            sort: <p>Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order. </p>
 
         Raises:
             capo_partnercentral_selling.errors.access_denied_exception.AccessDeniedException: <p>This error occurs when you don't have permission to perform the requested action.</p> <p>You don’t have access to this action or resource. Review IAM policies or contact your AWS administrator for assistance.</p>
@@ -3940,7 +5620,7 @@ class PartnerCentralSellingClient:
         """<p>Starts a resource snapshot job that has been previously created.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Starts the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Starts the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Starts the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Starts the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             resource_snapshot_job_identifier: <p>The identifier of the resource snapshot job to start.</p>
 
         Raises:
@@ -3990,7 +5670,7 @@ class PartnerCentralSellingClient:
         """<p>Stops a resource snapshot job. The job must be started prior to being stopped.</p>
 
         Args:
-            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p>AWS: Stops the request from the production AWS environment.</p> </li> <li> <p>Sandbox: Stops the request from a sandbox environment used for testing or development purposes.</p> </li> </ul>
+            catalog: <p>Specifies the catalog related to the request. Valid values are:</p> <ul> <li> <p> AWS: Stops the request from the production AWS environment. </p> </li> <li> <p> Sandbox: Stops the request from a sandbox environment used for testing or development purposes. </p> </li> </ul>
             resource_snapshot_job_identifier: <p>The identifier of the job to stop.</p>
 
         Raises:

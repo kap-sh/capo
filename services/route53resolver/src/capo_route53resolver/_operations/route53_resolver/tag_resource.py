@@ -11,6 +11,7 @@ from typing_extensions import Never
 import capo_route53resolver._auth._signers
 import capo_route53resolver._auth._sigv4
 import capo_route53resolver._protocol.eventstream
+import capo_route53resolver.errors.access_denied_exception
 import capo_route53resolver.errors.internal_service_error_exception
 import capo_route53resolver.errors.invalid_parameter_exception
 import capo_route53resolver.errors.invalid_request_exception
@@ -35,6 +36,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "AccessDeniedException":
+            raise capo_route53resolver.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+                data, message, response=response
+            )
         case "InternalServiceErrorException":
             raise capo_route53resolver.errors.internal_service_error_exception.InternalServiceErrorException.from_aws_json_1_1(
                 data, message, response=response

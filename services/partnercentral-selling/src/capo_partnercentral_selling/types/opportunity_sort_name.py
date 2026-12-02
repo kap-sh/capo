@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The name of the field that sorts a list of opportunities.</p>"""
 OpportunitySortName: TypeAlias = Literal[
     "LastModifiedDate",
     "Identifier",

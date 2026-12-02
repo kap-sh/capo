@@ -16,9 +16,11 @@ import capo_dlm.errors.invalid_request_exception
 import capo_dlm.errors.limit_exceeded_exception
 import capo_dlm.types.create_lifecycle_policy_request
 import capo_dlm.types.create_lifecycle_policy_response
+import capo_dlm.types.cross_region_copy_configuration
 import capo_dlm.types.cross_region_copy_target_list
 import capo_dlm.types.default_policy_type_values
 import capo_dlm.types.exclusions
+import capo_dlm.types.policy_class_values
 import capo_dlm.types.policy_details
 import capo_dlm.types.settable_policy_state_values
 import capo_dlm.types.tag_map

@@ -29,7 +29,7 @@ class SelfManagedActiveDirectoryAttributes(TypedDict, closed=True):
     user_name: NotRequired["capo_fsx.types.directory_user_name.DirectoryUserName"]
     """<p>The user name for the service account on your self-managed AD domain that FSx uses to join to your AD domain.</p>"""
     dns_ips: NotRequired["capo_fsx.types.dns_ips.DnsIps"]
-    """<p>A list of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.</p>"""
+    """<p>A list of IP addresses of DNS servers or domain controllers in the self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.</p>"""
     domain_join_service_account_secret: NotRequired[
         "capo_fsx.types.customer_secrets_manager_arn.CustomerSecretsManagerARN"
     ]

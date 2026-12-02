@@ -18,6 +18,7 @@ import capo_glue.errors.invalid_input_exception
 import capo_glue.errors.throttling_exception
 import capo_glue.types.get_form_type_request
 import capo_glue.types.get_form_type_response
+import capo_glue.types.updated_at
 from capo_glue._protocol.errors import parse_error_metadata_json
 from capo_glue._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_glue._services._pipeline import (

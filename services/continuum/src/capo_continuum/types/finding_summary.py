@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     import capo_continuum.types.finding_title
     import capo_continuum.types.finding_type
     import capo_continuum.types.issue_id
+    import capo_continuum.types.not_pursued_reason
     import capo_continuum.types.scan_run_id
     import capo_continuum.types.source_finding_id
 
@@ -73,6 +74,10 @@ class FindingSummary(TypedDict, closed=True):
     """The producer's vulnerability category."""
     file_path: NotRequired["capo_continuum.types.finding_file_path.FindingFilePath"]
     """The file the finding is about, when it has a code location."""
+    not_pursued_reason: NotRequired[
+        "capo_continuum.types.not_pursued_reason.NotPursuedReason"
+    ]
+    """May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE."""
 
 
 # --- restJson1 ser/de ---
@@ -138,6 +143,14 @@ def serialize_json(value: FindingSummary) -> dict:
         out["category"] = value["category"]
     if "file_path" in value:
         out["filePath"] = value["file_path"]
+    if "not_pursued_reason" in value:
+        import capo_continuum.types.not_pursued_reason
+
+        out["notPursuedReason"] = (
+            capo_continuum.types.not_pursued_reason.serialize_json(
+                value["not_pursued_reason"]
+            )
+        )
     return out
 
 
@@ -261,4 +274,12 @@ def deserialize_json(data: dict) -> FindingSummary:
         out["category"] = data["category"]
     if data.get("filePath") is not None:
         out["file_path"] = data["filePath"]
+    if data.get("notPursuedReason") is not None:
+        import capo_continuum.types.not_pursued_reason
+
+        out["not_pursued_reason"] = (
+            capo_continuum.types.not_pursued_reason.deserialize_json(
+                data["notPursuedReason"]
+            )
+        )
     return out

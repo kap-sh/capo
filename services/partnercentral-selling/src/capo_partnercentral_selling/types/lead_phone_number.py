@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The phone number of a lead contact.</p>"""
 LeadPhoneNumber: TypeAlias = str

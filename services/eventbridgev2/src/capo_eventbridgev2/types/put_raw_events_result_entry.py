@@ -14,17 +14,17 @@ if TYPE_CHECKING:
 
 class PutRawEventsResultEntry(TypedDict, closed=True):
     event_id: NotRequired["capo_eventbridgev2.types.event_id.EventId"]
-    """Unique event ID assigned by the service. Present on successful entries."""
+    """<p>Unique event ID assigned by the service. Present on successful entries.</p>"""
     sequence_number: NotRequired[
         "capo_eventbridgev2.types.sequence_number.SequenceNumber"
     ]
-    """Sequence number for ordering within the event group."""
+    """<p>Sequence number for ordering within the event group.</p>"""
     success_code: NotRequired["capo_eventbridgev2.types.success_code.SuccessCode"]
-    """Indicates how the entry was processed. Present only on successful entries."""
+    """<p>Indicates how the entry was processed. Present only on successful entries.</p>"""
     error_code: NotRequired["capo_eventbridgev2.types.error_code.ErrorCode"]
-    """Error code if the entry failed."""
+    """<p>Error code if the entry failed.</p>"""
     error_message: NotRequired["capo_eventbridgev2.types.error_message.ErrorMessage"]
-    """Error message if the entry failed."""
+    """<p>Error message if the entry failed.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

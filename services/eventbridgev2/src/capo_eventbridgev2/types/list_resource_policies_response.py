@@ -13,7 +13,9 @@ class ListResourcePoliciesResponse(TypedDict, closed=True):
     policy_summaries: NotRequired[
         "capo_eventbridgev2.types.resource_policy_summary_list.ResourcePolicySummaryList"
     ]
+    """<p>List of resource policy summaries.</p>"""
     next_token: NotRequired["capo_eventbridgev2.types.next_token.NextToken"]
+    """<p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

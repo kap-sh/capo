@@ -20,35 +20,33 @@ class BatchGetQueryExecutionOutput(TypedDict, closed=True):
     """<p>Information about the query executions that failed to run.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetQueryExecutionOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: BatchGetQueryExecutionOutput) -> dict:
     out: dict = {}
     if "query_executions" in value:
         import capo_athena.types.query_execution_list
 
-        out["QueryExecutions"] = (
-            capo_athena.types.query_execution_list.serialize_aws_json_1_1(
-                value["query_executions"]
-            )
+        out["QueryExecutions"] = capo_athena.types.query_execution_list.serialize_json(
+            value["query_executions"]
         )
     if "unprocessed_query_execution_ids" in value:
         import capo_athena.types.unprocessed_query_execution_id_list
 
         out["UnprocessedQueryExecutionIds"] = (
-            capo_athena.types.unprocessed_query_execution_id_list.serialize_aws_json_1_1(
+            capo_athena.types.unprocessed_query_execution_id_list.serialize_json(
                 value["unprocessed_query_execution_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetQueryExecutionOutput:
+def deserialize_json(data: dict) -> BatchGetQueryExecutionOutput:
     out: BatchGetQueryExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutions") is not None:
         import capo_athena.types.query_execution_list
 
         out["query_executions"] = (
-            capo_athena.types.query_execution_list.deserialize_aws_json_1_1(
+            capo_athena.types.query_execution_list.deserialize_json(
                 data["QueryExecutions"]
             )
         )
@@ -56,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetQueryExecutionOutput:
         import capo_athena.types.unprocessed_query_execution_id_list
 
         out["unprocessed_query_execution_ids"] = (
-            capo_athena.types.unprocessed_query_execution_id_list.deserialize_aws_json_1_1(
+            capo_athena.types.unprocessed_query_execution_id_list.deserialize_json(
                 data["UnprocessedQueryExecutionIds"]
             )
         )

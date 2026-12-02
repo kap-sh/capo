@@ -21,6 +21,7 @@ import capo_ecr_public.types.batch_check_layer_availability_response
 import capo_ecr_public.types.batched_operation_layer_digest_list
 import capo_ecr_public.types.layer_failure_list
 import capo_ecr_public.types.layer_list
+import capo_ecr_public.types.repository_type
 from capo_ecr_public._protocol.errors import parse_error_metadata_json
 from capo_ecr_public._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ecr_public._services._pipeline import (

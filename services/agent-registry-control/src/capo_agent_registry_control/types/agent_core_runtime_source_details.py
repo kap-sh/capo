@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.agent_core_runtime_protocol_configuration
     import capo_agent_registry_control.types.authorizer_configuration
     import capo_agent_registry_control.types.workload_identity_details
+    import capo_agent_registry_control.types.workload_identity_template_arn
 
 
 class AgentCoreRuntimeSourceDetails(TypedDict, closed=True):
@@ -22,6 +23,10 @@ class AgentCoreRuntimeSourceDetails(TypedDict, closed=True):
         "capo_agent_registry_control.types.workload_identity_details.WorkloadIdentityDetails"
     ]
     """<p>The workload identity details for the AgentCore Runtime resource. Present when the runtime has a workload identity configured.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_agent_registry_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Runtime resource. Present when the runtime has a workload identity template configured. Otherwise, this field is absent.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -51,6 +56,8 @@ def serialize_json(value: AgentCoreRuntimeSourceDetails) -> dict:
                 value["workload_identity_details"]
             )
         )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     return out
 
 
@@ -80,4 +87,6 @@ def deserialize_json(data: dict) -> AgentCoreRuntimeSourceDetails:
                 data["workloadIdentityDetails"]
             )
         )
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     return out

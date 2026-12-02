@@ -10,6 +10,8 @@ from capo_marketplace_catalog.types._unknown import UnknownUnionMember
 if TYPE_CHECKING:
     import capo_marketplace_catalog.types.ami_security_summary
     import capo_marketplace_catalog.types.container_security_summary
+    import capo_marketplace_catalog.types.listing_quality_summary
+    import capo_marketplace_catalog.types.listing_recommendations_summary
 
 
 class FrameworkSummaryAMISecuritySummaryMember(TypedDict, closed=True):
@@ -22,9 +24,21 @@ class FrameworkSummaryContainerSecuritySummaryMember(TypedDict, closed=True):
     ContainerSecuritySummary: "capo_marketplace_catalog.types.container_security_summary.ContainerSecuritySummary"
 
 
+class FrameworkSummaryListingQualitySummaryMember(TypedDict, closed=True):
+    ListingQualitySummary: (
+        "capo_marketplace_catalog.types.listing_quality_summary.ListingQualitySummary"
+    )
+
+
+class FrameworkSummaryListingRecommendationsSummaryMember(TypedDict, closed=True):
+    ListingRecommendationsSummary: "capo_marketplace_catalog.types.listing_recommendations_summary.ListingRecommendationsSummary"
+
+
 FrameworkSummary: TypeAlias = (
     FrameworkSummaryAMISecuritySummaryMember
     | FrameworkSummaryContainerSecuritySummaryMember
+    | FrameworkSummaryListingQualitySummaryMember
+    | FrameworkSummaryListingRecommendationsSummaryMember
     | UnknownUnionMember
 )
 
@@ -51,6 +65,22 @@ def serialize_json(value: FrameworkSummary) -> dict:
                 value["ContainerSecuritySummary"]
             )
         }
+    elif "ListingQualitySummary" in value:
+        import capo_marketplace_catalog.types.listing_quality_summary
+
+        return {
+            "ListingQualitySummary": capo_marketplace_catalog.types.listing_quality_summary.serialize_json(
+                value["ListingQualitySummary"]
+            )
+        }
+    elif "ListingRecommendationsSummary" in value:
+        import capo_marketplace_catalog.types.listing_recommendations_summary
+
+        return {
+            "ListingRecommendationsSummary": capo_marketplace_catalog.types.listing_recommendations_summary.serialize_json(
+                value["ListingRecommendationsSummary"]
+            )
+        }
     else:
         raise SerializationError("FrameworkSummary: no variant present")
 
@@ -70,6 +100,22 @@ def deserialize_json(data: dict) -> FrameworkSummary:
         return {
             "ContainerSecuritySummary": capo_marketplace_catalog.types.container_security_summary.deserialize_json(
                 data["ContainerSecuritySummary"]
+            )
+        }
+    elif data.get("ListingQualitySummary") is not None:
+        import capo_marketplace_catalog.types.listing_quality_summary
+
+        return {
+            "ListingQualitySummary": capo_marketplace_catalog.types.listing_quality_summary.deserialize_json(
+                data["ListingQualitySummary"]
+            )
+        }
+    elif data.get("ListingRecommendationsSummary") is not None:
+        import capo_marketplace_catalog.types.listing_recommendations_summary
+
+        return {
+            "ListingRecommendationsSummary": capo_marketplace_catalog.types.listing_recommendations_summary.deserialize_json(
+                data["ListingRecommendationsSummary"]
             )
         }
     else:

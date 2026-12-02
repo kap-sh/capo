@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.description
     import capo_agent_registry_control.types.discovery_configuration
     import capo_agent_registry_control.types.encryption_configuration
+    import capo_agent_registry_control.types.record_visibility_configuration_document
     import capo_agent_registry_control.types.registry_name
     import capo_agent_registry_control.types.tags_map
 
@@ -49,6 +50,10 @@ class CreateRegistryRequest(TypedDict, closed=True):
         "capo_agent_registry_control.types.auto_detection_configuration.AutoDetectionConfiguration"
     ]
     """<p>The optional auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. Omit this field for registries whose records are managed exclusively through the Agent Registry Control API.</p>"""
+    record_visibility_configuration: NotRequired[
+        "capo_agent_registry_control.types.record_visibility_configuration_document.RecordVisibilityConfigurationDocument"
+    ]
+    """<p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -105,6 +110,8 @@ def serialize_json(value: CreateRegistryRequest) -> dict:
                 value["auto_detection_configuration"]
             )
         )
+    if "record_visibility_configuration" in value:
+        out["recordVisibilityConfiguration"] = value["record_visibility_configuration"]
     return out
 
 
@@ -164,6 +171,8 @@ def deserialize_json(data: dict) -> CreateRegistryRequest:
                 data["autoDetectionConfiguration"]
             )
         )
+    if data.get("recordVisibilityConfiguration") is not None:
+        out["record_visibility_configuration"] = data["recordVisibilityConfiguration"]
     return out
 
 
@@ -173,4 +182,6 @@ def redact_sensitive(value: CreateRegistryRequest) -> dict[str, Any]:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "custom_metadata_schema_configuration" in value:
         out["custom_metadata_schema_configuration"] = "*** Sensitive Data Redacted ***"
+    if "record_visibility_configuration" in value:
+        out["record_visibility_configuration"] = "*** Sensitive Data Redacted ***"
     return out

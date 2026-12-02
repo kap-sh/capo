@@ -51,6 +51,8 @@ if TYPE_CHECKING:
     import capo_compute_optimizer_automation.types.criteria
     import capo_compute_optimizer_automation.types.delete_automation_rule_request
     import capo_compute_optimizer_automation.types.delete_automation_rule_response
+    import capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_request
+    import capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_response
     import capo_compute_optimizer_automation.types.disassociate_accounts_request
     import capo_compute_optimizer_automation.types.disassociate_accounts_response
     import capo_compute_optimizer_automation.types.enrollment_status
@@ -76,6 +78,10 @@ if TYPE_CHECKING:
     import capo_compute_optimizer_automation.types.list_automation_rule_preview_summaries_response
     import capo_compute_optimizer_automation.types.list_automation_rules_request
     import capo_compute_optimizer_automation.types.list_automation_rules_response
+    import capo_compute_optimizer_automation.types.list_organization_enrollment_configurations_request
+    import capo_compute_optimizer_automation.types.list_organization_enrollment_configurations_response
+    import capo_compute_optimizer_automation.types.list_organizational_units_request
+    import capo_compute_optimizer_automation.types.list_organizational_units_response
     import capo_compute_optimizer_automation.types.list_recommended_action_summaries_request
     import capo_compute_optimizer_automation.types.list_recommended_action_summaries_response
     import capo_compute_optimizer_automation.types.list_recommended_actions_request
@@ -84,9 +90,18 @@ if TYPE_CHECKING:
     import capo_compute_optimizer_automation.types.list_tags_for_resource_response
     import capo_compute_optimizer_automation.types.next_token
     import capo_compute_optimizer_automation.types.organization_configuration
+    import capo_compute_optimizer_automation.types.organization_enrollment_configuration
+    import capo_compute_optimizer_automation.types.organization_enrollment_configuration_types
+    import capo_compute_optimizer_automation.types.organization_rule_mode
     import capo_compute_optimizer_automation.types.organization_scope
+    import capo_compute_optimizer_automation.types.organization_target
+    import capo_compute_optimizer_automation.types.organization_target_type
+    import capo_compute_optimizer_automation.types.organizational_unit_ids
+    import capo_compute_optimizer_automation.types.organizational_unit_info
     import capo_compute_optimizer_automation.types.preview_result
     import capo_compute_optimizer_automation.types.preview_result_summary
+    import capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_request
+    import capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_response
     import capo_compute_optimizer_automation.types.recommended_action
     import capo_compute_optimizer_automation.types.recommended_action_filter_list
     import capo_compute_optimizer_automation.types.recommended_action_id
@@ -247,11 +262,11 @@ class ComputeOptimizerAutomationClient:
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_compute_optimizer_automation.types.associate_accounts_response.AssociateAccountsResponse":
-        """<p>Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.</p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
+        """<p>Associates one or more member accounts with your organization's management account, enabling centralized implementation of optimization actions across those accounts. Once associated, the management account (or a delegated administrator) can apply recommended actions to the member account. When you associate a member account, its organization rule mode is automatically set to "Any allowed," which permits the management account to create Automation rules that automatically apply actions to that account. If the member account has not previously enabled the Automation feature, the association process automatically enables it.</p> <p>Requests that include an account to which an organization enrollment configuration applies are rejected.</p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
             account_ids: <p> The IDs of the member accounts to associate. You can specify up to 50 account IDs. </p>
-            client_token: <p> A unique identifier to ensure idempotency of the request. Valid for 24 hours after creation. </p>
+            client_token: <p> A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation. </p>
 
         Raises:
             capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
@@ -260,7 +275,7 @@ class ComputeOptimizerAutomationClient:
             capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException: <p>Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.</p>
             capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
             capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
-            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by a management account. </p>
+            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by an organization's management account or a delegated administrator. </p>
             capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
             capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
             capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
@@ -498,6 +513,82 @@ class ComputeOptimizerAutomationClient:
         response.response.close()
         return response.output
 
+    def delete_organization_enrollment_configuration(
+        self,
+        target: "capo_compute_optimizer_automation.types.organization_target.OrganizationTarget",
+        configuration_types: "capo_compute_optimizer_automation.types.organization_enrollment_configuration_types.OrganizationEnrollmentConfigurationTypes",
+        *,
+        config_overrides: Optional[ComputeOptimizerAutomationClientConfig] = None,
+        client_token: Optional[
+            "capo_compute_optimizer_automation.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_response.DeleteOrganizationEnrollmentConfigurationResponse":
+        """<p> Deletes the specified configuration types from an organization enrollment configuration. After deletion, Automation stays enabled for affected accounts and earlier account associations aren't restored. Affected accounts inherit the organization rule mode from the closest parent that has an organization enrollment configuration, or get None allowed if no parent has one. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
+
+        Args:
+            target: <p> The account, organizational unit (OU), or organization root whose organization enrollment configuration you want to delete. </p>
+            configuration_types: <p> The organization enrollment configuration types to delete from the target. </p>
+            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+
+        Raises:
+            capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
+            capo_compute_optimizer_automation.errors.conflict_exception.ConflictException: <p> The request conflicts with a concurrent change to the same resource. Retry the request. </p>
+            capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException: <p> You are not authorized to perform this action. </p>
+            capo_compute_optimizer_automation.errors.idempotency_token_in_use_exception.IdempotencyTokenInUseException: <p> The specified client token is already in use. </p>
+            capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException: <p>Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.</p>
+            capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
+            capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
+            capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
+            capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
+            capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
+            capo_compute_optimizer_automation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_request.DeleteOrganizationEnrollmentConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_response.DeleteOrganizationEnrollmentConfigurationResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.delete_organization_enrollment_configuration
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.delete_organization_enrollment_configuration.delete_organization_enrollment_configuration(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.delete_organization_enrollment_configuration
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.delete_organization_enrollment_configuration.delete_organization_enrollment_configuration(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteOrganizationEnrollmentConfiguration"),
+        )
+        input_: capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_request.DeleteOrganizationEnrollmentConfigurationRequest = {
+            "target": target,
+            "configuration_types": configuration_types,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def disassociate_accounts(
         self,
         account_ids: "capo_compute_optimizer_automation.types.account_id_list.AccountIdList",
@@ -507,7 +598,7 @@ class ComputeOptimizerAutomationClient:
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_compute_optimizer_automation.types.disassociate_accounts_response.DisassociateAccountsResponse":
-        """<p> Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) cannot create Automation rules for that account. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
+        """<p> Disassociates member accounts from your organization's management account, removing centralized automation capabilities. Once disassociated, organization rules no longer apply to the member account, and the management account (or delegated administrator) can't create automation rules for that account. </p> <p>Requests that include an account to which an organization enrollment configuration applies are rejected.</p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
 
         Args:
             account_ids: <p> The IDs of the member accounts to disassociate. </p>
@@ -520,7 +611,7 @@ class ComputeOptimizerAutomationClient:
             capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException: <p>Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.</p>
             capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
             capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
-            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by a management account. </p>
+            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by an organization's management account or a delegated administrator. </p>
             capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
             capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
             capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
@@ -773,7 +864,7 @@ class ComputeOptimizerAutomationClient:
             capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException: <p> You are not authorized to perform this action. </p>
             capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
             capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
-            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by a management account. </p>
+            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by an organization's management account or a delegated administrator. </p>
             capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
             capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
             capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
@@ -852,6 +943,9 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.automation_event_filter_list.AutomationEventFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         start_time_inclusive: Optional[datetime.datetime] = None,
         end_time_exclusive: Optional[datetime.datetime] = None,
         max_results: Optional[int] = None,
@@ -863,9 +957,10 @@ class ComputeOptimizerAutomationClient:
 
         Args:
             filters: <p> The filters to apply to the list of automation events. </p>
+            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
             start_time_inclusive: <p> The start of the time range to query for events. </p>
             end_time_exclusive: <p> The end of the time range to query for events. </p>
-            max_results: <p> The maximum number of results to return in a single call. </p>
+            max_results: <p> The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100. </p>
             next_token: <p> The token for the next page of results. </p>
 
         Raises:
@@ -910,6 +1005,8 @@ class ComputeOptimizerAutomationClient:
         input_: capo_compute_optimizer_automation.types.list_automation_events_request.ListAutomationEventsRequest = {}
         if filters is not None:
             input_["filters"] = filters
+        if organizational_unit_ids is not None:
+            input_["organizational_unit_ids"] = organizational_unit_ids
         if start_time_inclusive is not None:
             input_["start_time_inclusive"] = start_time_inclusive
         if end_time_exclusive is not None:
@@ -934,6 +1031,9 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.automation_event_filter_list.AutomationEventFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         start_time_inclusive: Optional[datetime.datetime] = None,
         end_time_exclusive: Optional[datetime.datetime] = None,
         max_results: Optional[int] = None,
@@ -946,6 +1046,7 @@ class ComputeOptimizerAutomationClient:
             _response = self.list_automation_events(
                 config_overrides=config_overrides,
                 filters=filters,
+                organizational_unit_ids=organizational_unit_ids,
                 start_time_inclusive=start_time_inclusive,
                 end_time_exclusive=end_time_exclusive,
                 max_results=max_results,
@@ -972,7 +1073,7 @@ class ComputeOptimizerAutomationClient:
 
         Args:
             event_id: <p> The ID of the automation event. </p>
-            max_results: <p>The maximum number of automation event steps to return in a single response. Valid range is 1-1000.</p>
+            max_results: <p>The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1063,6 +1164,9 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.automation_event_filter_list.AutomationEventFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         start_date_inclusive: Optional[str] = None,
         end_date_exclusive: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1074,9 +1178,10 @@ class ComputeOptimizerAutomationClient:
 
         Args:
             filters: <p> The filters to apply to the list of automation event summaries. </p>
+            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
             start_date_inclusive: <p>The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included.</p>
             end_date_exclusive: <p>The end date for filtering automation event summaries, exclusive. Events created before this date will be included.</p>
-            max_results: <p>The maximum number of automation event summaries to return in a single response. Valid range is 1-1000.</p>
+            max_results: <p>The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1121,6 +1226,8 @@ class ComputeOptimizerAutomationClient:
         input_: capo_compute_optimizer_automation.types.list_automation_event_summaries_request.ListAutomationEventSummariesRequest = {}
         if filters is not None:
             input_["filters"] = filters
+        if organizational_unit_ids is not None:
+            input_["organizational_unit_ids"] = organizational_unit_ids
         if start_date_inclusive is not None:
             input_["start_date_inclusive"] = start_date_inclusive
         if end_date_exclusive is not None:
@@ -1145,6 +1252,9 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.automation_event_filter_list.AutomationEventFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         start_date_inclusive: Optional[str] = None,
         end_date_exclusive: Optional[str] = None,
         max_results: Optional[int] = None,
@@ -1157,6 +1267,7 @@ class ComputeOptimizerAutomationClient:
             _response = self.list_automation_event_summaries(
                 config_overrides=config_overrides,
                 filters=filters,
+                organizational_unit_ids=organizational_unit_ids,
                 start_date_inclusive=start_date_inclusive,
                 end_date_exclusive=end_date_exclusive,
                 max_results=max_results,
@@ -1190,10 +1301,10 @@ class ComputeOptimizerAutomationClient:
 
         Args:
             rule_type: <p> The type of rule. </p> <note> <p>Only the management account or a delegated administrator can set the ruleType to be OrganizationRule.</p> </note>
-            organization_scope: <p> The organizational scope for the rule preview. </p>
+            organization_scope: <p> The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>. </p>
             recommended_action_types: <p> The types of recommended actions to include in the preview. </p>
             criteria: <p>A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time. </p>
-            max_results: <p>The maximum number of automation rule preview results to return in a single response. Valid range is 1-1000.</p>
+            max_results: <p>The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1314,9 +1425,9 @@ class ComputeOptimizerAutomationClient:
 
         Args:
             rule_type: <p>The type of rule.</p>
-            organization_scope: <p>The organizational scope for the rule preview.</p>
+            organization_scope: <p>The organizational scope for the rule preview. This parameter is required when <code>ruleType</code> is <code>OrganizationRule</code>. Don't specify it when <code>ruleType</code> is <code>AccountRule</code>.</p>
             recommended_action_types: <p>The types of recommended actions to include in the preview.</p>
-            max_results: <p>The maximum number of automation rule preview summaries to return in a single response. Valid range is 1-1000.</p>
+            max_results: <p>The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1430,7 +1541,7 @@ class ComputeOptimizerAutomationClient:
 
         Args:
             filters: <p> The filters to apply to the list of automation rules. </p>
-            max_results: <p>The maximum number of automation rules to return in a single response. Valid range is 1-1000.</p>
+            max_results: <p>The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1515,6 +1626,211 @@ class ComputeOptimizerAutomationClient:
             if not _token:
                 break
 
+    def list_organizational_units(
+        self,
+        *,
+        config_overrides: Optional[ComputeOptimizerAutomationClientConfig] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_compute_optimizer_automation.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_compute_optimizer_automation.types.list_organizational_units_response.ListOrganizationalUnitsResponse":
+        """<p> Lists the organization root and organizational units (OUs), including whether an applicable organization enrollment configuration enables Automation for member accounts and the effective organization rule mode for each root or OU. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
+
+        Args:
+            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU. </p>
+            max_results: <p> The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000. </p>
+            next_token: <p> The token to use to retrieve the next page of results. </p>
+
+        Raises:
+            capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
+            capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException: <p> You are not authorized to perform this action. </p>
+            capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
+            capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
+            capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
+            capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
+            capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
+            capo_compute_optimizer_automation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_compute_optimizer_automation.types.list_organizational_units_request.ListOrganizationalUnitsRequest]",
+        ) -> OperationResponse[
+            "capo_compute_optimizer_automation.types.list_organizational_units_response.ListOrganizationalUnitsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.list_organizational_units
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.list_organizational_units.list_organizational_units(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.list_organizational_units
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.list_organizational_units.list_organizational_units(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListOrganizationalUnits")
+        )
+        input_: capo_compute_optimizer_automation.types.list_organizational_units_request.ListOrganizationalUnitsRequest = {}
+        if organizational_unit_ids is not None:
+            input_["organizational_unit_ids"] = organizational_unit_ids
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_organizational_units(
+        self,
+        *,
+        config_overrides: Optional[ComputeOptimizerAutomationClientConfig] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_compute_optimizer_automation.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_compute_optimizer_automation.types.organizational_unit_info.OrganizationalUnitInfo]":
+        _token = next_token
+        while True:
+            _response = self.list_organizational_units(
+                config_overrides=config_overrides,
+                organizational_unit_ids=organizational_unit_ids,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("organizational_units",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_organization_enrollment_configurations(
+        self,
+        *,
+        config_overrides: Optional[ComputeOptimizerAutomationClientConfig] = None,
+        target_type: Optional[
+            "capo_compute_optimizer_automation.types.organization_target_type.OrganizationTargetType"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_compute_optimizer_automation.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_compute_optimizer_automation.types.list_organization_enrollment_configurations_response.ListOrganizationEnrollmentConfigurationsResponse":
+        """<p> Lists the organization enrollment configurations that are stored directly on accounts, organizational units (OUs), and the organization root. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> </note>
+
+        Args:
+            target_type: <p> The target type to use to filter the results. If you specify <code>OrganizationalUnit</code>, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type. </p>
+            max_results: <p> The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000. </p>
+            next_token: <p> The token to use to retrieve the next page of results. </p>
+
+        Raises:
+            capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
+            capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException: <p> You are not authorized to perform this action. </p>
+            capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
+            capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
+            capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
+            capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
+            capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
+            capo_compute_optimizer_automation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_compute_optimizer_automation.types.list_organization_enrollment_configurations_request.ListOrganizationEnrollmentConfigurationsRequest]",
+        ) -> OperationResponse[
+            "capo_compute_optimizer_automation.types.list_organization_enrollment_configurations_response.ListOrganizationEnrollmentConfigurationsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.list_organization_enrollment_configurations
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.list_organization_enrollment_configurations.list_organization_enrollment_configurations(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.list_organization_enrollment_configurations
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.list_organization_enrollment_configurations.list_organization_enrollment_configurations(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListOrganizationEnrollmentConfigurations"),
+        )
+        input_: capo_compute_optimizer_automation.types.list_organization_enrollment_configurations_request.ListOrganizationEnrollmentConfigurationsRequest = {}
+        if target_type is not None:
+            input_["target_type"] = target_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_organization_enrollment_configurations(
+        self,
+        *,
+        config_overrides: Optional[ComputeOptimizerAutomationClientConfig] = None,
+        target_type: Optional[
+            "capo_compute_optimizer_automation.types.organization_target_type.OrganizationTargetType"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_compute_optimizer_automation.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_compute_optimizer_automation.types.organization_enrollment_configuration.OrganizationEnrollmentConfiguration]":
+        _token = next_token
+        while True:
+            _response = self.list_organization_enrollment_configurations(
+                config_overrides=config_overrides,
+                target_type=target_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(
+                _response, ("organization_enrollment_configurations",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_recommended_actions(
         self,
         *,
@@ -1522,16 +1838,20 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.recommended_action_filter_list.RecommendedActionFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
             "capo_compute_optimizer_automation.types.next_token.NextToken"
         ] = None,
     ) -> "capo_compute_optimizer_automation.types.list_recommended_actions_response.ListRecommendedActionsResponse":
-        """<p> Lists the recommended actions based that match specified filters. </p> <note> <p>Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using <code>AssociateAccounts</code>.</p> </note>
+        """<p> Lists the recommended actions that match the specified filters. </p> <note> <p>Management accounts and delegated administrators can retrieve recommended actions for member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
             filters: <p> The filters to apply to the list of recommended actions. </p>
-            max_results: <p>The maximum number of recommended actions to return in a single response. Valid range is 1-1000.</p>
+            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
+            max_results: <p>The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1576,6 +1896,8 @@ class ComputeOptimizerAutomationClient:
         input_: capo_compute_optimizer_automation.types.list_recommended_actions_request.ListRecommendedActionsRequest = {}
         if filters is not None:
             input_["filters"] = filters
+        if organizational_unit_ids is not None:
+            input_["organizational_unit_ids"] = organizational_unit_ids
         if max_results is not None:
             input_["max_results"] = max_results
         if next_token is not None:
@@ -1596,6 +1918,9 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.recommended_action_filter_list.RecommendedActionFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
             "capo_compute_optimizer_automation.types.next_token.NextToken"
@@ -1606,6 +1931,7 @@ class ComputeOptimizerAutomationClient:
             _response = self.list_recommended_actions(
                 config_overrides=config_overrides,
                 filters=filters,
+                organizational_unit_ids=organizational_unit_ids,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1623,16 +1949,20 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.recommended_action_filter_list.RecommendedActionFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
             "capo_compute_optimizer_automation.types.next_token.NextToken"
         ] = None,
     ) -> "capo_compute_optimizer_automation.types.list_recommended_action_summaries_response.ListRecommendedActionSummariesResponse":
-        """<p> Provides a summary of recommended actions based on specified filters. </p> <note> <p>Management accounts and delegated administrators can retrieve recommended actions that include associated member accounts. You can associate a member account using <code>AssociateAccounts</code>.</p> </note>
+        """<p> Provides a summary of recommended actions based on specified filters. </p> <note> <p>Management accounts and delegated administrators can retrieve recommended action summaries for member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
             filters: <p>A list of filters to apply when retrieving recommended action summaries. Filters can be based on resource type, action type, account ID, and other criteria.</p>
-            max_results: <p>The maximum number of recommended action summaries to return in a single response. Valid range is 1-1000.</p>
+            organizational_unit_ids: <p> The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter. </p>
+            max_results: <p>The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100.</p>
             next_token: <p>A token used for pagination to retrieve the next set of results when the response is truncated.</p>
 
         Raises:
@@ -1677,6 +2007,8 @@ class ComputeOptimizerAutomationClient:
         input_: capo_compute_optimizer_automation.types.list_recommended_action_summaries_request.ListRecommendedActionSummariesRequest = {}
         if filters is not None:
             input_["filters"] = filters
+        if organizational_unit_ids is not None:
+            input_["organizational_unit_ids"] = organizational_unit_ids
         if max_results is not None:
             input_["max_results"] = max_results
         if next_token is not None:
@@ -1697,6 +2029,9 @@ class ComputeOptimizerAutomationClient:
         filters: Optional[
             "capo_compute_optimizer_automation.types.recommended_action_filter_list.RecommendedActionFilterList"
         ] = None,
+        organizational_unit_ids: Optional[
+            "capo_compute_optimizer_automation.types.organizational_unit_ids.OrganizationalUnitIds"
+        ] = None,
         max_results: Optional[int] = None,
         next_token: Optional[
             "capo_compute_optimizer_automation.types.next_token.NextToken"
@@ -1707,6 +2042,7 @@ class ComputeOptimizerAutomationClient:
             _response = self.list_recommended_action_summaries(
                 config_overrides=config_overrides,
                 filters=filters,
+                organizational_unit_ids=organizational_unit_ids,
                 max_results=max_results,
                 next_token=_token,
             )
@@ -1780,6 +2116,84 @@ class ComputeOptimizerAutomationClient:
         response.response.close()
         return response.output
 
+    def put_organization_enrollment_configuration(
+        self,
+        target: "capo_compute_optimizer_automation.types.organization_target.OrganizationTarget",
+        *,
+        config_overrides: Optional[ComputeOptimizerAutomationClientConfig] = None,
+        organization_rule_mode: Optional[
+            "capo_compute_optimizer_automation.types.organization_rule_mode.OrganizationRuleMode"
+        ] = None,
+        client_token: Optional[
+            "capo_compute_optimizer_automation.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_response.PutOrganizationEnrollmentConfigurationResponse":
+        """<p> Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by <code>AssociateAccounts</code> and <code>DisassociateAccounts</code>. You must specify at least one configuration in the request. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> <p>Organization enrollment configurations can't be created for the management account.</p> </note>
+
+        Args:
+            target: <p> The account, organizational unit (OU), or organization root on which to create or update the organization enrollment configuration. You can't specify the management account. </p>
+            organization_rule_mode: <p> The organization rule mode to set on the target. An organization enrollment configuration with either <code>AnyAllowed</code> or <code>NoneAllowed</code> enables Automation for affected member accounts. <code>AnyAllowed</code> permits organization rules to apply to those accounts, while <code>NoneAllowed</code> doesn't. </p>
+            client_token: <p> A unique identifier to ensure idempotency of the request. </p>
+
+        Raises:
+            capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException: <p> You do not have sufficient permissions to perform this action. </p>
+            capo_compute_optimizer_automation.errors.conflict_exception.ConflictException: <p> The request conflicts with a concurrent change to the same resource. Retry the request. </p>
+            capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException: <p> You are not authorized to perform this action. </p>
+            capo_compute_optimizer_automation.errors.idempotency_token_in_use_exception.IdempotencyTokenInUseException: <p> The specified client token is already in use. </p>
+            capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException: <p>Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.</p>
+            capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
+            capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
+            capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
+            capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>
+            capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException: <p> The request was denied due to request throttling. </p>
+            capo_compute_optimizer_automation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_request.PutOrganizationEnrollmentConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_response.PutOrganizationEnrollmentConfigurationResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.put_organization_enrollment_configuration
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.aws_json1_0.put_organization_enrollment_configuration.put_organization_enrollment_configuration(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.put_organization_enrollment_configuration
+
+                output, http_response = (
+                    capo_compute_optimizer_automation._operations.compute_optimizer_automation_service.rpcv2_cbor.put_organization_enrollment_configuration.put_organization_enrollment_configuration(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutOrganizationEnrollmentConfiguration")
+        )
+        input_: capo_compute_optimizer_automation.types.put_organization_enrollment_configuration_request.PutOrganizationEnrollmentConfigurationRequest = {
+            "target": target
+        }
+        if organization_rule_mode is not None:
+            input_["organization_rule_mode"] = organization_rule_mode
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def rollback_automation_event(
         self,
         event_id: "capo_compute_optimizer_automation.types.event_id.EventId",
@@ -1789,7 +2203,7 @@ class ComputeOptimizerAutomationClient:
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_compute_optimizer_automation.types.rollback_automation_event_response.RollbackAutomationEventResponse":
-        """<p> Initiates a rollback for a completed automation event. </p> <note> <p>Management accounts and delegated administrators can only initiate a rollback for events belonging to associated member accounts. You can associate a member account using <code>AssociateAccounts</code>.</p> </note>
+        """<p> Initiates a rollback for a completed automation event. </p> <note> <p>Management accounts and delegated administrators can initiate a rollback for events belonging to member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
             event_id: <p> The ID of the automation event to roll back. </p>
@@ -1861,7 +2275,7 @@ class ComputeOptimizerAutomationClient:
             "capo_compute_optimizer_automation.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_compute_optimizer_automation.types.start_automation_event_response.StartAutomationEventResponse":
-        """<p> Initiates a one-time, on-demand automation for the specified recommended action. </p> <note> <p>Management accounts and delegated administrators can only initiate recommended actions for associated member accounts. You can associate a member account using <code>AssociateAccounts</code>.</p> </note>
+        """<p> Initiates a one-time, on-demand automation for the specified recommended action. </p> <note> <p>Management accounts and delegated administrators can initiate recommended actions for member accounts that are associated using <code>AssociateAccounts</code> or have an applicable organization enrollment configuration with <code>organizationRuleMode</code> set to <code>AnyAllowed</code>.</p> </note>
 
         Args:
             recommended_action_id: <p> The ID of the recommended action to automate. </p>
@@ -2219,7 +2633,7 @@ class ComputeOptimizerAutomationClient:
         """<p>Updates your account’s Compute Optimizer Automation enrollment configuration. </p>
 
         Args:
-            status: <p>The desired enrollment status. </p> <ul> <li> <p>Active - Enables the Automation feature for your account.</p> </li> <li> <p>Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.</p> </li> </ul> <note> <p>The <code>Pending</code> and <code>Failed</code> options cannot be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account.</p> <p>If you are a member account, your account must be disassociated from your organization’s management account before you can disable Automation. Contact your administrator to make this change.</p> </note>
+            status: <p>The desired enrollment status. </p> <ul> <li> <p>Active - Enables the Automation feature for your account.</p> </li> <li> <p>Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.</p> </li> </ul> <note> <p>The <code>Pending</code> and <code>Failed</code> options can't be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account.</p> <p>If you are a member account, you can't disable Automation while an organization enrollment configuration applies. If no organization enrollment configuration applies, you also can't disable Automation while your organization rule mode is <code>AnyAllowed</code>. Ask your administrator to delete the organization enrollment configuration or disassociate your account, as applicable.</p> </note>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.</p>
 
         Raises:
@@ -2229,7 +2643,7 @@ class ComputeOptimizerAutomationClient:
             capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException: <p>Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.</p>
             capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException: <p> An internal error occurred while processing the request. </p>
             capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p> One or more parameter values are not valid. </p>
-            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by a management account. </p>
+            capo_compute_optimizer_automation.errors.not_management_account_exception.NotManagementAccountException: <p> The operation can only be performed by an organization's management account or a delegated administrator. </p>
             capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException: <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
             capo_compute_optimizer_automation.errors.resource_not_found_exception.ResourceNotFoundException: <p> The specified resource was not found. </p>
             capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException: <p> The service is temporarily unavailable. </p>

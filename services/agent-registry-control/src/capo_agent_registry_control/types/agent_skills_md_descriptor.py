@@ -22,7 +22,7 @@ class AgentSkillsMdDescriptor(TypedDict, closed=True):
     source: NotRequired[
         "capo_agent_registry_control.types.descriptor_source.DescriptorSource"
     ]
-    """<p>The optional source configuration used to synchronize the agent skills markdown content.</p>"""
+    """<p>The optional source of the skill's SKILL.md only. The registry synchronizes the SKILL.md from this source into <code>data</code>. Specify an <code>s3://</code> URL of a SKILL.md object, or a GitHub folder URL together with <code>repositoryProvider</code> set to <code>GITHUB</code>. The registry rejects a new <code>https://</code> URL without <code>repositoryProvider</code>, and you can't set both this source and <code>skillPackage.source</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -64,4 +64,12 @@ def redact_sensitive(value: AgentSkillsMdDescriptor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"
+    if "source" in value:
+        import capo_agent_registry_control.types.descriptor_source
+
+        out["source"] = (
+            capo_agent_registry_control.types.descriptor_source.redact_sensitive(
+                value["source"]
+            )
+        )
     return out

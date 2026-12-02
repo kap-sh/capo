@@ -18,9 +18,9 @@ from capo_rtbfabric import AsyncRTBFabricClient
 
 async def main():
     async with AsyncRTBFabricClient() as rtb_fabric:
-        # Example: call the list_requester_gateways operation
-        response = await rtb_fabric.list_requester_gateways()
-        print(response["gateway_ids"])
+        # Example: call the get_available_module operation
+        response = await rtb_fabric.get_available_module()
+        print(response["module_id"])
 ```
 
 ## Pagination
@@ -33,8 +33,8 @@ from capo_rtbfabric import AsyncRTBFabricClient
 
 async def main():
     async with AsyncRTBFabricClient() as rtb_fabric:
-        # Example: paginate over list_requester_gateways
-        async for item in rtb_fabric.iter_list_requester_gateways():
+        # Example: paginate over list_available_modules
+        async for item in rtb_fabric.iter_list_available_modules():
             print(item)
 ```
 
@@ -44,14 +44,14 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_rtbfabric import AsyncRTBFabricClient
-from capo_rtbfabric.error import InternalServerException
+from capo_rtbfabric.error import AccessDeniedException
 
 
 async def main():
     async with AsyncRTBFabricClient() as rtb_fabric:
         try:
-            await rtb_fabric.list_requester_gateways()
-        except InternalServerException as e:
+            await rtb_fabric.get_available_module()
+        except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
 ```
@@ -71,11 +71,11 @@ from capo_rtbfabric import AsyncRTBFabricClient
 async def main():
     async with AsyncRTBFabricClient() as rtb_fabric:
         # Default: 3 attempts for every operation
-        response = await rtb_fabric.list_requester_gateways()
+        response = await rtb_fabric.get_available_module()
 
         # Override per operation
-        response = await rtb_fabric.list_requester_gateways(config_overrides={"retry_max_attempts": 5})
+        response = await rtb_fabric.get_available_module(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await rtb_fabric.list_requester_gateways(config_overrides={"retry_max_attempts": 1})
+        response = await rtb_fabric.get_available_module(config_overrides={"retry_max_attempts": 1})
 ```

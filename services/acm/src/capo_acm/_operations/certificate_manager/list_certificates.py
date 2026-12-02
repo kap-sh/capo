@@ -19,6 +19,7 @@ import capo_acm.types.certificate_summary_list
 import capo_acm.types.filters
 import capo_acm.types.list_certificates_request
 import capo_acm.types.list_certificates_response
+import capo_acm.types.root_hierarchy_types
 import capo_acm.types.sort_by
 import capo_acm.types.sort_order
 from capo_acm._protocol.errors import parse_error_metadata_json

@@ -27,6 +27,7 @@
 - [NameConflictException](NameConflictException.md)
 - [NoSuchEntityException](NoSuchEntityException.md)
 - [OpenIdIdpCommunicationErrorException](OpenIdIdpCommunicationErrorException.md)
+- [OrganizationLevelResourcesExistException](OrganizationLevelResourcesExistException.md)
 - [OrganizationNotFoundException](OrganizationNotFoundException.md)
 - [OrganizationNotInAllFeaturesModeException](OrganizationNotInAllFeaturesModeException.md)
 - [PasswordPolicyViolationException](PasswordPolicyViolationException.md)

@@ -10,9 +10,9 @@ if TYPE_CHECKING:
 
 class IcebergSortOrder(TypedDict, closed=True):
     order_id: "int"
-    """<p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>"""
+    """<p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>"""
     fields: "capo_s3tables.types.iceberg_sort_field_list.IcebergSortFieldList"
-    """<p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>"""
+    """<p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>"""
 
 
 # --- restJson1 ser/de ---

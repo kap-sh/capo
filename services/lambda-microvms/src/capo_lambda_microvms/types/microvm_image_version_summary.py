@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_lambda_microvms.types.cpu_configuration_list
     import capo_lambda_microvms.types.environment_variable_map
     import capo_lambda_microvms.types.hooks
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.logging
     import capo_lambda_microvms.types.microvm_image_version_state
     import capo_lambda_microvms.types.microvm_image_version_status
@@ -55,6 +56,10 @@ class MicrovmImageVersionSummary(TypedDict, closed=True):
         "capo_lambda_microvms.types.environment_variable_map.EnvironmentVariableMap"
     ]
     """<p>Environment variables set in the MicroVM runtime environment.</p>"""
+    kms_key_identifier: NotRequired[
+        "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+    ]
+    """<p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>"""
     image_arn: "capo_lambda_microvms.types.non_blank_string.NonBlankString"
     """<p>The ARN of the MicroVM image.</p>"""
     image_version: "capo_lambda_microvms.types.non_blank_string.NonBlankString"
@@ -135,6 +140,8 @@ def serialize_json(value: MicrovmImageVersionSummary) -> dict:
                 value["environment_variables"]
             )
         )
+    if "kms_key_identifier" in value:
+        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     out["imageArn"] = value["image_arn"]
     out["imageVersion"] = value["image_version"]
     import capo_lambda_microvms.types.microvm_image_version_state
@@ -243,6 +250,8 @@ def deserialize_json(data: dict) -> MicrovmImageVersionSummary:
                 data["environmentVariables"]
             )
         )
+    if data.get("kmsKeyIdentifier") is not None:
+        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("imageArn") is not None:
         out["image_arn"] = data["imageArn"]
     else:

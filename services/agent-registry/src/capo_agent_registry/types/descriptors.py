@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_agent_registry.types.custom_descriptor
     import capo_agent_registry.types.http_descriptor
     import capo_agent_registry.types.mcp_server_descriptor
+    import capo_agent_registry.types.signature_agent_card_descriptor
 
 
 class Descriptors(TypedDict, closed=True):
@@ -32,6 +33,10 @@ class Descriptors(TypedDict, closed=True):
     """<p> The HTTP descriptor, populated when the record exposes an HTTP endpoint.</p>"""
     agui: NotRequired["capo_agent_registry.types.ag_ui_descriptor.AgUiDescriptor"]
     """<p> The AG-UI descriptor, populated when the record exposes an AG-UI protocol endpoint.</p>"""
+    signature_agent_card: NotRequired[
+        "capo_agent_registry.types.signature_agent_card_descriptor.SignatureAgentCardDescriptor"
+    ]
+    """<p> The signature agent card descriptor, populated when the record represents a web bot. It identifies the JSON Web Key Set (JWKS) used to verify the bot's HTTP message signatures.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -78,6 +83,14 @@ def serialize_json(value: Descriptors) -> dict:
 
         out["agui"] = capo_agent_registry.types.ag_ui_descriptor.serialize_json(
             value["agui"]
+        )
+    if "signature_agent_card" in value:
+        import capo_agent_registry.types.signature_agent_card_descriptor
+
+        out["signatureAgentCard"] = (
+            capo_agent_registry.types.signature_agent_card_descriptor.serialize_json(
+                value["signature_agent_card"]
+            )
         )
     return out
 
@@ -126,6 +139,14 @@ def deserialize_json(data: dict) -> Descriptors:
         out["agui"] = capo_agent_registry.types.ag_ui_descriptor.deserialize_json(
             data["agui"]
         )
+    if data.get("signatureAgentCard") is not None:
+        import capo_agent_registry.types.signature_agent_card_descriptor
+
+        out["signature_agent_card"] = (
+            capo_agent_registry.types.signature_agent_card_descriptor.deserialize_json(
+                data["signatureAgentCard"]
+            )
+        )
     return out
 
 
@@ -160,5 +181,13 @@ def redact_sensitive(value: Descriptors) -> dict[str, Any]:
 
         out["custom"] = capo_agent_registry.types.custom_descriptor.redact_sensitive(
             value["custom"]
+        )
+    if "signature_agent_card" in value:
+        import capo_agent_registry.types.signature_agent_card_descriptor
+
+        out["signature_agent_card"] = (
+            capo_agent_registry.types.signature_agent_card_descriptor.redact_sensitive(
+                value["signature_agent_card"]
+            )
         )
     return out

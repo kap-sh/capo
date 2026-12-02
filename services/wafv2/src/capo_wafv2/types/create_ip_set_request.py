@@ -17,7 +17,7 @@ class CreateIPSetRequest(TypedDict, closed=True):
     name: "capo_wafv2.types.entity_name.EntityName"
     """<p>The name of the IP set. You cannot change the name of an <code>IPSet</code> after you create it.</p>"""
     scope: "capo_wafv2.types.scope.Scope"
-    """<p>Specifies whether this is for a global resource type, such as a Amazon CloudFront distribution. For an Amplify application, use <code>CLOUDFRONT</code>.</p> <p>To work with CloudFront, you must also specify the Region US East (N. Virginia) as follows: </p> <ul> <li> <p>CLI - Specify the Region when you use the CloudFront scope: <code>--scope=CLOUDFRONT --region=us-east-1</code>. </p> </li> <li> <p>API and SDKs - For all calls, use the Region endpoint us-east-1. </p> </li> </ul>"""
+    """<p>Specifies whether this is for a global resource type, such as a Amazon CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3 application, use <code>CLOUDFRONT</code>.</p> <p>To work with CloudFront, you must also specify the Region US East (N. Virginia) as follows: </p> <ul> <li> <p>CLI - Specify the Region when you use the CloudFront scope: <code>--scope=CLOUDFRONT --region=us-east-1</code>. </p> </li> <li> <p>API and SDKs - For all calls, use the Region endpoint us-east-1. </p> </li> </ul>"""
     description: NotRequired["capo_wafv2.types.entity_description.EntityDescription"]
     """<p>A description of the IP set that helps with identification. </p>"""
     ip_address_version: "capo_wafv2.types.ip_address_version.IPAddressVersion"

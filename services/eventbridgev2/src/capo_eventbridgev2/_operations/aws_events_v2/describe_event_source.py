@@ -18,6 +18,7 @@ import capo_eventbridgev2.errors.throttling_exception
 import capo_eventbridgev2.types.describe_event_source_request
 import capo_eventbridgev2.types.describe_event_source_response
 import capo_eventbridgev2.types.event_source_configuration
+import capo_eventbridgev2.types.event_source_details
 import capo_eventbridgev2.types.event_source_state
 import capo_eventbridgev2.types.timestamp
 from capo_eventbridgev2._protocol import cbor

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_elasticsearch_service.types.advanced_security_options_status
     import capo_elasticsearch_service.types.auto_tune_options_status
     import capo_elasticsearch_service.types.automated_snapshot_pause_options_status
+    import capo_elasticsearch_service.types.catalog_options_status
     import capo_elasticsearch_service.types.change_progress_details
     import capo_elasticsearch_service.types.cognito_options_status
     import capo_elasticsearch_service.types.deployment_strategy_options_status
@@ -72,6 +73,10 @@ class ElasticsearchDomainConfig(TypedDict, closed=True):
         "capo_elasticsearch_service.types.log_publishing_options_status.LogPublishingOptionsStatus"
     ]
     """<p>Log publishing options for the given domain.</p>"""
+    catalog_options: NotRequired[
+        "capo_elasticsearch_service.types.catalog_options_status.CatalogOptionsStatus"
+    ]
+    """<p>The catalog options configured for the given domain and their current status.</p>"""
     domain_endpoint_options: NotRequired[
         "capo_elasticsearch_service.types.domain_endpoint_options_status.DomainEndpointOptionsStatus"
     ]
@@ -199,6 +204,14 @@ def serialize_json(value: ElasticsearchDomainConfig) -> dict:
         out["LogPublishingOptions"] = (
             capo_elasticsearch_service.types.log_publishing_options_status.serialize_json(
                 value["log_publishing_options"]
+            )
+        )
+    if "catalog_options" in value:
+        import capo_elasticsearch_service.types.catalog_options_status
+
+        out["CatalogOptions"] = (
+            capo_elasticsearch_service.types.catalog_options_status.serialize_json(
+                value["catalog_options"]
             )
         )
     if "domain_endpoint_options" in value:
@@ -364,6 +377,14 @@ def deserialize_json(data: dict) -> ElasticsearchDomainConfig:
         out["log_publishing_options"] = (
             capo_elasticsearch_service.types.log_publishing_options_status.deserialize_json(
                 data["LogPublishingOptions"]
+            )
+        )
+    if data.get("CatalogOptions") is not None:
+        import capo_elasticsearch_service.types.catalog_options_status
+
+        out["catalog_options"] = (
+            capo_elasticsearch_service.types.catalog_options_status.deserialize_json(
+                data["CatalogOptions"]
             )
         )
     if data.get("DomainEndpointOptions") is not None:

@@ -9,6 +9,7 @@ EBSMetricName: TypeAlias = Literal[
     "VolumeWriteBytesPerSecond",
     "VolumeIOPSExceeded",
     "VolumeThroughputExceeded",
+    "VolumeConsumedBytes",
 ]
 
 

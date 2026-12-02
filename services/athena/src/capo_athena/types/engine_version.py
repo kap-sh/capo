@@ -15,8 +15,8 @@ class EngineVersion(TypedDict, closed=True):
     """<p>Read only. The engine version on which the query runs. If the user requests a valid engine version other than Auto, the effective engine version is the same as the engine version that the user requested. If the user requests Auto, the effective engine version is chosen by Athena. When a request to update the engine version is made by a <code>CreateWorkGroup</code> or <code>UpdateWorkGroup</code> operation, the <code>EffectiveEngineVersion</code> field is ignored.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineVersion) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: EngineVersion) -> dict:
     out: dict = {}
     if "selected_engine_version" in value:
         out["SelectedEngineVersion"] = value["selected_engine_version"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EngineVersion) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EngineVersion:
+def deserialize_json(data: dict) -> EngineVersion:
     out: EngineVersion = {}  # type: ignore[typeddict-item]
     if data.get("SelectedEngineVersion") is not None:
         out["selected_engine_version"] = data["SelectedEngineVersion"]

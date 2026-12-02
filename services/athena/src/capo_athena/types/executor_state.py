@@ -12,10 +12,10 @@ ExecutorState: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutorState) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: ExecutorState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ExecutorState:
+def deserialize_json(data: str) -> ExecutorState:
     return cast(ExecutorState, data)

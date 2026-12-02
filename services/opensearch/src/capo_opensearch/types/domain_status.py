@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_opensearch.types.auto_tune_options_output
     import capo_opensearch.types.automated_snapshot_pause_options
     import capo_opensearch.types.boolean
+    import capo_opensearch.types.catalog_options
     import capo_opensearch.types.change_progress_details
     import capo_opensearch.types.cluster_config
     import capo_opensearch.types.cognito_options
@@ -102,6 +103,8 @@ class DomainStatus(TypedDict, closed=True):
         "capo_opensearch.types.log_publishing_options.LogPublishingOptions"
     ]
     """<p>Log publishing options for the domain.</p>"""
+    catalog_options: NotRequired["capo_opensearch.types.catalog_options.CatalogOptions"]
+    """<p>The catalog options for the domain.</p>"""
     service_software_options: NotRequired[
         "capo_opensearch.types.service_software_options.ServiceSoftwareOptions"
     ]
@@ -254,6 +257,12 @@ def serialize_json(value: DomainStatus) -> dict:
             capo_opensearch.types.log_publishing_options.serialize_json(
                 value["log_publishing_options"]
             )
+        )
+    if "catalog_options" in value:
+        import capo_opensearch.types.catalog_options
+
+        out["CatalogOptions"] = capo_opensearch.types.catalog_options.serialize_json(
+            value["catalog_options"]
         )
     if "service_software_options" in value:
         import capo_opensearch.types.service_software_options
@@ -481,6 +490,12 @@ def deserialize_json(data: dict) -> DomainStatus:
             capo_opensearch.types.log_publishing_options.deserialize_json(
                 data["LogPublishingOptions"]
             )
+        )
+    if data.get("CatalogOptions") is not None:
+        import capo_opensearch.types.catalog_options
+
+        out["catalog_options"] = capo_opensearch.types.catalog_options.deserialize_json(
+            data["CatalogOptions"]
         )
     if data.get("ServiceSoftwareOptions") is not None:
         import capo_opensearch.types.service_software_options

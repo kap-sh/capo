@@ -11,17 +11,17 @@ if TYPE_CHECKING:
 
 class SnsParameters(TypedDict, closed=True):
     message_group_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Message group ID for FIFO topics. Accepts JSONata expression."""
+    """<p>Message group ID for FIFO topics. Accepts JSONata expression.</p>"""
     message_deduplication_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Message deduplication ID for FIFO topics. Accepts JSONata expression."""
+    """<p>Message deduplication ID for FIFO topics. Accepts JSONata expression.</p>"""
     subject: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Subject line for email protocol subscriptions. Accepts JSONata expression."""
+    """<p>Subject line for email protocol subscriptions. Accepts JSONata expression.</p>"""
     message_structure: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Per-protocol message formatting mode, forwarded to SNS Publish unchanged. Accepts JSONata expression."""
+    """<p>Per-protocol message formatting mode, forwarded to SNS Publish unchanged. Accepts JSONata expression.</p>"""
     message_attributes: NotRequired[
         "capo_eventbridgev2.types.sns_message_attribute_map.SnsMessageAttributeMap"
     ]
-    """Custom message attributes for SNS filtering."""
+    """<p>Custom message attributes for SNS filtering.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

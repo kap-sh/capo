@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class AutoDetectionConfiguration(TypedDict, closed=True):
     scope: "capo_agent_registry_control.types.auto_detection_scope.AutoDetectionScope"
-    """<p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>"""
+    """<p>The registry detects resources from this source. Valid values are:</p> <ul> <li> <p> <code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p> </li> <li> <p> <code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p> </li> </ul>"""
     enabled: "bool"
     """<p>Specifies whether auto-detection is requested for the registry. Setting this to <code>true</code> is necessary but not sufficient for auto-detection to become active; the preconditions of the configured scope must also be met.</p>"""
 

@@ -5,10 +5,10 @@ from typing import Literal, TypeAlias, cast
 AuthenticationType: TypeAlias = Literal["DIRECTORY_IDENTITY",]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationType) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: AuthenticationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AuthenticationType:
+def deserialize_json(data: str) -> AuthenticationType:
     return cast(AuthenticationType, data)

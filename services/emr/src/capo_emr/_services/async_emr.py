@@ -108,6 +108,8 @@ if TYPE_CHECKING:
     import capo_emr.types.get_session_output
     import capo_emr.types.get_studio_session_mapping_input
     import capo_emr.types.get_studio_session_mapping_output
+    import capo_emr.types.get_system_tables_configuration_input
+    import capo_emr.types.get_system_tables_configuration_output
     import capo_emr.types.iam_role_arn
     import capo_emr.types.idc_user_assignment
     import capo_emr.types.identity_type
@@ -180,6 +182,8 @@ if TYPE_CHECKING:
     import capo_emr.types.put_block_public_access_configuration_output
     import capo_emr.types.put_managed_scaling_policy_input
     import capo_emr.types.put_managed_scaling_policy_output
+    import capo_emr.types.put_system_tables_configuration_input
+    import capo_emr.types.put_system_tables_configuration_output
     import capo_emr.types.release_label_filter
     import capo_emr.types.remove_auto_scaling_policy_input
     import capo_emr.types.remove_auto_scaling_policy_output
@@ -220,6 +224,8 @@ if TYPE_CHECKING:
     import capo_emr.types.studio_summary
     import capo_emr.types.subnet_id_list
     import capo_emr.types.supported_products_list
+    import capo_emr.types.system_tables_configuration_list
+    import capo_emr.types.system_tables_platform
     import capo_emr.types.tag_list
     import capo_emr.types.terminate_job_flows_input
     import capo_emr.types.terminate_session_input
@@ -2020,6 +2026,57 @@ class AsyncEMRClient:
         await response.response.aclose()
         return response.output
 
+    async def get_system_tables_configuration(
+        self,
+        *,
+        config_overrides: Optional[AsyncEMRClientConfig] = None,
+        platform: Optional[
+            "capo_emr.types.system_tables_platform.SystemTablesPlatform"
+        ] = None,
+    ) -> "capo_emr.types.get_system_tables_configuration_output.GetSystemTablesConfigurationOutput":
+        """<p>Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.</p>
+
+        Args:
+            platform: <p>The platform to return. If you omit it, the response includes every platform.</p>
+
+        Raises:
+            capo_emr.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this operation.</p>
+            capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
+            capo_emr.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Retry the request after a delay.</p>
+            capo_emr.errors.validation_exception.ValidationException: <p>The request failed because an input parameter is not valid.</p>
+            capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_emr.types.get_system_tables_configuration_input.GetSystemTablesConfigurationInput]",
+        ) -> AsyncOperationResponse[
+            "capo_emr.types.get_system_tables_configuration_output.GetSystemTablesConfigurationOutput"
+        ]:
+            import capo_emr._operations.elastic_map_reduce.get_system_tables_configuration
+
+            (
+                output,
+                http_response,
+            ) = await capo_emr._operations.elastic_map_reduce.get_system_tables_configuration.async_get_system_tables_configuration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetSystemTablesConfiguration")
+        )
+        input_: capo_emr.types.get_system_tables_configuration_input.GetSystemTablesConfigurationInput = {}
+        if platform is not None:
+            input_["platform"] = platform
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def list_bootstrap_actions(
         self,
         *,
@@ -3453,6 +3510,58 @@ class AsyncEMRClient:
             input_["cluster_id"] = cluster_id
         if managed_scaling_policy is not None:
             input_["managed_scaling_policy"] = managed_scaling_policy
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_system_tables_configuration(
+        self,
+        *,
+        config_overrides: Optional[AsyncEMRClientConfig] = None,
+        platforms: Optional[
+            "capo_emr.types.system_tables_configuration_list.SystemTablesConfigurationList"
+        ] = None,
+    ) -> "capo_emr.types.put_system_tables_configuration_output.PutSystemTablesConfigurationOutput":
+        """<p>Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call <code>GetSystemTablesConfiguration</code> to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports <code>PROVISIONING</code> until it is ready. Use <code>GetSystemTablesConfiguration</code> to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a <code>ConflictException</code>. Wait a few minutes and retry.</p>
+
+        Args:
+            platforms: <p>The system tables configuration to apply to each platform. Specify each platform at most once.</p>
+
+        Raises:
+            capo_emr.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this operation.</p>
+            capo_emr.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_emr.errors.internal_server_exception.InternalServerException: <p>This exception occurs when there is an internal failure in the Amazon EMR service.</p>
+            capo_emr.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Retry the request after a delay.</p>
+            capo_emr.errors.validation_exception.ValidationException: <p>The request failed because an input parameter is not valid.</p>
+            capo_emr.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_emr.types.put_system_tables_configuration_input.PutSystemTablesConfigurationInput]",
+        ) -> AsyncOperationResponse[
+            "capo_emr.types.put_system_tables_configuration_output.PutSystemTablesConfigurationOutput"
+        ]:
+            import capo_emr._operations.elastic_map_reduce.put_system_tables_configuration
+
+            (
+                output,
+                http_response,
+            ) = await capo_emr._operations.elastic_map_reduce.put_system_tables_configuration.async_put_system_tables_configuration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutSystemTablesConfiguration")
+        )
+        input_: capo_emr.types.put_system_tables_configuration_input.PutSystemTablesConfigurationInput = {}
+        if platforms is not None:
+            input_["platforms"] = platforms
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

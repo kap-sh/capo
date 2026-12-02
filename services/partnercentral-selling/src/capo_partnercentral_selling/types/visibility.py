@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>Controls how much of the AWS involvement in an opportunity the partner can see. Valid values are <code>Full</code> and <code>Limited</code>.</p>"""
 Visibility: TypeAlias = Literal[
     "Full",
     "Limited",

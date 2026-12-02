@@ -27,8 +27,8 @@ class NotebookMetadata(TypedDict, closed=True):
     """<p>The time when the notebook was last modified.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookMetadata) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: NotebookMetadata) -> dict:
     out: dict = {}
     if "notebook_id" in value:
         out["NotebookId"] = value["notebook_id"]
@@ -39,25 +39,23 @@ def serialize_aws_json_1_1(value: NotebookMetadata) -> dict:
     if "creation_time" in value:
         import capo_athena.types.date
 
-        out["CreationTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["CreationTime"] = capo_athena.types.date.serialize_json(
             value["creation_time"]
         )
     if "type" in value:
         import capo_athena.types.notebook_type
 
-        out["Type"] = capo_athena.types.notebook_type.serialize_aws_json_1_1(
-            value["type"]
-        )
+        out["Type"] = capo_athena.types.notebook_type.serialize_json(value["type"])
     if "last_modified_time" in value:
         import capo_athena.types.date
 
-        out["LastModifiedTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["LastModifiedTime"] = capo_athena.types.date.serialize_json(
             value["last_modified_time"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotebookMetadata:
+def deserialize_json(data: dict) -> NotebookMetadata:
     out: NotebookMetadata = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:
         out["notebook_id"] = data["NotebookId"]
@@ -68,19 +66,17 @@ def deserialize_aws_json_1_1(data: dict) -> NotebookMetadata:
     if data.get("CreationTime") is not None:
         import capo_athena.types.date
 
-        out["creation_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_athena.types.date.deserialize_json(
             data["CreationTime"]
         )
     if data.get("Type") is not None:
         import capo_athena.types.notebook_type
 
-        out["type"] = capo_athena.types.notebook_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
+        out["type"] = capo_athena.types.notebook_type.deserialize_json(data["Type"])
     if data.get("LastModifiedTime") is not None:
         import capo_athena.types.date
 
-        out["last_modified_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["last_modified_time"] = capo_athena.types.date.deserialize_json(
             data["LastModifiedTime"]
         )
     return out

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""An OAuth authorization code used during the integration authentication flow."""
+"""<p>An OAuth authorization code returned by the provider after the user authorizes.</p>"""
 AuthorizationCode: TypeAlias = str

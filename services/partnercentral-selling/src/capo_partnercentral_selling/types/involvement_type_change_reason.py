@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The reason that the AWS involvement type of an opportunity changed.</p>"""
 InvolvementTypeChangeReason: TypeAlias = Literal[
     "Expansion Opportunity",
     "Change in Deal Information",

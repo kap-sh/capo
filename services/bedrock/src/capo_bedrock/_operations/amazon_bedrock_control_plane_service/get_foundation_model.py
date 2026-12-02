@@ -125,6 +125,8 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/foundation-models/{modelIdentifier}"
     url = url.replace("{modelIdentifier}", quote(input_["model_identifier"], safe=""))
     params: list[tuple[str, str]] = []
+    if "project_identifier" in input_:
+        params.append(("projectIdentifier", input_["project_identifier"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""
     signer = (

@@ -31,9 +31,9 @@ class AmazonMachineImageFulfillmentOption(TypedDict, closed=True):
     recommendation: NotRequired[
         "capo_marketplace_discovery.types.amazon_machine_image_recommendation.AmazonMachineImageRecommendation"
     ]
-    """<p>Recommended instance types for running this AMI.</p>"""
+    """<p>The recommended instance types for running this AMI.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to deploy and use this fulfillment option.</p>"""
     available_from_time: NotRequired["datetime.datetime"]
@@ -47,7 +47,7 @@ class AmazonMachineImageFulfillmentOption(TypedDict, closed=True):
     ebs_volume: NotRequired[
         "capo_marketplace_discovery.types.amazon_machine_image_ebs_volume.AmazonMachineImageEbsVolume"
     ]
-    """<p>The supported Amazon EBS volume configuration for the AMI.</p>"""
+    """<p>The supported Amazon Elastic Block Store (Amazon EBS) volume configuration for the AMI.</p>"""
     short_description: NotRequired["str"]
     """<p>A short description of the fulfillment option.</p>"""
 

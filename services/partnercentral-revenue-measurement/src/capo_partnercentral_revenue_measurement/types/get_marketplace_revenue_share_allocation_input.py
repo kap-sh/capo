@@ -6,16 +6,18 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.catalog_name
-    import capo_partnercentral_revenue_measurement.types.marketplace_product_id
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier
     import capo_partnercentral_revenue_measurement.types.revision_token
 
 
 class GetMarketplaceRevenueShareAllocationInput(TypedDict, closed=True):
     catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName"
     """<p>The catalog that the allocation belongs to.</p>"""
-    product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId"
-    """<p>The AWS Marketplace product identifier of the parent revenue share.</p>"""
+    marketplace_revenue_share_identifier: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+    ]
+    """<p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>"""
     marketplace_revenue_share_allocation_id: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_id.MarketplaceRevenueShareAllocationId"
     """<p>The unique identifier of the allocation to retrieve.</p>"""
     marketplace_revenue_share_revision: NotRequired[
@@ -34,7 +36,10 @@ def serialize_cbor(value: GetMarketplaceRevenueShareAllocationInput) -> dict:
             value["catalog"]
         )
     )
-    out["ProductId"] = value["product_id"]
+    if "marketplace_revenue_share_identifier" in value:
+        out["MarketplaceRevenueShareIdentifier"] = value[
+            "marketplace_revenue_share_identifier"
+        ]
     out["MarketplaceRevenueShareAllocationId"] = value[
         "marketplace_revenue_share_allocation_id"
     ]
@@ -61,10 +66,10 @@ def deserialize_cbor(data: dict) -> GetMarketplaceRevenueShareAllocationInput:
         out["catalog"] = typing.cast(
             "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
         )
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
+    if data.get("MarketplaceRevenueShareIdentifier") is not None:
+        out["marketplace_revenue_share_identifier"] = data[
+            "MarketplaceRevenueShareIdentifier"
+        ]
     if data.get("MarketplaceRevenueShareAllocationId") is not None:
         out["marketplace_revenue_share_allocation_id"] = data[
             "MarketplaceRevenueShareAllocationId"

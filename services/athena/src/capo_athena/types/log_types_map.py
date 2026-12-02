@@ -12,24 +12,22 @@ LogTypesMap: TypeAlias = dict[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: LogTypesMap) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(input_to_serialize: LogTypesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_athena.types.log_type_values_list
 
-        out[key] = capo_athena.types.log_type_values_list.serialize_aws_json_1_1(value)
+        out[key] = capo_athena.types.log_type_values_list.serialize_json(value)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogTypesMap:
+def deserialize_json(data: dict) -> LogTypesMap:
     out: LogTypesMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_athena.types.log_type_values_list
 
-        out[key] = capo_athena.types.log_type_values_list.deserialize_aws_json_1_1(
-            value
-        )
+        out[key] = capo_athena.types.log_type_values_list.deserialize_json(value)
     return out

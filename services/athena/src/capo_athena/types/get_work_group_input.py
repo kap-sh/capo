@@ -13,17 +13,12 @@ class GetWorkGroupInput(TypedDict, closed=True):
     """<p>The name of the workgroup.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWorkGroupInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetWorkGroupInput) -> dict:
     out: dict = {}
-    out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetWorkGroupInput:
+def deserialize_json(data: dict) -> GetWorkGroupInput:
     out: GetWorkGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     return out

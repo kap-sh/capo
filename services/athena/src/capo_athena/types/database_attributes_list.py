@@ -10,22 +10,22 @@ DatabaseAttributesList: TypeAlias = list[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseAttributesList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: DatabaseAttributesList) -> list:
     import capo_athena.types.database_attributes
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.database_attributes.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.database_attributes.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DatabaseAttributesList:
+def deserialize_json(data: list) -> DatabaseAttributesList:
     import capo_athena.types.database_attributes
 
     out: DatabaseAttributesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.database_attributes.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.database_attributes.deserialize_json(item))
     return out

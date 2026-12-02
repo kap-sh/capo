@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_odb.types.admin_password_source
     import capo_odb.types.admin_password_source_configuration_input
     import capo_odb.types.autonomous_database_peer_summary
+    import capo_odb.types.autonomous_database_refreshable_clone_summary
     import capo_odb.types.autonomous_database_summary
     import capo_odb.types.autonomous_maintenance_schedule_type
     import capo_odb.types.create_autonomous_database_input
@@ -44,6 +45,8 @@ if TYPE_CHECKING:
     import capo_odb.types.list_autonomous_database_clones_output
     import capo_odb.types.list_autonomous_database_peers_input
     import capo_odb.types.list_autonomous_database_peers_output
+    import capo_odb.types.list_autonomous_database_refreshable_clones_input
+    import capo_odb.types.list_autonomous_database_refreshable_clones_output
     import capo_odb.types.list_autonomous_databases_input
     import capo_odb.types.list_autonomous_databases_output
     import capo_odb.types.long_term_backup_schedule
@@ -68,6 +71,8 @@ if TYPE_CHECKING:
     import capo_odb.types.standby_allowlisted_ips_source
     import capo_odb.types.start_autonomous_database_input
     import capo_odb.types.start_autonomous_database_output
+    import capo_odb.types.start_autonomous_database_refresh_input
+    import capo_odb.types.start_autonomous_database_refresh_output
     import capo_odb.types.stop_autonomous_database_input
     import capo_odb.types.stop_autonomous_database_output
     import capo_odb.types.string_list
@@ -1148,6 +1153,64 @@ class AutonomousDatabaseResource:
         response.response.close()
         return response.output
 
+    def list_autonomous_database_refreshable_clones(
+        self,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
+        *,
+        config_overrides: Optional[odbClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_odb.types.list_autonomous_database_refreshable_clones_output.ListAutonomousDatabaseRefreshableClonesOutput":
+        """<p>Lists the refreshable clones of the specified Autonomous Database.</p>
+
+        Args:
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id: <p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>
+
+        Raises:
+            capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
+            capo_odb.errors.internal_server_exception.InternalServerException: <p>Occurs when there is an internal failure in the Oracle Database@Amazon Web Services service. Wait and try again.</p>
+            capo_odb.errors.resource_not_found_exception.ResourceNotFoundException: <p>The operation tried to access a resource that doesn't exist. Make sure you provided the correct resource and try again.</p>
+            capo_odb.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_odb.errors.validation_exception.ValidationException: <p>The request has failed validation because it is missing required fields or has invalid inputs.</p>
+            capo_odb.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_odb.types.list_autonomous_database_refreshable_clones_input.ListAutonomousDatabaseRefreshableClonesInput]",
+        ) -> OperationResponse[
+            "capo_odb.types.list_autonomous_database_refreshable_clones_output.ListAutonomousDatabaseRefreshableClonesOutput"
+        ]:
+            import capo_odb._operations.odb.list_autonomous_database_refreshable_clones
+
+            output, http_response = (
+                capo_odb._operations.odb.list_autonomous_database_refreshable_clones.list_autonomous_database_refreshable_clones(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides,
+            OperationLogging("ListAutonomousDatabaseRefreshableClones"),
+        )
+        input_: capo_odb.types.list_autonomous_database_refreshable_clones_input.ListAutonomousDatabaseRefreshableClonesInput = {
+            "autonomous_database_id": autonomous_database_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def reboot_autonomous_database(
         self,
         autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
@@ -1348,6 +1411,60 @@ class AutonomousDatabaseResource:
         input_: capo_odb.types.start_autonomous_database_input.StartAutonomousDatabaseInput = {
             "autonomous_database_id": autonomous_database_id
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_autonomous_database_refresh(
+        self,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
+        *,
+        config_overrides: Optional[odbClientConfig] = None,
+        time_of_refresh_cutoff: Optional[datetime.datetime] = None,
+    ) -> "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput":
+        """<p>Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the <code>refreshableStatus</code> of the Autonomous Database.</p>
+
+        Args:
+            autonomous_database_id: <p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>
+            time_of_refresh_cutoff: <p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>
+
+        Raises:
+            capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
+            capo_odb.errors.conflict_exception.ConflictException: <p>Occurs when a conflict with the current status of your resource. Fix any inconsistencies with your resource and try again.</p>
+            capo_odb.errors.internal_server_exception.InternalServerException: <p>Occurs when there is an internal failure in the Oracle Database@Amazon Web Services service. Wait and try again.</p>
+            capo_odb.errors.resource_not_found_exception.ResourceNotFoundException: <p>The operation tried to access a resource that doesn't exist. Make sure you provided the correct resource and try again.</p>
+            capo_odb.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_odb.errors.validation_exception.ValidationException: <p>The request has failed validation because it is missing required fields or has invalid inputs.</p>
+            capo_odb.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput]",
+        ) -> OperationResponse[
+            "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput"
+        ]:
+            import capo_odb._operations.odb.start_autonomous_database_refresh
+
+            output, http_response = (
+                capo_odb._operations.odb.start_autonomous_database_refresh.start_autonomous_database_refresh(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("StartAutonomousDatabaseRefresh")
+        )
+        input_: capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput = {
+            "autonomous_database_id": autonomous_database_id
+        }
+        if time_of_refresh_cutoff is not None:
+            input_["time_of_refresh_cutoff"] = time_of_refresh_cutoff
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2537,6 +2654,65 @@ class AsyncAutonomousDatabaseResource:
         await response.response.aclose()
         return response.output
 
+    async def list_autonomous_database_refreshable_clones(
+        self,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
+        *,
+        config_overrides: Optional[AsyncodbClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_odb.types.list_autonomous_database_refreshable_clones_output.ListAutonomousDatabaseRefreshableClonesOutput":
+        """<p>Lists the refreshable clones of the specified Autonomous Database.</p>
+
+        Args:
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            autonomous_database_id: <p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>
+
+        Raises:
+            capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
+            capo_odb.errors.internal_server_exception.InternalServerException: <p>Occurs when there is an internal failure in the Oracle Database@Amazon Web Services service. Wait and try again.</p>
+            capo_odb.errors.resource_not_found_exception.ResourceNotFoundException: <p>The operation tried to access a resource that doesn't exist. Make sure you provided the correct resource and try again.</p>
+            capo_odb.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_odb.errors.validation_exception.ValidationException: <p>The request has failed validation because it is missing required fields or has invalid inputs.</p>
+            capo_odb.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_odb.types.list_autonomous_database_refreshable_clones_input.ListAutonomousDatabaseRefreshableClonesInput]",
+        ) -> AsyncOperationResponse[
+            "capo_odb.types.list_autonomous_database_refreshable_clones_output.ListAutonomousDatabaseRefreshableClonesOutput"
+        ]:
+            import capo_odb._operations.odb.list_autonomous_database_refreshable_clones
+
+            (
+                output,
+                http_response,
+            ) = await capo_odb._operations.odb.list_autonomous_database_refreshable_clones.async_list_autonomous_database_refreshable_clones(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides,
+            OperationLogging("ListAutonomousDatabaseRefreshableClones"),
+        )
+        input_: capo_odb.types.list_autonomous_database_refreshable_clones_input.ListAutonomousDatabaseRefreshableClonesInput = {
+            "autonomous_database_id": autonomous_database_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def reboot_autonomous_database(
         self,
         autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
@@ -2741,6 +2917,61 @@ class AsyncAutonomousDatabaseResource:
         input_: capo_odb.types.start_autonomous_database_input.StartAutonomousDatabaseInput = {
             "autonomous_database_id": autonomous_database_id
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def start_autonomous_database_refresh(
+        self,
+        autonomous_database_id: "capo_odb.types.resource_id_or_arn.ResourceIdOrArn",
+        *,
+        config_overrides: Optional[AsyncodbClientConfig] = None,
+        time_of_refresh_cutoff: Optional[datetime.datetime] = None,
+    ) -> "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput":
+        """<p>Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the <code>refreshableStatus</code> of the Autonomous Database.</p>
+
+        Args:
+            autonomous_database_id: <p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>
+            time_of_refresh_cutoff: <p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>
+
+        Raises:
+            capo_odb.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Make sure you have the required permissions and try again.</p>
+            capo_odb.errors.conflict_exception.ConflictException: <p>Occurs when a conflict with the current status of your resource. Fix any inconsistencies with your resource and try again.</p>
+            capo_odb.errors.internal_server_exception.InternalServerException: <p>Occurs when there is an internal failure in the Oracle Database@Amazon Web Services service. Wait and try again.</p>
+            capo_odb.errors.resource_not_found_exception.ResourceNotFoundException: <p>The operation tried to access a resource that doesn't exist. Make sure you provided the correct resource and try again.</p>
+            capo_odb.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_odb.errors.validation_exception.ValidationException: <p>The request has failed validation because it is missing required fields or has invalid inputs.</p>
+            capo_odb.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput]",
+        ) -> AsyncOperationResponse[
+            "capo_odb.types.start_autonomous_database_refresh_output.StartAutonomousDatabaseRefreshOutput"
+        ]:
+            import capo_odb._operations.odb.start_autonomous_database_refresh
+
+            (
+                output,
+                http_response,
+            ) = await capo_odb._operations.odb.start_autonomous_database_refresh.async_start_autonomous_database_refresh(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("StartAutonomousDatabaseRefresh")
+        )
+        input_: capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput = {
+            "autonomous_database_id": autonomous_database_id
+        }
+        if time_of_refresh_cutoff is not None:
+            input_["time_of_refresh_cutoff"] = time_of_refresh_cutoff
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

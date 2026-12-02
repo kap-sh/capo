@@ -18,6 +18,7 @@ import capo_efs.errors.internal_server_error
 import capo_efs.errors.mount_target_not_found
 import capo_efs.errors.security_group_limit_exceeded
 import capo_efs.errors.security_group_not_found
+import capo_efs.errors.throttling_exception
 import capo_efs.types.modify_mount_target_security_groups_request
 import capo_efs.types.security_groups
 from capo_efs._protocol.errors import parse_error_metadata_json
@@ -56,6 +57,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "SecurityGroupNotFound":
             raise capo_efs.errors.security_group_not_found.SecurityGroupNotFound.from_json(
+                data, message, response=response
+            )
+        case "ThrottlingException":
+            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
                 data, message, response=response
             )
         case _:

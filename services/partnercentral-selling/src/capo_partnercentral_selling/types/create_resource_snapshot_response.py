@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class CreateResourceSnapshotResponse(TypedDict, closed=True):
     arn: NotRequired["capo_partnercentral_selling.types.resource_arn.ResourceArn"]
-    """<p> Specifies the Amazon Resource Name (ARN) that uniquely identifies the snapshot created. </p>"""
+    """<p>Specifies the Amazon Resource Name (ARN) that uniquely identifies the snapshot created.</p>"""
     revision: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_revision.ResourceSnapshotRevision"
     ]
-    """<p> Specifies the revision number of the created snapshot. This field provides important information about the snapshot's place in the sequence of snapshots for the given resource. </p>"""
+    """<p>Specifies the revision number of the created snapshot. This field provides important information about the snapshot's place in the sequence of snapshots for the given resource.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

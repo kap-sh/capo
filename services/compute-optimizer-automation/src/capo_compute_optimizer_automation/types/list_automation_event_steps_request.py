@@ -13,7 +13,7 @@ class ListAutomationEventStepsRequest(TypedDict, closed=True):
     event_id: "capo_compute_optimizer_automation.types.event_id.EventId"
     """<p> The ID of the automation event. </p>"""
     max_results: NotRequired["int"]
-    """<p>The maximum number of automation event steps to return in a single response. Valid range is 1-1000.</p>"""
+    """<p>The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.</p>"""
     next_token: NotRequired[
         "capo_compute_optimizer_automation.types.next_token.NextToken"
     ]

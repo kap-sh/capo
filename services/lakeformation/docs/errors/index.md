@@ -7,6 +7,8 @@
 - [DeserializationError](DeserializationError.md)
 - [EntityNotFoundException](EntityNotFoundException.md)
 - [ExpiredException](ExpiredException.md)
+- [FederationSourceException](FederationSourceException.md)
+- [FederationSourceRetryableException](FederationSourceRetryableException.md)
 - [GlueEncryptionException](GlueEncryptionException.md)
 - [InternalServiceException](InternalServiceException.md)
 - [InvalidInputException](InvalidInputException.md)

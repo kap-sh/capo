@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_channel.types.program_list
     import capo_partnercentral_channel.types.program_management_account_display_name_list
     import capo_partnercentral_channel.types.program_management_account_status_list
+    import capo_partnercentral_channel.types.program_management_account_type
 
 
 class ListProgramManagementAccountsRequest(TypedDict, closed=True):
@@ -39,6 +40,10 @@ class ListProgramManagementAccountsRequest(TypedDict, closed=True):
     """<p>Sorting options for the results.</p>"""
     next_token: NotRequired["capo_partnercentral_channel.types.next_token.NextToken"]
     """<p>Token for retrieving the next page of results.</p>"""
+    type: NotRequired[
+        "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+    ]
+    """<p>Filter by program management account type.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -89,6 +94,14 @@ def serialize_aws_json_1_0(value: ListProgramManagementAccountsRequest) -> dict:
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
+    if "type" in value:
+        import capo_partnercentral_channel.types.program_management_account_type
+
+        out["type"] = (
+            capo_partnercentral_channel.types.program_management_account_type.serialize_aws_json_1_0(
+                value["type"]
+            )
+        )
     return out
 
 
@@ -142,4 +155,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListProgramManagementAccountsRequest
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
+    if data.get("type") is not None:
+        import capo_partnercentral_channel.types.program_management_account_type
+
+        out["type"] = (
+            capo_partnercentral_channel.types.program_management_account_type.deserialize_aws_json_1_0(
+                data["type"]
+            )
+        )
     return out

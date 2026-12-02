@@ -18,8 +18,8 @@ class ApplicationDPUSizes(TypedDict, closed=True):
     """<p>A list of the supported DPU sizes that the application runtime supports.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationDPUSizes) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ApplicationDPUSizes) -> dict:
     out: dict = {}
     if "application_runtime_id" in value:
         out["ApplicationRuntimeId"] = value["application_runtime_id"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ApplicationDPUSizes) -> dict:
         import capo_athena.types.supported_dpu_size_list
 
         out["SupportedDPUSizes"] = (
-            capo_athena.types.supported_dpu_size_list.serialize_aws_json_1_1(
+            capo_athena.types.supported_dpu_size_list.serialize_json(
                 value["supported_dpu_sizes"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApplicationDPUSizes:
+def deserialize_json(data: dict) -> ApplicationDPUSizes:
     out: ApplicationDPUSizes = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationRuntimeId") is not None:
         out["application_runtime_id"] = data["ApplicationRuntimeId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationDPUSizes:
         import capo_athena.types.supported_dpu_size_list
 
         out["supported_dpu_sizes"] = (
-            capo_athena.types.supported_dpu_size_list.deserialize_aws_json_1_1(
+            capo_athena.types.supported_dpu_size_list.deserialize_json(
                 data["SupportedDPUSizes"]
             )
         )

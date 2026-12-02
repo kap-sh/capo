@@ -13,6 +13,7 @@ import capo_ec2._auth._sigv4
 import capo_ec2._protocol.eventstream
 import capo_ec2.types.date_time
 import capo_ec2.types.detach_volume_request
+import capo_ec2.types.trim_state
 import capo_ec2.types.volume_attachment
 import capo_ec2.types.volume_attachment_state
 from capo_ec2._protocol.errors import parse_error_metadata

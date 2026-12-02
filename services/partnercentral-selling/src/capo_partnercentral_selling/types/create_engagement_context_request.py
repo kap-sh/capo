@@ -22,6 +22,7 @@ class CreateEngagementContextRequest(TypedDict, closed=True):
     type: "capo_partnercentral_selling.types.engagement_context_type.EngagementContextType"
     """<p>Specifies the type of context being created for the engagement. This field determines the structure and content of the context payload. Valid values include <code>CustomerProject</code> for customer project-related contexts. The type field ensures that the context is properly categorized and processed according to its intended purpose.</p>"""
     payload: "capo_partnercentral_selling.types.engagement_context_payload.EngagementContextPayload"
+    """<p>Contains the contextual information to add to the engagement. The structure of this payload depends on the context type in the <code>Type</code> field.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

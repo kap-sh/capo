@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.authorizer_configuration
     import capo_bedrock_agentcore_control.types.capacity_provider_configuration
     import capo_bedrock_agentcore_control.types.client_token
+    import capo_bedrock_agentcore_control.types.cpu_configurations
     import capo_bedrock_agentcore_control.types.description
     import capo_bedrock_agentcore_control.types.environment_variables_map
     import capo_bedrock_agentcore_control.types.filesystem_configurations
@@ -23,6 +24,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.role_arn
     import capo_bedrock_agentcore_control.types.runtime_hooks_configuration
     import capo_bedrock_agentcore_control.types.runtime_metadata_configuration
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
 
 
 class UpdateAgentRuntimeRequest(TypedDict, closed=True):
@@ -94,6 +96,14 @@ class UpdateAgentRuntimeRequest(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.client_token.ClientToken"
     ]
     """<p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>"""
+    cpu_configurations: NotRequired[
+        "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+    ]
+    """<p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -209,6 +219,16 @@ def serialize_json(value: UpdateAgentRuntimeRequest) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
+    if "cpu_configurations" in value:
+        import capo_bedrock_agentcore_control.types.cpu_configurations
+
+        out["cpuConfigurations"] = (
+            capo_bedrock_agentcore_control.types.cpu_configurations.serialize_json(
+                value["cpu_configurations"]
+            )
+        )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     return out
 
 
@@ -330,6 +350,16 @@ def deserialize_json(data: dict) -> UpdateAgentRuntimeRequest:
         )
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("cpuConfigurations") is not None:
+        import capo_bedrock_agentcore_control.types.cpu_configurations
+
+        out["cpu_configurations"] = (
+            capo_bedrock_agentcore_control.types.cpu_configurations.deserialize_json(
+                data["cpuConfigurations"]
+            )
+        )
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     return out
 
 

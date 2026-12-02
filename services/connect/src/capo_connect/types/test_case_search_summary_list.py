@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.connect#TestCaseSearchSummaryList``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 if TYPE_CHECKING:
     import capo_connect.types.test_case
@@ -27,3 +27,9 @@ def deserialize_json(data: list) -> TestCaseSearchSummaryList:
             continue
         out.append(capo_connect.types.test_case.deserialize_json(item))
     return out
+
+
+def redact_sensitive(value: TestCaseSearchSummaryList) -> list[Any]:
+    import capo_connect.types.test_case
+
+    return [capo_connect.types.test_case.redact_sensitive(item) for item in value]

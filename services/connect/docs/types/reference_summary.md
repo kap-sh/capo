@@ -72,3 +72,27 @@ title: ReferenceSummary
       show_source: true
       merge_init_into_class: false
       heading_level: 2
+
+::: capo_connect.types.reference_summary.ReferenceSummaryVoicemailRecordingMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_connect.types.reference_summary.ReferenceSummaryVoicemailRecordingRedactedMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_connect.types.reference_summary.ReferenceSummaryVoicemailAnalysisMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_connect.types.reference_summary.ReferenceSummaryVoicemailAnalysisRedactedMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2

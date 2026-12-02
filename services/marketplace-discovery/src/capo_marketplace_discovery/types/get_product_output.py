@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.non_empty_string
     import capo_marketplace_discovery.types.product_id
     import capo_marketplace_discovery.types.promotional_media_list
+    import capo_marketplace_discovery.types.purchase_indicator_list
     import capo_marketplace_discovery.types.resource_list
     import capo_marketplace_discovery.types.seller_engagement_list
     import capo_marketplace_discovery.types.seller_information
@@ -25,7 +26,7 @@ if TYPE_CHECKING:
 
 class GetProductOutput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
-    """<p>The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See <code>Locale</code> for details.</p>"""
+    """<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>"""
     product_id: "capo_marketplace_discovery.types.product_id.ProductId"
     """<p>The unique identifier of the product.</p>"""
     catalog: "capo_marketplace_discovery.types.catalog.Catalog"
@@ -39,7 +40,7 @@ class GetProductOutput(TypedDict, closed=True):
     deployed_on_aws: (
         "capo_marketplace_discovery.types.deployed_on_aws_status.DeployedOnAwsStatus"
     )
-    """<p>Indicates whether the product is deployed on AWS infrastructure.</p>"""
+    """<p>Specifies whether the product is deployed on AWS infrastructure.</p>"""
     short_description: (
         "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     )
@@ -49,9 +50,9 @@ class GetProductOutput(TypedDict, closed=True):
     logo_thumbnail_url: "capo_marketplace_discovery.types.url.URL"
     """<p>The URL of the logo thumbnail image for the product.</p>"""
     fulfillment_option_summaries: "capo_marketplace_discovery.types.fulfillment_option_summary_list.FulfillmentOptionSummaryList"
-    """<p>A summary of fulfillment options available for deploying or accessing the product, such as AMI, SaaS, or Container.</p>"""
+    """<p>A summary of fulfillment options available for deploying or accessing the product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.</p>"""
     categories: "capo_marketplace_discovery.types.category_list.CategoryList"
-    """<p>The categories used to classify this product into logical groups.</p>"""
+    """<p>The categories that classify this product into logical groups.</p>"""
     highlights: "capo_marketplace_discovery.types.highlight_list.HighlightList"
     """<p>A list of key features that the product offers to customers.</p>"""
     promotional_media: (
@@ -63,9 +64,13 @@ class GetProductOutput(TypedDict, closed=True):
     seller_engagements: (
         "capo_marketplace_discovery.types.seller_engagement_list.SellerEngagementList"
     )
-    """<p>Engagement options available to potential buyers, such as requesting a private offer or requesting a demo.</p>"""
+    """<p>The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.</p>"""
     listing_id: "capo_marketplace_discovery.types.listing_id.ListingId"
     """<p>The default listing identifier associated with the product.</p>"""
+    purchase_indicators: (
+        "capo_marketplace_discovery.types.purchase_indicator_list.PurchaseIndicatorList"
+    )
+    """<p>Indicators describing purchase characteristics of this product, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -130,6 +135,13 @@ def serialize_json(value: GetProductOutput) -> dict:
         )
     )
     out["listingId"] = value["listing_id"]
+    import capo_marketplace_discovery.types.purchase_indicator_list
+
+    out["purchaseIndicators"] = (
+        capo_marketplace_discovery.types.purchase_indicator_list.serialize_json(
+            value.get("purchase_indicators", [])
+        )
+    )
     return out
 
 
@@ -250,4 +262,14 @@ def deserialize_json(data: dict) -> GetProductOutput:
         out["listing_id"] = data["listingId"]
     else:
         out["listing_id"] = ""
+    if data.get("purchaseIndicators") is not None:
+        import capo_marketplace_discovery.types.purchase_indicator_list
+
+        out["purchase_indicators"] = (
+            capo_marketplace_discovery.types.purchase_indicator_list.deserialize_json(
+                data["purchaseIndicators"]
+            )
+        )
+    else:
+        out["purchase_indicators"] = []
     return out

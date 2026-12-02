@@ -12,6 +12,7 @@ import capo_redshift._auth._signers
 import capo_redshift._auth._sigv4
 import capo_redshift._protocol.eventstream
 import capo_redshift.types.account_attribute_list
+import capo_redshift.types.account_identity_configuration
 import capo_redshift.types.attribute_list
 import capo_redshift.types.attribute_name_list
 import capo_redshift.types.describe_account_attributes_message

@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Cause of a PATCH delivery's current state; used only by DeliveryState.reason. These are outcomes of one delivery lifecycle, not shared operation error enums. The two existing skip-code wire values are retained for compatibility."""
+"""Cause of a PATCH delivery's current state. Stored on DeliveryState.reason and summarized on IssuePatchDelivery for failed and skipped deliveries. These are outcomes of one delivery lifecycle, not shared operation error enums. The two existing skip-code wire values are retained for compatibility."""
 DeliveryReason: TypeAlias = Literal[
     "ARTIFACT_READ_FAILED",
     "ARTIFACT_SOURCE_MISMATCH",
@@ -85,6 +85,22 @@ DeliveryReason: TypeAlias = Literal[
     "UNSUPPORTED_ENVIRONMENT_SCHEMA",
     "github_destination_not_enabled",
     "patch_creation_policy_disabled",
+    "GITHUB_ACCESS_LOST",
+    "GITHUB_INSTALLATION_NOT_FOUND",
+    "GITLAB_ACCESS_DENIED",
+    "GITLAB_BASE_NOT_FOUND",
+    "GITLAB_BRANCH_CONFLICT",
+    "GITLAB_BRANCH_PROTECTED",
+    "GITLAB_NOT_FOUND",
+    "GITLAB_PROJECT_CHANGED",
+    "GITLAB_PROJECT_NOT_FOUND",
+    "GITLAB_RATE_LIMITED",
+    "GITLAB_REQUEST_FAILED",
+    "GITLAB_REQUEST_REJECTED",
+    "GITLAB_RESPONSE_INVALID",
+    "INVALID_GITLAB_PROVENANCE",
+    "gitlab_destination_not_enabled",
+    "GITHUB_BRANCH_CREATION_REFUSED",
 ]
 
 

@@ -12,6 +12,8 @@ ResponderGatewayStatus: TypeAlias = Literal[
     "ISOLATED",
     "PENDING_ISOLATION",
     "PENDING_RESTORATION",
+    "CREATE_FAILED",
+    "DELETE_FAILED",
 ]
 
 

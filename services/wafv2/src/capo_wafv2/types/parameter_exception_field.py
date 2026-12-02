@@ -81,6 +81,8 @@ ParameterExceptionField: TypeAlias = Literal[
     "PAYMENT_NETWORK",
     "PRE_PARSE_TEXT_TRANSFORMATION",
     "CHALLENGE_JAVASCRIPT_SDK_INJECTION_CONFIG",
+    "BEDROCK_GUARDRAILS",
+    "ROLE_ARN",
 ]
 
 

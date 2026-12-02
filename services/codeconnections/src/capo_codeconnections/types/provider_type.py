@@ -9,6 +9,7 @@ ProviderType: TypeAlias = Literal[
     "GitLab",
     "GitLabSelfManaged",
     "AzureDevOps",
+    "GitHubEnterpriseCloudDataResidency",
 ]
 
 

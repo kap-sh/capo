@@ -13,15 +13,15 @@ if TYPE_CHECKING:
 
 class LifeCycleForView(TypedDict, closed=True):
     target_close_date: NotRequired["capo_partnercentral_selling.types.date.Date"]
-    """<p> The projected launch date of the opportunity shared through a snapshot. </p>"""
+    """<p>The projected launch date of the opportunity shared through a snapshot.</p>"""
     review_status: NotRequired[
         "capo_partnercentral_selling.types.review_status.ReviewStatus"
     ]
-    """<p> Defines the approval status of the opportunity shared through a snapshot. </p>"""
+    """<p>Defines the approval status of the opportunity shared through a snapshot.</p>"""
     stage: NotRequired["capo_partnercentral_selling.types.stage.Stage"]
-    """<p> Defines the current stage of the opportunity shared through a snapshot. </p>"""
+    """<p>Defines the current stage of the opportunity shared through a snapshot.</p>"""
     next_steps: NotRequired["capo_partnercentral_selling.types.pii_string.PiiString"]
-    """<p> Describes the next steps for the opportunity shared through a snapshot. </p>"""
+    """<p>Describes the next steps for the opportunity shared through a snapshot.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

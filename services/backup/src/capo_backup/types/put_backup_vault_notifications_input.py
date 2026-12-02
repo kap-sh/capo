@@ -2,12 +2,13 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_backup.types.arn
     import capo_backup.types.backup_vault_events
     import capo_backup.types.backup_vault_name
+    import capo_backup.types.reports_in_s3_configuration
 
 
 class PutBackupVaultNotificationsInput(TypedDict, closed=True):
@@ -17,6 +18,10 @@ class PutBackupVaultNotificationsInput(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events; for example, <code>arn:aws:sns:us-west-2:111122223333:MyVaultTopic</code>.</p>"""
     backup_vault_events: "capo_backup.types.backup_vault_events.BackupVaultEvents"
     """<p>An array of events that indicate the status of jobs to back up resources to the backup vault. For the list of supported events, common use cases, and code samples, see <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html">Notification options with Backup</a>.</p>"""
+    reports_in_s3: NotRequired[
+        "capo_backup.types.reports_in_s3_configuration.ReportsInS3Configuration"
+    ]
+    """<p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p> <p>This parameter is supported only for local backup vaults.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -28,6 +33,14 @@ def serialize_json(value: PutBackupVaultNotificationsInput) -> dict:
     out["BackupVaultEvents"] = capo_backup.types.backup_vault_events.serialize_json(
         value["backup_vault_events"]
     )
+    if "reports_in_s3" in value:
+        import capo_backup.types.reports_in_s3_configuration
+
+        out["ReportsInS3"] = (
+            capo_backup.types.reports_in_s3_configuration.serialize_json(
+                value["reports_in_s3"]
+            )
+        )
     return out
 
 
@@ -47,4 +60,12 @@ def deserialize_json(data: dict) -> PutBackupVaultNotificationsInput:
         )
     else:
         out["backup_vault_events"] = []
+    if data.get("ReportsInS3") is not None:
+        import capo_backup.types.reports_in_s3_configuration
+
+        out["reports_in_s3"] = (
+            capo_backup.types.reports_in_s3_configuration.deserialize_json(
+                data["ReportsInS3"]
+            )
+        )
     return out

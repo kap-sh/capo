@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_continuum.types.association_client_token
-    import capo_continuum.types.collector_arn
+    import capo_continuum.types.association_collector_arn
     import capo_continuum.types.environment_id
     import capo_continuum.types.environment_source_role_arn
 
@@ -18,7 +18,9 @@ class AssociateCollectorInput(TypedDict, closed=True):
         "capo_continuum.types.association_client_token.AssociationClientToken"
     ]
     """Caller-provided token that makes retried association requests idempotent. The first successful request binds the token to the complete Collector ARN, supplied role, and result for at least 24 hours. During that retry window, reusing it with a different request fails with ConflictException. A matching replay still requires the supplied role to have current Collector access. Once authorized, a matching replay returns the stored result without changing association state. Revocation can deny a replay; it does not remove the stored association or its original result."""
-    collector_arn: "capo_continuum.types.collector_arn.CollectorArn"
+    collector_arn: (
+        "capo_continuum.types.association_collector_arn.AssociationCollectorArn"
+    )
     """The ARN of the Collector to associate with this Environment."""
     collector_data_access_role_arn: (
         "capo_continuum.types.environment_source_role_arn.EnvironmentSourceRoleArn"

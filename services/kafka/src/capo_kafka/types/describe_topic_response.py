@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_kafka.types.__integer
+    import capo_kafka.types.__list_of__integer
     import capo_kafka.types.__string
     import capo_kafka.types.topic_state
 
@@ -23,6 +24,8 @@ class DescribeTopicResponse(TypedDict, closed=True):
     """<p>Topic configurations encoded as a Base64 string.</p>"""
     status: NotRequired["capo_kafka.types.topic_state.TopicState"]
     """<p>The status of the topic.</p>"""
+    replica_ids: NotRequired["capo_kafka.types.__list_of__integer.__listOf__integer"]
+    """<p>The broker IDs hosting replicas of this topic's partitions.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -42,6 +45,12 @@ def serialize_json(value: DescribeTopicResponse) -> dict:
         import capo_kafka.types.topic_state
 
         out["status"] = capo_kafka.types.topic_state.serialize_json(value["status"])
+    if "replica_ids" in value:
+        import capo_kafka.types.__list_of__integer
+
+        out["replicaIds"] = capo_kafka.types.__list_of__integer.serialize_json(
+            value["replica_ids"]
+        )
     return out
 
 
@@ -61,4 +70,10 @@ def deserialize_json(data: dict) -> DescribeTopicResponse:
         import capo_kafka.types.topic_state
 
         out["status"] = capo_kafka.types.topic_state.deserialize_json(data["status"])
+    if data.get("replicaIds") is not None:
+        import capo_kafka.types.__list_of__integer
+
+        out["replica_ids"] = capo_kafka.types.__list_of__integer.deserialize_json(
+            data["replicaIds"]
+        )
     return out

@@ -10,6 +10,8 @@ ResourceType: TypeAlias = Literal[
     "APP_RUNNER_SERVICE",
     "VERIFIED_ACCESS_INSTANCE",
     "AMPLIFY",
+    "AMPLIFY_GEN_3",
+    "ELB_PROXY",
     "AGENTCORE_GATEWAY",
 ]
 

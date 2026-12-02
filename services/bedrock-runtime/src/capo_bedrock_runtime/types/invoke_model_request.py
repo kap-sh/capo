@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_bedrock_runtime.types.invoke_model_identifier
     import capo_bedrock_runtime.types.mime_type
     import capo_bedrock_runtime.types.performance_config_latency
+    import capo_bedrock_runtime.types.project_identifier
     import capo_bedrock_runtime.types.request_metadata_json
     import capo_bedrock_runtime.types.service_tier_type
     import capo_bedrock_runtime.types.trace
@@ -47,6 +48,10 @@ class InvokeModelRequest(TypedDict, closed=True):
         "capo_bedrock_runtime.types.request_metadata_json.RequestMetadataJson"
     ]
     """<p>Key-value pairs that you can use to filter invocation logs.</p>"""
+    project_identifier: NotRequired[
+        "capo_bedrock_runtime.types.project_identifier.ProjectIdentifier"
+    ]
+    """<p>The ID or Amazon Resource Name (ARN) of the project to use for this invocation. The project must be active and belong to your AWS account and the AWS Region to which you send the request. Specify <code>default</code> or omit this field to use the default project for your account.</p> <p>For a non-default project, the inference target must resolve to a foundation model or system-defined inference profile. Application inference profiles don't support non-default projects.</p>"""
 
 
 # --- restJson1 ser/de ---

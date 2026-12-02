@@ -10,6 +10,7 @@ from capo_eventbridgev2.types._unknown import UnknownUnionMember
 if TYPE_CHECKING:
     import capo_eventbridgev2.types.aws_service_events_source_configuration
     import capo_eventbridgev2.types.partner_events_source_configuration
+    import capo_eventbridgev2.types.webhook_events_source_configuration
 
 
 class EventSourceConfigurationAwsServiceEventsConfigurationMember(
@@ -22,9 +23,14 @@ class EventSourceConfigurationPartnerEventsConfigurationMember(TypedDict, closed
     PartnerEventsConfiguration: "capo_eventbridgev2.types.partner_events_source_configuration.PartnerEventsSourceConfiguration"
 
 
+class EventSourceConfigurationWebhookEventsConfigurationMember(TypedDict, closed=True):
+    WebhookEventsConfiguration: "capo_eventbridgev2.types.webhook_events_source_configuration.WebhookEventsSourceConfiguration"
+
+
 EventSourceConfiguration: TypeAlias = (
     EventSourceConfigurationAwsServiceEventsConfigurationMember
     | EventSourceConfigurationPartnerEventsConfigurationMember
+    | EventSourceConfigurationWebhookEventsConfigurationMember
     | UnknownUnionMember
 )
 
@@ -51,6 +57,14 @@ def serialize_cbor(value: EventSourceConfiguration) -> dict:
                 value["PartnerEventsConfiguration"]
             )
         }
+    elif "WebhookEventsConfiguration" in value:
+        import capo_eventbridgev2.types.webhook_events_source_configuration
+
+        return {
+            "WebhookEventsConfiguration": capo_eventbridgev2.types.webhook_events_source_configuration.serialize_cbor(
+                value["WebhookEventsConfiguration"]
+            )
+        }
     else:
         raise SerializationError("EventSourceConfiguration: no variant present")
 
@@ -70,6 +84,14 @@ def deserialize_cbor(data: dict) -> EventSourceConfiguration:
         return {
             "PartnerEventsConfiguration": capo_eventbridgev2.types.partner_events_source_configuration.deserialize_cbor(
                 data["PartnerEventsConfiguration"]
+            )
+        }
+    elif data.get("WebhookEventsConfiguration") is not None:
+        import capo_eventbridgev2.types.webhook_events_source_configuration
+
+        return {
+            "WebhookEventsConfiguration": capo_eventbridgev2.types.webhook_events_source_configuration.deserialize_cbor(
+                data["WebhookEventsConfiguration"]
             )
         }
     else:
@@ -99,6 +121,14 @@ def redact_sensitive(value: EventSourceConfiguration) -> dict[str, Any]:
         out["PartnerEventsConfiguration"] = (
             capo_eventbridgev2.types.partner_events_source_configuration.redact_sensitive(
                 value["PartnerEventsConfiguration"]
+            )
+        )
+    if "WebhookEventsConfiguration" in value:
+        import capo_eventbridgev2.types.webhook_events_source_configuration
+
+        out["WebhookEventsConfiguration"] = (
+            capo_eventbridgev2.types.webhook_events_source_configuration.redact_sensitive(
+                value["WebhookEventsConfiguration"]
             )
         )
     return out

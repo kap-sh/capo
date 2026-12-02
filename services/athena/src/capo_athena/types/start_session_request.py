@@ -48,18 +48,15 @@ class StartSessionRequest(TypedDict, closed=True):
     """<p>Copies the tags from the Workgroup to the Session when.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: StartSessionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
-    out["WorkGroup"] = value["work_group"]
     import capo_athena.types.engine_configuration
 
-    out["EngineConfiguration"] = (
-        capo_athena.types.engine_configuration.serialize_aws_json_1_1(
-            value["engine_configuration"]
-        )
+    out["EngineConfiguration"] = capo_athena.types.engine_configuration.serialize_json(
+        value["engine_configuration"]
     )
     if "execution_role" in value:
         out["ExecutionRole"] = value["execution_role"]
@@ -67,7 +64,7 @@ def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
         import capo_athena.types.monitoring_configuration
 
         out["MonitoringConfiguration"] = (
-            capo_athena.types.monitoring_configuration.serialize_aws_json_1_1(
+            capo_athena.types.monitoring_configuration.serialize_json(
                 value["monitoring_configuration"]
             )
         )
@@ -80,25 +77,21 @@ def serialize_aws_json_1_1(value: StartSessionRequest) -> dict:
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     if "copy_work_group_tags" in value:
         out["CopyWorkGroupTags"] = value["copy_work_group_tags"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartSessionRequest:
+def deserialize_json(data: dict) -> StartSessionRequest:
     out: StartSessionRequest = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     if data.get("EngineConfiguration") is not None:
         import capo_athena.types.engine_configuration
 
         out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.deserialize_json(
                 data["EngineConfiguration"]
             )
         )
@@ -110,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartSessionRequest:
         import capo_athena.types.monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_athena.types.monitoring_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.monitoring_configuration.deserialize_json(
                 data["MonitoringConfiguration"]
             )
         )
@@ -123,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartSessionRequest:
     if data.get("Tags") is not None:
         import capo_athena.types.tag_list
 
-        out["tags"] = capo_athena.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
     if data.get("CopyWorkGroupTags") is not None:
         out["copy_work_group_tags"] = data["CopyWorkGroupTags"]
     return out

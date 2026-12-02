@@ -7,12 +7,12 @@ class UntagResourceOutput(TypedDict, closed=True):
     pass
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UntagResourceOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UntagResourceOutput) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UntagResourceOutput:
+def deserialize_json(data: dict) -> UntagResourceOutput:
     out: UntagResourceOutput = {}  # type: ignore[typeddict-item]
     return out

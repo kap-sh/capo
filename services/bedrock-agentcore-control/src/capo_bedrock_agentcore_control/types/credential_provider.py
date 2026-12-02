@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.gateway_api_key_credential_provider
     import capo_bedrock_agentcore_control.types.iam_credential_provider
     import capo_bedrock_agentcore_control.types.o_auth_credential_provider
+    import capo_bedrock_agentcore_control.types.svid_credential_provider
 
 
 class CredentialProviderOauthCredentialProviderMember(TypedDict, closed=True):
@@ -28,10 +29,15 @@ class CredentialProviderIamCredentialProviderMember(TypedDict, closed=True):
     iamCredentialProvider: "capo_bedrock_agentcore_control.types.iam_credential_provider.IamCredentialProvider"
 
 
+class CredentialProviderSvidCredentialProviderMember(TypedDict, closed=True):
+    svidCredentialProvider: "capo_bedrock_agentcore_control.types.svid_credential_provider.SvidCredentialProvider"
+
+
 CredentialProvider: TypeAlias = (
     CredentialProviderOauthCredentialProviderMember
     | CredentialProviderApiKeyCredentialProviderMember
     | CredentialProviderIamCredentialProviderMember
+    | CredentialProviderSvidCredentialProviderMember
     | UnknownUnionMember
 )
 
@@ -66,6 +72,14 @@ def serialize_json(value: CredentialProvider) -> dict:
                 value["iamCredentialProvider"]
             )
         }
+    elif "svidCredentialProvider" in value:
+        import capo_bedrock_agentcore_control.types.svid_credential_provider
+
+        return {
+            "svidCredentialProvider": capo_bedrock_agentcore_control.types.svid_credential_provider.serialize_json(
+                value["svidCredentialProvider"]
+            )
+        }
     else:
         raise SerializationError("CredentialProvider: no variant present")
 
@@ -93,6 +107,14 @@ def deserialize_json(data: dict) -> CredentialProvider:
         return {
             "iamCredentialProvider": capo_bedrock_agentcore_control.types.iam_credential_provider.deserialize_json(
                 data["iamCredentialProvider"]
+            )
+        }
+    elif data.get("svidCredentialProvider") is not None:
+        import capo_bedrock_agentcore_control.types.svid_credential_provider
+
+        return {
+            "svidCredentialProvider": capo_bedrock_agentcore_control.types.svid_credential_provider.deserialize_json(
+                data["svidCredentialProvider"]
             )
         }
     else:

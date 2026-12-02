@@ -19,6 +19,7 @@ import capo_kafka.errors.not_found_exception
 import capo_kafka.errors.service_unavailable_exception
 import capo_kafka.errors.too_many_requests_exception
 import capo_kafka.errors.unauthorized_exception
+import capo_kafka.types.topic_reassignment
 import capo_kafka.types.update_broker_type_request
 import capo_kafka.types.update_broker_type_response
 from capo_kafka._protocol.errors import parse_error_metadata_json

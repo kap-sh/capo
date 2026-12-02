@@ -13,7 +13,7 @@ class IncompatibilityMessage(TypedDict, closed=True):
     message: NotRequired["capo_device_farm.types.message.Message"]
     """<p>A message about the incompatibility.</p>"""
     type: NotRequired["capo_device_farm.types.device_attribute.DeviceAttribute"]
-    """<p>The type of incompatibility.</p> <p>Allowed values include:</p> <ul> <li> <p>ARN</p> </li> <li> <p>FORM_FACTOR (for example, phone or tablet)</p> </li> <li> <p>MANUFACTURER</p> </li> <li> <p>PLATFORM (for example, Android or iOS)</p> </li> <li> <p>REMOTE_ACCESS_ENABLED</p> </li> <li> <p>APPIUM_VERSION</p> </li> </ul>"""
+    """<p>The type of incompatibility.</p> <p>Allowed values include:</p> <ul> <li> <p>ARN</p> </li> <li> <p>DEVICE_TYPE (for example, physical or virtual)</p> </li> <li> <p>FORM_FACTOR (for example, phone or tablet)</p> </li> <li> <p>MANUFACTURER</p> </li> <li> <p>PLATFORM (for example, Android or iOS)</p> </li> <li> <p>REMOTE_ACCESS_ENABLED</p> </li> <li> <p>APPIUM_VERSION</p> </li> </ul>"""
 
 
 # --- awsJson1_1 ser/de ---

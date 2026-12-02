@@ -15,26 +15,24 @@ class BatchGetQueryExecutionInput(TypedDict, closed=True):
     """<p>An array of query execution IDs.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetQueryExecutionInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: BatchGetQueryExecutionInput) -> dict:
     out: dict = {}
     import capo_athena.types.query_execution_id_list
 
-    out["QueryExecutionIds"] = (
-        capo_athena.types.query_execution_id_list.serialize_aws_json_1_1(
-            value["query_execution_ids"]
-        )
+    out["QueryExecutionIds"] = capo_athena.types.query_execution_id_list.serialize_json(
+        value["query_execution_ids"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetQueryExecutionInput:
+def deserialize_json(data: dict) -> BatchGetQueryExecutionInput:
     out: BatchGetQueryExecutionInput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionIds") is not None:
         import capo_athena.types.query_execution_id_list
 
         out["query_execution_ids"] = (
-            capo_athena.types.query_execution_id_list.deserialize_aws_json_1_1(
+            capo_athena.types.query_execution_id_list.deserialize_json(
                 data["QueryExecutionIds"]
             )
         )

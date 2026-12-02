@@ -11,6 +11,7 @@ from typing_extensions import Never
 import capo_iam._auth._signers
 import capo_iam._auth._sigv4
 import capo_iam._protocol.eventstream
+import capo_iam.errors.concurrent_modification_exception
 import capo_iam.errors.invalid_input_exception
 import capo_iam.errors.no_such_entity_exception
 import capo_iam.errors.service_failure_exception
@@ -31,6 +32,10 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata(root)
     error_el = find_error_element(root)
     match code:
+        case "ConcurrentModification":
+            raise capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException.from_query(
+                error_el, message, response=response
+            )
         case "InvalidInput":
             raise capo_iam.errors.invalid_input_exception.InvalidInputException.from_query(
                 error_el, message, response=response

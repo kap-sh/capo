@@ -1,0 +1,8 @@
+---
+title: StartOpportunityBulkJobRequest
+---
+
+::: capo_partnercentral_selling.types.start_opportunity_bulk_job_request.StartOpportunityBulkJobRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

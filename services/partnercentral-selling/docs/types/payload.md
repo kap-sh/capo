@@ -18,3 +18,9 @@ title: Payload
       show_source: true
       merge_init_into_class: false
       heading_level: 2
+
+::: capo_partnercentral_selling.types.payload.PayloadAccountPlanningInvitationMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2

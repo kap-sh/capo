@@ -37,6 +37,10 @@ Event: TypeAlias = Literal[
     "s3:ObjectAnnotation:Put",
     "s3:ObjectAnnotation:Delete",
     "s3:ObjectRetention:Put",
+    "s3:MultipartUpload:*",
+    "s3:MultipartUpload:PartUploaded",
+    "s3:MultipartUpload:PartCopied",
+    "s3:MultipartUpload:Aborted",
 ]
 
 

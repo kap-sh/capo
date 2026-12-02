@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Generic, TypeVar, cast
 from zapros import AsyncClient, Client, ZaprosError
 
 from capo_agent_registry._auth._identity import (
+    BearerToken,
     Credentials,
     Identity,
 )
@@ -161,12 +162,28 @@ class CredentialsProvider(IdentityProvider[Credentials]):
         raise NotImplementedError
 
 
+class BearerTokenProvider(IdentityProvider[BearerToken]):
+    """Base class for providers that resolve a `BearerToken`."""
+
+    @abstractmethod
+    def resolve_identity(self) -> BearerToken:
+        raise NotImplementedError
+
+
 class StaticAwsCredentialsProvider(CredentialsProvider):
     def __init__(self, credentials: Credentials) -> None:
         self._credentials = credentials
 
     def resolve_identity(self) -> Credentials:
         return self._credentials
+
+
+class StaticBearerTokenProvider(BearerTokenProvider):
+    def __init__(self, token: str) -> None:
+        self._token: BearerToken = {"token": token}
+
+    def resolve_identity(self) -> BearerToken:
+        return self._token
 
 
 class EnvCredentialsProvider(CredentialsProvider):
@@ -943,6 +960,50 @@ def credentials_from_sts(
     }
 
 
+class SsoTokenCacheProvider(BearerTokenProvider):
+    """Read a token cached by `aws sso login` from ~/.aws/sso/cache/."""
+
+    def __init__(
+        self, cache_dir: Path | None = None, session_name: str | None = None
+    ) -> None:
+        self._cache_dir = cache_dir or (Path.home() / ".aws" / "sso" / "cache")
+        self._session_name = session_name
+
+    def resolve_identity(self) -> BearerToken:
+        if not self._cache_dir.is_dir():
+            raise IdentityNotFound(f"SSO cache dir missing: {self._cache_dir}")
+
+        entry = self._select_entry()
+        if entry is None:
+            raise IdentityNotFound("no usable SSO cache entry")
+
+        token = entry.get("accessToken")
+        if not isinstance(token, str) or not token:
+            raise IdentityNotFound("SSO cache entry has no accessToken")
+
+        out: BearerToken = {"token": token}
+        exp = entry.get("expiresAt")
+        if isinstance(exp, str):
+            out["expiration"] = _parse_iso8601(exp)
+        return out
+
+    def _select_entry(self) -> dict[str, object] | None:
+        candidates: list[tuple[float, dict[str, object]]] = []
+        for path in self._cache_dir.glob("*.json"):
+            try:
+                data: dict[str, object] = json.loads(path.read_text())
+            except (OSError, json.JSONDecodeError):
+                continue
+            if self._session_name and data.get("sessionName") != self._session_name:
+                continue
+            if "accessToken" not in data:
+                continue
+            candidates.append((path.stat().st_mtime, data))
+        if not candidates:
+            return None
+        return max(candidates, key=lambda x: x[0])[1]
+
+
 def _parse_iso8601(value: str) -> datetime:
     # tolerate trailing 'Z'
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -983,3 +1044,7 @@ def default_aws_credentials_chain(
             Ec2InstanceMetadataProvider(client),
         )
     )
+
+
+def default_bearer_token_provider() -> IdentityProvider[BearerToken]:
+    return CachedProvider(SsoTokenCacheProvider())

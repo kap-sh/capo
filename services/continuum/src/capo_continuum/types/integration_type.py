@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""The immutable provider type for an integration."""
+"""Provider type for a Continuum integration."""
 IntegrationType: TypeAlias = Literal[
     "GITHUB",
     "GITLAB",

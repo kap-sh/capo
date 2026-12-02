@@ -6,6 +6,7 @@ AssociationType: TypeAlias = Literal[
     "DOWNSTREAM_SELLER",
     "END_CUSTOMER",
     "INTERNAL",
+    "MANAGED_SERVICES_END_CUSTOMER",
 ]
 
 

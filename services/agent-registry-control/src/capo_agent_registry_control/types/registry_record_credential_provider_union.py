@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.agentregistrycontrol#RegistryRecordCredentialProviderUnion``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 from typing_extensions import TypedDict
 
@@ -85,3 +85,16 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
         raise DeserializationError(
             "RegistryRecordCredentialProviderUnion: no recognized variant key"
         )
+
+
+def redact_sensitive(value: RegistryRecordCredentialProviderUnion) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "oauthCredentialProvider" in value:
+        import capo_agent_registry_control.types.registry_record_o_auth_credential_provider
+
+        out["oauthCredentialProvider"] = (
+            capo_agent_registry_control.types.registry_record_o_auth_credential_provider.redact_sensitive(
+                value["oauthCredentialProvider"]
+            )
+        )
+    return out

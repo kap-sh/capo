@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 class GetOfferTermsOutput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
-    """<p>The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See <code>Locale</code> for details.</p>"""
+    """<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>"""
     offer_terms: "capo_marketplace_discovery.types.offer_terms_list.OfferTermsList"
     """<p>The terms attached to the offer. Each element contains exactly one term type.</p>"""
     next_token: NotRequired["capo_marketplace_discovery.types.next_token.NextToken"]
-    """<p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>"""
+    """<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

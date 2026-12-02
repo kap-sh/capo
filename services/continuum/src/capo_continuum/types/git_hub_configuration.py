@@ -17,7 +17,7 @@ class GitHubConfiguration(TypedDict, closed=True):
     organization_name: NotRequired[
         "capo_continuum.types.git_hub_organization_name.GitHubOrganizationName"
     ]
-    """The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account."""
+    """Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account."""
 
 
 # --- restJson1 ser/de ---

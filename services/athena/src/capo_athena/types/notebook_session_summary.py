@@ -16,28 +16,28 @@ class NotebookSessionSummary(TypedDict, closed=True):
     """<p>The time when the notebook session was created.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookSessionSummary) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: NotebookSessionSummary) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
     if "creation_time" in value:
         import capo_athena.types.date
 
-        out["CreationTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["CreationTime"] = capo_athena.types.date.serialize_json(
             value["creation_time"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NotebookSessionSummary:
+def deserialize_json(data: dict) -> NotebookSessionSummary:
     out: NotebookSessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
     if data.get("CreationTime") is not None:
         import capo_athena.types.date
 
-        out["creation_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_athena.types.date.deserialize_json(
             data["CreationTime"]
         )
     return out

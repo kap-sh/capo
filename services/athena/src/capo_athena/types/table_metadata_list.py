@@ -8,22 +8,22 @@ if TYPE_CHECKING:
 TableMetadataList: TypeAlias = list["capo_athena.types.table_metadata.TableMetadata"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableMetadataList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: TableMetadataList) -> list:
     import capo_athena.types.table_metadata
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.table_metadata.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.table_metadata.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> TableMetadataList:
+def deserialize_json(data: list) -> TableMetadataList:
     import capo_athena.types.table_metadata
 
     out: TableMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.table_metadata.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.table_metadata.deserialize_json(item))
     return out

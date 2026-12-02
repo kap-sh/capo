@@ -12,11 +12,13 @@ if TYPE_CHECKING:
 
 class PutEventsRequest(TypedDict, closed=True):
     event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     entries: "capo_eventbridgev2.types.put_events_request_entry_list.PutEventsRequestEntryList"
+    """<p>List of event entries to publish. Must contain at least one entry.</p>"""
     deduplication_configuration: NotRequired[
         "capo_eventbridgev2.types.deduplication_configuration.DeduplicationConfiguration"
     ]
-    """Request-level deduplication settings, applied to every entry in the batch."""
+    """<p>Request-level deduplication settings, applied to every entry in the batch.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

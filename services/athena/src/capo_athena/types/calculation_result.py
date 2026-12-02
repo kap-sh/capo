@@ -22,8 +22,8 @@ class CalculationResult(TypedDict, closed=True):
     """<p>The data format of the calculation result.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CalculationResult) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CalculationResult) -> dict:
     out: dict = {}
     if "std_out_s3_uri" in value:
         out["StdOutS3Uri"] = value["std_out_s3_uri"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CalculationResult) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CalculationResult:
+def deserialize_json(data: dict) -> CalculationResult:
     out: CalculationResult = {}  # type: ignore[typeddict-item]
     if data.get("StdOutS3Uri") is not None:
         out["std_out_s3_uri"] = data["StdOutS3Uri"]

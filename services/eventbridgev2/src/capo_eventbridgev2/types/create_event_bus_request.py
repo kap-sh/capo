@@ -15,15 +15,21 @@ if TYPE_CHECKING:
 
 class CreateEventBusRequest(TypedDict, closed=True):
     name: "capo_eventbridgev2.types.event_bus_name.EventBusName"
+    """<p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>"""
     description: NotRequired["capo_eventbridgev2.types.description.Description"]
+    """<p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>"""
     encryption_configuration: NotRequired[
         "capo_eventbridgev2.types.encryption_configuration.EncryptionConfiguration"
     ]
+    """<p>Encryption configuration for an event bus.</p>"""
     storage_configuration: NotRequired[
         "capo_eventbridgev2.types.storage_configuration.StorageConfiguration"
     ]
+    """<p>Event storage configuration for an event bus.</p>"""
     tags: NotRequired["capo_eventbridgev2.types.tag_map.TagMap"]
+    """<p>Tags attached to a resource, as key-value pairs.</p>"""
     client_token: NotRequired["capo_eventbridgev2.types.client_token.ClientToken"]
+    """<p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

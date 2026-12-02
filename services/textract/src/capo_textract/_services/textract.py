@@ -51,28 +51,53 @@ if TYPE_CHECKING:
     import capo_textract.types.analyze_id_request
     import capo_textract.types.analyze_id_response
     import capo_textract.types.auto_update
+    import capo_textract.types.blueprint_arn
+    import capo_textract.types.blueprint_filter
+    import capo_textract.types.blueprint_items
+    import capo_textract.types.blueprint_name
+    import capo_textract.types.blueprint_schema
+    import capo_textract.types.blueprint_summary
+    import capo_textract.types.blueprint_version
     import capo_textract.types.client_request_token
     import capo_textract.types.create_adapter_request
     import capo_textract.types.create_adapter_response
     import capo_textract.types.create_adapter_version_request
     import capo_textract.types.create_adapter_version_response
+    import capo_textract.types.create_blueprint_request
+    import capo_textract.types.create_blueprint_response
+    import capo_textract.types.create_blueprint_version_request
+    import capo_textract.types.create_blueprint_version_response
+    import capo_textract.types.create_project_request
+    import capo_textract.types.create_project_response
+    import capo_textract.types.custom_configuration
     import capo_textract.types.date_time
     import capo_textract.types.delete_adapter_request
     import capo_textract.types.delete_adapter_response
     import capo_textract.types.delete_adapter_version_request
     import capo_textract.types.delete_adapter_version_response
+    import capo_textract.types.delete_blueprint_request
+    import capo_textract.types.delete_blueprint_response
+    import capo_textract.types.delete_project_request
+    import capo_textract.types.delete_project_response
     import capo_textract.types.detect_document_text_request
     import capo_textract.types.detect_document_text_response
     import capo_textract.types.document
     import capo_textract.types.document_location
     import capo_textract.types.document_pages
+    import capo_textract.types.encryption_configuration
+    import capo_textract.types.extraction_configuration
     import capo_textract.types.feature_types
+    import capo_textract.types.generative_configuration
     import capo_textract.types.get_adapter_request
     import capo_textract.types.get_adapter_response
     import capo_textract.types.get_adapter_version_request
     import capo_textract.types.get_adapter_version_response
+    import capo_textract.types.get_blueprint_request
+    import capo_textract.types.get_blueprint_response
     import capo_textract.types.get_document_analysis_request
     import capo_textract.types.get_document_analysis_response
+    import capo_textract.types.get_document_insights_request
+    import capo_textract.types.get_document_insights_response
     import capo_textract.types.get_document_text_detection_request
     import capo_textract.types.get_document_text_detection_response
     import capo_textract.types.get_expense_analysis_request
@@ -81,7 +106,12 @@ if TYPE_CHECKING:
     import capo_textract.types.get_lending_analysis_response
     import capo_textract.types.get_lending_analysis_summary_request
     import capo_textract.types.get_lending_analysis_summary_response
+    import capo_textract.types.get_project_request
+    import capo_textract.types.get_project_response
     import capo_textract.types.human_loop_config
+    import capo_textract.types.input_configuration
+    import capo_textract.types.intelligence_pagination_token
+    import capo_textract.types.job_arn
     import capo_textract.types.job_id
     import capo_textract.types.job_tag
     import capo_textract.types.kms_key_id
@@ -89,15 +119,31 @@ if TYPE_CHECKING:
     import capo_textract.types.list_adapter_versions_response
     import capo_textract.types.list_adapters_request
     import capo_textract.types.list_adapters_response
+    import capo_textract.types.list_blueprints_request
+    import capo_textract.types.list_blueprints_response
+    import capo_textract.types.list_projects_request
+    import capo_textract.types.list_projects_response
     import capo_textract.types.list_tags_for_resource_request
     import capo_textract.types.list_tags_for_resource_response
     import capo_textract.types.max_results
     import capo_textract.types.notification_channel
+    import capo_textract.types.notification_configuration
     import capo_textract.types.output_config
+    import capo_textract.types.output_configuration
     import capo_textract.types.pagination_token
+    import capo_textract.types.project_arn
+    import capo_textract.types.project_description
+    import capo_textract.types.project_filter
+    import capo_textract.types.project_name
+    import capo_textract.types.project_summary
     import capo_textract.types.queries_config
+    import capo_textract.types.resource_owner
+    import capo_textract.types.sensitive_data_configuration
+    import capo_textract.types.splitter_configuration
     import capo_textract.types.start_document_analysis_request
     import capo_textract.types.start_document_analysis_response
+    import capo_textract.types.start_document_insights_request
+    import capo_textract.types.start_document_insights_response
     import capo_textract.types.start_document_text_detection_request
     import capo_textract.types.start_document_text_detection_response
     import capo_textract.types.start_expense_analysis_request
@@ -112,6 +158,10 @@ if TYPE_CHECKING:
     import capo_textract.types.untag_resource_response
     import capo_textract.types.update_adapter_request
     import capo_textract.types.update_adapter_response
+    import capo_textract.types.update_blueprint_request
+    import capo_textract.types.update_blueprint_response
+    import capo_textract.types.update_project_request
+    import capo_textract.types.update_project_response
 
 
 class TextractClientConfig(TypedDict, total=False, closed=True):
@@ -626,6 +676,271 @@ class TextractClient:
         response.response.close()
         return response.output
 
+    def create_blueprint(
+        self,
+        blueprint_name: "capo_textract.types.blueprint_name.BlueprintName",
+        schema: "capo_textract.types.blueprint_schema.BlueprintSchema",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        client_request_token: Optional[
+            "capo_textract.types.client_request_token.ClientRequestToken"
+        ] = None,
+        encryption_configuration: Optional[
+            "capo_textract.types.encryption_configuration.EncryptionConfiguration"
+        ] = None,
+        tags: Optional["capo_textract.types.tag_map.TagMap"] = None,
+    ) -> "capo_textract.types.create_blueprint_response.CreateBlueprintResponse":
+        """<p>Creates a blueprint that defines the schema Amazon Textract uses to extract structured data from a document during a document insights job. A blueprint describes the fields to extract and how to normalize them.</p>
+
+        Args:
+            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
+            blueprint_name: <p>A unique name for the blueprint.</p>
+            schema: <p>The schema of the blueprint, which defines the fields to extract and their expected structure.</p>
+            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the blueprint at rest.</p>
+            tags: <p>A set of tags (key-value pairs) to assign to the blueprint.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Textract service limit was exceeded. For example, if you start too many asynchronous jobs concurrently, calls to start operations (<code>StartDocumentTextDetection</code>, for example) raise a LimitExceededException exception (HTTP status code: 400) until the number of concurrently running jobs is below the Amazon Textract service limit. </p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.create_blueprint_request.CreateBlueprintRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.create_blueprint_response.CreateBlueprintResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.create_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.create_blueprint.create_blueprint(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.create_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.create_blueprint.create_blueprint(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateBlueprint")
+        )
+        input_: capo_textract.types.create_blueprint_request.CreateBlueprintRequest = {
+            "blueprint_name": blueprint_name,
+            "schema": schema,
+        }
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if encryption_configuration is not None:
+            input_["encryption_configuration"] = encryption_configuration
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_blueprint_version(
+        self,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        client_request_token: Optional[
+            "capo_textract.types.client_request_token.ClientRequestToken"
+        ] = None,
+    ) -> "capo_textract.types.create_blueprint_version_response.CreateBlueprintVersionResponse":
+        """<p>Creates a new, immutable version of an existing blueprint so that projects can pin to a specific version.</p>
+
+        Args:
+            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to create a new version of.</p>
+            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Textract service limit was exceeded. For example, if you start too many asynchronous jobs concurrently, calls to start operations (<code>StartDocumentTextDetection</code>, for example) raise a LimitExceededException exception (HTTP status code: 400) until the number of concurrently running jobs is below the Amazon Textract service limit. </p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.create_blueprint_version_request.CreateBlueprintVersionRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.create_blueprint_version_response.CreateBlueprintVersionResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.create_blueprint_version
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.create_blueprint_version.create_blueprint_version(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.create_blueprint_version
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.create_blueprint_version.create_blueprint_version(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateBlueprintVersion")
+        )
+        input_: capo_textract.types.create_blueprint_version_request.CreateBlueprintVersionRequest = {
+            "blueprint_arn": blueprint_arn
+        }
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_project(
+        self,
+        project_name: "capo_textract.types.project_name.ProjectName",
+        extraction_configuration: "capo_textract.types.extraction_configuration.ExtractionConfiguration",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        client_request_token: Optional[
+            "capo_textract.types.client_request_token.ClientRequestToken"
+        ] = None,
+        project_description: Optional[
+            "capo_textract.types.project_description.ProjectDescription"
+        ] = None,
+        generative_configuration: Optional[
+            "capo_textract.types.generative_configuration.GenerativeConfiguration"
+        ] = None,
+        custom_configuration: Optional[
+            "capo_textract.types.custom_configuration.CustomConfiguration"
+        ] = None,
+        splitter_configuration: Optional[
+            "capo_textract.types.splitter_configuration.SplitterConfiguration"
+        ] = None,
+        sensitive_data_configuration: Optional[
+            "capo_textract.types.sensitive_data_configuration.SensitiveDataConfiguration"
+        ] = None,
+        encryption_configuration: Optional[
+            "capo_textract.types.encryption_configuration.EncryptionConfiguration"
+        ] = None,
+        tags: Optional["capo_textract.types.tag_map.TagMap"] = None,
+    ) -> "capo_textract.types.create_project_response.CreateProjectResponse":
+        """<p>Creates a project that groups the configuration used to run document insights jobs.</p>
+
+        Args:
+            client_request_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.</p>
+            project_name: <p>A unique name for the project.</p>
+            project_description: <p>A description of the project.</p>
+            extraction_configuration: <p>The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format.</p>
+            generative_configuration: <p>The configuration that controls generative capabilities such as summarization and figure captioning.</p>
+            custom_configuration: <p>The configuration that associates blueprints with the project for custom output extraction.</p>
+            splitter_configuration: <p>The configuration that controls whether multi-document packets are split into individual documents.</p>
+            sensitive_data_configuration: <p>The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII).</p>
+            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the project at rest. If you don't specify a value, Amazon Textract encrypts the project using an AWS owned key.</p>
+            tags: <p>A set of tags (key-value pairs) to assign to the project.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Textract service limit was exceeded. For example, if you start too many asynchronous jobs concurrently, calls to start operations (<code>StartDocumentTextDetection</code>, for example) raise a LimitExceededException exception (HTTP status code: 400) until the number of concurrently running jobs is below the Amazon Textract service limit. </p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.create_project_request.CreateProjectRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.create_project_response.CreateProjectResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.create_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.create_project.create_project(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.create_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.create_project.create_project(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateProject")
+        )
+        input_: capo_textract.types.create_project_request.CreateProjectRequest = {
+            "project_name": project_name,
+            "extraction_configuration": extraction_configuration,
+        }
+        if client_request_token is None:
+            client_request_token = str(uuid.uuid4())
+        input_["client_request_token"] = client_request_token
+        if project_description is not None:
+            input_["project_description"] = project_description
+        if generative_configuration is not None:
+            input_["generative_configuration"] = generative_configuration
+        if custom_configuration is not None:
+            input_["custom_configuration"] = custom_configuration
+        if splitter_configuration is not None:
+            input_["splitter_configuration"] = splitter_configuration
+        if sensitive_data_configuration is not None:
+            input_["sensitive_data_configuration"] = sensitive_data_configuration
+        if encryption_configuration is not None:
+            input_["encryption_configuration"] = encryption_configuration
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_adapter(
         self,
         adapter_id: "capo_textract.types.adapter_id.AdapterId",
@@ -745,6 +1060,135 @@ class TextractClient:
         input_: capo_textract.types.delete_adapter_version_request.DeleteAdapterVersionRequest = {
             "adapter_id": adapter_id,
             "adapter_version": adapter_version,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_blueprint(
+        self,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        blueprint_version: Optional[
+            "capo_textract.types.blueprint_version.BlueprintVersion"
+        ] = None,
+    ) -> "capo_textract.types.delete_blueprint_response.DeleteBlueprintResponse":
+        """<p>Deletes a blueprint, or a specific version of a blueprint.</p>
+
+        Args:
+            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to delete.</p>
+            blueprint_version: <p>The version of the blueprint to delete. If omitted, the entire blueprint and all of its versions are deleted.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.delete_blueprint_request.DeleteBlueprintRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.delete_blueprint_response.DeleteBlueprintResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.delete_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.delete_blueprint.delete_blueprint(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.delete_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.delete_blueprint.delete_blueprint(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteBlueprint")
+        )
+        input_: capo_textract.types.delete_blueprint_request.DeleteBlueprintRequest = {
+            "blueprint_arn": blueprint_arn
+        }
+        if blueprint_version is not None:
+            input_["blueprint_version"] = blueprint_version
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_project(
+        self,
+        project_arn: "capo_textract.types.project_arn.ProjectArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+    ) -> "capo_textract.types.delete_project_response.DeleteProjectResponse":
+        """<p>Deletes a project.</p>
+
+        Args:
+            project_arn: <p>The Amazon Resource Name (ARN) of the project to delete.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.delete_project_request.DeleteProjectRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.delete_project_response.DeleteProjectResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.delete_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.delete_project.delete_project(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.delete_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.delete_project.delete_project(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteProject")
+        )
+        input_: capo_textract.types.delete_project_request.DeleteProjectRequest = {
+            "project_arn": project_arn
         }
 
         response = execute_pipeline(
@@ -946,6 +1390,73 @@ class TextractClient:
         response.response.close()
         return response.output
 
+    def get_blueprint(
+        self,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        blueprint_version: Optional[
+            "capo_textract.types.blueprint_version.BlueprintVersion"
+        ] = None,
+    ) -> "capo_textract.types.get_blueprint_response.GetBlueprintResponse":
+        """<p>Gets the details of a blueprint, including its schema, encryption settings, and timestamps.</p>
+
+        Args:
+            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to retrieve.</p>
+            blueprint_version: <p>The version of the blueprint to retrieve. If omitted, the latest version is returned.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.get_blueprint_request.GetBlueprintRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.get_blueprint_response.GetBlueprintResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.get_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.get_blueprint.get_blueprint(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.get_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.get_blueprint.get_blueprint(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetBlueprint")
+        )
+        input_: capo_textract.types.get_blueprint_request.GetBlueprintRequest = {
+            "blueprint_arn": blueprint_arn
+        }
+        if blueprint_version is not None:
+            input_["blueprint_version"] = blueprint_version
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_document_analysis(
         self,
         job_id: "capo_textract.types.job_id.JobId",
@@ -1012,6 +1523,69 @@ class TextractClient:
             input_["max_results"] = max_results
         if next_token is not None:
             input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_document_insights(
+        self,
+        job_arn: "capo_textract.types.job_arn.JobArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+    ) -> (
+        "capo_textract.types.get_document_insights_response.GetDocumentInsightsResponse"
+    ):
+        """<p>Gets the status and results of a document insights job that was started by <a>StartDocumentInsights</a>.</p>
+
+        Args:
+            job_arn: <p>The Amazon Resource Name (ARN) of the document insights job to retrieve.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_job_id_exception.InvalidJobIdException: <p>An invalid job identifier was passed to an asynchronous analysis operation.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.get_document_insights_request.GetDocumentInsightsRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.get_document_insights_response.GetDocumentInsightsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.get_document_insights
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.get_document_insights.get_document_insights(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.get_document_insights
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.get_document_insights.get_document_insights(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetDocumentInsights")
+        )
+        input_: capo_textract.types.get_document_insights_request.GetDocumentInsightsRequest = {
+            "job_arn": job_arn
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1303,6 +1877,67 @@ class TextractClient:
         response.response.close()
         return response.output
 
+    def get_project(
+        self,
+        project_arn: "capo_textract.types.project_arn.ProjectArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+    ) -> "capo_textract.types.get_project_response.GetProjectResponse":
+        """<p>Gets the details of a project, including its configuration, status, and timestamps.</p>
+
+        Args:
+            project_arn: <p>The Amazon Resource Name (ARN) of the project to retrieve.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.get_project_request.GetProjectRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.get_project_response.GetProjectResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.get_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.get_project.get_project(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.get_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.get_project.get_project(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetProject")
+        )
+        input_: capo_textract.types.get_project_request.GetProjectRequest = {
+            "project_arn": project_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def list_adapters(
         self,
         *,
@@ -1518,6 +2153,226 @@ class TextractClient:
             if not _token:
                 break
 
+    def list_blueprints(
+        self,
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
+        next_token: Optional[
+            "capo_textract.types.intelligence_pagination_token.IntelligencePaginationToken"
+        ] = None,
+        blueprint_arn: Optional[
+            "capo_textract.types.blueprint_arn.BlueprintArn"
+        ] = None,
+        project_filter: Optional[
+            "capo_textract.types.project_filter.ProjectFilter"
+        ] = None,
+        resource_owner: Optional[
+            "capo_textract.types.resource_owner.ResourceOwner"
+        ] = None,
+    ) -> "capo_textract.types.list_blueprints_response.ListBlueprintsResponse":
+        """<p>Lists the blueprints that are available to the caller, with optional filtering by project and resource owner. The results are paginated. If the response includes a <code>NextToken</code> value, pass it in a subsequent call to retrieve the next page of results.</p>
+
+        Args:
+            max_results: <p>The maximum number of blueprints to return in each page of results. If you don't specify a value, the service selects a default page size. Use the <code>NextToken</code> value in the response to retrieve any remaining results.</p>
+            next_token: <p>A pagination token returned from a previous call to <code>ListBlueprints</code>. Use it to retrieve the next page of results.</p>
+            blueprint_arn: <p>The Amazon Resource Name (ARN) of a blueprint to filter the results by.</p>
+            project_filter: <p>A filter that limits the results to blueprints associated with the specified project.</p>
+            resource_owner: <p>A filter that limits the results to blueprints owned by your account or to blueprints provided by Amazon Textract.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.list_blueprints_request.ListBlueprintsRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.list_blueprints_response.ListBlueprintsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.list_blueprints
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.list_blueprints.list_blueprints(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.list_blueprints
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.list_blueprints.list_blueprints(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListBlueprints")
+        )
+        input_: capo_textract.types.list_blueprints_request.ListBlueprintsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if blueprint_arn is not None:
+            input_["blueprint_arn"] = blueprint_arn
+        if project_filter is not None:
+            input_["project_filter"] = project_filter
+        if resource_owner is not None:
+            input_["resource_owner"] = resource_owner
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_blueprints(
+        self,
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
+        next_token: Optional[
+            "capo_textract.types.intelligence_pagination_token.IntelligencePaginationToken"
+        ] = None,
+        blueprint_arn: Optional[
+            "capo_textract.types.blueprint_arn.BlueprintArn"
+        ] = None,
+        project_filter: Optional[
+            "capo_textract.types.project_filter.ProjectFilter"
+        ] = None,
+        resource_owner: Optional[
+            "capo_textract.types.resource_owner.ResourceOwner"
+        ] = None,
+    ) -> "Iterator[capo_textract.types.blueprint_summary.BlueprintSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_blueprints(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                blueprint_arn=blueprint_arn,
+                project_filter=project_filter,
+                resource_owner=resource_owner,
+            )
+            _page = _resolve_path(_response, ("blueprints",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_projects(
+        self,
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
+        next_token: Optional[
+            "capo_textract.types.intelligence_pagination_token.IntelligencePaginationToken"
+        ] = None,
+        blueprint_filter: Optional[
+            "capo_textract.types.blueprint_filter.BlueprintFilter"
+        ] = None,
+    ) -> "capo_textract.types.list_projects_response.ListProjectsResponse":
+        """<p>Lists the projects that are available to the caller, with optional filtering by blueprint. The results are paginated. If the response includes a <code>NextToken</code> value, pass it in a subsequent call to retrieve the next page of results.</p>
+
+        Args:
+            max_results: <p>The maximum number of projects to return in each page of results. If you don't specify a value, the service selects a default page size. Use the <code>NextToken</code> value in the response to retrieve any remaining results.</p>
+            next_token: <p>A pagination token returned from a previous call to <code>ListProjects</code>. Use it to retrieve the next page of results.</p>
+            blueprint_filter: <p>A filter that limits the results to projects associated with the specified blueprint.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.list_projects_request.ListProjectsRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.list_projects_response.ListProjectsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.list_projects
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.list_projects.list_projects(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.list_projects
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.list_projects.list_projects(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListProjects")
+        )
+        input_: capo_textract.types.list_projects_request.ListProjectsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if blueprint_filter is not None:
+            input_["blueprint_filter"] = blueprint_filter
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_projects(
+        self,
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        max_results: Optional["capo_textract.types.max_results.MaxResults"] = None,
+        next_token: Optional[
+            "capo_textract.types.intelligence_pagination_token.IntelligencePaginationToken"
+        ] = None,
+        blueprint_filter: Optional[
+            "capo_textract.types.blueprint_filter.BlueprintFilter"
+        ] = None,
+    ) -> "Iterator[capo_textract.types.project_summary.ProjectSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_projects(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                blueprint_filter=blueprint_filter,
+            )
+            _page = _resolve_path(_response, ("projects",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_tags_for_resource(
         self,
         resource_arn: "capo_textract.types.amazon_resource_name.AmazonResourceName",
@@ -1678,6 +2533,97 @@ class TextractClient:
             input_["queries_config"] = queries_config
         if adapters_config is not None:
             input_["adapters_config"] = adapters_config
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_document_insights(
+        self,
+        input_configuration: "capo_textract.types.input_configuration.InputConfiguration",
+        output_configuration: "capo_textract.types.output_configuration.OutputConfiguration",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        project_arn: Optional["capo_textract.types.project_arn.ProjectArn"] = None,
+        blueprints: Optional[
+            "capo_textract.types.blueprint_items.BlueprintItems"
+        ] = None,
+        encryption_configuration: Optional[
+            "capo_textract.types.encryption_configuration.EncryptionConfiguration"
+        ] = None,
+        notification_configuration: Optional[
+            "capo_textract.types.notification_configuration.NotificationConfiguration"
+        ] = None,
+        tags: Optional["capo_textract.types.tag_map.TagMap"] = None,
+    ) -> "capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse":
+        """<p>Starts an asynchronous job that analyzes a document using the configuration defined by a project or a set of blueprints. Use <a>GetDocumentInsights</a> to retrieve the results of the job.</p>
+
+        Args:
+            input_configuration: <p>The Amazon S3 location of the input document to analyze.</p>
+            output_configuration: <p>The Amazon S3 location where the analysis results are written.</p>
+            project_arn: <p>The Amazon Resource Name (ARN) of the project whose configuration is used to analyze the document.</p>
+            blueprints: <p>The blueprints used to extract custom structured output from the document.</p>
+            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the analysis output. If you don't specify a value, Amazon Textract encrypts the output using an AWS owned key.</p>
+            notification_configuration: <p>Notification settings for the job.</p>
+            tags: <p>A set of tags (key-value pairs) to assign to the document insights job.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Textract service limit was exceeded. For example, if you start too many asynchronous jobs concurrently, calls to start operations (<code>StartDocumentTextDetection</code>, for example) raise a LimitExceededException exception (HTTP status code: 400) until the number of concurrently running jobs is below the Amazon Textract service limit. </p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.start_document_insights_request.StartDocumentInsightsRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.start_document_insights_response.StartDocumentInsightsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.start_document_insights
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.start_document_insights.start_document_insights(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.start_document_insights
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.start_document_insights.start_document_insights(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartDocumentInsights")
+        )
+        input_: capo_textract.types.start_document_insights_request.StartDocumentInsightsRequest = {
+            "input_configuration": input_configuration,
+            "output_configuration": output_configuration,
+        }
+        if project_arn is not None:
+            input_["project_arn"] = project_arn
+        if blueprints is not None:
+            input_["blueprints"] = blueprints
+        if encryption_configuration is not None:
+            input_["encryption_configuration"] = encryption_configuration
+        if notification_configuration is not None:
+            input_["notification_configuration"] = notification_configuration
+        if tags is not None:
+            input_["tags"] = tags
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2162,6 +3108,183 @@ class TextractClient:
             input_["adapter_name"] = adapter_name
         if auto_update is not None:
             input_["auto_update"] = auto_update
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_blueprint(
+        self,
+        blueprint_arn: "capo_textract.types.blueprint_arn.BlueprintArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        schema: Optional["capo_textract.types.blueprint_schema.BlueprintSchema"] = None,
+        encryption_configuration: Optional[
+            "capo_textract.types.encryption_configuration.EncryptionConfiguration"
+        ] = None,
+    ) -> "capo_textract.types.update_blueprint_response.UpdateBlueprintResponse":
+        """<p>Updates an existing blueprint, replacing its schema and, optionally, its encryption configuration.</p>
+
+        Args:
+            blueprint_arn: <p>The Amazon Resource Name (ARN) of the blueprint to update.</p>
+            schema: <p>The updated schema of the blueprint, which defines the fields to extract and their expected structure.</p>
+            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the blueprint at rest.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.update_blueprint_request.UpdateBlueprintRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.update_blueprint_response.UpdateBlueprintResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.update_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.update_blueprint.update_blueprint(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.update_blueprint
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.update_blueprint.update_blueprint(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateBlueprint")
+        )
+        input_: capo_textract.types.update_blueprint_request.UpdateBlueprintRequest = {
+            "blueprint_arn": blueprint_arn
+        }
+        if schema is not None:
+            input_["schema"] = schema
+        if encryption_configuration is not None:
+            input_["encryption_configuration"] = encryption_configuration
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_project(
+        self,
+        project_arn: "capo_textract.types.project_arn.ProjectArn",
+        *,
+        config_overrides: Optional[TextractClientConfig] = None,
+        project_description: Optional[
+            "capo_textract.types.project_description.ProjectDescription"
+        ] = None,
+        extraction_configuration: Optional[
+            "capo_textract.types.extraction_configuration.ExtractionConfiguration"
+        ] = None,
+        generative_configuration: Optional[
+            "capo_textract.types.generative_configuration.GenerativeConfiguration"
+        ] = None,
+        custom_configuration: Optional[
+            "capo_textract.types.custom_configuration.CustomConfiguration"
+        ] = None,
+        splitter_configuration: Optional[
+            "capo_textract.types.splitter_configuration.SplitterConfiguration"
+        ] = None,
+        sensitive_data_configuration: Optional[
+            "capo_textract.types.sensitive_data_configuration.SensitiveDataConfiguration"
+        ] = None,
+        encryption_configuration: Optional[
+            "capo_textract.types.encryption_configuration.EncryptionConfiguration"
+        ] = None,
+    ) -> "capo_textract.types.update_project_response.UpdateProjectResponse":
+        """<p>Updates the configuration of an existing project. If you omit a configuration, UpdateProject leaves it unchanged. A configuration that you supply replaces the stored one, so include every setting that you want to keep.</p>
+
+        Args:
+            project_arn: <p>The Amazon Resource Name (ARN) of the project to update.</p>
+            project_description: <p>The updated description of the project.</p>
+            extraction_configuration: <p>The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format. Replaces the stored extraction configuration.</p>
+            generative_configuration: <p>The configuration that controls generative capabilities such as summarization and figure captioning. Replaces the stored generative configuration, so a capability that you omit is turned off.</p>
+            custom_configuration: <p>The configuration that associates blueprints with the project for custom output extraction. Replaces the stored custom configuration. To disable custom configuration, specify an empty <code>Blueprints</code> list.</p>
+            splitter_configuration: <p>The configuration that controls whether multi-document packets are split into individual documents. Replaces the stored splitter configuration.</p>
+            sensitive_data_configuration: <p>The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII). Replaces the stored sensitive data configuration. To turn off detection, set <code>DetectionMode</code> to <code>DISABLED</code>.</p>
+            encryption_configuration: <p>The AWS KMS encryption configuration used to encrypt the project at rest.</p>
+
+        Raises:
+            capo_textract.errors.access_denied_exception.AccessDeniedException: <p>You aren't authorized to perform the action. Use the Amazon Resource Name (ARN) of an authorized user or IAM role to perform the operation.</p>
+            capo_textract.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_textract.errors.internal_server_error.InternalServerError: <p>Amazon Textract experienced a service issue. Try your call again.</p>
+            capo_textract.errors.invalid_parameter_exception.InvalidParameterException: <p>An input parameter violated a constraint. For example, in synchronous operations, an <code>InvalidParameterException</code> exception occurs when neither of the <code>S3Object</code> or <code>Bytes</code> values are supplied in the <code>Document</code> request parameter. Validate your parameter before calling the API operation again.</p>
+            capo_textract.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Textract service limit was exceeded. For example, if you start too many asynchronous jobs concurrently, calls to start operations (<code>StartDocumentTextDetection</code>, for example) raise a LimitExceededException exception (HTTP status code: 400) until the number of concurrently running jobs is below the Amazon Textract service limit. </p>
+            capo_textract.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException: <p>The number of requests exceeded your throughput limit. If you want to increase this limit, contact Amazon Textract.</p>
+            capo_textract.errors.resource_not_found_exception.ResourceNotFoundException: <p> Returned when an operation tried to access a nonexistent resource. </p>
+            capo_textract.errors.validation_exception.ValidationException: <p> Indicates that a request was not valid. Check request for proper formatting. </p>
+            capo_textract.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_textract.types.update_project_request.UpdateProjectRequest]",
+        ) -> OperationResponse[
+            "capo_textract.types.update_project_response.UpdateProjectResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_textract._operations.textract.aws_json1_1.update_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.aws_json1_1.update_project.update_project(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_textract._operations.textract.rpcv2_cbor.update_project
+
+                output, http_response = (
+                    capo_textract._operations.textract.rpcv2_cbor.update_project.update_project(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateProject")
+        )
+        input_: capo_textract.types.update_project_request.UpdateProjectRequest = {
+            "project_arn": project_arn
+        }
+        if project_description is not None:
+            input_["project_description"] = project_description
+        if extraction_configuration is not None:
+            input_["extraction_configuration"] = extraction_configuration
+        if generative_configuration is not None:
+            input_["generative_configuration"] = generative_configuration
+        if custom_configuration is not None:
+            input_["custom_configuration"] = custom_configuration
+        if splitter_configuration is not None:
+            input_["splitter_configuration"] = splitter_configuration
+        if sensitive_data_configuration is not None:
+            input_["sensitive_data_configuration"] = sensitive_data_configuration
+        if encryption_configuration is not None:
+            input_["encryption_configuration"] = encryption_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

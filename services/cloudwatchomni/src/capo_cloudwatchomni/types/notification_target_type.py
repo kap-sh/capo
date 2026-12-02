@@ -7,6 +7,7 @@ NotificationTargetType: TypeAlias = Literal[
     "sns",
     "slack",
     "pagerduty",
+    "investigation",
 ]
 
 

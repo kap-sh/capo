@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_opensearch.types.aiml_options_status
     import capo_opensearch.types.auto_tune_options_status
     import capo_opensearch.types.automated_snapshot_pause_options_status
+    import capo_opensearch.types.catalog_options_status
     import capo_opensearch.types.change_progress_details
     import capo_opensearch.types.cluster_config_status
     import capo_opensearch.types.cognito_options_status
@@ -79,6 +80,10 @@ class DomainConfig(TypedDict, closed=True):
         "capo_opensearch.types.log_publishing_options_status.LogPublishingOptionsStatus"
     ]
     """<p>Key-value pairs to configure log publishing.</p>"""
+    catalog_options: NotRequired[
+        "capo_opensearch.types.catalog_options_status.CatalogOptionsStatus"
+    ]
+    """<p>The catalog options configured for the domain and their current status.</p>"""
     domain_endpoint_options: NotRequired[
         "capo_opensearch.types.domain_endpoint_options_status.DomainEndpointOptionsStatus"
     ]
@@ -224,6 +229,14 @@ def serialize_json(value: DomainConfig) -> dict:
         out["LogPublishingOptions"] = (
             capo_opensearch.types.log_publishing_options_status.serialize_json(
                 value["log_publishing_options"]
+            )
+        )
+    if "catalog_options" in value:
+        import capo_opensearch.types.catalog_options_status
+
+        out["CatalogOptions"] = (
+            capo_opensearch.types.catalog_options_status.serialize_json(
+                value["catalog_options"]
             )
         )
     if "domain_endpoint_options" in value:
@@ -419,6 +432,14 @@ def deserialize_json(data: dict) -> DomainConfig:
         out["log_publishing_options"] = (
             capo_opensearch.types.log_publishing_options_status.deserialize_json(
                 data["LogPublishingOptions"]
+            )
+        )
+    if data.get("CatalogOptions") is not None:
+        import capo_opensearch.types.catalog_options_status
+
+        out["catalog_options"] = (
+            capo_opensearch.types.catalog_options_status.deserialize_json(
+                data["CatalogOptions"]
             )
         )
     if data.get("DomainEndpointOptions") is not None:

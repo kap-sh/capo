@@ -9,6 +9,7 @@ DictionaryLanguage: TypeAlias = Literal[
     "deu",
     "spa",
     "por",
+    "ara",
 ]
 
 

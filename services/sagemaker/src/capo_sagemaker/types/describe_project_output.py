@@ -7,9 +7,11 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_sagemaker.types.entity_description
     import capo_sagemaker.types.project_arn
+    import capo_sagemaker.types.project_config_details
     import capo_sagemaker.types.project_entity_name
     import capo_sagemaker.types.project_id
     import capo_sagemaker.types.project_status
+    import capo_sagemaker.types.project_type
     import capo_sagemaker.types.service_catalog_provisioned_product_details
     import capo_sagemaker.types.service_catalog_provisioning_details
     import capo_sagemaker.types.template_provider_detail_list
@@ -50,6 +52,12 @@ class DescribeProjectOutput(TypedDict, closed=True):
     last_modified_time: NotRequired["capo_sagemaker.types.timestamp.Timestamp"]
     """<p>The timestamp when project was last modified.</p>"""
     last_modified_by: NotRequired["capo_sagemaker.types.user_context.UserContext"]
+    project_type: NotRequired["capo_sagemaker.types.project_type.ProjectType"]
+    """<p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>"""
+    project_config_details: NotRequired[
+        "capo_sagemaker.types.project_config_details.ProjectConfigDetails"
+    ]
+    """<p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -119,6 +127,20 @@ def serialize_aws_json_1_1(value: DescribeProjectOutput) -> dict:
         out["LastModifiedBy"] = (
             capo_sagemaker.types.user_context.serialize_aws_json_1_1(
                 value["last_modified_by"]
+            )
+        )
+    if "project_type" in value:
+        import capo_sagemaker.types.project_type
+
+        out["ProjectType"] = capo_sagemaker.types.project_type.serialize_aws_json_1_1(
+            value["project_type"]
+        )
+    if "project_config_details" in value:
+        import capo_sagemaker.types.project_config_details
+
+        out["ProjectConfigDetails"] = (
+            capo_sagemaker.types.project_config_details.serialize_aws_json_1_1(
+                value["project_config_details"]
             )
         )
     return out
@@ -192,6 +214,22 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeProjectOutput:
         out["last_modified_by"] = (
             capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
+            )
+        )
+    if data.get("ProjectType") is not None:
+        import capo_sagemaker.types.project_type
+
+        out["project_type"] = (
+            capo_sagemaker.types.project_type.deserialize_aws_json_1_1(
+                data["ProjectType"]
+            )
+        )
+    if data.get("ProjectConfigDetails") is not None:
+        import capo_sagemaker.types.project_config_details
+
+        out["project_config_details"] = (
+            capo_sagemaker.types.project_config_details.deserialize_aws_json_1_1(
+                data["ProjectConfigDetails"]
             )
         )
     return out

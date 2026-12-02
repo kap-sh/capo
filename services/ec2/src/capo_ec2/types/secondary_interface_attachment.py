@@ -23,6 +23,8 @@ class SecondaryInterfaceAttachment(TypedDict, closed=True):
     """<p>Indicates whether the secondary interface is deleted when the instance is terminated.</p> <p>The only supported value for this field is <code>true</code>.</p>"""
     device_index: NotRequired["capo_ec2.types.integer.Integer"]
     """<p>The device index of the secondary interface.</p>"""
+    ena_queue_count: NotRequired["capo_ec2.types.integer.Integer"]
+    """<p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>"""
     instance_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the instance to which the secondary interface is attached.</p>"""
     instance_owner_id: NotRequired["capo_ec2.types.string.String"]
@@ -55,6 +57,8 @@ def serialize_ec2_query(
         )
     if "device_index" in value:
         pairs.append((f"{key_prefix}DeviceIndex", str(value["device_index"])))
+    if "ena_queue_count" in value:
+        pairs.append((f"{key_prefix}EnaQueueCount", str(value["ena_queue_count"])))
     if "instance_id" in value:
         pairs.append((f"{key_prefix}InstanceId", str(value["instance_id"])))
     if "instance_owner_id" in value:
@@ -91,6 +95,9 @@ def deserialize_ec2_query(el: Element) -> SecondaryInterfaceAttachment:
     child_device_index = el.find("deviceIndex")
     if child_device_index is not None:
         out["device_index"] = int(child_device_index.text or "")
+    child_ena_queue_count = el.find("enaQueueCount")
+    if child_ena_queue_count is not None:
+        out["ena_queue_count"] = int(child_ena_queue_count.text or "")
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
         out["instance_id"] = str(child_instance_id.text or "")

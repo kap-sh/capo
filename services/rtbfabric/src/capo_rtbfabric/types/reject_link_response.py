@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import datetime
 
     import capo_rtbfabric.types.connectivity_type
+    import capo_rtbfabric.types.error_details
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.link_attributes
     import capo_rtbfabric.types.link_direction
@@ -45,6 +46,8 @@ class RejectLinkResponse(TypedDict, closed=True):
         "capo_rtbfabric.types.connectivity_type.ConnectivityType"
     ]
     """<p>The connectivity type of the link.</p>"""
+    error_details: NotRequired["capo_rtbfabric.types.error_details.ErrorDetails"]
+    """<p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>"""
     link_id: "capo_rtbfabric.types.link_id.LinkId"
     """<p>The unique identifier of the link.</p>"""
 
@@ -106,6 +109,12 @@ def serialize_json(value: RejectLinkResponse) -> dict:
 
         out["connectivityType"] = capo_rtbfabric.types.connectivity_type.serialize_json(
             value["connectivity_type"]
+        )
+    if "error_details" in value:
+        import capo_rtbfabric.types.error_details
+
+        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
+            value["error_details"]
         )
     out["linkId"] = value["link_id"]
     return out
@@ -192,6 +201,12 @@ def deserialize_json(data: dict) -> RejectLinkResponse:
             capo_rtbfabric.types.connectivity_type.deserialize_json(
                 data["connectivityType"]
             )
+        )
+    if data.get("errorDetails") is not None:
+        import capo_rtbfabric.types.error_details
+
+        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+            data["errorDetails"]
         )
     if data.get("linkId") is not None:
         out["link_id"] = data["linkId"]

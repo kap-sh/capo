@@ -21,7 +21,7 @@ class GetTopPathStatisticsByTrafficRequest(TypedDict, closed=True):
     web_acl_arn: "capo_wafv2.types.resource_arn.ResourceArn"
     """<p>The Amazon Resource Name (ARN) of the web ACL for which you want to retrieve path statistics.</p>"""
     scope: "capo_wafv2.types.scope.Scope"
-    """<p>Specifies whether the web ACL is for an Amazon Web Services CloudFront distribution or for a regional application. A regional application can be an Application Load Balancer, an AppSync GraphQL API, an Amazon Cognito user pool, an Amazon Web Services App Runner service, or an Amazon Web Services Verified Access instance.</p>"""
+    """<p>Specifies whether the web ACL is for an Amazon Web Services CloudFront distribution or for a regional application. A regional application can be an Application Load Balancer, an Elastic Load Balancing for Envoy proxy, an AppSync GraphQL API, an Amazon Cognito user pool, an Amazon Web Services App Runner service, or an Amazon Web Services Verified Access instance.</p>"""
     uri_path_prefix: NotRequired[
         "capo_wafv2.types.uri_path_prefix_string.UriPathPrefixString"
     ]

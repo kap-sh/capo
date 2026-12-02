@@ -13,14 +13,14 @@ class ResultReuseInformation(TypedDict, closed=True):
     """<p>True if a previous query result was reused; false if the result was generated from a new run of the query.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResultReuseInformation) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ResultReuseInformation) -> dict:
     out: dict = {}
     out["ReusedPreviousResult"] = value.get("reused_previous_result", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResultReuseInformation:
+def deserialize_json(data: dict) -> ResultReuseInformation:
     out: ResultReuseInformation = {}  # type: ignore[typeddict-item]
     if data.get("ReusedPreviousResult") is not None:
         out["reused_previous_result"] = data["ReusedPreviousResult"]

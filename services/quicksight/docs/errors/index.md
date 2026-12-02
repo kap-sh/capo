@@ -28,5 +28,6 @@
 - [UnknownServiceError](UnknownServiceError.md)
 - [UnsupportedPricingPlanException](UnsupportedPricingPlanException.md)
 - [UnsupportedUserEditionException](UnsupportedUserEditionException.md)
+- [ValidationException](ValidationException.md)
 - [WaiterFailedError](WaiterFailedError.md)
 - [WaiterTimeoutError](WaiterTimeoutError.md)

@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_cloudfront.types.customizations
     import capo_cloudfront.types.domain_list
     import capo_cloudfront.types.managed_certificate_request
+    import capo_cloudfront.types.on_domain_takeover
     import capo_cloudfront.types.parameters
     import capo_cloudfront.types.string
     import capo_cloudfront.types.tags
@@ -36,6 +37,10 @@ class CreateDistributionTenantRequest(TypedDict, closed=True):
     """<p>The configuration for the CloudFront managed ACM certificate request.</p>"""
     enabled: NotRequired["capo_cloudfront.types.boolean.boolean"]
     """<p>Indicates whether the distribution tenant should be enabled when created. If the distribution tenant is disabled, the distribution tenant won't serve traffic.</p>"""
+    on_domain_takeover: NotRequired[
+        "capo_cloudfront.types.on_domain_takeover.OnDomainTakeover"
+    ]
+    """<p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>"""
 
 
 # --- restXml ser/de ---
@@ -74,6 +79,12 @@ def serialize_xml(
         )
     if "enabled" in value:
         SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
+    if "on_domain_takeover" in value:
+        import capo_cloudfront.types.on_domain_takeover
+
+        capo_cloudfront.types.on_domain_takeover.serialize_xml(
+            value["on_domain_takeover"], el, "OnDomainTakeover"
+        )
 
 
 def deserialize_xml(el: Element) -> CreateDistributionTenantRequest:
@@ -131,4 +142,13 @@ def deserialize_xml(el: Element) -> CreateDistributionTenantRequest:
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
         out["enabled"] = (child_enabled.text or "").lower() == "true"
+    child_on_domain_takeover = el.find("OnDomainTakeover")
+    if child_on_domain_takeover is not None:
+        import capo_cloudfront.types.on_domain_takeover
+
+        out["on_domain_takeover"] = (
+            capo_cloudfront.types.on_domain_takeover.deserialize_xml(
+                child_on_domain_takeover
+            )
+        )
     return out

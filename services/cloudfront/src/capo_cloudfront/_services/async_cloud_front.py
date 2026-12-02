@@ -330,6 +330,7 @@ if TYPE_CHECKING:
     import capo_cloudfront.types.long
     import capo_cloudfront.types.managed_certificate_request
     import capo_cloudfront.types.monitoring_subscription
+    import capo_cloudfront.types.on_domain_takeover
     import capo_cloudfront.types.origin_access_control_config
     import capo_cloudfront.types.origin_access_control_summary
     import capo_cloudfront.types.origin_request_policy_config
@@ -408,6 +409,7 @@ if TYPE_CHECKING:
     import capo_cloudfront.types.update_vpc_origin_result
     import capo_cloudfront.types.verify_dns_configuration_request
     import capo_cloudfront.types.verify_dns_configuration_result
+    import capo_cloudfront.types.viewer_fallback
     import capo_cloudfront.types.vpc_origin_endpoint_config
 
 
@@ -1082,6 +1084,9 @@ class AsyncCloudFrontClient:
         tags: Optional["capo_cloudfront.types.tags.Tags"] = None,
         anycast_ip_list_id: Optional["capo_cloudfront.types.string.string"] = None,
         enabled: Optional["capo_cloudfront.types.boolean.boolean"] = None,
+        viewer_fallback: Optional[
+            "capo_cloudfront.types.viewer_fallback.ViewerFallback"
+        ] = None,
     ) -> "capo_cloudfront.types.create_connection_group_result.CreateConnectionGroupResult":
         """<p>Creates a connection group.</p>
 
@@ -1090,6 +1095,7 @@ class AsyncCloudFrontClient:
             ipv6_enabled: <p>Enable IPv6 for the connection group. The default is <code>true</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6">Enable IPv6</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
             anycast_ip_list_id: <p>The ID of the Anycast static IP list.</p>
             enabled: <p>Enable the connection group.</p>
+            viewer_fallback: <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1130,6 +1136,8 @@ class AsyncCloudFrontClient:
             input_["anycast_ip_list_id"] = anycast_ip_list_id
         if enabled is not None:
             input_["enabled"] = enabled
+        if viewer_fallback is not None:
+            input_["viewer_fallback"] = viewer_fallback
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1342,6 +1350,9 @@ class AsyncCloudFrontClient:
             "capo_cloudfront.types.managed_certificate_request.ManagedCertificateRequest"
         ] = None,
         enabled: Optional["capo_cloudfront.types.boolean.boolean"] = None,
+        on_domain_takeover: Optional[
+            "capo_cloudfront.types.on_domain_takeover.OnDomainTakeover"
+        ] = None,
     ) -> "capo_cloudfront.types.create_distribution_tenant_result.CreateDistributionTenantResult":
         """<p>Creates a distribution tenant.</p>
 
@@ -1354,6 +1365,7 @@ class AsyncCloudFrontClient:
             connection_group_id: <p>The ID of the connection group to associate with the distribution tenant.</p>
             managed_certificate_request: <p>The configuration for the CloudFront managed ACM certificate request.</p>
             enabled: <p>Indicates whether the distribution tenant should be enabled when created. If the distribution tenant is disabled, the distribution tenant won't serve traffic.</p>
+            on_domain_takeover: <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -1402,6 +1414,8 @@ class AsyncCloudFrontClient:
             input_["managed_certificate_request"] = managed_certificate_request
         if enabled is not None:
             input_["enabled"] = enabled
+        if on_domain_takeover is not None:
+            input_["on_domain_takeover"] = on_domain_takeover
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -9246,6 +9260,9 @@ class AsyncCloudFrontClient:
         ipv6_enabled: Optional["capo_cloudfront.types.boolean.boolean"] = None,
         anycast_ip_list_id: Optional["capo_cloudfront.types.string.string"] = None,
         enabled: Optional["capo_cloudfront.types.boolean.boolean"] = None,
+        viewer_fallback: Optional[
+            "capo_cloudfront.types.viewer_fallback.ViewerFallback"
+        ] = None,
     ) -> "capo_cloudfront.types.update_connection_group_result.UpdateConnectionGroupResult":
         """<p>Updates a connection group.</p>
 
@@ -9255,6 +9272,7 @@ class AsyncCloudFrontClient:
             if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the connection group that you're updating.</p>
             anycast_ip_list_id: <p>The ID of the Anycast static IP list.</p>
             enabled: <p>Whether the connection group is enabled.</p>
+            viewer_fallback: <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9296,6 +9314,8 @@ class AsyncCloudFrontClient:
             input_["anycast_ip_list_id"] = anycast_ip_list_id
         if enabled is not None:
             input_["enabled"] = enabled
+        if viewer_fallback is not None:
+            input_["viewer_fallback"] = viewer_fallback
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -9383,6 +9403,7 @@ class AsyncCloudFrontClient:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
             capo_cloudfront.errors.cname_already_exists.CNAMEAlreadyExists: <p>The CNAME specified is already defined for CloudFront.</p>
             capo_cloudfront.errors.continuous_deployment_policy_in_use.ContinuousDeploymentPolicyInUse: <p>You cannot delete a continuous deployment policy that is associated with a primary distribution.</p>
+            capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded: <p>The entity limit has been exceeded.</p>
             capo_cloudfront.errors.entity_not_found.EntityNotFound: <p>The entity was not found.</p>
             capo_cloudfront.errors.illegal_field_level_encryption_config_association_with_cache_behavior.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior: <p>The specified configuration for field-level encryption can't be associated with the specified cache behavior.</p>
             capo_cloudfront.errors.illegal_origin_access_configuration.IllegalOriginAccessConfiguration: <p>An origin cannot contain both an origin access control (OAC) and an origin access identity (OAI).</p>
@@ -9523,6 +9544,9 @@ class AsyncCloudFrontClient:
             "capo_cloudfront.types.managed_certificate_request.ManagedCertificateRequest"
         ] = None,
         enabled: Optional["capo_cloudfront.types.boolean.boolean"] = None,
+        on_domain_takeover: Optional[
+            "capo_cloudfront.types.on_domain_takeover.OnDomainTakeover"
+        ] = None,
     ) -> "capo_cloudfront.types.update_distribution_tenant_result.UpdateDistributionTenantResult":
         """<p>Updates a distribution tenant.</p>
 
@@ -9536,6 +9560,7 @@ class AsyncCloudFrontClient:
             if_match: <p>The value of the <code>ETag</code> header that you received when retrieving the distribution tenant to update. This value is returned in the response of the <code>GetDistributionTenant</code> API operation.</p>
             managed_certificate_request: <p>An object that contains the CloudFront managed ACM certificate request.</p>
             enabled: <p>Indicates whether the distribution tenant should be updated to an enabled state. If you update the distribution tenant and it's not enabled, the distribution tenant won't serve traffic.</p>
+            on_domain_takeover: <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
@@ -9586,6 +9611,8 @@ class AsyncCloudFrontClient:
             input_["managed_certificate_request"] = managed_certificate_request
         if enabled is not None:
             input_["enabled"] = enabled
+        if on_domain_takeover is not None:
+            input_["on_domain_takeover"] = on_domain_takeover
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -9740,9 +9767,11 @@ class AsyncCloudFrontClient:
 
         Raises:
             capo_cloudfront.errors.access_denied.AccessDenied: <p>Access denied.</p>
+            capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded: <p>The entity limit has been exceeded.</p>
             capo_cloudfront.errors.entity_not_found.EntityNotFound: <p>The entity was not found.</p>
             capo_cloudfront.errors.illegal_update.IllegalUpdate: <p>The update contains modifications that are not allowed.</p>
             capo_cloudfront.errors.invalid_argument.InvalidArgument: <p>An argument is invalid.</p>
+            capo_cloudfront.errors.invalid_association.InvalidAssociation: <p>The specified CloudFront resource can't be associated.</p>
             capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion: <p>The <code>If-Match</code> version is missing or not valid.</p>
             capo_cloudfront.errors.precondition_failed.PreconditionFailed: <p>The precondition in one or more of the request fields evaluated to <code>false</code>.</p>
             capo_cloudfront.errors.UnknownServiceError: The service returned an error code this client does not model.

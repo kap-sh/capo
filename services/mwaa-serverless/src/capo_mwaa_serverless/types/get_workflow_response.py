@@ -12,9 +12,11 @@ if TYPE_CHECKING:
     import capo_mwaa_serverless.types.engine_version
     import capo_mwaa_serverless.types.environment
     import capo_mwaa_serverless.types.generic_string
+    import capo_mwaa_serverless.types.identity_context_status
     import capo_mwaa_serverless.types.logging_configuration
     import capo_mwaa_serverless.types.name_string
     import capo_mwaa_serverless.types.network_configuration
+    import capo_mwaa_serverless.types.on_behalf_of_details
     import capo_mwaa_serverless.types.role_arn
     import capo_mwaa_serverless.types.schedule_configuration
     import capo_mwaa_serverless.types.timestamp_value
@@ -86,6 +88,14 @@ class GetWorkflowResponse(TypedDict, closed=True):
         "capo_mwaa_serverless.types.generic_string.GenericString"
     ]
     """<p>The workflow definition content.</p>"""
+    on_behalf_of: NotRequired[
+        "capo_mwaa_serverless.types.on_behalf_of_details.OnBehalfOfDetails"
+    ]
+    """<p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>"""
+    identity_context_status: NotRequired[
+        "capo_mwaa_serverless.types.identity_context_status.IdentityContextStatus"
+    ]
+    """<p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -198,6 +208,22 @@ def serialize_aws_json_1_0(value: GetWorkflowResponse) -> dict:
         out["TriggerMode"] = value["trigger_mode"]
     if "workflow_definition" in value:
         out["WorkflowDefinition"] = value["workflow_definition"]
+    if "on_behalf_of" in value:
+        import capo_mwaa_serverless.types.on_behalf_of_details
+
+        out["OnBehalfOf"] = (
+            capo_mwaa_serverless.types.on_behalf_of_details.serialize_aws_json_1_0(
+                value["on_behalf_of"]
+            )
+        )
+    if "identity_context_status" in value:
+        import capo_mwaa_serverless.types.identity_context_status
+
+        out["IdentityContextStatus"] = (
+            capo_mwaa_serverless.types.identity_context_status.serialize_aws_json_1_0(
+                value["identity_context_status"]
+            )
+        )
     return out
 
 
@@ -313,6 +339,22 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         out["trigger_mode"] = data["TriggerMode"]
     if data.get("WorkflowDefinition") is not None:
         out["workflow_definition"] = data["WorkflowDefinition"]
+    if data.get("OnBehalfOf") is not None:
+        import capo_mwaa_serverless.types.on_behalf_of_details
+
+        out["on_behalf_of"] = (
+            capo_mwaa_serverless.types.on_behalf_of_details.deserialize_aws_json_1_0(
+                data["OnBehalfOf"]
+            )
+        )
+    if data.get("IdentityContextStatus") is not None:
+        import capo_mwaa_serverless.types.identity_context_status
+
+        out["identity_context_status"] = (
+            capo_mwaa_serverless.types.identity_context_status.deserialize_aws_json_1_0(
+                data["IdentityContextStatus"]
+            )
+        )
     return out
 
 
@@ -323,5 +365,13 @@ def redact_sensitive(value: GetWorkflowResponse) -> dict[str, Any]:
 
         out["environment"] = capo_mwaa_serverless.types.environment.redact_sensitive(
             value["environment"]
+        )
+    if "on_behalf_of" in value:
+        import capo_mwaa_serverless.types.on_behalf_of_details
+
+        out["on_behalf_of"] = (
+            capo_mwaa_serverless.types.on_behalf_of_details.redact_sensitive(
+                value["on_behalf_of"]
+            )
         )
     return out

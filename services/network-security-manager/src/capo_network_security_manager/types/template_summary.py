@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.template_firewall_type
     import capo_network_security_manager.types.template_id
     import capo_network_security_manager.types.template_name
+    import capo_network_security_manager.types.template_owner
 
 
 class TemplateSummary(TypedDict, closed=True):
@@ -22,6 +23,10 @@ class TemplateSummary(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the template.</p>"""
     template_name: "capo_network_security_manager.types.template_name.TemplateName"
     """<p>The name of the template.</p>"""
+    template_owner: NotRequired[
+        "capo_network_security_manager.types.template_owner.TemplateOwner"
+    ]
+    """<p>The owner of the template. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – The template is in your account.</p> </li> <li> <p> <code>AWS</code> – The template is an AWS managed template.</p> </li> </ul>"""
     status: NotRequired[
         "capo_network_security_manager.types.entity_status.EntityStatus"
     ]
@@ -50,6 +55,14 @@ def serialize_json(value: TemplateSummary) -> dict:
     out["templateId"] = value["template_id"]
     out["templateArn"] = value["template_arn"]
     out["templateName"] = value["template_name"]
+    if "template_owner" in value:
+        import capo_network_security_manager.types.template_owner
+
+        out["templateOwner"] = (
+            capo_network_security_manager.types.template_owner.serialize_json(
+                value["template_owner"]
+            )
+        )
     if "status" in value:
         import capo_network_security_manager.types.entity_status
 
@@ -95,6 +108,14 @@ def deserialize_json(data: dict) -> TemplateSummary:
         out["template_name"] = data["templateName"]
     else:
         out["template_name"] = ""
+    if data.get("templateOwner") is not None:
+        import capo_network_security_manager.types.template_owner
+
+        out["template_owner"] = (
+            capo_network_security_manager.types.template_owner.deserialize_json(
+                data["templateOwner"]
+            )
+        )
     if data.get("status") is not None:
         import capo_network_security_manager.types.entity_status
 

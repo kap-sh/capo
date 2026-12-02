@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'."""
+"""<p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>"""
 SubscriberName: TypeAlias = str

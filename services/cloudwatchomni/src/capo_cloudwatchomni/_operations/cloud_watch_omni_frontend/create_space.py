@@ -21,6 +21,7 @@ import capo_cloudwatchomni.types.create_space_input
 import capo_cloudwatchomni.types.create_space_output
 import capo_cloudwatchomni.types.encryption_configuration
 import capo_cloudwatchomni.types.space
+import capo_cloudwatchomni.types.space_identity_center_configuration
 import capo_cloudwatchomni.types.tag_map
 from capo_cloudwatchomni._protocol import cbor
 from capo_cloudwatchomni._rule_engine._endpoint_rule_set import EndpointParams, resolve

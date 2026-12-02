@@ -135,6 +135,7 @@ if TYPE_CHECKING:
     import capo_network_firewall.types.firewall_policy_v2
     import capo_network_firewall.types.firewall_policy_v2_metadata
     import capo_network_firewall.types.firewall_rule_group
+    import capo_network_firewall.types.firewall_type
     import capo_network_firewall.types.flow
     import capo_network_firewall.types.flow_filters
     import capo_network_firewall.types.flow_operation_id
@@ -142,6 +143,7 @@ if TYPE_CHECKING:
     import capo_network_firewall.types.flow_operation_type
     import capo_network_firewall.types.get_analysis_report_results_request
     import capo_network_firewall.types.get_analysis_report_results_response
+    import capo_network_firewall.types.igw_firewall_configuration
     import capo_network_firewall.types.ips_rule_group
     import capo_network_firewall.types.list_analysis_reports_request
     import capo_network_firewall.types.list_analysis_reports_response
@@ -451,6 +453,9 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.associate_availability_zones_response.AssociateAvailabilityZonesResponse":
         """<p>Associates the specified Availability Zones with a transit gateway-attached firewall. For each Availability Zone, Network Firewall creates a firewall endpoint to process traffic. You can specify one or more Availability Zones where you want to deploy the firewall.</p> <p>After adding Availability Zones, you must update your transit gateway route tables to direct traffic through the new firewall endpoints. Use <a>DescribeFirewall</a> to monitor the status of the new endpoints.</p>
 
@@ -459,6 +464,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             availability_zone_mappings: <p>Required. The Availability Zones where you want to create firewall endpoints. You must specify at least one Availability Zone.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.insufficient_capacity_exception.InsufficientCapacityException: <p>Amazon Web Services doesn't currently have enough available capacity to fulfill your request. Try your request later. </p>
@@ -510,6 +516,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -533,6 +541,9 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.associate_firewall_policy_response.AssociateFirewallPolicyResponse":
         """<p>Associates a <a>FirewallPolicy</a> to a <a>Firewall</a>. </p> <p>A firewall policy defines how to monitor and manage your VPC network traffic, using a collection of inspection rule groups and other settings. Each firewall requires one firewall policy association, and you can use the same firewall policy for multiple firewalls. </p>
 
@@ -541,6 +552,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_policy_arn: <p>The Amazon Resource Name (ARN) of the firewall policy.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -591,6 +603,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -804,6 +818,9 @@ class AsyncNetworkFirewallClient:
         availability_zone_change_protection: Optional[
             "capo_network_firewall.types.boolean.Boolean"
         ] = None,
+        igw_firewall_configuration: Optional[
+            "capo_network_firewall.types.igw_firewall_configuration.IgwFirewallConfiguration"
+        ] = None,
         nat_gateway_create_mappings: Optional[
             "capo_network_firewall.types.nat_gateway_create_mappings_list.NatGatewayCreateMappingsList"
         ] = None,
@@ -834,6 +851,7 @@ class AsyncNetworkFirewallClient:
             transit_gateway_id: <p>Required when creating a transit gateway-attached firewall. The unique identifier of the transit gateway to attach to this firewall. You can provide either a transit gateway from your account or one that has been shared with you through Resource Access Manager.</p> <important> <p>After creating the firewall, you cannot change the transit gateway association. To use a different transit gateway, you must create a new firewall.</p> </important> <p>For information about creating firewalls, see <a>CreateFirewall</a>. For specific guidance about transit gateway-attached firewalls, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/tgw-firewall-considerations.html">Considerations for transit gateway-attached firewalls</a> in the <i>Network Firewall Developer Guide</i>.</p>
             availability_zone_mappings: <p>Required. The Availability Zones where you want to create firewall endpoints for a transit gateway-attached firewall. You must specify at least one Availability Zone. Consider enabling the firewall in every Availability Zone where you have workloads to maintain Availability Zone isolation.</p> <p>You can modify Availability Zones later using <a>AssociateAvailabilityZones</a> or <a>DisassociateAvailabilityZones</a>, but this may briefly disrupt traffic. The <code>AvailabilityZoneChangeProtection</code> setting controls whether you can make these modifications.</p>
             availability_zone_change_protection: <p>Optional. A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to <code>TRUE</code>, you cannot add or remove Availability Zones without first disabling this protection using <a>UpdateAvailabilityZoneChangeProtection</a>.</p> <p>Default value: <code>FALSE</code> </p>
+            igw_firewall_configuration: <p>Settings that make this firewall an internet gateway firewall. An internet gateway firewall inspects all traffic between a VPC and its internet gateway, without changes to your subnets or route tables. Amazon Web Services Network Security Manager creates and manages internet gateway firewalls on your behalf, so you don't include this setting when you create a standard Network Firewall firewall.</p> <p>When this setting is present, <code>FirewallName</code> must equal the <code>VpcId</code>, <code>AvailabilityZoneMappings</code> is required and must use Availability Zone IDs, and you can't specify <code>SubnetMappings</code> or a transit gateway.</p>
             nat_gateway_create_mappings: <p>The NAT gateways that Network Firewall creates for a proxy mode firewall, one for each Availability Zone. When you specify this, you create a proxy mode firewall. Destinations see the IP address of the NAT gateway in the client's Availability Zone as the source of the traffic.</p> <p>Specify one mapping for each Availability Zone in <code>VpcEndpoint</code>, and no other Availability Zones. Each NAT gateway subnet must be in the <code>VpcEndpoint</code> VPC and can't be one of the firewall endpoint subnets.</p> <p>You need permission to call the Amazon EC2 <code>CreateNatGateway</code> action.</p> <p>If Network Firewall can't set up an Availability Zone, for example because Amazon EC2 rejects the NAT gateway, it removes the Availability Zone from the firewall. It also deletes the NAT gateway that it created there. The Availability Zone's <code>Attachment</code> status is <code>FAILED</code>, and its status message explains why. You can add the Availability Zone again with <code>AssociateSubnets</code>. If no Availability Zone can be set up, the firewall status is <code>FAILED</code>.</p>
             proxy_settings: <p>The proxy settings for a proxy mode firewall: the ports and protocols on which the firewall's proxy listens for traffic, and optionally your own domain name and certificate. If you don't specify listeners, the firewall listens for HTTP on port 3128 and HTTPS on port 8443.</p> <p>To change the listeners later, use <code>UpdateProxySettings</code>.</p>
             vpc_endpoint: <p>The VPC and subnets for the endpoints of a proxy mode firewall. Network Firewall creates a firewall endpoint in each subnet that you specify. It also creates the firewall's NAT gateways in this VPC, in the subnets that you specify in <code>NatGatewayCreateMappings</code>.</p> <p>To create a proxy mode firewall, you must specify <code>VpcEndpoint</code> and <code>NatGatewayCreateMappings</code>, and you must not specify the top-level <code>VpcId</code> and <code>SubnetMappings</code>. Specify one subnet for each Availability Zone where you want to use the firewall.</p>
@@ -911,6 +929,8 @@ class AsyncNetworkFirewallClient:
             input_["availability_zone_change_protection"] = (
                 availability_zone_change_protection
             )
+        if igw_firewall_configuration is not None:
+            input_["igw_firewall_configuration"] = igw_firewall_configuration
         if nat_gateway_create_mappings is not None:
             input_["nat_gateway_create_mappings"] = nat_gateway_create_mappings
         if proxy_settings is not None:
@@ -1467,6 +1487,9 @@ class AsyncNetworkFirewallClient:
         firewall_arn: Optional[
             "capo_network_firewall.types.resource_arn.ResourceArn"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
         delete_associated_nat_gateways: Optional[
             "capo_network_firewall.types.boolean.Boolean"
         ] = None,
@@ -1476,6 +1499,7 @@ class AsyncNetworkFirewallClient:
         Args:
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
             delete_associated_nat_gateways: <p>Specifies whether to delete the NAT gateways that Network Firewall created for a proxy mode firewall when you delete the firewall. You can choose from the following values:</p> <ul> <li> <p> <code>FALSE</code> - Network Firewall detaches the NAT gateways from the firewall and keeps them. This is the default.</p> </li> <li> <p> <code>TRUE</code> - Network Firewall also deletes the NAT gateways. The firewall status stays <code>DELETING</code> until they're deleted. You need permission to call the Amazon EC2 <code>DeleteNatGateway</code> action.</p> </li> </ul> <p>You can't specify <code>TRUE</code> for a firewall that isn't a proxy mode firewall.</p>
 
         Raises:
@@ -1523,6 +1547,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_name"] = firewall_name
         if firewall_arn is not None:
             input_["firewall_arn"] = firewall_arn
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
         if delete_associated_nat_gateways is not None:
             input_["delete_associated_nat_gateways"] = delete_associated_nat_gateways
 
@@ -2168,12 +2194,16 @@ class AsyncNetworkFirewallClient:
         firewall_arn: Optional[
             "capo_network_firewall.types.resource_arn.ResourceArn"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.describe_firewall_response.DescribeFirewallResponse":
         """<p>Returns the data objects for the specified firewall. </p>
 
         Args:
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -2218,6 +2248,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_name"] = firewall_name
         if firewall_arn is not None:
             input_["firewall_arn"] = firewall_arn
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2532,12 +2564,16 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.describe_logging_configuration_response.DescribeLoggingConfigurationResponse":
         """<p>Returns the logging configuration for the specified firewall. </p>
 
         Args:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -2582,6 +2618,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3106,6 +3144,9 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.disassociate_availability_zones_response.DisassociateAvailabilityZonesResponse":
         """<p>Removes the specified Availability Zone associations from a transit gateway-attached firewall. This removes the firewall endpoints from these Availability Zones and stops traffic filtering in those zones. Before removing an Availability Zone, ensure you've updated your transit gateway route tables to redirect traffic appropriately.</p> <note> <p>If <code>AvailabilityZoneChangeProtection</code> is enabled, you must first disable it using <a>UpdateAvailabilityZoneChangeProtection</a>.</p> </note> <p>To verify the status of your Availability Zone changes, use <a>DescribeFirewall</a>.</p>
 
@@ -3114,6 +3155,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             availability_zone_mappings: <p>Required. The Availability Zones to remove from the firewall's configuration.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -3164,6 +3206,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3871,6 +3915,9 @@ class AsyncNetworkFirewallClient:
         max_results: Optional[
             "capo_network_firewall.types.pagination_max_results.PaginationMaxResults"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.list_firewalls_response.ListFirewallsResponse":
         """<p>Retrieves the metadata for the firewalls that you have defined. If you provide VPC identifiers in your request, this returns only the firewalls for those VPCs.</p> <p>Depending on your setting for max results and the number of firewalls, a single call might not return the full list. </p>
 
@@ -3878,6 +3925,7 @@ class AsyncNetworkFirewallClient:
             next_token: <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code> value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
             vpc_ids: <p>The unique identifiers of the VPCs that you want Network Firewall to retrieve the firewalls for. Leave this blank to retrieve all firewalls that you have defined.</p>
             max_results: <p>The maximum number of objects that you want Network Firewall to return for this request. If more objects are available, in the response, Network Firewall provides a <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>
+            firewall_type: <p>Specifies the firewall type to filter the results by. You can specify one of the following values:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - Returns only internet gateway firewalls, which Amazon Web Services Network Security Manager creates and manages for your VPCs.</p> </li> <li> <p> <code>FIREWALL</code> - Returns only standard Network Firewall firewalls.</p> </li> </ul> <p>If you don't specify a type, the default is to return firewalls of both types.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -3923,6 +3971,8 @@ class AsyncNetworkFirewallClient:
             input_["vpc_ids"] = vpc_ids
         if max_results is not None:
             input_["max_results"] = max_results
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3943,6 +3993,9 @@ class AsyncNetworkFirewallClient:
         max_results: Optional[
             "capo_network_firewall.types.pagination_max_results.PaginationMaxResults"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> (
         "AsyncIterator[capo_network_firewall.types.firewall_metadata.FirewallMetadata]"
     ):
@@ -3953,6 +4006,7 @@ class AsyncNetworkFirewallClient:
                 next_token=_token,
                 vpc_ids=vpc_ids,
                 max_results=max_results,
+                firewall_type=firewall_type,
             )
             _page = _resolve_path(_response, ("firewalls",))
             for _item in _page or []:
@@ -5499,6 +5553,9 @@ class AsyncNetworkFirewallClient:
         update_token: Optional[
             "capo_network_firewall.types.update_token.UpdateToken"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.update_firewall_analysis_settings_response.UpdateFirewallAnalysisSettingsResponse":
         """<p>Enables specific types of firewall analysis on a specific firewall you define.</p>
 
@@ -5507,6 +5564,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             update_token: <p>An optional token that you can use for optimistic locking. Network Firewall returns a token to your requests that access the firewall. The token marks the state of the firewall resource at the time of the request. </p> <p>To make an unconditional change to the firewall, omit the token in your update request. Without the token, Network Firewall performs your updates regardless of whether the firewall has changed since you last retrieved it.</p> <p>To make a conditional change to the firewall, provide the token in your update request. Network Firewall uses the token to ensure that the firewall hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall again to get a current copy of it with a new token. Reapply your changes as needed, then try the operation again using the new token. </p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -5556,6 +5614,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_name"] = firewall_name
         if update_token is not None:
             input_["update_token"] = update_token
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5579,6 +5639,9 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.update_firewall_delete_protection_response.UpdateFirewallDeleteProtectionResponse":
         """<p>Modifies the flag, <code>DeleteProtection</code>, which indicates whether it is possible to delete the firewall. If the flag is set to <code>TRUE</code>, the firewall is protected against deletion. This setting helps protect against accidentally deleting a firewall that's in use. </p>
 
@@ -5587,6 +5650,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             delete_protection: <p>A flag indicating whether it is possible to delete the firewall. A setting of <code>TRUE</code> indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to <code>TRUE</code>.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -5637,6 +5701,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5662,6 +5728,9 @@ class AsyncNetworkFirewallClient:
         description: Optional[
             "capo_network_firewall.types.description.Description"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.update_firewall_description_response.UpdateFirewallDescriptionResponse":
         """<p>Modifies the description for the specified firewall. Use the description to help you identify the firewall when you're working with it. </p>
 
@@ -5670,6 +5739,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             description: <p>The new description for the firewall. If you omit this setting, Network Firewall removes the description for the firewall.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -5719,6 +5789,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_name"] = firewall_name
         if description is not None:
             input_["description"] = description
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5744,6 +5816,9 @@ class AsyncNetworkFirewallClient:
         encryption_configuration: Optional[
             "capo_network_firewall.types.encryption_configuration.EncryptionConfiguration"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.update_firewall_encryption_configuration_response.UpdateFirewallEncryptionConfigurationResponse":
         """<p>A complex type that contains settings for encryption of your firewall resources.</p>
 
@@ -5751,6 +5826,7 @@ class AsyncNetworkFirewallClient:
             update_token: <p>An optional token that you can use for optimistic locking. Network Firewall returns a token to your requests that access the firewall. The token marks the state of the firewall resource at the time of the request. </p> <p>To make an unconditional change to the firewall, omit the token in your update request. Without the token, Network Firewall performs your updates regardless of whether the firewall has changed since you last retrieved it.</p> <p>To make a conditional change to the firewall, provide the token in your update request. Network Firewall uses the token to ensure that the firewall hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall again to get a current copy of it with a new token. Reapply your changes as needed, then try the operation again using the new token. </p>
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -5801,6 +5877,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_name"] = firewall_name
         if encryption_configuration is not None:
             input_["encryption_configuration"] = encryption_configuration
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5918,6 +5996,9 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
     ) -> "capo_network_firewall.types.update_firewall_policy_change_protection_response.UpdateFirewallPolicyChangeProtectionResponse":
         """<p>Modifies the flag, <code>ChangeProtection</code>, which indicates whether it is possible to change the firewall. If the flag is set to <code>TRUE</code>, the firewall is protected from changes. This setting helps protect against accidentally changing a firewall that's in use.</p>
 
@@ -5926,6 +6007,7 @@ class AsyncNetworkFirewallClient:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_policy_change_protection: <p>A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to <code>TRUE</code>.</p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
 
         Raises:
             capo_network_firewall.errors.internal_server_error.InternalServerError: <p>Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request. </p>
@@ -5976,6 +6058,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -6089,6 +6173,9 @@ class AsyncNetworkFirewallClient:
         firewall_name: Optional[
             "capo_network_firewall.types.resource_name.ResourceName"
         ] = None,
+        firewall_type: Optional[
+            "capo_network_firewall.types.firewall_type.FirewallType"
+        ] = None,
         logging_configuration: Optional[
             "capo_network_firewall.types.logging_configuration.LoggingConfiguration"
         ] = None,
@@ -6101,6 +6188,7 @@ class AsyncNetworkFirewallClient:
         Args:
             firewall_arn: <p>The Amazon Resource Name (ARN) of the firewall.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
             firewall_name: <p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
+            firewall_type: <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
             logging_configuration: <p>Defines how Network Firewall performs logging for a firewall. If you omit this setting, Network Firewall disables logging for the firewall.</p>
             enable_monitoring_dashboard: <p>A boolean that lets you enable or disable the detailed firewall monitoring dashboard on the firewall. </p> <p>The monitoring dashboard provides comprehensive visibility into your firewall's flow logs and alert logs. After you enable detailed monitoring, you can access these dashboards directly from the <b>Monitoring</b> page of the Network Firewall console.</p> <p> Specify <code>TRUE</code> to enable the the detailed monitoring dashboard on the firewall. Specify <code>FALSE</code> to disable the the detailed monitoring dashboard on the firewall. </p>
 
@@ -6149,6 +6237,8 @@ class AsyncNetworkFirewallClient:
             input_["firewall_arn"] = firewall_arn
         if firewall_name is not None:
             input_["firewall_name"] = firewall_name
+        if firewall_type is not None:
+            input_["firewall_type"] = firewall_type
         if logging_configuration is not None:
             input_["logging_configuration"] = logging_configuration
         if enable_monitoring_dashboard is not None:

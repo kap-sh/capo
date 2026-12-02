@@ -2,12 +2,13 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_rtbfabric.types.gateway_id
     import capo_rtbfabric.types.link_id
     import capo_rtbfabric.types.link_status
+    import capo_rtbfabric.types.update_id
 
 
 class UpdateLinkModuleFlowResponse(TypedDict, closed=True):
@@ -17,6 +18,8 @@ class UpdateLinkModuleFlowResponse(TypedDict, closed=True):
     """<p>The unique identifier of the link.</p>"""
     status: "capo_rtbfabric.types.link_status.LinkStatus"
     """<p>The status of the request.</p>"""
+    update_id: NotRequired["capo_rtbfabric.types.update_id.UpdateId"]
+    """<p>The ID of the update this call started.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -27,6 +30,8 @@ def serialize_json(value: UpdateLinkModuleFlowResponse) -> dict:
     import capo_rtbfabric.types.link_status
 
     out["status"] = capo_rtbfabric.types.link_status.serialize_json(value["status"])
+    if "update_id" in value:
+        out["updateId"] = value["update_id"]
     return out
 
 
@@ -50,4 +55,6 @@ def deserialize_json(data: dict) -> UpdateLinkModuleFlowResponse:
         import typing
 
         out["status"] = typing.cast("capo_rtbfabric.types.link_status.LinkStatus", "")
+    if data.get("updateId") is not None:
+        out["update_id"] = data["updateId"]
     return out

@@ -15,6 +15,7 @@ import capo_network_firewall.errors.invalid_request_exception
 import capo_network_firewall.errors.invalid_token_exception
 import capo_network_firewall.errors.resource_not_found_exception
 import capo_network_firewall.errors.throttling_exception
+import capo_network_firewall.types.firewall_type
 import capo_network_firewall.types.update_firewall_description_request
 import capo_network_firewall.types.update_firewall_description_response
 from capo_network_firewall._protocol import cbor

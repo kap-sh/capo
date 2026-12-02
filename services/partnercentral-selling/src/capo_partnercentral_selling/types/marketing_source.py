@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The source of the marketing activity. Valid values are <code>Marketing Activity</code> and <code>None</code>.</p>"""
 MarketingSource: TypeAlias = Literal[
     "Marketing Activity",
     "None",

@@ -11,11 +11,13 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.agent_runtime_artifact
     import capo_bedrock_agentcore_control.types.agent_runtime_id
     import capo_bedrock_agentcore_control.types.agent_runtime_name
+    import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
     import capo_bedrock_agentcore_control.types.agent_runtime_status
     import capo_bedrock_agentcore_control.types.agent_runtime_version
     import capo_bedrock_agentcore_control.types.allowed_ports
     import capo_bedrock_agentcore_control.types.authorizer_configuration
     import capo_bedrock_agentcore_control.types.capacity_provider_configuration
+    import capo_bedrock_agentcore_control.types.cpu_configurations
     import capo_bedrock_agentcore_control.types.date_timestamp
     import capo_bedrock_agentcore_control.types.description
     import capo_bedrock_agentcore_control.types.environment_variables_map
@@ -30,6 +32,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.runtime_hooks_configuration
     import capo_bedrock_agentcore_control.types.runtime_metadata_configuration
     import capo_bedrock_agentcore_control.types.workload_identity_details
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
 
 
 class GetAgentRuntimeResponse(TypedDict, closed=True):
@@ -79,6 +82,10 @@ class GetAgentRuntimeResponse(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.workload_identity_details.WorkloadIdentityDetails"
     ]
     """<p>The workload identity details for the AgentCore Runtime.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>"""
     agent_runtime_artifact: NotRequired[
         "capo_bedrock_agentcore_control.types.agent_runtime_artifact.AgentRuntimeArtifact"
     ]
@@ -123,6 +130,14 @@ class GetAgentRuntimeResponse(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.resource_configurations.ResourceConfigurations"
     ]
     """<p>The resource configurations for the AgentCore Runtime.</p>"""
+    cpu_configurations: NotRequired[
+        "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+    ]
+    """<p>The CPU configurations for the AgentCore Runtime.</p>"""
+    quarantine_status: NotRequired[
+        "capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.AgentRuntimeQuarantineStatus"
+    ]
+    """<p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -189,6 +204,8 @@ def serialize_json(value: GetAgentRuntimeResponse) -> dict:
                 value["workload_identity_details"]
             )
         )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     if "agent_runtime_artifact" in value:
         import capo_bedrock_agentcore_control.types.agent_runtime_artifact
 
@@ -269,6 +286,22 @@ def serialize_json(value: GetAgentRuntimeResponse) -> dict:
         out["resourceConfigurations"] = (
             capo_bedrock_agentcore_control.types.resource_configurations.serialize_json(
                 value["resource_configurations"]
+            )
+        )
+    if "cpu_configurations" in value:
+        import capo_bedrock_agentcore_control.types.cpu_configurations
+
+        out["cpuConfigurations"] = (
+            capo_bedrock_agentcore_control.types.cpu_configurations.serialize_json(
+                value["cpu_configurations"]
+            )
+        )
+    if "quarantine_status" in value:
+        import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
+
+        out["quarantineStatus"] = (
+            capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.serialize_json(
+                value["quarantine_status"]
             )
         )
     return out
@@ -377,6 +410,8 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
                 data["workloadIdentityDetails"]
             )
         )
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     if data.get("agentRuntimeArtifact") is not None:
         import capo_bedrock_agentcore_control.types.agent_runtime_artifact
 
@@ -457,6 +492,22 @@ def deserialize_json(data: dict) -> GetAgentRuntimeResponse:
         out["resource_configurations"] = (
             capo_bedrock_agentcore_control.types.resource_configurations.deserialize_json(
                 data["resourceConfigurations"]
+            )
+        )
+    if data.get("cpuConfigurations") is not None:
+        import capo_bedrock_agentcore_control.types.cpu_configurations
+
+        out["cpu_configurations"] = (
+            capo_bedrock_agentcore_control.types.cpu_configurations.deserialize_json(
+                data["cpuConfigurations"]
+            )
+        )
+    if data.get("quarantineStatus") is not None:
+        import capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status
+
+        out["quarantine_status"] = (
+            capo_bedrock_agentcore_control.types.agent_runtime_quarantine_status.deserialize_json(
+                data["quarantineStatus"]
             )
         )
     return out

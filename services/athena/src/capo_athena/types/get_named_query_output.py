@@ -13,24 +13,24 @@ class GetNamedQueryOutput(TypedDict, closed=True):
     """<p>Information about the query.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetNamedQueryOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetNamedQueryOutput) -> dict:
     out: dict = {}
     if "named_query" in value:
         import capo_athena.types.named_query
 
-        out["NamedQuery"] = capo_athena.types.named_query.serialize_aws_json_1_1(
+        out["NamedQuery"] = capo_athena.types.named_query.serialize_json(
             value["named_query"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetNamedQueryOutput:
+def deserialize_json(data: dict) -> GetNamedQueryOutput:
     out: GetNamedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("NamedQuery") is not None:
         import capo_athena.types.named_query
 
-        out["named_query"] = capo_athena.types.named_query.deserialize_aws_json_1_1(
+        out["named_query"] = capo_athena.types.named_query.deserialize_json(
             data["NamedQuery"]
         )
     return out

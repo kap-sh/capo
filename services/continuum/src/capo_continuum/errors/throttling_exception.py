@@ -8,7 +8,7 @@ from capo_continuum.errors import ServiceError
 
 class ThrottlingException_(TypedDict, closed=True):
     message: "str"
-    """Description of the throttling error."""
+    """<p>Description of the throttling error.</p>"""
 
 
 # --- restJson1 ser/de ---

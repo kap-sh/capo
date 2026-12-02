@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A model that the partner uses to deliver the solution to the customer.</p>"""
 DeliveryModel: TypeAlias = Literal[
     "SaaS or PaaS",
     "BYOL or AMI",

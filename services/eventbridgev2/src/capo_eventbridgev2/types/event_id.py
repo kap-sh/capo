@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Unique event ID assigned by the service."""
+"""<p>Unique event ID assigned by the service.</p>"""
 EventId: TypeAlias = str

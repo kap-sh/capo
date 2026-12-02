@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The review status of an opportunity.</p>"""
 ReviewStatus: TypeAlias = Literal[
     "Pending Submission",
     "Submitted",

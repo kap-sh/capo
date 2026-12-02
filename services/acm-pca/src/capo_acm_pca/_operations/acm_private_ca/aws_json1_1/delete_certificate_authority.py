@@ -14,6 +14,7 @@ import capo_acm_pca._protocol.eventstream
 import capo_acm_pca.errors.concurrent_modification_exception
 import capo_acm_pca.errors.invalid_arn_exception
 import capo_acm_pca.errors.invalid_state_exception
+import capo_acm_pca.errors.resource_in_use_exception
 import capo_acm_pca.errors.resource_not_found_exception
 import capo_acm_pca.types.delete_certificate_authority_request
 from capo_acm_pca._protocol.errors import parse_error_metadata_json
@@ -40,6 +41,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidStateException":
             raise capo_acm_pca.errors.invalid_state_exception.InvalidStateException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "ResourceInUseException":
+            raise capo_acm_pca.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":

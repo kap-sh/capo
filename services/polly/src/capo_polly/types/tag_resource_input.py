@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class TagResourceInput(TypedDict, closed=True):
     resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName"
-    """<p>The Amazon Resource Name (ARN) of the resource to which to add tags. Currently, the only supported resource is an Amazon Polly lexicon.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the resource to add tags to. You can tag Amazon Polly lexicons and custom voices.</p>"""
     tags: "capo_polly.types.tag_map.TagMap"
     """<p>The tags to add to the resource, as key-value pairs. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>"""
 

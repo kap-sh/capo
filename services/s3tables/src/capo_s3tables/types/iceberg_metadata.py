@@ -16,7 +16,7 @@ class IcebergMetadata(TypedDict, closed=True):
     schema: NotRequired["capo_s3tables.types.iceberg_schema.IcebergSchema"]
     """<p>The schema for an Iceberg table. Use this property to define table schemas with primitive types only. For schemas that include nested or complex types such as <code>struct</code>, <code>list</code>, or <code>map</code>, use <code>schemaV2</code> instead.</p>"""
     schema_v2: NotRequired["capo_s3tables.types.iceberg_schema_v2.IcebergSchemaV2"]
-    """<p>The schema for an Iceberg table using the V2 format. Use this property to define table schemas that include nested or complex data types such as <code>struct</code>, <code>list</code>, or <code>map</code>, in addition to primitive types. For schemas with only primitive types, you can use either <code>schema</code> or <code>schemaV2</code>.</p>"""
+    """<p>The schema for an Iceberg table. Use this property to define table schemas that include nested or complex data types such as <code>struct</code>, <code>list</code>, or <code>map</code>, in addition to primitive types. For schemas with only primitive types, you can use either <code>schema</code> or <code>schemaV2</code>.</p>"""
     partition_spec: NotRequired[
         "capo_s3tables.types.iceberg_partition_spec.IcebergPartitionSpec"
     ]

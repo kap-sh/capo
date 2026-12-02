@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_drs.types.data_replication_info
     import capo_drs.types.last_launch_result
     import capo_drs.types.life_cycle
+    import capo_drs.types.multi_az_enabled_type
     import capo_drs.types.recovery_instance_id
     import capo_drs.types.replication_direction
     import capo_drs.types.source_cloud_properties
@@ -62,6 +63,10 @@ class SourceServer(TypedDict, closed=True):
     """<p>ID of the Source Network which is protecting this Source Server's network.</p>"""
     agent_version: NotRequired["capo_drs.types.agent_version.AgentVersion"]
     """<p>The version of the DRS agent installed on the source server</p>"""
+    multi_az_enabled_type: NotRequired[
+        "capo_drs.types.multi_az_enabled_type.MultiAzEnabledType"
+    ]
+    """<p>Specifies whether Multi-AZ is enabled for the source server.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -121,6 +126,8 @@ def serialize_json(value: SourceServer) -> dict:
         out["sourceNetworkID"] = value["source_network_id"]
     if "agent_version" in value:
         out["agentVersion"] = value["agent_version"]
+    if "multi_az_enabled_type" in value:
+        out["multiAzEnabledType"] = value["multi_az_enabled_type"]
     return out
 
 
@@ -182,6 +189,8 @@ def deserialize_json(data: dict) -> SourceServer:
         out["source_network_id"] = data["sourceNetworkID"]
     if data.get("agentVersion") is not None:
         out["agent_version"] = data["agentVersion"]
+    if data.get("multiAzEnabledType") is not None:
+        out["multi_az_enabled_type"] = data["multiAzEnabledType"]
     return out
 
 

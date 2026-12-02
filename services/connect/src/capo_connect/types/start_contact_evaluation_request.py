@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_connect.types.auto_evaluation_configuration
     import capo_connect.types.client_token
     import capo_connect.types.contact_id
+    import capo_connect.types.evaluation_contact_participant
     import capo_connect.types.instance_id
     import capo_connect.types.resource_id
     import capo_connect.types.tag_map
@@ -20,6 +21,10 @@ class StartContactEvaluationRequest(TypedDict, closed=True):
     """<p>The identifier of the contact in this instance of Connect Customer. </p>"""
     evaluation_form_id: "capo_connect.types.resource_id.ResourceId"
     """<p>The unique identifier for the evaluation form.</p>"""
+    contact_participant: NotRequired[
+        "capo_connect.types.evaluation_contact_participant.EvaluationContactParticipant"
+    ]
+    """<p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>"""
     auto_evaluation_configuration: NotRequired[
         "capo_connect.types.auto_evaluation_configuration.AutoEvaluationConfiguration"
     ]
@@ -35,6 +40,14 @@ def serialize_json(value: StartContactEvaluationRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     out["EvaluationFormId"] = value["evaluation_form_id"]
+    if "contact_participant" in value:
+        import capo_connect.types.evaluation_contact_participant
+
+        out["ContactParticipant"] = (
+            capo_connect.types.evaluation_contact_participant.serialize_json(
+                value["contact_participant"]
+            )
+        )
     if "auto_evaluation_configuration" in value:
         import capo_connect.types.auto_evaluation_configuration
 
@@ -62,6 +75,14 @@ def deserialize_json(data: dict) -> StartContactEvaluationRequest:
         out["evaluation_form_id"] = data["EvaluationFormId"]
     else:
         out["evaluation_form_id"] = ""
+    if data.get("ContactParticipant") is not None:
+        import capo_connect.types.evaluation_contact_participant
+
+        out["contact_participant"] = (
+            capo_connect.types.evaluation_contact_participant.deserialize_json(
+                data["ContactParticipant"]
+            )
+        )
     if data.get("AutoEvaluationConfiguration") is not None:
         import capo_connect.types.auto_evaluation_configuration
 

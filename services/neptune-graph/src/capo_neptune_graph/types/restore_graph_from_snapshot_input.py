@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_neptune_graph.types.compute_configuration
     import capo_neptune_graph.types.graph_name
     import capo_neptune_graph.types.provisioned_memory
     import capo_neptune_graph.types.replica_count
@@ -22,7 +23,11 @@ class RestoreGraphFromSnapshotInput(TypedDict, closed=True):
     provisioned_memory: NotRequired[
         "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
     ]
-    """<p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p>"""
+    """<p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>"""
+    compute_configuration: NotRequired[
+        "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+    ]
+    """<p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>"""
     deletion_protection: NotRequired["bool"]
     """<p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>"""
     tags: NotRequired["capo_neptune_graph.types.tag_map.TagMap"]
@@ -39,6 +44,14 @@ def serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
     out["graphName"] = value["graph_name"]
     if "provisioned_memory" in value:
         out["provisionedMemory"] = value["provisioned_memory"]
+    if "compute_configuration" in value:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["computeConfiguration"] = (
+            capo_neptune_graph.types.compute_configuration.serialize_json(
+                value["compute_configuration"]
+            )
+        )
     if "deletion_protection" in value:
         out["deletionProtection"] = value["deletion_protection"]
     if "tags" in value:
@@ -60,6 +73,14 @@ def deserialize_json(data: dict) -> RestoreGraphFromSnapshotInput:
         out["graph_name"] = ""
     if data.get("provisionedMemory") is not None:
         out["provisioned_memory"] = data["provisionedMemory"]
+    if data.get("computeConfiguration") is not None:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["compute_configuration"] = (
+            capo_neptune_graph.types.compute_configuration.deserialize_json(
+                data["computeConfiguration"]
+            )
+        )
     if data.get("deletionProtection") is not None:
         out["deletion_protection"] = data["deletionProtection"]
     if data.get("tags") is not None:

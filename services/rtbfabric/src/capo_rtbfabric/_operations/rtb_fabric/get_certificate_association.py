@@ -18,6 +18,7 @@ import capo_rtbfabric.errors.resource_not_found_exception
 import capo_rtbfabric.errors.throttling_exception
 import capo_rtbfabric.errors.validation_exception
 import capo_rtbfabric.types.certificate_association_status
+import capo_rtbfabric.types.error_details
 import capo_rtbfabric.types.get_certificate_association_request
 import capo_rtbfabric.types.get_certificate_association_response
 from capo_rtbfabric._protocol.errors import parse_error_metadata_json

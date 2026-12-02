@@ -12,7 +12,7 @@ class OnFailureConfiguration(TypedDict, closed=True):
     arn: NotRequired[
         "capo_eventbridgev2.types.dead_letter_queue_arn.DeadLetterQueueArn"
     ]
-    """The ARN of the destination that receives events that could not be delivered. An Amazon SQS queue is the supported destination."""
+    """<p>The ARN of the destination that receives events that could not be delivered. An Amazon SQS queue is the supported destination.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

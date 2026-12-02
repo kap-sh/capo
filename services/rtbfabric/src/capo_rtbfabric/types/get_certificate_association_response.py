@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 
     import capo_rtbfabric.types.acm_certificate_arn
     import capo_rtbfabric.types.certificate_association_status
+    import capo_rtbfabric.types.error_details
     import capo_rtbfabric.types.gateway_id
 
 
@@ -23,6 +24,8 @@ class GetCertificateAssociationResponse(TypedDict, closed=True):
     """<p>The timestamp of when the certificate was associated.</p>"""
     updated_at: NotRequired["datetime.datetime"]
     """<p>The timestamp of when the certificate association was last updated.</p>"""
+    error_details: NotRequired["capo_rtbfabric.types.error_details.ErrorDetails"]
+    """<p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -46,6 +49,12 @@ def serialize_json(value: GetCertificateAssociationResponse) -> dict:
 
         out["updatedAt"] = capo_rtbfabric.types._prelude.timestamp.serialize_json(
             value["updated_at"]
+        )
+    if "error_details" in value:
+        import capo_rtbfabric.types.error_details
+
+        out["errorDetails"] = capo_rtbfabric.types.error_details.serialize_json(
+            value["error_details"]
         )
     return out
 
@@ -86,5 +95,11 @@ def deserialize_json(data: dict) -> GetCertificateAssociationResponse:
 
         out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
             data["updatedAt"]
+        )
+    if data.get("errorDetails") is not None:
+        import capo_rtbfabric.types.error_details
+
+        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+            data["errorDetails"]
         )
     return out

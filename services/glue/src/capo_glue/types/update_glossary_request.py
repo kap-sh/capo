@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     import capo_glue.types.glossary_id
     import capo_glue.types.glossary_name
     import capo_glue.types.hash_string
-    import capo_glue.types.metadata_description
+    import capo_glue.types.update_glossary_description
 
 
 class UpdateGlossaryRequest(TypedDict, closed=True):
@@ -16,8 +16,10 @@ class UpdateGlossaryRequest(TypedDict, closed=True):
     """<p>The unique identifier of the glossary to update.</p>"""
     name: NotRequired["capo_glue.types.glossary_name.GlossaryName"]
     """<p>The updated name of the glossary.</p>"""
-    description: NotRequired["capo_glue.types.metadata_description.MetadataDescription"]
-    """<p>The updated description of the glossary.</p>"""
+    description: NotRequired[
+        "capo_glue.types.update_glossary_description.UpdateGlossaryDescription"
+    ]
+    """The new description. Omit it to keep the current description; set it to an empty string to clear it."""
     client_token: NotRequired["capo_glue.types.hash_string.HashString"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
 

@@ -24,6 +24,8 @@ if TYPE_CHECKING:
     import capo_taxsettings.types.malaysia_additional_info
     import capo_taxsettings.types.mexico_additional_info
     import capo_taxsettings.types.monaco_additional_info
+    import capo_taxsettings.types.new_zealand_additional_info
+    import capo_taxsettings.types.norway_additional_info
     import capo_taxsettings.types.philippines_additional_info
     import capo_taxsettings.types.poland_additional_info
     import capo_taxsettings.types.romania_additional_info
@@ -32,6 +34,7 @@ if TYPE_CHECKING:
     import capo_taxsettings.types.spain_additional_info
     import capo_taxsettings.types.turkey_additional_info
     import capo_taxsettings.types.ukraine_additional_info
+    import capo_taxsettings.types.united_arab_emirates_additional_info
     import capo_taxsettings.types.uzbekistan_additional_info
     import capo_taxsettings.types.vietnam_additional_info
 
@@ -153,6 +156,18 @@ class AdditionalInfoResponse(TypedDict, closed=True):
         "capo_taxsettings.types.colombia_additional_info.ColombiaAdditionalInfo"
     ]
     """<p>Additional tax information associated with your Tax Registration Number (TRN) in Colombia.</p>"""
+    united_arab_emirates_additional_info: NotRequired[
+        "capo_taxsettings.types.united_arab_emirates_additional_info.UnitedArabEmiratesAdditionalInfo"
+    ]
+    """<p>Additional tax information associated with your Tax Registration Number (TRN) in the United Arab Emirates.</p>"""
+    norway_additional_info: NotRequired[
+        "capo_taxsettings.types.norway_additional_info.NorwayAdditionalInfo"
+    ]
+    """<p>Additional tax information associated with your Tax Registration Number (TRN) in Norway.</p>"""
+    new_zealand_additional_info: NotRequired[
+        "capo_taxsettings.types.new_zealand_additional_info.NewZealandAdditionalInfo"
+    ]
+    """<p>Additional tax information associated with your Tax Registration Number (TRN) in New Zealand.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -390,6 +405,30 @@ def serialize_json(value: AdditionalInfoResponse) -> dict:
                 value["colombia_additional_info"]
             )
         )
+    if "united_arab_emirates_additional_info" in value:
+        import capo_taxsettings.types.united_arab_emirates_additional_info
+
+        out["unitedArabEmiratesAdditionalInfo"] = (
+            capo_taxsettings.types.united_arab_emirates_additional_info.serialize_json(
+                value["united_arab_emirates_additional_info"]
+            )
+        )
+    if "norway_additional_info" in value:
+        import capo_taxsettings.types.norway_additional_info
+
+        out["norwayAdditionalInfo"] = (
+            capo_taxsettings.types.norway_additional_info.serialize_json(
+                value["norway_additional_info"]
+            )
+        )
+    if "new_zealand_additional_info" in value:
+        import capo_taxsettings.types.new_zealand_additional_info
+
+        out["newZealandAdditionalInfo"] = (
+            capo_taxsettings.types.new_zealand_additional_info.serialize_json(
+                value["new_zealand_additional_info"]
+            )
+        )
     return out
 
 
@@ -625,6 +664,30 @@ def deserialize_json(data: dict) -> AdditionalInfoResponse:
         out["colombia_additional_info"] = (
             capo_taxsettings.types.colombia_additional_info.deserialize_json(
                 data["colombiaAdditionalInfo"]
+            )
+        )
+    if data.get("unitedArabEmiratesAdditionalInfo") is not None:
+        import capo_taxsettings.types.united_arab_emirates_additional_info
+
+        out["united_arab_emirates_additional_info"] = (
+            capo_taxsettings.types.united_arab_emirates_additional_info.deserialize_json(
+                data["unitedArabEmiratesAdditionalInfo"]
+            )
+        )
+    if data.get("norwayAdditionalInfo") is not None:
+        import capo_taxsettings.types.norway_additional_info
+
+        out["norway_additional_info"] = (
+            capo_taxsettings.types.norway_additional_info.deserialize_json(
+                data["norwayAdditionalInfo"]
+            )
+        )
+    if data.get("newZealandAdditionalInfo") is not None:
+        import capo_taxsettings.types.new_zealand_additional_info
+
+        out["new_zealand_additional_info"] = (
+            capo_taxsettings.types.new_zealand_additional_info.deserialize_json(
+                data["newZealandAdditionalInfo"]
             )
         )
     return out

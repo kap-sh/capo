@@ -15,15 +15,15 @@ if TYPE_CHECKING:
 
 class GitLabDetails(TypedDict, closed=True):
     instance_url: "capo_continuum.types.git_lab_instance_url.GitLabInstanceUrl"
-    """The HTTPS base URL of the GitLab instance."""
+    """<p>The HTTPS base URL of the GitLab instance.</p>"""
     target_type: "capo_continuum.types.git_lab_target_type.GitLabTargetType"
-    """Whether the integration targets a group or a single project."""
+    """<p>Whether the integration targets a group or a single project.</p>"""
     target_path: "capo_continuum.types.git_lab_target_path.GitLabTargetPath"
-    """The group or project path the integration targets."""
+    """<p>The group or project path the integration targets.</p>"""
     token_rotation: "capo_continuum.types.git_lab_token_rotation.GitLabTokenRotation"
-    """How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time."""
+    """<p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>"""
     expires_at: NotRequired["datetime.datetime"]
-    """The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC."""
+    """<p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>"""
 
 
 # --- restJson1 ser/de ---

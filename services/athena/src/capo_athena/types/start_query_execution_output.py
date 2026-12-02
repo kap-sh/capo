@@ -15,15 +15,15 @@ class StartQueryExecutionOutput(TypedDict, closed=True):
     """<p>The unique ID of the query that ran as a result of this request.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartQueryExecutionOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: StartQueryExecutionOutput) -> dict:
     out: dict = {}
     if "query_execution_id" in value:
         out["QueryExecutionId"] = value["query_execution_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionOutput:
+def deserialize_json(data: dict) -> StartQueryExecutionOutput:
     out: StartQueryExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("QueryExecutionId") is not None:
         out["query_execution_id"] = data["QueryExecutionId"]

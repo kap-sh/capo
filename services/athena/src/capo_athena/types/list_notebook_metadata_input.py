@@ -22,37 +22,32 @@ class ListNotebookMetadataInput(TypedDict, closed=True):
     """<p>The name of the Spark enabled workgroup to retrieve notebook metadata for.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNotebookMetadataInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListNotebookMetadataInput) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_athena.types.filter_definition
 
-        out["Filters"] = capo_athena.types.filter_definition.serialize_aws_json_1_1(
+        out["Filters"] = capo_athena.types.filter_definition.serialize_json(
             value["filters"]
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
-    out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListNotebookMetadataInput:
+def deserialize_json(data: dict) -> ListNotebookMetadataInput:
     out: ListNotebookMetadataInput = {}  # type: ignore[typeddict-item]
     if data.get("Filters") is not None:
         import capo_athena.types.filter_definition
 
-        out["filters"] = capo_athena.types.filter_definition.deserialize_aws_json_1_1(
+        out["filters"] = capo_athena.types.filter_definition.deserialize_json(
             data["Filters"]
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     return out

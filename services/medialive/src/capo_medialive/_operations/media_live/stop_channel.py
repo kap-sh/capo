@@ -34,6 +34,7 @@ import capo_medialive.types.describe_inference_settings
 import capo_medialive.types.describe_linked_channel_settings
 import capo_medialive.types.encoder_settings
 import capo_medialive.types.input_specification
+import capo_medialive.types.jpeg_xs_input_specification
 import capo_medialive.types.log_level
 import capo_medialive.types.maintenance_status
 import capo_medialive.types.stop_channel_request

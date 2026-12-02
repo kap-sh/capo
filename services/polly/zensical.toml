@@ -19,10 +19,13 @@ nav = [
   { "PollyClient" = [
     "sync-client/index.md",
     { "Operations" = [
+      "sync-client/operations/create_voice.md",
       "sync-client/operations/delete_lexicon.md",
+      "sync-client/operations/delete_voice.md",
       "sync-client/operations/describe_voices.md",
       "sync-client/operations/get_lexicon.md",
       "sync-client/operations/get_speech_synthesis_task.md",
+      "sync-client/operations/get_voice.md",
       "sync-client/operations/list_lexicons.md",
       "sync-client/operations/list_speech_synthesis_tasks.md",
       "sync-client/operations/list_tags_for_resource.md",
@@ -40,10 +43,13 @@ nav = [
   { "AsyncPollyClient" = [
     "async-client/index.md",
     { "Operations" = [
+      "async-client/operations/create_voice.md",
       "async-client/operations/delete_lexicon.md",
+      "async-client/operations/delete_voice.md",
       "async-client/operations/describe_voices.md",
       "async-client/operations/get_lexicon.md",
       "async-client/operations/get_speech_synthesis_task.md",
+      "async-client/operations/get_voice.md",
       "async-client/operations/list_lexicons.md",
       "async-client/operations/list_speech_synthesis_tasks.md",
       "async-client/operations/list_tags_for_resource.md",
@@ -61,6 +67,8 @@ nav = [
   { "Types" = "types/index.md" },
   { "Errors" = [
     "errors/index.md",
+    "errors/AccessDeniedException.md",
+    "errors/ConflictException.md",
     "errors/DeserializationError.md",
     "errors/EngineNotSupportedException.md",
     "errors/InvalidLexiconException.md",

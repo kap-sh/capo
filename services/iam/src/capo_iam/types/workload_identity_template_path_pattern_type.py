@@ -1,0 +1,6 @@
+"""Generated from Smithy shape ``com.amazonaws.iam#WorkloadIdentityTemplatePathPatternType``."""
+
+from typing import TypeAlias
+
+"""<p>Contains the pattern that a workload identity template renders workload identifiers from.</p> <p>The value is slash-delimited segments with no leading slash, no trailing slash and no empty segment. Each segment is either a plain literal or exactly one whole placeholder, never a mix of the two, and at least one placeholder is required. A placeholder is an attestation context key wrapped in braces, spelled exactly as the condition key is spelled. For example:</p> <p> <code>{aws:WorkloadAttestation/aws/eks/ClusterName}/prod/{aws:WorkloadAttestation/aws/eks/Namespace}</code> </p> <p>A placeholder can contain slashes of its own, so you cannot find the number of segments in a pattern by splitting the value on the slash character. Every placeholder must name a context key that is known for its attestation source. IAM rejects the pattern when you write it if a key is unknown, or if a key resolves to the caller's identity rather than to something the workload proved. The maximum length is generous, because one service-qualified placeholder costs roughly 45 characters.</p>"""
+WorkloadIdentityTemplatePathPatternType: TypeAlias = str

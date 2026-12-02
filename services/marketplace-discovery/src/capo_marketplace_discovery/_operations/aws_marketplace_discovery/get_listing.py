@@ -27,6 +27,7 @@ import capo_marketplace_discovery.types.listing_badge_list
 import capo_marketplace_discovery.types.pricing_model_list
 import capo_marketplace_discovery.types.pricing_unit_list
 import capo_marketplace_discovery.types.promotional_media_list
+import capo_marketplace_discovery.types.purchase_indicator_list
 import capo_marketplace_discovery.types.resource_list
 import capo_marketplace_discovery.types.review_summary
 import capo_marketplace_discovery.types.seller_engagement_list

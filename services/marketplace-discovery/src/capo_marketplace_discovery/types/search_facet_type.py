@@ -11,6 +11,11 @@ SearchFacetType: TypeAlias = Literal[
     "PRICING_UNIT",
     "DEPLOYED_ON_AWS",
     "NUMBER_OF_PRODUCTS",
+    "CERTIFICATES",
+    "SPECIALIZATION",
+    "SPECIALIZATION_CATEGORY",
+    "SELLER_ENGAGEMENT",
+    "TRUST_CENTER",
 ]
 
 

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_lambda_microvms.types.cpu_configuration_list
     import capo_lambda_microvms.types.environment_variable_map
     import capo_lambda_microvms.types.hooks
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.logging
     import capo_lambda_microvms.types.microvm_image_identifier
     import capo_lambda_microvms.types.network_connector_list
@@ -51,6 +52,10 @@ class UpdateMicrovmImageRequest(TypedDict, closed=True):
         "capo_lambda_microvms.types.environment_variable_map.EnvironmentVariableMap"
     ]
     """<p>Environment variables set in the MicroVM runtime environment.</p>"""
+    kms_key_identifier: NotRequired[
+        "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+    ]
+    """<p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>"""
     image_identifier: (
         "capo_lambda_microvms.types.microvm_image_identifier.MicrovmImageIdentifier"
     )
@@ -121,6 +126,8 @@ def serialize_json(value: UpdateMicrovmImageRequest) -> dict:
                 value["environment_variables"]
             )
         )
+    if "kms_key_identifier" in value:
+        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
@@ -198,6 +205,8 @@ def deserialize_json(data: dict) -> UpdateMicrovmImageRequest:
                 data["environmentVariables"]
             )
         )
+    if data.get("kmsKeyIdentifier") is not None:
+        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

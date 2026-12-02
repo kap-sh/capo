@@ -26,7 +26,7 @@ class StartSpeechSynthesisStreamInput(TypedDict, closed=True):
     sample_rate: NotRequired["capo_polly.types.sample_rate.SampleRate"]
     """<p>The audio frequency, specified in Hz.</p>"""
     voice_id: "capo_polly.types.voice_id.VoiceId"
-    """<p>The voice to use in synthesis. To get a list of available voice IDs, use the <a href="https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html">DescribeVoices</a> operation.</p>"""
+    """<p>The voice ID to use for the synthesis. To get a list of available voice IDs, use the <a href="https://docs.aws.amazon.com/polly/latest/dg/API_DescribeVoices.html">DescribeVoices</a> operation. To use a custom voice, specify the voice ID that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of a voice.</p>"""
     action_stream: NotRequired[
         "capo_polly.types.start_speech_synthesis_stream_action_stream.StartSpeechSynthesisStreamActionStream"
     ]

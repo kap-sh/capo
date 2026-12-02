@@ -11,9 +11,11 @@ import capo_cloudfront._auth._signers
 import capo_cloudfront._auth._sigv4
 import capo_cloudfront._protocol.eventstream
 import capo_cloudfront.errors.access_denied
+import capo_cloudfront.errors.entity_limit_exceeded
 import capo_cloudfront.errors.entity_not_found
 import capo_cloudfront.errors.illegal_update
 import capo_cloudfront.errors.invalid_argument
+import capo_cloudfront.errors.invalid_association
 import capo_cloudfront.errors.invalid_if_match_version
 import capo_cloudfront.errors.precondition_failed
 import capo_cloudfront.types.distribution_resource_id
@@ -32,6 +34,7 @@ from capo_cloudfront.errors import UnknownServiceError
 STATUS_CODE_TO_CODE = {
     403: "AccessDenied",
     404: "EntityNotFound",
+    409: "InvalidAssociation",
     412: "PreconditionFailed",
 }
 
@@ -51,6 +54,10 @@ def handle_error(response: zapros.Response) -> Never:
             raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
                 error_el, message, response=response
             )
+        case "EntityLimitExceeded":
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+                error_el, message, response=response
+            )
         case "EntityNotFound":
             raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
                 error_el, message, response=response
@@ -61,6 +68,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidArgument":
             raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+                error_el, message, response=response
+            )
+        case "InvalidAssociation":
+            raise capo_cloudfront.errors.invalid_association.InvalidAssociation.from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":

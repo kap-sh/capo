@@ -12,12 +12,12 @@ if TYPE_CHECKING:
 
 
 class ListConnectionsInput(TypedDict, closed=True):
+    host_arn_filter: NotRequired["capo_codeconnections.types.host_arn.HostArn"]
+    """<p>Filters the list of connections to those associated with a specified host.</p>"""
     provider_type_filter: NotRequired[
         "capo_codeconnections.types.provider_type.ProviderType"
     ]
     """<p>Filters the list of connections to those associated with a specified provider, such as Bitbucket.</p>"""
-    host_arn_filter: NotRequired["capo_codeconnections.types.host_arn.HostArn"]
-    """<p>Filters the list of connections to those associated with a specified host.</p>"""
     max_results: NotRequired["capo_codeconnections.types.max_results.MaxResults"]
     """<p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>"""
     next_token: NotRequired["capo_codeconnections.types.next_token.NextToken"]
@@ -27,6 +27,8 @@ class ListConnectionsInput(TypedDict, closed=True):
 # --- awsJson1_0 ser/de ---
 def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
     out: dict = {}
+    if "host_arn_filter" in value:
+        out["HostArnFilter"] = value["host_arn_filter"]
     if "provider_type_filter" in value:
         import capo_codeconnections.types.provider_type
 
@@ -35,8 +37,6 @@ def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
                 value["provider_type_filter"]
             )
         )
-    if "host_arn_filter" in value:
-        out["HostArnFilter"] = value["host_arn_filter"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
@@ -46,6 +46,8 @@ def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
 
 def deserialize_aws_json_1_0(data: dict) -> ListConnectionsInput:
     out: ListConnectionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("HostArnFilter") is not None:
+        out["host_arn_filter"] = data["HostArnFilter"]
     if data.get("ProviderTypeFilter") is not None:
         import capo_codeconnections.types.provider_type
 
@@ -54,8 +56,6 @@ def deserialize_aws_json_1_0(data: dict) -> ListConnectionsInput:
                 data["ProviderTypeFilter"]
             )
         )
-    if data.get("HostArnFilter") is not None:
-        out["host_arn_filter"] = data["HostArnFilter"]
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:
@@ -66,6 +66,8 @@ def deserialize_aws_json_1_0(data: dict) -> ListConnectionsInput:
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: ListConnectionsInput) -> dict:
     out: dict = {}
+    if "host_arn_filter" in value:
+        out["HostArnFilter"] = value["host_arn_filter"]
     if "provider_type_filter" in value:
         import capo_codeconnections.types.provider_type
 
@@ -74,8 +76,6 @@ def serialize_cbor(value: ListConnectionsInput) -> dict:
                 value["provider_type_filter"]
             )
         )
-    if "host_arn_filter" in value:
-        out["HostArnFilter"] = value["host_arn_filter"]
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
@@ -85,6 +85,8 @@ def serialize_cbor(value: ListConnectionsInput) -> dict:
 
 def deserialize_cbor(data: dict) -> ListConnectionsInput:
     out: ListConnectionsInput = {}  # type: ignore[typeddict-item]
+    if data.get("HostArnFilter") is not None:
+        out["host_arn_filter"] = data["HostArnFilter"]
     if data.get("ProviderTypeFilter") is not None:
         import capo_codeconnections.types.provider_type
 
@@ -93,8 +95,6 @@ def deserialize_cbor(data: dict) -> ListConnectionsInput:
                 data["ProviderTypeFilter"]
             )
         )
-    if data.get("HostArnFilter") is not None:
-        out["host_arn_filter"] = data["HostArnFilter"]
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:

@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     import capo_mediaconvert.types.ac4_settings
     import capo_mediaconvert.types.aiff_settings
     import capo_mediaconvert.types.audio_codec
+    import capo_mediaconvert.types.dtsc_settings
+    import capo_mediaconvert.types.dtsx_settings
     import capo_mediaconvert.types.eac3_atmos_settings
     import capo_mediaconvert.types.eac3_settings
     import capo_mediaconvert.types.flac_settings
@@ -31,6 +33,10 @@ class AudioCodecSettings(TypedDict, closed=True):
     """Required when you set Codec to the value AIFF."""
     codec: NotRequired["capo_mediaconvert.types.audio_codec.AudioCodec"]
     """Choose the audio codec for this output. Note that the option passthrough applies only to Dolby Digital, Dolby Digital Plus, AAC LC, AAC HEV1, and AAC HEV2 audio inputs. Make sure that you choose a codec that's supported with your output container: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#reference-codecs-containers-output-audio For audio-only outputs, make sure that both your input audio codec and your output audio codec are supported for audio-only workflows. For more information, see: https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers-input.html#reference-codecs-containers-input-audio-only and https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#audio-only-output"""
+    dtsc_settings: NotRequired["capo_mediaconvert.types.dtsc_settings.DtscSettings"]
+    """Required when you set Codec to the value DTSC."""
+    dtsx_settings: NotRequired["capo_mediaconvert.types.dtsx_settings.DtsxSettings"]
+    """Required when you set Codec to the value DTSX."""
     eac3_atmos_settings: NotRequired[
         "capo_mediaconvert.types.eac3_atmos_settings.Eac3AtmosSettings"
     ]
@@ -85,6 +91,18 @@ def serialize_json(value: AudioCodecSettings) -> dict:
 
         out["codec"] = capo_mediaconvert.types.audio_codec.serialize_json(
             value["codec"]
+        )
+    if "dtsc_settings" in value:
+        import capo_mediaconvert.types.dtsc_settings
+
+        out["dtscSettings"] = capo_mediaconvert.types.dtsc_settings.serialize_json(
+            value["dtsc_settings"]
+        )
+    if "dtsx_settings" in value:
+        import capo_mediaconvert.types.dtsx_settings
+
+        out["dtsxSettings"] = capo_mediaconvert.types.dtsx_settings.serialize_json(
+            value["dtsx_settings"]
         )
     if "eac3_atmos_settings" in value:
         import capo_mediaconvert.types.eac3_atmos_settings
@@ -170,6 +188,18 @@ def deserialize_json(data: dict) -> AudioCodecSettings:
 
         out["codec"] = capo_mediaconvert.types.audio_codec.deserialize_json(
             data["codec"]
+        )
+    if data.get("dtscSettings") is not None:
+        import capo_mediaconvert.types.dtsc_settings
+
+        out["dtsc_settings"] = capo_mediaconvert.types.dtsc_settings.deserialize_json(
+            data["dtscSettings"]
+        )
+    if data.get("dtsxSettings") is not None:
+        import capo_mediaconvert.types.dtsx_settings
+
+        out["dtsx_settings"] = capo_mediaconvert.types.dtsx_settings.deserialize_json(
+            data["dtsxSettings"]
         )
     if data.get("eac3AtmosSettings") is not None:
         import capo_mediaconvert.types.eac3_atmos_settings

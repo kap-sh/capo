@@ -22,9 +22,11 @@ if TYPE_CHECKING:
     import capo_cloudformation.types.role_arn
     import capo_cloudformation.types.stack_set_name
     import capo_cloudformation.types.stack_set_operation_preferences
+    import capo_cloudformation.types.stack_set_output_bucket
     import capo_cloudformation.types.tags
     import capo_cloudformation.types.template_body
     import capo_cloudformation.types.template_url
+    import capo_cloudformation.types.use_admin_execution_role_nullable
     import capo_cloudformation.types.use_previous_template
 
 
@@ -44,7 +46,7 @@ class UpdateStackSetInput(TypedDict, closed=True):
     parameters: NotRequired["capo_cloudformation.types.parameters.Parameters"]
     """<p>A list of input parameters for the StackSet template.</p>"""
     capabilities: NotRequired["capo_cloudformation.types.capabilities.Capabilities"]
-    """<p>In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.</p> <ul> <li> <p> <code>CAPABILITY_IAM</code> and <code>CAPABILITY_NAMED_IAM</code> </p> <p>Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities.</p> <p>The following IAM resources require you to specify either the <code>CAPABILITY_IAM</code> or <code>CAPABILITY_NAMED_IAM</code> capability.</p> <ul> <li> <p>If you have IAM resources, you can specify either capability.</p> </li> <li> <p>If you have IAM resources with custom names, you <i>must</i> specify <code>CAPABILITY_NAMED_IAM</code>.</p> </li> <li> <p>If you don't specify either of these capabilities, CloudFormation returns an <code>InsufficientCapabilities</code> error.</p> </li> </ul> <p>If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html">AWS::IAM::AccessKey</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html">AWS::IAM::Group</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html">AWS::IAM::InstanceProfile</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html">AWS::IAM::Policy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html">AWS::IAM::Role</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html">AWS::IAM::User</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html">AWS::IAM::UserToGroupAddition</a> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities">Acknowledging IAM resources in CloudFormation templates</a>.</p> </li> <li> <p> <code>CAPABILITY_AUTO_EXPAND</code> </p> <p>Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html">Perform custom processing on CloudFormation templates with template macros</a>.</p> <important> <p>StackSets with service-managed permissions do not currently support the use of macros in templates. (This includes the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html">AWS::Include</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) Even if you specify this capability for a StackSet with service-managed permissions, if you reference a macro in your template the StackSet operation will fail.</p> </important> </li> </ul>"""
+    """<p>In some cases, you must explicitly acknowledge that your stack template contains certain capabilities in order for CloudFormation to update the StackSet and its associated stack instances.</p> <ul> <li> <p> <code>CAPABILITY_IAM</code> and <code>CAPABILITY_NAMED_IAM</code> </p> <p>Some stack templates might include resources that can affect permissions in your Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must explicitly acknowledge this by specifying one of these capabilities.</p> <p>The following IAM resources require you to specify either the <code>CAPABILITY_IAM</code> or <code>CAPABILITY_NAMED_IAM</code> capability.</p> <ul> <li> <p>If you have IAM resources, you can specify either capability.</p> </li> <li> <p>If you have IAM resources with custom names, you <i>must</i> specify <code>CAPABILITY_NAMED_IAM</code>.</p> </li> <li> <p>If you don't specify either of these capabilities, CloudFormation returns an <code>InsufficientCapabilities</code> error.</p> </li> </ul> <p>If your stack template contains these resources, we recommend that you review all permissions associated with them and edit their permissions if necessary.</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html">AWS::IAM::AccessKey</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html">AWS::IAM::Group</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html">AWS::IAM::InstanceProfile</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html">AWS::IAM::Policy</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html">AWS::IAM::Role</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html">AWS::IAM::User</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html">AWS::IAM::UserToGroupAddition</a> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities">Acknowledging IAM resources in CloudFormation templates</a>.</p> </li> <li> <p> <code>CAPABILITY_AUTO_EXPAND</code> </p> <p>Some templates reference macros. If your StackSet template references one or more macros, you must update the StackSet directly from the processed template, without first reviewing the resulting changes in a change set. To update the StackSet directly, you must acknowledge this capability. For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html">Perform custom processing on CloudFormation templates with template macros</a>.</p> <important> <p>With service-managed permissions, CloudFormation can process macros, nested stacks, and transforms in your StackSet template only when you provide a custom execution role template. (Macros include the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html">AWS::Include</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) The default service-managed execution role can't provision them: if you reference a macro in your template, the StackSet operation fails even when you specify this capability.</p> <p>To use macros, nested stacks, or transforms with service-managed permissions, specify a custom execution role template in <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, and specify both <code>CAPABILITY_NAMED_IAM</code> and <code>CAPABILITY_AUTO_EXPAND</code>.</p> </important> </li> </ul>"""
     tags: NotRequired["capo_cloudformation.types.tags.Tags"]
     """<p>The key-value pairs to associate with this StackSet and the stacks created from it. CloudFormation also propagates these tags to supported resources that are created in the stacks. You can specify a maximum number of 50 tags.</p> <p>If you specify tags for this parameter, those tags replace any list of tags that are currently associated with this StackSet. This means:</p> <ul> <li> <p>If you don't specify this parameter, CloudFormation doesn't modify the stack's tags.</p> </li> <li> <p>If you specify <i>any</i> tags using this parameter, you must specify <i>all</i> the tags that you want associated with this StackSet, even tags you've specified before (for example, when creating the StackSet or during a previous update of the StackSet.). Any tags that you don't include in the updated list of tags are removed from the StackSet, and therefore from the stacks and resources as well.</p> </li> <li> <p>If you specify an empty value, CloudFormation removes all currently associated tags.</p> </li> </ul> <p>If you specify new tags as part of an <code>UpdateStackSet</code> action, CloudFormation checks to see if you have the required IAM permission to tag resources. If you omit tags that are currently associated with the StackSet from the list of tags you specify, CloudFormation assumes that you want to remove those tags from the StackSet, and checks to see if you have permission to untag resources. If you don't have the necessary permission(s), the entire <code>UpdateStackSet</code> action fails with an <code>access denied</code> error, and the StackSet is not updated.</p>"""
     operation_preferences: NotRequired[
@@ -56,7 +58,7 @@ class UpdateStackSetInput(TypedDict, closed=True):
     execution_role_name: NotRequired[
         "capo_cloudformation.types.execution_role_name.ExecutionRoleName"
     ]
-    """<p>[Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation.</p> <p>Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets.</p> <p>If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet.</p>"""
+    """<p>The name of the IAM execution role that CloudFormation uses for StackSet operations in your target accounts.</p> <p>[Self-managed permissions] The name of the IAM execution role to use to update the stack set. If you do not specify an execution role, CloudFormation uses the <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation. Specify an IAM role only if you are using customized execution roles to control which stack resources users and groups can include in their StackSets.</p> <p>If you specify a customized execution role, CloudFormation uses that role to update the stack. If you do not specify a customized execution role, CloudFormation performs the update using the role previously associated with the StackSet, so long as you have permissions to perform operations on the StackSet.</p> <p>[Service-managed permissions] Set this name when you use custom execution roles. The role that your custom execution role template provisions in your target accounts must have this same name, and the name must begin with <code>stacksets-exec-custom-</code>. You don't need to specify this parameter if an execution role name is already configured for the StackSet and you aren't changing it.</p>"""
     deployment_targets: NotRequired[
         "capo_cloudformation.types.deployment_targets.DeploymentTargets"
     ]
@@ -83,6 +85,22 @@ class UpdateStackSetInput(TypedDict, closed=True):
         "capo_cloudformation.types.managed_execution.ManagedExecution"
     ]
     """<p>Describes whether CloudFormation performs non-conflicting operations concurrently and queues conflicting operations.</p>"""
+    execution_role_template_body: NotRequired[
+        "capo_cloudformation.types.template_body.TemplateBody"
+    ]
+    """<p>The body of the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p> <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.</p>"""
+    execution_role_template_url: NotRequired[
+        "capo_cloudformation.types.template_url.TemplateURL"
+    ]
+    """<p>The URL of an Amazon S3 object that contains the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p> <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation uses the default service-managed execution role in target accounts.</p>"""
+    use_admin_execution_role: NotRequired[
+        "capo_cloudformation.types.use_admin_execution_role_nullable.UseAdminExecutionRoleNullable"
+    ]
+    """<p>Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts. If you set this to <code>true</code>, CloudFormation ignores any custom execution role template specified in <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>.</p>"""
+    stack_set_output_bucket: NotRequired[
+        "capo_cloudformation.types.stack_set_output_bucket.StackSetOutputBucket"
+    ]
+    """<p>The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -183,6 +201,31 @@ def serialize_query(
 
         capo_cloudformation.types.managed_execution.serialize_query(
             value["managed_execution"], pairs, f"{key_prefix}ManagedExecution"
+        )
+    if "execution_role_template_body" in value:
+        pairs.append(
+            (
+                f"{key_prefix}ExecutionRoleTemplateBody",
+                str(value["execution_role_template_body"]),
+            )
+        )
+    if "execution_role_template_url" in value:
+        pairs.append(
+            (
+                f"{key_prefix}ExecutionRoleTemplateUrl",
+                str(value["execution_role_template_url"]),
+            )
+        )
+    if "use_admin_execution_role" in value:
+        pairs.append(
+            (
+                f"{key_prefix}UseAdminExecutionRole",
+                "true" if value["use_admin_execution_role"] else "false",
+            )
+        )
+    if "stack_set_output_bucket" in value:
+        pairs.append(
+            (f"{key_prefix}StackSetOutputBucket", str(value["stack_set_output_bucket"]))
         )
 
 
@@ -299,4 +342,22 @@ def deserialize_query(el: Element) -> UpdateStackSetInput:
                 child_managed_execution
             )
         )
+    child_execution_role_template_body = el.find("ExecutionRoleTemplateBody")
+    if child_execution_role_template_body is not None:
+        out["execution_role_template_body"] = str(
+            child_execution_role_template_body.text or ""
+        )
+    child_execution_role_template_url = el.find("ExecutionRoleTemplateUrl")
+    if child_execution_role_template_url is not None:
+        out["execution_role_template_url"] = str(
+            child_execution_role_template_url.text or ""
+        )
+    child_use_admin_execution_role = el.find("UseAdminExecutionRole")
+    if child_use_admin_execution_role is not None:
+        out["use_admin_execution_role"] = (
+            child_use_admin_execution_role.text or ""
+        ).lower() == "true"
+    child_stack_set_output_bucket = el.find("StackSetOutputBucket")
+    if child_stack_set_output_bucket is not None:
+        out["stack_set_output_bucket"] = str(child_stack_set_output_bucket.text or "")
     return out

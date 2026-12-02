@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.db_password
     import capo_redshift_serverless.types.db_user
     import capo_redshift_serverless.types.iam_role_arn_list
+    import capo_redshift_serverless.types.identity_configuration
     import capo_redshift_serverless.types.kms_key_id
     import capo_redshift_serverless.types.log_export_list
     import capo_redshift_serverless.types.namespace_name
@@ -50,6 +51,10 @@ class CreateNamespaceRequest(TypedDict, closed=True):
         "capo_redshift_serverless.types.redshift_idc_application_arn.RedshiftIdcApplicationArn"
     ]
     """<p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration for the namespace.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -94,6 +99,14 @@ def serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
         out["adminPasswordSecretKmsKeyId"] = value["admin_password_secret_kms_key_id"]
     if "redshift_idc_application_arn" in value:
         out["redshiftIdcApplicationArn"] = value["redshift_idc_application_arn"]
+    if "identity_configuration" in value:
+        import capo_redshift_serverless.types.identity_configuration
+
+        out["identityConfiguration"] = (
+            capo_redshift_serverless.types.identity_configuration.serialize_aws_json_1_1(
+                value["identity_configuration"]
+            )
+        )
     return out
 
 
@@ -141,6 +154,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateNamespaceRequest:
         out["admin_password_secret_kms_key_id"] = data["adminPasswordSecretKmsKeyId"]
     if data.get("redshiftIdcApplicationArn") is not None:
         out["redshift_idc_application_arn"] = data["redshiftIdcApplicationArn"]
+    if data.get("identityConfiguration") is not None:
+        import capo_redshift_serverless.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift_serverless.types.identity_configuration.deserialize_aws_json_1_1(
+                data["identityConfiguration"]
+            )
+        )
     return out
 
 

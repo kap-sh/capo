@@ -1,6 +1,12 @@
 from __future__ import annotations
 
 from ._base import (
+    ChecksumMismatch as ChecksumMismatch,
+)
+from ._base import (
+    ChecksumUnavailable as ChecksumUnavailable,
+)
+from ._base import (
     DeserializationError as DeserializationError,
 )
 from ._base import (
@@ -32,6 +38,9 @@ from .method_not_allowed_exception import (
     MethodNotAllowedException as MethodNotAllowedException,
 )
 from .not_found_exception import NotFoundException as NotFoundException
+from .service_unavailable_exception import (
+    ServiceUnavailableException as ServiceUnavailableException,
+)
 from .too_many_requests_exception import (
     TooManyRequestsException as TooManyRequestsException,
 )

@@ -118,7 +118,13 @@ ResourceType: TypeAlias = Literal[
     "capacity-reservation-cancellation-quote",
     "application-status-check",
     "capacity-reservation-modification-quote",
+    "secondary-network-acl",
+    "secondary-network-acl-association",
     "metric-category",
+    "virtual-edge-network-gateway",
+    "virtual-edge-network-gateway-route-table",
+    "virtual-edge-network-gateway-route-table-association",
+    "virtual-edge-network-route-server-peer",
 ]
 
 

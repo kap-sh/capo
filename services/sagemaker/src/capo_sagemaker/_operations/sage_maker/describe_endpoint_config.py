@@ -20,6 +20,7 @@ import capo_sagemaker.types.explainer_config
 import capo_sagemaker.types.metrics_config
 import capo_sagemaker.types.production_variant_list
 import capo_sagemaker.types.timestamp
+import capo_sagemaker.types.tracing_config
 import capo_sagemaker.types.vpc_config
 from capo_sagemaker._protocol.errors import parse_error_metadata_json
 from capo_sagemaker._rule_engine._endpoint_rule_set import EndpointParams, resolve

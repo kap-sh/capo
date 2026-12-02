@@ -10,6 +10,7 @@ UnlimitedSupportedInstanceFamily: TypeAlias = Literal[
     "t3a",
     "t4g",
     "t8i",
+    "t9g",
 ]
 
 

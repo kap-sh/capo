@@ -14,10 +14,10 @@ SessionState: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionState) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: SessionState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SessionState:
+def deserialize_json(data: str) -> SessionState:
     return cast(SessionState, data)

@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-ResourceType: TypeAlias = Literal["lexicon",]
+ResourceType: TypeAlias = Literal[
+    "lexicon",
+    "voice",
+]
 
 
 # --- restJson1 ser/de ---

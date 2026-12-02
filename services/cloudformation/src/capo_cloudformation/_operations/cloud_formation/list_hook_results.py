@@ -12,6 +12,7 @@ import capo_cloudformation._auth._signers
 import capo_cloudformation._auth._sigv4
 import capo_cloudformation._protocol.eventstream
 import capo_cloudformation.errors.hook_result_not_found_exception
+import capo_cloudformation.types.hook_category
 import capo_cloudformation.types.hook_result_summaries
 import capo_cloudformation.types.hook_status
 import capo_cloudformation.types.list_hook_results_input

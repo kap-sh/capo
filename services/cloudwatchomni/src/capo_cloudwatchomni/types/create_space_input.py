@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.client_token
     import capo_cloudwatchomni.types.domain_id
     import capo_cloudwatchomni.types.encryption_configuration
+    import capo_cloudwatchomni.types.space_identity_center_configuration
     import capo_cloudwatchomni.types.tag_map
 
 
@@ -17,6 +18,10 @@ class CreateSpaceInput(TypedDict, closed=True):
     """A name that identifies the space. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens."""
     domain_id: "capo_cloudwatchomni.types.domain_id.DomainId"
     """The ID of the domain to create the space in."""
+    identity_center_configuration: NotRequired[
+        "capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration"
+    ]
+    """Identity Center settings for this space. Omit to use the space's Region."""
     data_access_role_arn: "capo_cloudwatchomni.types.arn.Arn"
     """The ARN of the IAM role used for data access. The role must be in the caller's account."""
     agent_core_evaluation_role_arn: NotRequired["capo_cloudwatchomni.types.arn.Arn"]
@@ -36,6 +41,14 @@ def serialize_cbor(value: CreateSpaceInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["domainId"] = value["domain_id"]
+    if "identity_center_configuration" in value:
+        import capo_cloudwatchomni.types.space_identity_center_configuration
+
+        out["identityCenterConfiguration"] = (
+            capo_cloudwatchomni.types.space_identity_center_configuration.serialize_cbor(
+                value["identity_center_configuration"]
+            )
+        )
     out["dataAccessRoleArn"] = value["data_access_role_arn"]
     if "agent_core_evaluation_role_arn" in value:
         out["agentCoreEvaluationRoleArn"] = value["agent_core_evaluation_role_arn"]
@@ -66,6 +79,14 @@ def deserialize_cbor(data: dict) -> CreateSpaceInput:
         out["domain_id"] = data["domainId"]
     else:
         out["domain_id"] = ""
+    if data.get("identityCenterConfiguration") is not None:
+        import capo_cloudwatchomni.types.space_identity_center_configuration
+
+        out["identity_center_configuration"] = (
+            capo_cloudwatchomni.types.space_identity_center_configuration.deserialize_cbor(
+                data["identityCenterConfiguration"]
+            )
+        )
     if data.get("dataAccessRoleArn") is not None:
         out["data_access_role_arn"] = data["dataAccessRoleArn"]
     else:

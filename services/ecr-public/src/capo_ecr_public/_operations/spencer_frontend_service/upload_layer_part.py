@@ -20,6 +20,7 @@ import capo_ecr_public.errors.server_exception
 import capo_ecr_public.errors.unsupported_command_exception
 import capo_ecr_public.errors.upload_not_found_exception
 import capo_ecr_public.types.layer_part_blob
+import capo_ecr_public.types.repository_type
 import capo_ecr_public.types.upload_layer_part_request
 import capo_ecr_public.types.upload_layer_part_response
 from capo_ecr_public._protocol.errors import parse_error_metadata_json

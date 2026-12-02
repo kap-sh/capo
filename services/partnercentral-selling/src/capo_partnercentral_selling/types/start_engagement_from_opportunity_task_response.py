@@ -38,7 +38,7 @@ class StartEngagementFromOpportunityTaskResponse(TypedDict, closed=True):
     resource_snapshot_job_id: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier"
     ]
-    """<p>The identifier of the resource snapshot job created to add the opportunity resource snapshot to the Engagement. Only populated if TaskStatus is COMPLETE</p>"""
+    """<p>The identifier of the resource snapshot job created to add the opportunity resource snapshot to the Engagement. Only populated if TaskStatus is COMPLETE </p>"""
     engagement_id: NotRequired[
         "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier"
     ]

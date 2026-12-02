@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The industry that a company belongs to.</p>"""
 Industry: TypeAlias = Literal[
     "Aerospace",
     "Agriculture",

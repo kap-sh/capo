@@ -13,7 +13,9 @@ import capo_sagemaker._auth._sigv4
 import capo_sagemaker._protocol.eventstream
 import capo_sagemaker.types.describe_project_input
 import capo_sagemaker.types.describe_project_output
+import capo_sagemaker.types.project_config_details
 import capo_sagemaker.types.project_status
+import capo_sagemaker.types.project_type
 import capo_sagemaker.types.service_catalog_provisioned_product_details
 import capo_sagemaker.types.service_catalog_provisioning_details
 import capo_sagemaker.types.template_provider_detail_list

@@ -15,6 +15,7 @@ class CreateRepositoryResponse(TypedDict, closed=True):
     catalog_data: NotRequired[
         "capo_ecr_public.types.repository_catalog_data.RepositoryCatalogData"
     ]
+    """<p>The catalog data for the repository that was created.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

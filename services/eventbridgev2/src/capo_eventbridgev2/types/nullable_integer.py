@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Nullable integer — no default, absence means "not set"."""
+"""<p>Nullable integer — no default, absence means "not set".</p>"""
 NullableInteger: TypeAlias = int

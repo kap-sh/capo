@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_efs.types.life_cycle_state
     import capo_efs.types.mount_target_id
     import capo_efs.types.network_interface_id
+    import capo_efs.types.status_message
     import capo_efs.types.subnet_id
     import capo_efs.types.vpc_id
 
@@ -30,7 +31,7 @@ class MountTargetDescription(TypedDict, closed=True):
     life_cycle_state: "capo_efs.types.life_cycle_state.LifeCycleState"
     """<p>Lifecycle state of the mount target.</p>"""
     ip_address: NotRequired["capo_efs.types.ip_address.IpAddress"]
-    """<p>Address at which the file system can be mounted by using the mount target.</p>"""
+    """<p>The IPv4 address for the mount target.</p>"""
     ipv6_address: NotRequired["capo_efs.types.ipv6_address.Ipv6Address"]
     """<p>The IPv6 address for the mount target.</p>"""
     network_interface_id: NotRequired[
@@ -47,6 +48,8 @@ class MountTargetDescription(TypedDict, closed=True):
     """<p>The name of the Availability Zone in which the mount target is located. Availability Zones are independently mapped to names for each Amazon Web Services account. For example, the Availability Zone <code>us-east-1a</code> for your Amazon Web Services account might not be the same location as <code>us-east-1a</code> for another Amazon Web Services account.</p>"""
     vpc_id: NotRequired["capo_efs.types.vpc_id.VpcId"]
     """<p>The virtual private cloud (VPC) ID that the mount target is configured in.</p>"""
+    status_message: NotRequired["capo_efs.types.status_message.StatusMessage"]
+    """<p>Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the <code>error</code> state. This field is returned only when a message is available.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -74,6 +77,8 @@ def serialize_json(value: MountTargetDescription) -> dict:
         out["AvailabilityZoneName"] = value["availability_zone_name"]
     if "vpc_id" in value:
         out["VpcId"] = value["vpc_id"]
+    if "status_message" in value:
+        out["StatusMessage"] = value["status_message"]
     return out
 
 
@@ -117,4 +122,6 @@ def deserialize_json(data: dict) -> MountTargetDescription:
         out["availability_zone_name"] = data["AvailabilityZoneName"]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
+    if data.get("StatusMessage") is not None:
+        out["status_message"] = data["StatusMessage"]
     return out

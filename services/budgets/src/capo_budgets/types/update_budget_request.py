@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.budgets#UpdateBudgetRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
@@ -44,4 +44,15 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateBudgetRequest:
         )
     else:
         raise DeserializationError("UpdateBudgetRequest.new_budget required")
+    return out
+
+
+def redact_sensitive(value: UpdateBudgetRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "new_budget" in value:
+        import capo_budgets.types.budget
+
+        out["new_budget"] = capo_budgets.types.budget.redact_sensitive(
+            value["new_budget"]
+        )
     return out

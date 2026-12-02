@@ -7,6 +7,7 @@ ServiceType: TypeAlias = Literal[
     "QBUSINESS",
     "ATHENA",
     "GLUE_DATA_CATALOG",
+    "KIRO",
 ]
 
 

@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_wafv2.types.aws_managed_rules_acfp_rule_set
+    import capo_wafv2.types.aws_managed_rules_ai_security_rule_set
     import capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set
     import capo_wafv2.types.aws_managed_rules_atp_rule_set
     import capo_wafv2.types.aws_managed_rules_bot_control_rule_set
@@ -40,6 +41,10 @@ class ManagedRuleGroupConfig(TypedDict, closed=True):
         "capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set.AWSManagedRulesAntiDDoSRuleSet"
     ]
     """<p>Additional configuration for using the anti-DDoS managed rule group, <code>AWSManagedRulesAntiDDoSRuleSet</code>. Use this to configure anti-DDoS behavior for the rule group. </p> <p>For information about using the anti-DDoS managed rule group, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-anti-ddos.html">WAF Anti-DDoS rule group</a> and <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-anti-ddos.html">Distributed Denial of Service (DDoS) prevention</a> in the <i>WAF Developer Guide</i>.</p>"""
+    aws_managed_rules_ai_security_rule_set: NotRequired[
+        "capo_wafv2.types.aws_managed_rules_ai_security_rule_set.AWSManagedRulesAISecurityRuleSet"
+    ]
+    """<p>Additional configuration for using the AI security managed rule group, <code>AWSManagedRulesAISecurityRuleSet</code>. Use this to specify whether the rule group uses Amazon Bedrock Guardrails to inspect web requests, or web requests and responses. </p> <p>For information about the Amazon Web Services Managed Rules rule groups, see <a href="https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list">Amazon Web Services Managed Rules rule groups list</a> in the <i>WAF Developer Guide</i>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -95,6 +100,14 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
         out["AWSManagedRulesAntiDDoSRuleSet"] = (
             capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set.serialize_aws_json_1_1(
                 value["aws_managed_rules_anti_d_do_s_rule_set"]
+            )
+        )
+    if "aws_managed_rules_ai_security_rule_set" in value:
+        import capo_wafv2.types.aws_managed_rules_ai_security_rule_set
+
+        out["AWSManagedRulesAISecurityRuleSet"] = (
+            capo_wafv2.types.aws_managed_rules_ai_security_rule_set.serialize_aws_json_1_1(
+                value["aws_managed_rules_ai_security_rule_set"]
             )
         )
     return out
@@ -156,6 +169,14 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         out["aws_managed_rules_anti_d_do_s_rule_set"] = (
             capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set.deserialize_aws_json_1_1(
                 data["AWSManagedRulesAntiDDoSRuleSet"]
+            )
+        )
+    if data.get("AWSManagedRulesAISecurityRuleSet") is not None:
+        import capo_wafv2.types.aws_managed_rules_ai_security_rule_set
+
+        out["aws_managed_rules_ai_security_rule_set"] = (
+            capo_wafv2.types.aws_managed_rules_ai_security_rule_set.deserialize_aws_json_1_1(
+                data["AWSManagedRulesAISecurityRuleSet"]
             )
         )
     return out

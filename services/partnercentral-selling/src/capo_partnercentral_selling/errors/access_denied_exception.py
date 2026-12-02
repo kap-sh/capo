@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class AccessDeniedException_(TypedDict, closed=True):
     message: NotRequired["str"]
+    """<p>A message that describes why access was denied.</p>"""
     reason: NotRequired[
         "capo_partnercentral_selling.types.access_denied_exception_error_code.AccessDeniedExceptionErrorCode"
     ]

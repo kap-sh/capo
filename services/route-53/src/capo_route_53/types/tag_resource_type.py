@@ -7,6 +7,7 @@ from capo_route_53._protocol.xml import Element, SubElement
 TagResourceType: TypeAlias = Literal[
     "healthcheck",
     "hostedzone",
+    "healthchecksource",
 ]
 
 

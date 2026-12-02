@@ -8,6 +8,7 @@ from capo_route_53._protocol.xml import Element, SubElement
 
 if TYPE_CHECKING:
     import capo_route_53.types.alias_target
+    import capo_route_53.types.az_affinity
     import capo_route_53.types.cidr_routing_config
     import capo_route_53.types.dns_name
     import capo_route_53.types.geo_location
@@ -72,6 +73,8 @@ class ResourceRecordSet(TypedDict, closed=True):
         "capo_route_53.types.geo_proximity_location.GeoProximityLocation"
     ]
     """<p> <i> GeoproximityLocation resource record sets only:</i> A complex type that lets you control how Route 53 responds to DNS queries based on the geographic origin of the query and your resources. </p>"""
+    az_affinity: NotRequired["capo_route_53.types.az_affinity.AZAffinity"]
+    """<p> <i>AZ-affinity resource record sets only:</i> The location that this resource record set answers DNS queries from, such as an Availability Zone (AZ) or an Amazon Web Services Region. For each query, Route 53 starts with the most specific location that the query matches and falls back to a less specific location when there's no record for that location or the record is unhealthy (its health check fails or, for an alias record that has <code>EvaluateTargetHealth</code> set to <code>true</code>, its target is unhealthy). You must also specify <code>SetIdentifier</code>, and you can't specify another routing policy element, such as <code>Weight</code>, in the same resource record set.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-azaffinity.html">AZ-affinity routing</a> in the <i>Amazon Route 53 Developer Guide</i>.</p>"""
 
 
 # --- restXml ser/de ---
@@ -138,6 +141,12 @@ def serialize_xml(value: ResourceRecordSet, parent: Element, tag: str) -> None:
 
         capo_route_53.types.geo_proximity_location.serialize_xml(
             value["geo_proximity_location"], el, "GeoProximityLocation"
+        )
+    if "az_affinity" in value:
+        import capo_route_53.types.az_affinity
+
+        capo_route_53.types.az_affinity.serialize_xml(
+            value["az_affinity"], el, "AZAffinity"
         )
 
 
@@ -233,5 +242,12 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
             capo_route_53.types.geo_proximity_location.deserialize_xml(
                 child_geo_proximity_location
             )
+        )
+    child_az_affinity = el.find("AZAffinity")
+    if child_az_affinity is not None:
+        import capo_route_53.types.az_affinity
+
+        out["az_affinity"] = capo_route_53.types.az_affinity.deserialize_xml(
+            child_az_affinity
         )
     return out

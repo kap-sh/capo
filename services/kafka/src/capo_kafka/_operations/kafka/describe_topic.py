@@ -17,6 +17,7 @@ import capo_kafka.errors.forbidden_exception
 import capo_kafka.errors.internal_server_error_exception
 import capo_kafka.errors.not_found_exception
 import capo_kafka.errors.unauthorized_exception
+import capo_kafka.types.__list_of__integer
 import capo_kafka.types.describe_topic_request
 import capo_kafka.types.describe_topic_response
 import capo_kafka.types.topic_state

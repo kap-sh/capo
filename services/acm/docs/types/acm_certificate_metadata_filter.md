@@ -72,3 +72,9 @@ title: AcmCertificateMetadataFilter
       show_source: true
       merge_init_into_class: false
       heading_level: 2
+
+::: capo_acm.types.acm_certificate_metadata_filter.AcmCertificateMetadataFilterRootHierarchyTypeMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2

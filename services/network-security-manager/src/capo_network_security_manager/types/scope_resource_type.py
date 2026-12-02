@@ -8,6 +8,8 @@ ScopeResourceType: TypeAlias = Literal[
     "AWS::EC2::EIP",
     "AWS::ElasticLoadBalancingV2::LoadBalancer::application",
     "AWS::ElasticLoadBalancing::LoadBalancer",
+    "AWS::EC2::VPC",
+    "AWS::EC2::Subnet",
 ]
 
 

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_datazone.types.environment_blueprint_id
     import capo_datazone.types.environment_configuration_name
     import capo_datazone.types.environment_id
     import capo_datazone.types.environment_parameters_list
@@ -14,6 +15,10 @@ if TYPE_CHECKING:
 class EnvironmentConfigurationUserParameter(TypedDict, closed=True):
     environment_id: NotRequired["capo_datazone.types.environment_id.EnvironmentId"]
     """<p>The ID of the environment.</p>"""
+    environment_blueprint_id: NotRequired[
+        "capo_datazone.types.environment_blueprint_id.EnvironmentBlueprintId"
+    ]
+    """<p>The ID of the environment blueprint.</p>"""
     environment_resolved_account: NotRequired[
         "capo_datazone.types.environment_resolved_account.EnvironmentResolvedAccount"
     ]
@@ -33,6 +38,8 @@ def serialize_json(value: EnvironmentConfigurationUserParameter) -> dict:
     out: dict = {}
     if "environment_id" in value:
         out["environmentId"] = value["environment_id"]
+    if "environment_blueprint_id" in value:
+        out["environmentBlueprintId"] = value["environment_blueprint_id"]
     if "environment_resolved_account" in value:
         import capo_datazone.types.environment_resolved_account
 
@@ -58,6 +65,8 @@ def deserialize_json(data: dict) -> EnvironmentConfigurationUserParameter:
     out: EnvironmentConfigurationUserParameter = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
+    if data.get("environmentBlueprintId") is not None:
+        out["environment_blueprint_id"] = data["environmentBlueprintId"]
     if data.get("environmentResolvedAccount") is not None:
         import capo_datazone.types.environment_resolved_account
 

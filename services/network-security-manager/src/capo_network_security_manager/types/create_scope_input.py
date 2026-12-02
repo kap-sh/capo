@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.is_published
     import capo_network_security_manager.types.scope_configuration
     import capo_network_security_manager.types.scope_name
+    import capo_network_security_manager.types.specialized_scope_type
     import capo_network_security_manager.types.tag_map
 
 
@@ -30,6 +31,10 @@ class CreateScopeInput(TypedDict, closed=True):
         "capo_network_security_manager.types.scope_configuration.ScopeConfiguration"
     )
     """<p>The configuration that defines which accounts and resources are in scope.</p>"""
+    specialized_scope_type: NotRequired[
+        "capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType"
+    ]
+    """<p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>"""
     is_published: NotRequired[
         "capo_network_security_manager.types.is_published.IsPublished"
     ]
@@ -53,6 +58,14 @@ def serialize_json(value: CreateScopeInput) -> dict:
             value["scope_configuration"]
         )
     )
+    if "specialized_scope_type" in value:
+        import capo_network_security_manager.types.specialized_scope_type
+
+        out["specializedScopeType"] = (
+            capo_network_security_manager.types.specialized_scope_type.serialize_json(
+                value["specialized_scope_type"]
+            )
+        )
     if "is_published" in value:
         out["isPublished"] = value["is_published"]
     if "tags" in value:
@@ -84,6 +97,14 @@ def deserialize_json(data: dict) -> CreateScopeInput:
         )
     else:
         raise DeserializationError("CreateScopeInput.scope_configuration required")
+    if data.get("specializedScopeType") is not None:
+        import capo_network_security_manager.types.specialized_scope_type
+
+        out["specialized_scope_type"] = (
+            capo_network_security_manager.types.specialized_scope_type.deserialize_json(
+                data["specializedScopeType"]
+            )
+        )
     if data.get("isPublished") is not None:
         out["is_published"] = data["isPublished"]
     if data.get("tags") is not None:

@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.offer_resale_authorization_id_filter
     import capo_marketplace_catalog.types.offer_set_id_filter
     import capo_marketplace_catalog.types.offer_state_filter
+    import capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter
     import capo_marketplace_catalog.types.offer_target_agreement_id_filter
     import capo_marketplace_catalog.types.offer_target_agreement_intent_filter
     import capo_marketplace_catalog.types.offer_targeting_filter
@@ -38,6 +39,10 @@ class OfferFilters(TypedDict, closed=True):
         "capo_marketplace_catalog.types.offer_resale_authorization_id_filter.OfferResaleAuthorizationIdFilter"
     ]
     """<p>Allows filtering on the <code>ResaleAuthorizationId</code> of an offer.</p> <note> <p>Not all offers have a <code>ResaleAuthorizationId</code>. The response will only include offers for which you have permissions.</p> </note>"""
+    subsidiary_authorization_id: NotRequired[
+        "capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter.OfferSubsidiaryAuthorizationIdFilter"
+    ]
+    """<p>A filter that matches offers by the ID of the subsidiary authorization that they were created from.</p> <note> <p>Not all offers have a <code>SubsidiaryAuthorizationId</code>.</p> </note>"""
     release_date: NotRequired[
         "capo_marketplace_catalog.types.offer_release_date_filter.OfferReleaseDateFilter"
     ]
@@ -111,6 +116,14 @@ def serialize_json(value: OfferFilters) -> dict:
         out["ResaleAuthorizationId"] = (
             capo_marketplace_catalog.types.offer_resale_authorization_id_filter.serialize_json(
                 value["resale_authorization_id"]
+            )
+        )
+    if "subsidiary_authorization_id" in value:
+        import capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter
+
+        out["SubsidiaryAuthorizationId"] = (
+            capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter.serialize_json(
+                value["subsidiary_authorization_id"]
             )
         )
     if "release_date" in value:
@@ -224,6 +237,14 @@ def deserialize_json(data: dict) -> OfferFilters:
         out["resale_authorization_id"] = (
             capo_marketplace_catalog.types.offer_resale_authorization_id_filter.deserialize_json(
                 data["ResaleAuthorizationId"]
+            )
+        )
+    if data.get("SubsidiaryAuthorizationId") is not None:
+        import capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter
+
+        out["subsidiary_authorization_id"] = (
+            capo_marketplace_catalog.types.offer_subsidiary_authorization_id_filter.deserialize_json(
+                data["SubsidiaryAuthorizationId"]
             )
         )
     if data.get("ReleaseDate") is not None:

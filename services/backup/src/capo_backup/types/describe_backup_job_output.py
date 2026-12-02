@@ -34,7 +34,7 @@ class DescribeBackupJobOutput(TypedDict, closed=True):
     backup_vault_arn: NotRequired["capo_backup.types.arn.ARN"]
     """<p>An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>"""
     vault_type: NotRequired["capo_backup.types.string.string"]
-    """<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>"""
+    """<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>"""
     vault_lock_state: NotRequired["capo_backup.types.string.string"]
     """<p>The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include <code>LOCKED</code> and <code>UNLOCKED</code>.</p>"""
     recovery_point_arn: NotRequired["capo_backup.types.arn.ARN"]
@@ -91,6 +91,8 @@ class DescribeBackupJobOutput(TypedDict, closed=True):
     """<p>The date a backup job was initiated.</p>"""
     message_category: NotRequired["capo_backup.types.string.string"]
     """<p>The job count for the specified message category.</p> <p>Example strings may include <code>AccessDenied</code>, <code>SUCCESS</code>, <code>AGGREGATE_ALL</code>, and <code>INVALIDPARAMETERS</code>. View <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html">Monitoring</a> for a list of accepted MessageCategory strings.</p>"""
+    job_status_code: NotRequired["capo_backup.types.string.string"]
+    """<p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -196,6 +198,8 @@ def serialize_json(value: DescribeBackupJobOutput) -> dict:
         )
     if "message_category" in value:
         out["MessageCategory"] = value["message_category"]
+    if "job_status_code" in value:
+        out["JobStatusCode"] = value["job_status_code"]
     return out
 
 
@@ -309,4 +313,6 @@ def deserialize_json(data: dict) -> DescribeBackupJobOutput:
         )
     if data.get("MessageCategory") is not None:
         out["message_category"] = data["MessageCategory"]
+    if data.get("JobStatusCode") is not None:
+        out["job_status_code"] = data["JobStatusCode"]
     return out

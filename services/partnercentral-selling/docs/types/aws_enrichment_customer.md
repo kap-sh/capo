@@ -1,0 +1,8 @@
+---
+title: AwsEnrichmentCustomer
+---
+
+::: capo_partnercentral_selling.types.aws_enrichment_customer.AwsEnrichmentCustomer
+    options:
+      show_source: true
+      merge_init_into_class: false

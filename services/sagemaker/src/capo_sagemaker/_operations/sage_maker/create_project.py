@@ -15,6 +15,7 @@ import capo_sagemaker.errors.resource_limit_exceeded
 import capo_sagemaker.types.create_project_input
 import capo_sagemaker.types.create_project_output
 import capo_sagemaker.types.create_template_provider_list
+import capo_sagemaker.types.project_config
 import capo_sagemaker.types.service_catalog_provisioning_details
 import capo_sagemaker.types.tag_list
 from capo_sagemaker._protocol.errors import parse_error_metadata_json

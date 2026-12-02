@@ -18,6 +18,8 @@ import capo_rtbfabric.errors.resource_not_found_exception
 import capo_rtbfabric.errors.throttling_exception
 import capo_rtbfabric.errors.validation_exception
 import capo_rtbfabric.types.connectivity_type
+import capo_rtbfabric.types.error_details
+import capo_rtbfabric.types.flow_list
 import capo_rtbfabric.types.get_inbound_external_link_request
 import capo_rtbfabric.types.get_inbound_external_link_response
 import capo_rtbfabric.types.link_attributes

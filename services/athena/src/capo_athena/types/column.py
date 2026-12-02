@@ -19,8 +19,8 @@ class Column(TypedDict, closed=True):
     """<p>Optional information about the column.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Column) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: Column) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "type" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: Column) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Column:
+def deserialize_json(data: dict) -> Column:
     out: Column = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

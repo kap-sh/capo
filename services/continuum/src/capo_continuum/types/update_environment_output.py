@@ -35,7 +35,7 @@ class UpdateEnvironmentOutput(TypedDict, closed=True):
     created_at: "datetime.datetime"
     """The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field."""
     configuration: "capo_continuum.types.environment_configuration_details.EnvironmentConfigurationDetails"
-    """Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment."""
+    """Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment."""
 
 
 # --- restJson1 ser/de ---

@@ -2,11 +2,12 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 from capo_marketplace_discovery.errors import DeserializationError
 
 if TYPE_CHECKING:
+    import capo_marketplace_discovery.types.case_studies_summary
     import capo_marketplace_discovery.types.catalog
     import capo_marketplace_discovery.types.category_list
     import capo_marketplace_discovery.types.fulfillment_option_summary_list
@@ -17,8 +18,11 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.pricing_model_list
     import capo_marketplace_discovery.types.pricing_unit_list
     import capo_marketplace_discovery.types.review_summary
+    import capo_marketplace_discovery.types.seller_engagement_list
     import capo_marketplace_discovery.types.seller_information
+    import capo_marketplace_discovery.types.trust_center_summary
     import capo_marketplace_discovery.types.url
+    import capo_marketplace_discovery.types.use_case_summary
 
 
 class ListingSummary(TypedDict, closed=True):
@@ -39,7 +43,7 @@ class ListingSummary(TypedDict, closed=True):
     logo_thumbnail_url: "capo_marketplace_discovery.types.url.URL"
     """<p>The URL of the logo thumbnail image for the listing.</p>"""
     categories: "capo_marketplace_discovery.types.category_list.CategoryList"
-    """<p>The categories used to classify this listing into logical groups.</p>"""
+    """<p>The categories that classify this listing into logical groups.</p>"""
     badges: "capo_marketplace_discovery.types.listing_badge_list.ListingBadgeList"
     """<p>Badges indicating special attributes of the listing.</p>"""
     review_summary: "capo_marketplace_discovery.types.review_summary.ReviewSummary"
@@ -52,6 +56,22 @@ class ListingSummary(TypedDict, closed=True):
     """<p>The pricing units that define the billing dimensions for offers associated with this listing.</p>"""
     associated_entities: "capo_marketplace_discovery.types.listing_summary_associated_entity_list.ListingSummaryAssociatedEntityList"
     """<p>The products associated with this listing.</p>"""
+    trust_center_summary: NotRequired[
+        "capo_marketplace_discovery.types.trust_center_summary.TrustCenterSummary"
+    ]
+    """<p>A summary of trust center sources and certifications associated with the listing.</p>"""
+    case_studies_summary: NotRequired[
+        "capo_marketplace_discovery.types.case_studies_summary.CaseStudiesSummary"
+    ]
+    """<p>A summary of the case studies associated with the listing. Retrieve the case studies with <code>ListListingAttributes</code>.</p>"""
+    use_case_summary: NotRequired[
+        "capo_marketplace_discovery.types.use_case_summary.UseCaseSummary"
+    ]
+    """<p>A summary of the use cases the listing is written for: the name and identifier of each, without descriptions. The summary is empty when the listing has none.</p>"""
+    seller_engagements: NotRequired[
+        "capo_marketplace_discovery.types.seller_engagement_list.SellerEngagementList"
+    ]
+    """<p>The seller engagement options available for this listing, such as buying now, requesting a private offer, or requesting a demo.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -114,6 +134,38 @@ def serialize_json(value: ListingSummary) -> dict:
             value["associated_entities"]
         )
     )
+    if "trust_center_summary" in value:
+        import capo_marketplace_discovery.types.trust_center_summary
+
+        out["trustCenterSummary"] = (
+            capo_marketplace_discovery.types.trust_center_summary.serialize_json(
+                value["trust_center_summary"]
+            )
+        )
+    if "case_studies_summary" in value:
+        import capo_marketplace_discovery.types.case_studies_summary
+
+        out["caseStudiesSummary"] = (
+            capo_marketplace_discovery.types.case_studies_summary.serialize_json(
+                value["case_studies_summary"]
+            )
+        )
+    if "use_case_summary" in value:
+        import capo_marketplace_discovery.types.use_case_summary
+
+        out["useCaseSummary"] = (
+            capo_marketplace_discovery.types.use_case_summary.serialize_json(
+                value["use_case_summary"]
+            )
+        )
+    if "seller_engagements" in value:
+        import capo_marketplace_discovery.types.seller_engagement_list
+
+        out["sellerEngagements"] = (
+            capo_marketplace_discovery.types.seller_engagement_list.serialize_json(
+                value["seller_engagements"]
+            )
+        )
     return out
 
 
@@ -219,4 +271,36 @@ def deserialize_json(data: dict) -> ListingSummary:
         )
     else:
         out["associated_entities"] = []
+    if data.get("trustCenterSummary") is not None:
+        import capo_marketplace_discovery.types.trust_center_summary
+
+        out["trust_center_summary"] = (
+            capo_marketplace_discovery.types.trust_center_summary.deserialize_json(
+                data["trustCenterSummary"]
+            )
+        )
+    if data.get("caseStudiesSummary") is not None:
+        import capo_marketplace_discovery.types.case_studies_summary
+
+        out["case_studies_summary"] = (
+            capo_marketplace_discovery.types.case_studies_summary.deserialize_json(
+                data["caseStudiesSummary"]
+            )
+        )
+    if data.get("useCaseSummary") is not None:
+        import capo_marketplace_discovery.types.use_case_summary
+
+        out["use_case_summary"] = (
+            capo_marketplace_discovery.types.use_case_summary.deserialize_json(
+                data["useCaseSummary"]
+            )
+        )
+    if data.get("sellerEngagements") is not None:
+        import capo_marketplace_discovery.types.seller_engagement_list
+
+        out["seller_engagements"] = (
+            capo_marketplace_discovery.types.seller_engagement_list.deserialize_json(
+                data["sellerEngagements"]
+            )
+        )
     return out

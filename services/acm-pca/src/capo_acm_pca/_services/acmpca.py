@@ -2,6 +2,7 @@
 
 import random
 import time
+import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -41,9 +42,15 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.action_list
     import capo_acm_pca.types.api_passthrough
     import capo_acm_pca.types.arn
+    import capo_acm_pca.types.associated_resource_arn
+    import capo_acm_pca.types.association
     import capo_acm_pca.types.audit_report_id
     import capo_acm_pca.types.audit_report_response_format
     import capo_acm_pca.types.aws_policy
+    import capo_acm_pca.types.aws_region
+    import capo_acm_pca.types.batch_create_certificate_authority_replica_request
+    import capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list
+    import capo_acm_pca.types.batch_create_certificate_authority_replica_response
     import capo_acm_pca.types.certificate_authority
     import capo_acm_pca.types.certificate_authority_configuration
     import capo_acm_pca.types.certificate_authority_status
@@ -51,12 +58,17 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.certificate_authority_usage_mode
     import capo_acm_pca.types.certificate_body_blob
     import capo_acm_pca.types.certificate_chain_blob
+    import capo_acm_pca.types.client_token
+    import capo_acm_pca.types.create_certificate_authority_association_request
     import capo_acm_pca.types.create_certificate_authority_audit_report_request
     import capo_acm_pca.types.create_certificate_authority_audit_report_response
+    import capo_acm_pca.types.create_certificate_authority_replica_request
+    import capo_acm_pca.types.create_certificate_authority_replica_response
     import capo_acm_pca.types.create_certificate_authority_request
     import capo_acm_pca.types.create_certificate_authority_response
     import capo_acm_pca.types.create_permission_request
     import capo_acm_pca.types.csr_blob
+    import capo_acm_pca.types.delete_certificate_authority_association_request
     import capo_acm_pca.types.delete_certificate_authority_request
     import capo_acm_pca.types.delete_permission_request
     import capo_acm_pca.types.delete_policy_request
@@ -76,9 +88,14 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.import_certificate_authority_certificate_request
     import capo_acm_pca.types.issue_certificate_request
     import capo_acm_pca.types.issue_certificate_response
+    import capo_acm_pca.types.issue_certificate_return_value
     import capo_acm_pca.types.key_storage_security_standard
     import capo_acm_pca.types.list_certificate_authorities_request
     import capo_acm_pca.types.list_certificate_authorities_response
+    import capo_acm_pca.types.list_certificate_authority_associations_request
+    import capo_acm_pca.types.list_certificate_authority_associations_response
+    import capo_acm_pca.types.list_certificate_authority_replicas_request
+    import capo_acm_pca.types.list_certificate_authority_replicas_response
     import capo_acm_pca.types.list_permissions_request
     import capo_acm_pca.types.list_permissions_response
     import capo_acm_pca.types.list_tags_request
@@ -89,12 +106,14 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.permission
     import capo_acm_pca.types.principal
     import capo_acm_pca.types.put_policy_request
+    import capo_acm_pca.types.replica
     import capo_acm_pca.types.resource_owner
     import capo_acm_pca.types.restore_certificate_authority_request
     import capo_acm_pca.types.revocation_configuration
     import capo_acm_pca.types.revocation_reason
     import capo_acm_pca.types.revoke_certificate_request
     import capo_acm_pca.types.s3_bucket_name
+    import capo_acm_pca.types.service_affiliation
     import capo_acm_pca.types.signing_algorithm
     import capo_acm_pca.types.string128
     import capo_acm_pca.types.tag
@@ -229,6 +248,68 @@ class ACMPCAClient:
         )
         return interceptors_, options_
 
+    def batch_create_certificate_authority_replica(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        replicas: "capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry_list.BatchCreateCertificateAuthorityReplicaRequestEntryList",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+    ) -> "capo_acm_pca.types.batch_create_certificate_authority_replica_response.BatchCreateCertificateAuthorityReplicaResponse":
+        """<p>Creates replicas of an <code>ACTIVE</code> multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region.</p> <p>If the request is not valid, for example because the primary CA is not <code>ACTIVE</code>, the operation returns an error and creates no replicas.</p> <p>Amazon Web Services Private CA processes each Region independently and lists the results under <code>Successful</code> or <code>Failed</code>. For more information about failure reasons, see <code>FailedReplica</code>.</p> <p>To use this operation, you must have the <code>acm-pca:CreateCertificateAuthorityReplica</code> permission on the primary CA, and the <code>acm-pca:CreateCertificateAuthority</code> permission in each replica Region. If you tag the replicas, you must also have the <code>acm-pca:TagCertificateAuthority</code> permission in each replica Region. Amazon Web Services Private CA checks <code>acm-pca:CreateCertificateAuthorityReplica</code> once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas.</p> <p>Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the <code>ListCertificateAuthorityReplicas</code> operation.</p>
+
+        Args:
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>
+            replicas: <p>The replicas to create, one entry for each replica Region. You can specify up to 20 entries.</p>
+
+        Raises:
+            capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
+            capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
+            capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+            capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_acm_pca.types.batch_create_certificate_authority_replica_request.BatchCreateCertificateAuthorityReplicaRequest]",
+        ) -> OperationResponse[
+            "capo_acm_pca.types.batch_create_certificate_authority_replica_response.BatchCreateCertificateAuthorityReplicaResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_acm_pca._operations.acm_private_ca.aws_json1_1.batch_create_certificate_authority_replica
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.aws_json1_1.batch_create_certificate_authority_replica.batch_create_certificate_authority_replica(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.batch_create_certificate_authority_replica
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.batch_create_certificate_authority_replica.batch_create_certificate_authority_replica(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchCreateCertificateAuthorityReplica")
+        )
+        input_: capo_acm_pca.types.batch_create_certificate_authority_replica_request.BatchCreateCertificateAuthorityReplicaRequest = {
+            "certificate_authority_arn": certificate_authority_arn,
+            "replicas": replicas,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_certificate_authority(
         self,
         certificate_authority_configuration: "capo_acm_pca.types.certificate_authority_configuration.CertificateAuthorityConfiguration",
@@ -248,6 +329,9 @@ class ACMPCAClient:
         usage_mode: Optional[
             "capo_acm_pca.types.certificate_authority_usage_mode.CertificateAuthorityUsageMode"
         ] = None,
+        service_affiliation: Optional[
+            "capo_acm_pca.types.service_affiliation.ServiceAffiliation"
+        ] = None,
     ) -> "capo_acm_pca.types.create_certificate_authority_response.CreateCertificateAuthorityResponse":
         """<p>Creates a root or subordinate private certificate authority (CA). You must specify the CA configuration, an optional configuration for Online Certificate Status Protocol (OCSP) and/or a certificate revocation list (CRL), the CA type, and an optional idempotency token to avoid accidental creation of multiple CAs. The CA configuration specifies the name of the algorithm and key size to be used to create the CA private key, the type of signing algorithm that the CA uses, and X.500 subject information. The OCSP configuration can optionally specify a custom URL for the OCSP responder. The CRL configuration specifies the CRL expiration period in days (the validity period of the CRL), the Amazon S3 bucket that will contain the CRL, and a CNAME alias for the S3 bucket that is included in certificates issued by the CA. If successful, this action returns the Amazon Resource Name (ARN) of the CA.</p> <note> <p>Both Amazon Web Services Private CA and the IAM principal must have permission to write to the S3 bucket that you specify. If the IAM principal making the call does not have permission to write to the bucket, then an exception is thrown. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies">Access policies for CRLs in Amazon S3</a>.</p> </note> <p>Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with encryption. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#crl-encryption">Encrypting Your CRLs</a>.</p>
 
@@ -258,7 +342,8 @@ class ACMPCAClient:
             idempotency_token: <p>Custom string that can be used to distinguish between calls to the <b>CreateCertificateAuthority</b> action. Idempotency tokens for <b>CreateCertificateAuthority</b> time out after five minutes. Therefore, if you call <b>CreateCertificateAuthority</b> multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only certificate authority and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificate authorities.</p>
             key_storage_security_standard: <p>Specifies a cryptographic key management compliance standard for handling and protecting CA keys.</p> <p>Default: FIPS_140_2_LEVEL_3_OR_HIGHER</p> <note> <p>Some Amazon Web Services Regions don't support the default value. When you create a CA in these Regions, you must use <code>CCPC_LEVEL_1_OR_HIGHER</code> for the <code>KeyStorageSecurityStandard</code> parameter. If you don't, the operation returns an <code>InvalidArgsException</code> with this message: "A certificate authority cannot be created in this region with the specified security standard."</p> <p>For information about security standard support in different Amazon Web Services Regions, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/data-protection.html#private-keys">Storage and security compliance of Amazon Web Services Private CA private keys</a>.</p> </note>
             tags: <p>Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html">Controlling Access Using IAM Tags</a>.</p>
-            usage_mode: <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>
+            usage_mode: <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>
+            service_affiliation: <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
 
         Raises:
             capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
@@ -310,6 +395,69 @@ class ACMPCAClient:
             input_["tags"] = tags
         if usage_mode is not None:
             input_["usage_mode"] = usage_mode
+        if service_affiliation is not None:
+            input_["service_affiliation"] = service_affiliation
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_certificate_authority_association(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        associated_resource_arn: "capo_acm_pca.types.associated_resource_arn.AssociatedResourceArn",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+    ) -> None:
+        """<p>Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.</p>
+
+        Args:
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with.</p>
+            associated_resource_arn: <p>The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA.</p>
+
+        Raises:
+            capo_acm_pca.errors.conflict_exception.ConflictException: <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
+            capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
+            capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
+            capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+            capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_acm_pca.types.create_certificate_authority_association_request.CreateCertificateAuthorityAssociationRequest]",
+        ) -> OperationResponse[None]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_acm_pca._operations.acm_private_ca.aws_json1_1.create_certificate_authority_association
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.aws_json1_1.create_certificate_authority_association.create_certificate_authority_association(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.create_certificate_authority_association
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.create_certificate_authority_association.create_certificate_authority_association(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateCertificateAuthorityAssociation")
+        )
+        input_: capo_acm_pca.types.create_certificate_authority_association_request.CreateCertificateAuthorityAssociationRequest = {
+            "certificate_authority_arn": certificate_authority_arn,
+            "associated_resource_arn": associated_resource_arn,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -337,6 +485,7 @@ class ACMPCAClient:
         Raises:
             capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
             capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_request_exception.InvalidRequestException: <p>The request action cannot be performed or is prohibited.</p>
             capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
             capo_acm_pca.errors.request_failed_exception.RequestFailedException: <p>The request has failed for an unspecified reason.</p>
             capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException: <p>Your request is already in progress.</p>
@@ -386,6 +535,83 @@ class ACMPCAClient:
         response.response.close()
         return response.output
 
+    def create_certificate_authority_replica(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        replica_region: "capo_acm_pca.types.aws_region.AwsRegion",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+        tags: Optional["capo_acm_pca.types.tag_list.TagList"] = None,
+        idempotency_token: Optional[
+            "capo_acm_pca.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_acm_pca.types.create_certificate_authority_replica_response.CreateCertificateAuthorityReplicaResponse":
+        """<p>Creates a replica of an <code>ACTIVE</code> multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a <code>ConflictException</code>.</p> <p>Amazon Web Services Private CA creates the replica in its Region with your credentials. To use this operation, you must also have the <code>acm-pca:CreateCertificateAuthority</code> permission in the replica Region, and the <code>acm-pca:TagCertificateAuthority</code> permission there if you tag the replica.</p> <p>Amazon Web Services Private CA creates replicas asynchronously. To check the status of the replica, use the <code>ListCertificateAuthorityReplicas</code> operation.</p>
+
+        Args:
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>
+            replica_region: <p>The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.</p>
+            tags: <p>The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.</p>
+            idempotency_token: <p>A unique, case-sensitive string that ensures the request completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.</p> <p>If you don't specify an idempotency token, the Amazon Web Services SDK generates one for you.</p>
+
+        Raises:
+            capo_acm_pca.errors.conflict_exception.ConflictException: <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
+            capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
+            capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
+            capo_acm_pca.errors.invalid_tag_exception.InvalidTagException: <p>The tag associated with the CA is not valid. The invalid argument is contained in the message field.</p>
+            capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Web Services Private CA quota has been exceeded. See the exception message returned to determine the quota that was exceeded.</p>
+            capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException: <p>Your request is already in progress.</p>
+            capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+            capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_acm_pca.types.create_certificate_authority_replica_request.CreateCertificateAuthorityReplicaRequest]",
+        ) -> OperationResponse[
+            "capo_acm_pca.types.create_certificate_authority_replica_response.CreateCertificateAuthorityReplicaResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_acm_pca._operations.acm_private_ca.aws_json1_1.create_certificate_authority_replica
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.aws_json1_1.create_certificate_authority_replica.create_certificate_authority_replica(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.create_certificate_authority_replica
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.create_certificate_authority_replica.create_certificate_authority_replica(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateCertificateAuthorityReplica")
+        )
+        input_: capo_acm_pca.types.create_certificate_authority_replica_request.CreateCertificateAuthorityReplicaRequest = {
+            "certificate_authority_arn": certificate_authority_arn,
+            "replica_region": replica_region,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if idempotency_token is None:
+            idempotency_token = str(uuid.uuid4())
+        input_["idempotency_token"] = idempotency_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_permission(
         self,
         certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
@@ -405,6 +631,7 @@ class ACMPCAClient:
 
         Raises:
             capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_request_exception.InvalidRequestException: <p>The request action cannot be performed or is prohibited.</p>
             capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
             capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Web Services Private CA quota has been exceeded. See the exception message returned to determine the quota that was exceeded.</p>
             capo_acm_pca.errors.permission_already_exists_exception.PermissionAlreadyExistsException: <p>The designated permission has already been given to the user.</p>
@@ -474,6 +701,7 @@ class ACMPCAClient:
             capo_acm_pca.errors.concurrent_modification_exception.ConcurrentModificationException: <p>A previous update to your private CA is still ongoing.</p>
             capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
             capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
+            capo_acm_pca.errors.resource_in_use_exception.ResourceInUseException: <p>The requested resource can not be deleted or modified because it is currently in use.</p>
             capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
             capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -509,6 +737,65 @@ class ACMPCAClient:
         }
         if permanent_deletion_time_in_days is not None:
             input_["permanent_deletion_time_in_days"] = permanent_deletion_time_in_days
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_certificate_authority_association(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        associated_resource_arn: "capo_acm_pca.types.associated_resource_arn.AssociatedResourceArn",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+    ) -> None:
+        """<p>Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.</p>
+
+        Args:
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove.</p>
+            associated_resource_arn: <p>The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove.</p>
+
+        Raises:
+            capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
+            capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+            capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_acm_pca.types.delete_certificate_authority_association_request.DeleteCertificateAuthorityAssociationRequest]",
+        ) -> OperationResponse[None]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_acm_pca._operations.acm_private_ca.aws_json1_1.delete_certificate_authority_association
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.aws_json1_1.delete_certificate_authority_association.delete_certificate_authority_association(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.delete_certificate_authority_association
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.delete_certificate_authority_association.delete_certificate_authority_association(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteCertificateAuthorityAssociation")
+        )
+        input_: capo_acm_pca.types.delete_certificate_authority_association_request.DeleteCertificateAuthorityAssociationRequest = {
+            "certificate_authority_arn": certificate_authority_arn,
+            "associated_resource_arn": associated_resource_arn,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -596,6 +883,7 @@ class ACMPCAClient:
         Raises:
             capo_acm_pca.errors.concurrent_modification_exception.ConcurrentModificationException: <p>A previous update to your private CA is still ongoing.</p>
             capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_request_exception.InvalidRequestException: <p>The request action cannot be performed or is prohibited.</p>
             capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
             capo_acm_pca.errors.lockout_prevented_exception.LockoutPreventedException: <p>The current action was prevented because it would lock the caller out from performing subsequent actions. Verify that the specified parameters would not result in the caller being denied access to the resource. </p>
             capo_acm_pca.errors.request_failed_exception.RequestFailedException: <p>The request has failed for an unspecified reason.</p>
@@ -1193,6 +1481,9 @@ class ACMPCAClient:
         idempotency_token: Optional[
             "capo_acm_pca.types.idempotency_token.IdempotencyToken"
         ] = None,
+        return_values: Optional[
+            "capo_acm_pca.types.issue_certificate_return_value.IssueCertificateReturnValue"
+        ] = None,
     ) -> "capo_acm_pca.types.issue_certificate_response.IssueCertificateResponse":
         """<p>Uses your private certificate authority (CA), or one that has been shared with you, to issue a client certificate. This action returns the Amazon Resource Name (ARN) of the certificate. You can retrieve the certificate by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificate.html">GetCertificate</a> action and specifying the ARN. </p> <note> <p>You cannot use the ACM <b>ListCertificateAuthorities</b> action to retrieve the ARNs of the certificates that you issue by using Amazon Web Services Private CA.</p> </note>
 
@@ -1205,13 +1496,17 @@ class ACMPCAClient:
             validity: <p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate.</p> <p>Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see <a href="https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.5">Validity</a> in RFC 5280. </p> <p>This value is unaffected when <code>ValidityNotBefore</code> is also specified. For example, if <code>Validity</code> is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the <code>ValidityNotBefore</code> value.</p> <p>The end of the validity period configured on a certificate must not exceed the limit set on its parents in the CA hierarchy.</p>
             validity_not_before: <p>Information describing the start of the validity period of the certificate. This parameter sets the “Not Before" date for the certificate.</p> <p>By default, when issuing a certificate, Amazon Web Services Private CA sets the "Not Before" date to the issuance time minus 60 minutes. This compensates for clock inconsistencies across computer systems. The <code>ValidityNotBefore</code> parameter can be used to customize the “Not Before” value. </p> <p>Unlike the <code>Validity</code> parameter, the <code>ValidityNotBefore</code> parameter is optional.</p> <p>The <code>ValidityNotBefore</code> value is expressed as an explicit date and time, using the <code>Validity</code> type value <code>ABSOLUTE</code>. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_Validity.html">Validity</a> in this API reference and <a href="https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.5">Validity</a> in RFC 5280.</p>
             idempotency_token: <p>Alphanumeric string that can be used to distinguish between calls to the <b>IssueCertificate</b> action. Idempotency tokens for <b>IssueCertificate</b> time out after five minutes. Therefore, if you call <b>IssueCertificate</b> multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates.</p>
+            return_values: <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
 
         Raises:
+            capo_acm_pca.errors.conflict_exception.ConflictException: <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
             capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
             capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
             capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
             capo_acm_pca.errors.limit_exceeded_exception.LimitExceededException: <p>An Amazon Web Services Private CA quota has been exceeded. See the exception message returned to determine the quota that was exceeded.</p>
             capo_acm_pca.errors.malformed_csr_exception.MalformedCSRException: <p>The certificate signing request is invalid.</p>
+            capo_acm_pca.errors.request_failed_exception.RequestFailedException: <p>The request has failed for an unspecified reason.</p>
+            capo_acm_pca.errors.request_in_progress_exception.RequestInProgressException: <p>Your request is already in progress.</p>
             capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
             capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
@@ -1258,6 +1553,8 @@ class ACMPCAClient:
             input_["validity_not_before"] = validity_not_before
         if idempotency_token is not None:
             input_["idempotency_token"] = idempotency_token
+        if return_values is not None:
+            input_["return_values"] = return_values
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1352,6 +1649,185 @@ class ACMPCAClient:
                 resource_owner=resource_owner,
             )
             _page = _resolve_path(_response, ("certificate_authorities",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_certificate_authority_associations(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+        max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
+    ) -> "capo_acm_pca.types.list_certificate_authority_associations_response.ListCertificateAuthorityAssociationsResponse":
+        """<p>Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated.</p>
+
+        Args:
+            max_results: <p>Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional associations.</p>
+            next_token: <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.</p>
+
+        Raises:
+            capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The token specified in the <code>NextToken</code> argument is not valid. Use the token returned from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.</p>
+            capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+            capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_acm_pca.types.list_certificate_authority_associations_request.ListCertificateAuthorityAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_acm_pca.types.list_certificate_authority_associations_response.ListCertificateAuthorityAssociationsResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_acm_pca._operations.acm_private_ca.aws_json1_1.list_certificate_authority_associations
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.aws_json1_1.list_certificate_authority_associations.list_certificate_authority_associations(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.list_certificate_authority_associations
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.list_certificate_authority_associations.list_certificate_authority_associations(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCertificateAuthorityAssociations")
+        )
+        input_: capo_acm_pca.types.list_certificate_authority_associations_request.ListCertificateAuthorityAssociationsRequest = {
+            "certificate_authority_arn": certificate_authority_arn
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_certificate_authority_associations(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+        max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_acm_pca.types.association.Association]":
+        _token = next_token
+        while True:
+            _response = self.list_certificate_authority_associations(
+                certificate_authority_arn,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("associations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_certificate_authority_replicas(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+        max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
+    ) -> "capo_acm_pca.types.list_certificate_authority_replicas_response.ListCertificateAuthorityReplicasResponse":
+        """<p>Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the <code>NextToken</code> value from the response in a subsequent request.</p>
+
+        Args:
+            max_results: <p>The maximum number of replicas to return on each page. If more replicas exist, the response includes a <code>NextToken</code> value that you can use in a subsequent request to retrieve them.</p>
+            next_token: <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>
+
+        Raises:
+            capo_acm_pca.errors.invalid_args_exception.InvalidArgsException: <p>One or more of the specified arguments was not valid.</p>
+            capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+            capo_acm_pca.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The token specified in the <code>NextToken</code> argument is not valid. Use the token returned from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.</p>
+            capo_acm_pca.errors.resource_not_found_exception.ResourceNotFoundException: <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+            capo_acm_pca.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_acm_pca.types.list_certificate_authority_replicas_request.ListCertificateAuthorityReplicasRequest]",
+        ) -> OperationResponse[
+            "capo_acm_pca.types.list_certificate_authority_replicas_response.ListCertificateAuthorityReplicasResponse"
+        ]:
+            if req.options.protocol == "awsJson1_1":
+                import capo_acm_pca._operations.acm_private_ca.aws_json1_1.list_certificate_authority_replicas
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.aws_json1_1.list_certificate_authority_replicas.list_certificate_authority_replicas(
+                        req.options, req.input
+                    )
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.list_certificate_authority_replicas
+
+                output, http_response = (
+                    capo_acm_pca._operations.acm_private_ca.rpcv2_cbor.list_certificate_authority_replicas.list_certificate_authority_replicas(
+                        req.options, req.input
+                    )
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCertificateAuthorityReplicas")
+        )
+        input_: capo_acm_pca.types.list_certificate_authority_replicas_request.ListCertificateAuthorityReplicasRequest = {
+            "certificate_authority_arn": certificate_authority_arn
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_certificate_authority_replicas(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        *,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+        max_results: Optional["capo_acm_pca.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_acm_pca.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_acm_pca.types.replica.Replica]":
+        _token = next_token
+        while True:
+            _response = self.list_certificate_authority_replicas(
+                certificate_authority_arn,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("replicas",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -1556,6 +2032,7 @@ class ACMPCAClient:
             capo_acm_pca.errors.concurrent_modification_exception.ConcurrentModificationException: <p>A previous update to your private CA is still ongoing.</p>
             capo_acm_pca.errors.invalid_arn_exception.InvalidArnException: <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
             capo_acm_pca.errors.invalid_policy_exception.InvalidPolicyException: <p>The resource policy is invalid or is missing a required statement. For general information about IAM policy and statement structure, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json">Overview of JSON Policies</a>.</p>
+            capo_acm_pca.errors.invalid_request_exception.InvalidRequestException: <p>The request action cannot be performed or is prohibited.</p>
             capo_acm_pca.errors.invalid_state_exception.InvalidStateException: <p>The state of the private CA does not allow this action to occur.</p>
             capo_acm_pca.errors.lockout_prevented_exception.LockoutPreventedException: <p>The current action was prevented because it would lock the caller out from performing subsequent actions. Verify that the specified parameters would not result in the caller being denied access to the resource. </p>
             capo_acm_pca.errors.request_failed_exception.RequestFailedException: <p>The request has failed for an unspecified reason.</p>

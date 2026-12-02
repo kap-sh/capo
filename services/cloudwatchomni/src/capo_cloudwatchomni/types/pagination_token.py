@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Pagination token for the context graph."""
+"""An opaque token for retrieving the next page of results from a paginated operation."""
 PaginationToken: TypeAlias = str

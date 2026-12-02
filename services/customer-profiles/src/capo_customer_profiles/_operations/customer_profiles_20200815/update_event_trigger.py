@@ -19,6 +19,7 @@ import capo_customer_profiles.errors.resource_not_found_exception
 import capo_customer_profiles.errors.throttling_exception
 import capo_customer_profiles.types.event_trigger_conditions
 import capo_customer_profiles.types.event_trigger_limits
+import capo_customer_profiles.types.intent_filter_definition
 import capo_customer_profiles.types.tag_map
 import capo_customer_profiles.types.timestamp
 import capo_customer_profiles.types.update_event_trigger_request

@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_lakeformation.types.authorized_session_tag_value_list
     import capo_lakeformation.types.data_lake_principal_list
+    import capo_lakeformation.types.idp_settings
     import capo_lakeformation.types.nullable_boolean
     import capo_lakeformation.types.parameters_map
     import capo_lakeformation.types.principal_permissions_list
@@ -52,6 +53,8 @@ class DataLakeSettings(TypedDict, closed=True):
         "capo_lakeformation.types.authorized_session_tag_value_list.AuthorizedSessionTagValueList"
     ]
     """<p>Lake Formation relies on a privileged process secured by Amazon EMR or the third party integrator to tag the user's role while assuming it. Lake Formation will publish the acceptable key-value pair, for example key = "LakeFormationTrustedCaller" and value = "TRUE" and the third party integrator must properly tag the temporary security credentials that will be used to call Lake Formation's administrative APIs.</p>"""
+    idp_settings: NotRequired["capo_lakeformation.types.idp_settings.IdpSettings"]
+    """<p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p> <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -125,6 +128,12 @@ def serialize_json(value: DataLakeSettings) -> dict:
                 value["authorized_session_tag_value_list"]
             )
         )
+    if "idp_settings" in value:
+        import capo_lakeformation.types.idp_settings
+
+        out["IdpSettings"] = capo_lakeformation.types.idp_settings.serialize_json(
+            value["idp_settings"]
+        )
     return out
 
 
@@ -197,5 +206,11 @@ def deserialize_json(data: dict) -> DataLakeSettings:
             capo_lakeformation.types.authorized_session_tag_value_list.deserialize_json(
                 data["AuthorizedSessionTagValueList"]
             )
+        )
+    if data.get("IdpSettings") is not None:
+        import capo_lakeformation.types.idp_settings
+
+        out["idp_settings"] = capo_lakeformation.types.idp_settings.deserialize_json(
+            data["IdpSettings"]
         )
     return out

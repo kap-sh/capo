@@ -94,4 +94,12 @@ def redact_sensitive(value: UpdatedA2aAgentCardDescriptorFields) -> dict[str, An
                 value["data"]
             )
         )
+    if "source" in value:
+        import capo_agent_registry_control.types.updated_descriptor_source
+
+        out["source"] = (
+            capo_agent_registry_control.types.updated_descriptor_source.redact_sensitive(
+                value["source"]
+            )
+        )
     return out

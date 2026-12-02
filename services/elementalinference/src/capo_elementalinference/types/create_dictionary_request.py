@@ -15,7 +15,7 @@ class CreateDictionaryRequest(TypedDict, closed=True):
     name: "capo_elementalinference.types.resource_name.ResourceName"
     """<p>A user-friendly name for this dictionary.</p>"""
     language: "capo_elementalinference.types.dictionary_language.DictionaryLanguage"
-    """<p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: eng, fra, ita, deu, spa, por. </p>"""
+    """<p>The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: </p> <ul> <li> <p>eng – English</p> </li> <li> <p>fra – French</p> </li> <li> <p>ita – Italian</p> </li> <li> <p>deu – German</p> </li> <li> <p>spa – Spanish</p> </li> <li> <p>por – Portuguese</p> </li> <li> <p>ara – Arabic</p> </li> </ul>"""
     entries: NotRequired[
         "capo_elementalinference.types.dictionary_entries_payload.DictionaryEntriesPayload"
     ]

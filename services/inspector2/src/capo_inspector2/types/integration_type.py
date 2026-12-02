@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 IntegrationType: TypeAlias = Literal[
     "GITLAB_SELF_MANAGED",
     "GITHUB",
+    "GITHUB_ENTERPRISE_SERVER",
 ]
 
 

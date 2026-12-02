@@ -16,6 +16,8 @@ if TYPE_CHECKING:
     import capo_connect.types.number_reference
     import capo_connect.types.string_reference
     import capo_connect.types.url_reference
+    import capo_connect.types.voicemail_analysis_reference
+    import capo_connect.types.voicemail_recording_reference
 
 
 class ReferenceSummaryUrlMember(TypedDict, closed=True):
@@ -70,6 +72,30 @@ class ReferenceSummaryContactAnalysisMember(TypedDict, closed=True):
     )
 
 
+class ReferenceSummaryVoicemailRecordingMember(TypedDict, closed=True):
+    VoicemailRecording: (
+        "capo_connect.types.voicemail_recording_reference.VoicemailRecordingReference"
+    )
+
+
+class ReferenceSummaryVoicemailRecordingRedactedMember(TypedDict, closed=True):
+    VoicemailRecordingRedacted: (
+        "capo_connect.types.voicemail_recording_reference.VoicemailRecordingReference"
+    )
+
+
+class ReferenceSummaryVoicemailAnalysisMember(TypedDict, closed=True):
+    VoicemailAnalysis: (
+        "capo_connect.types.voicemail_analysis_reference.VoicemailAnalysisReference"
+    )
+
+
+class ReferenceSummaryVoicemailAnalysisRedactedMember(TypedDict, closed=True):
+    VoicemailAnalysisRedacted: (
+        "capo_connect.types.voicemail_analysis_reference.VoicemailAnalysisReference"
+    )
+
+
 ReferenceSummary: TypeAlias = (
     ReferenceSummaryUrlMember
     | ReferenceSummaryAttachmentMember
@@ -82,6 +108,10 @@ ReferenceSummary: TypeAlias = (
     | ReferenceSummaryDateMember
     | ReferenceSummaryEmailMember
     | ReferenceSummaryContactAnalysisMember
+    | ReferenceSummaryVoicemailRecordingMember
+    | ReferenceSummaryVoicemailRecordingRedactedMember
+    | ReferenceSummaryVoicemailAnalysisMember
+    | ReferenceSummaryVoicemailAnalysisRedactedMember
     | UnknownUnionMember
 )
 
@@ -170,6 +200,38 @@ def serialize_json(value: ReferenceSummary) -> dict:
                 value["ContactAnalysis"]
             )
         }
+    elif "VoicemailRecording" in value:
+        import capo_connect.types.voicemail_recording_reference
+
+        return {
+            "VoicemailRecording": capo_connect.types.voicemail_recording_reference.serialize_json(
+                value["VoicemailRecording"]
+            )
+        }
+    elif "VoicemailRecordingRedacted" in value:
+        import capo_connect.types.voicemail_recording_reference
+
+        return {
+            "VoicemailRecordingRedacted": capo_connect.types.voicemail_recording_reference.serialize_json(
+                value["VoicemailRecordingRedacted"]
+            )
+        }
+    elif "VoicemailAnalysis" in value:
+        import capo_connect.types.voicemail_analysis_reference
+
+        return {
+            "VoicemailAnalysis": capo_connect.types.voicemail_analysis_reference.serialize_json(
+                value["VoicemailAnalysis"]
+            )
+        }
+    elif "VoicemailAnalysisRedacted" in value:
+        import capo_connect.types.voicemail_analysis_reference
+
+        return {
+            "VoicemailAnalysisRedacted": capo_connect.types.voicemail_analysis_reference.serialize_json(
+                value["VoicemailAnalysisRedacted"]
+            )
+        }
     else:
         raise SerializationError("ReferenceSummary: no variant present")
 
@@ -253,6 +315,38 @@ def deserialize_json(data: dict) -> ReferenceSummary:
         return {
             "ContactAnalysis": capo_connect.types.contact_analysis_reference.deserialize_json(
                 data["ContactAnalysis"]
+            )
+        }
+    elif data.get("VoicemailRecording") is not None:
+        import capo_connect.types.voicemail_recording_reference
+
+        return {
+            "VoicemailRecording": capo_connect.types.voicemail_recording_reference.deserialize_json(
+                data["VoicemailRecording"]
+            )
+        }
+    elif data.get("VoicemailRecordingRedacted") is not None:
+        import capo_connect.types.voicemail_recording_reference
+
+        return {
+            "VoicemailRecordingRedacted": capo_connect.types.voicemail_recording_reference.deserialize_json(
+                data["VoicemailRecordingRedacted"]
+            )
+        }
+    elif data.get("VoicemailAnalysis") is not None:
+        import capo_connect.types.voicemail_analysis_reference
+
+        return {
+            "VoicemailAnalysis": capo_connect.types.voicemail_analysis_reference.deserialize_json(
+                data["VoicemailAnalysis"]
+            )
+        }
+    elif data.get("VoicemailAnalysisRedacted") is not None:
+        import capo_connect.types.voicemail_analysis_reference
+
+        return {
+            "VoicemailAnalysisRedacted": capo_connect.types.voicemail_analysis_reference.deserialize_json(
+                data["VoicemailAnalysisRedacted"]
             )
         }
     else:

@@ -20,6 +20,9 @@ from capo_cloudwatchomni._auth._providers import (
 )
 from capo_cloudwatchomni._auth._zapros_handler import AuthMiddleware
 from capo_cloudwatchomni._pagination import resolve_path as _resolve_path
+from capo_cloudwatchomni._resources.cloud_watch_omni_frontend.experiment import (
+    AsyncExperiment,
+)
 from capo_cloudwatchomni._resources.cloud_watch_omni_frontend.space_resource import (
     AsyncSpaceResource,
 )
@@ -45,13 +48,24 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.access_grant_summary
     import capo_cloudwatchomni.types.access_profile_name
     import capo_cloudwatchomni.types.access_profile_summary
+    import capo_cloudwatchomni.types.account_id
+    import capo_cloudwatchomni.types.agent_core_evaluation_role_configuration
     import capo_cloudwatchomni.types.alert_filter_criteria
     import capo_cloudwatchomni.types.alert_id
     import capo_cloudwatchomni.types.alert_sort_field
     import capo_cloudwatchomni.types.alert_sort_order
     import capo_cloudwatchomni.types.alert_summary
+    import capo_cloudwatchomni.types.anomaly
+    import capo_cloudwatchomni.types.anomaly_id_list
+    import capo_cloudwatchomni.types.anomaly_signal_type_list
     import capo_cloudwatchomni.types.arn
+    import capo_cloudwatchomni.types.auto_investigation_entry_list
+    import capo_cloudwatchomni.types.batch_get_omni_slo_report_input
+    import capo_cloudwatchomni.types.batch_get_omni_slo_report_output
     import capo_cloudwatchomni.types.client_token
+    import capo_cloudwatchomni.types.complete_experiment_run_input
+    import capo_cloudwatchomni.types.complete_experiment_run_output
+    import capo_cloudwatchomni.types.control_source
     import capo_cloudwatchomni.types.create_access_grant_input
     import capo_cloudwatchomni.types.create_access_grant_output
     import capo_cloudwatchomni.types.create_access_profile_input
@@ -64,12 +78,20 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.create_domain_for_organization_output
     import capo_cloudwatchomni.types.create_domain_input
     import capo_cloudwatchomni.types.create_domain_output
+    import capo_cloudwatchomni.types.create_experiment_input
+    import capo_cloudwatchomni.types.create_experiment_output
     import capo_cloudwatchomni.types.create_integration_input
     import capo_cloudwatchomni.types.create_integration_output
+    import capo_cloudwatchomni.types.create_lookup_request
+    import capo_cloudwatchomni.types.create_lookup_response
     import capo_cloudwatchomni.types.create_omni_dashboard_input
     import capo_cloudwatchomni.types.create_omni_dashboard_output
+    import capo_cloudwatchomni.types.create_omni_slo_input
+    import capo_cloudwatchomni.types.create_omni_slo_output
     import capo_cloudwatchomni.types.create_one_time_deep_link_code_input
     import capo_cloudwatchomni.types.create_one_time_deep_link_code_output
+    import capo_cloudwatchomni.types.create_provisioning_roles_for_organization_input
+    import capo_cloudwatchomni.types.create_provisioning_roles_for_organization_output
     import capo_cloudwatchomni.types.create_space_input
     import capo_cloudwatchomni.types.create_space_output
     import capo_cloudwatchomni.types.create_view_request
@@ -89,18 +111,42 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.delete_domain_for_organization_output
     import capo_cloudwatchomni.types.delete_domain_input
     import capo_cloudwatchomni.types.delete_domain_output
+    import capo_cloudwatchomni.types.delete_experiment_input
+    import capo_cloudwatchomni.types.delete_experiment_output
+    import capo_cloudwatchomni.types.delete_experiment_run_input
+    import capo_cloudwatchomni.types.delete_experiment_run_output
     import capo_cloudwatchomni.types.delete_integration_input
     import capo_cloudwatchomni.types.delete_integration_output
+    import capo_cloudwatchomni.types.delete_lookup_request
+    import capo_cloudwatchomni.types.delete_lookup_response
     import capo_cloudwatchomni.types.delete_omni_dashboard_input
     import capo_cloudwatchomni.types.delete_omni_dashboard_output
+    import capo_cloudwatchomni.types.delete_omni_slo_input
+    import capo_cloudwatchomni.types.delete_omni_slo_output
     import capo_cloudwatchomni.types.delete_space_input
     import capo_cloudwatchomni.types.delete_space_output
     import capo_cloudwatchomni.types.delete_view_request
     import capo_cloudwatchomni.types.delete_view_response
+    import capo_cloudwatchomni.types.description
+    import capo_cloudwatchomni.types.detail_text
     import capo_cloudwatchomni.types.domain_id
     import capo_cloudwatchomni.types.domain_summary
     import capo_cloudwatchomni.types.edge_filters
     import capo_cloudwatchomni.types.encryption_configuration
+    import capo_cloudwatchomni.types.experiment_case_result_list
+    import capo_cloudwatchomni.types.experiment_config
+    import capo_cloudwatchomni.types.experiment_evaluator_list
+    import capo_cloudwatchomni.types.experiment_id
+    import capo_cloudwatchomni.types.experiment_name
+    import capo_cloudwatchomni.types.experiment_rule
+    import capo_cloudwatchomni.types.experiment_run_dataset
+    import capo_cloudwatchomni.types.experiment_run_id
+    import capo_cloudwatchomni.types.experiment_run_id_or_empty
+    import capo_cloudwatchomni.types.experiment_run_summary
+    import capo_cloudwatchomni.types.experiment_summary
+    import capo_cloudwatchomni.types.experiment_target
+    import capo_cloudwatchomni.types.experiment_type
+    import capo_cloudwatchomni.types.feedback_text
     import capo_cloudwatchomni.types.field
     import capo_cloudwatchomni.types.get_access_grant_input
     import capo_cloudwatchomni.types.get_access_grant_output
@@ -116,12 +162,22 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.get_domain_for_organization_output
     import capo_cloudwatchomni.types.get_domain_input
     import capo_cloudwatchomni.types.get_domain_output
+    import capo_cloudwatchomni.types.get_experiment_input
+    import capo_cloudwatchomni.types.get_experiment_output
+    import capo_cloudwatchomni.types.get_experiment_run_input
+    import capo_cloudwatchomni.types.get_experiment_run_output
     import capo_cloudwatchomni.types.get_integration_input
     import capo_cloudwatchomni.types.get_integration_output
     import capo_cloudwatchomni.types.get_intelligence_configuration_input
     import capo_cloudwatchomni.types.get_intelligence_configuration_output
+    import capo_cloudwatchomni.types.get_lookup_data_request
+    import capo_cloudwatchomni.types.get_lookup_data_response
+    import capo_cloudwatchomni.types.get_lookup_request
+    import capo_cloudwatchomni.types.get_lookup_response
     import capo_cloudwatchomni.types.get_omni_dashboard_input
     import capo_cloudwatchomni.types.get_omni_dashboard_output
+    import capo_cloudwatchomni.types.get_omni_slo_input
+    import capo_cloudwatchomni.types.get_omni_slo_output
     import capo_cloudwatchomni.types.get_space_credentials_for_organization_input
     import capo_cloudwatchomni.types.get_space_credentials_for_organization_output
     import capo_cloudwatchomni.types.get_space_data_access_input
@@ -142,20 +198,36 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.integration_status
     import capo_cloudwatchomni.types.integration_type
     import capo_cloudwatchomni.types.intelligence_kms_key_arn
+    import capo_cloudwatchomni.types.intelligence_notification_target_list
+    import capo_cloudwatchomni.types.intelligence_service_name_list
+    import capo_cloudwatchomni.types.intelligence_time_range
+    import capo_cloudwatchomni.types.kms_key_arn
     import capo_cloudwatchomni.types.list_access_grants_input
     import capo_cloudwatchomni.types.list_access_grants_output
     import capo_cloudwatchomni.types.list_access_profiles_input
     import capo_cloudwatchomni.types.list_access_profiles_output
     import capo_cloudwatchomni.types.list_alerts_input
     import capo_cloudwatchomni.types.list_alerts_output
+    import capo_cloudwatchomni.types.list_anomalies_input
+    import capo_cloudwatchomni.types.list_anomalies_output
     import capo_cloudwatchomni.types.list_domain_access_grants_for_organization_input
     import capo_cloudwatchomni.types.list_domain_access_grants_for_organization_output
     import capo_cloudwatchomni.types.list_domains_input
     import capo_cloudwatchomni.types.list_domains_output
+    import capo_cloudwatchomni.types.list_experiment_runs_input
+    import capo_cloudwatchomni.types.list_experiment_runs_output
+    import capo_cloudwatchomni.types.list_experiments_input
+    import capo_cloudwatchomni.types.list_experiments_output
     import capo_cloudwatchomni.types.list_integrations_input
     import capo_cloudwatchomni.types.list_integrations_output
+    import capo_cloudwatchomni.types.list_lookups_request
+    import capo_cloudwatchomni.types.list_lookups_response
+    import capo_cloudwatchomni.types.list_observations_input
+    import capo_cloudwatchomni.types.list_observations_output
     import capo_cloudwatchomni.types.list_omni_dashboards_input
     import capo_cloudwatchomni.types.list_omni_dashboards_output
+    import capo_cloudwatchomni.types.list_omni_slos_input
+    import capo_cloudwatchomni.types.list_omni_slos_output
     import capo_cloudwatchomni.types.list_spaces_for_organization_input
     import capo_cloudwatchomni.types.list_spaces_for_organization_output
     import capo_cloudwatchomni.types.list_spaces_input
@@ -166,11 +238,21 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.list_telemetry_query_sessions_response
     import capo_cloudwatchomni.types.list_views_request
     import capo_cloudwatchomni.types.list_views_response
+    import capo_cloudwatchomni.types.lookup_body
+    import capo_cloudwatchomni.types.lookup_description
+    import capo_cloudwatchomni.types.lookup_identifier
+    import capo_cloudwatchomni.types.lookup_name
+    import capo_cloudwatchomni.types.lookup_query_id
+    import capo_cloudwatchomni.types.lookup_summary
     import capo_cloudwatchomni.types.next_token
     import capo_cloudwatchomni.types.node
     import capo_cloudwatchomni.types.node_filters
     import capo_cloudwatchomni.types.notification_rule_list
+    import capo_cloudwatchomni.types.observation
+    import capo_cloudwatchomni.types.observation_filters
+    import capo_cloudwatchomni.types.observation_id_list
     import capo_cloudwatchomni.types.omni_dashboard_summary
+    import capo_cloudwatchomni.types.omni_slo_summary
     import capo_cloudwatchomni.types.organization_access_grant_principal
     import capo_cloudwatchomni.types.organization_access_grant_summary
     import capo_cloudwatchomni.types.organization_credential_type
@@ -180,28 +262,54 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.principal_id
     import capo_cloudwatchomni.types.principal_search_result
     import capo_cloudwatchomni.types.profile_id
+    import capo_cloudwatchomni.types.put_experiment_run_results_input
+    import capo_cloudwatchomni.types.put_experiment_run_results_output
     import capo_cloudwatchomni.types.put_intelligence_configuration_input
     import capo_cloudwatchomni.types.put_intelligence_configuration_output
+    import capo_cloudwatchomni.types.reported_run_info
     import capo_cloudwatchomni.types.row
     import capo_cloudwatchomni.types.rule
+    import capo_cloudwatchomni.types.run_metadata_map
     import capo_cloudwatchomni.types.scoped_actions_list
     import capo_cloudwatchomni.types.search_principals_input
     import capo_cloudwatchomni.types.search_principals_next_token
     import capo_cloudwatchomni.types.search_principals_output
     import capo_cloudwatchomni.types.session_summary
+    import capo_cloudwatchomni.types.severity
+    import capo_cloudwatchomni.types.sli
+    import capo_cloudwatchomni.types.slo_description
+    import capo_cloudwatchomni.types.slo_filter_criteria
+    import capo_cloudwatchomni.types.slo_id
+    import capo_cloudwatchomni.types.slo_name
+    import capo_cloudwatchomni.types.slo_objective
+    import capo_cloudwatchomni.types.slo_report_burn_rate_input
+    import capo_cloudwatchomni.types.slo_report_id_list
+    import capo_cloudwatchomni.types.slo_service_attributes
+    import capo_cloudwatchomni.types.slo_sort_field
+    import capo_cloudwatchomni.types.slo_sort_order
+    import capo_cloudwatchomni.types.source_account_id_list
     import capo_cloudwatchomni.types.space_credential_request_context
+    import capo_cloudwatchomni.types.space_data_access_role_configuration
     import capo_cloudwatchomni.types.space_id
+    import capo_cloudwatchomni.types.space_identity_center_configuration
     import capo_cloudwatchomni.types.space_summary
+    import capo_cloudwatchomni.types.start_experiment_run_input
+    import capo_cloudwatchomni.types.start_experiment_run_output
     import capo_cloudwatchomni.types.start_telemetry_query_request
     import capo_cloudwatchomni.types.start_telemetry_query_response
     import capo_cloudwatchomni.types.start_telemetry_query_session_request
     import capo_cloudwatchomni.types.start_telemetry_query_session_response
+    import capo_cloudwatchomni.types.stop_experiment_run_input
+    import capo_cloudwatchomni.types.stop_experiment_run_output
     import capo_cloudwatchomni.types.stop_telemetry_query_request
     import capo_cloudwatchomni.types.stop_telemetry_query_response
     import capo_cloudwatchomni.types.stop_telemetry_query_session_request
     import capo_cloudwatchomni.types.stop_telemetry_query_session_response
     import capo_cloudwatchomni.types.string_map
+    import capo_cloudwatchomni.types.submit_feedback_input
+    import capo_cloudwatchomni.types.submit_feedback_output
     import capo_cloudwatchomni.types.tag_map
+    import capo_cloudwatchomni.types.target_config
     import capo_cloudwatchomni.types.telemetry_type
     import capo_cloudwatchomni.types.update_access_profile_input
     import capo_cloudwatchomni.types.update_access_profile_output
@@ -211,10 +319,16 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.update_domain_for_organization_output
     import capo_cloudwatchomni.types.update_domain_input
     import capo_cloudwatchomni.types.update_domain_output
+    import capo_cloudwatchomni.types.update_experiment_input
+    import capo_cloudwatchomni.types.update_experiment_output
     import capo_cloudwatchomni.types.update_integration_input
     import capo_cloudwatchomni.types.update_integration_output
+    import capo_cloudwatchomni.types.update_lookup_request
+    import capo_cloudwatchomni.types.update_lookup_response
     import capo_cloudwatchomni.types.update_omni_dashboard_input
     import capo_cloudwatchomni.types.update_omni_dashboard_output
+    import capo_cloudwatchomni.types.update_omni_slo_input
+    import capo_cloudwatchomni.types.update_omni_slo_output
     import capo_cloudwatchomni.types.update_space_input
     import capo_cloudwatchomni.types.update_space_output
     import capo_cloudwatchomni.types.update_view_request
@@ -303,6 +417,7 @@ class AsyncCloudWatchOmniClient:
         )
 
         # resources
+        self.experiment = AsyncExperiment(self)
         self.space_resource = AsyncSpaceResource(self)
 
     def operation_options(
@@ -338,6 +453,71 @@ class AsyncCloudWatchOmniClient:
             anonymous=overrides.get("anonymous", self._config.get("anonymous")),
         )
         return interceptors_, options_
+
+    async def batch_get_omni_slo_report(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        slo_ids: "capo_cloudwatchomni.types.slo_report_id_list.SloReportIdList",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        burn_rate: Optional[
+            "capo_cloudwatchomni.types.slo_report_burn_rate_input.SloReportBurnRateInput"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.batch_get_omni_slo_report_output.BatchGetOmniSloReportOutput":
+        """Returns the current measurements of up to 50 SLOs in one space: state, attainment, error budget consumed, burn rate over one recent window, and the estimated time the budget runs out. GetOmniSlo and ListOmniSlos report the measurement taken when the state last changed; this operation reports it as of now. Each requested SLO appears exactly once, in reports or in errors. An SLO that does not exist in the space is a NOT_FOUND entry in errors, not a failure of the call.
+
+        Args:
+            space_id: The unique ID of the space that owns the SLOs.
+            slo_ids: The SLOs to report on: 1 to 50 identifiers, each at most once.
+            burn_rate: The burn-rate window. Omitted means a 60-minute window.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Report on several SLOs
+            The following example reports on three SLOs with a 60-minute burn-rate window. Every report carries the same measuredAt. The first SLO is spending its error budget 2.4 times faster than the pace that would use it up over its 30-day window, and estimatedExhaustionTime is when the remaining budget runs out at that rate. The second is in the NODATA state, so its report has the state and measuredAt but no figures. The third does not exist in the space, so it appears in errors instead of failing the request. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.batch_get_omni_slo_report(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', slo_ids=['9f8e7d6c5b4a49382716051a2b3c4d5e', '5e4d3c2b1a0f49e8d7c6b5a4f3e2d1c0', '0123456789abcdef0123456789abcdef'], burn_rate={'windowMinutes': 60})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.batch_get_omni_slo_report_input.BatchGetOmniSloReportInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.batch_get_omni_slo_report_output.BatchGetOmniSloReportOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.batch_get_omni_slo_report
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.batch_get_omni_slo_report.async_batch_get_omni_slo_report(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchGetOmniSloReport")
+        )
+        input_: capo_cloudwatchomni.types.batch_get_omni_slo_report_input.BatchGetOmniSloReportInput = {
+            "space_id": space_id,
+            "slo_ids": slo_ids,
+        }
+        if burn_rate is not None:
+            input_["burn_rate"] = burn_rate
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
 
     async def create_access_grant(
         self,
@@ -929,6 +1109,104 @@ class AsyncCloudWatchOmniClient:
         await response.response.aclose()
         return response.output
 
+    async def create_lookup(
+        self,
+        name: "capo_cloudwatchomni.types.lookup_name.LookupName",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.lookup_description.LookupDescription"
+        ] = None,
+        body: Optional["capo_cloudwatchomni.types.lookup_body.LookupBody"] = None,
+        query_id: Optional[
+            "capo_cloudwatchomni.types.lookup_query_id.LookupQueryId"
+        ] = None,
+        kms_key_arn: Optional["capo_cloudwatchomni.types.kms_key_arn.KmsKeyArn"] = None,
+        tags: Optional["capo_cloudwatchomni.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_cloudwatchomni.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.create_lookup_response.CreateLookupResponse":
+        r"""Creates a lookup table from CSV content. A lookup table is a named set of rows that telemetry queries can join against. Every column is stored as a string. Lookup table names must be unique within the account and Region.
+
+        Args:
+            name: The name of the lookup table. Lookup table names must be unique within the account and Region.
+            description: A description of the lookup table. An empty string is equivalent to omitting this field: the table is created with no description.
+            body: The CSV content of the lookup table. Exactly one of body and queryId must be specified.
+            query_id: The identifier of a query whose results become the lookup table's content.
+            kms_key_arn: The ARN of a customer managed KMS key used to encrypt the lookup table's content.
+            tags: Resource tags.
+            client_token: Idempotency token for safe retries. Retrying with the same token returns the original lookup table instead of creating a duplicate.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: A service quota was exceeded.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create a lookup table
+            The following example creates a lookup table from CSV content. The first CSV record is the header and supplies the column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.create_lookup(name='service_owners', description='Owning team per service', body='service,team\ncheckout,payments\nsearch,discovery\n', tags={'Team': 'observability'}, client_token='3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.create_lookup_request.CreateLookupRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.create_lookup_response.CreateLookupResponse"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_lookup
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_lookup.async_create_lookup(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.create_lookup_request.CreateLookupRequest",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.create_lookup_request
+
+            return capo_cloudwatchomni.types.create_lookup_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateLookup", redact_input=_redact_input),
+        )
+        input_: capo_cloudwatchomni.types.create_lookup_request.CreateLookupRequest = {
+            "name": name
+        }
+        if description is not None:
+            input_["description"] = description
+        if body is not None:
+            input_["body"] = body
+        if query_id is not None:
+            input_["query_id"] = query_id
+        if kms_key_arn is not None:
+            input_["kms_key_arn"] = kms_key_arn
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_omni_dashboard(
         self,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
@@ -942,7 +1220,7 @@ class AsyncCloudWatchOmniClient:
             "capo_cloudwatchomni.types.client_token.ClientToken"
         ] = None,
     ) -> "capo_cloudwatchomni.types.create_omni_dashboard_output.CreateOmniDashboardOutput":
-        """Creates a new dashboard within a space. Use GetOmniDashboard and ListOmniDashboards to retrieve dashboards, UpdateOmniDashboard to modify one, and DeleteOmniDashboard to remove it.
+        r"""Creates a new dashboard within a space. Use GetOmniDashboard and ListOmniDashboards to retrieve dashboards, UpdateOmniDashboard to modify one, and DeleteOmniDashboard to remove it.
 
         Args:
             space_id: The unique ID of the space to create the dashboard in.
@@ -966,7 +1244,7 @@ class AsyncCloudWatchOmniClient:
             Create a dashboard
             The following example creates a dashboard in a space from a JSON dashboard definition. Payloads are shown as JSON; on the wire they are CBOR-encoded.
 
-            >>> await client.create_omni_dashboard(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', name='service-health-overview', body='{"widgets":[{"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"metrics":[["AWS/Lambda","Errors","FunctionName","OrderProcessor"]],"region":"us-east-1","title":"Lambda Errors"}}]}', description='Overview of service health metrics.', tags={'Team': 'observability'}, client_token='3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73')
+            >>> await client.create_omni_dashboard(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', name='service-health-overview', body='{"panels":[{"type":"markdown","title":"Overview","layout":{"x":0,"y":0,"w":60,"h":120},"config":{"content":"Service health for OrderProcessor."}},{"type":"explore","title":"Lambda errors","layout":{"x":0,"y":120,"w":60,"h":400},"config":{"queries":[{"queryId":"A","queryLanguage":"promql","queryString":"sum(rate(aws_lambda_errors_sum{function_name=\\"OrderProcessor\\"}[5m]))"}],"visualization":"line"}}]}', description='Overview of service health metrics.', tags={'Team': 'observability'}, client_token='3f2a9c1e-7b04-4d8a-9e15-6c2b8d0f4a73')
         """
 
         async def _handler(
@@ -991,6 +1269,97 @@ class AsyncCloudWatchOmniClient:
             "space_id": space_id,
             "name": name,
             "body": body,
+        }
+        if description is not None:
+            input_["description"] = description
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_omni_slo(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        name: "capo_cloudwatchomni.types.slo_name.SloName",
+        service_attributes: "capo_cloudwatchomni.types.slo_service_attributes.SloServiceAttributes",
+        sli: "capo_cloudwatchomni.types.sli.Sli",
+        objective: "capo_cloudwatchomni.types.slo_objective.SloObjective",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.slo_description.SloDescription"
+        ] = None,
+        tags: Optional["capo_cloudwatchomni.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_cloudwatchomni.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.create_omni_slo_output.CreateOmniSloOutput":
+        """Creates a service level objective (SLO) within a space. The SLO measures a service against a reliability target over a time window.
+
+        Args:
+            space_id: The unique ID of the space to create the SLO in.
+            name: The display name of the SLO. Not unique within a space; the sloId returned in the response identifies the SLO.
+            description: An optional description of the SLO.
+            service_attributes: The service the SLO is about. Descriptive only: it is not checked against the SLI and never used for authorization.
+            sli: What the SLO measures.
+            objective: The reliability target, the warning threshold and the window the target is measured over.
+            tags: The tags to associate with the SLO.
+            client_token: Idempotency token for safe retries. Retrying with the same token returns the original SLO instead of creating a duplicate.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: A service quota was exceeded.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create a request-based SLO
+            The following example creates an SLO that 99.9 percent of checkout API requests succeed over a rolling 30 days, and enters the WARNING state once 75 percent of the error budget is consumed. The good and total queries count events over the range the service substitutes for $__interval. The client token makes a retry return this SLO instead of creating a second one. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.create_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', name='checkout-api-availability', description='99.9 percent of checkout API requests succeed over a rolling 30 days.', service_attributes={'serviceName': 'checkout-api', 'serviceNamespace': 'retail', 'cloudProvider': 'aws', 'cloudAccountId': '123456789012', 'cloudRegion': 'us-east-1', 'deploymentEnvironmentName': 'prod'}, sli={'events': {'good': {'language': 'PROMQL', 'expression': 'sum(increase({"http.server.request.duration_count", "service.name"="checkout-api", "http.response.status_code"!~"5.."}[$__interval]))'}, 'total': {'language': 'PROMQL', 'expression': 'sum(increase({"http.server.request.duration_count", "service.name"="checkout-api"}[$__interval]))'}}}, objective={'target': 99.9, 'warningBudgetConsumedRatio': 0.75, 'timeWindow': {'rolling': {'days': 30}}}, tags={'team': 'payments'}, client_token='3f1c9a2e-7b4d-4e8a-9c6f-1d2e3f4a5b6c')
+            Create a time-slice SLO over a calendar week
+            The following example creates an SLO that judges each 1-minute period good when its p99 latency is at most 300 milliseconds, with a target of 99.9 percent of periods in each calendar week, starting on Monday in the America/New_York time zone. The error budget is counted in periods and restarts at each week boundary. No warning ratio is set, so the SLO is never in the WARNING state. A new SLO has not been evaluated yet, so the response has no state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.create_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', name='checkout-api-latency-p99', service_attributes={'serviceName': 'checkout-api', 'deploymentEnvironmentName': 'prod'}, sli={'periods': {'periodMinutes': 1, 'query': {'language': 'PROMQL', 'expression': 'histogram_quantile(0.99, sum by (le) (rate({"http.server.request.duration_bucket", "service.name"="checkout-api"}[$__interval])))'}, 'good': {'comparator': 'LTE', 'threshold': 0.3}}}, objective={'target': 99.9, 'timeWindow': {'calendar': {'unit': 'WEEK', 'weekStartDay': 'MONDAY', 'timeZone': 'America/New_York'}}})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.create_omni_slo_input.CreateOmniSloInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.create_omni_slo_output.CreateOmniSloOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_omni_slo
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_omni_slo.async_create_omni_slo(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateOmniSlo")
+        )
+        input_: capo_cloudwatchomni.types.create_omni_slo_input.CreateOmniSloInput = {
+            "space_id": space_id,
+            "name": name,
+            "service_attributes": service_attributes,
+            "sli": sli,
+            "objective": objective,
         }
         if description is not None:
             input_["description"] = description
@@ -1082,6 +1451,90 @@ class AsyncCloudWatchOmniClient:
         await response.response.aclose()
         return response.output
 
+    async def create_provisioning_roles_for_organization(
+        self,
+        domain_id: "capo_cloudwatchomni.types.domain_id.DomainId",
+        target_account_id: "capo_cloudwatchomni.types.account_id.AccountId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        space_data_access_role_configuration: Optional[
+            "capo_cloudwatchomni.types.space_data_access_role_configuration.SpaceDataAccessRoleConfiguration"
+        ] = None,
+        agent_core_evaluation_role_configuration: Optional[
+            "capo_cloudwatchomni.types.agent_core_evaluation_role_configuration.AgentCoreEvaluationRoleConfiguration"
+        ] = None,
+        client_token: Optional[
+            "capo_cloudwatchomni.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.create_provisioning_roles_for_organization_output.CreateProvisioningRolesForOrganizationOutput":
+        """Creates the IAM roles that an organization member account needs before a space can be set up in it: the provisioning role, the space data access role, and the dataset integration role. It also creates an AgentCore evaluation role when `agentCoreEvaluationRoleConfiguration` is set. The provisioning role is reused when it already exists in the target account. The other roles are created once per `clientToken`: retrying with the same token and input returns the same roles. The caller must be the organization's management account or a delegated administrator with an access grant on the organization domain. The target account must be an active member of the same organization as the domain, and must not be the management account. Fails with ServiceQuotaExceededException when the target member account already has the maximum number of roles of a type the call creates, or has reached an IAM quota.
+
+        Args:
+            domain_id: The ID of the organization domain.
+            target_account_id: The ID of the member account to create the roles in.
+            space_data_access_role_configuration: Settings for the space data access role, which is always created. Omit for the default: only CloudWatchOmniSpaceAccessPolicy is attached.
+            agent_core_evaluation_role_configuration: Settings for the AgentCore evaluation role. Omit this to create none.
+            client_token: A unique token that makes retries create a single set of roles. Reusing a token with different input is an error. A concurrent request with the same token returns a ConflictException and can be retried.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: A service quota was exceeded.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create the default provisioning role and other roles required to set up an Omni space and enable dataset forwarding in a member account
+            The following example creates the provisioning role, the space data access role, the dataset integration role, and an AgentCore evaluation role in an organization member account. CloudWatchOmniSpaceAccessPolicy is always attached to the space data access role and is not configurable; the example also attaches the optional model inference, DevOps agent, and AWS integration policies to it. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.create_provisioning_roles_for_organization(domain_id='d-1a2b3c4d5e', target_account_id='123456789012', space_data_access_role_configuration={'includePolicies': ['MODEL_INFERENCE', 'DEVOPS_AGENT', 'AWS_INTEGRATION']}, agent_core_evaluation_role_configuration={})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.create_provisioning_roles_for_organization_input.CreateProvisioningRolesForOrganizationInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.create_provisioning_roles_for_organization_output.CreateProvisioningRolesForOrganizationOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_provisioning_roles_for_organization
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_provisioning_roles_for_organization.async_create_provisioning_roles_for_organization(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateProvisioningRolesForOrganization")
+        )
+        input_: capo_cloudwatchomni.types.create_provisioning_roles_for_organization_input.CreateProvisioningRolesForOrganizationInput = {
+            "domain_id": domain_id,
+            "target_account_id": target_account_id,
+        }
+        if space_data_access_role_configuration is not None:
+            input_["space_data_access_role_configuration"] = (
+                space_data_access_role_configuration
+            )
+        if agent_core_evaluation_role_configuration is not None:
+            input_["agent_core_evaluation_role_configuration"] = (
+                agent_core_evaluation_role_configuration
+            )
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_space(
         self,
         name: str,
@@ -1089,6 +1542,9 @@ class AsyncCloudWatchOmniClient:
         data_access_role_arn: "capo_cloudwatchomni.types.arn.Arn",
         *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        identity_center_configuration: Optional[
+            "capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration"
+        ] = None,
         agent_core_evaluation_role_arn: Optional[
             "capo_cloudwatchomni.types.arn.Arn"
         ] = None,
@@ -1105,6 +1561,7 @@ class AsyncCloudWatchOmniClient:
         Args:
             name: A name that identifies the space. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
             domain_id: The ID of the domain to create the space in.
+            identity_center_configuration: Identity Center settings for this space. Omit to use the space's Region.
             data_access_role_arn: The ARN of the IAM role used for data access. The role must be in the caller's account.
             agent_core_evaluation_role_arn: The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
             encryption_configuration: How to encrypt the space's data at rest. Omit for service owned encryption, which is equivalent to passing `encryptionStrategy` AWS_OWNED.
@@ -1151,6 +1608,8 @@ class AsyncCloudWatchOmniClient:
             "domain_id": domain_id,
             "data_access_role_arn": data_access_role_arn,
         }
+        if identity_center_configuration is not None:
+            input_["identity_center_configuration"] = identity_center_configuration
         if agent_core_evaluation_role_arn is not None:
             input_["agent_core_evaluation_role_arn"] = agent_core_evaluation_role_arn
         if encryption_configuration is not None:
@@ -1639,6 +2098,62 @@ class AsyncCloudWatchOmniClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_lookup(
+        self,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.delete_lookup_response.DeleteLookupResponse":
+        """Deletes the specified lookup table. Queries that join against the lookup table fail after it is deleted.
+
+        Args:
+            identifier: The id of the lookup table to delete.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete a lookup table
+            The following example deletes one specific lookup table by its id. The response body is empty. Queries that join against it fail after it is deleted. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.delete_lookup(identifier='3k7f2m9qx4pd8w1n6v0b5j2tz')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.delete_lookup_request.DeleteLookupRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.delete_lookup_response.DeleteLookupResponse"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_lookup
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_lookup.async_delete_lookup(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteLookup")
+        )
+        input_: capo_cloudwatchomni.types.delete_lookup_request.DeleteLookupRequest = {
+            "identifier": identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_omni_dashboard(
         self,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
@@ -1689,6 +2204,73 @@ class AsyncCloudWatchOmniClient:
             "space_id": space_id,
             "dashboard_id": dashboard_id,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_omni_slo(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        slo_id: "capo_cloudwatchomni.types.slo_id.SloId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        force: Optional[bool] = None,
+    ) -> "capo_cloudwatchomni.types.delete_omni_slo_output.DeleteOmniSloOutput":
+        """Deletes an SLO by its identifier and stops its evaluation. Idempotent: deleting an SLO that has already been removed succeeds without error. An SLO that alerts reference is refused with a ConflictException (conflictType RESOURCE_IN_USE) unless force is true. The error does not name the alerts; ListAlerts with filterCriteria.sloIds lists them. With force, the alerts are not changed: the SLO's metrics stop being published, so they report their noData state (NODATA by default) until they are deleted or pointed at another SLO.
+
+        Args:
+            space_id: The unique ID of the space that owns the SLO.
+            slo_id: The SLO to delete.
+            force: Delete the SLO even when alerts reference it. Those alerts go to their noData state. Defaults to false.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete an SLO
+            The following example deletes an SLO that no alert references. Deleting an SLO that has already been removed succeeds without error. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.delete_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', slo_id='9f8e7d6c5b4a49382716051a2b3c4d5e')
+            Delete an SLO that alerts reference
+            The following example deletes an SLO even though alerts reference it. Because force is true, the delete succeeds; without force, it would fail with a ConflictException. The referencing alerts are not changed: they report their noData state until they are deleted or pointed at another SLO. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.delete_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', slo_id='7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2', force=True)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.delete_omni_slo_input.DeleteOmniSloInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.delete_omni_slo_output.DeleteOmniSloOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_omni_slo
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_omni_slo.async_delete_omni_slo(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteOmniSlo")
+        )
+        input_: capo_cloudwatchomni.types.delete_omni_slo_input.DeleteOmniSloInput = {
+            "space_id": space_id,
+            "slo_id": slo_id,
+        }
+        if force is not None:
+            input_["force"] = force
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2030,7 +2612,7 @@ class AsyncCloudWatchOmniClient:
 
             >>> await client.get_context_graph(node_filters={'nodeType': 'SERVICE', 'namespace': ['ecommerce']}, start_time='2026-09-16T00:00:00Z', end_time='2026-09-16T01:00:00Z', depth=1, max_results=100, include_metadata=False)
             Return metric aggregation metadata
-            The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+            The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. The metric lists the operations it measures, and the node's operationDetails gives the dimension sets that select each one. Payloads are shown as JSON; on the wire they are CBOR-encoded.
 
             >>> await client.get_context_graph(node_filters={'nodeId': 'svc:checkout-service'}, start_time='2026-09-16T00:00:00Z', end_time='2026-09-16T01:00:00Z', depth=0, max_results=1, include_metadata=True)
         """
@@ -2348,7 +2930,7 @@ class AsyncCloudWatchOmniClient:
     async def get_intelligence_configuration(
         self, *, config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None
     ) -> "capo_cloudwatchomni.types.get_intelligence_configuration_output.GetIntelligenceConfigurationOutput":
-        """Retrieves the intelligence configuration for the calling account. Account is identified via FAS (caller identity). Returns the default configuration if none exists yet.
+        """Retrieves the intelligence configuration for the calling account in the current Region. The account is the account of the caller's credentials; the request does not name it. If the account has no configuration yet, the response is the default configuration, with intelligenceEnabled set to false.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -2383,6 +2965,128 @@ class AsyncCloudWatchOmniClient:
             config_overrides, OperationLogging("GetIntelligenceConfiguration")
         )
         input_: capo_cloudwatchomni.types.get_intelligence_configuration_input.GetIntelligenceConfigurationInput = {}
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_lookup(
+        self,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.get_lookup_response.GetLookupResponse":
+        """Returns the metadata of the specified lookup table.
+
+        Args:
+            identifier: The id of the lookup table to return.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get a lookup table
+            The following example returns a lookup table's metadata. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.get_lookup(identifier='3k7f2m9qx4pd8w1n6v0b5j2tz')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.get_lookup_request.GetLookupRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.get_lookup_response.GetLookupResponse"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_lookup
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_lookup.async_get_lookup(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetLookup")
+        )
+        input_: capo_cloudwatchomni.types.get_lookup_request.GetLookupRequest = {
+            "identifier": identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_lookup_data(
+        self,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.get_lookup_data_response.GetLookupDataResponse":
+        """Returns the content of the specified lookup table as CSV.
+
+        Args:
+            identifier: The id of the lookup table whose content to return.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Read a lookup table's content
+            The following example returns every row of a lookup table as CSV, led by a header record of the column names. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.get_lookup_data(identifier='3k7f2m9qx4pd8w1n6v0b5j2tz')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.get_lookup_data_request.GetLookupDataRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.get_lookup_data_response.GetLookupDataResponse"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_lookup_data
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_lookup_data.async_get_lookup_data(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.get_lookup_data_response.GetLookupDataResponse",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.get_lookup_data_response
+
+            return capo_cloudwatchomni.types.get_lookup_data_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetLookupData", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.get_lookup_data_request.GetLookupDataRequest = {
+            "identifier": identifier
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2441,6 +3145,65 @@ class AsyncCloudWatchOmniClient:
         input_: capo_cloudwatchomni.types.get_omni_dashboard_input.GetOmniDashboardInput = {
             "space_id": space_id,
             "dashboard_id": dashboard_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_omni_slo(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        slo_id: "capo_cloudwatchomni.types.slo_id.SloId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.get_omni_slo_output.GetOmniSloOutput":
+        """Retrieves a single service level objective (SLO) by its identifier, including its definition and its current state. The state reports the measurement taken when the state last changed, not a live figure. Use ListOmniSlos to enumerate the SLOs in a space.
+
+        Args:
+            space_id: The unique ID of the space that owns the SLO.
+            slo_id: The identifier of the SLO to retrieve.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Retrieve an SLO
+            The following example retrieves a request-based SLO by its identifier. The state reports the measurement taken when the state last changed: 75.1 percent of the error budget, counted in events, had been consumed, which reached the warning ratio of 0.75, so the SLO entered the WARNING state. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.get_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', slo_id='9f8e7d6c5b4a49382716051a2b3c4d5e')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.get_omni_slo_input.GetOmniSloInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.get_omni_slo_output.GetOmniSloOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_omni_slo
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_omni_slo.async_get_omni_slo(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetOmniSlo")
+        )
+        input_: capo_cloudwatchomni.types.get_omni_slo_input.GetOmniSloInput = {
+            "space_id": space_id,
+            "slo_id": slo_id,
         }
 
         response = await aexecute_pipeline(
@@ -2518,7 +3281,7 @@ class AsyncCloudWatchOmniClient:
 
         Args:
             context: Context for credential resolution.
-            credential_type: Selects which member-account credential to return. Set this to SPACE_OPERATION.
+            credential_type: Selects which member-account credential to return.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
@@ -3131,6 +3894,168 @@ class AsyncCloudWatchOmniClient:
             if not _token:
                 break
 
+    async def list_anomalies(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        time_range: Optional[
+            "capo_cloudwatchomni.types.intelligence_time_range.IntelligenceTimeRange"
+        ] = None,
+        services: Optional[
+            "capo_cloudwatchomni.types.intelligence_service_name_list.IntelligenceServiceNameList"
+        ] = None,
+        signal_types: Optional[
+            "capo_cloudwatchomni.types.anomaly_signal_type_list.AnomalySignalTypeList"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_cloudwatchomni.types.pagination_token.PaginationToken"
+        ] = None,
+        severity: Optional["capo_cloudwatchomni.types.severity.Severity"] = None,
+        source_account_id: Optional[
+            "capo_cloudwatchomni.types.source_account_id_list.SourceAccountIdList"
+        ] = None,
+        anomaly_ids: Optional[
+            "capo_cloudwatchomni.types.anomaly_id_list.AnomalyIdList"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.list_anomalies_output.ListAnomaliesOutput":
+        """This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change. Retrieves the anomalies matching the given filters.
+
+        Args:
+            time_range: Time window to scope the anomaly search.
+            services: Filter by service names.
+            signal_types: Filter by signal types (e.g. logs, metrics, traces).
+            max_results: Maximum number of anomalies to return per page.
+            next_token: Pagination token from a previous response.
+            severity: Filter by severity level. Anomaly severities are lowercase, so send "high", not "HIGH". One level only; there is no severity list and no minimum-severity filter.
+            source_account_id: Filter by the accounts that produced the signal.
+            anomaly_ids: Optional batch-get filter. When set, anomalies are fetched by ID under the caller's account. Pagination still applies: maxResults bounds the returned anomalies per page; nextToken cursors through the input ID list. An ID that does not exist, or that the caller is not permitted to read, is omitted from items; compare the IDs you requested against the IDs returned across all pages to find them. anomalyIds is mutually exclusive with the other filters (timeRange, services, signalTypes, severity, sourceAccountId) — passing any of them alongside anomalyIds returns a ValidationException. Use a follow-up ListAnomalies call without anomalyIds for filtered queries.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List high-severity log anomalies for a service
+            The following example lists the high-severity anomalies detected in the logs of one service over a one-hour window. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_anomalies(time_range={'start': '2026-09-16T00:00:00Z', 'end': '2026-09-16T01:00:00Z'}, services=['checkout-service'], signal_types=['logs'], severity='high', max_results=25)
+            Retrieve anomalies by ID
+            The following example retrieves two anomalies by their IDs, for example the anomalies an observation correlates. An ID that does not exist or that the caller cannot read is left out of the response. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_anomalies(anomaly_ids=['3f6c1a4b8e0d2f5a7c9e1b3d5f7a9c0e2b4d6f8a0c2e4a6b8d0f2a4c6e8b0d2f', '7b2e4d6f8a0c1e3a5c7e9b1d3f5a7c9e0b2d4f6a8c0e2a4c6e8b0d2f4a6c8e0b'])
+            Read what accounted for a trace anomaly
+            The following example lists trace anomalies for a service. Each occurrence states what it measured and what accounted for the anomalous excess. The error rate carries no statistic because nothing aggregated it in CloudWatch's sense — it is a ratio the detector derived from counts. The shares have different bases and must not be summed across dimensions: a tool share is a share of the anomalous excess, while an error-class share is a share of the total failures. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_anomalies(time_range={'start': '2026-09-16T00:00:00Z', 'end': '2026-09-16T01:00:00Z'}, services=['payments-service'], signal_types=['traces'], max_results=25)
+            Read a metric anomaly, including one that measures no figure
+            The following example lists metric anomalies. The first states the figure it compared, in the unit CloudWatch published the metric as; a metric occurrence carries no quantity, because the anomaly already names the metric. The second is a presence anomaly: it measures nothing, so it carries no measurement at all, and what it found is in signalDetails instead. Both still state the window their findings cover. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_anomalies(time_range={'start': '2026-09-16T00:00:00Z', 'end': '2026-09-16T01:00:00Z'}, signal_types=['metrics'], max_results=25)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.list_anomalies_input.ListAnomaliesInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.list_anomalies_output.ListAnomaliesOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_anomalies
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_anomalies.async_list_anomalies(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.list_anomalies_output.ListAnomaliesOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.list_anomalies_output
+
+            return capo_cloudwatchomni.types.list_anomalies_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListAnomalies", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.list_anomalies_input.ListAnomaliesInput = {}
+        if time_range is not None:
+            input_["time_range"] = time_range
+        if services is not None:
+            input_["services"] = services
+        if signal_types is not None:
+            input_["signal_types"] = signal_types
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if severity is not None:
+            input_["severity"] = severity
+        if source_account_id is not None:
+            input_["source_account_id"] = source_account_id
+        if anomaly_ids is not None:
+            input_["anomaly_ids"] = anomaly_ids
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_anomalies(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        time_range: Optional[
+            "capo_cloudwatchomni.types.intelligence_time_range.IntelligenceTimeRange"
+        ] = None,
+        services: Optional[
+            "capo_cloudwatchomni.types.intelligence_service_name_list.IntelligenceServiceNameList"
+        ] = None,
+        signal_types: Optional[
+            "capo_cloudwatchomni.types.anomaly_signal_type_list.AnomalySignalTypeList"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_cloudwatchomni.types.pagination_token.PaginationToken"
+        ] = None,
+        severity: Optional["capo_cloudwatchomni.types.severity.Severity"] = None,
+        source_account_id: Optional[
+            "capo_cloudwatchomni.types.source_account_id_list.SourceAccountIdList"
+        ] = None,
+        anomaly_ids: Optional[
+            "capo_cloudwatchomni.types.anomaly_id_list.AnomalyIdList"
+        ] = None,
+    ) -> "AsyncIterator[capo_cloudwatchomni.types.anomaly.Anomaly]":
+        _token = next_token
+        while True:
+            _response = await self.list_anomalies(
+                config_overrides=config_overrides,
+                time_range=time_range,
+                services=services,
+                signal_types=signal_types,
+                max_results=max_results,
+                next_token=_token,
+                severity=severity,
+                source_account_id=source_account_id,
+                anomaly_ids=anomaly_ids,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_domain_access_grants_for_organization(
         self,
         *,
@@ -3434,6 +4359,199 @@ class AsyncCloudWatchOmniClient:
             if not _token:
                 break
 
+    async def list_lookups(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_cloudwatchomni.types.list_lookups_response.ListLookupsResponse":
+        """Lists the lookup tables in the caller's account and Region. Returns a summary for each table. Content is not included.
+
+        Args:
+            max_results: The maximum number of lookup tables to return per page.
+            next_token: A token to retrieve the next page of results.
+
+        Raises:
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List the lookup tables in an account and Region
+            The following example returns a page of lookup table summaries. Content is not included. A nextToken is returned when more results are available. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_lookups(max_results=10)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.list_lookups_request.ListLookupsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.list_lookups_response.ListLookupsResponse"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_lookups
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_lookups.async_list_lookups(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListLookups")
+        )
+        input_: capo_cloudwatchomni.types.list_lookups_request.ListLookupsRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_lookups(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_cloudwatchomni.types.lookup_summary.LookupSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_lookups(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_observations(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        filters: Optional[
+            "capo_cloudwatchomni.types.observation_filters.ObservationFilters"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_cloudwatchomni.types.pagination_token.PaginationToken"
+        ] = None,
+        observation_ids: Optional[
+            "capo_cloudwatchomni.types.observation_id_list.ObservationIdList"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.list_observations_output.ListObservationsOutput":
+        """This operation is part of Observations, which is in preview release for Amazon CloudWatch Omni and is subject to change. Lists observations matching the given filters.
+
+        Args:
+            filters: Criteria restricting which observations are returned.
+            max_results: The maximum number of observations to return in a single page. Valid range is 1 to 100. When omitted, the service defaults to 50.
+            next_token: Pagination token from a previous response, to retrieve the next page.
+            observation_ids: Optional batch-get filter. When set, observations are fetched by ID under the caller's account. Pagination still applies: maxResults bounds the returned observations per page; nextToken cursors through the input ID list. An ID that does not exist, or that the caller is not permitted to read, is omitted from items; compare the IDs you requested against the IDs returned across all pages to find them. observationIds is mutually exclusive with filters: passing filters alongside observationIds returns a ValidationException. Use a follow-up ListObservations call without observationIds for filtered queries.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List the most severe open observations
+            The following example lists observations, filtered to the HIGH severity in the ACTIVE status, most recently updated first. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_observations(filters={'status': ['ACTIVE'], 'severity': ['HIGH']}, max_results=50)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.list_observations_input.ListObservationsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.list_observations_output.ListObservationsOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_observations
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_observations.async_list_observations(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.list_observations_output.ListObservationsOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.list_observations_output
+
+            return capo_cloudwatchomni.types.list_observations_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListObservations", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.list_observations_input.ListObservationsInput = {}
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if observation_ids is not None:
+            input_["observation_ids"] = observation_ids
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_observations(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        filters: Optional[
+            "capo_cloudwatchomni.types.observation_filters.ObservationFilters"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_cloudwatchomni.types.pagination_token.PaginationToken"
+        ] = None,
+        observation_ids: Optional[
+            "capo_cloudwatchomni.types.observation_id_list.ObservationIdList"
+        ] = None,
+    ) -> "AsyncIterator[capo_cloudwatchomni.types.observation.Observation]":
+        _token = next_token
+        while True:
+            _response = await self.list_observations(
+                config_overrides=config_overrides,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+                observation_ids=observation_ids,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_omni_dashboards(
         self,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
@@ -3519,6 +4637,123 @@ class AsyncCloudWatchOmniClient:
                 space_id,
                 config_overrides=config_overrides,
                 name_prefix=name_prefix,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_omni_slos(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        filter_criteria: Optional[
+            "capo_cloudwatchomni.types.slo_filter_criteria.SloFilterCriteria"
+        ] = None,
+        sort_by: Optional[
+            "capo_cloudwatchomni.types.slo_sort_field.SloSortField"
+        ] = None,
+        sort_order: Optional[
+            "capo_cloudwatchomni.types.slo_sort_order.SloSortOrder"
+        ] = None,
+        next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
+        max_results: Optional[int] = None,
+    ) -> "capo_cloudwatchomni.types.list_omni_slos_output.ListOmniSlosOutput":
+        """Lists the SLOs in a space, with their current state, optionally filtered and sorted, with pagination. Each item reports the measurement taken when its state last changed.
+
+        Args:
+            space_id: The unique ID of the space.
+            filter_criteria: Filters that narrow which SLOs are returned. All members are optional; the names, namePrefix and ids filters are mutually exclusive.
+            sort_by: The field to sort results by. Defaults to NAME.
+            sort_order: The order in which to sort results.
+            next_token: A token to retrieve the next page of results.
+            max_results: The maximum number of SLOs to return per page. Defaults to 50.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List the SLOs that need attention
+            The following example lists the SLOs in a space whose state is WARNING or CRITICAL, sorted by state with CRITICAL first, two to a page. The response holds a nextToken, so more SLOs match. Each item reports the measurement taken when its state last changed. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_omni_slos(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', filter_criteria={'stateValue': ['WARNING', 'CRITICAL']}, sort_by='STATE', sort_order='DESC', max_results=2)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.list_omni_slos_input.ListOmniSlosInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.list_omni_slos_output.ListOmniSlosOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_omni_slos
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_omni_slos.async_list_omni_slos(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListOmniSlos")
+        )
+        input_: capo_cloudwatchomni.types.list_omni_slos_input.ListOmniSlosInput = {
+            "space_id": space_id
+        }
+        if filter_criteria is not None:
+            input_["filter_criteria"] = filter_criteria
+        if sort_by is not None:
+            input_["sort_by"] = sort_by
+        if sort_order is not None:
+            input_["sort_order"] = sort_order
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_omni_slos(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        filter_criteria: Optional[
+            "capo_cloudwatchomni.types.slo_filter_criteria.SloFilterCriteria"
+        ] = None,
+        sort_by: Optional[
+            "capo_cloudwatchomni.types.slo_sort_field.SloSortField"
+        ] = None,
+        sort_order: Optional[
+            "capo_cloudwatchomni.types.slo_sort_order.SloSortOrder"
+        ] = None,
+        next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
+        max_results: Optional[int] = None,
+    ) -> "AsyncIterator[capo_cloudwatchomni.types.omni_slo_summary.OmniSloSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_omni_slos(
+                space_id,
+                config_overrides=config_overrides,
+                filter_criteria=filter_criteria,
+                sort_by=sort_by,
+                sort_order=sort_order,
                 next_token=_token,
                 max_results=max_results,
             )
@@ -3967,6 +5202,7 @@ class AsyncCloudWatchOmniClient:
         self,
         *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        intelligence_enabled: Optional[bool] = None,
         kms_key_arn: Optional[
             "capo_cloudwatchomni.types.intelligence_kms_key_arn.IntelligenceKmsKeyArn"
         ] = None,
@@ -3974,16 +5210,26 @@ class AsyncCloudWatchOmniClient:
         client_token: Optional[
             "capo_cloudwatchomni.types.client_token.ClientToken"
         ] = None,
+        notification_targets: Optional[
+            "capo_cloudwatchomni.types.intelligence_notification_target_list.IntelligenceNotificationTargetList"
+        ] = None,
+        auto_investigations: Optional[
+            "capo_cloudwatchomni.types.auto_investigation_entry_list.AutoInvestigationEntryList"
+        ] = None,
     ) -> "capo_cloudwatchomni.types.put_intelligence_configuration_output.PutIntelligenceConfigurationOutput":
-        """Creates or updates the intelligence configuration for the calling account. Account is identified via FAS (caller identity).
+        """Creates or updates the intelligence configuration for the calling account in the current Region. The account is the account of the caller's credentials; the request does not name it. Set intelligenceEnabled to true to enable Observations, or to false to disable it. A request that sets no setting fails with ValidationException. Each setting that the request sends replaces the stored value, and each setting that it omits stays unchanged. An automatic-investigation entry for the stored integration sent without minimumSeverity keeps the stored minimumSeverity. The service does not check whether the configuration changed after the caller last read it. The request carries no version, so a request based on an earlier GetIntelligenceConfiguration response replaces any change saved after that read, and no error is returned. One exception is a notification target sent with a targetId that is no longer stored, for example because another save removed it, which fails with ValidationException. ConflictException means only that another update was saved while this request was being processed, after the service read the configuration for this request and before it saved the result. The service checks for such a change to the notification targets when the request carries notificationTargets, to the automatic-investigation entries when it carries autoInvestigations, and to the KMS key when it sets a new key or removes the key. A request that adds a notification target or changes its filter also fails with ConflictException if Observations is turned off while the request is being processed. Other updates saved while the request is being processed can also cause ConflictException. When the request fails with ConflictException, nothing is saved. To lower the chance of replacing another caller's change, call GetIntelligenceConfiguration right before saving, and omit each setting that you do not mean to change. The service does not use clientToken to recognize a retry, so a retried request is processed again like a new one (see clientToken).
 
         Args:
-            kms_key_arn: Optional KMS key ARN to configure customer-managed encryption for anomaly data.
+            intelligence_enabled: Whether to enable Observations, which detects anomalies and correlates them into observations, for the calling account. Set it to true to enable and to false to disable. Observations is in preview release and is subject to change.
+            kms_key_arn: Optional KMS key ARN to configure customer-managed encryption for anomaly data. The key must be in the calling account and in the current Region. A key in another account or another Region fails with ValidationException and nothing is saved.
             remove_kms_key: Set to true to disassociate the configured KMS key. Mutually exclusive with kmsKeyArn; the service returns ValidationException if both are provided.
-            client_token: Idempotency token for safe retries. Repeating a request with the same token applies the update at most once instead of reprocessing it.
+            client_token: A token that identifies the request: 1 to 64 printable ASCII characters, with no spaces. For this operation, the token does not make a retry safe: the service checks only its format, and does not store the token or compare it with earlier requests, so a request sent again with the same token is processed again as a new request, not answered with the first result. Sending the same settings again saves them again, and a notification target sent without a targetId is added again with a new targetId. A retry fails with ConflictException only if another update of the configuration is saved while the retry is being processed. To find out whether an earlier attempt was saved, call GetIntelligenceConfiguration.
+            notification_targets: The destinations Intelligence notifications are sent to. Omit it to leave the stored targets unchanged, send an empty list to remove all targets, and send any other list to replace the stored list in full. Send a new entry without a targetId; the service assigns one. For an existing entry, echo its targetId and its target, including metadata, unchanged; its filter may change. Every write that changes the list re-validates all of its targets, and if any target fails, the request fails with ValidationException and nothing is stored. A save that adds a target, or changes the filter of a stored target, needs Intelligence already enabled on the account and not turned off by the same request, permission to view observations (cloudwatch:ListObservations), and kms:Decrypt on the configuration's customer managed key when one is set. A save that adds a slack or pagerduty target, or changes its filter, also needs cloudwatch:InvokeIntegration on its integration. A save that adds an sns target also needs sns:GetTopicAttributes on its topic. Removing targets and sending an empty list need none of these. The list replaces the targets stored when the service reads the configuration for this request, so of two requests that change the targets one after the other, the later one replaces the list the earlier one saved. If the stored targets change while the request is being saved, the request fails with ConflictException and nothing is stored, so the caller reads the configuration again and retries. There is no version member to send for the targets: the service compares against the targets it read for this request. Observations is in preview release and is subject to change.
+            auto_investigations: The automatic-investigation entries for the account in this Region. Omit it to leave the stored entries unchanged, send an empty list to turn automatic investigations off, and send any other list to replace the stored entries in full. An entry for the stored integration sent without minimumSeverity keeps the stored minimumSeverity. Each entry names the ARN of an active AWS DevOps Agent integration in the account and Region. For each entry that the request adds, or whose integration or effective minimumSeverity it changes, the caller needs permission to view and to invoke that integration. At most one entry is accepted, and it covers the entire account. If any check fails, the request fails and nothing is stored. If the stored entries change while the request is being saved, the request fails with ConflictException and nothing is stored, so the caller reads the configuration again and retries. There is no version member to send for these entries: the service compares against the entries it read for this request. Observations is in preview release and is subject to change.
 
         Raises:
             capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
             capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
             capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
             capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
@@ -3994,6 +5240,10 @@ class AsyncCloudWatchOmniClient:
             The following example sets the customer-managed KMS key used to encrypt the account's intelligence data. Payloads are shown as JSON; on the wire they are CBOR-encoded.
 
             >>> await client.put_intelligence_configuration(kms_key_arn='arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d', client_token='b3f8c7d6-5b4a-4c3d-9e2f-1a0b2c3d4e5f')
+            Add notification targets and turn on automatic investigations
+            The following example, for an account that already has Observations enabled, adds a Slack target for HIGH observations of one service and an Amazon SNS target for every observation, and starts automatic investigations for HIGH observations. The service assigns each new target its targetId. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.put_intelligence_configuration(notification_targets=[{'target': {'type': 'slack', 'arn': 'arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', 'metadata': {'channel': 'checkout-oncall'}}, 'filter': {'services': ['checkout-service'], 'minimumSeverity': 'HIGH'}}, {'target': {'type': 'sns', 'arn': 'arn:aws:sns:us-east-1:123456789012:checkout-oncall'}}], auto_investigations=[{'integrationArn': 'arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110', 'minimumSeverity': 'HIGH'}], client_token='c4a9d8e7-6c5b-4d4e-8f3a-2b1c0d9e8f7a')
         """
 
         async def _handler(
@@ -4015,6 +5265,8 @@ class AsyncCloudWatchOmniClient:
             config_overrides, OperationLogging("PutIntelligenceConfiguration")
         )
         input_: capo_cloudwatchomni.types.put_intelligence_configuration_input.PutIntelligenceConfigurationInput = {}
+        if intelligence_enabled is not None:
+            input_["intelligence_enabled"] = intelligence_enabled
         if kms_key_arn is not None:
             input_["kms_key_arn"] = kms_key_arn
         if remove_kms_key is not None:
@@ -4022,6 +5274,10 @@ class AsyncCloudWatchOmniClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if notification_targets is not None:
+            input_["notification_targets"] = notification_targets
+        if auto_investigations is not None:
+            input_["auto_investigations"] = auto_investigations
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4352,6 +5608,71 @@ class AsyncCloudWatchOmniClient:
         await response.response.aclose()
         return response.output
 
+    async def submit_feedback(
+        self,
+        text: "capo_cloudwatchomni.types.feedback_text.FeedbackText",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.submit_feedback_output.SubmitFeedbackOutput":
+        """This operation is in preview release for Amazon CloudWatch Omni and is subject to change. Sends feedback about the CloudWatch Omni observability experience. Describe what was helpful, wrong, or missing in the `text` member. The feedback is recorded against the calling account, which is taken from the caller's identity rather than from the request.
+
+        Args:
+            text: The feedback to record, as free text — what was helpful, wrong, or missing. A request that omits it, or whose value is only whitespace, returns a ValidationException.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Send free-text feedback
+            The following example sends a free-text comment about an observability finding. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.submit_feedback(text='The observation for the checkout service identified the wrong root cause.')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.submit_feedback_input.SubmitFeedbackInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.submit_feedback_output.SubmitFeedbackOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.submit_feedback
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.submit_feedback.async_submit_feedback(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.submit_feedback_input.SubmitFeedbackInput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.submit_feedback_input
+
+            return capo_cloudwatchomni.types.submit_feedback_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("SubmitFeedback", redact_input=_redact_input),
+        )
+        input_: capo_cloudwatchomni.types.submit_feedback_input.SubmitFeedbackInput = {
+            "text": text
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_access_profile(
         self,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
@@ -4446,7 +5767,7 @@ class AsyncCloudWatchOmniClient:
             profile_id: The ID of the access profile associated with the alert.
             name: A new display name for the alert. Omit to leave the name unchanged (apply-if-present / PATCH). Same constraints as CreateAlert.name; the name is not the alert's identity, so a rename never changes the alertId.
             description: A new description of the alert. Omit to leave unchanged.
-            rule: The rule that defines how the alert is evaluated. Omit to leave unchanged. Each sub-block is replaced whole when present: {@code query}, {@code condition}, {@code evaluation} and {@code noData} are applied only when supplied, and within a supplied block an omitted optional member is cleared to unset (null/absent) rather than preserved from the stored alert or defaulted. See {@link AlertCondition} and {@link AlertEvaluation}.
+            rule: The rule that defines how the alert is evaluated. Omit to leave unchanged. For a telemetryRule, each of {@code query}, {@code condition}, {@code evaluation} and {@code noData} is replaced whole when present. For an sloRule, each of {@code sloId}, {@code condition}, {@code evaluation} and {@code noData} is applied only when supplied; omitted members keep their stored value, and a supplied block is replaced whole. Within any supplied block, an omitted optional member is cleared to unset (null/absent), not preserved from the stored alert or defaulted. The rule kind cannot change: supplying a sloRule for a telemetry alert, or a telemetryRule for an SLO alert, is a validation error.
             notifications_enabled: Whether actions (notifications) are enabled for this alert. Omitted = leave existing value unchanged.
             notification_rules: Replaces the entire notification rule list when present; full-replace, not merge. Omitted = leave existing rules unchanged. An empty list clears all rules (the alert keeps evaluating; only notifications stop).
 
@@ -4738,6 +6059,93 @@ class AsyncCloudWatchOmniClient:
         await response.response.aclose()
         return response.output
 
+    async def update_lookup(
+        self,
+        identifier: "capo_cloudwatchomni.types.lookup_identifier.LookupIdentifier",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.lookup_description.LookupDescription"
+        ] = None,
+        body: Optional["capo_cloudwatchomni.types.lookup_body.LookupBody"] = None,
+        query_id: Optional[
+            "capo_cloudwatchomni.types.lookup_query_id.LookupQueryId"
+        ] = None,
+        kms_key_arn: Optional["capo_cloudwatchomni.types.kms_key_arn.KmsKeyArn"] = None,
+    ) -> "capo_cloudwatchomni.types.update_lookup_response.UpdateLookupResponse":
+        r"""Replaces a lookup table's content, its description, or both. Only the fields you provide are changed. Replacing the content replaces every row: there is no partial row update.
+
+        Args:
+            identifier: The id of the lookup table to update.
+            description: The new description of the lookup table. Omit to leave the description unchanged, or supply an empty string to remove it, leaving the table with no description.
+            body: The replacement CSV content of the lookup table. Omit to leave the content unchanged. At most one of body and queryId may be specified.
+            query_id: The identifier of a query whose results become the lookup table's content.
+            kms_key_arn: The ARN of a customer managed KMS key used to encrypt the lookup table's content.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Replace a lookup table's content
+            The following example replaces every row of a lookup table. The omitted description is left unchanged. Call GetLookup to read the table's metadata after the update. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.update_lookup(identifier='3k7f2m9qx4pd8w1n6v0b5j2tz', body='service,team\ncheckout,payments\nsearch,discovery\ncatalog,retail\n')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.update_lookup_request.UpdateLookupRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.update_lookup_response.UpdateLookupResponse"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.update_lookup
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.update_lookup.async_update_lookup(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.update_lookup_request.UpdateLookupRequest",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.update_lookup_request
+
+            return capo_cloudwatchomni.types.update_lookup_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateLookup", redact_input=_redact_input),
+        )
+        input_: capo_cloudwatchomni.types.update_lookup_request.UpdateLookupRequest = {
+            "identifier": identifier
+        }
+        if description is not None:
+            input_["description"] = description
+        if body is not None:
+            input_["body"] = body
+        if query_id is not None:
+            input_["query_id"] = query_id
+        if kms_key_arn is not None:
+            input_["kms_key_arn"] = kms_key_arn
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_omni_dashboard(
         self,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
@@ -4748,7 +6156,7 @@ class AsyncCloudWatchOmniClient:
         name: Optional[str] = None,
         description: Optional[str] = None,
     ) -> "capo_cloudwatchomni.types.update_omni_dashboard_output.UpdateOmniDashboardOutput":
-        """Updates an existing dashboard within a space. Only the provided fields are changed; omitted fields are left unchanged.
+        r"""Updates an existing dashboard within a space. Only the provided fields are changed; omitted fields are left unchanged.
 
         Args:
             space_id: The unique ID of the space.
@@ -4771,7 +6179,7 @@ class AsyncCloudWatchOmniClient:
             Update a dashboard body
             The following example updates only the body of a dashboard; the name and description are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.
 
-            >>> await client.update_omni_dashboard(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', dashboard_id='c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f', body='{"widgets":[{"type":"metric","x":0,"y":0,"width":24,"height":6,"properties":{"metrics":[["AWS/Lambda","Errors","FunctionName","OrderProcessor"],["AWS/Lambda","Throttles","FunctionName","OrderProcessor"]],"region":"us-east-1","title":"Lambda Errors and Throttles"}}]}')
+            >>> await client.update_omni_dashboard(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', dashboard_id='c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f', body='{"panels":[{"type":"markdown","title":"Overview","layout":{"x":0,"y":0,"w":60,"h":120},"config":{"content":"Service health for OrderProcessor."}},{"type":"divider","title":"Errors","layout":{"x":0,"y":120,"w":60,"h":40}},{"type":"explore","title":"Lambda errors (5-minute rate)","layout":{"x":0,"y":160,"w":60,"h":400},"config":{"queries":[{"queryId":"A","queryLanguage":"promql","queryString":"sum(rate(aws_lambda_errors_sum{function_name=\\"OrderProcessor\\"}[5m]))"}],"visualization":"line"}}]}')
         """
 
         async def _handler(
@@ -4811,11 +6219,104 @@ class AsyncCloudWatchOmniClient:
         await response.response.aclose()
         return response.output
 
+    async def update_omni_slo(
+        self,
+        space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
+        slo_id: "capo_cloudwatchomni.types.slo_id.SloId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        name: Optional["capo_cloudwatchomni.types.slo_name.SloName"] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.slo_description.SloDescription"
+        ] = None,
+        service_attributes: Optional[
+            "capo_cloudwatchomni.types.slo_service_attributes.SloServiceAttributes"
+        ] = None,
+        sli: Optional["capo_cloudwatchomni.types.sli.Sli"] = None,
+        objective: Optional[
+            "capo_cloudwatchomni.types.slo_objective.SloObjective"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.update_omni_slo_output.UpdateOmniSloOutput":
+        """Updates an existing SLO. Omitted members are left unchanged, and a member that is present replaces that block whole, so read the SLO, change it, and write it back. Changing the SLI starts a new revision, which restarts the window totals.
+
+        Args:
+            space_id: The unique ID of the space that owns the SLO.
+            slo_id: The SLO to update.
+            name: A new display name. Renaming never changes the sloId or the ARN.
+            description: A new description.
+            service_attributes: Replaces the whole service attributes block, so resend every member to keep. Omit it to leave the stored attributes unchanged.
+            sli: Replaces the whole SLI. Starts a new revision.
+            objective: Replaces the whole objective, including the time window, so resend every member to keep. The error budget is recomputed from the stored window totals; no new revision starts.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Lower the target of an SLO
+            The following example lowers the target of an SLO from 99.9 to 99.5 percent. A supplied objective is replaced whole, so the warning ratio and the time window to keep are sent again. The SLI is not changed, so no new revision starts and the error budget is recomputed from the stored window totals. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.update_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', slo_id='9f8e7d6c5b4a49382716051a2b3c4d5e', objective={'target': 99.5, 'warningBudgetConsumedRatio': 0.75, 'timeWindow': {'rolling': {'days': 30}}})
+            Change the SLI of an SLO
+            The following example changes the good condition of a time-slice SLI to a p99 latency of at most 250 milliseconds. A supplied SLI is replaced whole, so the period length and the query are sent again. Changing the SLI starts a new revision, and the window totals restart. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.update_omni_slo(space_id='a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d', slo_id='7a6b5c4d3e2f41a0b9c8d7e6f5a4b3c2', sli={'periods': {'periodMinutes': 1, 'query': {'language': 'PROMQL', 'expression': 'histogram_quantile(0.99, sum by (le) (rate({"http.server.request.duration_bucket", "service.name"="checkout-api"}[$__interval])))'}, 'good': {'comparator': 'LTE', 'threshold': 0.25}}})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.update_omni_slo_input.UpdateOmniSloInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.update_omni_slo_output.UpdateOmniSloOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.update_omni_slo
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.update_omni_slo.async_update_omni_slo(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateOmniSlo")
+        )
+        input_: capo_cloudwatchomni.types.update_omni_slo_input.UpdateOmniSloInput = {
+            "space_id": space_id,
+            "slo_id": slo_id,
+        }
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if service_attributes is not None:
+            input_["service_attributes"] = service_attributes
+        if sli is not None:
+            input_["sli"] = sli
+        if objective is not None:
+            input_["objective"] = objective
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_space(
         self,
         space_id: "capo_cloudwatchomni.types.space_id.SpaceId",
         *,
         config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        identity_center_configuration: Optional[
+            "capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration"
+        ] = None,
         name: Optional[str] = None,
         agent_core_evaluation_role_arn: Optional[
             "capo_cloudwatchomni.types.arn.Arn"
@@ -4828,6 +6329,7 @@ class AsyncCloudWatchOmniClient:
 
         Args:
             space_id: The unique ID of the space to update.
+            identity_center_configuration: Identity Center settings for this space. Omit to leave the configuration unchanged.
             name: A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
             agent_core_evaluation_role_arn: The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
             encryption_configuration: How to encrypt the space's data at rest. Omit to leave encryption unchanged. Pass `encryptionStrategy` AWS_OWNED to stop using a customer managed key and revert to service owned encryption.
@@ -4870,6 +6372,8 @@ class AsyncCloudWatchOmniClient:
         input_: capo_cloudwatchomni.types.update_space_input.UpdateSpaceInput = {
             "space_id": space_id
         }
+        if identity_center_configuration is not None:
+            input_["identity_center_configuration"] = identity_center_configuration
         if name is not None:
             input_["name"] = name
         if agent_core_evaluation_role_arn is not None:
@@ -4945,6 +6449,1064 @@ class AsyncCloudWatchOmniClient:
             input_["definition"] = definition
         if description is not None:
             input_["description"] = description
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_experiment(
+        self,
+        target: "capo_cloudwatchomni.types.experiment_target.ExperimentTarget",
+        experiment_type: "capo_cloudwatchomni.types.experiment_type.ExperimentType",
+        experiment_config: "capo_cloudwatchomni.types.experiment_config.ExperimentConfig",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        client_token: Optional[
+            "capo_cloudwatchomni.types.client_token.ClientToken"
+        ] = None,
+        name: Optional[
+            "capo_cloudwatchomni.types.experiment_name.ExperimentName"
+        ] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.description.Description"
+        ] = None,
+        tags: Optional["capo_cloudwatchomni.types.tag_map.TagMap"] = None,
+    ) -> "capo_cloudwatchomni.types.create_experiment_output.CreateExperimentOutput":
+        """Creates an experiment. An experiment defines the target its runs are tested against and the configuration for its type; each run specifies the dataset it tests and the evaluators it is scored with. The name, description, and configuration can be changed later, but the target and type cannot. Use GetExperiment to retrieve the experiment, ListExperiments to enumerate experiments, UpdateExperiment to modify it, and DeleteExperiment to remove it.
+
+        Args:
+            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original result instead of creating a second experiment.
+            name: The name of the experiment.
+            description: An optional description of the experiment. Up to 1,024 characters, with no control characters.
+            target: The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.
+            experiment_type: The type of the experiment. Cannot be changed after the experiment is created.
+            experiment_config: The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be assumable, and the results log group must exist and use the Standard log class.
+            tags: The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are rejected with a ValidationException.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: A service quota was exceeded.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create a DATASET experiment for an AgentCore Runtime agent
+            The following example creates a DATASET experiment that tests an AgentCore Runtime agent. Its runs write their records to the results log group using the execution role. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.create_experiment(client_token='3f1b2c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d', name='Travel agent regression suite', description='Checks booking accuracy before each release.', target={'name': 'Travel agent', 'serviceName': 'travel-agent', 'environment': 'staging', 'definition': {'agentCoreRuntime': {'runtimeArn': 'arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/travel_agent-a1B2c3D4e5'}}}, experiment_type='DATASET', experiment_config={'dataset': {'executionRoleArn': 'arn:aws:iam::123456789012:role/ExperimentExecutionRole', 'resultsLogGroup': '/experiments/travel-agent/results'}}, tags={'team': 'travel'})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.create_experiment_input.CreateExperimentInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.create_experiment_output.CreateExperimentOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_experiment
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.create_experiment.async_create_experiment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.create_experiment_input.CreateExperimentInput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.create_experiment_input
+
+            return capo_cloudwatchomni.types.create_experiment_input.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.create_experiment_output.CreateExperimentOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.create_experiment_output
+
+            return capo_cloudwatchomni.types.create_experiment_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "CreateExperiment",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cloudwatchomni.types.create_experiment_input.CreateExperimentInput = {
+            "target": target,
+            "experiment_type": experiment_type,
+            "experiment_config": experiment_config,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_experiment(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.get_experiment_output.GetExperimentOutput":
+        """Retrieves the details of an experiment by ID. The response includes the experiment's target, type, configuration, run count, latest run, and baseline run. To read the experiment's tags, call ListTagsForResource with its ARN. Use ListExperiments to enumerate experiments.
+
+        Args:
+            experiment_id: The ID of the experiment.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get an experiment
+            The following example retrieves an experiment that has three runs. The latest run was reported from a CI build and passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.get_experiment(experiment_id='exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.get_experiment_input.GetExperimentInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.get_experiment_output.GetExperimentOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_experiment
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_experiment.async_get_experiment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.get_experiment_output.GetExperimentOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.get_experiment_output
+
+            return capo_cloudwatchomni.types.get_experiment_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetExperiment", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.get_experiment_input.GetExperimentInput = {
+            "experiment_id": experiment_id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_experiment(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        name: Optional[
+            "capo_cloudwatchomni.types.experiment_name.ExperimentName"
+        ] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.description.Description"
+        ] = None,
+        experiment_config: Optional[
+            "capo_cloudwatchomni.types.experiment_config.ExperimentConfig"
+        ] = None,
+        baseline_run_id: Optional[
+            "capo_cloudwatchomni.types.experiment_run_id_or_empty.ExperimentRunIdOrEmpty"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.update_experiment_output.UpdateExperimentOutput":
+        """Updates an experiment. Only the provided fields are changed; omitted fields are left unchanged. A request must set at least one of name, description, experimentConfig, or baselineRunId, and the target and type cannot be changed. Fails with a ConflictException if experimentConfig is changed while a run is RUNNING or STOPPING. Changes to the name, description, or baseline run are always allowed.
+
+        Args:
+            experiment_id: The ID of the experiment to update.
+            name: A new name for the experiment. Omit to leave unchanged.
+            description: A new description of the experiment. Omit to leave unchanged; an empty string clears it.
+            experiment_config: A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset. The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the role must be assumable, and the results log group must exist and use the Standard log class. Applies to runs started after the update.
+            baseline_run_id: The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it. The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or not it has ended, but a run used as another run's historical control is a target run and is accepted. Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Set an experiment's baseline run and description
+            The following example makes a completed run the experiment's baseline and changes its description; omitted fields, including the configuration, are left unchanged. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.update_experiment(experiment_id='exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC', description='Checks booking accuracy before each release. Baseline is the November release.', baseline_run_id='ci-build-4790')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.update_experiment_input.UpdateExperimentInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.update_experiment_output.UpdateExperimentOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.update_experiment
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.update_experiment.async_update_experiment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.update_experiment_input.UpdateExperimentInput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.update_experiment_input
+
+            return capo_cloudwatchomni.types.update_experiment_input.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.update_experiment_output.UpdateExperimentOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.update_experiment_output
+
+            return capo_cloudwatchomni.types.update_experiment_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "UpdateExperiment",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cloudwatchomni.types.update_experiment_input.UpdateExperimentInput = {
+            "experiment_id": experiment_id
+        }
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if experiment_config is not None:
+            input_["experiment_config"] = experiment_config
+        if baseline_run_id is not None:
+            input_["baseline_run_id"] = baseline_run_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_experiment(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.delete_experiment_output.DeleteExperimentOutput":
+        """Deletes an experiment and its runs. The runs' stored results and cases are also deleted; records in the caller's log group are kept. Fails with a ConflictException while a run is RUNNING or STOPPING; stop the runs first. Deleting an experiment that does not exist or was already deleted succeeds. A large experiment can take more than one call: while the delete is still in progress, the call fails with a ConflictException (DELETE_IN_PROGRESS), and repeating the call continues it.
+
+        Args:
+            experiment_id: The ID of the experiment to delete.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete an experiment
+            The following example deletes an experiment that has no RUNNING or STOPPING runs. The response is empty. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.delete_experiment(experiment_id='exp-01JC8Z5V7Q3M9K2T4R6W8Y0ABC')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.delete_experiment_input.DeleteExperimentInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.delete_experiment_output.DeleteExperimentOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_experiment
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_experiment.async_delete_experiment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteExperiment")
+        )
+        input_: capo_cloudwatchomni.types.delete_experiment_input.DeleteExperimentInput = {
+            "experiment_id": experiment_id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_experiments(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
+        experiment_type: Optional[
+            "capo_cloudwatchomni.types.experiment_type.ExperimentType"
+        ] = None,
+        target_service_name: Optional[str] = None,
+        created_after: Optional[datetime.datetime] = None,
+        created_before: Optional[datetime.datetime] = None,
+    ) -> "capo_cloudwatchomni.types.list_experiments_output.ListExperimentsOutput":
+        """Lists the experiments in the caller's account. Returns a summary for each experiment, newest first. Results can be filtered by experiment type, target service name, and creation time. An experiment is returned only when it matches every specified filter. Use GetExperiment to retrieve a single experiment's full detail. To find experiments by tag, use the Resource Groups Tagging API.
+
+        Args:
+            max_results: The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+            next_token: A token to retrieve the next page of results.
+            experiment_type: Filter by experiment type.
+            target_service_name: Filter by target service name.
+            created_after: Returns only experiments created after this time.
+            created_before: Returns only experiments created before this time.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List DATASET experiments
+            The following example lists the DATASET experiments. One experiment matches, and there are no more pages. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_experiments(max_results=10, experiment_type='DATASET')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.list_experiments_input.ListExperimentsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.list_experiments_output.ListExperimentsOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_experiments
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_experiments.async_list_experiments(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.list_experiments_output.ListExperimentsOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.list_experiments_output
+
+            return capo_cloudwatchomni.types.list_experiments_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListExperiments", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.list_experiments_input.ListExperimentsInput = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if experiment_type is not None:
+            input_["experiment_type"] = experiment_type
+        if target_service_name is not None:
+            input_["target_service_name"] = target_service_name
+        if created_after is not None:
+            input_["created_after"] = created_after
+        if created_before is not None:
+            input_["created_before"] = created_before
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_experiments(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
+        experiment_type: Optional[
+            "capo_cloudwatchomni.types.experiment_type.ExperimentType"
+        ] = None,
+        target_service_name: Optional[str] = None,
+        created_after: Optional[datetime.datetime] = None,
+        created_before: Optional[datetime.datetime] = None,
+    ) -> (
+        "AsyncIterator[capo_cloudwatchomni.types.experiment_summary.ExperimentSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = await self.list_experiments(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                experiment_type=experiment_type,
+                target_service_name=target_service_name,
+                created_after=created_after,
+                created_before=created_before,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def complete_experiment_run(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.complete_experiment_run_output.CompleteExperimentRunOutput":
+        """Completes a run that is reported from the caller's code. Call this after reporting the run's cases with PutExperimentRunResults. The run's status becomes COMPLETED, and the service computes its summary and, when it has a rule, its verdict. Cases that were never reported count as not run. The run record is written to the run's log stream in the experiment's results log group. After the run ends, PutExperimentRunResults calls for it fail with a ConflictException (RUN_TERMINAL).
+
+        Args:
+            experiment_id: The ID of the experiment the run belongs to.
+            run_id: The ID of the run to complete.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Complete a reported run
+            The following example completes a run reported from the caller's code whose 50 cases were all reported. The run has a rule, so it gets a verdict. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.complete_experiment_run(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', run_id='ci-build-4821')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.complete_experiment_run_input.CompleteExperimentRunInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.complete_experiment_run_output.CompleteExperimentRunOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.complete_experiment_run
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.complete_experiment_run.async_complete_experiment_run(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.complete_experiment_run_output.CompleteExperimentRunOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.complete_experiment_run_output
+
+            return capo_cloudwatchomni.types.complete_experiment_run_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CompleteExperimentRun", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.complete_experiment_run_input.CompleteExperimentRunInput = {
+            "experiment_id": experiment_id,
+            "run_id": run_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_experiment_run(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.delete_experiment_run_output.DeleteExperimentRunOutput":
+        """Deletes a run that has ended. Also deletes the run's stored results and cases, and the live control run of a target run. Records in the experiment's results log group, in the log stream {experimentId}/{runId}, are kept, so a deleted run's ID cannot be reused: PutExperimentRunResults fails with a ConflictException (RUN_ID_DELETED). Deleting a run that does not exist or was already deleted succeeds, but the experiment must exist. Fails with a ConflictException (RUN_ACTIVE) while the run is RUNNING or STOPPING; stop or complete it first. Also fails with RUN_REFERENCED for a live control run while its target run exists, and for the control of a RUNNING or STOPPING run. A run with many cases can need more than one call: DELETE_IN_PROGRESS means the delete is still in progress, and repeating the call continues it.
+
+        Args:
+            experiment_id: The ID of the experiment the run belongs to. The experiment must exist.
+            run_id: The ID of the run to delete.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete a run
+            The following example deletes a reported run that has ended. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.delete_experiment_run(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', run_id='ci-build-4821')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.delete_experiment_run_input.DeleteExperimentRunInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.delete_experiment_run_output.DeleteExperimentRunOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_experiment_run
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.delete_experiment_run.async_delete_experiment_run(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteExperimentRun")
+        )
+        input_: capo_cloudwatchomni.types.delete_experiment_run_input.DeleteExperimentRunInput = {
+            "experiment_id": experiment_id,
+            "run_id": run_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_experiment_run(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+    ) -> "capo_cloudwatchomni.types.get_experiment_run_output.GetExperimentRunOutput":
+        """Retrieves the details of a run. The response includes the run's status, progress, case summary, evaluator metrics and, when it has a rule, its verdict and the checks behind it. For a hosted run, it also includes the batch evaluation's progress.
+
+        Args:
+            experiment_id: The ID of the experiment the run belongs to.
+            run_id: The ID of the run to retrieve.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get a completed hosted run
+            The following example returns a hosted run that has completed and passed its rule. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.get_experiment_run(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', run_id='run-01JD8M2A4C6E8G0J2K4M6P8R0T')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.get_experiment_run_input.GetExperimentRunInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.get_experiment_run_output.GetExperimentRunOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_experiment_run
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.get_experiment_run.async_get_experiment_run(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.get_experiment_run_output.GetExperimentRunOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.get_experiment_run_output
+
+            return capo_cloudwatchomni.types.get_experiment_run_output.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetExperimentRun", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.get_experiment_run_input.GetExperimentRunInput = {
+            "experiment_id": experiment_id,
+            "run_id": run_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_experiment_runs(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
+    ) -> (
+        "capo_cloudwatchomni.types.list_experiment_runs_output.ListExperimentRunsOutput"
+    ):
+        """Lists the runs of an experiment. Returns a summary for each run, newest first. Use GetExperimentRun to retrieve a single run's full details.
+
+        Args:
+            experiment_id: The ID of the experiment to list runs for.
+            max_results: The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+            next_token: A token to retrieve the next page of results.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List an experiment's runs
+            The following example lists the runs of an experiment: a run reported from the caller's code and a hosted run, newest first. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.list_experiment_runs(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', max_results=10)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.list_experiment_runs_input.ListExperimentRunsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.list_experiment_runs_output.ListExperimentRunsOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_experiment_runs
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.list_experiment_runs.async_list_experiment_runs(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.list_experiment_runs_output.ListExperimentRunsOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.list_experiment_runs_output
+
+            return (
+                capo_cloudwatchomni.types.list_experiment_runs_output.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListExperimentRuns", redact_output=_redact_output),
+        )
+        input_: capo_cloudwatchomni.types.list_experiment_runs_input.ListExperimentRunsInput = {
+            "experiment_id": experiment_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_experiment_runs(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_cloudwatchomni.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_cloudwatchomni.types.experiment_run_summary.ExperimentRunSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_experiment_runs(
+                experiment_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def put_experiment_run_results(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
+        results: "capo_cloudwatchomni.types.experiment_case_result_list.ExperimentCaseResultList",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        client_token: Optional[
+            "capo_cloudwatchomni.types.client_token.ClientToken"
+        ] = None,
+        run: Optional[
+            "capo_cloudwatchomni.types.reported_run_info.ReportedRunInfo"
+        ] = None,
+    ) -> "capo_cloudwatchomni.types.put_experiment_run_results_output.PutExperimentRunResultsOutput":
+        """Reports a batch of scored cases for a run. Applies to runs reported from the caller's code (REPORTED runs). Each call reports up to 25 cases. The first call with a new runId creates the run and must include the run block. Repeat the call to report more cases, then call CompleteExperimentRun to end the run. Fails with a ConflictException (RUN_TERMINAL) for a run that has ended, and (RUN_ID_DELETED) for the runId of a deleted run. The batch is atomic: an invalid item fails the whole request with a ValidationException that names the item and field (for example, results[3].caseId), and nothing is written. A request is at most 1 MB, and each results item at most 256 KB as canonical JSON. A larger item fails with a ValidationException, and a larger request is rejected before it reaches the API.
+
+        Args:
+            experiment_id: The ID of the experiment the run belongs to.
+            run_id: The ID of the run, chosen by the caller. A runId that is new to the experiment creates a run. A call that fails validation does not create the run.
+            client_token: Idempotency token for safe retries. Repeated requests with the same token and identical input return the recorded response. A call that fails validation frees the token, so the corrected batch can be resent with the same token.
+            run: The details of the run. Required on the call that creates the run; optional afterwards, and must match the run when present.
+            results: The cases to report: up to 25 distinct cases, written atomically so that all are accepted or none are. Each item is at most 256 KB as canonical JSON.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: A service quota was exceeded.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create a reported run and report its first cases
+            The following example creates a run reported from the caller's code and reports two cases: one the agent answered, and one where the agent could not be invoked. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.put_experiment_run_results(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', run_id='ci-build-4821', client_token='ci-build-4821-batch-1', run={'producer': {'kind': 'CUSTOM', 'name': 'release-eval-harness', 'version': '1.4.0', 'externalId': '4821'}, 'evaluators': [{'evaluatorId': 'Builtin.Helpfulness', 'ratingScale': 'NUMERIC'}], 'rule': {'source': 'FILE', 'name': 'release-gate', 'caseCriteria': [{'evaluator': {'evaluatorId': 'Builtin.Helpfulness', 'threshold': {'minScore': 0.7}}}], 'gates': [{'metric': {'passRate': {}}, 'bound': {'min': 0.9}}]}, 'target': {'agentCoreRuntime': {'endpointArn': 'arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production', 'version': '7'}}, 'dataset': {'source': 'FILE', 'name': 'support-faq.jsonl', 'caseCount': 50}, 'metadata': {'gitCommit': '4f9c2e1'}, 'startedAt': '2026-11-10T15:01:58Z'}, results=[{'caseId': 'faq-001', 'sessionId': 'ci-build-4821-faq-001', 'executionStatus': 'COMPLETED', 'turns': [{'traceId': '6f1c2a9e4b7d3f08a5c1e9b2d4f6a8c0', 'input': 'How do I reset my password?', 'output': 'Choose Forgot password on the sign-in page and follow the link that we email you.'}], 'evaluators': [{'evaluatorId': 'Builtin.Helpfulness', 'score': 0.86}]}, {'caseId': 'faq-002', 'executionStatus': 'TARGET_ERROR', 'statusReason': 'TARGET_INVOKE_ERROR', 'turns': [{'input': 'Can I change the email on my account?'}]}])
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.put_experiment_run_results_input.PutExperimentRunResultsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.put_experiment_run_results_output.PutExperimentRunResultsOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.put_experiment_run_results
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.put_experiment_run_results.async_put_experiment_run_results(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.put_experiment_run_results_input.PutExperimentRunResultsInput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.put_experiment_run_results_input
+
+            return capo_cloudwatchomni.types.put_experiment_run_results_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutExperimentRunResults", redact_input=_redact_input),
+        )
+        input_: capo_cloudwatchomni.types.put_experiment_run_results_input.PutExperimentRunResultsInput = {
+            "experiment_id": experiment_id,
+            "run_id": run_id,
+            "results": results,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if run is not None:
+            input_["run"] = run
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def start_experiment_run(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        evaluators: "capo_cloudwatchomni.types.experiment_evaluator_list.ExperimentEvaluatorList",
+        target: "capo_cloudwatchomni.types.target_config.TargetConfig",
+        dataset: "capo_cloudwatchomni.types.experiment_run_dataset.ExperimentRunDataset",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        client_token: Optional[
+            "capo_cloudwatchomni.types.client_token.ClientToken"
+        ] = None,
+        rule: Optional[
+            "capo_cloudwatchomni.types.experiment_rule.ExperimentRule"
+        ] = None,
+        control: Optional[
+            "capo_cloudwatchomni.types.control_source.ControlSource"
+        ] = None,
+        metadata: Optional[
+            "capo_cloudwatchomni.types.run_metadata_map.RunMetadataMap"
+        ] = None,
+        description: Optional[
+            "capo_cloudwatchomni.types.description.Description"
+        ] = None,
+    ) -> (
+        "capo_cloudwatchomni.types.start_experiment_run_output.StartExperimentRunOutput"
+    ):
+        """Starts a hosted run of an experiment. The service runs the dataset's cases against the given version of the experiment's target with an Amazon Bedrock AgentCore batch evaluation and scores them with the given evaluators. The run starts as RUNNING and ends as COMPLETED, or as DID_NOT_FINISH when it is stopped or fails. Use GetExperimentRun to check the run's progress. When the run has a rule, it gets a verdict when it ends. A target control starts a second, live control run alongside this one.
+
+        Args:
+            experiment_id: The ID of the experiment to start the run in.
+            client_token: Idempotency token for safe retries. Repeated requests with the same token return the original run instead of starting another.
+            rule: An optional rule. When present, the run gets a verdict when it ends.
+            evaluators: The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can reference only these evaluators.
+            target: The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
+            dataset: The dataset to run, with source AGENTCORE, an id and a published version. Fails with FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and contentHash.
+            control: An optional control to compare the run with. A target control starts a second run on the same dataset alongside this one, which uses a second AgentCore batch evaluation and counts toward the experiment's run quota. Required by rules that use vsControl or paired metrics (RULE_CONTROL_REQUIRED).
+            metadata: Additional details about what the run tested, beyond the target and dataset versions.
+            description: An optional description of the run, up to 1024 characters with no control characters. Cannot be changed after the run starts.
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: A service quota was exceeded.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Start a hosted run
+            The following example starts a hosted run of an experiment against version 3 of an AgentCore dataset, scored with one evaluator and gated on a 90% pass rate. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.start_experiment_run(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', client_token='release-2026-11-10-hosted', evaluators=[{'evaluatorId': 'Builtin.Helpfulness', 'ratingScale': 'NUMERIC'}], rule={'source': 'INLINE', 'name': 'release-gate', 'caseCriteria': [{'evaluator': {'evaluatorId': 'Builtin.Helpfulness', 'threshold': {'minScore': 0.7}}}], 'gates': [{'metric': {'passRate': {}}, 'bound': {'min': 0.9}}]}, target={'agentCoreRuntime': {'endpointArn': 'arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/support_agent-a1B2c3D4e5/runtime-endpoint/production'}}, dataset={'source': 'AGENTCORE', 'id': 'support-faq-dataset', 'version': '3'}, metadata={'modelId': 'anthropic.claude-sonnet', 'promptVersion': 'v3'}, description='Release candidate with the v3 support prompt')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.start_experiment_run_input.StartExperimentRunInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.start_experiment_run_output.StartExperimentRunOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.start_experiment_run
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.start_experiment_run.async_start_experiment_run(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.start_experiment_run_input.StartExperimentRunInput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.start_experiment_run_input
+
+            return (
+                capo_cloudwatchomni.types.start_experiment_run_input.redact_sensitive(
+                    input_
+                )
+            )
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.start_experiment_run_output.StartExperimentRunOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.start_experiment_run_output
+
+            return (
+                capo_cloudwatchomni.types.start_experiment_run_output.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "StartExperimentRun",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cloudwatchomni.types.start_experiment_run_input.StartExperimentRunInput = {
+            "experiment_id": experiment_id,
+            "evaluators": evaluators,
+            "target": target,
+            "dataset": dataset,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if rule is not None:
+            input_["rule"] = rule
+        if control is not None:
+            input_["control"] = control
+        if metadata is not None:
+            input_["metadata"] = metadata
+        if description is not None:
+            input_["description"] = description
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def stop_experiment_run(
+        self,
+        experiment_id: "capo_cloudwatchomni.types.experiment_id.ExperimentId",
+        run_id: "capo_cloudwatchomni.types.experiment_run_id.ExperimentRunId",
+        *,
+        config_overrides: Optional[AsyncCloudWatchOmniClientConfig] = None,
+        detail: Optional["capo_cloudwatchomni.types.detail_text.DetailText"] = None,
+    ) -> "capo_cloudwatchomni.types.stop_experiment_run_output.StopExperimentRunOutput":
+        """Stops a run. Applies to runs reported from the caller's code and to hosted runs. The run ends as DID_NOT_FINISH with statusReason STOPPED; a hosted run is STOPPING until its batch evaluation has stopped. Stopping a run that is STOPPING or has ended returns its current state. Fails with a ConflictException (RUN_TERMINAL) while a CompleteExperimentRun call is finishing the run; retry CompleteExperimentRun instead.
+
+        Args:
+            experiment_id: The ID of the experiment the run belongs to.
+            run_id: The ID of the run to stop.
+            detail: An optional reason for stopping the run, stored as the run's statusDetail. For example, "agent unreachable after 5 consecutive errors".
+
+        Raises:
+            capo_cloudwatchomni.errors.access_denied_exception.AccessDeniedException: The caller is not authorized to perform this action.
+            capo_cloudwatchomni.errors.conflict_exception.ConflictException: The operation could not be completed because of a conflict with the current state of the resource.
+            capo_cloudwatchomni.errors.internal_server_exception.InternalServerException: An unexpected error occurred while processing the request.
+            capo_cloudwatchomni.errors.resource_not_found_exception.ResourceNotFoundException: The specified resource does not exist.
+            capo_cloudwatchomni.errors.throttling_exception.ThrottlingException: The request was throttled due to exceeding the allowed request rate.
+            capo_cloudwatchomni.errors.validation_exception.ValidationException: A parameter is specified incorrectly.
+            capo_cloudwatchomni.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Stop a reported run
+            The following example stops a run reported from the caller's code after the agent under test became unreachable. The run ends as DID_NOT_FINISH, and cases that were never reported count as not run. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+            >>> await client.stop_experiment_run(experiment_id='exp-01JD8K3M5N7P9Q2R4S6T8V0W1X', run_id='ci-build-4821', detail='agent unreachable after 5 consecutive errors')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudwatchomni.types.stop_experiment_run_input.StopExperimentRunInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudwatchomni.types.stop_experiment_run_output.StopExperimentRunOutput"
+        ]:
+            import capo_cloudwatchomni._operations.cloud_watch_omni_frontend.stop_experiment_run
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudwatchomni._operations.cloud_watch_omni_frontend.stop_experiment_run.async_stop_experiment_run(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_cloudwatchomni.types.stop_experiment_run_input.StopExperimentRunInput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.stop_experiment_run_input
+
+            return capo_cloudwatchomni.types.stop_experiment_run_input.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_cloudwatchomni.types.stop_experiment_run_output.StopExperimentRunOutput",
+        ) -> dict[str, Any]:
+            import capo_cloudwatchomni.types.stop_experiment_run_output
+
+            return (
+                capo_cloudwatchomni.types.stop_experiment_run_output.redact_sensitive(
+                    output
+                )
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "StopExperimentRun",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_cloudwatchomni.types.stop_experiment_run_input.StopExperimentRunInput = {
+            "experiment_id": experiment_id,
+            "run_id": run_id,
+        }
+        if detail is not None:
+            input_["detail"] = detail
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

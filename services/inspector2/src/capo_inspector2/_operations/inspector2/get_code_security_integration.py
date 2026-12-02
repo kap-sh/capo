@@ -16,6 +16,7 @@ import capo_inspector2.errors.internal_server_exception
 import capo_inspector2.errors.resource_not_found_exception
 import capo_inspector2.errors.throttling_exception
 import capo_inspector2.errors.validation_exception
+import capo_inspector2.types.code_security_integration_vpc_configuration
 import capo_inspector2.types.get_code_security_integration_request
 import capo_inspector2.types.get_code_security_integration_response
 import capo_inspector2.types.integration_status

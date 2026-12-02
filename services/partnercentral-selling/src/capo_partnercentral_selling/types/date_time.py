@@ -3,6 +3,7 @@
 import datetime
 from typing import TypeAlias
 
+"""<p>A date and time in ISO 8601 date-time format, such as <code>2023-05-01T20:37:46Z</code>.</p>"""
 DateTime: TypeAlias = datetime.datetime
 
 

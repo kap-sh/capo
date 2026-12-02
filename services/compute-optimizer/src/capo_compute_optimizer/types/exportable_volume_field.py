@@ -41,6 +41,7 @@ ExportableVolumeField: TypeAlias = Literal[
     "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts",
     "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts",
     "EffectiveRecommendationPreferencesLookBackPeriod",
+    "UtilizationMetricsVolumeConsumedBytesMaximum",
 ]
 
 

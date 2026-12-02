@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class DeleteResourceSnapshotJobRequest(TypedDict, closed=True):
     catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier"
-    """<p> Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>. </p>"""
+    """<p>Specifies the catalog from which to delete the snapshot job. Valid values are <code>AWS</code> and <code>Sandbox</code>.</p>"""
     resource_snapshot_job_identifier: "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier"
-    """<p> The unique identifier of the resource snapshot job to be deleted. </p>"""
+    """<p>The unique identifier of the resource snapshot job to be deleted.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

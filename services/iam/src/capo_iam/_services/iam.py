@@ -69,6 +69,7 @@ if TYPE_CHECKING:
     import capo_iam.types.client_id_list_type
     import capo_iam.types.client_id_type
     import capo_iam.types.context_entry_list_type
+    import capo_iam.types.context_provider
     import capo_iam.types.create_access_key_request
     import capo_iam.types.create_access_key_response
     import capo_iam.types.create_account_alias_request
@@ -98,6 +99,12 @@ if TYPE_CHECKING:
     import capo_iam.types.create_user_response
     import capo_iam.types.create_virtual_mfa_device_request
     import capo_iam.types.create_virtual_mfa_device_response
+    import capo_iam.types.create_workload_identity_provider_outbound_signer_request
+    import capo_iam.types.create_workload_identity_provider_outbound_signer_response
+    import capo_iam.types.create_workload_identity_provider_request
+    import capo_iam.types.create_workload_identity_provider_response
+    import capo_iam.types.create_workload_identity_template_request
+    import capo_iam.types.create_workload_identity_template_response
     import capo_iam.types.credential_age_days
     import capo_iam.types.custom_suffix_type
     import capo_iam.types.deactivate_mfa_device_request
@@ -127,20 +134,38 @@ if TYPE_CHECKING:
     import capo_iam.types.delete_user_policy_request
     import capo_iam.types.delete_user_request
     import capo_iam.types.delete_virtual_mfa_device_request
+    import capo_iam.types.delete_workload_identity_provider_outbound_signer_request
+    import capo_iam.types.delete_workload_identity_provider_outbound_signer_response
+    import capo_iam.types.delete_workload_identity_provider_request
+    import capo_iam.types.delete_workload_identity_provider_resource_policy_request
+    import capo_iam.types.delete_workload_identity_provider_resource_policy_response
+    import capo_iam.types.delete_workload_identity_provider_response
+    import capo_iam.types.delete_workload_identity_template_attestation_policy_request
+    import capo_iam.types.delete_workload_identity_template_attestation_policy_response
+    import capo_iam.types.delete_workload_identity_template_request
+    import capo_iam.types.delete_workload_identity_template_response
     import capo_iam.types.deletion_task_id_type
     import capo_iam.types.detach_group_policy_request
     import capo_iam.types.detach_role_policy_request
     import capo_iam.types.detach_user_policy_request
+    import capo_iam.types.disable_organization_level_resources_request
+    import capo_iam.types.disable_organization_level_resources_response
     import capo_iam.types.disable_organizations_root_credentials_management_request
     import capo_iam.types.disable_organizations_root_credentials_management_response
     import capo_iam.types.disable_organizations_root_sessions_request
     import capo_iam.types.disable_organizations_root_sessions_response
+    import capo_iam.types.disable_workload_identity_provider_outbound_signer_request
+    import capo_iam.types.disable_workload_identity_provider_outbound_signer_response
     import capo_iam.types.enable_mfa_device_request
+    import capo_iam.types.enable_organization_level_resources_request
+    import capo_iam.types.enable_organization_level_resources_response
     import capo_iam.types.enable_organizations_root_credentials_management_request
     import capo_iam.types.enable_organizations_root_credentials_management_response
     import capo_iam.types.enable_organizations_root_sessions_request
     import capo_iam.types.enable_organizations_root_sessions_response
     import capo_iam.types.enable_outbound_web_identity_federation_response
+    import capo_iam.types.enable_workload_identity_provider_outbound_signer_request
+    import capo_iam.types.enable_workload_identity_provider_outbound_signer_response
     import capo_iam.types.encoding_type
     import capo_iam.types.entity_list_type
     import capo_iam.types.entity_type
@@ -208,9 +233,20 @@ if TYPE_CHECKING:
     import capo_iam.types.get_user_policy_response
     import capo_iam.types.get_user_request
     import capo_iam.types.get_user_response
+    import capo_iam.types.get_workload_identity_provider_deletion_status_request
+    import capo_iam.types.get_workload_identity_provider_deletion_status_response
+    import capo_iam.types.get_workload_identity_provider_request
+    import capo_iam.types.get_workload_identity_provider_resource_policy_request
+    import capo_iam.types.get_workload_identity_provider_resource_policy_response
+    import capo_iam.types.get_workload_identity_provider_response
+    import capo_iam.types.get_workload_identity_template_attestation_policy_request
+    import capo_iam.types.get_workload_identity_template_attestation_policy_response
+    import capo_iam.types.get_workload_identity_template_request
+    import capo_iam.types.get_workload_identity_template_response
     import capo_iam.types.global_endpoint_token_version
     import capo_iam.types.group
     import capo_iam.types.group_name_type
+    import capo_iam.types.identity_center_instance_arn_type
     import capo_iam.types.instance_profile
     import capo_iam.types.instance_profile_name_type
     import capo_iam.types.integer_type
@@ -287,6 +323,16 @@ if TYPE_CHECKING:
     import capo_iam.types.list_users_response
     import capo_iam.types.list_virtual_mfa_devices_request
     import capo_iam.types.list_virtual_mfa_devices_response
+    import capo_iam.types.list_workload_identity_provider_outbound_signers_request
+    import capo_iam.types.list_workload_identity_provider_outbound_signers_response
+    import capo_iam.types.list_workload_identity_provider_tags_request
+    import capo_iam.types.list_workload_identity_provider_tags_response
+    import capo_iam.types.list_workload_identity_providers_request
+    import capo_iam.types.list_workload_identity_providers_response
+    import capo_iam.types.list_workload_identity_template_tags_request
+    import capo_iam.types.list_workload_identity_template_tags_response
+    import capo_iam.types.list_workload_identity_templates_request
+    import capo_iam.types.list_workload_identity_templates_response
     import capo_iam.types.locale_type
     import capo_iam.types.map_string_replacement_value_entry
     import capo_iam.types.marker_type
@@ -328,6 +374,10 @@ if TYPE_CHECKING:
     import capo_iam.types.put_role_policy_request
     import capo_iam.types.put_user_permissions_boundary_request
     import capo_iam.types.put_user_policy_request
+    import capo_iam.types.put_workload_identity_provider_resource_policy_request
+    import capo_iam.types.put_workload_identity_provider_resource_policy_response
+    import capo_iam.types.put_workload_identity_template_attestation_policy_request
+    import capo_iam.types.put_workload_identity_template_attestation_policy_response
     import capo_iam.types.redirect_url_type
     import capo_iam.types.reject_delegation_request_request
     import capo_iam.types.remove_client_id_from_open_id_connect_provider_request
@@ -377,6 +427,8 @@ if TYPE_CHECKING:
     import capo_iam.types.tag_saml_provider_request
     import capo_iam.types.tag_server_certificate_request
     import capo_iam.types.tag_user_request
+    import capo_iam.types.tag_workload_identity_provider_request
+    import capo_iam.types.tag_workload_identity_template_request
     import capo_iam.types.thumbprint_list_type
     import capo_iam.types.untag_instance_profile_request
     import capo_iam.types.untag_mfa_device_request
@@ -386,12 +438,15 @@ if TYPE_CHECKING:
     import capo_iam.types.untag_saml_provider_request
     import capo_iam.types.untag_server_certificate_request
     import capo_iam.types.untag_user_request
+    import capo_iam.types.untag_workload_identity_provider_request
+    import capo_iam.types.untag_workload_identity_template_request
     import capo_iam.types.update_access_key_request
     import capo_iam.types.update_account_password_policy_request
     import capo_iam.types.update_assume_role_policy_request
     import capo_iam.types.update_delegation_request_request
     import capo_iam.types.update_group_request
     import capo_iam.types.update_login_profile_request
+    import capo_iam.types.update_open_id_connect_provider_request
     import capo_iam.types.update_open_id_connect_provider_thumbprint_request
     import capo_iam.types.update_role_description_request
     import capo_iam.types.update_role_description_response
@@ -404,6 +459,8 @@ if TYPE_CHECKING:
     import capo_iam.types.update_signing_certificate_request
     import capo_iam.types.update_ssh_public_key_request
     import capo_iam.types.update_user_request
+    import capo_iam.types.update_workload_identity_provider_outbound_signer_request
+    import capo_iam.types.update_workload_identity_provider_outbound_signer_response
     import capo_iam.types.upload_server_certificate_request
     import capo_iam.types.upload_server_certificate_response
     import capo_iam.types.upload_signing_certificate_request
@@ -414,6 +471,24 @@ if TYPE_CHECKING:
     import capo_iam.types.user_name_type
     import capo_iam.types.virtual_mfa_device
     import capo_iam.types.virtual_mfa_device_name
+    import capo_iam.types.workload_identity_description_type
+    import capo_iam.types.workload_identity_domain_type
+    import capo_iam.types.workload_identity_outbound_signer_configuration
+    import capo_iam.types.workload_identity_outbound_signer_summary
+    import capo_iam.types.workload_identity_outbound_signer_type_type
+    import capo_iam.types.workload_identity_path_prefix_type
+    import capo_iam.types.workload_identity_provider_description_type
+    import capo_iam.types.workload_identity_provider_list_entry
+    import capo_iam.types.workload_identity_provider_name_type
+    import capo_iam.types.workload_identity_provider_scheme_type
+    import capo_iam.types.workload_identity_provider_scope_type
+    import capo_iam.types.workload_identity_resource_scope_type
+    import capo_iam.types.workload_identity_signing_delay_in_hours_type
+    import capo_iam.types.workload_identity_template_definition_type
+    import capo_iam.types.workload_identity_template_filter_type
+    import capo_iam.types.workload_identity_template_name_type
+    import capo_iam.types.workload_identity_template_path_pattern_type
+    import capo_iam.types.workload_identity_template_summary
 
 
 class IAMClientConfig(TypedDict, total=False, closed=True):
@@ -1430,7 +1505,7 @@ class IAMClient:
             user_name: <p>The name of the IAM user to create a password for. The user must already exist.</p> <p>This parameter is optional. If no user name is included, it defaults to the principal making the request. When you make this request with root user credentials, you must use an <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoot.html">AssumeRoot</a> session to omit the user name.</p> <p>This parameter allows (through its <a href="http://wikipedia.org/wiki/regex">regex pattern</a>) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-</p>
             password: <p>The new password for the user.</p> <p>This parameter must be omitted when you make the request with an <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoot.html">AssumeRoot</a> session. It is required in all other cases.</p> <p>The <a href="http://wikipedia.org/wiki/regex">regex pattern</a> that is used to validate this parameter is a string of characters. That string can include almost any printable ASCII character from the space (<code>\u0020</code>) through the end of the ASCII character range (<code>\u00FF</code>). You can also include the tab (<code>\u0009</code>), line feed (<code>\u000A</code>), and carriage return (<code>\u000D</code>) characters. Any of these characters are valid in a password. However, many tools, such as the Amazon Web Services Management Console, might restrict the ability to type certain characters because they have special meaning within that tool.</p>
             password_reset_required: <p>Specifies whether the user is required to set a new password on next sign-in.</p>
-            max_signin_session_duration: <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for this IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p> <note> <p>This setting is not supported for the root user.</p> </note>
+            max_signin_session_duration: <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile, which is the IAM user's user name and password. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p> <p>This setting applies only to sessions created through OAuth-based flows (<code>signin:CreateOAuth2Token</code>). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.</p> <note> <p>This setting is not supported for the root user.</p> </note>
 
         Raises:
             capo_iam.errors.entity_already_exists_exception.EntityAlreadyExistsException: <p>The request was rejected because it attempted to create a resource that already exists.</p>
@@ -1502,14 +1577,22 @@ class IAMClient:
             "capo_iam.types.thumbprint_list_type.thumbprintListType"
         ] = None,
         tags: Optional["capo_iam.types.tag_list_type.tagListType"] = None,
+        context_provider: Optional[
+            "capo_iam.types.context_provider.ContextProvider"
+        ] = None,
+        identity_center_instance_arn: Optional[
+            "capo_iam.types.identity_center_instance_arn_type.identityCenterInstanceArnType"
+        ] = None,
     ) -> "capo_iam.types.create_open_id_connect_provider_response.CreateOpenIDConnectProviderResponse":
-        """<p>Creates an IAM entity to describe an identity provider (IdP) that supports <a href="http://openid.net/connect/">OpenID Connect (OIDC)</a>.</p> <p>The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and the OIDC provider.</p> <p>If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html">Creating a role for web identity or OpenID connect federation</a> in the <i>IAM User Guide</i>.</p> <p>When you create the IAM OIDC provider, you specify the following:</p> <ul> <li> <p>The URL of the OIDC identity provider (IdP) to trust</p> </li> <li> <p>A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider</p> </li> <li> <p>A list of tags that are attached to the specified IAM OIDC provider</p> </li> <li> <p>A list of thumbprints of one or more server certificates that the IdP uses</p> </li> </ul> <p>You get all of this information from the OIDC IdP you want to use to access Amazon Web Services.</p> <note> <p>Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.</p> </note> <note> <p>The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html">CreateOpenIDConnectProvider</a> operation to highly privileged users.</p> </note>
+        """<p>Creates an IAM entity to describe an identity provider (IdP) that supports <a href="http://openid.net/connect/">OpenID Connect (OIDC)</a>.</p> <p>The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and the OIDC provider.</p> <p>If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html">Creating a role for web identity or OpenID connect federation</a> in the <i>IAM User Guide</i>.</p> <p>When you create the IAM OIDC provider, you specify the following:</p> <ul> <li> <p>The URL of the OIDC identity provider (IdP) to trust</p> </li> <li> <p>A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider</p> </li> <li> <p>A list of tags that are attached to the specified IAM OIDC provider</p> </li> <li> <p>A list of thumbprints of one or more server certificates that the IdP uses</p> </li> <li> <p>A trusted identity propagation context provider that defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p> </li> <li> <p>The ARN of an IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you must also specify a context provider.</p> </li> </ul> <p>You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to access Amazon Web Services.</p> <note> <p>Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.</p> </note> <note> <p>The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html">CreateOpenIDConnectProvider</a> operation to highly privileged users.</p> </note> <p>To control who can configure trusted identity propagation on an OIDC provider, use the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a> condition keys in IAM policies. The <code>Request</code> keys contain the values in the request. The <code>Resource</code> keys contain the values stored on the provider.</p>
 
         Args:
             url: <p>The URL of the identity provider. The URL must begin with <code>https://</code> and should correspond to the <code>iss</code> claim in the provider's OpenID Connect ID tokens. Per the OIDC standard, path components are allowed but query parameters are not. Typically the URL consists of only a hostname, like <code>https://server.example.org</code> or <code>https://example.com</code>. The URL should not contain a port number. </p> <p>You cannot register the same provider multiple times in a single Amazon Web Services account. If you try to submit a URL that has already been used for an OpenID Connect provider in the Amazon Web Services account, you will get an error.</p>
             client_id_list: <p>Provides a list of client IDs, also known as audiences. When a mobile or web app registers with an OpenID Connect provider, they establish a value that identifies the application. This is the value that's sent as the <code>client_id</code> parameter on OAuth requests.</p> <p>You can register multiple client IDs with the same provider. For example, you might have multiple applications that use the same OIDC provider. You cannot register more than 100 client IDs with a single IAM OIDC provider.</p> <p>There is no defined format for a client ID. The <code>CreateOpenIDConnectProviderRequest</code> operation accepts client IDs up to 255 characters long.</p>
             thumbprint_list: <p>A list of server certificate thumbprints for the OpenID Connect (OIDC) identity provider's server certificates. Typically this list includes only one entry. However, IAM lets you have up to five thumbprints for an OIDC provider. This lets you maintain multiple thumbprints if the identity provider is rotating certificates.</p> <p>This parameter is optional. If it is not included, IAM will retrieve and use the top intermediate certificate authority (CA) thumbprint of the OpenID Connect identity provider server certificate.</p> <p>The server certificate thumbprint is the hex-encoded SHA-1 hash value of the X.509 certificate used by the domain where the OpenID Connect provider makes its keys available. It is always a 40-character string.</p> <p>For example, assume that the OIDC provider is <code>server.example.com</code> and the provider stores its keys at https://keys.server.example.com/openid-connect. In that case, the thumbprint string would be the hex-encoded SHA-1 hash value of the certificate used by <code>https://keys.server.example.com.</code> </p> <p>For more information about obtaining the OIDC provider thumbprint, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/identity-providers-oidc-obtain-thumbprint.html">Obtaining the thumbprint for an OpenID Connect provider</a> in the <i>IAM user Guide</i>.</p> <note> <p>If your OIDC provider's discovery endpoint and JWKS endpoint (<code>jwks_uri</code>) use different certificates or hosts, include the thumbprints for both endpoints in this list.</p> </note>
             tags: <p>A list of tags that you want to attach to the new IAM OpenID Connect (OIDC) provider. Each tag consists of a key name and an associated value. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.</p> </note>
+            context_provider: <p>The trusted identity propagation context provider configuration to associate with the OpenID Connect (OIDC) provider. The context provider defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p>
+            identity_center_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify <code>ContextProvider</code>.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>
 
         Raises:
             capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
@@ -1525,6 +1608,10 @@ class IAMClient:
             The following example defines a new OIDC provider in IAM with a client ID of my-application-id and pointing at the server with a URL of https://server.example.com.
 
             >>> client.create_open_id_connect_provider(client_id_list=['my-application-id'], thumbprint_list=['3768084dfb3d2b68b7897bf5f565da8efEXAMPLE'], url='https://server.example.com')
+            To create an OIDC provider with trusted identity propagation
+            The following example creates an OIDC provider with a context provider that uses the sub claim as the subject and maps the department claim to a trusted context key. It also associates an IAM Identity Center instance with the provider.
+
+            >>> client.create_open_id_connect_provider(client_id_list=['my-application-id'], thumbprint_list=['3768084dfb3d2b68b7897bf5f565da8efEXAMPLE'], url='https://server.example.com', context_provider={'SubjectSourceKey': 'sub', 'SubjectTypeValue': 'user', 'KeyDefinitionList': [{'SourceKey': 'department', 'TargetKey': 'department'}]}, identity_center_instance_arn='arn:aws:sso:::instance/ssoins-1234567890abcdef')
         """
 
         def _handler(
@@ -1553,6 +1640,10 @@ class IAMClient:
             input_["thumbprint_list"] = thumbprint_list
         if tags is not None:
             input_["tags"] = tags
+        if context_provider is not None:
+            input_["context_provider"] = context_provider
+        if identity_center_instance_arn is not None:
+            input_["identity_center_instance_arn"] = identity_center_instance_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1712,7 +1803,7 @@ class IAMClient:
             assume_role_policy_document: <p>The trust relationship policy document that grants an entity permission to assume the role.</p> <p>In IAM, you must provide a JSON policy that has been converted to a string. However, for CloudFormation templates formatted in YAML, you can provide the policy in JSON or YAML format. CloudFormation always converts a YAML policy to JSON format before submitting it to IAM.</p> <p>The <a href="http://wikipedia.org/wiki/regex">regex pattern</a> used to validate this parameter is a string of characters consisting of the following:</p> <ul> <li> <p>Any printable ASCII character ranging from the space character (<code>\u0020</code>) through the end of the ASCII character range</p> </li> <li> <p>The printable characters in the Basic Latin and Latin-1 Supplement character set (through <code>\u00FF</code>)</p> </li> <li> <p>The special characters tab (<code>\u0009</code>), line feed (<code>\u000A</code>), and carriage return (<code>\u000D</code>)</p> </li> </ul> <p> Upon success, the response includes the same trust policy in JSON format.</p>
             description: <p>A description of the role.</p>
             max_session_duration: <p>The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.</p> <p>Anyone who assumes the role from the CLI or API can use the <code>DurationSeconds</code> API parameter or the <code>duration-seconds</code> CLI parameter to request a longer session. The <code>MaxSessionDuration</code> setting determines the maximum duration that can be requested using the <code>DurationSeconds</code> parameter. If users don't specify a value for the <code>DurationSeconds</code> parameter, their security credentials are valid for one hour by default. This applies when you use the <code>AssumeRole*</code> API operations or the <code>assume-role*</code> CLI operations but does not apply when you use those operations to create a console URL. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html">Using IAM roles</a> in the <i>IAM User Guide</i>.</p>
-            max_signin_session_duration: <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p> <p>This setting is independent of <code>MaxSessionDuration</code>.</p>
+            max_signin_session_duration: <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p>
             permissions_boundary: <p>The ARN of the managed policy that is used to set the permissions boundary for the role.</p> <p>A permissions boundary policy defines the maximum permissions that identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html">Permissions boundaries for IAM entities</a> in the <i>IAM User Guide</i>.</p> <p>For more information about policy types, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policy-types">Policy types </a> in the <i>IAM User Guide</i>.</p>
             tags: <p>A list of tags that you want to attach to the new role. Each tag consists of a key name and an associated value. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.</p> </note>
 
@@ -1787,8 +1878,14 @@ class IAMClient:
         add_private_key: Optional[
             "capo_iam.types.private_key_type.privateKeyType"
         ] = None,
+        context_provider: Optional[
+            "capo_iam.types.context_provider.ContextProvider"
+        ] = None,
+        identity_center_instance_arn: Optional[
+            "capo_iam.types.identity_center_instance_arn_type.identityCenterInstanceArnType"
+        ] = None,
     ) -> "capo_iam.types.create_saml_provider_response.CreateSAMLProviderResponse":
-        """<p>Creates an IAM resource that describes an identity provider (IdP) that supports SAML 2.0.</p> <p>The SAML provider resource that you create with this operation can be used as a principal in an IAM role's trust policy. Such a policy can enable federated users who sign in using the SAML IdP to assume the role. You can create an IAM role that supports Web-based single sign-on (SSO) to the Amazon Web Services Management Console or one that supports API access to Amazon Web Services.</p> <p>When you create the SAML provider resource, you upload a SAML metadata document that you get from your IdP. That document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that the IdP sends. You must generate the metadata document using the identity management software that is used as your organization's IdP.</p> <note> <p> This operation requires <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4</a>.</p> </note> <p> For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html">Enabling SAML 2.0 federated users to access the Amazon Web Services Management Console</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html">About SAML 2.0-based federation</a> in the <i>IAM User Guide</i>.</p>
+        """<p>Creates an IAM resource that describes an identity provider (IdP) that supports SAML 2.0.</p> <p>The SAML provider resource that you create with this operation can be used as a principal in an IAM role's trust policy. Such a policy can enable federated users who sign in using the SAML IdP to assume the role. You can create an IAM role that supports Web-based single sign-on (SSO) to the Amazon Web Services Management Console or one that supports API access to Amazon Web Services.</p> <p>When you create the SAML provider resource, you upload a SAML metadata document that you get from your IdP. That document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that the IdP sends. You must generate the metadata document using the identity management software that is used as your organization's IdP.</p> <note> <p> This operation requires <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Signature Version 4</a>.</p> </note> <p> For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html">Enabling SAML 2.0 federated users to access the Amazon Web Services Management Console</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html">About SAML 2.0-based federation</a> in the <i>IAM User Guide</i>.</p> <p>To control who can configure trusted identity propagation on a SAML provider, use the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a> condition keys in IAM policies. The <code>Request</code> keys contain the values in the request. The <code>Resource</code> keys contain the values stored on the provider.</p>
 
         Args:
             saml_metadata_document: <p>An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your organization's IdP.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html">About SAML 2.0-based federation</a> in the <i>IAM User Guide</i> </p>
@@ -1796,6 +1893,8 @@ class IAMClient:
             tags: <p>A list of tags that you want to attach to the new IAM SAML provider. Each tag consists of a key name and an associated value. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.</p> </note>
             assertion_encryption_mode: <p>Specifies the encryption setting for the SAML provider.</p>
             add_private_key: <p>The private key generated from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.</p>
+            context_provider: <p>The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p>
+            identity_center_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify <code>ContextProvider</code>.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>
 
         Raises:
             capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
@@ -1804,6 +1903,16 @@ class IAMClient:
             capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
             capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a SAML provider
+            The following example creates a SAML provider named MyUniversity from a SAML metadata document.
+
+            >>> client.create_saml_provider(name='MyUniversity', saml_metadata_document='<?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://idp.example.com/saml"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDdzCCAl+gAwIBAgIEbySuqTANBgkqhkiG9w0BAQsFADBsMRAwDgYDVQQGEwdVbmtub3duMRAwDgYDVQQIEwdVbmtub3duMRAwDgYDVQQHEwdVbmtub3duMRAwDgYDVQQKEwdVbmtub3duMRAwDgYDVQQLEwdVbmtub3duMRAwDgYDVQQDEwdFWEFNUExFMB4XDTI2MTEwMTAwMDAwMFoXDTM2MTEwMTAwMDAwMFowbDEQMA4GA1UEBhMHVW5rbm93bjEQMA4GA1UECBMHVW5rbm93bjEQMA4GA1UEBxMHVW5rbm93bjEQMA4GA1UEChMHVW5rbm93bjEQMA4GA1UECxMHVW5rbm93bjEQMA4GA1UEAxMHRVhBTVBMRTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAEXAMPLE</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.example.com/saml/sso"/></md:IDPSSODescriptor></md:EntityDescriptor>')
+            To create a SAML provider with trusted identity propagation
+            The following example creates a SAML provider with a context provider that uses the email attribute as the subject and maps the department attribute to a trusted context key. It also associates an IAM Identity Center instance with the provider.
+
+            >>> client.create_saml_provider(name='MyUniversity', saml_metadata_document='<?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://idp.example.com/saml"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDdzCCAl+gAwIBAgIEbySuqTANBgkqhkiG9w0BAQsFADBsMRAwDgYDVQQGEwdVbmtub3duMRAwDgYDVQQIEwdVbmtub3duMRAwDgYDVQQHEwdVbmtub3duMRAwDgYDVQQKEwdVbmtub3duMRAwDgYDVQQLEwdVbmtub3duMRAwDgYDVQQDEwdFWEFNUExFMB4XDTI2MTEwMTAwMDAwMFoXDTM2MTEwMTAwMDAwMFowbDEQMA4GA1UEBhMHVW5rbm93bjEQMA4GA1UECBMHVW5rbm93bjEQMA4GA1UEBxMHVW5rbm93bjEQMA4GA1UEChMHVW5rbm93bjEQMA4GA1UECxMHVW5rbm93bjEQMA4GA1UEAxMHRVhBTVBMRTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAEXAMPLE</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.example.com/saml/sso"/></md:IDPSSODescriptor></md:EntityDescriptor>', context_provider={'SubjectSourceKey': 'email', 'SubjectTypeValue': 'user', 'KeyDefinitionList': [{'SourceKey': 'department', 'TargetKey': 'department'}]}, identity_center_instance_arn='arn:aws:sso:::instance/ssoins-1234567890abcdef')
         """
 
         def _handler(
@@ -1841,6 +1950,10 @@ class IAMClient:
             input_["assertion_encryption_mode"] = assertion_encryption_mode
         if add_private_key is not None:
             input_["add_private_key"] = add_private_key
+        if context_provider is not None:
+            input_["context_provider"] = context_provider
+        if identity_center_instance_arn is not None:
+            input_["identity_center_instance_arn"] = identity_center_instance_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2104,6 +2217,238 @@ class IAMClient:
             input_["path"] = path
         if tags is not None:
             input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_workload_identity_provider(
+        self,
+        provider_name: "capo_iam.types.workload_identity_provider_name_type.workloadIdentityProviderNameType",
+        scheme: "capo_iam.types.workload_identity_provider_scheme_type.workloadIdentityProviderSchemeType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        description: Optional[
+            "capo_iam.types.workload_identity_provider_description_type.workloadIdentityProviderDescriptionType"
+        ] = None,
+        workload_identity_domain: Optional[
+            "capo_iam.types.workload_identity_domain_type.WorkloadIdentityDomainType"
+        ] = None,
+        resource_scope: Optional[
+            "capo_iam.types.workload_identity_provider_scope_type.workloadIdentityProviderScopeType"
+        ] = None,
+        tags: Optional["capo_iam.types.tag_list_type.tagListType"] = None,
+    ) -> "capo_iam.types.create_workload_identity_provider_response.CreateWorkloadIdentityProviderResponse":
+        """<p>Creates a workload identity provider in your account or in your organization, according to <code>ResourceScope</code>. A provider is the issuer and the trust boundary for every workload identifier minted under it.</p> <p>The provider's name must be unique within the collection it is created in. A name conflict returns <code>EntityAlreadyExistsException</code>.</p> <p>IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.</p>
+
+        Args:
+            provider_name: <p>The friendly name of the provider to create. The name must be unique within the collection the provider is created in, and it becomes the resource name segment of the provider's ARN.</p>
+            description: <p>A description of the provider. If you omit it, the provider carries no description and responses omit the <code>Description</code> element.</p>
+            scheme: <p>The naming scheme of the identifiers minted under the provider.</p> <ul> <li> <p> <code>SPIFFE</code> – Renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's <code>WorkloadIdentityDomain</code>.</p> </li> <li> <p> <code>NONE</code> – Renders the path alone, with neither the <code>spiffe://</code> prefix nor the domain.</p> </li> </ul>
+            workload_identity_domain: <p>The domain that roots the identifiers minted under the provider. Use lowercase characters only.</p> <p>This parameter is required when <code>Scheme</code> is <code>SPIFFE</code>, because the domain is the naming root rendered into every identifier. Do not include it when <code>Scheme</code> is <code>NONE</code>.</p>
+            resource_scope: <p>The scope the provider is created at, which is fixed at creation. <code>ACCOUNT</code> creates the provider in your account and <code>ORGANIZATION</code> creates it in your organization. If you do not include this parameter, it defaults to <code>ACCOUNT</code>.</p>
+            tags: <p>A list of tags that you want to attach to the new provider. Each tag consists of a key name and an associated value. Both members of a tag are required. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with <code>InvalidInputException</code>. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.</p> </note>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.entity_already_exists_exception.EntityAlreadyExistsException: <p>The request was rejected because it attempted to create a resource that already exists.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.create_workload_identity_provider_request.CreateWorkloadIdentityProviderRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.create_workload_identity_provider_response.CreateWorkloadIdentityProviderResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.create_workload_identity_provider
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.create_workload_identity_provider.create_workload_identity_provider(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateWorkloadIdentityProvider")
+        )
+        input_: capo_iam.types.create_workload_identity_provider_request.CreateWorkloadIdentityProviderRequest = {
+            "provider_name": provider_name,
+            "scheme": scheme,
+        }
+        if description is not None:
+            input_["description"] = description
+        if workload_identity_domain is not None:
+            input_["workload_identity_domain"] = workload_identity_domain
+        if resource_scope is not None:
+            input_["resource_scope"] = resource_scope
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_workload_identity_provider_outbound_signer(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        outbound_signer: "capo_iam.types.workload_identity_outbound_signer_configuration.WorkloadIdentityOutboundSignerConfiguration",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        signing_delay_in_hours: Optional[
+            "capo_iam.types.workload_identity_signing_delay_in_hours_type.workloadIdentitySigningDelayInHoursType"
+        ] = None,
+    ) -> "capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse":
+        """<p>Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound signer, in a slot that is empty. An outbound signer is the signing authority a provider uses to issue credentials of one format. It belongs to its provider and has no ARN of its own. IAM groups X.509 signers into slots by key algorithm.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <p>The new signer starts in <code>IN_TRANSITION</code> and begins signing after <code>SigningDelayInHours</code>. Until then, the provider issues no X.509 credentials from it. To see the new signer and its <code>StartSigningTime</code>, call <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a> or <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html">ListWorkloadIdentityProviderOutboundSigners</a>.</p> <p>If the slot for the certificate authority's key algorithm already holds any signer, the request fails with <code>EntityAlreadyExistsException</code>. That includes a signer that is disabled, <code>VALIDATING</code> or <code>INACTIVE</code>. To replace the authority in a slot, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html">UpdateWorkloadIdentityProviderOutboundSigner</a>. To free the slot, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a>.</p> <p>The certificate authority must meet all of the following requirements, and a certificate authority that fails any of them returns <code>InvalidInputException</code>:</p> <ul> <li> <p>It is in the US East (N. Virginia) Amazon Web Services Region, <code>us-east-1</code>.</p> </li> <li> <p>Its status is <code>ACTIVE</code>.</p> </li> <li> <p>Its type is <code>ROOT</code> or <code>SUBORDINATE</code>. A subordinate certificate authority must chain up to a root certificate authority, which is the certificate IAM publishes as the trust anchor.</p> </li> <li> <p>Its key algorithm is one of <code>EC_prime256v1</code>, <code>EC_secp384r1</code>, <code>EC_secp521r1</code>, <code>RSA_2048</code>, <code>RSA_3072</code> or <code>RSA_4096</code>. ML-DSA and SM2 keys are not supported.</p> </li> <li> <p>It is a service-affiliated certificate authority created for use with IAM Workload Identity, with a <code>UsageMode</code> of <code>SERVICE_AFFILIATED</code> and a service affiliation code of <code>IAM_WORKLOAD_IDENTITY</code>.</p> </li> </ul> <p>IAM chooses the signature algorithm from the certificate authority's key algorithm rather than from the certificate authority's configured signing algorithm:</p> <ul> <li> <p> <code>EC_prime256v1</code> signs with <code>ECDSA_SHA_256</code>.</p> </li> <li> <p> <code>EC_secp384r1</code> signs with <code>ECDSA_SHA_384</code>.</p> </li> <li> <p> <code>EC_secp521r1</code> signs with <code>ECDSA_SHA_512</code>.</p> </li> <li> <p> <code>RSA_2048</code> signs with <code>RSASSA_PKCS1_V1_5_SHA_256</code>.</p> </li> <li> <p> <code>RSA_3072</code> and <code>RSA_4096</code> sign with <code>RSASSA_PKCS1_V1_5_SHA_384</code>.</p> </li> </ul> <note> <p>IAM calls Amazon Web Services Private CA with your credentials, so you need the <code>acm-pca</code> permissions on the certificate authority. If the certificate authority is in another account, that certificate authority's resource policy must grant them too.</p> </note>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider.</p>
+            outbound_signer: <p>The certificate authority to attach. Specify the <code>X509</code> member.</p>
+            signing_delay_in_hours: <p>The number of hours before the new signer starts signing. During that time IAM publishes the signer's trust material, so verifiers can obtain it before the signer starts signing.</p> <p>Default: 1.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.entity_already_exists_exception.EntityAlreadyExistsException: <p>The request was rejected because it attempted to create a resource that already exists.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.create_workload_identity_provider_outbound_signer_request.CreateWorkloadIdentityProviderOutboundSignerRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.create_workload_identity_provider_outbound_signer_response.CreateWorkloadIdentityProviderOutboundSignerResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.create_workload_identity_provider_outbound_signer
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.create_workload_identity_provider_outbound_signer.create_workload_identity_provider_outbound_signer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateWorkloadIdentityProviderOutboundSigner"),
+        )
+        input_: capo_iam.types.create_workload_identity_provider_outbound_signer_request.CreateWorkloadIdentityProviderOutboundSignerRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "outbound_signer": outbound_signer,
+        }
+        if signing_delay_in_hours is not None:
+            input_["signing_delay_in_hours"] = signing_delay_in_hours
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_workload_identity_template(
+        self,
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        name: Optional[
+            "capo_iam.types.workload_identity_template_name_type.WorkloadIdentityTemplateNameType"
+        ] = None,
+        description: Optional[
+            "capo_iam.types.workload_identity_description_type.WorkloadIdentityDescriptionType"
+        ] = None,
+        resource_scope: Optional[
+            "capo_iam.types.workload_identity_resource_scope_type.WorkloadIdentityResourceScopeType"
+        ] = None,
+        workload_identity_provider_arn: Optional[
+            "capo_iam.types.arn_type.arnType"
+        ] = None,
+        path_prefix: Optional[
+            "capo_iam.types.workload_identity_path_prefix_type.WorkloadIdentityPathPrefixType"
+        ] = None,
+        path_pattern: Optional[
+            "capo_iam.types.workload_identity_template_path_pattern_type.WorkloadIdentityTemplatePathPatternType"
+        ] = None,
+        attestation_policy: Optional[
+            "capo_iam.types.policy_document_type.policyDocumentType"
+        ] = None,
+        tags: Optional["capo_iam.types.tag_list_type.tagListType"] = None,
+        template_definition: Optional[
+            "capo_iam.types.workload_identity_template_definition_type.WorkloadIdentityTemplateDefinitionType"
+        ] = None,
+    ) -> "capo_iam.types.create_workload_identity_template_response.CreateWorkloadIdentityTemplateResponse":
+        """<p>Creates a workload identity template under a workload identity provider.</p> <p>The operation accepts two mutually exclusive modes, and the member you supply decides which one you are in. <code>TemplateDefinition</code> puts the request in template definition mode, and <code>PathPattern</code> puts it in direct authoring mode.</p> <p>Use template definition mode when a service-owned definition already covers the workload you are onboarding. IAM then renders the pattern and the attestation policy for you, so there is less to get wrong. Use direct authoring mode when no definition covers your case, or when you need a pattern or an attestation policy that the available definitions do not offer.</p> <ul> <li> <p> <b>Template definition mode</b> – You name a service-owned definition through <code>TemplateDefinition</code> and supply only the values that definition leaves open. <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html">WorkloadIdentityTemplateDefinitionType</a> carries which values a given definition leaves open and the name it gives each one. IAM renders <code>PathPattern</code> and <code>AttestationPolicy</code> from the definition, so you author neither. In this mode, <code>Tags</code> is the only other request parameter you can supply.</p> </li> <li> <p> <b>Direct authoring mode</b> – You must supply <code>Name</code>, <code>WorkloadIdentityProviderArn</code> and <code>PathPattern</code> yourself, and you can supply <code>Description</code>, <code>PathPrefix</code>, <code>AttestationPolicy</code> and <code>Tags</code>.</p> </li> </ul> <p>Because the two modes make different members mandatory, no member of this request is unconditionally required, and every parameter below therefore reads <code>Required: No</code>. The per-mode rules are what govern. <code>TemplateDefinition</code> is required in template definition mode and forbidden in direct authoring mode. <code>Name</code>, <code>WorkloadIdentityProviderArn</code> and <code>PathPattern</code> are required in direct authoring mode and forbidden in template definition mode, where IAM renders all three from the definition.</p> <p> <code>AttestationPolicy</code> is optional on this operation. A policy supplied here is equivalent to one supplied later by <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html">PutWorkloadIdentityTemplateAttestationPolicy</a>, and a template created without one admits nothing until a policy is set.</p>
+
+        Args:
+            name: <p>The name of the template. It is the leaf of the template's own resource ARN and it does not appear in any rendered identifier.</p> <p>Required in direct authoring mode, and forbidden in template definition mode.</p>
+            description: <p>A description of the template. If you omit it, the template carries no description and responses omit the <code>Description</code> element.</p> <p>Forbidden in template definition mode.</p>
+            resource_scope: <p>The scope the template is created at. An <code>ORGANIZATION</code>-scoped template belongs to your organization. If you do not include this parameter, it defaults to <code>ACCOUNT</code>.</p> <p>An <code>ORGANIZATION</code>-scoped template must reference an organization-scoped provider. An <code>ACCOUNT</code>-scoped template can reference an account-scoped provider in your account or an organization-scoped provider in your organization.</p> <p>Forbidden in template definition mode.</p>
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider to create the template under.</p> <p>Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition.</p>
+            path_prefix: <p>The namespace between the provider's naming root and the rendered pattern. Segments only, with no leading slash, no trailing slash and no empty segment.</p> <p>Forbidden in template definition mode.</p>
+            path_pattern: <p>The pattern that workload identifiers are rendered from. For the pattern grammar, and for the checks the regular expression cannot express, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplatePathPatternType.html">WorkloadIdentityTemplatePathPatternType</a>.</p> <p>Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition.</p>
+            attestation_policy: <p>The attestation policy that decides which workloads can be attested through the template. A policy supplied here is equivalent to one supplied later by <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html">PutWorkloadIdentityTemplateAttestationPolicy</a>.</p> <p>Forbidden in template definition mode, where the service renders the policy from the definition.</p>
+            tags: <p>A list of tags that you want to attach to the new template. Each tag consists of a key name and an associated value. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with <code>InvalidInputException</code>. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <p> <code>Tags</code> is accepted in both modes. A template definition never carries tags of its own.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created.</p> </note>
+            template_definition: <p>The service-owned definition to render the template from, carrying only the values that definition leaves open. For the values a definition leaves open and the name of each, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html">WorkloadIdentityTemplateDefinitionType</a>.</p> <p>Supplying this parameter selects template definition mode. It is forbidden in direct authoring mode.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.entity_already_exists_exception.EntityAlreadyExistsException: <p>The request was rejected because it attempted to create a resource that already exists.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.malformed_policy_document_exception.MalformedPolicyDocumentException: <p>The request was rejected because the policy document was malformed. The error message describes the specific error.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.create_workload_identity_template_request.CreateWorkloadIdentityTemplateRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.create_workload_identity_template_response.CreateWorkloadIdentityTemplateResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.create_workload_identity_template
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.create_workload_identity_template.create_workload_identity_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateWorkloadIdentityTemplate")
+        )
+        input_: capo_iam.types.create_workload_identity_template_request.CreateWorkloadIdentityTemplateRequest = {}
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if resource_scope is not None:
+            input_["resource_scope"] = resource_scope
+        if workload_identity_provider_arn is not None:
+            input_["workload_identity_provider_arn"] = workload_identity_provider_arn
+        if path_prefix is not None:
+            input_["path_prefix"] = path_prefix
+        if path_pattern is not None:
+            input_["path_pattern"] = path_pattern
+        if attestation_policy is not None:
+            input_["attestation_policy"] = attestation_policy
+        if tags is not None:
+            input_["tags"] = tags
+        if template_definition is not None:
+            input_["template_definition"] = template_definition
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2525,12 +2870,13 @@ class IAMClient:
         *,
         config_overrides: Optional[IAMClientConfig] = None,
     ) -> None:
-        """<p>Deletes an OpenID Connect identity provider (IdP) resource object in IAM.</p> <p>Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails.</p> <p>This operation is idempotent; it does not fail or return an error if you call the operation for a provider that does not exist.</p>
+        """<p>Deletes an OpenID Connect identity provider (IdP) resource object in IAM. Deleting the provider also deletes its trusted identity propagation context provider and removes any IAM Identity Center instance association.</p> <p>Deleting an IAM OIDC provider resource does not update any roles that reference the provider as a principal in their trust policies. Any attempt to assume a role that references a deleted provider fails.</p>
 
         Args:
             open_id_connect_provider_arn: <p>The Amazon Resource Name (ARN) of the IAM OpenID Connect provider resource object to delete. You can get a list of OpenID Connect provider resource ARNs by using the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListOpenIDConnectProviders.html">ListOpenIDConnectProviders</a> operation.</p>
 
         Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
             capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
             capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
@@ -2827,6 +3173,7 @@ class IAMClient:
             saml_provider_arn: <p>The Amazon Resource Name (ARN) of the SAML provider to delete.</p>
 
         Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
             capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
             capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
             capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
@@ -3309,6 +3656,253 @@ class IAMClient:
         response.response.close()
         return response.output
 
+    def delete_workload_identity_provider(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.delete_workload_identity_provider_response.DeleteWorkloadIdentityProviderResponse":
+        """<p>Deletes a workload identity provider.</p> <p>The provider must be empty first. A workload identity template that still references it causes <code>DeleteConflictException</code>. Delete every X.509 outbound signer on the provider before you delete the provider itself. A provider that does not exist returns <code>NoSuchEntityException</code> rather than success, so a mis-addressed ARN cannot read as a completed delete.</p> <p>The response carries a <code>DeletionTaskId</code>, a unique token that expires 24 hours after the call. Pass it to <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html">GetWorkloadIdentityProviderDeletionStatus</a> to read the status of the deletion.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the provider to delete.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.delete_conflict_exception.DeleteConflictException: <p>The request was rejected because it attempted to delete a resource that has attached subordinate entities. The error message describes these entities.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.delete_workload_identity_provider_request.DeleteWorkloadIdentityProviderRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.delete_workload_identity_provider_response.DeleteWorkloadIdentityProviderResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_provider
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_provider.delete_workload_identity_provider(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteWorkloadIdentityProvider")
+        )
+        input_: capo_iam.types.delete_workload_identity_provider_request.DeleteWorkloadIdentityProviderRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_workload_identity_provider_outbound_signer(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        outbound_signer: "capo_iam.types.workload_identity_outbound_signer_configuration.WorkloadIdentityOutboundSignerConfiguration",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.delete_workload_identity_provider_outbound_signer_response.DeleteWorkloadIdentityProviderOutboundSignerResponse":
+        """<p>Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing with that entry's certificate authority, and IAM stops publishing the entry's trust material. The certificate authority itself is not deleted.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <important> <p>Credentials issued by a deleted signer can no longer be verified. To stop signing while keeping existing credentials verifiable, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a> and wait until the signer is <code>INACTIVE</code> before you delete it.</p> </important> <p>You can delete a <code>VALIDATING</code> or an <code>INACTIVE</code> entry. IAM rejects an <code>ACTIVE</code> or an <code>IN_TRANSITION</code> entry with <code>InvalidInputException</code>, so disable the signer first.</p> <p>You identify the entry by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the slot holds others. After you delete the last entry in a slot, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a> can fill the slot again.</p> <p>IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private CA reports that the association is already gone, the deletion goes ahead. In neither case is the certificate authority or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and deleting it there is a separate action that you take yourself.</p> <p>Delete every X.509 outbound signer on a provider before you delete the provider itself.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider.</p>
+            outbound_signer: <p>The certificate authority of the signer to delete. Specify the <code>X509</code> member. <code>AccountId</code> must match the account recorded for the signer.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.delete_workload_identity_provider_outbound_signer_request.DeleteWorkloadIdentityProviderOutboundSignerRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.delete_workload_identity_provider_outbound_signer_response.DeleteWorkloadIdentityProviderOutboundSignerResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_provider_outbound_signer
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_provider_outbound_signer.delete_workload_identity_provider_outbound_signer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteWorkloadIdentityProviderOutboundSigner"),
+        )
+        input_: capo_iam.types.delete_workload_identity_provider_outbound_signer_request.DeleteWorkloadIdentityProviderOutboundSignerRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "outbound_signer": outbound_signer,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_workload_identity_provider_resource_policy(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse":
+        """<p>Removes the resource policy from a workload identity provider and leaves the provider in place.</p> <important> <p>Removing the policy while member accounts hold records bound to this provider leaves those members unable to delete their own records, because <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a> requires <code>iam:DisassociateWorkloadIdentityTemplate</code> permission on the provider.</p> </important>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the provider whose resource policy you want to remove.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.delete_workload_identity_provider_resource_policy_request.DeleteWorkloadIdentityProviderResourcePolicyRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.delete_workload_identity_provider_resource_policy_response.DeleteWorkloadIdentityProviderResourcePolicyResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_provider_resource_policy
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_provider_resource_policy.delete_workload_identity_provider_resource_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteWorkloadIdentityProviderResourcePolicy"),
+        )
+        input_: capo_iam.types.delete_workload_identity_provider_resource_policy_request.DeleteWorkloadIdentityProviderResourcePolicyRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_workload_identity_template(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.delete_workload_identity_template_response.DeleteWorkloadIdentityTemplateResponse":
+        """<p>Deletes a workload identity template, addressed by its own ARN. A template that does not exist returns <code>NoSuchEntityException</code> rather than success, so a mis-addressed ARN cannot read as a completed delete.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the template to delete.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.delete_workload_identity_template_request.DeleteWorkloadIdentityTemplateRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.delete_workload_identity_template_response.DeleteWorkloadIdentityTemplateResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_template
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_template.delete_workload_identity_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteWorkloadIdentityTemplate")
+        )
+        input_: capo_iam.types.delete_workload_identity_template_request.DeleteWorkloadIdentityTemplateRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_workload_identity_template_attestation_policy(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse":
+        """<p>Removes a workload identity template's attestation policy and leaves the template itself in place. The template admits nothing until a policy is set again.</p> <p>A template that holds no policy returns <code>NoSuchEntityException</code> rather than success.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the template whose policy is removed.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.delete_workload_identity_template_attestation_policy_request.DeleteWorkloadIdentityTemplateAttestationPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.delete_workload_identity_template_attestation_policy_response.DeleteWorkloadIdentityTemplateAttestationPolicyResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_template_attestation_policy
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.delete_workload_identity_template_attestation_policy.delete_workload_identity_template_attestation_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteWorkloadIdentityTemplateAttestationPolicy"),
+        )
+        input_: capo_iam.types.delete_workload_identity_template_attestation_policy_request.DeleteWorkloadIdentityTemplateAttestationPolicyRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def detach_group_policy(
         self,
         group_name: "capo_iam.types.group_name_type.groupNameType",
@@ -3457,6 +4051,48 @@ class IAMClient:
         response.response.close()
         return response.output
 
+    def disable_organization_level_resources(
+        self, *, config_overrides: Optional[IAMClientConfig] = None
+    ) -> "capo_iam.types.disable_organization_level_resources_response.DisableOrganizationLevelResourcesResponse":
+        """<p>Disables your organization's ability to create organization-level resources. An organization-level resource is an IAM resource that your organization owns instead of an individual Amazon Web Services account owning it. After you disable this capability, your organization returns to its default state and cannot create organization-level resources until the management account enables the capability again.</p> <p>The organization-level resources that this capability governs include workload identity providers and workload identity templates that you create with a <code>ResourceScope</code> of <code>ORGANIZATION</code>.</p> <p>Delete your organization's organization-level resources before you call this operation. If any organization-level resource still exists, IAM rejects the request with <code>OrganizationLevelResourcesExistException</code>. To delete an organization-scoped workload identity provider or workload identity template, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a> and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>.</p> <p>This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call this operation. A delegated administrator for IAM cannot call it.</p>
+
+        Raises:
+            capo_iam.errors.caller_is_not_management_account_exception.CallerIsNotManagementAccountException: <p>The request was rejected because the account making the request is not the management account for the organization.</p>
+            capo_iam.errors.organization_level_resources_exist_exception.OrganizationLevelResourcesExistException: <p>The request was rejected because your organization still has organization-level resources. Delete them before you disable organization-level resources for your organization.</p>
+            capo_iam.errors.organization_not_found_exception.OrganizationNotFoundException: <p>The request was rejected because no organization is associated with your account.</p>
+            capo_iam.errors.organization_not_in_all_features_mode_exception.OrganizationNotInAllFeaturesModeException: <p>The request was rejected because your organization does not have All features enabled. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available feature sets</a> in the <i>Organizations User Guide</i>.</p>
+            capo_iam.errors.service_access_not_enabled_exception.ServiceAccessNotEnabledException: <p>The request was rejected because trusted access is not enabled for IAM in Organizations. For details, see IAM and Organizations in the <i>Organizations User Guide</i>.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.disable_organization_level_resources_request.DisableOrganizationLevelResourcesRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.disable_organization_level_resources_response.DisableOrganizationLevelResourcesResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.disable_organization_level_resources
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.disable_organization_level_resources.disable_organization_level_resources(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisableOrganizationLevelResources")
+        )
+        input_: capo_iam.types.disable_organization_level_resources_request.DisableOrganizationLevelResourcesRequest = {}
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def disable_organizations_root_credentials_management(
         self, *, config_overrides: Optional[IAMClientConfig] = None
     ) -> "capo_iam.types.disable_organizations_root_credentials_management_response.DisableOrganizationsRootCredentialsManagementResponse":
@@ -3582,6 +4218,58 @@ class IAMClient:
         response.response.close()
         return response.output
 
+    def disable_workload_identity_provider_outbound_signer(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        signer_type: "capo_iam.types.workload_identity_outbound_signer_type_type.workloadIdentityOutboundSignerTypeType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.disable_workload_identity_provider_outbound_signer_response.DisableWorkloadIdentityProviderOutboundSignerResponse":
+        """<p>Immediately stops a workload identity provider from issuing X.509 credentials.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <ul> <li> <p> <b>It stops every X.509 signer that is signing or waiting to sign</b> – That includes both halves of a rotation in progress, across all slots. A signing entry gets an <code>EndSigningTime</code> of now, and an entry still in <code>IN_TRANSITION</code> stops before it ever signs.</p> </li> <li> <p> <b>It keeps trust material published for 12 hours</b> – Every stopped entry gets a <code>DiscoveryExpirationTime</code> of now plus 12 hours, so credentials it already issued keep verifying. Stopped entries become <code>VALIDATING</code>, then <code>INACTIVE</code> after 12 hours.</p> </li> <li> <p> <b>It removes nothing</b> – IAM keeps the certificate authority associations and the signer configuration, so <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html">EnableWorkloadIdentityProviderOutboundSigner</a> can resume signing.</p> </li> <li> <p> <b>It is idempotent</b> – Calling it again while a signer is still <code>VALIDATING</code> succeeds and changes nothing.</p> </li> </ul>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider.</p>
+            signer_type: <p>The credential format to disable. The value must be <code>X509</code>. IAM rejects <code>JWT</code>, because IAM manages the outbound signers for JWT credentials, and you cannot disable, enable or delete them.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.disable_workload_identity_provider_outbound_signer_request.DisableWorkloadIdentityProviderOutboundSignerRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.disable_workload_identity_provider_outbound_signer_response.DisableWorkloadIdentityProviderOutboundSignerResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.disable_workload_identity_provider_outbound_signer
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.disable_workload_identity_provider_outbound_signer.disable_workload_identity_provider_outbound_signer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DisableWorkloadIdentityProviderOutboundSigner"),
+        )
+        input_: capo_iam.types.disable_workload_identity_provider_outbound_signer_request.DisableWorkloadIdentityProviderOutboundSignerRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "signer_type": signer_type,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def enable_mfa_device(
         self,
         user_name: "capo_iam.types.existing_user_name_type.existingUserNameType",
@@ -3631,6 +4319,47 @@ class IAMClient:
             "authentication_code1": authentication_code1,
             "authentication_code2": authentication_code2,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def enable_organization_level_resources(
+        self, *, config_overrides: Optional[IAMClientConfig] = None
+    ) -> "capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse":
+        """<p>Enables your organization to create organization-level resources. An organization-level resource is an IAM resource that your organization owns instead of an individual Amazon Web Services account owning it.</p> <p>Creating organization-level resources is an opt-in capability. Your organization cannot create organization-level resources until the management account enables the capability by calling this operation.</p> <p>The organization-level resources that this capability governs include workload identity providers and workload identity templates that you create with a <code>ResourceScope</code> of <code>ORGANIZATION</code>. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html">CreateWorkloadIdentityProvider</a> and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html">CreateWorkloadIdentityTemplate</a>.</p> <p>This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call this operation. A delegated administrator for IAM cannot call it.</p> <p>Before you call this operation, your organization must be configured with the following settings:</p> <ul> <li> <p>You must manage your Amazon Web Services accounts in <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html">Organizations</a>.</p> </li> <li> <p>Your organization must have All features enabled. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available feature sets</a> in the <i>Organizations User Guide</i>.</p> </li> <li> <p>Enable trusted access for Identity and Access Management in Organizations. For details, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-iam.html">IAM and Organizations</a> in the <i>Organizations User Guide</i>.</p> </li> </ul>
+
+        Raises:
+            capo_iam.errors.caller_is_not_management_account_exception.CallerIsNotManagementAccountException: <p>The request was rejected because the account making the request is not the management account for the organization.</p>
+            capo_iam.errors.organization_not_found_exception.OrganizationNotFoundException: <p>The request was rejected because no organization is associated with your account.</p>
+            capo_iam.errors.organization_not_in_all_features_mode_exception.OrganizationNotInAllFeaturesModeException: <p>The request was rejected because your organization does not have All features enabled. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available feature sets</a> in the <i>Organizations User Guide</i>.</p>
+            capo_iam.errors.service_access_not_enabled_exception.ServiceAccessNotEnabledException: <p>The request was rejected because trusted access is not enabled for IAM in Organizations. For details, see IAM and Organizations in the <i>Organizations User Guide</i>.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.enable_organization_level_resources_request.EnableOrganizationLevelResourcesRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.enable_organization_level_resources_response.EnableOrganizationLevelResourcesResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.enable_organization_level_resources
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.enable_organization_level_resources.enable_organization_level_resources(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("EnableOrganizationLevelResources")
+        )
+        input_: capo_iam.types.enable_organization_level_resources_request.EnableOrganizationLevelResourcesRequest = {}
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3765,6 +4494,64 @@ class IAMClient:
 
         response = execute_pipeline(
             OperationRequest(input=None, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def enable_workload_identity_provider_outbound_signer(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        signer_type: "capo_iam.types.workload_identity_outbound_signer_type_type.workloadIdentityOutboundSignerTypeType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        signing_delay_in_hours: Optional[
+            "capo_iam.types.workload_identity_signing_delay_in_hours_type.workloadIdentitySigningDelayInHoursType"
+        ] = None,
+    ) -> "capo_iam.types.enable_workload_identity_provider_outbound_signer_response.EnableWorkloadIdentityProviderOutboundSignerResponse":
+        """<p>Resumes X.509 signing that was stopped with <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <p>In each slot, IAM resumes the entry that stopped signing most recently, even if that entry has already become <code>INACTIVE</code>. Each resumed entry returns to <code>IN_TRANSITION</code> and IAM clears its end and expiration times. The entry starts signing after <code>SigningDelayInHours</code>, so its trust material reaches verifiers again first. Other entries keep retiring on their own schedule.</p> <p>Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled rotation stopped before it ever signed, and it does resume an entry that you disabled during its <code>IN_TRANSITION</code> period.</p> <important> <p>IAM does not recheck the certificate authority when it resumes a signer. Confirm that the certificate authority is still active in Amazon Web Services Private CA before you enable the signer. Otherwise, credentials issued after signing resumes fail.</p> </important>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider.</p>
+            signer_type: <p>The credential format to resume. The value must be <code>X509</code>. IAM rejects <code>JWT</code>, because IAM manages the outbound signers for JWT credentials, and you cannot disable, enable or delete them.</p>
+            signing_delay_in_hours: <p>The number of hours before each resumed signer starts signing.</p> <p>Default: 1.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.enable_workload_identity_provider_outbound_signer_request.EnableWorkloadIdentityProviderOutboundSignerRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.enable_workload_identity_provider_outbound_signer_response.EnableWorkloadIdentityProviderOutboundSignerResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.enable_workload_identity_provider_outbound_signer
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.enable_workload_identity_provider_outbound_signer.enable_workload_identity_provider_outbound_signer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("EnableWorkloadIdentityProviderOutboundSigner"),
+        )
+        input_: capo_iam.types.enable_workload_identity_provider_outbound_signer_request.EnableWorkloadIdentityProviderOutboundSignerRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "signer_type": signer_type,
+        }
+        if signing_delay_in_hours is not None:
+            input_["signing_delay_in_hours"] = signing_delay_in_hours
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
             handler=_handler,
             interceptors=list(interceptors_),
         )
@@ -4744,6 +5531,12 @@ class IAMClient:
             capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
             capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get information about an OIDC provider
+            The following example returns the configuration of an OIDC provider, including its trusted identity propagation context provider and the associated IAM Identity Center instance.
+
+            >>> client.get_open_id_connect_provider(open_id_connect_provider_arn='arn:aws:iam::123456789012:oidc-provider/server.example.com')
         """
 
         def _handler(
@@ -5229,6 +6022,12 @@ class IAMClient:
             capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
             capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To get information about a SAML provider
+            The following example returns the configuration of a SAML provider, including its trusted identity propagation context provider, the issuer key hashes, and the associated IAM Identity Center instance.
+
+            >>> client.get_saml_provider(saml_provider_arn='arn:aws:iam::123456789012:saml-provider/MyUniversity')
         """
 
         def _handler(
@@ -5667,6 +6466,244 @@ class IAMClient:
         input_: capo_iam.types.get_user_policy_request.GetUserPolicyRequest = {
             "user_name": user_name,
             "policy_name": policy_name,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_workload_identity_provider(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.get_workload_identity_provider_response.GetWorkloadIdentityProviderResponse":
+        """<p>Retrieves a workload identity provider by ARN, including its tags and its outbound signers.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the provider to read.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.get_workload_identity_provider_request.GetWorkloadIdentityProviderRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.get_workload_identity_provider_response.GetWorkloadIdentityProviderResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_provider
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_provider.get_workload_identity_provider(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetWorkloadIdentityProvider")
+        )
+        input_: capo_iam.types.get_workload_identity_provider_request.GetWorkloadIdentityProviderRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_workload_identity_provider_deletion_status(
+        self,
+        deletion_task_id: "capo_iam.types.deletion_task_id_type.DeletionTaskIdType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.get_workload_identity_provider_deletion_status_response.GetWorkloadIdentityProviderDeletionStatusResponse":
+        """<p>Reads the status of the deletion whose identifier <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a> returned. Only the account that sent the delete can read it, and only until the identifier expires.</p>
+
+        Args:
+            deletion_task_id: <p>The identifier of the deletion to read, which is the value returned by <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a>.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.get_workload_identity_provider_deletion_status_request.GetWorkloadIdentityProviderDeletionStatusRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.get_workload_identity_provider_deletion_status_response.GetWorkloadIdentityProviderDeletionStatusResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_provider_deletion_status
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_provider_deletion_status.get_workload_identity_provider_deletion_status(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetWorkloadIdentityProviderDeletionStatus"),
+        )
+        input_: capo_iam.types.get_workload_identity_provider_deletion_status_request.GetWorkloadIdentityProviderDeletionStatusRequest = {
+            "deletion_task_id": deletion_task_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_workload_identity_provider_resource_policy(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.get_workload_identity_provider_resource_policy_response.GetWorkloadIdentityProviderResourcePolicyResponse":
+        """<p>Reads the resource policy on a workload identity provider.</p> <p> <code>NoSuchEntityException</code> covers both a provider that does not exist and a provider that has no resource policy.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the provider whose resource policy you want to read.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.get_workload_identity_provider_resource_policy_request.GetWorkloadIdentityProviderResourcePolicyRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.get_workload_identity_provider_resource_policy_response.GetWorkloadIdentityProviderResourcePolicyResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_provider_resource_policy
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_provider_resource_policy.get_workload_identity_provider_resource_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetWorkloadIdentityProviderResourcePolicy"),
+        )
+        input_: capo_iam.types.get_workload_identity_provider_resource_policy_request.GetWorkloadIdentityProviderResourcePolicyRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_workload_identity_template(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.get_workload_identity_template_response.GetWorkloadIdentityTemplateResponse":
+        """<p>Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name.</p> <p>The attestation policy is deliberately not returned here. It is read through <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html">GetWorkloadIdentityTemplateAttestationPolicy</a>, so a principal that is granted the template read does not thereby learn what the template will attest.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the template to retrieve.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.get_workload_identity_template_request.GetWorkloadIdentityTemplateRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.get_workload_identity_template_response.GetWorkloadIdentityTemplateResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_template
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_template.get_workload_identity_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetWorkloadIdentityTemplate")
+        )
+        input_: capo_iam.types.get_workload_identity_template_request.GetWorkloadIdentityTemplateRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_workload_identity_template_attestation_policy(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.get_workload_identity_template_attestation_policy_response.GetWorkloadIdentityTemplateAttestationPolicyResponse":
+        """<p>Retrieves a workload identity template's attestation policy.</p> <p> <code>NoSuchEntityException</code> covers both a template that does not exist and a template that holds no policy.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the template whose policy is retrieved.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.get_workload_identity_template_attestation_policy_request.GetWorkloadIdentityTemplateAttestationPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.get_workload_identity_template_attestation_policy_response.GetWorkloadIdentityTemplateAttestationPolicyResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_template_attestation_policy
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.get_workload_identity_template_attestation_policy.get_workload_identity_template_attestation_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetWorkloadIdentityTemplateAttestationPolicy"),
+        )
+        input_: capo_iam.types.get_workload_identity_template_attestation_policy_request.GetWorkloadIdentityTemplateAttestationPolicyRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn
         }
 
         response = execute_pipeline(
@@ -6892,6 +7929,12 @@ class IAMClient:
         Raises:
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
             capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the OIDC providers in an account
+            The following example lists the OIDC providers in the current account and shows whether trusted identity propagation is enabled for each provider.
+
+            >>> client.list_open_id_connect_providers()
         """
 
         def _handler(
@@ -7600,6 +8643,12 @@ class IAMClient:
         Raises:
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
             capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the SAML providers in an account
+            The following example lists the SAML providers in the current account and shows whether trusted identity propagation is enabled for each provider.
+
+            >>> client.list_saml_providers()
         """
 
         def _handler(
@@ -8424,6 +9473,420 @@ class IAMClient:
             if not _token or not _resolve_path(_response, ("is_truncated",)):
                 break
 
+    def list_workload_identity_provider_outbound_signers(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "capo_iam.types.list_workload_identity_provider_outbound_signers_response.ListWorkloadIdentityProviderOutboundSignersResponse":
+        """<p>Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired (<code>INACTIVE</code>) entries.</p> <p>For an organization-scoped provider, any account in the organization can call this operation.</p> <p> <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a> also returns the provider's signers, but at most ten per credential format and without retired entries. Use this operation to see every entry, for example to find retired entries to delete.</p> <ul> <li> <p> <b>One flat list</b> – <code>SignerType</code> on each entry tells you its format and which member of <code>Configuration</code> is set.</p> </li> <li> <p> <b>Consistent order, not chronological</b> – Signers are returned in the same order on every call, but that order is not by signing time, so a signer recorded later can appear before one recorded earlier. Sort on <code>StartSigningTime</code> if you need time order.</p> </li> <li> <p> <b>Consistent paging</b> – Signers created or deleted between calls do not shift the page boundary, so each entry appears at most once.</p> </li> <li> <p> <b>Markers are tied to the request</b> – A marker only works with the same provider ARN, spelled exactly as in the request that returned it.</p> </li> </ul> <p>A provider with no signers returns an empty list with <code>IsTruncated</code> set to <code>false</code>. You can paginate the results using the <code>MaxItems</code> and <code>Marker</code> parameters. If <code>IsTruncated</code> is <code>true</code>, pass the returned <code>Marker</code> in the next request to retrieve the next page, and repeat until <code>IsTruncated</code> is <code>false</code>.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider.</p>
+            marker: <p>Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the <code>Marker</code> element in the response that you received to indicate where the next call should start.</p> <p>Pass the value unmodified. A marker only works with the same provider ARN, spelled exactly as in the request that returned it.</p>
+            max_items: <p>Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the <code>IsTruncated</code> response element is <code>true</code>.</p> <p>If you do not include this parameter, the number of items defaults to 100. Note that IAM might return fewer results, even when there are more results available. In that case, the <code>IsTruncated</code> response element returns <code>true</code>, and <code>Marker</code> contains a value to include in the subsequent call that tells the service where to continue from.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.list_workload_identity_provider_outbound_signers_request.ListWorkloadIdentityProviderOutboundSignersRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.list_workload_identity_provider_outbound_signers_response.ListWorkloadIdentityProviderOutboundSignersResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_provider_outbound_signers
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_provider_outbound_signers.list_workload_identity_provider_outbound_signers(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListWorkloadIdentityProviderOutboundSigners"),
+        )
+        input_: capo_iam.types.list_workload_identity_provider_outbound_signers_request.ListWorkloadIdentityProviderOutboundSignersRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_workload_identity_provider_outbound_signers(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "Iterator[capo_iam.types.workload_identity_outbound_signer_summary.WorkloadIdentityOutboundSignerSummary]":
+        _token = marker
+        while True:
+            _response = self.list_workload_identity_provider_outbound_signers(
+                workload_identity_provider_arn,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("outbound_signers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token or not _resolve_path(_response, ("is_truncated",)):
+                break
+
+    def list_workload_identity_providers(
+        self,
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        resource_scope: Optional[
+            "capo_iam.types.workload_identity_provider_scope_type.workloadIdentityProviderScopeType"
+        ] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "capo_iam.types.list_workload_identity_providers_response.ListWorkloadIdentityProvidersResponse":
+        """<p>Lists the workload identity providers in one collection. If there are none, the operation returns an empty list.</p> <p> <code>ResourceScope</code> selects the collection and defaults to <code>ACCOUNT</code>, matching the create default, so you list an organization's providers by passing <code>ORGANIZATION</code>.</p> <p>You can paginate the results using the <code>MaxItems</code> and <code>Marker</code> parameters.</p>
+
+        Args:
+            resource_scope: <p>The collection to list. <code>ACCOUNT</code> lists the providers in your account and <code>ORGANIZATION</code> lists the providers in your organization. If you do not include this parameter, it defaults to <code>ACCOUNT</code>.</p>
+            marker: <p>Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the <code>Marker</code> element in the response that you received to indicate where the next call should start.</p>
+            max_items: <p>Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the <code>IsTruncated</code> response element is <code>true</code>. Note that IAM might return fewer results, even when there are more results available. In that case, the <code>IsTruncated</code> response element returns <code>true</code>, and <code>Marker</code> contains a value to include in the subsequent call that tells the service where to continue from.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.list_workload_identity_providers_request.ListWorkloadIdentityProvidersRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.list_workload_identity_providers_response.ListWorkloadIdentityProvidersResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_providers
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_providers.list_workload_identity_providers(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListWorkloadIdentityProviders")
+        )
+        input_: capo_iam.types.list_workload_identity_providers_request.ListWorkloadIdentityProvidersRequest = {}
+        if resource_scope is not None:
+            input_["resource_scope"] = resource_scope
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_workload_identity_providers(
+        self,
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        resource_scope: Optional[
+            "capo_iam.types.workload_identity_provider_scope_type.workloadIdentityProviderScopeType"
+        ] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "Iterator[capo_iam.types.workload_identity_provider_list_entry.WorkloadIdentityProviderListEntry]":
+        _token = marker
+        while True:
+            _response = self.list_workload_identity_providers(
+                config_overrides=config_overrides,
+                resource_scope=resource_scope,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("workload_identity_providers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token or not _resolve_path(_response, ("is_truncated",)):
+                break
+
+    def list_workload_identity_provider_tags(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "capo_iam.types.list_workload_identity_provider_tags_response.ListWorkloadIdentityProviderTagsResponse":
+        """<p>Lists the tags that are attached to the specified workload identity provider. If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <p>You can paginate the results using the <code>MaxItems</code> and <code>Marker</code> parameters. If <code>IsTruncated</code> is <code>true</code>, pass the returned <code>Marker</code> in the next request to retrieve the next page.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider for which you want to see the list of tags.</p>
+            marker: <p>Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the <code>Marker</code> element in the response that you received to indicate where the next call should start.</p> <p>Omit it on the first call.</p>
+            max_items: <p>Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the <code>IsTruncated</code> response element is <code>true</code>.</p> <p>There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the <code>IsTruncated</code> response element returns <code>true</code>, and <code>Marker</code> contains a value to include in the subsequent call that tells the service where to continue from.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.list_workload_identity_provider_tags_request.ListWorkloadIdentityProviderTagsRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.list_workload_identity_provider_tags_response.ListWorkloadIdentityProviderTagsResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_provider_tags
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_provider_tags.list_workload_identity_provider_tags(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListWorkloadIdentityProviderTags")
+        )
+        input_: capo_iam.types.list_workload_identity_provider_tags_request.ListWorkloadIdentityProviderTagsRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_workload_identity_provider_tags(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "Iterator[capo_iam.types.tag.Tag]":
+        _token = marker
+        while True:
+            _response = self.list_workload_identity_provider_tags(
+                workload_identity_provider_arn,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("tags",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token or not _resolve_path(_response, ("is_truncated",)):
+                break
+
+    def list_workload_identity_templates(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        resource_scope: Optional[
+            "capo_iam.types.workload_identity_resource_scope_type.WorkloadIdentityResourceScopeType"
+        ] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+        filter: Optional[
+            "capo_iam.types.workload_identity_template_filter_type.workloadIdentityTemplateFilterType"
+        ] = None,
+    ) -> "capo_iam.types.list_workload_identity_templates_response.ListWorkloadIdentityTemplatesResponse":
+        """<p>Lists the workload identity templates under a workload identity provider. If there are none, the operation returns an empty list.</p> <p>You can paginate the results using the <code>MaxItems</code> and <code>Marker</code> parameters.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider whose templates are listed.</p>
+            resource_scope: <p>The scope to list templates at.</p>
+            marker: <p>Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the <code>Marker</code> element in the response that you received to indicate where the next call should start.</p>
+            max_items: <p>Use this only when paginating results to indicate the maximum number of items you want in the response. If additional items exist beyond the maximum you specify, the <code>IsTruncated</code> response element is <code>true</code>. Note that IAM might return fewer results, even when there are more results available. In that case, the <code>IsTruncated</code> response element returns <code>true</code>, and <code>Marker</code> contains a value to include in the subsequent call that tells the service where to continue from.</p>
+            filter: <p>A filter expression that narrows the page to templates whose attestation policy admits a given service principal.</p> <p>The only supported attribute is <code>service_principal</code> and the only supported filter type is <code>=</code>, so an expression reads <code>service_principal = "eks.amazonaws.com"</code>. The value is the service principal as it is written in a policy, for example <code>eks.amazonaws.com</code>. Whitespace around <code>=</code> is optional. If you omit the filter, the list is not filtered. A filter that is present but blank is rejected. A value that IAM does not recognize as a service principal returns <code>InvalidInputException</code> rather than an empty page.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.list_workload_identity_templates_request.ListWorkloadIdentityTemplatesRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.list_workload_identity_templates_response.ListWorkloadIdentityTemplatesResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_templates
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_templates.list_workload_identity_templates(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListWorkloadIdentityTemplates")
+        )
+        input_: capo_iam.types.list_workload_identity_templates_request.ListWorkloadIdentityTemplatesRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn
+        }
+        if resource_scope is not None:
+            input_["resource_scope"] = resource_scope
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+        if filter is not None:
+            input_["filter"] = filter
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_workload_identity_templates(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        resource_scope: Optional[
+            "capo_iam.types.workload_identity_resource_scope_type.WorkloadIdentityResourceScopeType"
+        ] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+        filter: Optional[
+            "capo_iam.types.workload_identity_template_filter_type.workloadIdentityTemplateFilterType"
+        ] = None,
+    ) -> "Iterator[capo_iam.types.workload_identity_template_summary.WorkloadIdentityTemplateSummary]":
+        _token = marker
+        while True:
+            _response = self.list_workload_identity_templates(
+                workload_identity_provider_arn,
+                config_overrides=config_overrides,
+                resource_scope=resource_scope,
+                marker=_token,
+                max_items=max_items,
+                filter=filter,
+            )
+            _page = _resolve_path(_response, ("workload_identity_templates",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token or not _resolve_path(_response, ("is_truncated",)):
+                break
+
+    def list_workload_identity_template_tags(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "capo_iam.types.list_workload_identity_template_tags_response.ListWorkloadIdentityTemplateTagsResponse":
+        """<p>Lists the tags that are attached to the specified workload identity template. If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p> <p>You can paginate the results using the <code>MaxItems</code> and <code>Marker</code> parameters. If <code>IsTruncated</code> is <code>true</code>, pass the returned <code>Marker</code> in the next request to retrieve the next page.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the workload identity template for which you want to see the list of tags.</p>
+            marker: <p>Use this parameter only when paginating results and only after you receive a response indicating that the results are truncated. Set it to the value of the <code>Marker</code> element in the response that you received to indicate where the next call should start.</p> <p>Omit it on the first call.</p>
+            max_items: <p>Use this only when paginating results to indicate the maximum number of tags you want in the response. If additional tags exist beyond the maximum you specify, the <code>IsTruncated</code> response element is <code>true</code>.</p> <p>There is no default value, so a request that omits this parameter leaves the page size to the service. IAM might return fewer results even when there are more results available. In that case, the <code>IsTruncated</code> response element returns <code>true</code>, and <code>Marker</code> contains a value to include in the subsequent call that tells the service where to continue from.</p>
+
+        Raises:
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.list_workload_identity_template_tags_request.ListWorkloadIdentityTemplateTagsRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.list_workload_identity_template_tags_response.ListWorkloadIdentityTemplateTagsResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_template_tags
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.list_workload_identity_template_tags.list_workload_identity_template_tags(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListWorkloadIdentityTemplateTags")
+        )
+        input_: capo_iam.types.list_workload_identity_template_tags_request.ListWorkloadIdentityTemplateTagsRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn
+        }
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_workload_identity_template_tags(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        marker: Optional["capo_iam.types.marker_type.markerType"] = None,
+        max_items: Optional["capo_iam.types.max_items_type.maxItemsType"] = None,
+    ) -> "Iterator[capo_iam.types.tag.Tag]":
+        _token = marker
+        while True:
+            _response = self.list_workload_identity_template_tags(
+                workload_identity_template_arn,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("tags",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token or not _resolve_path(_response, ("is_truncated",)):
+                break
+
     def put_account_properties(
         self,
         properties: "capo_iam.types.account_properties_map_type.accountPropertiesMapType",
@@ -8735,6 +10198,114 @@ class IAMClient:
             "user_name": user_name,
             "policy_name": policy_name,
             "policy_document": policy_document,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def put_workload_identity_provider_resource_policy(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        policy_document: "capo_iam.types.policy_document_type.policyDocumentType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.put_workload_identity_provider_resource_policy_response.PutWorkloadIdentityProviderResourcePolicyResponse":
+        """<p>Attaches a resource policy to a workload identity provider, or replaces the one attached. A provider carries at most one resource policy, and the policy is a property of the provider rather than a resource of its own.</p> <p>A member account binding to an organization-scoped provider needs a matching <code>Allow</code> here for <code>iam:AssociateWorkloadIdentityTemplate</code> or <code>iam:DisassociateWorkloadIdentityTemplate</code>, in addition to its own identity policy.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the provider to attach the policy to.</p>
+            policy_document: <p>The resource policy to attach, written whole.</p> <p>Application-level quotas can bind sooner than the length constraint shown here, in which case the request returns <code>LimitExceededException</code>.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.malformed_policy_document_exception.MalformedPolicyDocumentException: <p>The request was rejected because the policy document was malformed. The error message describes the specific error.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.put_workload_identity_provider_resource_policy_request.PutWorkloadIdentityProviderResourcePolicyRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.put_workload_identity_provider_resource_policy_response.PutWorkloadIdentityProviderResourcePolicyResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.put_workload_identity_provider_resource_policy
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.put_workload_identity_provider_resource_policy.put_workload_identity_provider_resource_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutWorkloadIdentityProviderResourcePolicy"),
+        )
+        input_: capo_iam.types.put_workload_identity_provider_resource_policy_request.PutWorkloadIdentityProviderResourcePolicyRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "policy_document": policy_document,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def put_workload_identity_template_attestation_policy(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        attestation_policy: "capo_iam.types.policy_document_type.policyDocumentType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> "capo_iam.types.put_workload_identity_template_attestation_policy_response.PutWorkloadIdentityTemplateAttestationPolicyResponse":
+        """<p>Sets a workload identity template's attestation policy. The operation is an upsert, so any previous policy is superseded.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the template whose policy is set.</p>
+            attestation_policy: <p>The attestation policy to set on the template.</p> <p>The policy's conditions must fit the template's stored <code>PathPattern</code>. A policy that does not returns <code>InvalidInputException</code>.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.malformed_policy_document_exception.MalformedPolicyDocumentException: <p>The request was rejected because the policy document was malformed. The error message describes the specific error.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.put_workload_identity_template_attestation_policy_request.PutWorkloadIdentityTemplateAttestationPolicyRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.put_workload_identity_template_attestation_policy_response.PutWorkloadIdentityTemplateAttestationPolicyResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.put_workload_identity_template_attestation_policy
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.put_workload_identity_template_attestation_policy.put_workload_identity_template_attestation_policy(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("PutWorkloadIdentityTemplateAttestationPolicy"),
+        )
+        input_: capo_iam.types.put_workload_identity_template_attestation_policy_request.PutWorkloadIdentityTemplateAttestationPolicyRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn,
+            "attestation_policy": attestation_policy,
         }
 
         response = execute_pipeline(
@@ -9968,6 +11539,106 @@ class IAMClient:
         response.response.close()
         return response.output
 
+    def tag_workload_identity_provider(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        tags: "capo_iam.types.tag_list_type.tagListType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> None:
+        """<p>Adds tags to the specified workload identity provider. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the provider with two tag keys that differ only in case is rejected with <code>InvalidInputException</code>, whether both keys are in the request or one is already attached. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider to which you want to add tags.</p>
+            tags: <p>The tags to add to the workload identity provider. Each tag consists of a key name and an associated value. No member can be null, and IAM rejects a tag key in the reserved <code>aws:</code> namespace.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the provider's tags are not changed.</p> </note>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.tag_workload_identity_provider_request.TagWorkloadIdentityProviderRequest]",
+        ) -> OperationResponse[None]:
+            import capo_iam._operations.aws_identity_management_v20100508.tag_workload_identity_provider
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.tag_workload_identity_provider.tag_workload_identity_provider(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("TagWorkloadIdentityProvider")
+        )
+        input_: capo_iam.types.tag_workload_identity_provider_request.TagWorkloadIdentityProviderRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "tags": tags,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def tag_workload_identity_template(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        tags: "capo_iam.types.tag_list_type.tagListType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> None:
+        """<p>Adds tags to the specified workload identity template. A supplied key replaces the value of an existing tag with that key, and tags with other keys are unchanged. Tag keys are case sensitive. A request that would leave the template with two tag keys that differ only in case is rejected with <code>InvalidInputException</code>, whether both keys are in the request or one is already attached. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the workload identity template to which you want to add tags.</p>
+            tags: <p>The tags to add to the workload identity template. Each tag consists of a key name and an associated value. No member can be null, and IAM rejects a tag key in the reserved <code>aws:</code> namespace.</p> <note> <p>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the template's tags are not changed.</p> </note>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.tag_workload_identity_template_request.TagWorkloadIdentityTemplateRequest]",
+        ) -> OperationResponse[None]:
+            import capo_iam._operations.aws_identity_management_v20100508.tag_workload_identity_template
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.tag_workload_identity_template.tag_workload_identity_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("TagWorkloadIdentityTemplate")
+        )
+        input_: capo_iam.types.tag_workload_identity_template_request.TagWorkloadIdentityTemplateRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn,
+            "tags": tags,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def untag_instance_profile(
         self,
         instance_profile_name: "capo_iam.types.instance_profile_name_type.instanceProfileNameType",
@@ -10370,6 +12041,104 @@ class IAMClient:
         response.response.close()
         return response.output
 
+    def untag_workload_identity_provider(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> None:
+        """<p>Removes the specified tag keys from the workload identity provider. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider from which you want to remove tags.</p>
+            tag_keys: <p>A list of key names as a simple array of strings. The tags with matching keys are removed from the specified workload identity provider. No member can be null.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.untag_workload_identity_provider_request.UntagWorkloadIdentityProviderRequest]",
+        ) -> OperationResponse[None]:
+            import capo_iam._operations.aws_identity_management_v20100508.untag_workload_identity_provider
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.untag_workload_identity_provider.untag_workload_identity_provider(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UntagWorkloadIdentityProvider")
+        )
+        input_: capo_iam.types.untag_workload_identity_provider_request.UntagWorkloadIdentityProviderRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "tag_keys": tag_keys,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def untag_workload_identity_template(
+        self,
+        workload_identity_template_arn: "capo_iam.types.arn_type.arnType",
+        tag_keys: "capo_iam.types.tag_key_list_type.tagKeyListType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+    ) -> None:
+        """<p>Removes the specified tag keys from the workload identity template. In a valid request, IAM ignores keys that are not attached to the resource. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the <i>IAM User Guide</i>.</p>
+
+        Args:
+            workload_identity_template_arn: <p>The Amazon Resource Name (ARN) of the workload identity template from which you want to remove tags.</p>
+            tag_keys: <p>A list of key names as a simple array of strings. The tags with matching keys are removed from the specified workload identity template. No member can be null.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.untag_workload_identity_template_request.UntagWorkloadIdentityTemplateRequest]",
+        ) -> OperationResponse[None]:
+            import capo_iam._operations.aws_identity_management_v20100508.untag_workload_identity_template
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.untag_workload_identity_template.untag_workload_identity_template(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UntagWorkloadIdentityTemplate")
+        )
+        input_: capo_iam.types.untag_workload_identity_template_request.UntagWorkloadIdentityTemplateRequest = {
+            "workload_identity_template_arn": workload_identity_template_arn,
+            "tag_keys": tag_keys,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def update_access_key(
         self,
         access_key_id: "capo_iam.types.access_key_id_type.accessKeyIdType",
@@ -10717,8 +12486,8 @@ class IAMClient:
             user_name: <p>The name of the user whose password you want to update.</p> <p>This parameter allows (through its <a href="http://wikipedia.org/wiki/regex">regex pattern</a>) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-</p>
             password: <p>The new password for the specified IAM user.</p> <p>The <a href="http://wikipedia.org/wiki/regex">regex pattern</a> used to validate this parameter is a string of characters consisting of the following:</p> <ul> <li> <p>Any printable ASCII character ranging from the space character (<code>\u0020</code>) through the end of the ASCII character range</p> </li> <li> <p>The printable characters in the Basic Latin and Latin-1 Supplement character set (through <code>\u00FF</code>)</p> </li> <li> <p>The special characters tab (<code>\u0009</code>), line feed (<code>\u000A</code>), and carriage return (<code>\u000D</code>)</p> </li> </ul> <p>However, the format can be further restricted by the account administrator by setting a password policy on the Amazon Web Services account. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccountPasswordPolicy.html">UpdateAccountPasswordPolicy</a>.</p>
             password_reset_required: <p>Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in.</p>
-            max_signin_session_duration: <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the specified IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently configured for the user.</p> <p>If you omit both this parameter and <code>ResetMaxSigninSessionDuration</code>, the current setting is unchanged. You cannot specify this parameter and set <code>ResetMaxSigninSessionDuration</code> to <code>true</code> in the same request. If you update only the sign-in session duration, the user's password and <code>PasswordResetRequired</code> setting do not change.</p> <p>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.</p> <note> <p>This setting is not supported for the root user.</p> </note>
-            reset_max_signin_session_duration: <p>Specifies whether to clear the maximum sign-in session duration for the specified IAM user. Set this value to <code>true</code> to return the setting to its unset state, so that the existing sign-in session behavior applies. When the setting is unset, the user's <code>MaxSigninSessionDuration</code> is omitted from responses.</p> <p>If you set this value to <code>false</code> or omit it, the current setting is not cleared. You cannot set this value to <code>true</code> and specify <code>MaxSigninSessionDuration</code> in the same request. Clearing a setting that is already unset has no effect.</p>
+            max_signin_session_duration: <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses the specified IAM user's login profile (user name and password). This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive.</p> <p>This setting applies only to sessions created through OAuth-based flows (<code>signin:CreateOAuth2Token</code>). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.</p> <p>If you omit both this parameter and <code>ResetMaxSigninSessionDuration</code>, the current setting is unchanged. You cannot specify this parameter and set <code>ResetMaxSigninSessionDuration</code> to <code>true</code> in the same request. If you update only the sign-in session duration, the user's password and <code>PasswordResetRequired</code> setting do not change.</p> <p>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.</p> <note> <p>This setting is not supported for the root user.</p> </note>
+            reset_max_signin_session_duration: <p>Specifies whether to clear the maximum sign-in session duration on the specified IAM user's login profile. Set this value to <code>true</code> to return the setting to its unset state, so that the existing sign-in session behavior applies.</p> <p>If you set this value to <code>false</code> or omit it, the current setting is not cleared. You cannot set this value to <code>true</code> and specify <code>MaxSigninSessionDuration</code> in the same request. Clearing a setting that is already unset has no effect.</p>
 
         Raises:
             capo_iam.errors.entity_temporarily_unmodifiable_exception.EntityTemporarilyUnmodifiableException: <p>The request was rejected because it referenced an entity that is temporarily unmodifiable, such as a user name that was deleted and then recreated. The error indicates that the request is likely to succeed if you try again after waiting several minutes. The error message describes the entity.</p>
@@ -10772,6 +12541,86 @@ class IAMClient:
             input_["reset_max_signin_session_duration"] = (
                 reset_max_signin_session_duration
             )
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_open_id_connect_provider(
+        self,
+        open_id_connect_provider_arn: "capo_iam.types.arn_type.arnType",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        context_provider: Optional[
+            "capo_iam.types.context_provider.ContextProvider"
+        ] = None,
+        identity_center_instance_arn: Optional[
+            "capo_iam.types.identity_center_instance_arn_type.identityCenterInstanceArnType"
+        ] = None,
+        remove_context_provider: Optional[
+            "capo_iam.types.boolean_type.booleanType"
+        ] = None,
+        remove_identity_center_instance: Optional[
+            "capo_iam.types.boolean_type.booleanType"
+        ] = None,
+    ) -> None:
+        """<p>Updates the configuration of an existing IAM OpenID Connect (OIDC) identity provider resource object. Use this operation to set, change, or remove the trusted identity propagation context provider, and to associate or disassociate an IAM Identity Center instance with the provider.</p> <note> <p>This operation does not update the OIDC provider's server certificate thumbprints. Thumbprints are managed only by the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProviderThumbprint.html">UpdateOpenIDConnectProviderThumbprint</a> operation. To change a provider's thumbprints, call that operation instead.</p> </note> <p>To remove a configuration rather than replace it, use the <code>RemoveContextProvider</code> and <code>RemoveIdentityCenterInstance</code> parameters. For each configuration, provide either the new value or the corresponding <code>Remove</code> flag in a single request, but not both. For example, specifying both <code>ContextProvider</code> and <code>RemoveContextProvider</code> in the same request is not allowed.</p> <p>A single request can change either the context provider or the IAM Identity Center association, but not both. To change both, make separate <code>UpdateOpenIDConnectProvider</code> requests. To remove the context provider, first remove the IAM Identity Center association in a separate request.</p> <p>To control who can configure trusted identity propagation on an OIDC provider, use the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a> condition keys in IAM policies. The <code>Request</code> keys contain the values in the request. The <code>Resource</code> keys contain the values stored on the provider.</p>
+
+        Args:
+            open_id_connect_provider_arn: <p>The Amazon Resource Name (ARN) of the IAM OIDC provider resource object to update. You can get a list of OIDC provider resource ARNs by using the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListOpenIDConnectProviders.html">ListOpenIDConnectProviders</a> operation.</p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in the <i>Amazon Web Services General Reference</i>.</p>
+            context_provider: <p>The trusted identity propagation context provider configuration to set on the OIDC provider. This configuration defines the subject mapping and the source-to-target key mappings that are used when trusted context is injected. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p> <p>To remove the existing context provider instead of replacing it, use <code>RemoveContextProvider</code>. Do not specify both <code>ContextProvider</code> and <code>RemoveContextProvider</code> in the same request.</p>
+            identity_center_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p> <p>To disassociate the currently associated instance instead of changing it, use <code>RemoveIdentityCenterInstance</code>. Do not specify both <code>IdentityCenterInstanceArn</code> and <code>RemoveIdentityCenterInstance</code> in the same request.</p>
+            remove_context_provider: <p>Specifies whether to remove the existing context provider configuration from the OIDC provider. Set this value to <code>true</code> to remove the context provider.</p> <p>This parameter is mutually exclusive with <code>ContextProvider</code>. In a single request, specify either a new <code>ContextProvider</code> value or <code>RemoveContextProvider</code>, but not both.</p>
+            remove_identity_center_instance: <p>Specifies whether to disassociate the IAM Identity Center instance from the OIDC provider. Set this value to <code>true</code> to remove the association.</p> <p>This parameter is mutually exclusive with <code>IdentityCenterInstanceArn</code>. In a single request, specify either a new <code>IdentityCenterInstanceArn</code> value or <code>RemoveIdentityCenterInstance</code>, but not both.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To set the context provider for an OIDC provider
+            The following example sets a trusted identity propagation context provider on an existing OIDC provider. The context provider uses the sub claim as the subject and maps the department claim to a trusted context key.
+
+            >>> client.update_open_id_connect_provider(open_id_connect_provider_arn='arn:aws:iam::123456789012:oidc-provider/server.example.com', context_provider={'SubjectSourceKey': 'sub', 'SubjectTypeValue': 'user', 'KeyDefinitionList': [{'SourceKey': 'department', 'TargetKey': 'department'}]})
+            To associate an IAM Identity Center instance with an OIDC provider
+            The following example associates an IAM Identity Center instance with an existing OIDC provider.
+
+            >>> client.update_open_id_connect_provider(open_id_connect_provider_arn='arn:aws:iam::123456789012:oidc-provider/server.example.com', identity_center_instance_arn='arn:aws:sso:::instance/ssoins-1234567890abcdef')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.update_open_id_connect_provider_request.UpdateOpenIDConnectProviderRequest]",
+        ) -> OperationResponse[None]:
+            import capo_iam._operations.aws_identity_management_v20100508.update_open_id_connect_provider
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.update_open_id_connect_provider.update_open_id_connect_provider(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateOpenIDConnectProvider")
+        )
+        input_: capo_iam.types.update_open_id_connect_provider_request.UpdateOpenIDConnectProviderRequest = {
+            "open_id_connect_provider_arn": open_id_connect_provider_arn
+        }
+        if context_provider is not None:
+            input_["context_provider"] = context_provider
+        if identity_center_instance_arn is not None:
+            input_["identity_center_instance_arn"] = identity_center_instance_arn
+        if remove_context_provider is not None:
+            input_["remove_context_provider"] = remove_context_provider
+        if remove_identity_center_instance is not None:
+            input_["remove_identity_center_instance"] = remove_identity_center_instance
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -10854,8 +12703,8 @@ class IAMClient:
             role_name: <p>The name of the role that you want to modify.</p>
             description: <p>The new description that you want to apply to the specified role.</p>
             max_session_duration: <p>The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.</p> <p>Anyone who assumes the role from the CLI or API can use the <code>DurationSeconds</code> API parameter or the <code>duration-seconds</code> CLI parameter to request a longer session. The <code>MaxSessionDuration</code> setting determines the maximum duration that can be requested using the <code>DurationSeconds</code> parameter. If users don't specify a value for the <code>DurationSeconds</code> parameter, their security credentials are valid for one hour by default. This applies when you use the <code>AssumeRole*</code> API operations or the <code>assume-role*</code> CLI operations but does not apply when you use those operations to create a console URL. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html">Using IAM roles</a> in the <i>IAM User Guide</i>.</p> <note> <p>IAM role credentials provided by Amazon EC2 instances assigned to the role are not subject to the specified maximum session duration.</p> </note>
-            max_signin_session_duration: <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with the specified role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently configured for the role. This setting is independent of <code>MaxSessionDuration</code>.</p> <p>If you omit both this parameter and <code>ResetMaxSigninSessionDuration</code>, the current setting is unchanged. You cannot specify this parameter and set <code>ResetMaxSigninSessionDuration</code> to <code>true</code> in the same request.</p> <p>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.</p> <note> <p>You cannot set this value on a service-linked role.</p> </note>
-            reset_max_signin_session_duration: <p>Specifies whether to clear the role's maximum sign-in session duration. Set this value to <code>true</code> to return the setting to its unset state, so that the existing sign-in session behavior applies. When the setting is unset, the role's <code>MaxSigninSessionDuration</code> is omitted from responses.</p> <p>If you set this value to <code>false</code> or omit it, the current setting is not cleared. You cannot set this value to <code>true</code> and specify <code>MaxSigninSessionDuration</code> in the same request. Clearing a setting that is already unset has no effect.</p> <note> <p>You cannot reset this value on a service-linked role.</p> </note>
+            max_signin_session_duration: <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and overrides any value currently configured for the role. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p> <p>If you omit both this parameter and <code>ResetMaxSigninSessionDuration</code>, the current setting is unchanged. You cannot specify this parameter and set <code>ResetMaxSigninSessionDuration</code> to <code>true</code> in the same request.</p> <p>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.</p> <note> <p>You cannot set this value on a service-linked role.</p> </note>
+            reset_max_signin_session_duration: <p>Specifies whether to clear the role's maximum sign-in session duration. Set this value to <code>true</code> to return the setting to its unset state, so that the existing sign-in session behavior applies.</p> <p>If you set this value to <code>false</code> or omit it, the current setting is not cleared. You cannot set this value to <code>true</code> and specify <code>MaxSigninSessionDuration</code> in the same request. Clearing a setting that is already unset has no effect.</p> <note> <p>You cannot reset this value on a service-linked role.</p> </note>
 
         Raises:
             capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
@@ -10973,8 +12822,20 @@ class IAMClient:
         remove_private_key: Optional[
             "capo_iam.types.private_key_id_type.privateKeyIdType"
         ] = None,
+        context_provider: Optional[
+            "capo_iam.types.context_provider.ContextProvider"
+        ] = None,
+        identity_center_instance_arn: Optional[
+            "capo_iam.types.identity_center_instance_arn_type.identityCenterInstanceArnType"
+        ] = None,
+        remove_context_provider: Optional[
+            "capo_iam.types.boolean_type.booleanType"
+        ] = None,
+        remove_identity_center_instance: Optional[
+            "capo_iam.types.boolean_type.booleanType"
+        ] = None,
     ) -> "capo_iam.types.update_saml_provider_response.UpdateSAMLProviderResponse":
-        """<p>Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. To rotate private keys, add your new private key and then remove the old key in a separate request.</p>
+        """<p>Updates the metadata document, SAML encryption settings, and private keys for an existing SAML provider. To rotate private keys, add your new private key and then remove the old key in a separate request.</p> <p>You can also use this operation to set, change, or remove the trusted identity propagation context provider, and to associate or disassociate an IAM Identity Center instance with the provider. To remove a configuration rather than replace it, use the <code>RemoveContextProvider</code> and <code>RemoveIdentityCenterInstance</code> parameters. For each configuration, provide either the new value or the corresponding <code>Remove</code> flag in a single request, but not both.</p> <p>A single request can change either the context provider or the provider metadata, but not both. Provider metadata includes the SAML metadata document, assertion encryption mode, private keys, and IAM Identity Center association. To change both, make separate <code>UpdateSAMLProvider</code> requests. To remove the context provider, first remove the IAM Identity Center association in a separate request.</p> <p>To control who can configure trusted identity propagation on a SAML provider, use the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a> condition keys in IAM policies. The <code>Request</code> keys contain the values in the request. The <code>Resource</code> keys contain the values stored on the provider.</p>
 
         Args:
             saml_metadata_document: <p>An XML document generated by an identity provider (IdP) that supports SAML 2.0. The document includes the issuer's name, expiration information, and keys that can be used to validate the SAML authentication response (assertions) that are received from the IdP. You must generate the metadata document using the identity management software that is used as your IdP.</p>
@@ -10982,6 +12843,10 @@ class IAMClient:
             assertion_encryption_mode: <p>Specifies the encryption setting for the SAML provider.</p>
             add_private_key: <p>Specifies the new private key from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.</p>
             remove_private_key: <p>The Key ID of the private key to remove.</p>
+            context_provider: <p>The trusted identity propagation context provider configuration to associate with the SAML provider. This replaces the existing context provider configuration. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p>
+            identity_center_instance_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>
+            remove_context_provider: <p>Specifies whether to remove the existing trusted identity propagation context provider configuration from the SAML provider. When set to <code>true</code>, the context provider is removed. This parameter is mutually exclusive with <code>ContextProvider</code>.</p>
+            remove_identity_center_instance: <p>Specifies whether to disassociate the IAM Identity Center instance from the SAML provider. When set to <code>true</code>, the instance is disassociated. This parameter is mutually exclusive with <code>IdentityCenterInstanceArn</code>.</p>
 
         Raises:
             capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
@@ -10990,6 +12855,16 @@ class IAMClient:
             capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
             capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
             capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To set the context provider for a SAML provider
+            The following example sets a trusted identity propagation context provider on an existing SAML provider. The context provider uses the email attribute as the subject and maps the department attribute to a trusted context key.
+
+            >>> client.update_saml_provider(saml_provider_arn='arn:aws:iam::123456789012:saml-provider/MyUniversity', context_provider={'SubjectSourceKey': 'email', 'SubjectTypeValue': 'user', 'KeyDefinitionList': [{'SourceKey': 'department', 'TargetKey': 'department'}]})
+            To associate an IAM Identity Center instance with a SAML provider
+            The following example associates an IAM Identity Center instance with an existing SAML provider.
+
+            >>> client.update_saml_provider(saml_provider_arn='arn:aws:iam::123456789012:saml-provider/MyUniversity', identity_center_instance_arn='arn:aws:sso:::instance/ssoins-1234567890abcdef')
         """
 
         def _handler(
@@ -11028,6 +12903,14 @@ class IAMClient:
             input_["add_private_key"] = add_private_key
         if remove_private_key is not None:
             input_["remove_private_key"] = remove_private_key
+        if context_provider is not None:
+            input_["context_provider"] = context_provider
+        if identity_center_instance_arn is not None:
+            input_["identity_center_instance_arn"] = identity_center_instance_arn
+        if remove_context_provider is not None:
+            input_["remove_context_provider"] = remove_context_provider
+        if remove_identity_center_instance is not None:
+            input_["remove_identity_center_instance"] = remove_identity_center_instance
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -11307,6 +13190,65 @@ class IAMClient:
             input_["new_path"] = new_path
         if new_user_name is not None:
             input_["new_user_name"] = new_user_name
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_workload_identity_provider_outbound_signer(
+        self,
+        workload_identity_provider_arn: "capo_iam.types.arn_type.arnType",
+        outbound_signer: "capo_iam.types.workload_identity_outbound_signer_configuration.WorkloadIdentityOutboundSignerConfiguration",
+        *,
+        config_overrides: Optional[IAMClientConfig] = None,
+        signing_delay_in_hours: Optional[
+            "capo_iam.types.workload_identity_signing_delay_in_hours_type.workloadIdentitySigningDelayInHoursType"
+        ] = None,
+    ) -> "capo_iam.types.update_workload_identity_provider_outbound_signer_response.UpdateWorkloadIdentityProviderOutboundSignerResponse":
+        """<p>Rotates the X.509 outbound signer in a slot to a different Amazon Web Services Private CA certificate authority with the same key algorithm. You can also use it to cancel or re-time a rotation that is already in progress.</p> <p>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.</p> <p>The certificate authority you specify determines what happens:</p> <ul> <li> <p> <b>A new authority</b> – IAM adds a new entry that starts signing after <code>SigningDelayInHours</code>. The current signer keeps signing until that moment and then stops, so there is no gap and no overlap in signing. The current signer stays <code>VALIDATING</code> for 12 hours after it stops, then becomes <code>INACTIVE</code>.</p> </li> <li> <p> <b>The authority that is currently signing</b> – If a rotation is pending, IAM cancels it and signing continues without interruption. If no rotation is pending, the request makes no change.</p> </li> <li> <p> <b>The authority that is being rotated in</b> – This changes the rotation's timing. Its start time moves to now plus <code>SigningDelayInHours</code>, and the current signer stops at that same moment. IAM adds no entry. You can shorten the delay, and IAM does not check that the delay leaves verifiers enough time to obtain the new trust material.</p> </li> <li> <p> <b>An authority whose entry in the slot has stopped signing</b> – An entry that is disabled, <code>VALIDATING</code> or <code>INACTIVE</code> attaches again as the incoming signer, following the rotation process above.</p> </li> </ul> <p>A slot holds at most five entries. When a rotation would exceed that, IAM first deletes the oldest <code>INACTIVE</code> entries in the slot, calling <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html">DeleteWorkloadIdentityProviderOutboundSigner</a> on your behalf. Those deletions are permanent even if the rotation then fails. If there are not enough <code>INACTIVE</code> entries, the request fails with <code>LimitExceededException</code>.</p> <p>This operation only rotates within a slot. The certificate authority must therefore use the same key algorithm as the slot's signer, and it must meet the certificate authority requirements listed under <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a>. To start using a different key algorithm, use <code>CreateWorkloadIdentityProviderOutboundSigner</code> to fill that slot.</p>
+
+        Args:
+            workload_identity_provider_arn: <p>The Amazon Resource Name (ARN) of the workload identity provider.</p>
+            outbound_signer: <p>The certificate authority to rotate to. Specify the <code>X509</code> member.</p>
+            signing_delay_in_hours: <p>The number of hours before the incoming authority starts signing.</p> <p>Default: 24.</p>
+
+        Raises:
+            capo_iam.errors.concurrent_modification_exception.ConcurrentModificationException: <p>The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit your request again.</p>
+            capo_iam.errors.invalid_input_exception.InvalidInputException: <p>The request was rejected because an invalid or out-of-range value was supplied for an input parameter.</p>
+            capo_iam.errors.limit_exceeded_exception.LimitExceededException: <p>The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+            capo_iam.errors.no_such_entity_exception.NoSuchEntityException: <p>The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.</p>
+            capo_iam.errors.service_failure_exception.ServiceFailureException: <p>The request processing has failed because of an unknown error, exception or failure.</p>
+            capo_iam.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iam.types.update_workload_identity_provider_outbound_signer_request.UpdateWorkloadIdentityProviderOutboundSignerRequest]",
+        ) -> OperationResponse[
+            "capo_iam.types.update_workload_identity_provider_outbound_signer_response.UpdateWorkloadIdentityProviderOutboundSignerResponse"
+        ]:
+            import capo_iam._operations.aws_identity_management_v20100508.update_workload_identity_provider_outbound_signer
+
+            output, http_response = (
+                capo_iam._operations.aws_identity_management_v20100508.update_workload_identity_provider_outbound_signer.update_workload_identity_provider_outbound_signer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateWorkloadIdentityProviderOutboundSigner"),
+        )
+        input_: capo_iam.types.update_workload_identity_provider_outbound_signer_request.UpdateWorkloadIdentityProviderOutboundSignerRequest = {
+            "workload_identity_provider_arn": workload_identity_provider_arn,
+            "outbound_signer": outbound_signer,
+        }
+        if signing_delay_in_hours is not None:
+            input_["signing_delay_in_hours"] = signing_delay_in_hours
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

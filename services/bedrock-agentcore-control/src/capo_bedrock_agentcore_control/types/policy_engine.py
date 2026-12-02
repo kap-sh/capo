@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.policy_engine_arn
     import capo_bedrock_agentcore_control.types.policy_engine_name
     import capo_bedrock_agentcore_control.types.policy_engine_status
+    import capo_bedrock_agentcore_control.types.policy_information_provider_configurations
     import capo_bedrock_agentcore_control.types.policy_status_reasons
     import capo_bedrock_agentcore_control.types.resource_id
 
@@ -44,6 +45,10 @@ class PolicyEngine(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.policy_status_reasons.PolicyStatusReasons"
     )
     """<p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle.</p>"""
+    policy_information_provider_configuration: NotRequired[
+        "capo_bedrock_agentcore_control.types.policy_information_provider_configurations.PolicyInformationProviderConfigurations"
+    ]
+    """<p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -84,6 +89,14 @@ def serialize_json(value: PolicyEngine) -> dict:
             value["status_reasons"]
         )
     )
+    if "policy_information_provider_configuration" in value:
+        import capo_bedrock_agentcore_control.types.policy_information_provider_configurations
+
+        out["policyInformationProviderConfiguration"] = (
+            capo_bedrock_agentcore_control.types.policy_information_provider_configurations.serialize_json(
+                value["policy_information_provider_configuration"]
+            )
+        )
     return out
 
 
@@ -154,6 +167,14 @@ def deserialize_json(data: dict) -> PolicyEngine:
         )
     else:
         out["status_reasons"] = []
+    if data.get("policyInformationProviderConfiguration") is not None:
+        import capo_bedrock_agentcore_control.types.policy_information_provider_configurations
+
+        out["policy_information_provider_configuration"] = (
+            capo_bedrock_agentcore_control.types.policy_information_provider_configurations.deserialize_json(
+                data["policyInformationProviderConfiguration"]
+            )
+        )
     return out
 
 

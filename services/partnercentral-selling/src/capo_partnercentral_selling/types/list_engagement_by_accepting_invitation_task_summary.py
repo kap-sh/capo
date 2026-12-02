@@ -19,17 +19,17 @@ class ListEngagementByAcceptingInvitationTaskSummary(TypedDict, closed=True):
     task_id: NotRequired[
         "capo_partnercentral_selling.types.task_identifier.TaskIdentifier"
     ]
-    """<p> Unique identifier of the task. </p>"""
+    """<p>Unique identifier of the task.</p>"""
     task_arn: NotRequired["capo_partnercentral_selling.types.task_arn.TaskArn"]
-    """<p> The Amazon Resource Name (ARN) that uniquely identifies the task. </p>"""
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies the task.</p>"""
     start_time: NotRequired["capo_partnercentral_selling.types.date_time.DateTime"]
-    """<p> Task start timestamp. </p>"""
+    """<p>Task start timestamp.</p>"""
     task_status: NotRequired["capo_partnercentral_selling.types.task_status.TaskStatus"]
-    """<p> Status of the task. </p>"""
+    """<p>Status of the task.</p>"""
     message: NotRequired["str"]
-    """<p> Detailed message describing the failure and possible recovery steps. </p>"""
+    """<p>Detailed message describing the failure and possible recovery steps.</p>"""
     reason_code: NotRequired["capo_partnercentral_selling.types.reason_code.ReasonCode"]
-    """<p> A code pointing to the specific reason for the failure. </p>"""
+    """<p>A code pointing to the specific reason for the failure.</p>"""
     opportunity_id: NotRequired[
         "capo_partnercentral_selling.types.opportunity_identifier.OpportunityIdentifier"
     ]
@@ -37,7 +37,7 @@ class ListEngagementByAcceptingInvitationTaskSummary(TypedDict, closed=True):
     resource_snapshot_job_id: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier"
     ]
-    """<p> Unique identifier of the resource snapshot job that was created. </p>"""
+    """<p>Unique identifier of the resource snapshot job that was created.</p>"""
     engagement_invitation_id: NotRequired[
         "capo_partnercentral_selling.types.engagement_invitation_identifier.EngagementInvitationIdentifier"
     ]

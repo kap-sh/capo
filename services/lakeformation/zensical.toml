@@ -20,6 +20,7 @@ nav = [
     "sync-client/index.md",
     { "Operations" = [
       "sync-client/operations/add_lf_tags_to_resource.md",
+      "sync-client/operations/analyze_access.md",
       "sync-client/operations/assume_decorated_role_with_saml.md",
       "sync-client/operations/attach_rls_policy.md",
       "sync-client/operations/batch_grant_permissions.md",
@@ -113,6 +114,7 @@ nav = [
     "async-client/index.md",
     { "Operations" = [
       "async-client/operations/add_lf_tags_to_resource.md",
+      "async-client/operations/analyze_access.md",
       "async-client/operations/assume_decorated_role_with_saml.md",
       "async-client/operations/attach_rls_policy.md",
       "async-client/operations/batch_grant_permissions.md",
@@ -212,6 +214,8 @@ nav = [
     "errors/DeserializationError.md",
     "errors/EntityNotFoundException.md",
     "errors/ExpiredException.md",
+    "errors/FederationSourceException.md",
+    "errors/FederationSourceRetryableException.md",
     "errors/GlueEncryptionException.md",
     "errors/InternalServiceException.md",
     "errors/InvalidInputException.md",

@@ -191,6 +191,7 @@
 - [ListTagsForResourceResponse](list_tags_for_resource_response.md)
 - [MaxResultsReplicatingSourceServers](max_results_replicating_source_servers.md)
 - [MaxResultsType](max_results_type.md)
+- [MultiAzEnabledType](multi_az_enabled_type.md)
 - [NetworkInterface](network_interface.md)
 - [NetworkInterfaces](network_interfaces.md)
 - [OriginEnvironment](origin_environment.md)

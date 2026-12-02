@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The type of a resource. The only valid value is <code>Opportunity</code>.</p>"""
 ResourceType: TypeAlias = Literal["Opportunity",]
 
 

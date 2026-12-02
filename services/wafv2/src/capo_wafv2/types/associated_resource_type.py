@@ -8,7 +8,9 @@ AssociatedResourceType: TypeAlias = Literal[
     "COGNITO_USER_POOL",
     "APP_RUNNER_SERVICE",
     "VERIFIED_ACCESS_INSTANCE",
+    "ELB_PROXY",
     "AGENTCORE_GATEWAY",
+    "APPLICATION_LOAD_BALANCER",
 ]
 
 

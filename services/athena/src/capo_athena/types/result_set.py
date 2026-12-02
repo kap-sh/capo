@@ -18,35 +18,33 @@ class ResultSet(TypedDict, closed=True):
     """<p>The metadata that describes the column structure and data types of a table of query results.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResultSet) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ResultSet) -> dict:
     out: dict = {}
     if "rows" in value:
         import capo_athena.types.row_list
 
-        out["Rows"] = capo_athena.types.row_list.serialize_aws_json_1_1(value["rows"])
+        out["Rows"] = capo_athena.types.row_list.serialize_json(value["rows"])
     if "result_set_metadata" in value:
         import capo_athena.types.result_set_metadata
 
-        out["ResultSetMetadata"] = (
-            capo_athena.types.result_set_metadata.serialize_aws_json_1_1(
-                value["result_set_metadata"]
-            )
+        out["ResultSetMetadata"] = capo_athena.types.result_set_metadata.serialize_json(
+            value["result_set_metadata"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResultSet:
+def deserialize_json(data: dict) -> ResultSet:
     out: ResultSet = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_athena.types.row_list
 
-        out["rows"] = capo_athena.types.row_list.deserialize_aws_json_1_1(data["Rows"])
+        out["rows"] = capo_athena.types.row_list.deserialize_json(data["Rows"])
     if data.get("ResultSetMetadata") is not None:
         import capo_athena.types.result_set_metadata
 
         out["result_set_metadata"] = (
-            capo_athena.types.result_set_metadata.deserialize_aws_json_1_1(
+            capo_athena.types.result_set_metadata.deserialize_json(
                 data["ResultSetMetadata"]
             )
         )

@@ -16,8 +16,8 @@ class ResultReuseByAgeConfiguration(TypedDict, closed=True):
     """<p>Specifies, in minutes, the maximum age of a previous query result that Athena should consider for reuse. The default is 60.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResultReuseByAgeConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ResultReuseByAgeConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     if "max_age_in_minutes" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ResultReuseByAgeConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResultReuseByAgeConfiguration:
+def deserialize_json(data: dict) -> ResultReuseByAgeConfiguration:
     out: ResultReuseByAgeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

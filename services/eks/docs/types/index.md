@@ -440,6 +440,8 @@
 - [VpcConfigResponse](vpc_config_response.md)
 - [WarmPoolConfig](warm_pool_config.md)
 - [WarmPoolState](warm_pool_state.md)
+- [WorkloadIdentityConfigRequest](workload_identity_config_request.md)
+- [WorkloadIdentityConfigResponse](workload_identity_config_response.md)
 - [ZeroCapacity](zero_capacity.md)
 - [ZonalShiftConfigRequest](zonal_shift_config_request.md)
 - [ZonalShiftConfigResponse](zonal_shift_config_response.md)

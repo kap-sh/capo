@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Free-form JSON document representing custom metadata on a registry record. Values may be strings or booleans (native JSON types). Key/value constraints enforced in service code."""
+"""<p>Free-form JSON document representing custom metadata on a registry record. Values can be strings or Booleans.</p>"""
 CustomMetadataDocument: TypeAlias = object

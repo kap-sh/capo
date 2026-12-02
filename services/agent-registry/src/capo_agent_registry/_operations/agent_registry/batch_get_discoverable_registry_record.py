@@ -107,6 +107,10 @@ def get_signer(
                 return capo_agent_registry._auth._signers.SigV4Signer(
                     options.credentials_provider, auth_scheme=sigv4_config
                 )
+    if options.bearer_provider is not None:
+        return capo_agent_registry._auth._signers.HttpBearerSigner(
+            options.bearer_provider
+        )
     raise RuntimeError("Auth was not resolved")
 
 

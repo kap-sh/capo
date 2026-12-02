@@ -2,12 +2,13 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_ecr_public.types.arn
     import capo_ecr_public.types.registry_alias_list
     import capo_ecr_public.types.registry_id
+    import capo_ecr_public.types.registry_premium_status
     import capo_ecr_public.types.registry_verified
     import capo_ecr_public.types.url
 
@@ -23,6 +24,12 @@ class Registry(TypedDict, closed=True):
     """<p>Indicates whether the account is a verified Amazon Web Services Marketplace vendor. If an account is verified, each public repository receives a verified account badge on the Amazon ECR Public Gallery.</p>"""
     aliases: "capo_ecr_public.types.registry_alias_list.RegistryAliasList"
     """<p>An array of objects that represents the aliases for a public registry.</p>"""
+    premium_status: NotRequired[
+        "capo_ecr_public.types.registry_premium_status.RegistryPremiumStatus"
+    ]
+    """<p>Indicates whether the registry is enabled for premium repositories.</p>"""
+    premium_registry_uri: NotRequired["capo_ecr_public.types.url.Url"]
+    """<p>The URI of the endpoint for the premium repositories in the registry.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -37,6 +44,16 @@ def serialize_aws_json_1_1(value: Registry) -> dict:
     out["aliases"] = capo_ecr_public.types.registry_alias_list.serialize_aws_json_1_1(
         value["aliases"]
     )
+    if "premium_status" in value:
+        import capo_ecr_public.types.registry_premium_status
+
+        out["premiumStatus"] = (
+            capo_ecr_public.types.registry_premium_status.serialize_aws_json_1_1(
+                value["premium_status"]
+            )
+        )
+    if "premium_registry_uri" in value:
+        out["premiumRegistryUri"] = value["premium_registry_uri"]
     return out
 
 
@@ -68,4 +85,14 @@ def deserialize_aws_json_1_1(data: dict) -> Registry:
         )
     else:
         out["aliases"] = []
+    if data.get("premiumStatus") is not None:
+        import capo_ecr_public.types.registry_premium_status
+
+        out["premium_status"] = (
+            capo_ecr_public.types.registry_premium_status.deserialize_aws_json_1_1(
+                data["premiumStatus"]
+            )
+        )
+    if data.get("premiumRegistryUri") is not None:
+        out["premium_registry_uri"] = data["premiumRegistryUri"]
     return out

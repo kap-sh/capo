@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_lambda_microvms.types.environment_variable_map
     import capo_lambda_microvms.types.hooks
     import capo_lambda_microvms.types.image_name
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.logging
     import capo_lambda_microvms.types.microvm_image_state
     import capo_lambda_microvms.types.network_connector_list
@@ -71,6 +72,10 @@ class CreateMicrovmImageResponse(TypedDict, closed=True):
         "capo_lambda_microvms.types.environment_variable_map.EnvironmentVariableMap"
     ]
     """<p>Environment variables set in the MicroVM runtime environment.</p>"""
+    kms_key_identifier: NotRequired[
+        "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+    ]
+    """<p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>"""
     tags: NotRequired["capo_lambda_microvms.types.tags.Tags"]
     """<p>A set of key-value pairs that you can attach to the resource. Use tags to categorize resources for cost allocation, access control (ABAC), and organization.</p>"""
     updated_at: NotRequired["datetime.datetime"]
@@ -157,6 +162,8 @@ def serialize_json(value: CreateMicrovmImageResponse) -> dict:
                 value["environment_variables"]
             )
         )
+    if "kms_key_identifier" in value:
+        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     if "tags" in value:
         import capo_lambda_microvms.types.tags
 
@@ -279,6 +286,8 @@ def deserialize_json(data: dict) -> CreateMicrovmImageResponse:
                 data["environmentVariables"]
             )
         )
+    if data.get("kmsKeyIdentifier") is not None:
+        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("tags") is not None:
         import capo_lambda_microvms.types.tags
 

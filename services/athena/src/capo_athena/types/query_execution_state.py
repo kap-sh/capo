@@ -11,10 +11,10 @@ QueryExecutionState: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryExecutionState) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryExecutionState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> QueryExecutionState:
+def deserialize_json(data: str) -> QueryExecutionState:
     return cast(QueryExecutionState, data)

@@ -6,10 +6,10 @@ from typing import Literal, TypeAlias, cast
 DatabaseAttributes: TypeAlias = Literal["NAME",]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseAttributes) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: DatabaseAttributes) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DatabaseAttributes:
+def deserialize_json(data: str) -> DatabaseAttributes:
     return cast(DatabaseAttributes, data)

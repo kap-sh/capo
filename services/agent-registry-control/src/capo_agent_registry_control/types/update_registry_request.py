@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_agent_registry_control.types.record_visibility_configuration_update
     import capo_agent_registry_control.types.registry_identifier
     import capo_agent_registry_control.types.registry_name
     import capo_agent_registry_control.types.updated_approval_configuration
@@ -41,6 +42,10 @@ class UpdateRegistryRequest(TypedDict, closed=True):
         "capo_agent_registry_control.types.updated_auto_detection_configuration.UpdatedAutoDetectionConfiguration"
     ]
     """<p>The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply <code>optionalValue</code> to replace it.</p>"""
+    record_visibility_configuration: NotRequired[
+        "capo_agent_registry_control.types.record_visibility_configuration_update.RecordVisibilityConfigurationUpdate"
+    ]
+    """<p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -86,6 +91,14 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         out["autoDetectionConfiguration"] = (
             capo_agent_registry_control.types.updated_auto_detection_configuration.serialize_json(
                 value["auto_detection_configuration"]
+            )
+        )
+    if "record_visibility_configuration" in value:
+        import capo_agent_registry_control.types.record_visibility_configuration_update
+
+        out["recordVisibilityConfiguration"] = (
+            capo_agent_registry_control.types.record_visibility_configuration_update.serialize_json(
+                value["record_visibility_configuration"]
             )
         )
     return out
@@ -135,6 +148,14 @@ def deserialize_json(data: dict) -> UpdateRegistryRequest:
                 data["autoDetectionConfiguration"]
             )
         )
+    if data.get("recordVisibilityConfiguration") is not None:
+        import capo_agent_registry_control.types.record_visibility_configuration_update
+
+        out["record_visibility_configuration"] = (
+            capo_agent_registry_control.types.record_visibility_configuration_update.deserialize_json(
+                data["recordVisibilityConfiguration"]
+            )
+        )
     return out
 
 
@@ -154,6 +175,14 @@ def redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
         out["custom_metadata_schema_configuration"] = (
             capo_agent_registry_control.types.updated_custom_metadata_schema_configuration.redact_sensitive(
                 value["custom_metadata_schema_configuration"]
+            )
+        )
+    if "record_visibility_configuration" in value:
+        import capo_agent_registry_control.types.record_visibility_configuration_update
+
+        out["record_visibility_configuration"] = (
+            capo_agent_registry_control.types.record_visibility_configuration_update.redact_sensitive(
+                value["record_visibility_configuration"]
             )
         )
     return out

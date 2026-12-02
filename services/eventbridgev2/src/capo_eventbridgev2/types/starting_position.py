@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Starting position for a subscriber."""
+"""<p>Starting position for a subscriber.</p>"""
 StartingPosition: TypeAlias = Literal[
     "LATEST",
     "POINT_IN_TIME",

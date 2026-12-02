@@ -19,17 +19,9 @@ class DescribeAccountPreferencesRequest(TypedDict, closed=True):
 # --- restJson1 ser/de ---
 def serialize_json(value: DescribeAccountPreferencesRequest) -> dict:
     out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
     return out
 
 
 def deserialize_json(data: dict) -> DescribeAccountPreferencesRequest:
     out: DescribeAccountPreferencesRequest = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

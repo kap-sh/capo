@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_glue.types.authentication_type
     import capo_glue.types.basic_authentication_credentials
+    import capo_glue.types.credential_broker_properties
     import capo_glue.types.credential_map
     import capo_glue.types.kms_key_arn
     import capo_glue.types.o_auth2_properties_input
@@ -26,6 +27,10 @@ class AuthenticationConfigurationInput(TypedDict, closed=True):
     """<p>The secret manager ARN to store credentials in the CreateConnection request.</p>"""
     kms_key_arn: NotRequired["capo_glue.types.kms_key_arn.KmsKeyArn"]
     """<p>The ARN of the KMS key used to encrypt the connection. Only taken an as input in the request and stored in the Secret Manager.</p>"""
+    credential_broker_properties: NotRequired[
+        "capo_glue.types.credential_broker_properties.CredentialBrokerProperties"
+    ]
+    """<p>Credential broker settings used to obtain OAuth tokens for this connection.</p>"""
     basic_authentication_credentials: NotRequired[
         "capo_glue.types.basic_authentication_credentials.BasicAuthenticationCredentials"
     ]
@@ -59,6 +64,14 @@ def serialize_aws_json_1_1(value: AuthenticationConfigurationInput) -> dict:
         out["SecretArn"] = value["secret_arn"]
     if "kms_key_arn" in value:
         out["KmsKeyArn"] = value["kms_key_arn"]
+    if "credential_broker_properties" in value:
+        import capo_glue.types.credential_broker_properties
+
+        out["CredentialBrokerProperties"] = (
+            capo_glue.types.credential_broker_properties.serialize_aws_json_1_1(
+                value["credential_broker_properties"]
+            )
+        )
     if "basic_authentication_credentials" in value:
         import capo_glue.types.basic_authentication_credentials
 
@@ -100,6 +113,14 @@ def deserialize_aws_json_1_1(data: dict) -> AuthenticationConfigurationInput:
         out["secret_arn"] = data["SecretArn"]
     if data.get("KmsKeyArn") is not None:
         out["kms_key_arn"] = data["KmsKeyArn"]
+    if data.get("CredentialBrokerProperties") is not None:
+        import capo_glue.types.credential_broker_properties
+
+        out["credential_broker_properties"] = (
+            capo_glue.types.credential_broker_properties.deserialize_aws_json_1_1(
+                data["CredentialBrokerProperties"]
+            )
+        )
     if data.get("BasicAuthenticationCredentials") is not None:
         import capo_glue.types.basic_authentication_credentials
 

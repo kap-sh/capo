@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_eventbridgev2.types.point_in_time_configuration
     import capo_eventbridgev2.types.starting_position
     import capo_eventbridgev2.types.subscriber_arn
+    import capo_eventbridgev2.types.subscriber_details
     import capo_eventbridgev2.types.subscriber_name
     import capo_eventbridgev2.types.subscriber_state
     import capo_eventbridgev2.types.timestamp
@@ -17,18 +18,28 @@ if TYPE_CHECKING:
 
 class CreateSubscriberResponse(TypedDict, closed=True):
     subscriber_arn: NotRequired["capo_eventbridgev2.types.subscriber_arn.SubscriberArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>"""
     name: NotRequired["capo_eventbridgev2.types.subscriber_name.SubscriberName"]
+    """<p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>"""
     event_bus_arn: NotRequired["capo_eventbridgev2.types.event_bus_arn.EventBusArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     type: NotRequired["capo_eventbridgev2.types.ordering_type.OrderingType"]
+    """<p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>"""
     starting_position: NotRequired[
         "capo_eventbridgev2.types.starting_position.StartingPosition"
     ]
+    """<p>Starting position for a subscriber.</p>"""
     point_in_time_configuration: NotRequired[
         "capo_eventbridgev2.types.point_in_time_configuration.PointInTimeConfiguration"
     ]
+    """<p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>"""
     state: NotRequired["capo_eventbridgev2.types.subscriber_state.SubscriberState"]
+    """<p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>"""
     creation_time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the subscriber was created."""
+    """<p>The time the subscriber was created.</p>"""
+    subscriber_details: NotRequired[
+        "capo_eventbridgev2.types.subscriber_details.SubscriberDetails"
+    ]
 
 
 # --- rpcv2Cbor ser/de ---
@@ -74,6 +85,14 @@ def serialize_cbor(value: CreateSubscriberResponse) -> dict:
         out["CreationTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
             value["creation_time"]
         )
+    if "subscriber_details" in value:
+        import capo_eventbridgev2.types.subscriber_details
+
+        out["SubscriberDetails"] = (
+            capo_eventbridgev2.types.subscriber_details.serialize_cbor(
+                value["subscriber_details"]
+            )
+        )
     return out
 
 
@@ -118,5 +137,13 @@ def deserialize_cbor(data: dict) -> CreateSubscriberResponse:
 
         out["creation_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
             data["CreationTime"]
+        )
+    if data.get("SubscriberDetails") is not None:
+        import capo_eventbridgev2.types.subscriber_details
+
+        out["subscriber_details"] = (
+            capo_eventbridgev2.types.subscriber_details.deserialize_cbor(
+                data["SubscriberDetails"]
+            )
         )
     return out

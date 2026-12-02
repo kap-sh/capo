@@ -20,6 +20,7 @@ import capo_rolesanywhere.types.managed_policy_list
 import capo_rolesanywhere.types.profile_detail
 import capo_rolesanywhere.types.profile_detail_response
 import capo_rolesanywhere.types.role_arn_list
+import capo_rolesanywhere.types.tip_configuration
 import capo_rolesanywhere.types.update_profile_request
 from capo_rolesanywhere._protocol.errors import parse_error_metadata_json
 from capo_rolesanywhere._rule_engine._endpoint_rule_set import EndpointParams, resolve

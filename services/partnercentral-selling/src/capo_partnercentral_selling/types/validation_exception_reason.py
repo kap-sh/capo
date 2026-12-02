@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The reason that a request failed validation. Valid values are <code>REQUEST_VALIDATION_FAILED</code> and <code>BUSINESS_VALIDATION_FAILED</code>.</p>"""
 ValidationExceptionReason: TypeAlias = Literal[
     "REQUEST_VALIDATION_FAILED",
     "BUSINESS_VALIDATION_FAILED",

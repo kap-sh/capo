@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_devops_agent.types.agent_space_id
     import capo_devops_agent.types.agent_space_name
     import capo_devops_agent.types.agent_space_preferences
+    import capo_devops_agent.types.aws_source_mode
     import capo_devops_agent.types.description
     import capo_devops_agent.types.kms_key_arn
     import capo_devops_agent.types.locale
@@ -34,6 +35,10 @@ class AgentSpace(TypedDict, closed=True):
         "capo_devops_agent.types.agent_space_preferences.AgentSpacePreferences"
     ]
     """<p>The preferences configured on the agent space. Preferences that are not set take their default values.</p>"""
+    aws_source_mode: NotRequired[
+        "capo_devops_agent.types.aws_source_mode.AwsSourceMode"
+    ]
+    """<p>The Amazon Web Services source mode for the AgentSpace, indicating whether its Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -64,6 +69,12 @@ def serialize_json(value: AgentSpace) -> dict:
             capo_devops_agent.types.agent_space_preferences.serialize_json(
                 value["preferences"]
             )
+        )
+    if "aws_source_mode" in value:
+        import capo_devops_agent.types.aws_source_mode
+
+        out["awsSourceMode"] = capo_devops_agent.types.aws_source_mode.serialize_json(
+            value["aws_source_mode"]
         )
     return out
 
@@ -110,6 +121,14 @@ def deserialize_json(data: dict) -> AgentSpace:
         out["preferences"] = (
             capo_devops_agent.types.agent_space_preferences.deserialize_json(
                 data["preferences"]
+            )
+        )
+    if data.get("awsSourceMode") is not None:
+        import capo_devops_agent.types.aws_source_mode
+
+        out["aws_source_mode"] = (
+            capo_devops_agent.types.aws_source_mode.deserialize_json(
+                data["awsSourceMode"]
             )
         )
     return out

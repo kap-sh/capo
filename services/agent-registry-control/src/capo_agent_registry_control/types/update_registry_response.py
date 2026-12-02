@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.description
     import capo_agent_registry_control.types.discovery_configuration
     import capo_agent_registry_control.types.encryption_configuration
+    import capo_agent_registry_control.types.record_visibility_configuration_state
     import capo_agent_registry_control.types.registry_arn
     import capo_agent_registry_control.types.registry_id
     import capo_agent_registry_control.types.registry_name
@@ -53,6 +54,10 @@ class UpdateRegistryResponse(TypedDict, closed=True):
         "capo_agent_registry_control.types.auto_detection.AutoDetection"
     ]
     """<p>The registry's auto-detection properties, including the requested configuration and the current detection status. Present only when auto-detection was configured for the registry.</p>"""
+    record_visibility_configuration_state: NotRequired[
+        "capo_agent_registry_control.types.record_visibility_configuration_state.RecordVisibilityConfigurationState"
+    ]
+    """<p>The registry's record visibility configuration and any pending change, as this update leaves them. Absent when the registry has no configuration and no pending change.</p>"""
     created_at: "capo_agent_registry_control.types.date_timestamp.DateTimestamp"
     """<p>The timestamp when the registry was created</p>"""
     updated_at: "capo_agent_registry_control.types.date_timestamp.DateTimestamp"
@@ -112,6 +117,14 @@ def serialize_json(value: UpdateRegistryResponse) -> dict:
         out["autoDetection"] = (
             capo_agent_registry_control.types.auto_detection.serialize_json(
                 value["auto_detection"]
+            )
+        )
+    if "record_visibility_configuration_state" in value:
+        import capo_agent_registry_control.types.record_visibility_configuration_state
+
+        out["recordVisibilityConfigurationState"] = (
+            capo_agent_registry_control.types.record_visibility_configuration_state.serialize_json(
+                value["record_visibility_configuration_state"]
             )
         )
     import capo_agent_registry_control.types.date_timestamp
@@ -199,6 +212,14 @@ def deserialize_json(data: dict) -> UpdateRegistryResponse:
                 data["autoDetection"]
             )
         )
+    if data.get("recordVisibilityConfigurationState") is not None:
+        import capo_agent_registry_control.types.record_visibility_configuration_state
+
+        out["record_visibility_configuration_state"] = (
+            capo_agent_registry_control.types.record_visibility_configuration_state.deserialize_json(
+                data["recordVisibilityConfigurationState"]
+            )
+        )
     if data.get("createdAt") is not None:
         import capo_agent_registry_control.types.date_timestamp
 
@@ -232,4 +253,12 @@ def redact_sensitive(value: UpdateRegistryResponse) -> dict[str, Any]:
         out["description"] = "*** Sensitive Data Redacted ***"
     if "custom_metadata_schema_configuration" in value:
         out["custom_metadata_schema_configuration"] = "*** Sensitive Data Redacted ***"
+    if "record_visibility_configuration_state" in value:
+        import capo_agent_registry_control.types.record_visibility_configuration_state
+
+        out["record_visibility_configuration_state"] = (
+            capo_agent_registry_control.types.record_visibility_configuration_state.redact_sensitive(
+                value["record_visibility_configuration_state"]
+            )
+        )
     return out

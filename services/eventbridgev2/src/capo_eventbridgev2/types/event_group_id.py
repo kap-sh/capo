@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Event group ID for FIFO ordering."""
+"""<p>Event group ID for FIFO ordering.</p>"""
 EventGroupId: TypeAlias = str

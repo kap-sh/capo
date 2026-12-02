@@ -17,7 +17,7 @@ class MigrationCompactionSettings(TypedDict, closed=True):
     strategy: (
         "capo_s3tables.types.iceberg_compaction_strategy.IcebergCompactionStrategy"
     )
-    """<p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>"""
+    """<p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

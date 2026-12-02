@@ -2,8 +2,12 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The code that identifies why AWS Partner Central denied access to the requested operation.</p>"""
 AccessDeniedExceptionErrorCode: TypeAlias = Literal[
     "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE",
+    "SEARCH_OPPORTUNITIES_NOT_ENABLED",
+    "SEARCH_OPPORTUNITIES_DATA_NOT_ROUTED_TO_DDB",
+    "OPPORTUNITY_BULK_JOB_NOT_ENABLED",
 ]
 
 

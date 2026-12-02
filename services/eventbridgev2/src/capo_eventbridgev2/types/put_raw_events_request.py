@@ -13,15 +13,17 @@ if TYPE_CHECKING:
 
 class PutRawEventsRequest(TypedDict, closed=True):
     event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     entries: "capo_eventbridgev2.types.put_raw_events_request_entry_list.PutRawEventsRequestEntryList"
+    """<p>List of event entries to publish. Must contain at least one entry.</p>"""
     schema_registry_configuration: NotRequired[
         "capo_eventbridgev2.types.schema_registry_configuration.SchemaRegistryConfiguration"
     ]
-    """Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries. The registry is read with the caller's credentials, so the caller needs read access to the registry it references."""
+    """<p>Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries. The registry is read with the caller's credentials, so the caller needs read access to the registry it references.</p>"""
     deduplication_configuration: NotRequired[
         "capo_eventbridgev2.types.deduplication_configuration.DeduplicationConfiguration"
     ]
-    """Request-level deduplication settings, applied to every entry in the batch."""
+    """<p>Request-level deduplication settings, applied to every entry in the batch.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

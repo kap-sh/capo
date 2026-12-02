@@ -26,6 +26,7 @@ MlTools: TypeAlias = Literal[
     "RunningInstances",
     "Datasets",
     "Evaluators",
+    "Optimizer",
 ]
 
 

@@ -8,6 +8,8 @@ from capo_iam._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_iam.types.assertion_encryption_mode_type
+    import capo_iam.types.context_provider
+    import capo_iam.types.identity_center_instance_arn_type
     import capo_iam.types.private_key_type
     import capo_iam.types.saml_metadata_document_type
     import capo_iam.types.saml_provider_name_type
@@ -29,6 +31,12 @@ class CreateSAMLProviderRequest(TypedDict, closed=True):
     """<p>Specifies the encryption setting for the SAML provider.</p>"""
     add_private_key: NotRequired["capo_iam.types.private_key_type.privateKeyType"]
     """<p>The private key generated from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions.</p>"""
+    context_provider: NotRequired["capo_iam.types.context_provider.ContextProvider"]
+    """<p>The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p>"""
+    identity_center_instance_arn: NotRequired[
+        "capo_iam.types.identity_center_instance_arn_type.identityCenterInstanceArnType"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify <code>ContextProvider</code>.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -56,6 +64,19 @@ def serialize_query(
         )
     if "add_private_key" in value:
         pairs.append((f"{key_prefix}AddPrivateKey", str(value["add_private_key"])))
+    if "context_provider" in value:
+        import capo_iam.types.context_provider
+
+        capo_iam.types.context_provider.serialize_query(
+            value["context_provider"], pairs, f"{key_prefix}ContextProvider"
+        )
+    if "identity_center_instance_arn" in value:
+        pairs.append(
+            (
+                f"{key_prefix}IdentityCenterInstanceArn",
+                str(value["identity_center_instance_arn"]),
+            )
+        )
 
 
 def deserialize_query(el: Element) -> CreateSAMLProviderRequest:
@@ -87,6 +108,18 @@ def deserialize_query(el: Element) -> CreateSAMLProviderRequest:
     child_add_private_key = el.find("AddPrivateKey")
     if child_add_private_key is not None:
         out["add_private_key"] = str(child_add_private_key.text or "")
+    child_context_provider = el.find("ContextProvider")
+    if child_context_provider is not None:
+        import capo_iam.types.context_provider
+
+        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
+            child_context_provider
+        )
+    child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")
+    if child_identity_center_instance_arn is not None:
+        out["identity_center_instance_arn"] = str(
+            child_identity_center_instance_arn.text or ""
+        )
     return out
 
 

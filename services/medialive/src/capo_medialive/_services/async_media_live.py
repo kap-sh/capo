@@ -226,6 +226,7 @@ if TYPE_CHECKING:
     import capo_medialive.types.input_specification
     import capo_medialive.types.input_type
     import capo_medialive.types.input_vpc_request
+    import capo_medialive.types.jpeg_xs_input_specification
     import capo_medialive.types.linked_channel_settings
     import capo_medialive.types.list_alerts_request
     import capo_medialive.types.list_alerts_response
@@ -965,6 +966,9 @@ class AsyncMediaLiveClient:
         inference_settings: Optional[
             "capo_medialive.types.inference_settings.InferenceSettings"
         ] = None,
+        jpeg_xs_input_specification: Optional[
+            "capo_medialive.types.jpeg_xs_input_specification.JpegXsInputSpecification"
+        ] = None,
     ) -> "capo_medialive.types.create_channel_response.CreateChannelResponse":
         """Creates a new channel
 
@@ -986,6 +990,7 @@ class AsyncMediaLiveClient:
             linked_channel_settings: The linked channel settings for the channel.
             channel_security_groups: A list of IDs for all the Input Security Groups attached to the channel.
             inference_settings: Include this setting to include Elemental Inference features in this channel.
+            jpeg_xs_input_specification: Specification of JPEG XS inputs for this channel
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -1059,6 +1064,8 @@ class AsyncMediaLiveClient:
             input_["channel_security_groups"] = channel_security_groups
         if inference_settings is not None:
             input_["inference_settings"] = inference_settings
+        if jpeg_xs_input_specification is not None:
+            input_["jpeg_xs_input_specification"] = jpeg_xs_input_specification
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -7490,6 +7497,9 @@ class AsyncMediaLiveClient:
         special_router_settings: Optional[
             "capo_medialive.types.special_router_settings.SpecialRouterSettings"
         ] = None,
+        jpeg_xs_input_specification: Optional[
+            "capo_medialive.types.jpeg_xs_input_specification.JpegXsInputSpecification"
+        ] = None,
     ) -> "capo_medialive.types.update_channel_response.UpdateChannelResponse":
         """Updates a channel.
 
@@ -7509,6 +7519,7 @@ class AsyncMediaLiveClient:
             channel_security_groups: A list of IDs for all the Input Security Groups attached to the channel.
             inference_settings: Include this setting to include Elemental Inference features in this channel.
             special_router_settings: When using MediaConnect Router as the source of a MediaLive input there's a special handoff that occurs when a router output is created. This group of settings is set on your behalf by the MediaConnect Router service using this set of settings. This setting object can only by used by that service.
+            jpeg_xs_input_specification: Specification of JPEG XS inputs for this channel
 
         Raises:
             capo_medialive.errors.bad_gateway_exception.BadGatewayException: Placeholder documentation for BadGatewayException
@@ -7574,6 +7585,8 @@ class AsyncMediaLiveClient:
             input_["inference_settings"] = inference_settings
         if special_router_settings is not None:
             input_["special_router_settings"] = special_router_settings
+        if jpeg_xs_input_specification is not None:
+            input_["jpeg_xs_input_specification"] = jpeg_xs_input_specification
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

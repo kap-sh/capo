@@ -49,7 +49,7 @@ class FileSystemDescription(TypedDict, closed=True):
     performance_mode: "capo_efs.types.performance_mode.PerformanceMode"
     """<p>The performance mode of the file system.</p>"""
     encrypted: NotRequired["capo_efs.types.encrypted.Encrypted"]
-    """<p>A Boolean value that, if true, indicates that the file system is encrypted.</p>"""
+    """<p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems.</p>"""
     kms_key_id: NotRequired["capo_efs.types.kms_key_id.KmsKeyId"]
     """<p>The ID of an KMS key used to protect the encrypted file system.</p>"""
     throughput_mode: NotRequired["capo_efs.types.throughput_mode.ThroughputMode"]

@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_omics.types.run_output_uri
     import capo_omics.types.run_output_uri_prefix_mode
     import capo_omics.types.run_parameters
+    import capo_omics.types.run_parameters_uri_or_presigned_url
     import capo_omics.types.run_resource_digests
     import capo_omics.types.run_retention_mode
     import capo_omics.types.run_role_arn
@@ -144,6 +145,12 @@ class GetRunResponse(TypedDict, closed=True):
         "capo_omics.types.run_output_uri_prefix_mode.RunOutputUriPrefixMode"
     ]
     """<p>The service returns the value that the <code>StartRun</code> request specified for <code>outputUriPrefixMode</code>. The service returns <code>SERVICE_DEFINED</code> if the request did not specify a value.</p>"""
+    requester_pays_enabled: NotRequired["bool"]
+    """<p>Specifies whether this workflow run can read inputs from Amazon S3 buckets that use Requester Pays, as set in the <code>StartRun</code> or <code>StartRunBatch</code> request.</p>"""
+    parameters_uri: NotRequired[
+        "capo_omics.types.run_parameters_uri_or_presigned_url.RunParametersUriOrPresignedUrl"
+    ]
+    """<p>For a run that you started with <code>parametersUri</code>, the service returns the location of the run parameters in this field instead of <code>parameters</code>. The value is one of the following values:</p> <ul> <li> <p>A presigned HTTPS URL for the copy of the parameters file that Amazon Web Services HealthOmics stores for the run</p> </li> <li> <p>The S3 URI that you submitted, if Amazon Web Services HealthOmics has not stored a copy of the file yet or the run failed validation</p> </li> </ul> <p>A presigned URL expires after a limited time. Call <code>GetRun</code> again to get a new URL. Treat the URL as a credential and do not share it. If the run failed because the parameters were not valid, check <code>failureReason</code> and <code>statusMessage</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -267,6 +274,10 @@ def serialize_json(value: GetRunResponse) -> dict:
         out["sessionPolicy"] = value["session_policy"]
     if "output_uri_prefix_mode" in value:
         out["outputUriPrefixMode"] = value["output_uri_prefix_mode"]
+    if "requester_pays_enabled" in value:
+        out["requesterPaysEnabled"] = value["requester_pays_enabled"]
+    if "parameters_uri" in value:
+        out["parametersUri"] = value["parameters_uri"]
     return out
 
 
@@ -392,4 +403,8 @@ def deserialize_json(data: dict) -> GetRunResponse:
         out["session_policy"] = data["sessionPolicy"]
     if data.get("outputUriPrefixMode") is not None:
         out["output_uri_prefix_mode"] = data["outputUriPrefixMode"]
+    if data.get("requesterPaysEnabled") is not None:
+        out["requester_pays_enabled"] = data["requesterPaysEnabled"]
+    if data.get("parametersUri") is not None:
+        out["parameters_uri"] = data["parametersUri"]
     return out

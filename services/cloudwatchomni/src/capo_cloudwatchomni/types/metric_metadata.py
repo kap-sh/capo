@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.metadata_attribute_map
     import capo_cloudwatchomni.types.metric_aggregation_temporality
     import capo_cloudwatchomni.types.metric_monotonicity
+    import capo_cloudwatchomni.types.metric_operation_list
     import capo_cloudwatchomni.types.metric_semantics
 
 
@@ -32,6 +33,10 @@ class MetricMetadata(TypedDict, closed=True):
         "capo_cloudwatchomni.types.metric_monotonicity.MetricMonotonicity"
     ]
     """Whether the selected Sum metric stream represented by this metadata entry is a non-negative accumulation. Absent for metrics other than Sum or when the information is unavailable."""
+    operations: NotRequired[
+        "capo_cloudwatchomni.types.metric_operation_list.MetricOperationList"
+    ]
+    """Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown."""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -73,6 +78,14 @@ def serialize_cbor(value: MetricMetadata) -> dict:
                 value["monotonicity"]
             )
         )
+    if "operations" in value:
+        import capo_cloudwatchomni.types.metric_operation_list
+
+        out["operations"] = (
+            capo_cloudwatchomni.types.metric_operation_list.serialize_cbor(
+                value["operations"]
+            )
+        )
     return out
 
 
@@ -112,6 +125,14 @@ def deserialize_cbor(data: dict) -> MetricMetadata:
         out["monotonicity"] = (
             capo_cloudwatchomni.types.metric_monotonicity.deserialize_cbor(
                 data["monotonicity"]
+            )
+        )
+    if data.get("operations") is not None:
+        import capo_cloudwatchomni.types.metric_operation_list
+
+        out["operations"] = (
+            capo_cloudwatchomni.types.metric_operation_list.deserialize_cbor(
+                data["operations"]
             )
         )
     return out

@@ -21,13 +21,13 @@ class SageMakerAlgorithmFulfillmentOption(TypedDict, closed=True):
     fulfillment_option_version: NotRequired["str"]
     """<p>The version identifier of the fulfillment option.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to use this SageMaker algorithm.</p>"""
     recommendation: NotRequired[
         "capo_marketplace_discovery.types.sage_maker_algorithm_recommendation.SageMakerAlgorithmRecommendation"
     ]
-    """<p>Recommended instance types for training and inference with this algorithm.</p>"""
+    """<p>The recommended instance types for training and inference with this algorithm.</p>"""
 
 
 # --- restJson1 ser/de ---

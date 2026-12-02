@@ -20,8 +20,8 @@ class ResourceNotFoundException_(TypedDict, closed=True):
     """<p>The name of the Amazon resource.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceNotFoundException_) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ResourceNotFoundException_) -> dict:
     out: dict = {}
     if "message" in value:
         out["Message"] = value["message"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ResourceNotFoundException_) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceNotFoundException_:
+def deserialize_json(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -62,7 +62,7 @@ class ResourceNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(deserialize_json(data), message, response=response)

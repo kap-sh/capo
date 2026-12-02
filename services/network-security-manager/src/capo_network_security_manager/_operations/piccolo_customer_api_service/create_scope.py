@@ -24,6 +24,7 @@ import capo_network_security_manager.types.create_scope_output
 import capo_network_security_manager.types.date_timestamp
 import capo_network_security_manager.types.entity_status
 import capo_network_security_manager.types.scope_configuration
+import capo_network_security_manager.types.specialized_scope_type
 import capo_network_security_manager.types.tag_map
 from capo_network_security_manager._protocol.errors import parse_error_metadata_json
 from capo_network_security_manager._rule_engine._endpoint_rule_set import (

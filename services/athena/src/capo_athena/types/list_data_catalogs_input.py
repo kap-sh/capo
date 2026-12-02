@@ -21,24 +21,12 @@ class ListDataCatalogsInput(TypedDict, closed=True):
     """<p>The name of the workgroup. Required if making an IAM Identity Center request.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataCatalogsInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListDataCatalogsInput) -> dict:
     out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListDataCatalogsInput:
+def deserialize_json(data: dict) -> ListDataCatalogsInput:
     out: ListDataCatalogsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
     return out

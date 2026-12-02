@@ -10,21 +10,19 @@ UnprocessedPreparedStatementNameList: TypeAlias = list[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnprocessedPreparedStatementNameList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: UnprocessedPreparedStatementNameList) -> list:
     import capo_athena.types.unprocessed_prepared_statement_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_athena.types.unprocessed_prepared_statement_name.serialize_aws_json_1_1(
-                item
-            )
+            capo_athena.types.unprocessed_prepared_statement_name.serialize_json(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> UnprocessedPreparedStatementNameList:
+def deserialize_json(data: list) -> UnprocessedPreparedStatementNameList:
     import capo_athena.types.unprocessed_prepared_statement_name
 
     out: UnprocessedPreparedStatementNameList = []
@@ -32,8 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> UnprocessedPreparedStatementNameList
         if item is None:
             continue
         out.append(
-            capo_athena.types.unprocessed_prepared_statement_name.deserialize_aws_json_1_1(
-                item
-            )
+            capo_athena.types.unprocessed_prepared_statement_name.deserialize_json(item)
         )
     return out

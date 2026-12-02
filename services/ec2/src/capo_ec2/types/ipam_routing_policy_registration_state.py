@@ -14,6 +14,7 @@ IpamRoutingPolicyRegistrationState: TypeAlias = Literal[
     "update-complete",
     "delete-in-progress",
     "delete-complete",
+    "disable-complete",
 ]
 
 

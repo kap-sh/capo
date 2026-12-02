@@ -22,6 +22,7 @@ import capo_cloudfront.errors.resource_in_use
 import capo_cloudfront.types.connection_group
 import capo_cloudfront.types.update_connection_group_request
 import capo_cloudfront.types.update_connection_group_result
+import capo_cloudfront.types.viewer_fallback
 from capo_cloudfront._protocol.errors import find_error_element, parse_error_metadata
 from capo_cloudfront._protocol.xml import Element, SubElement, fromstring, tostring
 from capo_cloudfront._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -158,6 +159,8 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "if_match" in input_:
         headers["If-Match"] = input_["if_match"]
+    import capo_cloudfront.types.viewer_fallback
+
     root = Element("UpdateConnectionGroupRequest")
     if "ipv6_enabled" in input_:
         SubElement(root, "Ipv6Enabled").text = (
@@ -167,6 +170,10 @@ def build_request(
         SubElement(root, "AnycastIpListId").text = input_["anycast_ip_list_id"]
     if "enabled" in input_:
         SubElement(root, "Enabled").text = "true" if input_["enabled"] else "false"
+    if "viewer_fallback" in input_:
+        capo_cloudfront.types.viewer_fallback.serialize_xml(
+            input_["viewer_fallback"], root, "ViewerFallback"
+        )
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

@@ -76,11 +76,13 @@ class DefaultRunSetting(TypedDict, closed=True):
     session_policy: NotRequired["capo_omics.types.session_policy.SessionPolicy"]
     """<p>Optional inline policy json for scoping down permissions via a session policy on the IAM role provided in the roleArn parameter.</p>"""
     engine_settings: NotRequired["capo_omics.types.engine_settings.EngineSettings"]
-    """<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles).</p>"""
+    """<p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).</p>"""
     scratch_storage_mode: NotRequired[
         "capo_omics.types.scratch_storage_mode.ScratchStorageMode"
     ]
     """<p>Optional configuration for enabling scratch ephemeral storage mounted at /tmp. If not specified, this will default to SHARED. This configuration is applicable only for CPU tasks. For tasks using GPUs, scratch storage is always LOCAL.</p>"""
+    requester_pays_enabled: NotRequired["bool"]
+    """<p>Specifies whether each workflow run in the batch can read inputs from Amazon Simple Storage Service (Amazon S3) buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is <code>false</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -132,6 +134,8 @@ def serialize_json(value: DefaultRunSetting) -> dict:
         out["engineSettings"] = value["engine_settings"]
     if "scratch_storage_mode" in value:
         out["scratchStorageMode"] = value["scratch_storage_mode"]
+    if "requester_pays_enabled" in value:
+        out["requesterPaysEnabled"] = value["requester_pays_enabled"]
     return out
 
 
@@ -189,4 +193,6 @@ def deserialize_json(data: dict) -> DefaultRunSetting:
         out["engine_settings"] = data["engineSettings"]
     if data.get("scratchStorageMode") is not None:
         out["scratch_storage_mode"] = data["scratchStorageMode"]
+    if data.get("requesterPaysEnabled") is not None:
+        out["requester_pays_enabled"] = data["requesterPaysEnabled"]
     return out

@@ -12,6 +12,7 @@ IpamPoolAllocationResourceType: TypeAlias = Literal[
     "subnet",
     "eip",
     "anycast-ip-list",
+    "virtual-edge-network-gateway-allowed-advertisement",
 ]
 
 

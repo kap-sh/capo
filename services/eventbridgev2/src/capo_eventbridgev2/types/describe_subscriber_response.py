@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_eventbridgev2.types.retry_policy
     import capo_eventbridgev2.types.starting_position
     import capo_eventbridgev2.types.subscriber_arn
+    import capo_eventbridgev2.types.subscriber_details
     import capo_eventbridgev2.types.subscriber_name
     import capo_eventbridgev2.types.subscriber_state
     import capo_eventbridgev2.types.timestamp
@@ -25,41 +26,58 @@ if TYPE_CHECKING:
 
 class DescribeSubscriberResponse(TypedDict, closed=True):
     subscriber_arn: NotRequired["capo_eventbridgev2.types.subscriber_arn.SubscriberArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>"""
     name: NotRequired["capo_eventbridgev2.types.subscriber_name.SubscriberName"]
+    """<p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>"""
     event_bus_arn: NotRequired["capo_eventbridgev2.types.event_bus_arn.EventBusArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     invoke_configuration: NotRequired[
         "capo_eventbridgev2.types.invoke_configuration.InvokeConfiguration"
     ]
+    """<p>Configuration for how the subscriber invokes its target.</p>"""
     description: NotRequired["capo_eventbridgev2.types.description.Description"]
+    """<p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>"""
     filter_configuration: NotRequired[
         "capo_eventbridgev2.types.filter_configuration.FilterConfiguration"
     ]
+    """<p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:{}</code> clears the existing filter. Any non-empty shape (including <code>{Language:X}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>"""
     type: NotRequired["capo_eventbridgev2.types.ordering_type.OrderingType"]
+    """<p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>"""
     starting_position: NotRequired[
         "capo_eventbridgev2.types.starting_position.StartingPosition"
     ]
+    """<p>Starting position for a subscriber.</p>"""
     point_in_time_configuration: NotRequired[
         "capo_eventbridgev2.types.point_in_time_configuration.PointInTimeConfiguration"
     ]
+    """<p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>"""
     batch_configuration: NotRequired[
         "capo_eventbridgev2.types.batch_configuration.BatchConfiguration"
     ]
+    """<p>Batching configuration for a subscriber.</p>"""
     transformer: NotRequired["capo_eventbridgev2.types.transformer.Transformer"]
-    """Absent for universal (aws-sdk) targets, whose input transformation is UniversalTargetParameters.Input."""
+    """<p>Transformer configuration for a subscriber.</p>"""
     retry_policy: NotRequired["capo_eventbridgev2.types.retry_policy.RetryPolicy"]
+    """<p>Retry policy for a subscriber.</p>"""
     on_failure_configuration: NotRequired[
         "capo_eventbridgev2.types.on_failure_configuration.OnFailureConfiguration"
     ]
+    """<p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>"""
     log_configuration: NotRequired[
         "capo_eventbridgev2.types.log_configuration.LogConfiguration"
     ]
+    """<p>Log configuration for a subscriber.</p>"""
     state: NotRequired["capo_eventbridgev2.types.subscriber_state.SubscriberState"]
+    """<p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>"""
     revoked: NotRequired["bool"]
-    """True when the bus owner has revoked this subscriber. Present only when true, so an absent member means the subscriber is not revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked subscriber fail with InvalidStateException, except DeleteSubscriber, which stays available so a revoked subscriber can still be cleaned up."""
+    """<p>True when the bus owner has revoked this subscriber. Present only when true, so an absent member means the subscriber is not revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked subscriber fail with InvalidStateException, except DeleteSubscriber, which stays available so a revoked subscriber can still be cleaned up.</p>"""
     creation_time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the subscriber was created."""
+    """<p>The time the subscriber was created.</p>"""
     last_modified_time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the subscriber was last modified."""
+    """<p>The time the subscriber was last modified.</p>"""
+    subscriber_details: NotRequired[
+        "capo_eventbridgev2.types.subscriber_details.SubscriberDetails"
+    ]
 
 
 # --- rpcv2Cbor ser/de ---
@@ -167,6 +185,14 @@ def serialize_cbor(value: DescribeSubscriberResponse) -> dict:
         out["LastModifiedTime"] = capo_eventbridgev2.types.timestamp.serialize_cbor(
             value["last_modified_time"]
         )
+    if "subscriber_details" in value:
+        import capo_eventbridgev2.types.subscriber_details
+
+        out["SubscriberDetails"] = (
+            capo_eventbridgev2.types.subscriber_details.serialize_cbor(
+                value["subscriber_details"]
+            )
+        )
     return out
 
 
@@ -273,6 +299,14 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
 
         out["last_modified_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
             data["LastModifiedTime"]
+        )
+    if data.get("SubscriberDetails") is not None:
+        import capo_eventbridgev2.types.subscriber_details
+
+        out["subscriber_details"] = (
+            capo_eventbridgev2.types.subscriber_details.deserialize_cbor(
+                data["SubscriberDetails"]
+            )
         )
     return out
 

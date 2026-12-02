@@ -30,9 +30,9 @@ class Ec2ImageBuilderComponentFulfillmentOption(TypedDict, closed=True):
     aws_supported_services: NotRequired[
         "capo_marketplace_discovery.types.aws_supported_service_list.AwsSupportedServiceList"
     ]
-    """<p>The AWS services supported by this EC2 Image Builder component.</p>"""
+    """<p>The AWS services that this EC2 Image Builder component supports.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to deploy and use this EC2 Image Builder component.</p>"""
 

@@ -20,23 +20,21 @@ class QueryResultsS3AccessGrantsConfiguration(TypedDict, closed=True):
     """<p>The authentication type used for Amazon S3 access grants. Currently, only <code>DIRECTORY_IDENTITY</code> is supported.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryResultsS3AccessGrantsConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryResultsS3AccessGrantsConfiguration) -> dict:
     out: dict = {}
     out["EnableS3AccessGrants"] = value["enable_s3_access_grants"]
     if "create_user_level_prefix" in value:
         out["CreateUserLevelPrefix"] = value["create_user_level_prefix"]
     import capo_athena.types.authentication_type
 
-    out["AuthenticationType"] = (
-        capo_athena.types.authentication_type.serialize_aws_json_1_1(
-            value["authentication_type"]
-        )
+    out["AuthenticationType"] = capo_athena.types.authentication_type.serialize_json(
+        value["authentication_type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryResultsS3AccessGrantsConfiguration:
+def deserialize_json(data: dict) -> QueryResultsS3AccessGrantsConfiguration:
     out: QueryResultsS3AccessGrantsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableS3AccessGrants") is not None:
         out["enable_s3_access_grants"] = data["EnableS3AccessGrants"]
@@ -48,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueryResultsS3AccessGrantsConfigurat
         import capo_athena.types.authentication_type
 
         out["authentication_type"] = (
-            capo_athena.types.authentication_type.deserialize_aws_json_1_1(
+            capo_athena.types.authentication_type.deserialize_json(
                 data["AuthenticationType"]
             )
         )

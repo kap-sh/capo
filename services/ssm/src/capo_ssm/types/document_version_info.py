@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_ssm.types.boolean
+    import capo_ssm.types.cloud_provider_list
     import capo_ssm.types.date_time
     import capo_ssm.types.document_display_name
     import capo_ssm.types.document_format
@@ -44,6 +45,8 @@ class DocumentVersionInfo(TypedDict, closed=True):
     """<p>A message returned by Amazon Web Services Systems Manager that explains the <code>Status</code> value. For example, a <code>Failed</code> status might be explained by the <code>StatusInformation</code> message, "The specified S3 bucket doesn't exist. Verify that the URL of the S3 bucket is correct."</p>"""
     review_status: NotRequired["capo_ssm.types.review_status.ReviewStatus"]
     """<p>The current status of the approval review for the latest version of the document.</p>"""
+    cloud_providers: NotRequired["capo_ssm.types.cloud_provider_list.CloudProviderList"]
+    """<p>This field specifies the cloud providers that this version of the document can run against.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -83,6 +86,14 @@ def serialize_aws_json_1_1(value: DocumentVersionInfo) -> dict:
 
         out["ReviewStatus"] = capo_ssm.types.review_status.serialize_aws_json_1_1(
             value["review_status"]
+        )
+    if "cloud_providers" in value:
+        import capo_ssm.types.cloud_provider_list
+
+        out["CloudProviders"] = (
+            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+                value["cloud_providers"]
+            )
         )
     return out
 
@@ -128,5 +139,13 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentVersionInfo:
 
         out["review_status"] = capo_ssm.types.review_status.deserialize_aws_json_1_1(
             data["ReviewStatus"]
+        )
+    if data.get("CloudProviders") is not None:
+        import capo_ssm.types.cloud_provider_list
+
+        out["cloud_providers"] = (
+            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+                data["CloudProviders"]
+            )
         )
     return out

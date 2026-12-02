@@ -47,6 +47,14 @@ class ClusterPendingModifiedValues(TypedDict, closed=True):
     certificate_details: NotRequired[
         "capo_rds.types.certificate_details.CertificateDetails"
     ]
+    vpc_networking_enabled: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Indicates whether the DB cluster will use VPC networking after a pending networking change completes. For a pending move to a different DB subnet group, the value is <code>true</code>.</p> <p>Valid for Cluster Type: Aurora DB clusters only</p>"""
+    internet_access_gateway_enabled: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Indicates whether the DB cluster will use an internet access gateway after a pending networking change completes.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -105,6 +113,20 @@ def serialize_query(
 
         capo_rds.types.certificate_details.serialize_query(
             value["certificate_details"], pairs, f"{key_prefix}CertificateDetails"
+        )
+    if "vpc_networking_enabled" in value:
+        pairs.append(
+            (
+                f"{key_prefix}VPCNetworkingEnabled",
+                "true" if value["vpc_networking_enabled"] else "false",
+            )
+        )
+    if "internet_access_gateway_enabled" in value:
+        pairs.append(
+            (
+                f"{key_prefix}InternetAccessGatewayEnabled",
+                "true" if value["internet_access_gateway_enabled"] else "false",
+            )
         )
 
 
@@ -165,6 +187,16 @@ def deserialize_query(el: Element) -> ClusterPendingModifiedValues:
                 child_certificate_details
             )
         )
+    child_vpc_networking_enabled = el.find("VPCNetworkingEnabled")
+    if child_vpc_networking_enabled is not None:
+        out["vpc_networking_enabled"] = (
+            child_vpc_networking_enabled.text or ""
+        ).lower() == "true"
+    child_internet_access_gateway_enabled = el.find("InternetAccessGatewayEnabled")
+    if child_internet_access_gateway_enabled is not None:
+        out["internet_access_gateway_enabled"] = (
+            child_internet_access_gateway_enabled.text or ""
+        ).lower() == "true"
     return out
 
 

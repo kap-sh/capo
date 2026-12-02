@@ -7,12 +7,12 @@ class DeleteSystemTableConfigurationOutput(TypedDict, closed=True):
     pass
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSystemTableConfigurationOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: DeleteSystemTableConfigurationOutput) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteSystemTableConfigurationOutput:
+def deserialize_json(data: dict) -> DeleteSystemTableConfigurationOutput:
     out: DeleteSystemTableConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

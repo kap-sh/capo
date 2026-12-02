@@ -8,22 +8,22 @@ if TYPE_CHECKING:
 EngineVersionsList: TypeAlias = list["capo_athena.types.engine_version.EngineVersion"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EngineVersionsList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: EngineVersionsList) -> list:
     import capo_athena.types.engine_version
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.engine_version.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.engine_version.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EngineVersionsList:
+def deserialize_json(data: list) -> EngineVersionsList:
     import capo_athena.types.engine_version
 
     out: EngineVersionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.engine_version.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.engine_version.deserialize_json(item))
     return out

@@ -48,6 +48,8 @@ class BackupVaultListMember(TypedDict, closed=True):
         "capo_backup.types.encryption_key_type.EncryptionKeyType"
     ]
     """<p>The type of encryption key used for the backup vault. Valid values are CUSTOMER_MANAGED_KMS_KEY for customer-managed keys or Amazon Web Services_OWNED_KMS_KEY for Amazon Web Services-owned keys.</p>"""
+    appliance_arn: NotRequired["capo_backup.types.arn.ARN"]
+    """<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -96,6 +98,8 @@ def serialize_json(value: BackupVaultListMember) -> dict:
         out["EncryptionKeyType"] = capo_backup.types.encryption_key_type.serialize_json(
             value["encryption_key_type"]
         )
+    if "appliance_arn" in value:
+        out["ApplianceArn"] = value["appliance_arn"]
     return out
 
 
@@ -151,4 +155,6 @@ def deserialize_json(data: dict) -> BackupVaultListMember:
                 data["EncryptionKeyType"]
             )
         )
+    if data.get("ApplianceArn") is not None:
+        out["appliance_arn"] = data["ApplianceArn"]
     return out

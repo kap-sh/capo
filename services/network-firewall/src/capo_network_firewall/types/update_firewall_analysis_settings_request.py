@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_network_firewall.types.enabled_analysis_types
+    import capo_network_firewall.types.firewall_type
     import capo_network_firewall.types.resource_arn
     import capo_network_firewall.types.resource_name
     import capo_network_firewall.types.update_token
@@ -22,6 +23,8 @@ class UpdateFirewallAnalysisSettingsRequest(TypedDict, closed=True):
     """<p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>"""
     update_token: NotRequired["capo_network_firewall.types.update_token.UpdateToken"]
     """<p>An optional token that you can use for optimistic locking. Network Firewall returns a token to your requests that access the firewall. The token marks the state of the firewall resource at the time of the request. </p> <p>To make an unconditional change to the firewall, omit the token in your update request. Without the token, Network Firewall performs your updates regardless of whether the firewall has changed since you last retrieved it.</p> <p>To make a conditional change to the firewall, provide the token in your update request. Network Firewall uses the token to ensure that the firewall hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall again to get a current copy of it with a new token. Reapply your changes as needed, then try the operation again using the new token. </p>"""
+    firewall_type: NotRequired["capo_network_firewall.types.firewall_type.FirewallType"]
+    """<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -41,6 +44,14 @@ def serialize_aws_json_1_0(value: UpdateFirewallAnalysisSettingsRequest) -> dict
         out["FirewallName"] = value["firewall_name"]
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = (
+            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+                value["firewall_type"]
+            )
+        )
     return out
 
 
@@ -60,6 +71,14 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateFirewallAnalysisSettingsReques
         out["firewall_name"] = data["FirewallName"]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
+                data["FirewallType"]
+            )
+        )
     return out
 
 
@@ -80,6 +99,12 @@ def serialize_cbor(value: UpdateFirewallAnalysisSettingsRequest) -> dict:
         out["FirewallName"] = value["firewall_name"]
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+            value["firewall_type"]
+        )
     return out
 
 
@@ -99,4 +124,12 @@ def deserialize_cbor(data: dict) -> UpdateFirewallAnalysisSettingsRequest:
         out["firewall_name"] = data["FirewallName"]
     if data.get("UpdateToken") is not None:
         out["update_token"] = data["UpdateToken"]
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_cbor(
+                data["FirewallType"]
+            )
+        )
     return out

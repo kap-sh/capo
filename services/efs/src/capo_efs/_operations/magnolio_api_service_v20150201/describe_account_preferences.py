@@ -97,12 +97,12 @@ def build_request(
     )  # noqa: F841
     url = endpoint.url.rstrip("/") + "/2015-02-01/account-preferences"
     params: list[tuple[str, str]] = []
+    if "next_token" in input_:
+        params.append(("NextToken", input_["next_token"]))
+    if "max_results" in input_:
+        params.append(("MaxResults", str(input_["max_results"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    body: bytes | None = json.dumps(
-        capo_efs.types.describe_account_preferences_request.serialize_json(input_),
-        allow_nan=False,
-    ).encode()
-    headers["content-type"] = "application/json"
+    body: bytes | None = b""
     signer = (
         None
         if options.anonymous

@@ -17,6 +17,7 @@ import capo_glue.errors.entity_not_found_exception
 import capo_glue.errors.internal_service_exception
 import capo_glue.errors.invalid_input_exception
 import capo_glue.errors.throttling_exception
+import capo_glue.types.asset_form_input_map
 import capo_glue.types.asset_form_map
 import capo_glue.types.created_at
 import capo_glue.types.put_asset_request

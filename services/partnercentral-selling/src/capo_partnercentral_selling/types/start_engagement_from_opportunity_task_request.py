@@ -24,6 +24,7 @@ class StartEngagementFromOpportunityTaskRequest(TypedDict, closed=True):
     )
     """<p>The unique identifier of the opportunity from which the engagement task is to be initiated. This helps ensure that the task is applied to the correct opportunity.</p>"""
     aws_submission: "capo_partnercentral_selling.types.aws_submission.AwsSubmission"
+    """<p>Specifies the level of AWS involvement for the opportunity. The value includes the involvement type and the visibility of that involvement.</p>"""
     tags: NotRequired["capo_partnercentral_selling.types.tag_list.TagList"]
     """<p>A map of the key-value pairs of the tag or tags to assign.</p>"""
 

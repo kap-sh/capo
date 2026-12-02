@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_codeconnections.types.host_arn
     import capo_codeconnections.types.provider_type
     import capo_codeconnections.types.tag_list
+    import capo_codeconnections.types.url
 
 
 class CreateConnectionInput(TypedDict, closed=True):
@@ -20,6 +21,8 @@ class CreateConnectionInput(TypedDict, closed=True):
     """<p>The key-value pair to use when tagging the resource.</p>"""
     host_arn: NotRequired["capo_codeconnections.types.host_arn.HostArn"]
     """<p>The Amazon Resource Name (ARN) of the host associated with the connection to be created.</p>"""
+    provider_endpoint: NotRequired["capo_codeconnections.types.url.Url"]
+    """<p>The endpoint of the ghe.com tenant where your organization resides. Provide this parameter only when <code>ProviderType</code> is <code>GitHubEnterpriseCloudDataResidency</code>. Leave this parameter empty for all other provider types.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -42,6 +45,8 @@ def serialize_aws_json_1_0(value: CreateConnectionInput) -> dict:
         )
     if "host_arn" in value:
         out["HostArn"] = value["host_arn"]
+    if "provider_endpoint" in value:
+        out["ProviderEndpoint"] = value["provider_endpoint"]
     return out
 
 
@@ -67,6 +72,8 @@ def deserialize_aws_json_1_0(data: dict) -> CreateConnectionInput:
         )
     if data.get("HostArn") is not None:
         out["host_arn"] = data["HostArn"]
+    if data.get("ProviderEndpoint") is not None:
+        out["provider_endpoint"] = data["ProviderEndpoint"]
     return out
 
 
@@ -86,6 +93,8 @@ def serialize_cbor(value: CreateConnectionInput) -> dict:
         out["Tags"] = capo_codeconnections.types.tag_list.serialize_cbor(value["tags"])
     if "host_arn" in value:
         out["HostArn"] = value["host_arn"]
+    if "provider_endpoint" in value:
+        out["ProviderEndpoint"] = value["provider_endpoint"]
     return out
 
 
@@ -109,4 +118,6 @@ def deserialize_cbor(data: dict) -> CreateConnectionInput:
         out["tags"] = capo_codeconnections.types.tag_list.deserialize_cbor(data["Tags"])
     if data.get("HostArn") is not None:
         out["host_arn"] = data["HostArn"]
+    if data.get("ProviderEndpoint") is not None:
+        out["provider_endpoint"] = data["ProviderEndpoint"]
     return out

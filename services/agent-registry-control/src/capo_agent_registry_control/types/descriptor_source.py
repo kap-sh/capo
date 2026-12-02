@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.agentregistrycontrol#DescriptorSource``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -37,6 +37,19 @@ def deserialize_json(data: dict) -> DescriptorSource:
         out["from_url"] = (
             capo_agent_registry_control.types.descriptor_source_from_url.deserialize_json(
                 data["fromUrl"]
+            )
+        )
+    return out
+
+
+def redact_sensitive(value: DescriptorSource) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "from_url" in value:
+        import capo_agent_registry_control.types.descriptor_source_from_url
+
+        out["from_url"] = (
+            capo_agent_registry_control.types.descriptor_source_from_url.redact_sensitive(
+                value["from_url"]
             )
         )
     return out

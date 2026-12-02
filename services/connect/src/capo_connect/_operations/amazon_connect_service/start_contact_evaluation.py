@@ -19,6 +19,7 @@ import capo_connect.errors.resource_not_found_exception
 import capo_connect.errors.service_quota_exceeded_exception
 import capo_connect.errors.throttling_exception
 import capo_connect.types.auto_evaluation_configuration
+import capo_connect.types.evaluation_contact_participant
 import capo_connect.types.start_contact_evaluation_request
 import capo_connect.types.start_contact_evaluation_response
 import capo_connect.types.tag_map

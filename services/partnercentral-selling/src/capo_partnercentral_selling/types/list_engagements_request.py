@@ -35,6 +35,7 @@ class ListEngagementsRequest(TypedDict, closed=True):
     sort: NotRequired[
         "capo_partnercentral_selling.types.engagement_sort.EngagementSort"
     ]
+    """<p>Specifies how to sort the returned engagements.</p>"""
     max_results: NotRequired[
         "capo_partnercentral_selling.types.engagement_page_size.EngagementPageSize"
     ]

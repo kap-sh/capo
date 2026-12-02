@@ -25,6 +25,7 @@ nav = [
     ] },
     { "Paginators" = [
       "sync-client/paginators/iter_list_discoverable_registry_records.md",
+      "sync-client/paginators/iter_search_discoverable_registry_records.md",
     ] },
   ] },
   { "AsyncAgentRegistryClient" = [
@@ -36,6 +37,7 @@ nav = [
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_list_discoverable_registry_records.md",
+      "async-client/paginators/iter_search_discoverable_registry_records.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

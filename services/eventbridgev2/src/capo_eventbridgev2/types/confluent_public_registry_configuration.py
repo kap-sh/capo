@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ConfluentPublicRegistryConfiguration(TypedDict, closed=True):
     connection_arn: "capo_eventbridgev2.types.connection_arn.ConnectionArn"
-    """EventBridge Connection ARN that provides API Key or OAuth credentials for the registry."""
+    """<p>EventBridge Connection ARN that provides API Key or OAuth credentials for the registry.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

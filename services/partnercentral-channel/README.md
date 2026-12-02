@@ -33,8 +33,8 @@ from capo_partnercentral_channel import AsyncPartnerCentralChannelClient
 
 async def main():
     async with AsyncPartnerCentralChannelClient() as partner_central_channel:
-        # Example: paginate over list_channel_handshakes
-        async for item in partner_central_channel.iter_list_channel_handshakes():
+        # Example: paginate over list_channel_contracts
+        async for item in partner_central_channel.iter_list_channel_contracts():
             print(item)
 ```
 

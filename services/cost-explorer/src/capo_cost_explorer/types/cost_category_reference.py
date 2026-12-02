@@ -41,7 +41,7 @@ class CostCategoryReference(TypedDict, closed=True):
     supported_resource_types: NotRequired[
         "capo_cost_explorer.types.resource_types.ResourceTypes"
     ]
-    """<p> The resource types supported by a specific cost category. </p>"""
+    """<p> The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>. </p>"""
 
 
 # --- awsJson1_1 ser/de ---

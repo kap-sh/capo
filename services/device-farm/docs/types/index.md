@@ -82,6 +82,7 @@
 - [DeviceProxyPort](device_proxy_port.md)
 - [DeviceSelectionConfiguration](device_selection_configuration.md)
 - [DeviceSelectionResult](device_selection_result.md)
+- [DeviceType](device_type.md)
 - [Devices](devices.md)
 - [Double](double.md)
 - [EnvironmentVariable](environment_variable.md)

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_kafka.types.__double
     import capo_kafka.types.__list_of__string
     import capo_kafka.types.__string
+    import capo_kafka.types.broker_node_type
     import capo_kafka.types.broker_software_info
 
 
@@ -16,6 +17,8 @@ class BrokerNodeInfo(TypedDict, closed=True):
     """<p>The attached elastic network interface of the broker.</p>"""
     broker_id: NotRequired["capo_kafka.types.__double.__double"]
     """<p>The ID of the broker.</p>"""
+    broker_node_type: NotRequired["capo_kafka.types.broker_node_type.BrokerNodeType"]
+    """<p>Whether this broker is a Standard broker or an Express broker. While an UpdateBrokerType operation upgrades a cluster in place from Standard brokers to Express brokers, the cluster contains brokers of both types and this field tells them apart.</p>"""
     client_subnet: NotRequired["capo_kafka.types.__string.__string"]
     """<p>The client subnet to which this broker node belongs.</p>"""
     client_vpc_ip_address: NotRequired["capo_kafka.types.__string.__string"]
@@ -42,6 +45,12 @@ def serialize_json(value: BrokerNodeInfo) -> dict:
             else "-Infinity"
             if value["broker_id"] == float("-inf")
             else value["broker_id"]
+        )
+    if "broker_node_type" in value:
+        import capo_kafka.types.broker_node_type
+
+        out["brokerNodeType"] = capo_kafka.types.broker_node_type.serialize_json(
+            value["broker_node_type"]
         )
     if "client_subnet" in value:
         out["clientSubnet"] = value["client_subnet"]
@@ -70,6 +79,12 @@ def deserialize_json(data: dict) -> BrokerNodeInfo:
         out["attached_eni_id"] = data["attachedENIId"]
     if data.get("brokerId") is not None:
         out["broker_id"] = float(data["brokerId"])
+    if data.get("brokerNodeType") is not None:
+        import capo_kafka.types.broker_node_type
+
+        out["broker_node_type"] = capo_kafka.types.broker_node_type.deserialize_json(
+            data["brokerNodeType"]
+        )
     if data.get("clientSubnet") is not None:
         out["client_subnet"] = data["clientSubnet"]
     if data.get("clientVpcIpAddress") is not None:

@@ -43,8 +43,8 @@ class ResultConfigurationUpdates(TypedDict, closed=True):
     """<p>If set to <code>true</code>, indicates that the previously-specified ACL configuration for queries in this workgroup should be ignored and set to null. If set to <code>false</code> or not set, and a value is present in the <code>AclConfiguration</code> of <code>ResultConfigurationUpdates</code>, the <code>AclConfiguration</code> in the workgroup's <code>ResultConfiguration</code> is updated with the new value. For more information, see <a href="https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html">Workgroup Settings Override Client-Side Settings</a>.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResultConfigurationUpdates) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ResultConfigurationUpdates) -> dict:
     out: dict = {}
     if "output_location" in value:
         out["OutputLocation"] = value["output_location"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: ResultConfigurationUpdates) -> dict:
         import capo_athena.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_athena.types.encryption_configuration.serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -67,17 +67,15 @@ def serialize_aws_json_1_1(value: ResultConfigurationUpdates) -> dict:
     if "acl_configuration" in value:
         import capo_athena.types.acl_configuration
 
-        out["AclConfiguration"] = (
-            capo_athena.types.acl_configuration.serialize_aws_json_1_1(
-                value["acl_configuration"]
-            )
+        out["AclConfiguration"] = capo_athena.types.acl_configuration.serialize_json(
+            value["acl_configuration"]
         )
     if "remove_acl_configuration" in value:
         out["RemoveAclConfiguration"] = value["remove_acl_configuration"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResultConfigurationUpdates:
+def deserialize_json(data: dict) -> ResultConfigurationUpdates:
     out: ResultConfigurationUpdates = {}  # type: ignore[typeddict-item]
     if data.get("OutputLocation") is not None:
         out["output_location"] = data["OutputLocation"]
@@ -87,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResultConfigurationUpdates:
         import capo_athena.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_athena.types.encryption_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.encryption_configuration.deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )
@@ -100,10 +98,8 @@ def deserialize_aws_json_1_1(data: dict) -> ResultConfigurationUpdates:
     if data.get("AclConfiguration") is not None:
         import capo_athena.types.acl_configuration
 
-        out["acl_configuration"] = (
-            capo_athena.types.acl_configuration.deserialize_aws_json_1_1(
-                data["AclConfiguration"]
-            )
+        out["acl_configuration"] = capo_athena.types.acl_configuration.deserialize_json(
+            data["AclConfiguration"]
         )
     if data.get("RemoveAclConfiguration") is not None:
         out["remove_acl_configuration"] = data["RemoveAclConfiguration"]

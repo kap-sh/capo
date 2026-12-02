@@ -75,6 +75,7 @@ if TYPE_CHECKING:
     import capo_opensearch.types.cancel_service_software_update_response
     import capo_opensearch.types.capability_base_request_config
     import capo_opensearch.types.capability_name
+    import capo_opensearch.types.catalog_options
     import capo_opensearch.types.client_token
     import capo_opensearch.types.cluster_config
     import capo_opensearch.types.cognito_options
@@ -1277,6 +1278,9 @@ class OpenSearchClient:
         log_publishing_options: Optional[
             "capo_opensearch.types.log_publishing_options.LogPublishingOptions"
         ] = None,
+        catalog_options: Optional[
+            "capo_opensearch.types.catalog_options.CatalogOptions"
+        ] = None,
         domain_endpoint_options: Optional[
             "capo_opensearch.types.domain_endpoint_options.DomainEndpointOptions"
         ] = None,
@@ -1326,6 +1330,7 @@ class OpenSearchClient:
             node_to_node_encryption_options: <p>Enables node-to-node encryption.</p>
             advanced_options: <p>Key-value pairs to specify advanced configuration options. The following key-value pairs are supported:</p> <ul> <li> <p> <code>"rest.action.multi.allow_explicit_index": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether explicit references to indexes are allowed inside the body of HTTP requests. If you want to configure access policies for domain sub-resources, such as specific indexes and domain APIs, you must disable this property. Default is true.</p> </li> <li> <p> <code>"indices.fielddata.cache.size": "80" </code> - Note the use of a string rather than a boolean. Specifies the percentage of heap space allocated to field data. Default is unbounded.</p> </li> <li> <p> <code>"indices.query.bool.max_clause_count": "1024"</code> - Note the use of a string rather than a boolean. Specifies the maximum number of clauses allowed in a Lucene boolean query. Default is 1,024. Queries with more than the permitted number of clauses result in a <code>TooManyClauses</code> error.</p> </li> <li> <p> <code>"override_main_response_version": "true" | "false"</code> - Note the use of a string rather than a boolean. Specifies whether the domain reports its version as 7.10 to allow Elasticsearch OSS clients and plugins to continue working with it. Default is false when creating a domain and true when upgrading a domain.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/createupdatedomains.html#createdomain-configure-advanced-options">Advanced cluster parameters</a>.</p>
             log_publishing_options: <p>Key-value pairs to configure log publishing.</p>
+            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
             domain_endpoint_options: <p>Additional options for the domain endpoint, such as whether to require HTTPS for all traffic.</p>
             advanced_security_options: <p>Options for fine-grained access control.</p>
             identity_center_options: <p>Configuration options for enabling and managing IAM Identity Center integration within a domain.</p>
@@ -1402,6 +1407,8 @@ class OpenSearchClient:
             input_["advanced_options"] = advanced_options
         if log_publishing_options is not None:
             input_["log_publishing_options"] = log_publishing_options
+        if catalog_options is not None:
+            input_["catalog_options"] = catalog_options
         if domain_endpoint_options is not None:
             input_["domain_endpoint_options"] = domain_endpoint_options
         if advanced_security_options is not None:
@@ -6258,6 +6265,9 @@ class OpenSearchClient:
         log_publishing_options: Optional[
             "capo_opensearch.types.log_publishing_options.LogPublishingOptions"
         ] = None,
+        catalog_options: Optional[
+            "capo_opensearch.types.catalog_options.CatalogOptions"
+        ] = None,
         encryption_at_rest_options: Optional[
             "capo_opensearch.types.encryption_at_rest_options.EncryptionAtRestOptions"
         ] = None,
@@ -6316,6 +6326,7 @@ class OpenSearchClient:
             access_policies: <p>Identity and Access Management (IAM) access policy as a JSON-formatted string.</p>
             ip_address_type: <p>Specify either dual stack or IPv4 as your IP address type. Dual stack allows you to share domain resources across IPv4 and IPv6 address types, and is the recommended option. If your IP address type is currently set to dual stack, you can't change it. </p>
             log_publishing_options: <p>Options to publish OpenSearch logs to Amazon CloudWatch Logs.</p>
+            catalog_options: <p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>
             encryption_at_rest_options: <p>Encryption at rest options for the domain.</p>
             domain_endpoint_options: <p>Additional options for the domain endpoint, such as whether to require HTTPS for all traffic.</p>
             node_to_node_encryption_options: <p>Node-to-node encryption options for the domain.</p>
@@ -6390,6 +6401,8 @@ class OpenSearchClient:
             input_["ip_address_type"] = ip_address_type
         if log_publishing_options is not None:
             input_["log_publishing_options"] = log_publishing_options
+        if catalog_options is not None:
+            input_["catalog_options"] = catalog_options
         if encryption_at_rest_options is not None:
             input_["encryption_at_rest_options"] = encryption_at_rest_options
         if domain_endpoint_options is not None:

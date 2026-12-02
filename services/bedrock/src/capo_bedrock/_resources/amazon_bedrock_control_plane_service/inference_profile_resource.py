@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     import capo_bedrock.types.list_inference_profiles_response
     import capo_bedrock.types.max_results
     import capo_bedrock.types.pagination_token
+    import capo_bedrock.types.project_identifier
     import capo_bedrock.types.tag_list
     from capo_bedrock._services.async_bedrock import (
         AsyncBedrockClient,
@@ -132,6 +133,9 @@ class InferenceProfileResource:
         inference_profile_identifier: "capo_bedrock.types.inference_profile_identifier.InferenceProfileIdentifier",
         *,
         config_overrides: Optional[BedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> (
         "capo_bedrock.types.get_inference_profile_response.GetInferenceProfileResponse"
     ):
@@ -139,6 +143,7 @@ class InferenceProfileResource:
 
         Args:
             inference_profile_identifier: <p>The ID or Amazon Resource Name (ARN) of the inference profile.</p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> for an application inference profile also causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -179,6 +184,8 @@ class InferenceProfileResource:
         input_: capo_bedrock.types.get_inference_profile_request.GetInferenceProfileRequest = {
             "inference_profile_identifier": inference_profile_identifier
         }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -249,6 +256,9 @@ class InferenceProfileResource:
         type_equals: Optional[
             "capo_bedrock.types.inference_profile_type.InferenceProfileType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.list_inference_profiles_response.ListInferenceProfilesResponse":
         """<p>Returns a list of inference profiles that you can use. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
@@ -256,6 +266,7 @@ class InferenceProfileResource:
             max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
             next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
             type_equals: <p>Filters for inference profiles that match the type you specify.</p> <ul> <li> <p> <code>SYSTEM_DEFINED</code> – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.</p> </li> <li> <p> <code>APPLICATION</code> – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.</p> </li> </ul>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> with <code>typeEquals</code> set to <code>APPLICATION</code> also causes a <code>ValidationException</code>. Omit <code>typeEquals</code> or set it to <code>SYSTEM_DEFINED</code> to list system-defined inference profiles for the project.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -299,6 +310,8 @@ class InferenceProfileResource:
             input_["next_token"] = next_token
         if type_equals is not None:
             input_["type_equals"] = type_equals
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -401,6 +414,9 @@ class AsyncInferenceProfileResource:
         inference_profile_identifier: "capo_bedrock.types.inference_profile_identifier.InferenceProfileIdentifier",
         *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> (
         "capo_bedrock.types.get_inference_profile_response.GetInferenceProfileResponse"
     ):
@@ -408,6 +424,7 @@ class AsyncInferenceProfileResource:
 
         Args:
             inference_profile_identifier: <p>The ID or Amazon Resource Name (ARN) of the inference profile.</p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> for an application inference profile also causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -449,6 +466,8 @@ class AsyncInferenceProfileResource:
         input_: capo_bedrock.types.get_inference_profile_request.GetInferenceProfileRequest = {
             "inference_profile_identifier": inference_profile_identifier
         }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -520,6 +539,9 @@ class AsyncInferenceProfileResource:
         type_equals: Optional[
             "capo_bedrock.types.inference_profile_type.InferenceProfileType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.list_inference_profiles_response.ListInferenceProfilesResponse":
         """<p>Returns a list of inference profiles that you can use. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Increase throughput and resilience with cross-region inference in Amazon Bedrock</a>. in the Amazon Bedrock User Guide.</p>
 
@@ -527,6 +549,7 @@ class AsyncInferenceProfileResource:
             max_results: <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
             next_token: <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
             type_equals: <p>Filters for inference profiles that match the type you specify.</p> <ul> <li> <p> <code>SYSTEM_DEFINED</code> – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.</p> </li> <li> <p> <code>APPLICATION</code> – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.</p> </li> </ul>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. Specifying a project other than <code>default</code> with <code>typeEquals</code> set to <code>APPLICATION</code> also causes a <code>ValidationException</code>. Omit <code>typeEquals</code> or set it to <code>SYSTEM_DEFINED</code> to list system-defined inference profiles for the project.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -571,6 +594,8 @@ class AsyncInferenceProfileResource:
             input_["next_token"] = next_token
         if type_equals is not None:
             input_["type_equals"] = type_equals
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

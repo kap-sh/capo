@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class ServiceQuotaExceededException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message describing which service quota would be exceeded.</p>"""
     reason: "capo_partnercentral_revenue_measurement.types.service_quota_exceeded_exception_reason.ServiceQuotaExceededExceptionReason"
     """<p>The reason the service quota was exceeded.</p>"""
 

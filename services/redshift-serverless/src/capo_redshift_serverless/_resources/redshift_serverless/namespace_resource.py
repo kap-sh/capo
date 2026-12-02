@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.get_namespace_request
     import capo_redshift_serverless.types.get_namespace_response
     import capo_redshift_serverless.types.iam_role_arn_list
+    import capo_redshift_serverless.types.identity_configuration
     import capo_redshift_serverless.types.kms_key_id
     import capo_redshift_serverless.types.lakehouse_idc_registration
     import capo_redshift_serverless.types.lakehouse_registration
@@ -83,6 +84,9 @@ class NamespaceResource:
         redshift_idc_application_arn: Optional[
             "capo_redshift_serverless.types.redshift_idc_application_arn.RedshiftIdcApplicationArn"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift_serverless.types.create_namespace_response.CreateNamespaceResponse":
         """<p>Creates a namespace in Amazon Redshift Serverless.</p>
 
@@ -99,6 +103,7 @@ class NamespaceResource:
             manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
             admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
             redshift_idc_application_arn: <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
+            identity_configuration: <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -175,6 +180,8 @@ class NamespaceResource:
             )
         if redshift_idc_application_arn is not None:
             input_["redshift_idc_application_arn"] = redshift_idc_application_arn
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -281,6 +288,9 @@ class NamespaceResource:
         s3_table_granularity: Optional[
             "capo_redshift_serverless.types.s3_table_granularity.S3TableGranularity"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift_serverless.types.update_namespace_response.UpdateNamespaceResponse":
         """<p>Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both <code>adminUsername</code> and <code>adminUserPassword</code> to update either field, but you can't update both <code>kmsKeyId</code> and <code>logExports</code> in a single request.</p> <p>Similarly, an S3 Tables log-publishing update (a request where <code>logDestinationType</code> is <code>s3table</code>) cannot be combined with any other namespace configuration change and must be submitted as its own request.</p>
 
@@ -299,6 +309,7 @@ class NamespaceResource:
             s3_table_names: <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
             s3_table_kms_key_id: <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
             s3_table_granularity: <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            identity_configuration: <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -379,6 +390,8 @@ class NamespaceResource:
             input_["s3_table_kms_key_id"] = s3_table_kms_key_id
         if s3_table_granularity is not None:
             input_["s3_table_granularity"] = s3_table_granularity
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -624,6 +637,9 @@ class AsyncNamespaceResource:
         redshift_idc_application_arn: Optional[
             "capo_redshift_serverless.types.redshift_idc_application_arn.RedshiftIdcApplicationArn"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift_serverless.types.create_namespace_response.CreateNamespaceResponse":
         """<p>Creates a namespace in Amazon Redshift Serverless.</p>
 
@@ -640,6 +656,7 @@ class AsyncNamespaceResource:
             manage_admin_password: <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
             admin_password_secret_kms_key_id: <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
             redshift_idc_application_arn: <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
+            identity_configuration: <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -717,6 +734,8 @@ class AsyncNamespaceResource:
             )
         if redshift_idc_application_arn is not None:
             input_["redshift_idc_application_arn"] = redshift_idc_application_arn
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -824,6 +843,9 @@ class AsyncNamespaceResource:
         s3_table_granularity: Optional[
             "capo_redshift_serverless.types.s3_table_granularity.S3TableGranularity"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift_serverless.types.update_namespace_response.UpdateNamespaceResponse":
         """<p>Updates a namespace with the specified settings. Unless required, you can't update multiple parameters in one request. For example, you must specify both <code>adminUsername</code> and <code>adminUserPassword</code> to update either field, but you can't update both <code>kmsKeyId</code> and <code>logExports</code> in a single request.</p> <p>Similarly, an S3 Tables log-publishing update (a request where <code>logDestinationType</code> is <code>s3table</code>) cannot be combined with any other namespace configuration change and must be submitted as its own request.</p>
 
@@ -842,6 +864,7 @@ class AsyncNamespaceResource:
             s3_table_names: <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
             s3_table_kms_key_id: <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
             s3_table_granularity: <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+            identity_configuration: <p>The identity configuration for the namespace.</p>
 
         Raises:
             capo_redshift_serverless.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
@@ -923,6 +946,8 @@ class AsyncNamespaceResource:
             input_["s3_table_kms_key_id"] = s3_table_kms_key_id
         if s3_table_granularity is not None:
             input_["s3_table_granularity"] = s3_table_granularity
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

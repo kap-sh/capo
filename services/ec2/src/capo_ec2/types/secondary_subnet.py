@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.secondary_network_type
     import capo_ec2.types.secondary_subnet_id
     import capo_ec2.types.secondary_subnet_ipv4_cidr_block_association_list
+    import capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list
     import capo_ec2.types.secondary_subnet_state
     import capo_ec2.types.string
     import capo_ec2.types.tag_list
@@ -53,6 +54,10 @@ class SecondarySubnet(TypedDict, closed=True):
     """<p>The reason for the current state of the secondary subnet.</p>"""
     tags: NotRequired["capo_ec2.types.tag_list.TagList"]
     """<p>The tags assigned to the secondary subnet.</p>"""
+    ipv6_cidr_block_associations: NotRequired[
+        "capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list.SecondarySubnetIpv6CidrBlockAssociationList"
+    ]
+    """<p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -107,6 +112,14 @@ def serialize_ec2_query(
 
         capo_ec2.types.tag_list.serialize_ec2_query(
             value["tags"], pairs, f"{key_prefix}TagSet"
+        )
+    if "ipv6_cidr_block_associations" in value:
+        import capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list
+
+        capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list.serialize_ec2_query(
+            value["ipv6_cidr_block_associations"],
+            pairs,
+            f"{key_prefix}Ipv6CidrBlockAssociationSet",
         )
 
 
@@ -163,4 +176,13 @@ def deserialize_ec2_query(el: Element) -> SecondarySubnet:
         import capo_ec2.types.tag_list
 
         out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+    child_ipv6_cidr_block_associations = el.find("ipv6CidrBlockAssociationSet")
+    if child_ipv6_cidr_block_associations is not None:
+        import capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list
+
+        out["ipv6_cidr_block_associations"] = (
+            capo_ec2.types.secondary_subnet_ipv6_cidr_block_association_list.deserialize_ec2_query(
+                child_ipv6_cidr_block_associations
+            )
+        )
     return out

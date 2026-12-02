@@ -497,6 +497,7 @@ if TYPE_CHECKING:
     import capo_connect.types.evaluate_data_table_values_request
     import capo_connect.types.evaluate_data_table_values_response
     import capo_connect.types.evaluation_answers_input_map
+    import capo_connect.types.evaluation_contact_participant
     import capo_connect.types.evaluation_form_ai_version
     import capo_connect.types.evaluation_form_ai_version_summary
     import capo_connect.types.evaluation_form_auto_evaluation_configuration
@@ -1076,6 +1077,7 @@ if TYPE_CHECKING:
     import capo_connect.types.supported_messaging_content_types
     import capo_connect.types.suspend_contact_recording_request
     import capo_connect.types.suspend_contact_recording_response
+    import capo_connect.types.synthetic_customer_configuration
     import capo_connect.types.tag_contact_request
     import capo_connect.types.tag_contact_response
     import capo_connect.types.tag_key_list
@@ -5847,6 +5849,9 @@ class ConnectClient:
         initialization_data: Optional[
             "capo_connect.types.test_case_initialization_data.TestCaseInitializationData"
         ] = None,
+        synthetic_customer_configuration: Optional[
+            "capo_connect.types.synthetic_customer_configuration.SyntheticCustomerConfiguration"
+        ] = None,
         status: Optional["capo_connect.types.test_case_status.TestCaseStatus"] = None,
         test_case_id: Optional["capo_connect.types.test_case_id.TestCaseId"] = None,
         tags: Optional["capo_connect.types.tag_map.TagMap"] = None,
@@ -5864,6 +5869,7 @@ class ConnectClient:
             content: <p>The JSON string that represents the content of the test.</p>
             entry_point: <p>Defines the starting point for your test.</p>
             initialization_data: <p>Defines the initial custom attributes for your test.</p>
+            synthetic_customer_configuration: <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
             status: <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
             test_case_id: <p>Id of the test case if you want to create it in a replica region using Amazon Connect Global Resiliency</p>
             tags: <p>The tags used to organize, track, or control access for this resource.</p>
@@ -5899,8 +5905,16 @@ class ConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_connect.types.create_test_case_request.CreateTestCaseRequest",
+        ) -> dict[str, Any]:
+            import capo_connect.types.create_test_case_request
+
+            return capo_connect.types.create_test_case_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateTestCase")
+            config_overrides,
+            OperationLogging("CreateTestCase", redact_input=_redact_input),
         )
         input_: capo_connect.types.create_test_case_request.CreateTestCaseRequest = {
             "instance_id": instance_id,
@@ -5913,6 +5927,10 @@ class ConnectClient:
             input_["entry_point"] = entry_point
         if initialization_data is not None:
             input_["initialization_data"] = initialization_data
+        if synthetic_customer_configuration is not None:
+            input_["synthetic_customer_configuration"] = (
+                synthetic_customer_configuration
+            )
         if status is not None:
             input_["status"] = status
         if test_case_id is not None:
@@ -10530,8 +10548,18 @@ class ConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_connect.types.describe_test_case_response.DescribeTestCaseResponse",
+        ) -> dict[str, Any]:
+            import capo_connect.types.describe_test_case_response
+
+            return capo_connect.types.describe_test_case_response.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DescribeTestCase")
+            config_overrides,
+            OperationLogging("DescribeTestCase", redact_output=_redact_output),
         )
         input_: capo_connect.types.describe_test_case_request.DescribeTestCaseRequest = {
             "instance_id": instance_id,
@@ -22082,8 +22110,18 @@ class ConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_connect.types.search_test_cases_response.SearchTestCasesResponse",
+        ) -> dict[str, Any]:
+            import capo_connect.types.search_test_cases_response
+
+            return capo_connect.types.search_test_cases_response.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("SearchTestCases")
+            config_overrides,
+            OperationLogging("SearchTestCases", redact_output=_redact_output),
         )
         input_: capo_connect.types.search_test_cases_request.SearchTestCasesRequest = {
             "instance_id": instance_id
@@ -23359,6 +23397,9 @@ class ConnectClient:
         evaluation_form_id: "capo_connect.types.resource_id.ResourceId",
         *,
         config_overrides: Optional[ConnectClientConfig] = None,
+        contact_participant: Optional[
+            "capo_connect.types.evaluation_contact_participant.EvaluationContactParticipant"
+        ] = None,
         auto_evaluation_configuration: Optional[
             "capo_connect.types.auto_evaluation_configuration.AutoEvaluationConfiguration"
         ] = None,
@@ -23371,6 +23412,7 @@ class ConnectClient:
             instance_id: <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
             contact_id: <p>The identifier of the contact in this instance of Connect Customer. </p>
             evaluation_form_id: <p>The unique identifier for the evaluation form.</p>
+            contact_participant: <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
             auto_evaluation_configuration: <p>Whether automated evaluations are enabled.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
             tags: <p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>
@@ -23407,6 +23449,8 @@ class ConnectClient:
             "contact_id": contact_id,
             "evaluation_form_id": evaluation_form_id,
         }
+        if contact_participant is not None:
+            input_["contact_participant"] = contact_participant
         if auto_evaluation_configuration is not None:
             input_["auto_evaluation_configuration"] = auto_evaluation_configuration
         if client_token is None:
@@ -28784,6 +28828,9 @@ class ConnectClient:
         initialization_data: Optional[
             "capo_connect.types.test_case_initialization_data.TestCaseInitializationData"
         ] = None,
+        synthetic_customer_configuration: Optional[
+            "capo_connect.types.synthetic_customer_configuration.SyntheticCustomerConfiguration"
+        ] = None,
         name: Optional["capo_connect.types.test_case_name.TestCaseName"] = None,
         description: Optional[
             "capo_connect.types.test_case_description.TestCaseDescription"
@@ -28802,6 +28849,7 @@ class ConnectClient:
             content: <p>The JSON string that represents the content of the test.</p>
             entry_point: <p>Defines the starting point for your test.</p>
             initialization_data: <p>Defines the test attributes for precise data representation.</p>
+            synthetic_customer_configuration: <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
             name: <p>The name of the test case.</p>
             description: <p>The description of the test case.</p>
             status: <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
@@ -28834,8 +28882,16 @@ class ConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_connect.types.update_test_case_request.UpdateTestCaseRequest",
+        ) -> dict[str, Any]:
+            import capo_connect.types.update_test_case_request
+
+            return capo_connect.types.update_test_case_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateTestCase")
+            config_overrides,
+            OperationLogging("UpdateTestCase", redact_input=_redact_input),
         )
         input_: capo_connect.types.update_test_case_request.UpdateTestCaseRequest = {
             "instance_id": instance_id,
@@ -28847,6 +28903,10 @@ class ConnectClient:
             input_["entry_point"] = entry_point
         if initialization_data is not None:
             input_["initialization_data"] = initialization_data
+        if synthetic_customer_configuration is not None:
+            input_["synthetic_customer_configuration"] = (
+                synthetic_customer_configuration
+            )
         if name is not None:
             input_["name"] = name
         if description is not None:
@@ -29912,7 +29972,7 @@ class ConnectClient:
         Args:
             instance_id: <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
             workspace_id: <p>The identifier of the workspace.</p>
-            visibility: <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>
+            visibility: <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>
 
         Raises:
             capo_connect.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>

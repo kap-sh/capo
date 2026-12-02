@@ -26,7 +26,7 @@ class FixedUpfrontPricingTerm(TypedDict, closed=True):
     price: "capo_marketplace_discovery.types.bounded_string.BoundedString"
     """<p>The price charged upfront for this term.</p>"""
     grants: "capo_marketplace_discovery.types.grant_list.GrantList"
-    """<p>The entitlements granted to the buyer as part of this term.</p>"""
+    """<p>The entitlements that you receive as part of this term.</p>"""
 
 
 # --- restJson1 ser/de ---

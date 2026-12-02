@@ -19,7 +19,7 @@ class SolutionBase(TypedDict, closed=True):
     id: "capo_partnercentral_selling.types.solution_identifier.SolutionIdentifier"
     """<p>Enables the association of solutions (offerings) to opportunities.</p>"""
     arn: NotRequired["capo_partnercentral_selling.types.solution_arn.SolutionArn"]
-    """<p> The SolutionBase structure provides essential information about a solution. </p>"""
+    """<p>The SolutionBase structure provides essential information about a solution.</p>"""
     name: "str"
     """<p>Specifies the solution name.</p>"""
     status: "capo_partnercentral_selling.types.solution_status.SolutionStatus"

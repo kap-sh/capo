@@ -8,6 +8,7 @@ from capo_neptune_graph.errors import ServiceError
 
 class ServiceQuotaExceededException_(TypedDict, closed=True):
     message: "str"
+    """<p>A message describing the problem.</p>"""
     resource_id: NotRequired["str"]
     """<p>The identifier of the resource that exceeded quota.</p>"""
     resource_type: NotRequired["str"]

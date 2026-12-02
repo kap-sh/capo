@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_opensearch.types.aiml_options_input
     import capo_opensearch.types.auto_tune_options_input
     import capo_opensearch.types.automated_snapshot_pause_request_options
+    import capo_opensearch.types.catalog_options
     import capo_opensearch.types.cluster_config
     import capo_opensearch.types.cognito_options
     import capo_opensearch.types.deployment_strategy_options
@@ -69,6 +70,8 @@ class CreateDomainRequest(TypedDict, closed=True):
         "capo_opensearch.types.log_publishing_options.LogPublishingOptions"
     ]
     """<p>Key-value pairs to configure log publishing.</p>"""
+    catalog_options: NotRequired["capo_opensearch.types.catalog_options.CatalogOptions"]
+    """<p>Options for publishing the domain's data to a data catalog, such as a service-managed Amazon S3 Tables catalog.</p>"""
     domain_endpoint_options: NotRequired[
         "capo_opensearch.types.domain_endpoint_options.DomainEndpointOptions"
     ]
@@ -186,6 +189,12 @@ def serialize_json(value: CreateDomainRequest) -> dict:
             capo_opensearch.types.log_publishing_options.serialize_json(
                 value["log_publishing_options"]
             )
+        )
+    if "catalog_options" in value:
+        import capo_opensearch.types.catalog_options
+
+        out["CatalogOptions"] = capo_opensearch.types.catalog_options.serialize_json(
+            value["catalog_options"]
         )
     if "domain_endpoint_options" in value:
         import capo_opensearch.types.domain_endpoint_options
@@ -357,6 +366,12 @@ def deserialize_json(data: dict) -> CreateDomainRequest:
             capo_opensearch.types.log_publishing_options.deserialize_json(
                 data["LogPublishingOptions"]
             )
+        )
+    if data.get("CatalogOptions") is not None:
+        import capo_opensearch.types.catalog_options
+
+        out["catalog_options"] = capo_opensearch.types.catalog_options.deserialize_json(
+            data["CatalogOptions"]
         )
     if data.get("DomainEndpointOptions") is not None:
         import capo_opensearch.types.domain_endpoint_options

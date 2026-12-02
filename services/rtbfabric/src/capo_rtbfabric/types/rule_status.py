@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Status of a routing rule"""
+"""<p>Status of a routing rule</p>"""
 RuleStatus: TypeAlias = Literal[
     "CREATION_IN_PROGRESS",
     "ACTIVE",
@@ -10,6 +10,8 @@ RuleStatus: TypeAlias = Literal[
     "DELETION_IN_PROGRESS",
     "DELETED",
     "FAILED",
+    "CREATE_FAILED",
+    "DELETE_FAILED",
 ]
 
 

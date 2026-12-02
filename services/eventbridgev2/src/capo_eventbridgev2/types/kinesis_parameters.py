@@ -10,9 +10,9 @@ if TYPE_CHECKING:
 
 class KinesisParameters(TypedDict, closed=True):
     partition_key: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Required by PutRecords even when an explicit hash key is supplied. Accepts JSONata expression."""
+    """<p>Required by PutRecords even when an explicit hash key is supplied. Accepts JSONata expression.</p>"""
     explicit_hash_key: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Explicit hash key forwarded to PutRecords unchanged. Accepts JSONata expression."""
+    """<p>Explicit hash key forwarded to PutRecords unchanged. Accepts JSONata expression.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

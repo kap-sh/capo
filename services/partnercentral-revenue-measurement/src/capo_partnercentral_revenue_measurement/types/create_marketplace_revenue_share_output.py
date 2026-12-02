@@ -8,34 +8,42 @@ if TYPE_CHECKING:
     import datetime
 
     import capo_partnercentral_revenue_measurement.types.catalog_name
-    import capo_partnercentral_revenue_measurement.types.marketplace_product_id
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_arn
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_id
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list
+    import capo_partnercentral_revenue_measurement.types.revision_token
 
 
 class CreateMarketplaceRevenueShareOutput(TypedDict, closed=True):
-    product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId"
-    """<p>The AWS Marketplace product identifier of the newly created revenue share.</p>"""
-    arn: "str"
+    id: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_id.MarketplaceRevenueShareId"
+    ]
+    """<p>The unique identifier of the newly created marketplace revenue share, short ID form (mrs-...).</p>"""
+    arn: "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_arn.MarketplaceRevenueShareArn"
     """<p>The Amazon Resource Name (ARN) of the newly created marketplace revenue share.</p>"""
     catalog: NotRequired[
         "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName"
     ]
     """<p>The catalog that the marketplace revenue share belongs to.</p>"""
-    product_code: NotRequired["str"]
-    """<p>The AWS Marketplace product code.</p>"""
-    product_name: NotRequired["str"]
-    """<p>The display name of the AWS Marketplace product.</p>"""
+    products: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list.MarketplaceRevenueShareProductSummaryList"
+    ]
+    """<p>The products in the newly created marketplace revenue share, each with per-type account counts.</p>"""
     created_date: NotRequired["datetime.datetime"]
     """<p>The date when the marketplace revenue share was created.</p>"""
     last_modified_date: NotRequired["datetime.datetime"]
     """<p>The date when the marketplace revenue share was last modified.</p>"""
-    revision: NotRequired["int"]
-    """<p>The revision number of the newly created marketplace revenue share.</p>"""
+    revision: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
+    ]
+    """<p>The revision of the newly created marketplace revenue share.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
 def serialize_cbor(value: CreateMarketplaceRevenueShareOutput) -> dict:
     out: dict = {}
-    out["ProductId"] = value["product_id"]
+    if "id" in value:
+        out["Id"] = value["id"]
     out["Arn"] = value["arn"]
     if "catalog" in value:
         import capo_partnercentral_revenue_measurement.types.catalog_name
@@ -45,10 +53,14 @@ def serialize_cbor(value: CreateMarketplaceRevenueShareOutput) -> dict:
                 value["catalog"]
             )
         )
-    if "product_code" in value:
-        out["ProductCode"] = value["product_code"]
-    if "product_name" in value:
-        out["ProductName"] = value["product_name"]
+    if "products" in value:
+        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list
+
+        out["Products"] = (
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list.serialize_cbor(
+                value["products"]
+            )
+        )
     if "created_date" in value:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
@@ -72,10 +84,8 @@ def serialize_cbor(value: CreateMarketplaceRevenueShareOutput) -> dict:
 
 def deserialize_cbor(data: dict) -> CreateMarketplaceRevenueShareOutput:
     out: CreateMarketplaceRevenueShareOutput = {}  # type: ignore[typeddict-item]
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
+    if data.get("Id") is not None:
+        out["id"] = data["Id"]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     else:
@@ -88,10 +98,14 @@ def deserialize_cbor(data: dict) -> CreateMarketplaceRevenueShareOutput:
                 data["Catalog"]
             )
         )
-    if data.get("ProductCode") is not None:
-        out["product_code"] = data["ProductCode"]
-    if data.get("ProductName") is not None:
-        out["product_name"] = data["ProductName"]
+    if data.get("Products") is not None:
+        import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list
+
+        out["products"] = (
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_summary_list.deserialize_cbor(
+                data["Products"]
+            )
+        )
     if data.get("CreatedDate") is not None:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 

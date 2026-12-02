@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.alert_id_filter_list
     import capo_cloudwatchomni.types.alert_name_filter_list
     import capo_cloudwatchomni.types.alert_state_list
+    import capo_cloudwatchomni.types.slo_id_filter_list
 
 
 class AlertFilterCriteria(TypedDict, closed=True):
@@ -25,6 +26,8 @@ class AlertFilterCriteria(TypedDict, closed=True):
     """Filter to alerts currently in any of these states (OR semantics)."""
     notifications_enabled: NotRequired["bool"]
     """Filter to alerts by whether notifications are enabled."""
+    slo_ids: NotRequired["capo_cloudwatchomni.types.slo_id_filter_list.SloIdFilterList"]
+    """Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion."""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -52,6 +55,12 @@ def serialize_cbor(value: AlertFilterCriteria) -> dict:
         )
     if "notifications_enabled" in value:
         out["notificationsEnabled"] = value["notifications_enabled"]
+    if "slo_ids" in value:
+        import capo_cloudwatchomni.types.slo_id_filter_list
+
+        out["sloIds"] = capo_cloudwatchomni.types.slo_id_filter_list.serialize_cbor(
+            value["slo_ids"]
+        )
     return out
 
 
@@ -83,4 +92,10 @@ def deserialize_cbor(data: dict) -> AlertFilterCriteria:
         )
     if data.get("notificationsEnabled") is not None:
         out["notifications_enabled"] = data["notificationsEnabled"]
+    if data.get("sloIds") is not None:
+        import capo_cloudwatchomni.types.slo_id_filter_list
+
+        out["slo_ids"] = capo_cloudwatchomni.types.slo_id_filter_list.deserialize_cbor(
+            data["sloIds"]
+        )
     return out

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_redshift_serverless.types.db_password
     import capo_redshift_serverless.types.db_user
     import capo_redshift_serverless.types.iam_role_arn_list
+    import capo_redshift_serverless.types.identity_configuration
     import capo_redshift_serverless.types.kms_key_id
     import capo_redshift_serverless.types.log_destination_type
     import capo_redshift_serverless.types.log_export_list
@@ -64,6 +65,10 @@ class UpdateNamespaceRequest(TypedDict, closed=True):
         "capo_redshift_serverless.types.s3_table_granularity.S3TableGranularity"
     ]
     """<p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>"""
+    identity_configuration: NotRequired[
+        "capo_redshift_serverless.types.identity_configuration.IdentityConfiguration"
+    ]
+    """<p>The identity configuration for the namespace.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -114,6 +119,14 @@ def serialize_aws_json_1_1(value: UpdateNamespaceRequest) -> dict:
         out["s3TableKmsKeyId"] = value["s3_table_kms_key_id"]
     if "s3_table_granularity" in value:
         out["s3TableGranularity"] = value["s3_table_granularity"]
+    if "identity_configuration" in value:
+        import capo_redshift_serverless.types.identity_configuration
+
+        out["identityConfiguration"] = (
+            capo_redshift_serverless.types.identity_configuration.serialize_aws_json_1_1(
+                value["identity_configuration"]
+            )
+        )
     return out
 
 
@@ -167,6 +180,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateNamespaceRequest:
         out["s3_table_kms_key_id"] = data["s3TableKmsKeyId"]
     if data.get("s3TableGranularity") is not None:
         out["s3_table_granularity"] = data["s3TableGranularity"]
+    if data.get("identityConfiguration") is not None:
+        import capo_redshift_serverless.types.identity_configuration
+
+        out["identity_configuration"] = (
+            capo_redshift_serverless.types.identity_configuration.deserialize_aws_json_1_1(
+                data["identityConfiguration"]
+            )
+        )
     return out
 
 

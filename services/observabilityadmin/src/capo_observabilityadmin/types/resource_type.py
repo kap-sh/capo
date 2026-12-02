@@ -26,6 +26,8 @@ ResourceType: TypeAlias = Literal[
     "AWS::S3::Bucket",
     "AWS::Bedrock::KnowledgeBase",
     "AWS::XRay::TransactionSearchConfig",
+    "AWS::CloudWatchOmni",
+    "AWS::NetworkFirewall::Firewall",
 ]
 
 

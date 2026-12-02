@@ -13,24 +13,24 @@ class GetWorkGroupOutput(TypedDict, closed=True):
     """<p>Information about the workgroup.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWorkGroupOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetWorkGroupOutput) -> dict:
     out: dict = {}
     if "work_group" in value:
         import capo_athena.types.work_group
 
-        out["WorkGroup"] = capo_athena.types.work_group.serialize_aws_json_1_1(
+        out["WorkGroup"] = capo_athena.types.work_group.serialize_json(
             value["work_group"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetWorkGroupOutput:
+def deserialize_json(data: dict) -> GetWorkGroupOutput:
     out: GetWorkGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkGroup") is not None:
         import capo_athena.types.work_group
 
-        out["work_group"] = capo_athena.types.work_group.deserialize_aws_json_1_1(
+        out["work_group"] = capo_athena.types.work_group.deserialize_json(
             data["WorkGroup"]
         )
     return out

@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>An email address.</p>"""
 Email: TypeAlias = str

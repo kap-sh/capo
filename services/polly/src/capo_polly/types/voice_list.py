@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.polly#VoiceList``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 if TYPE_CHECKING:
     import capo_polly.types.voice
@@ -27,3 +27,9 @@ def deserialize_json(data: list) -> VoiceList:
             continue
         out.append(capo_polly.types.voice.deserialize_json(item))
     return out
+
+
+def redact_sensitive(value: VoiceList) -> list[Any]:
+    import capo_polly.types.voice
+
+    return [capo_polly.types.voice.redact_sensitive(item) for item in value]

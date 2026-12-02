@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.agentregistrycontrol#RegistryRecordOAuthCredentialProvider``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_agent_registry_control.types.credential_provider_arn
     import capo_agent_registry_control.types.custom_parameter_map
+    import capo_agent_registry_control.types.o_auth_return_url
     import capo_agent_registry_control.types.registry_record_o_auth_grant_type
     import capo_agent_registry_control.types.scope_list
 
@@ -17,13 +18,17 @@ class RegistryRecordOAuthCredentialProvider(TypedDict, closed=True):
     grant_type: NotRequired[
         "capo_agent_registry_control.types.registry_record_o_auth_grant_type.RegistryRecordOAuthGrantType"
     ]
-    """<p>The OAuth 2.0 grant type used to obtain access tokens.</p>"""
+    """<p>The OAuth 2.0 grant type used to obtain access tokens. A GitHub skill source requires <code>AUTHORIZATION_CODE</code>. Other sources, such as MCP server and A2A agent card sources, use <code>CLIENT_CREDENTIALS</code>. A GitHub source takes exactly one OAuth credential provider, in the registry's Amazon Web Services account and Region. Only an IAM role or IAM user in the account that owns the registry can set, synchronize, or reauthorize it, and the caller needs <code>bedrock-agentcore:GetWorkloadAccessTokenForUserId</code> and <code>bedrock-agentcore:GetResourceOauth2Token</code> on the registry's workload identity, <code>registry-</code> followed by the registry ID.</p>"""
     scopes: NotRequired["capo_agent_registry_control.types.scope_list.ScopeList"]
     """<p>The OAuth 2.0 scopes to request when obtaining access tokens.</p>"""
     custom_parameters: NotRequired[
         "capo_agent_registry_control.types.custom_parameter_map.CustomParameterMap"
     ]
     """<p>Additional parameters to include in the OAuth 2.0 token request.</p>"""
+    return_url: NotRequired[
+        "capo_agent_registry_control.types.o_auth_return_url.OAuthReturnUrl"
+    ]
+    """<p>The URL that the user's browser returns to after the user approves access on GitHub, for the <code>AUTHORIZATION_CODE</code> grant. There, your application completes the authorization by calling the Amazon Bedrock AgentCore Identity <code>CompleteResourceTokenAuth</code> operation with the <code>userId</code> from <code>authorizationData</code>. If you omit it, the user returns to the Amazon Web Services Agent Registry console, which completes the authorization when the user is signed in as the IAM principal that made the request. A request that joins an authorization already in progress uses the return URL of the request that started it.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -52,6 +57,8 @@ def serialize_json(value: RegistryRecordOAuthCredentialProvider) -> dict:
                 value["custom_parameters"]
             )
         )
+    if "return_url" in value:
+        out["returnUrl"] = value["return_url"]
     return out
 
 
@@ -83,4 +90,13 @@ def deserialize_json(data: dict) -> RegistryRecordOAuthCredentialProvider:
                 data["customParameters"]
             )
         )
+    if data.get("returnUrl") is not None:
+        out["return_url"] = data["returnUrl"]
+    return out
+
+
+def redact_sensitive(value: RegistryRecordOAuthCredentialProvider) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "custom_parameters" in value:
+        out["custom_parameters"] = "*** Sensitive Data Redacted ***"
     return out

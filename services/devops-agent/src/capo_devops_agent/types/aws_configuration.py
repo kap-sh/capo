@@ -23,6 +23,8 @@ class AWSConfiguration(TypedDict, closed=True):
         "capo_devops_agent.types.validation_status.ValidationStatus"
     ]
     """<p>Validation status of the agentElevatedRoleArn. Updated asynchronously after the customer registers an elevated role. Possible values: PENDING_CONFIRMATION (validation in progress), VALID (role validated), INVALID (validation failed).</p>"""
+    service_management_role_arn: NotRequired["capo_devops_agent.types.role_arn.RoleArn"]
+    """<p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -45,6 +47,8 @@ def serialize_json(value: AWSConfiguration) -> dict:
                 value["agent_elevated_role_arn_status"]
             )
         )
+    if "service_management_role_arn" in value:
+        out["serviceManagementRoleArn"] = value["service_management_role_arn"]
     return out
 
 
@@ -82,4 +86,6 @@ def deserialize_json(data: dict) -> AWSConfiguration:
                 data["agentElevatedRoleArnStatus"]
             )
         )
+    if data.get("serviceManagementRoleArn") is not None:
+        out["service_management_role_arn"] = data["serviceManagementRoleArn"]
     return out

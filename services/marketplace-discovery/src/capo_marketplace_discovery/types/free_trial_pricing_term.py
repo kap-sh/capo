@@ -21,7 +21,7 @@ class FreeTrialPricingTerm(TypedDict, closed=True):
     ]
     """<p>The duration of the free trial period.</p>"""
     grants: "capo_marketplace_discovery.types.grant_list.GrantList"
-    """<p>The entitlements granted to the buyer during the free trial.</p>"""
+    """<p>The entitlements that you receive during the free trial.</p>"""
 
 
 # --- restJson1 ser/de ---

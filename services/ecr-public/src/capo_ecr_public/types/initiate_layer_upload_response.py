@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class InitiateLayerUploadResponse(TypedDict, closed=True):
     upload_id: NotRequired["capo_ecr_public.types.upload_id.UploadId"]
-    """<p>The upload ID for the layer upload. This parameter is passed to further <a>UploadLayerPart</a> and <a>CompleteLayerUpload</a> operations.</p>"""
+    """<p>The upload ID for the layer upload. This parameter is passed to further <code>UploadLayerPart</code> and <code>CompleteLayerUpload</code> operations.</p>"""
     part_size: NotRequired["capo_ecr_public.types.part_size.PartSize"]
     """<p>The size, in bytes, that Amazon ECR expects future layer part uploads to be.</p>"""
 

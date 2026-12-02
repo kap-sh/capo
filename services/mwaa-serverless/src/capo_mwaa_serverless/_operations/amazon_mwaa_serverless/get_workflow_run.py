@@ -20,6 +20,7 @@ import capo_mwaa_serverless.errors.validation_exception
 import capo_mwaa_serverless.types.get_workflow_run_request
 import capo_mwaa_serverless.types.get_workflow_run_response
 import capo_mwaa_serverless.types.object_map
+import capo_mwaa_serverless.types.on_behalf_of_details
 import capo_mwaa_serverless.types.run_type
 import capo_mwaa_serverless.types.workflow_run_detail
 from capo_mwaa_serverless._protocol.errors import parse_error_metadata_json

@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Indicates the outcome for a successfully processed publish entry."""
+"""<p>Indicates the outcome for a successfully processed publish entry.</p>"""
 SuccessCode: TypeAlias = Literal[
     "PUBLISHED",
     "DEDUPLICATED",

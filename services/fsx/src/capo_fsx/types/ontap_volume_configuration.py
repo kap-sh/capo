@@ -6,13 +6,14 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_fsx.types.aggregate_configuration
+    import capo_fsx.types.clone_configuration
     import capo_fsx.types.flag
     import capo_fsx.types.flex_cache_endpoint_type
     import capo_fsx.types.junction_path
     import capo_fsx.types.ontap_volume_type
     import capo_fsx.types.security_style
     import capo_fsx.types.snaplock_configuration
-    import capo_fsx.types.snapshot_policy
+    import capo_fsx.types.snapshot_policy_name
     import capo_fsx.types.storage_virtual_machine_id
     import capo_fsx.types.tiering_policy
     import capo_fsx.types.uuid
@@ -46,7 +47,9 @@ class OntapVolumeConfiguration(TypedDict, closed=True):
     """<p>The volume's universally unique identifier (UUID).</p>"""
     ontap_volume_type: NotRequired["capo_fsx.types.ontap_volume_type.OntapVolumeType"]
     """<p>Specifies the type of volume. Valid values are the following:</p> <ul> <li> <p> <code>RW</code> specifies a read/write volume. <code>RW</code> is the default.</p> </li> <li> <p> <code>DP</code> specifies a data-protection volume. You can protect data by replicating it to data-protection mirror copies. If a disaster occurs, you can use these data-protection mirror copies to recover data.</p> </li> <li> <p> <code>LS</code> specifies a load-sharing mirror volume. A load-sharing mirror reduces the network traffic to a FlexVol volume by providing additional read-only access to clients.</p> </li> </ul>"""
-    snapshot_policy: NotRequired["capo_fsx.types.snapshot_policy.SnapshotPolicy"]
+    snapshot_policy: NotRequired[
+        "capo_fsx.types.snapshot_policy_name.SnapshotPolicyName"
+    ]
     """<p>Specifies the snapshot policy for the volume. There are three built-in snapshot policies:</p> <ul> <li> <p> <code>default</code>: This is the default policy. A maximum of six hourly snapshots taken five minutes past the hour. A maximum of two daily snapshots taken Monday through Saturday at 10 minutes after midnight. A maximum of two weekly snapshots taken every Sunday at 15 minutes after midnight.</p> </li> <li> <p> <code>default-1weekly</code>: This policy is the same as the <code>default</code> policy except that it only retains one snapshot from the weekly schedule.</p> </li> <li> <p> <code>none</code>: This policy does not take any snapshots. This policy can be assigned to volumes to prevent automatic snapshots from being taken.</p> </li> </ul> <p>You can also provide the name of a custom policy that you created with the ONTAP CLI or REST API.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/snapshots-ontap.html#snapshot-policies">Snapshot policies</a> in the Amazon FSx for NetApp ONTAP User Guide.</p>"""
     copy_tags_to_backups: NotRequired["capo_fsx.types.flag.Flag"]
     """<p>A boolean flag indicating whether tags for the volume should be copied to backups. This value defaults to false. If it's set to true, all tags for the volume are copied to all automatic and user-initiated backups where the user doesn't specify tags. If this value is true, and you specify one or more tags, only the specified tags are copied to backups. If you specify one or more tags when creating a user-initiated backup, no tags are copied from the volume, regardless of this value.</p>"""
@@ -64,6 +67,10 @@ class OntapVolumeConfiguration(TypedDict, closed=True):
         "capo_fsx.types.volume_capacity_bytes.VolumeCapacityBytes"
     ]
     """<p>The configured size of the volume, in bytes.</p>"""
+    clone_configuration: NotRequired[
+        "capo_fsx.types.clone_configuration.CloneConfiguration"
+    ]
+    """<p>The clone configuration of the volume, if the volume is a clone. This property doesn't appear for a volume that isn't a clone, or for a clone that has been split from its parent volume.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -137,6 +144,14 @@ def serialize_aws_json_1_1(value: OntapVolumeConfiguration) -> dict:
         )
     if "size_in_bytes" in value:
         out["SizeInBytes"] = value["size_in_bytes"]
+    if "clone_configuration" in value:
+        import capo_fsx.types.clone_configuration
+
+        out["CloneConfiguration"] = (
+            capo_fsx.types.clone_configuration.serialize_aws_json_1_1(
+                value["clone_configuration"]
+            )
+        )
     return out
 
 
@@ -210,4 +225,12 @@ def deserialize_aws_json_1_1(data: dict) -> OntapVolumeConfiguration:
         )
     if data.get("SizeInBytes") is not None:
         out["size_in_bytes"] = data["SizeInBytes"]
+    if data.get("CloneConfiguration") is not None:
+        import capo_fsx.types.clone_configuration
+
+        out["clone_configuration"] = (
+            capo_fsx.types.clone_configuration.deserialize_aws_json_1_1(
+                data["CloneConfiguration"]
+            )
+        )
     return out

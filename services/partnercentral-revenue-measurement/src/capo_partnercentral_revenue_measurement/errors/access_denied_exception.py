@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class AccessDeniedException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message describing the access denial reason.</p>"""
     reason: "capo_partnercentral_revenue_measurement.types.access_denied_exception_reason.AccessDeniedExceptionReason"
     """<p>The reason for the access denial.</p>"""
 

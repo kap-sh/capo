@@ -10,22 +10,22 @@ WorkGroupsList: TypeAlias = list[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkGroupsList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: WorkGroupsList) -> list:
     import capo_athena.types.work_group_summary
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.work_group_summary.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.work_group_summary.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> WorkGroupsList:
+def deserialize_json(data: list) -> WorkGroupsList:
     import capo_athena.types.work_group_summary
 
     out: WorkGroupsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.work_group_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.work_group_summary.deserialize_json(item))
     return out

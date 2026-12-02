@@ -15,7 +15,7 @@ class ListAutomationRulesRequest(TypedDict, closed=True):
     ]
     """<p> The filters to apply to the list of automation rules. </p>"""
     max_results: NotRequired["int"]
-    """<p>The maximum number of automation rules to return in a single response. Valid range is 1-1000.</p>"""
+    """<p>The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.</p>"""
     next_token: NotRequired[
         "capo_compute_optimizer_automation.types.next_token.NextToken"
     ]

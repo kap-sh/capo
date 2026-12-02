@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.polly#DescribeVoicesOutput``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -36,4 +36,13 @@ def deserialize_json(data: dict) -> DescribeVoicesOutput:
         out["voices"] = capo_polly.types.voice_list.deserialize_json(data["Voices"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
+    return out
+
+
+def redact_sensitive(value: DescribeVoicesOutput) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "voices" in value:
+        import capo_polly.types.voice_list
+
+        out["voices"] = capo_polly.types.voice_list.redact_sensitive(value["voices"])
     return out

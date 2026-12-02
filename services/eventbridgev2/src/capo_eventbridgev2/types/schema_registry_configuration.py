@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class SchemaRegistryConfiguration(TypedDict, closed=True):
     registry_uri: "capo_eventbridgev2.types.schema_registry_uri.SchemaRegistryUri"
-    """Glue Schema Registry ARN, or Confluent Cloud HTTPS URL."""
+    """<p>Glue Schema Registry ARN, or Confluent Cloud HTTPS URL.</p>"""
     confluent_public_registry_configuration: NotRequired[
         "capo_eventbridgev2.types.confluent_public_registry_configuration.ConfluentPublicRegistryConfiguration"
     ]
-    """Required when RegistryUri is an HTTPS URL. Provides Connection-based auth for Confluent Cloud."""
+    """<p>Required when RegistryUri is an HTTPS URL. Provides Connection-based auth for Confluent Cloud.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

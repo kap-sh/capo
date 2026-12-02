@@ -26,14 +26,14 @@ class ExecutorsSummary(TypedDict, closed=True):
     """<p>The smallest unit of compute that a session can request from Athena. Size is measured in data processing unit (DPU) values, a relative measure of processing power.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutorsSummary) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ExecutorsSummary) -> dict:
     out: dict = {}
     out["ExecutorId"] = value["executor_id"]
     if "executor_type" in value:
         import capo_athena.types.executor_type
 
-        out["ExecutorType"] = capo_athena.types.executor_type.serialize_aws_json_1_1(
+        out["ExecutorType"] = capo_athena.types.executor_type.serialize_json(
             value["executor_type"]
         )
     if "start_date_time" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ExecutorsSummary) -> dict:
     if "executor_state" in value:
         import capo_athena.types.executor_state
 
-        out["ExecutorState"] = capo_athena.types.executor_state.serialize_aws_json_1_1(
+        out["ExecutorState"] = capo_athena.types.executor_state.serialize_json(
             value["executor_state"]
         )
     if "executor_size" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: ExecutorsSummary) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecutorsSummary:
+def deserialize_json(data: dict) -> ExecutorsSummary:
     out: ExecutorsSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExecutorId") is not None:
         out["executor_id"] = data["ExecutorId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutorsSummary:
     if data.get("ExecutorType") is not None:
         import capo_athena.types.executor_type
 
-        out["executor_type"] = capo_athena.types.executor_type.deserialize_aws_json_1_1(
+        out["executor_type"] = capo_athena.types.executor_type.deserialize_json(
             data["ExecutorType"]
         )
     if data.get("StartDateTime") is not None:
@@ -70,10 +70,8 @@ def deserialize_aws_json_1_1(data: dict) -> ExecutorsSummary:
     if data.get("ExecutorState") is not None:
         import capo_athena.types.executor_state
 
-        out["executor_state"] = (
-            capo_athena.types.executor_state.deserialize_aws_json_1_1(
-                data["ExecutorState"]
-            )
+        out["executor_state"] = capo_athena.types.executor_state.deserialize_json(
+            data["ExecutorState"]
         )
     if data.get("ExecutorSize") is not None:
         out["executor_size"] = data["ExecutorSize"]

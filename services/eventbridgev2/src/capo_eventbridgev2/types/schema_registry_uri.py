@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Schema registry identifier: a Glue Schema Registry ARN, or a Confluent Cloud HTTPS URL."""
+"""<p>Schema registry identifier: a Glue Schema Registry ARN, or a Confluent Cloud HTTPS URL.</p>"""
 SchemaRegistryUri: TypeAlias = str

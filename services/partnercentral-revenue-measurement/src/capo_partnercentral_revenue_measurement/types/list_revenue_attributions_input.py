@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 
     import capo_partnercentral_revenue_measurement.types.attribution_sort_by
     import capo_partnercentral_revenue_measurement.types.catalog_name
+    import capo_partnercentral_revenue_measurement.types.context_filter_list
     import capo_partnercentral_revenue_measurement.types.next_token
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier_list
     import capo_partnercentral_revenue_measurement.types.sort_order
@@ -39,6 +40,10 @@ class ListRevenueAttributionsInput(TypedDict, closed=True):
         "capo_partnercentral_revenue_measurement.types.next_token.NextToken"
     ]
     """<p>Token for pagination. Use the value returned in the previous response to retrieve the next page.</p>"""
+    context_filters: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.context_filter_list.ContextFilterList"
+    ]
+    """<p>Filter results by context. Filters are combined with AND; values within a filter are combined with OR.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -95,6 +100,14 @@ def serialize_cbor(value: ListRevenueAttributionsInput) -> dict:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
+    if "context_filters" in value:
+        import capo_partnercentral_revenue_measurement.types.context_filter_list
+
+        out["ContextFilters"] = (
+            capo_partnercentral_revenue_measurement.types.context_filter_list.serialize_cbor(
+                value["context_filters"]
+            )
+        )
     return out
 
 
@@ -158,4 +171,12 @@ def deserialize_cbor(data: dict) -> ListRevenueAttributionsInput:
         out["max_results"] = data["MaxResults"]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
+    if data.get("ContextFilters") is not None:
+        import capo_partnercentral_revenue_measurement.types.context_filter_list
+
+        out["context_filters"] = (
+            capo_partnercentral_revenue_measurement.types.context_filter_list.deserialize_cbor(
+                data["ContextFilters"]
+            )
+        )
     return out

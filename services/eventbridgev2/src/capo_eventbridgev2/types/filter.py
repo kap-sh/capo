@@ -11,7 +11,9 @@ if TYPE_CHECKING:
 
 class Filter(TypedDict, closed=True):
     pattern: "capo_eventbridgev2.types.event_pattern.EventPattern"
+    """<p>An event pattern, as a JSON string, that selects which events match.</p>"""
     scope: "capo_eventbridgev2.types.filter_scope.FilterScope"
+    """<p>Scope of a filter pattern within a FilterConfiguration.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

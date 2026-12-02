@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_ssm.types.attachments_source_list
+    import capo_ssm.types.cloud_provider_list
     import capo_ssm.types.document_content
     import capo_ssm.types.document_display_name
     import capo_ssm.types.document_format
@@ -44,6 +45,8 @@ class CreateDocumentRequest(TypedDict, closed=True):
     """<p>Specify a target type to define the kinds of resources the document can run on. For example, to run a document on EC2 instances, specify the following value: <code>/AWS::EC2::Instance</code>. If you specify a value of '/' the document can run on all types of resources. If you don't specify a value, the document can't run on any resources. For a list of valid resource types, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html">Amazon Web Services resource and property types reference</a> in the <i>CloudFormation User Guide</i>. </p>"""
     tags: NotRequired["capo_ssm.types.tag_list.TagList"]
     """<p>Optional metadata that you assign to a resource. Tags enable you to categorize a resource in different ways, such as by purpose, owner, or environment. For example, you might want to tag an SSM document to identify the types of targets or the environment where it will run. In this case, you could specify the following key-value pairs:</p> <ul> <li> <p> <code>Key=OS,Value=Windows</code> </p> </li> <li> <p> <code>Key=Environment,Value=Production</code> </p> </li> </ul> <note> <p>To add tags to an existing SSM document, use the <a>AddTagsToResource</a> operation.</p> </note>"""
+    cloud_providers: NotRequired["capo_ssm.types.cloud_provider_list.CloudProviderList"]
+    """<p>The cloud providers that the document can run against. Valid values include the following:</p> <ul> <li> <p> <code>AWS</code> - The document runs against Amazon Web Services resources.</p> </li> <li> <p> <code>Azure</code> - The document runs against Microsoft Azure resources.</p> </li> <li> <p> <code>GCP</code> - The document runs against Google Cloud resources.</p> </li> </ul> <p>If you don't specify a value, the default is <code>AWS</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -87,6 +90,14 @@ def serialize_aws_json_1_1(value: CreateDocumentRequest) -> dict:
         import capo_ssm.types.tag_list
 
         out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+    if "cloud_providers" in value:
+        import capo_ssm.types.cloud_provider_list
+
+        out["CloudProviders"] = (
+            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+                value["cloud_providers"]
+            )
+        )
     return out
 
 
@@ -140,4 +151,12 @@ def deserialize_aws_json_1_1(data: dict) -> CreateDocumentRequest:
         import capo_ssm.types.tag_list
 
         out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+    if data.get("CloudProviders") is not None:
+        import capo_ssm.types.cloud_provider_list
+
+        out["cloud_providers"] = (
+            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+                data["CloudProviders"]
+            )
+        )
     return out

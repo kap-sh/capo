@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_marketplace_catalog.types.offer_resale_authorization_id_string
     import capo_marketplace_catalog.types.offer_set_id_string
     import capo_marketplace_catalog.types.offer_state_string
+    import capo_marketplace_catalog.types.offer_subsidiary_authorization_id_string
     import capo_marketplace_catalog.types.offer_target_agreement_id_string
     import capo_marketplace_catalog.types.offer_target_agreement_intent_string
     import capo_marketplace_catalog.types.offer_targeting_list
@@ -31,6 +32,10 @@ class OfferSummary(TypedDict, closed=True):
         "capo_marketplace_catalog.types.offer_resale_authorization_id_string.OfferResaleAuthorizationIdString"
     ]
     """<p>The ResaleAuthorizationId of the offer.</p>"""
+    subsidiary_authorization_id: NotRequired[
+        "capo_marketplace_catalog.types.offer_subsidiary_authorization_id_string.OfferSubsidiaryAuthorizationIdString"
+    ]
+    """<p>The ID of the subsidiary authorization that the offer was created from. The ID begins with <code>subauthz-</code> followed by 13 alphanumeric characters.</p>"""
     release_date: NotRequired[
         "capo_marketplace_catalog.types.date_time_iso8601.DateTimeISO8601"
     ]
@@ -78,6 +83,8 @@ def serialize_json(value: OfferSummary) -> dict:
         out["ProductId"] = value["product_id"]
     if "resale_authorization_id" in value:
         out["ResaleAuthorizationId"] = value["resale_authorization_id"]
+    if "subsidiary_authorization_id" in value:
+        out["SubsidiaryAuthorizationId"] = value["subsidiary_authorization_id"]
     if "release_date" in value:
         out["ReleaseDate"] = value["release_date"]
     if "availability_end_date" in value:
@@ -135,6 +142,8 @@ def deserialize_json(data: dict) -> OfferSummary:
         out["product_id"] = data["ProductId"]
     if data.get("ResaleAuthorizationId") is not None:
         out["resale_authorization_id"] = data["ResaleAuthorizationId"]
+    if data.get("SubsidiaryAuthorizationId") is not None:
+        out["subsidiary_authorization_id"] = data["SubsidiaryAuthorizationId"]
     if data.get("ReleaseDate") is not None:
         out["release_date"] = data["ReleaseDate"]
     if data.get("AvailabilityEndDate") is not None:

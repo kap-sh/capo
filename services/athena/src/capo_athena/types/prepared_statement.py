@@ -25,8 +25,8 @@ class PreparedStatement(TypedDict, closed=True):
     """<p>The last modified time of the prepared statement.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreparedStatement) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: PreparedStatement) -> dict:
     out: dict = {}
     if "statement_name" in value:
         out["StatementName"] = value["statement_name"]
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: PreparedStatement) -> dict:
     if "last_modified_time" in value:
         import capo_athena.types.date
 
-        out["LastModifiedTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["LastModifiedTime"] = capo_athena.types.date.serialize_json(
             value["last_modified_time"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PreparedStatement:
+def deserialize_json(data: dict) -> PreparedStatement:
     out: PreparedStatement = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:
         out["statement_name"] = data["StatementName"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> PreparedStatement:
     if data.get("LastModifiedTime") is not None:
         import capo_athena.types.date
 
-        out["last_modified_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["last_modified_time"] = capo_athena.types.date.deserialize_json(
             data["LastModifiedTime"]
         )
     return out

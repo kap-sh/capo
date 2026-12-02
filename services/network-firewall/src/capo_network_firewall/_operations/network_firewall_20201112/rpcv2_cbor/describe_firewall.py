@@ -18,6 +18,7 @@ import capo_network_firewall.types.describe_firewall_request
 import capo_network_firewall.types.describe_firewall_response
 import capo_network_firewall.types.firewall
 import capo_network_firewall.types.firewall_status
+import capo_network_firewall.types.firewall_type
 from capo_network_firewall._protocol import cbor
 from capo_network_firewall._rule_engine._endpoint_rule_set import (
     EndpointParams,

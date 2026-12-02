@@ -18,7 +18,7 @@ class SlaInputConfiguration(TypedDict, closed=True):
     type: "capo_connectcases.types.sla_type.SlaType"
     """<p>Type of SLA.</p>"""
     field_id: NotRequired["capo_connectcases.types.field_id.FieldId"]
-    """<p>Unique identifier of a field.</p>"""
+    """<p>Unique identifier of the case field that the SLA tracks. The field must be a single-select field, such as the system <code>status</code> field or a custom single-select field.</p>"""
     target_field_values: NotRequired[
         "capo_connectcases.types.sla_field_value_union_list.SlaFieldValueUnionList"
     ]

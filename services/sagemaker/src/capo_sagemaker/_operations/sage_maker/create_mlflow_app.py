@@ -12,6 +12,7 @@ import capo_sagemaker._auth._signers
 import capo_sagemaker._auth._sigv4
 import capo_sagemaker._protocol.eventstream
 import capo_sagemaker.errors.resource_limit_exceeded
+import capo_sagemaker.types.access_control_configuration
 import capo_sagemaker.types.account_default_status
 import capo_sagemaker.types.create_mlflow_app_request
 import capo_sagemaker.types.create_mlflow_app_response

@@ -19,8 +19,8 @@ class CreatePresignedNotebookUrlResponse(TypedDict, closed=True):
     """<p>The UTC epoch time when the authentication token expires.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePresignedNotebookUrlResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreatePresignedNotebookUrlResponse) -> dict:
     out: dict = {}
     out["NotebookUrl"] = value["notebook_url"]
     out["AuthToken"] = value["auth_token"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CreatePresignedNotebookUrlResponse) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreatePresignedNotebookUrlResponse:
+def deserialize_json(data: dict) -> CreatePresignedNotebookUrlResponse:
     out: CreatePresignedNotebookUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("NotebookUrl") is not None:
         out["notebook_url"] = data["NotebookUrl"]

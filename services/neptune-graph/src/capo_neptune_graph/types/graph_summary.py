@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_neptune_graph.types.compute_configuration
     import capo_neptune_graph.types.graph_id
     import capo_neptune_graph.types.graph_name
     import capo_neptune_graph.types.graph_status
@@ -24,7 +25,7 @@ class GraphSummary(TypedDict, closed=True):
     provisioned_memory: NotRequired[
         "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
     ]
-    """<p>The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.</p>"""
+    """<p>The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.</p> <note> <p>This field is deprecated. For backward compatibility, it returns <code>memory</code> for a <code>provisionedGraph</code> and <code>minMemory</code> for a <code>graphSession</code>. Use <code>computeConfiguration</code> instead.</p> </note>"""
     public_connectivity: NotRequired["bool"]
     """<p>If <code>true</code>, the graph has a public endpoint, otherwise not.</p>"""
     endpoint: NotRequired["str"]
@@ -35,6 +36,10 @@ class GraphSummary(TypedDict, closed=True):
     """<p>The ID of the KMS key used to encrypt and decrypt graph data.</p>"""
     deletion_protection: NotRequired["bool"]
     """<p>If <code>true</code>, deletion protection is enabled for the graph.</p>"""
+    compute_configuration: NotRequired[
+        "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+    ]
+    """<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -61,6 +66,14 @@ def serialize_json(value: GraphSummary) -> dict:
         out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     if "deletion_protection" in value:
         out["deletionProtection"] = value["deletion_protection"]
+    if "compute_configuration" in value:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["computeConfiguration"] = (
+            capo_neptune_graph.types.compute_configuration.serialize_json(
+                value["compute_configuration"]
+            )
+        )
     return out
 
 
@@ -96,4 +109,12 @@ def deserialize_json(data: dict) -> GraphSummary:
         out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("deletionProtection") is not None:
         out["deletion_protection"] = data["deletionProtection"]
+    if data.get("computeConfiguration") is not None:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["compute_configuration"] = (
+            capo_neptune_graph.types.compute_configuration.deserialize_json(
+                data["computeConfiguration"]
+            )
+        )
     return out

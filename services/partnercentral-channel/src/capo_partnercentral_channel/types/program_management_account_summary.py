@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_channel.types.program_management_account_display_name
     import capo_partnercentral_channel.types.program_management_account_id
     import capo_partnercentral_channel.types.program_management_account_status
+    import capo_partnercentral_channel.types.program_management_account_type
     import capo_partnercentral_channel.types.revision
 
 
@@ -45,6 +46,10 @@ class ProgramManagementAccountSummary(TypedDict, closed=True):
         "capo_partnercentral_channel.types.program_management_account_status.ProgramManagementAccountStatus"
     ]
     """<p>The current status of the program management account.</p>"""
+    type: NotRequired[
+        "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+    ]
+    """<p>The type of the program management account.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -102,6 +107,14 @@ def serialize_aws_json_1_0(value: ProgramManagementAccountSummary) -> dict:
                 value["status"]
             )
         )
+    if "type" in value:
+        import capo_partnercentral_channel.types.program_management_account_type
+
+        out["type"] = (
+            capo_partnercentral_channel.types.program_management_account_type.serialize_aws_json_1_0(
+                value["type"]
+            )
+        )
     return out
 
 
@@ -157,6 +170,14 @@ def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountSummary:
         out["status"] = (
             capo_partnercentral_channel.types.program_management_account_status.deserialize_aws_json_1_0(
                 data["status"]
+            )
+        )
+    if data.get("type") is not None:
+        import capo_partnercentral_channel.types.program_management_account_type
+
+        out["type"] = (
+            capo_partnercentral_channel.types.program_management_account_type.deserialize_aws_json_1_0(
+                data["type"]
             )
         )
     return out

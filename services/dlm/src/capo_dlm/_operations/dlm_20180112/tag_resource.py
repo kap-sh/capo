@@ -14,6 +14,7 @@ import capo_dlm._auth._sigv4
 import capo_dlm._protocol.eventstream
 import capo_dlm.errors.internal_server_exception
 import capo_dlm.errors.invalid_request_exception
+import capo_dlm.errors.limit_exceeded_exception
 import capo_dlm.errors.resource_not_found_exception
 import capo_dlm.types.tag_map
 import capo_dlm.types.tag_resource_request
@@ -38,6 +39,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidRequestException":
             raise capo_dlm.errors.invalid_request_exception.InvalidRequestException.from_json(
+                data, message, response=response
+            )
+        case "LimitExceededException":
+            raise capo_dlm.errors.limit_exceeded_exception.LimitExceededException.from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":

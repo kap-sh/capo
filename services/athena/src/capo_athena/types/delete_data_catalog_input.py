@@ -16,21 +16,12 @@ class DeleteDataCatalogInput(TypedDict, closed=True):
     """<p>Deletes the Athena Data Catalog. You can only use this with the <code>FEDERATED</code> catalogs. You usually perform this before registering the connector with Glue Data Catalog. After deletion, you will have to manage the Glue Connection and Lambda function. </p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataCatalogInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: DeleteDataCatalogInput) -> dict:
     out: dict = {}
-    out["Name"] = value["name"]
-    if "delete_catalog_only" in value:
-        out["DeleteCatalogOnly"] = value["delete_catalog_only"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteDataCatalogInput:
+def deserialize_json(data: dict) -> DeleteDataCatalogInput:
     out: DeleteDataCatalogInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
-    if data.get("DeleteCatalogOnly") is not None:
-        out["delete_catalog_only"] = data["DeleteCatalogOnly"]
     return out

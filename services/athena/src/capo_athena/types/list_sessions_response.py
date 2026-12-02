@@ -18,28 +18,28 @@ class ListSessionsResponse(TypedDict, closed=True):
     """<p>A list of sessions.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSessionsResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListSessionsResponse) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "sessions" in value:
         import capo_athena.types.sessions_list
 
-        out["Sessions"] = capo_athena.types.sessions_list.serialize_aws_json_1_1(
+        out["Sessions"] = capo_athena.types.sessions_list.serialize_json(
             value["sessions"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListSessionsResponse:
+def deserialize_json(data: dict) -> ListSessionsResponse:
     out: ListSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Sessions") is not None:
         import capo_athena.types.sessions_list
 
-        out["sessions"] = capo_athena.types.sessions_list.deserialize_aws_json_1_1(
+        out["sessions"] = capo_athena.types.sessions_list.deserialize_json(
             data["Sessions"]
         )
     return out

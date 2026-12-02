@@ -3,6 +3,7 @@
 import datetime
 import uuid
 import warnings
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 from typing_extensions import Self, TypedDict
@@ -18,6 +19,10 @@ from capo_marketplace_deployment._auth._providers import (
     default_aws_credentials_chain,
 )
 from capo_marketplace_deployment._auth._zapros_handler import AuthMiddleware
+from capo_marketplace_deployment._pagination import resolve_path as _resolve_path
+from capo_marketplace_deployment._resources.awsmp_deployment_parameters_service.deployment_configuration import (
+    DeploymentConfiguration,
+)
 from capo_marketplace_deployment._resources.awsmp_deployment_parameters_service.deployment_parameter import (
     DeploymentParameter,
 )
@@ -39,12 +44,26 @@ from capo_marketplace_deployment._services._pipeline import (
 if TYPE_CHECKING:
     import capo_marketplace_deployment.types.catalog
     import capo_marketplace_deployment.types.client_token
+    import capo_marketplace_deployment.types.delivery_option_type
+    import capo_marketplace_deployment.types.deployment_configuration_detail
+    import capo_marketplace_deployment.types.deployment_configuration_job_id
+    import capo_marketplace_deployment.types.deployment_configuration_job_summary
+    import capo_marketplace_deployment.types.deployment_configuration_max_results
+    import capo_marketplace_deployment.types.deployment_configuration_next_token
     import capo_marketplace_deployment.types.deployment_parameter_input
+    import capo_marketplace_deployment.types.get_deployment_configuration_job_request
+    import capo_marketplace_deployment.types.get_deployment_configuration_job_response
+    import capo_marketplace_deployment.types.get_deployment_configuration_request
+    import capo_marketplace_deployment.types.get_deployment_configuration_response
+    import capo_marketplace_deployment.types.list_deployment_configuration_jobs_request
+    import capo_marketplace_deployment.types.list_deployment_configuration_jobs_response
     import capo_marketplace_deployment.types.list_tags_for_resource_request
     import capo_marketplace_deployment.types.list_tags_for_resource_response
     import capo_marketplace_deployment.types.put_deployment_parameter_request
     import capo_marketplace_deployment.types.put_deployment_parameter_response
     import capo_marketplace_deployment.types.resource_id
+    import capo_marketplace_deployment.types.start_deployment_configuration_job_request
+    import capo_marketplace_deployment.types.start_deployment_configuration_job_response
     import capo_marketplace_deployment.types.string_list
     import capo_marketplace_deployment.types.tag_resource_request
     import capo_marketplace_deployment.types.tag_resource_response
@@ -135,6 +154,7 @@ class MarketplaceDeploymentClient:
         )
 
         # resources
+        self.deployment_configuration = DeploymentConfiguration(self)
         self.deployment_parameter = DeploymentParameter(self)
 
     def operation_options(
@@ -174,16 +194,207 @@ class MarketplaceDeploymentClient:
         )
         return interceptors_, options_
 
+    def get_deployment_configuration_job(
+        self,
+        catalog: "capo_marketplace_deployment.types.catalog.Catalog",
+        product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
+        delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
+        job_id: "capo_marketplace_deployment.types.deployment_configuration_job_id.DeploymentConfigurationJobId",
+        *,
+        config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
+    ) -> "capo_marketplace_deployment.types.get_deployment_configuration_job_response.GetDeploymentConfigurationJobResponse":
+        """<p>Returns the details of a deployment configuration job. Only the seller that started the job can call this operation.</p> <p>If the job doesn't belong to the product and delivery option in the request path, the operation returns a <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+            job_id: <p>The unique identifier of the deployment configuration job.</p>
+
+        Raises:
+            capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_marketplace_deployment.errors.internal_server_exception.InternalServerException: <p>There was an internal service exception.</p>
+            capo_marketplace_deployment.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource wasn't found.</p>
+            capo_marketplace_deployment.errors.throttling_exception.ThrottlingException: <p>Too many requests.</p>
+            capo_marketplace_deployment.errors.validation_exception.ValidationException: <p>An error occurred during validation.</p>
+            capo_marketplace_deployment.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get a succeeded job
+            A succeeded job includes endedAt and the ARN of the deployment configuration that it published.
+
+            >>> client.get_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', job_id='1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d')
+            Get a failed job
+            A failed job includes errorCode, message, and endedAt.
+
+            >>> client.get_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', job_id='9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c')
+            Get job fails when the job isn't found
+            If the job doesn't exist, or doesn't belong to the product and delivery option in the request path, the operation returns a ResourceNotFoundException.
+
+            >>> client.get_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', job_id='abcd1234abcd1234abcd1234abcd1234')
+            Get job fails for a caller that didn't start the job
+            If the job exists but the caller isn't the seller that started it, the operation returns an AccessDeniedException.
+
+            >>> client.get_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', job_id='1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d')
+            Get job fails for a caller not authorized for the product
+            When the job does not exist and the caller is not authorized for the product, the result is AccessDeniedException.
+
+            >>> client.get_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', job_id='abcd1234abcd1234abcd1234abcd1234')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_marketplace_deployment.types.get_deployment_configuration_job_request.GetDeploymentConfigurationJobRequest]",
+        ) -> OperationResponse[
+            "capo_marketplace_deployment.types.get_deployment_configuration_job_response.GetDeploymentConfigurationJobResponse"
+        ]:
+            import capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.get_deployment_configuration_job
+
+            output, http_response = (
+                capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.get_deployment_configuration_job.get_deployment_configuration_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetDeploymentConfigurationJob")
+        )
+        input_: capo_marketplace_deployment.types.get_deployment_configuration_job_request.GetDeploymentConfigurationJobRequest = {
+            "catalog": catalog,
+            "product_id": product_id,
+            "delivery_option_type": delivery_option_type,
+            "job_id": job_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_deployment_configuration_jobs(
+        self,
+        catalog: "capo_marketplace_deployment.types.catalog.Catalog",
+        product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
+        delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
+        *,
+        config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
+        max_results: Optional[
+            "capo_marketplace_deployment.types.deployment_configuration_max_results.DeploymentConfigurationMaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_marketplace_deployment.types.deployment_configuration_next_token.DeploymentConfigurationNextToken"
+        ] = None,
+    ) -> "capo_marketplace_deployment.types.list_deployment_configuration_jobs_response.ListDeploymentConfigurationJobsResponse":
+        """<p>Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p> <p>If you haven't started any jobs for the product and delivery option, the operation returns an empty <code>jobs</code> list.</p>
+
+        Args:
+            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+            max_results: <p>The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.</p>
+            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+
+        Raises:
+            capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_marketplace_deployment.errors.internal_server_exception.InternalServerException: <p>There was an internal service exception.</p>
+            capo_marketplace_deployment.errors.throttling_exception.ThrottlingException: <p>Too many requests.</p>
+            capo_marketplace_deployment.errors.validation_exception.ValidationException: <p>An error occurred during validation.</p>
+            capo_marketplace_deployment.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List jobs, newest first
+            Returns the caller's jobs ordered by newest createdAt first, with an optional nextToken when more pages exist.
+
+            >>> client.list_deployment_configuration_jobs(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', max_results=20)
+            List jobs returns an empty list when an authorized seller has no jobs
+            When the caller is authorized for the product and has not started any jobs, the result is an empty jobs list with no nextToken.
+
+            >>> client.list_deployment_configuration_jobs(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service')
+            List jobs fails for a caller not authorized for the product
+            If the caller isn't authorized for the product, the operation returns an AccessDeniedException.
+
+            >>> client.list_deployment_configuration_jobs(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_marketplace_deployment.types.list_deployment_configuration_jobs_request.ListDeploymentConfigurationJobsRequest]",
+        ) -> OperationResponse[
+            "capo_marketplace_deployment.types.list_deployment_configuration_jobs_response.ListDeploymentConfigurationJobsResponse"
+        ]:
+            import capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.list_deployment_configuration_jobs
+
+            output, http_response = (
+                capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.list_deployment_configuration_jobs.list_deployment_configuration_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListDeploymentConfigurationJobs")
+        )
+        input_: capo_marketplace_deployment.types.list_deployment_configuration_jobs_request.ListDeploymentConfigurationJobsRequest = {
+            "catalog": catalog,
+            "product_id": product_id,
+            "delivery_option_type": delivery_option_type,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_deployment_configuration_jobs(
+        self,
+        catalog: "capo_marketplace_deployment.types.catalog.Catalog",
+        product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
+        delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
+        *,
+        config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
+        max_results: Optional[
+            "capo_marketplace_deployment.types.deployment_configuration_max_results.DeploymentConfigurationMaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_marketplace_deployment.types.deployment_configuration_next_token.DeploymentConfigurationNextToken"
+        ] = None,
+    ) -> "Iterator[capo_marketplace_deployment.types.deployment_configuration_job_summary.DeploymentConfigurationJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_deployment_configuration_jobs(
+                catalog,
+                product_id,
+                delivery_option_type,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("jobs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_tags_for_resource(
         self,
         resource_arn: str,
         *,
         config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
     ) -> "capo_marketplace_deployment.types.list_tags_for_resource_response.ListTagsForResourceResponse":
-        """<p>Lists all tags that have been added to a deployment parameter resource.</p>
+        """<p>Lists all tags that have been added to a resource.</p>
 
         Args:
-            resource_arn: <p>The Amazon Resource Name (ARN) associated with the deployment parameter resource you want to list tags on.</p>
+            resource_arn: <p>The Amazon Resource Name (ARN) of the resource you want to list tags on.</p>
 
         Raises:
             capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -220,6 +431,90 @@ class MarketplaceDeploymentClient:
         input_: capo_marketplace_deployment.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
             "resource_arn": resource_arn
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_deployment_configuration_job(
+        self,
+        catalog: "capo_marketplace_deployment.types.catalog.Catalog",
+        product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
+        delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
+        configuration: "capo_marketplace_deployment.types.deployment_configuration_detail.DeploymentConfigurationDetail",
+        *,
+        config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
+        tags: Optional["capo_marketplace_deployment.types.tags_map.TagsMap"] = None,
+        client_token: Optional[
+            "capo_marketplace_deployment.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_marketplace_deployment.types.start_deployment_configuration_job_response.StartDeploymentConfigurationJobResponse":
+        """<p>Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use <code>GetDeploymentConfigurationJob</code> to track its status. When the job reaches the <code>SUCCEEDED</code> status, its configuration becomes the active deployment configuration for the product and delivery option.</p> <p>The populated member of <code>configuration</code> must match the <code>deliveryOptionType</code> in the request path.</p>
+
+        Args:
+            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+            configuration: <p>The deployment configuration to publish.</p>
+            tags: <p>A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails with a <code>ValidationException</code>. To change tags on an existing deployment configuration, use <code>TagResource</code> and <code>UntagResource</code>.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a token with different input, the request fails with a <code>ConflictException</code>.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+
+        Raises:
+            capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_marketplace_deployment.errors.conflict_exception.ConflictException: <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
+            capo_marketplace_deployment.errors.internal_server_exception.InternalServerException: <p>There was an internal service exception.</p>
+            capo_marketplace_deployment.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource wasn't found.</p>
+            capo_marketplace_deployment.errors.throttling_exception.ThrottlingException: <p>Too many requests.</p>
+            capo_marketplace_deployment.errors.validation_exception.ValidationException: <p>An error occurred during validation.</p>
+            capo_marketplace_deployment.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Start a Data-as-a-Service deployment configuration job
+            Starts a job that publishes a Data-as-a-Service deployment configuration. The job starts in the IN_PROGRESS status. Call GetDeploymentConfigurationJob to check when it reaches SUCCEEDED or FAILED.
+
+            >>> client.start_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', configuration={'dataAsAService': {'fulfillmentUrl': 'https://example.com/daas/register'}}, client_token='some-unique-uuid-between-32-and-64-characters')
+            Start fails when the product or catalog doesn't exist
+            If the product or catalog doesn't exist, the operation returns a ResourceNotFoundException.
+
+            >>> client.start_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-does-not-exist', delivery_option_type='data-as-a-service', configuration={'dataAsAService': {'fulfillmentUrl': 'https://example.com/daas/register'}})
+            Start fails when the caller is not the product seller
+            If the caller isn't the seller of the product, the operation returns an AccessDeniedException.
+
+            >>> client.start_deployment_configuration_job(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service', configuration={'dataAsAService': {'fulfillmentUrl': 'https://example.com/daas/register'}})
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_marketplace_deployment.types.start_deployment_configuration_job_request.StartDeploymentConfigurationJobRequest]",
+        ) -> OperationResponse[
+            "capo_marketplace_deployment.types.start_deployment_configuration_job_response.StartDeploymentConfigurationJobResponse"
+        ]:
+            import capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.start_deployment_configuration_job
+
+            output, http_response = (
+                capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.start_deployment_configuration_job.start_deployment_configuration_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartDeploymentConfigurationJob")
+        )
+        input_: capo_marketplace_deployment.types.start_deployment_configuration_job_request.StartDeploymentConfigurationJobRequest = {
+            "catalog": catalog,
+            "product_id": product_id,
+            "delivery_option_type": delivery_option_type,
+            "configuration": configuration,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -348,6 +643,75 @@ class MarketplaceDeploymentClient:
         response.response.close()
         return response.output
 
+    def get_deployment_configuration(
+        self,
+        catalog: "capo_marketplace_deployment.types.catalog.Catalog",
+        product_id: "capo_marketplace_deployment.types.resource_id.ResourceId",
+        delivery_option_type: "capo_marketplace_deployment.types.delivery_option_type.DeliveryOptionType",
+        *,
+        config_overrides: Optional[MarketplaceDeploymentClientConfig] = None,
+    ) -> "capo_marketplace_deployment.types.get_deployment_configuration_response.GetDeploymentConfigurationResponse":
+        """<p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+            product_id: <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+            delivery_option_type: <p>The delivery option type of the deployment configuration.</p>
+
+        Raises:
+            capo_marketplace_deployment.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_marketplace_deployment.errors.internal_server_exception.InternalServerException: <p>There was an internal service exception.</p>
+            capo_marketplace_deployment.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource wasn't found.</p>
+            capo_marketplace_deployment.errors.throttling_exception.ThrottlingException: <p>Too many requests.</p>
+            capo_marketplace_deployment.errors.validation_exception.ValidationException: <p>An error occurred during validation.</p>
+            capo_marketplace_deployment.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get the active deployment configuration
+            Returns only the current active configuration for the owning seller or an entitled buyer.
+
+            >>> client.get_deployment_configuration(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service')
+            Get active configuration fails when none exists
+            If the product and delivery option have no active deployment configuration, the operation returns a ResourceNotFoundException.
+
+            >>> client.get_deployment_configuration(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service')
+            Get active configuration fails for an unauthorized caller
+            If the caller is neither the seller of the product nor a buyer entitled to it, the operation returns an AccessDeniedException.
+
+            >>> client.get_deployment_configuration(catalog='AWSMarketplace', product_id='product-1234', delivery_option_type='data-as-a-service')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_marketplace_deployment.types.get_deployment_configuration_request.GetDeploymentConfigurationRequest]",
+        ) -> OperationResponse[
+            "capo_marketplace_deployment.types.get_deployment_configuration_response.GetDeploymentConfigurationResponse"
+        ]:
+            import capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.get_deployment_configuration
+
+            output, http_response = (
+                capo_marketplace_deployment._operations.awsmp_deployment_parameters_service.get_deployment_configuration.get_deployment_configuration(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetDeploymentConfiguration")
+        )
+        input_: capo_marketplace_deployment.types.get_deployment_configuration_request.GetDeploymentConfigurationRequest = {
+            "catalog": catalog,
+            "product_id": product_id,
+            "delivery_option_type": delivery_option_type,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def put_deployment_parameter(
         self,
         catalog: "capo_marketplace_deployment.types.catalog.Catalog",
@@ -368,7 +732,7 @@ class MarketplaceDeploymentClient:
             catalog: <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
             product_id: <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
             agreement_id: <p>The unique identifier of the agreement.</p>
-            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secret Manager resource.</p>
+            deployment_parameter: <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
             tags: <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
             expiration_date: <p>The date when deployment parameters expire and are scheduled for deletion.</p>
             client_token: <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>

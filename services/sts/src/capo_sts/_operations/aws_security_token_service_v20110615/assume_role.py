@@ -13,6 +13,7 @@ import capo_sts._auth._sigv4
 import capo_sts._auth._sigv4a
 import capo_sts._protocol.eventstream
 import capo_sts.errors.expired_token_exception
+import capo_sts.errors.invalid_context_assertion_exception
 import capo_sts.errors.malformed_policy_document_exception
 import capo_sts.errors.packed_policy_too_large_exception
 import capo_sts.errors.region_disabled_exception
@@ -42,6 +43,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "ExpiredTokenException":
             raise capo_sts.errors.expired_token_exception.ExpiredTokenException.from_query(
+                error_el, message, response=response
+            )
+        case "InvalidContextAssertion":
+            raise capo_sts.errors.invalid_context_assertion_exception.InvalidContextAssertionException.from_query(
                 error_el, message, response=response
             )
         case "MalformedPolicyDocument":

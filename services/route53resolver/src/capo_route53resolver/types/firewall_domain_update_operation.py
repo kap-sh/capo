@@ -6,6 +6,7 @@ FirewallDomainUpdateOperation: TypeAlias = Literal[
     "ADD",
     "REMOVE",
     "REPLACE",
+    "DENY",
 ]
 
 

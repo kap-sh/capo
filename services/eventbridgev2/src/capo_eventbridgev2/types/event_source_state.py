@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Lifecycle state of an EventSource. Revocation is reported by the Revoked flag."""
+"""<p>Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.</p>"""
 EventSourceState: TypeAlias = Literal[
     "CREATING",
     "ACTIVE",

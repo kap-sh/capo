@@ -16,22 +16,12 @@ class GetPreparedStatementInput(TypedDict, closed=True):
     """<p>The workgroup to which the statement to be retrieved belongs.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPreparedStatementInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetPreparedStatementInput) -> dict:
     out: dict = {}
-    out["StatementName"] = value["statement_name"]
-    out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetPreparedStatementInput:
+def deserialize_json(data: dict) -> GetPreparedStatementInput:
     out: GetPreparedStatementInput = {}  # type: ignore[typeddict-item]
-    if data.get("StatementName") is not None:
-        out["statement_name"] = data["StatementName"]
-    else:
-        out["statement_name"] = ""
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     return out

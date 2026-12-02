@@ -16,28 +16,26 @@ class GetSessionStatusResponse(TypedDict, closed=True):
     """<p>Contains information about the status of the session.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionStatusResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetSessionStatusResponse) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
     if "status" in value:
         import capo_athena.types.session_status
 
-        out["Status"] = capo_athena.types.session_status.serialize_aws_json_1_1(
-            value["status"]
-        )
+        out["Status"] = capo_athena.types.session_status.serialize_json(value["status"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetSessionStatusResponse:
+def deserialize_json(data: dict) -> GetSessionStatusResponse:
     out: GetSessionStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
     if data.get("Status") is not None:
         import capo_athena.types.session_status
 
-        out["status"] = capo_athena.types.session_status.deserialize_aws_json_1_1(
+        out["status"] = capo_athena.types.session_status.deserialize_json(
             data["Status"]
         )
     return out

@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
 class ValidationException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message describing the validation failure.</p>"""
     reason: "capo_partnercentral_revenue_measurement.types.validation_exception_reason.ValidationExceptionReason"
     """<p>The reason for the validation failure.</p>"""
     field_list: NotRequired[

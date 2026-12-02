@@ -93,6 +93,26 @@ def resolve(p: EndpointParams) -> Endpoint:  # type: ignore
                     _locals,
                 )
             )
+        if string_equals(p.ServiceType, interpolate("ACM-INVENTORY", p, _locals)):
+            if p.UseFIPS is True:
+                return Endpoint(
+                    url=interpolate(
+                        "https://acm-inventory-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                        p,
+                        _locals,
+                    ),
+                    properties={},
+                    headers={},
+                )
+            return Endpoint(
+                url=interpolate(
+                    "https://acm-inventory.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                    p,
+                    _locals,
+                ),
+                properties={},
+                headers={},
+            )
         if p.UseFIPS is True:
             if p.UseDualStack is True:
                 return Endpoint(

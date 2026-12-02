@@ -36,6 +36,10 @@ from capo_quicksight._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_quicksight.types.access_control_application_authentication_type
+    import capo_quicksight.types.access_control_application_description
+    import capo_quicksight.types.access_control_application_status
+    import capo_quicksight.types.access_control_application_summary
     import capo_quicksight.types.access_control_configuration
     import capo_quicksight.types.account_customization
     import capo_quicksight.types.account_id
@@ -89,24 +93,36 @@ if TYPE_CHECKING:
     import capo_quicksight.types.automate_id
     import capo_quicksight.types.aws_account_id
     import capo_quicksight.types.aws_and_account_id
+    import capo_quicksight.types.aws_region_list
     import capo_quicksight.types.batch_create_topic_reviewed_answer_request
     import capo_quicksight.types.batch_create_topic_reviewed_answer_response
     import capo_quicksight.types.batch_delete_knowledge_base_request
     import capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list
     import capo_quicksight.types.batch_delete_knowledge_base_response
+    import capo_quicksight.types.batch_delete_policy_assignment_by_policy_request
+    import capo_quicksight.types.batch_delete_policy_assignment_by_policy_request_principal_arns_list
+    import capo_quicksight.types.batch_delete_policy_assignment_by_policy_response
     import capo_quicksight.types.batch_delete_topic_reviewed_answer_request
     import capo_quicksight.types.batch_delete_topic_reviewed_answer_response
     import capo_quicksight.types.batch_describe_user_limits_request
     import capo_quicksight.types.batch_describe_user_limits_request_users_list
     import capo_quicksight.types.batch_describe_user_limits_response
+    import capo_quicksight.types.batch_put_policy_assignment_by_policy_request
+    import capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list
+    import capo_quicksight.types.batch_put_policy_assignment_by_policy_response
     import capo_quicksight.types.boolean
     import capo_quicksight.types.brand_definition
     import capo_quicksight.types.brand_summary
     import capo_quicksight.types.cancel_ingestion_request
     import capo_quicksight.types.cancel_ingestion_response
     import capo_quicksight.types.capabilities
+    import capo_quicksight.types.client_secret_configuration
     import capo_quicksight.types.column_group_list
     import capo_quicksight.types.column_level_permission_rule_list
+    import capo_quicksight.types.create_access_control_application_request
+    import capo_quicksight.types.create_access_control_application_response
+    import capo_quicksight.types.create_access_control_application_secret_request
+    import capo_quicksight.types.create_access_control_application_secret_response
     import capo_quicksight.types.create_account_customization_request
     import capo_quicksight.types.create_account_customization_response
     import capo_quicksight.types.create_account_subscription_request
@@ -146,8 +162,12 @@ if TYPE_CHECKING:
     import capo_quicksight.types.create_group_response
     import capo_quicksight.types.create_iam_policy_assignment_request
     import capo_quicksight.types.create_iam_policy_assignment_response
+    import capo_quicksight.types.create_inbound_connector_request
+    import capo_quicksight.types.create_inbound_connector_response
     import capo_quicksight.types.create_ingestion_request
     import capo_quicksight.types.create_ingestion_response
+    import capo_quicksight.types.create_knowledge_base_refresh_schedule_request
+    import capo_quicksight.types.create_knowledge_base_refresh_schedule_response
     import capo_quicksight.types.create_knowledge_base_request
     import capo_quicksight.types.create_knowledge_base_response
     import capo_quicksight.types.create_limits_profile_request
@@ -208,6 +228,10 @@ if TYPE_CHECKING:
     import capo_quicksight.types.data_source_summary
     import capo_quicksight.types.data_source_type
     import capo_quicksight.types.dataset_parameter_list
+    import capo_quicksight.types.delete_access_control_application_request
+    import capo_quicksight.types.delete_access_control_application_response
+    import capo_quicksight.types.delete_access_control_application_secret_request
+    import capo_quicksight.types.delete_access_control_application_secret_response
     import capo_quicksight.types.delete_account_custom_permission_request
     import capo_quicksight.types.delete_account_custom_permission_response
     import capo_quicksight.types.delete_account_customization_request
@@ -256,6 +280,10 @@ if TYPE_CHECKING:
     import capo_quicksight.types.delete_iam_policy_assignment_response
     import capo_quicksight.types.delete_identity_propagation_config_request
     import capo_quicksight.types.delete_identity_propagation_config_response
+    import capo_quicksight.types.delete_inbound_connector_request
+    import capo_quicksight.types.delete_inbound_connector_response
+    import capo_quicksight.types.delete_knowledge_base_refresh_schedule_request
+    import capo_quicksight.types.delete_knowledge_base_refresh_schedule_response
     import capo_quicksight.types.delete_knowledge_base_request
     import capo_quicksight.types.delete_knowledge_base_response
     import capo_quicksight.types.delete_limits_profile_request
@@ -264,6 +292,8 @@ if TYPE_CHECKING:
     import capo_quicksight.types.delete_namespace_response
     import capo_quicksight.types.delete_o_auth_client_application_request
     import capo_quicksight.types.delete_o_auth_client_application_response
+    import capo_quicksight.types.delete_policy_assignment_request
+    import capo_quicksight.types.delete_policy_assignment_response
     import capo_quicksight.types.delete_refresh_schedule_request
     import capo_quicksight.types.delete_refresh_schedule_response
     import capo_quicksight.types.delete_role_custom_permission_request
@@ -294,6 +324,8 @@ if TYPE_CHECKING:
     import capo_quicksight.types.delete_user_response
     import capo_quicksight.types.delete_vpc_connection_request
     import capo_quicksight.types.delete_vpc_connection_response
+    import capo_quicksight.types.describe_access_control_application_request
+    import capo_quicksight.types.describe_access_control_application_response
     import capo_quicksight.types.describe_account_custom_permission_request
     import capo_quicksight.types.describe_account_custom_permission_response
     import capo_quicksight.types.describe_account_customization_request
@@ -376,6 +408,8 @@ if TYPE_CHECKING:
     import capo_quicksight.types.describe_group_response
     import capo_quicksight.types.describe_iam_policy_assignment_request
     import capo_quicksight.types.describe_iam_policy_assignment_response
+    import capo_quicksight.types.describe_inbound_connector_request
+    import capo_quicksight.types.describe_inbound_connector_response
     import capo_quicksight.types.describe_ingestion_request
     import capo_quicksight.types.describe_ingestion_response
     import capo_quicksight.types.describe_ip_restriction_request
@@ -384,6 +418,8 @@ if TYPE_CHECKING:
     import capo_quicksight.types.describe_key_registration_response
     import capo_quicksight.types.describe_knowledge_base_permissions_request
     import capo_quicksight.types.describe_knowledge_base_permissions_response
+    import capo_quicksight.types.describe_knowledge_base_refresh_schedule_request
+    import capo_quicksight.types.describe_knowledge_base_refresh_schedule_response
     import capo_quicksight.types.describe_knowledge_base_request
     import capo_quicksight.types.describe_knowledge_base_response
     import capo_quicksight.types.describe_limits_profile_request
@@ -472,6 +508,8 @@ if TYPE_CHECKING:
     import capo_quicksight.types.get_flow_permissions_output
     import capo_quicksight.types.get_identity_context_request
     import capo_quicksight.types.get_identity_context_response
+    import capo_quicksight.types.get_policy_assignment_request
+    import capo_quicksight.types.get_policy_assignment_response
     import capo_quicksight.types.get_session_embed_url_request
     import capo_quicksight.types.get_session_embed_url_response
     import capo_quicksight.types.governance
@@ -489,6 +527,15 @@ if TYPE_CHECKING:
     import capo_quicksight.types.identity_map
     import capo_quicksight.types.identity_store
     import capo_quicksight.types.identity_type
+    import capo_quicksight.types.idp_authorizing_config_input
+    import capo_quicksight.types.idp_authorizing_config_update_input
+    import capo_quicksight.types.inbound_connector_application_association_summary
+    import capo_quicksight.types.inbound_connector_association_arn_list
+    import capo_quicksight.types.inbound_connector_config
+    import capo_quicksight.types.inbound_connector_description
+    import capo_quicksight.types.inbound_connector_status
+    import capo_quicksight.types.inbound_connector_summary
+    import capo_quicksight.types.inbound_connector_type_filter_list
     import capo_quicksight.types.include_folder_members
     import capo_quicksight.types.include_generated_answer
     import capo_quicksight.types.include_quick_sight_q_index
@@ -503,6 +550,8 @@ if TYPE_CHECKING:
     import capo_quicksight.types.knowledge_base_description
     import capo_quicksight.types.knowledge_base_id
     import capo_quicksight.types.knowledge_base_name
+    import capo_quicksight.types.knowledge_base_refresh_frequency
+    import capo_quicksight.types.knowledge_base_refresh_schedule_summary
     import capo_quicksight.types.knowledge_base_search_filters
     import capo_quicksight.types.knowledge_base_sort_by
     import capo_quicksight.types.knowledge_base_summary
@@ -510,6 +559,9 @@ if TYPE_CHECKING:
     import capo_quicksight.types.limits_profile
     import capo_quicksight.types.link_entity_arn_list
     import capo_quicksight.types.link_sharing_configuration
+    import capo_quicksight.types.list_access_control_applications_request
+    import capo_quicksight.types.list_access_control_applications_request_max_results_integer
+    import capo_quicksight.types.list_access_control_applications_response
     import capo_quicksight.types.list_action_connectors_request
     import capo_quicksight.types.list_action_connectors_response
     import capo_quicksight.types.list_agents_request
@@ -558,8 +610,16 @@ if TYPE_CHECKING:
     import capo_quicksight.types.list_identity_propagation_configs_request
     import capo_quicksight.types.list_identity_propagation_configs_response
     import capo_quicksight.types.list_identity_propagation_max_results
+    import capo_quicksight.types.list_inbound_connector_application_associations_request
+    import capo_quicksight.types.list_inbound_connector_application_associations_request_max_results_integer
+    import capo_quicksight.types.list_inbound_connector_application_associations_response
+    import capo_quicksight.types.list_inbound_connectors_request
+    import capo_quicksight.types.list_inbound_connectors_request_max_results_integer
+    import capo_quicksight.types.list_inbound_connectors_response
     import capo_quicksight.types.list_ingestions_request
     import capo_quicksight.types.list_ingestions_response
+    import capo_quicksight.types.list_knowledge_base_refresh_schedules_request
+    import capo_quicksight.types.list_knowledge_base_refresh_schedules_response
     import capo_quicksight.types.list_knowledge_bases_request
     import capo_quicksight.types.list_knowledge_bases_response
     import capo_quicksight.types.list_limits_profiles_request
@@ -569,6 +629,10 @@ if TYPE_CHECKING:
     import capo_quicksight.types.list_namespaces_response
     import capo_quicksight.types.list_o_auth_client_applications_request
     import capo_quicksight.types.list_o_auth_client_applications_response
+    import capo_quicksight.types.list_principals_for_policy_request
+    import capo_quicksight.types.list_principals_for_policy_request_max_results_integer
+    import capo_quicksight.types.list_principals_for_policy_request_next_token_string
+    import capo_quicksight.types.list_principals_for_policy_response
     import capo_quicksight.types.list_refresh_schedules_request
     import capo_quicksight.types.list_refresh_schedules_response
     import capo_quicksight.types.list_role_memberships_request
@@ -635,11 +699,16 @@ if TYPE_CHECKING:
     import capo_quicksight.types.permissions_list
     import capo_quicksight.types.personalization_mode
     import capo_quicksight.types.physical_table_map
+    import capo_quicksight.types.policy_arn
     import capo_quicksight.types.policy_description
     import capo_quicksight.types.policy_id
     import capo_quicksight.types.policy_name
+    import capo_quicksight.types.policy_principal
+    import capo_quicksight.types.policy_type
     import capo_quicksight.types.predict_qa_results_request
     import capo_quicksight.types.predict_qa_results_response
+    import capo_quicksight.types.principal_arn
+    import capo_quicksight.types.principal_type
     import capo_quicksight.types.profile_description
     import capo_quicksight.types.profile_id
     import capo_quicksight.types.profile_name
@@ -648,11 +717,15 @@ if TYPE_CHECKING:
     import capo_quicksight.types.purchase_mode
     import capo_quicksight.types.put_data_set_refresh_properties_request
     import capo_quicksight.types.put_data_set_refresh_properties_response
+    import capo_quicksight.types.put_policy_assignment_request
+    import capo_quicksight.types.put_policy_assignment_response
     import capo_quicksight.types.q_search_status
     import capo_quicksight.types.qa_query_text
+    import capo_quicksight.types.quick_authentication_config_input
     import capo_quicksight.types.recovery_window_in_days
     import capo_quicksight.types.refresh_schedule
     import capo_quicksight.types.region
+    import capo_quicksight.types.regional_secret_manager_arn_map
     import capo_quicksight.types.register_user_request
     import capo_quicksight.types.register_user_response
     import capo_quicksight.types.registered_user_embedding_experience_configuration
@@ -666,12 +739,15 @@ if TYPE_CHECKING:
     import capo_quicksight.types.restore_analysis_request
     import capo_quicksight.types.restore_analysis_response
     import capo_quicksight.types.restrictive_resource_id
+    import capo_quicksight.types.revision
     import capo_quicksight.types.role
     import capo_quicksight.types.role_arn
     import capo_quicksight.types.role_name
     import capo_quicksight.types.role_session_name
     import capo_quicksight.types.row_level_permission_data_set
     import capo_quicksight.types.row_level_permission_tag_configuration
+    import capo_quicksight.types.schedule_id
+    import capo_quicksight.types.schedule_state
     import capo_quicksight.types.search_action_connectors_request
     import capo_quicksight.types.search_action_connectors_request_max_results_integer
     import capo_quicksight.types.search_action_connectors_response
@@ -761,8 +837,13 @@ if TYPE_CHECKING:
     import capo_quicksight.types.topic_v2_details
     import capo_quicksight.types.topic_v2_publish_option
     import capo_quicksight.types.topic_v2_summary
+    import capo_quicksight.types.unmaterialized_calculated_column_list
     import capo_quicksight.types.untag_resource_request
     import capo_quicksight.types.untag_resource_response
+    import capo_quicksight.types.update_access_control_application_request
+    import capo_quicksight.types.update_access_control_application_response
+    import capo_quicksight.types.update_access_control_application_secret_request
+    import capo_quicksight.types.update_access_control_application_secret_response
     import capo_quicksight.types.update_account_custom_permission_request
     import capo_quicksight.types.update_account_custom_permission_response
     import capo_quicksight.types.update_account_customization_request
@@ -840,12 +921,18 @@ if TYPE_CHECKING:
     import capo_quicksight.types.update_iam_policy_assignment_response
     import capo_quicksight.types.update_identity_propagation_config_request
     import capo_quicksight.types.update_identity_propagation_config_response
+    import capo_quicksight.types.update_inbound_connector_application_associations_request
+    import capo_quicksight.types.update_inbound_connector_application_associations_response
+    import capo_quicksight.types.update_inbound_connector_request
+    import capo_quicksight.types.update_inbound_connector_response
     import capo_quicksight.types.update_ip_restriction_request
     import capo_quicksight.types.update_ip_restriction_response
     import capo_quicksight.types.update_key_registration_request
     import capo_quicksight.types.update_key_registration_response
     import capo_quicksight.types.update_knowledge_base_permissions_request
     import capo_quicksight.types.update_knowledge_base_permissions_response
+    import capo_quicksight.types.update_knowledge_base_refresh_schedule_request
+    import capo_quicksight.types.update_knowledge_base_refresh_schedule_response
     import capo_quicksight.types.update_knowledge_base_request
     import capo_quicksight.types.update_knowledge_base_response
     import capo_quicksight.types.update_limits_profile_request
@@ -1164,6 +1251,62 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def batch_delete_policy_assignment_by_policy(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
+        principal_arns: "capo_quicksight.types.batch_delete_policy_assignment_by_policy_request_principal_arns_list.BatchDeletePolicyAssignmentByPolicyRequestPrincipalArnsList",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.batch_delete_policy_assignment_by_policy_response.BatchDeletePolicyAssignmentByPolicyResponse":
+        """<p>Removes a governance policy from multiple Amazon Quick Sight principals in a single request. A principal that doesn't have the policy is reported as a success.</p> <p>Each entry succeeds or fails independently. Check the <code>Errors</code> list in the response for entries that failed.</p>
+
+        Args:
+            account_id: <p>The ID of the Amazon Web Services account that contains the policy and the principals.</p>
+            policy_arn: <p>The ARN of the policy to remove. For each principal, the operation removes the assignment only if the principal currently has this policy.</p>
+            principal_arns: <p>A list of 1–50 principal ARNs to remove the policy from. Each ARN must be unique within the request.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.batch_delete_policy_assignment_by_policy_request.BatchDeletePolicyAssignmentByPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.batch_delete_policy_assignment_by_policy_response.BatchDeletePolicyAssignmentByPolicyResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.batch_delete_policy_assignment_by_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.batch_delete_policy_assignment_by_policy.async_batch_delete_policy_assignment_by_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchDeletePolicyAssignmentByPolicy")
+        )
+        input_: capo_quicksight.types.batch_delete_policy_assignment_by_policy_request.BatchDeletePolicyAssignmentByPolicyRequest = {
+            "account_id": account_id,
+            "policy_arn": policy_arn,
+            "principal_arns": principal_arns,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def batch_delete_topic_reviewed_answer(
         self,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
@@ -1283,6 +1426,62 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def batch_put_policy_assignment_by_policy(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
+        assignments: "capo_quicksight.types.batch_put_policy_assignment_by_policy_request_assignments_list.BatchPutPolicyAssignmentByPolicyRequestAssignmentsList",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.batch_put_policy_assignment_by_policy_response.BatchPutPolicyAssignmentByPolicyResponse":
+        """<p>Assigns a governance policy to multiple Amazon Quick Sight principals in a single request. If a principal already has a policy of the same type, this operation replaces it.</p> <p>Each entry succeeds or fails independently. Check the <code>Errors</code> list in the response for entries that failed.</p>
+
+        Args:
+            account_id: <p>The ID of the Amazon Web Services account that contains the policy and the principals.</p>
+            policy_arn: <p>The ARN of the policy to assign.</p>
+            assignments: <p>A list of 1–50 principals to assign the policy to. Each principal ARN must be unique within the request.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.batch_put_policy_assignment_by_policy_request.BatchPutPolicyAssignmentByPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.batch_put_policy_assignment_by_policy_response.BatchPutPolicyAssignmentByPolicyResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.batch_put_policy_assignment_by_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.batch_put_policy_assignment_by_policy.async_batch_put_policy_assignment_by_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("BatchPutPolicyAssignmentByPolicy")
+        )
+        input_: capo_quicksight.types.batch_put_policy_assignment_by_policy_request.BatchPutPolicyAssignmentByPolicyRequest = {
+            "account_id": account_id,
+            "policy_arn": policy_arn,
+            "assignments": assignments,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def cancel_ingestion(
         self,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
@@ -1331,6 +1530,150 @@ class AsyncQuickSightClient:
             "data_set_id": data_set_id,
             "ingestion_id": ingestion_id,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_access_control_application(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        name: "capo_quicksight.types.resource_name.ResourceName",
+        namespace: "capo_quicksight.types.namespace.Namespace",
+        authentication_type: "capo_quicksight.types.access_control_application_authentication_type.AccessControlApplicationAuthenticationType",
+        idp_authorizing_configuration: "capo_quicksight.types.idp_authorizing_config_input.IdpAuthorizingConfigInput",
+        quick_authentication_configuration: "capo_quicksight.types.quick_authentication_config_input.QuickAuthenticationConfigInput",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        description: Optional[
+            "capo_quicksight.types.access_control_application_description.AccessControlApplicationDescription"
+        ] = None,
+        tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
+    ) -> "capo_quicksight.types.create_access_control_application_response.CreateAccessControlApplicationResponse":
+        """<p>Creates an access control application in an Amazon Quick Sight account. You use an access control application to define how an external client signs in to Quick Sight with OAuth 2.0.</p> <p>To connect a client to Quick Sight through an inbound connector, associate the access control application with the connector by using the <code>UpdateInboundConnectorApplicationAssociations</code> operation.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID for the access control application. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p> <p>Quick Sight reserves IDs that start with <code>quick-aca-</code> for the access control application of the Quick Sight desktop application. To create one, the ID must be <code>quick-aca-</code> followed by your Amazon Web Services account ID and the namespace, separated by a hyphen. For example, <code>quick-aca-111122223333-default</code>. In addition, <code>QuickAuthenticationType</code> must be <code>QUICK_MANAGED_PUBLIC_AUTH_CODE</code> with <code>http://localhost:18080</code> as the only redirect URI, and <code>IdpAuthorizingType</code> must be <code>IDC_AUTH_CODE</code> or <code>QUICK_MANAGED_AUTH_CODE</code>.</p>
+            name: <p>The name of the access control application.</p>
+            description: <p>The description of the access control application.</p>
+            namespace: <p>The Quick Sight namespace for the access control application.</p>
+            authentication_type: <p>The authentication protocol that the access control application uses.</p>
+            idp_authorizing_configuration: <p>The identity provider configuration of the access control application.</p>
+            quick_authentication_configuration: <p>The Quick Sight authentication configuration of the access control application. You provide redirect URIs, and Quick Sight generates the client ID.</p>
+            tags: <p>The tags to assign to the access control application.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.create_access_control_application_request.CreateAccessControlApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.create_access_control_application_response.CreateAccessControlApplicationResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.create_access_control_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.create_access_control_application.async_create_access_control_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateAccessControlApplication")
+        )
+        input_: capo_quicksight.types.create_access_control_application_request.CreateAccessControlApplicationRequest = {
+            "aws_account_id": aws_account_id,
+            "application_id": application_id,
+            "name": name,
+            "namespace": namespace,
+            "authentication_type": authentication_type,
+            "idp_authorizing_configuration": idp_authorizing_configuration,
+            "quick_authentication_configuration": quick_authentication_configuration,
+        }
+        if description is not None:
+            input_["description"] = description
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_access_control_application_secret(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        client_secret_configuration: "capo_quicksight.types.client_secret_configuration.ClientSecretConfiguration",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        description: Optional[
+            "capo_quicksight.types.access_control_application_description.AccessControlApplicationDescription"
+        ] = None,
+    ) -> "capo_quicksight.types.create_access_control_application_secret_response.CreateAccessControlApplicationSecretResponse":
+        """<p>Creates a client secret for an access control application. An access control application can have up to two client secrets, so that you can rotate a secret without downtime.</p> <p>Provide the Amazon Web Services Secrets Manager (Secrets Manager) secret ARN for each Region where the client secret, issued by your identity provider (IdP), is stored.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID of the access control application.</p>
+            description: <p>A description of the client secret, for example <code>rotation-june-2026</code>. If you don't provide a description, the client secret has no description.</p>
+            client_secret_configuration: <p>The source of the client secret, which is your IdP, and the Amazon Web Services Secrets Manager ARNs of the secret.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.create_access_control_application_secret_request.CreateAccessControlApplicationSecretRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.create_access_control_application_secret_response.CreateAccessControlApplicationSecretResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.create_access_control_application_secret
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.create_access_control_application_secret.async_create_access_control_application_secret(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateAccessControlApplicationSecret")
+        )
+        input_: capo_quicksight.types.create_access_control_application_secret_request.CreateAccessControlApplicationSecretRequest = {
+            "aws_account_id": aws_account_id,
+            "application_id": application_id,
+            "client_secret_configuration": client_secret_configuration,
+        }
+        if description is not None:
+            input_["description"] = description
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2250,6 +2593,9 @@ class AsyncQuickSightClient:
         semantic_model_configuration: Optional[
             "capo_quicksight.types.semantic_model_configuration.SemanticModelConfiguration"
         ] = None,
+        unmaterialized_calculated_columns: Optional[
+            "capo_quicksight.types.unmaterialized_calculated_column_list.UnmaterializedCalculatedColumnList"
+        ] = None,
     ) -> "capo_quicksight.types.create_data_set_response.CreateDataSetResponse":
         """<p>Creates a dataset.</p>
 
@@ -2273,6 +2619,7 @@ class AsyncQuickSightClient:
             use_as: <p>The usage of the dataset. <code>RLS_RULES</code> must be specified for RLS permission datasets.</p>
             data_prep_configuration: <p>The data preparation configuration for the dataset. This configuration defines the source tables, transformation steps, and destination tables used to prepare the data. Required when using the new data preparation experience.</p>
             semantic_model_configuration: <p>The semantic model configuration for the dataset. This configuration defines how the prepared data is structured for an analysis, including table mappings and row-level security configurations. Required when using the new data preparation experience.</p>
+            unmaterialized_calculated_columns: <p>A list of unmaterialized calculated columns for the dataset. These columns are computed at analysis time and are not stored in the prepared data. You can only use this with the new data preparation experience.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -2355,6 +2702,10 @@ class AsyncQuickSightClient:
             input_["data_prep_configuration"] = data_prep_configuration
         if semantic_model_configuration is not None:
             input_["semantic_model_configuration"] = semantic_model_configuration
+        if unmaterialized_calculated_columns is not None:
+            input_["unmaterialized_calculated_columns"] = (
+                unmaterialized_calculated_columns
+            )
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -2979,6 +3330,77 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def create_inbound_connector(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        name: "capo_quicksight.types.resource_name.ResourceName",
+        inbound_connector_configuration: "capo_quicksight.types.inbound_connector_config.InboundConnectorConfig",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        description: Optional[
+            "capo_quicksight.types.inbound_connector_description.InboundConnectorDescription"
+        ] = None,
+        tags: Optional["capo_quicksight.types.tag_list.TagList"] = None,
+    ) -> "capo_quicksight.types.create_inbound_connector_response.CreateInboundConnectorResponse":
+        """<p>Creates an inbound connector in a Quick Sight account. An inbound connector is the endpoint that an external client, such as the Quick Sight desktop application, uses to reach Quick Sight in your account.</p> <p>Your users authenticate through the access control applications that are associated with the connector. To manage these associations, use <code>UpdateInboundConnectorApplicationAssociations</code>.</p> <p>An account can have one <code>QUICK_DESKTOP</code> inbound connector in each Region.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id: <p>The ID for the inbound connector. This ID is unique per Amazon Web Services Region for each Amazon Web Services account.</p> <p>For a <code>QUICK_DESKTOP</code> inbound connector, the ID must be <code>ibc-desktop-</code> followed by your Amazon Web Services account ID and the Region that you call, separated by a hyphen. For example, <code>ibc-desktop-111122223333-us-east-1</code>. Quick Sight reserves IDs that start with <code>ibc-desktop-</code> for <code>QUICK_DESKTOP</code> inbound connectors.</p>
+            name: <p>The name of the inbound connector.</p>
+            description: <p>The description of the inbound connector.</p>
+            inbound_connector_configuration: <p>The configuration of the inbound connector.</p>
+            tags: <p>The tags to assign to the inbound connector.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.create_inbound_connector_request.CreateInboundConnectorRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.create_inbound_connector_response.CreateInboundConnectorResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.create_inbound_connector
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.create_inbound_connector.async_create_inbound_connector(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateInboundConnector")
+        )
+        input_: capo_quicksight.types.create_inbound_connector_request.CreateInboundConnectorRequest = {
+            "aws_account_id": aws_account_id,
+            "inbound_connector_id": inbound_connector_id,
+            "name": name,
+            "inbound_connector_configuration": inbound_connector_configuration,
+        }
+        if description is not None:
+            input_["description"] = description
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_ingestion(
         self,
         data_set_id: "capo_quicksight.types.string.String",
@@ -3140,6 +3562,77 @@ class AsyncQuickSightClient:
             input_["primary_owner_arn"] = primary_owner_arn
         if tags is not None:
             input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_knowledge_base_refresh_schedule(
+        self,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
+        knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
+        schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
+        schedule_frequency: "capo_quicksight.types.knowledge_base_refresh_frequency.KnowledgeBaseRefreshFrequency",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        start_time: Optional[datetime.datetime] = None,
+        state: Optional["capo_quicksight.types.schedule_state.ScheduleState"] = None,
+    ) -> "capo_quicksight.types.create_knowledge_base_refresh_schedule_response.CreateKnowledgeBaseRefreshScheduleResponse":
+        """<p>Creates a schedule that periodically refreshes an Amazon Quick Sight knowledge base at the frequency that you specify.</p> <p>A knowledge base can have only one refresh schedule. If the knowledge base already has a refresh schedule, the request fails with a <code>LimitExceededException</code>.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            schedule_id: <p>A unique identifier for the knowledge base refresh schedule.</p>
+            schedule_frequency: <p>The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs.</p>
+            start_time: <p>The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify a value, the schedule becomes active immediately, and the first refresh runs at the next scheduled time.</p>
+            state: <p>The state that you want the refresh schedule to have when you create it. If you don't specify a state, the schedule is created in the <code>ENABLED</code> state. A schedule that isn't <code>ENABLED</code> doesn't run refreshes.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.invalid_request_exception.InvalidRequestException: <p>You don't have this feature activated for your account. To fix this issue, contact Amazon Web Services support.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException: <p>One or more preconditions aren't met.</p>
+            capo_quicksight.errors.resource_exists_exception.ResourceExistsException: <p>The resource specified already exists. </p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.create_knowledge_base_refresh_schedule_request.CreateKnowledgeBaseRefreshScheduleRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.create_knowledge_base_refresh_schedule_response.CreateKnowledgeBaseRefreshScheduleResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.create_knowledge_base_refresh_schedule
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.create_knowledge_base_refresh_schedule.async_create_knowledge_base_refresh_schedule(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateKnowledgeBaseRefreshSchedule")
+        )
+        input_: capo_quicksight.types.create_knowledge_base_refresh_schedule_request.CreateKnowledgeBaseRefreshScheduleRequest = {
+            "aws_account_id": aws_account_id,
+            "knowledge_base_id": knowledge_base_id,
+            "schedule_id": schedule_id,
+            "schedule_frequency": schedule_frequency,
+        }
+        if start_time is not None:
+            input_["start_time"] = start_time
+        if state is not None:
+            input_["state"] = state
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4197,6 +4690,124 @@ class AsyncQuickSightClient:
             input_["dns_resolvers"] = dns_resolvers
         if tags is not None:
             input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_access_control_application(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        application_id: Optional[
+            "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId"
+        ] = None,
+        idc_application_arn: Optional["capo_quicksight.types.arn.Arn"] = None,
+    ) -> "capo_quicksight.types.delete_access_control_application_response.DeleteAccessControlApplicationResponse":
+        """<p>Deletes an access control application. You can't delete an access control application that is associated with an inbound connector whose status is <code>ENABLED</code>.</p> <p>If another update to the same application is in progress, Quick Sight returns a <code>ConflictException</code>. Retry the request.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID of the access control application to delete.</p>
+            idc_application_arn: <p>The ARN of an IAM Identity Center application that Quick Sight created for an access control application that has already been deleted. Provide this ARN to clean up the IAM Identity Center application.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.delete_access_control_application_request.DeleteAccessControlApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.delete_access_control_application_response.DeleteAccessControlApplicationResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.delete_access_control_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.delete_access_control_application.async_delete_access_control_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAccessControlApplication")
+        )
+        input_: capo_quicksight.types.delete_access_control_application_request.DeleteAccessControlApplicationRequest = {
+            "aws_account_id": aws_account_id
+        }
+        if application_id is not None:
+            input_["application_id"] = application_id
+        if idc_application_arn is not None:
+            input_["idc_application_arn"] = idc_application_arn
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_access_control_application_secret(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        client_secret_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.delete_access_control_application_secret_response.DeleteAccessControlApplicationSecretResponse":
+        """<p>Deletes a client secret from an access control application.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID of the access control application.</p>
+            client_secret_id: <p>The ID of the client secret.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.delete_access_control_application_secret_request.DeleteAccessControlApplicationSecretRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.delete_access_control_application_secret_response.DeleteAccessControlApplicationSecretResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.delete_access_control_application_secret
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.delete_access_control_application_secret.async_delete_access_control_application_secret(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteAccessControlApplicationSecret")
+        )
+        input_: capo_quicksight.types.delete_access_control_application_secret_request.DeleteAccessControlApplicationSecretRequest = {
+            "aws_account_id": aws_account_id,
+            "application_id": application_id,
+            "client_secret_id": client_secret_id,
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5532,6 +6143,60 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_inbound_connector(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.delete_inbound_connector_response.DeleteInboundConnectorResponse":
+        """<p>Deletes an inbound connector. You must disable the connector before you can delete it. When you delete a connector, Quick Sight doesn't delete the access control applications that are associated with it.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id: <p>The ID of the inbound connector.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.delete_inbound_connector_request.DeleteInboundConnectorRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.delete_inbound_connector_response.DeleteInboundConnectorResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.delete_inbound_connector
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.delete_inbound_connector.async_delete_inbound_connector(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteInboundConnector")
+        )
+        input_: capo_quicksight.types.delete_inbound_connector_request.DeleteInboundConnectorRequest = {
+            "aws_account_id": aws_account_id,
+            "inbound_connector_id": inbound_connector_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_knowledge_base(
         self,
         aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
@@ -5579,6 +6244,64 @@ class AsyncQuickSightClient:
         input_: capo_quicksight.types.delete_knowledge_base_request.DeleteKnowledgeBaseRequest = {
             "aws_account_id": aws_account_id,
             "knowledge_base_id": knowledge_base_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_knowledge_base_refresh_schedule(
+        self,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
+        knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
+        schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse":
+        """<p>Deletes the refresh schedule for an Amazon Quick Sight knowledge base. Delete the schedule when you no longer want the knowledge base to refresh automatically.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            schedule_id: <p>The unique identifier for the refresh schedule to delete.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException: <p>One or more preconditions aren't met.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.delete_knowledge_base_refresh_schedule_request.DeleteKnowledgeBaseRefreshScheduleRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.delete_knowledge_base_refresh_schedule_response.DeleteKnowledgeBaseRefreshScheduleResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.delete_knowledge_base_refresh_schedule
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.delete_knowledge_base_refresh_schedule.async_delete_knowledge_base_refresh_schedule(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteKnowledgeBaseRefreshSchedule")
+        )
+        input_: capo_quicksight.types.delete_knowledge_base_refresh_schedule_request.DeleteKnowledgeBaseRefreshScheduleRequest = {
+            "aws_account_id": aws_account_id,
+            "knowledge_base_id": knowledge_base_id,
+            "schedule_id": schedule_id,
         }
 
         response = await aexecute_pipeline(
@@ -5743,6 +6466,67 @@ class AsyncQuickSightClient:
             "aws_account_id": aws_account_id,
             "o_auth_client_application_id": o_auth_client_application_id,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_policy_assignment(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
+        principal_arn: "capo_quicksight.types.principal_arn.PrincipalArn",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        revision: Optional["capo_quicksight.types.revision.Revision"] = None,
+    ) -> "capo_quicksight.types.delete_policy_assignment_response.DeletePolicyAssignmentResponse":
+        """<p>Removes a governance policy from an Amazon Quick Sight principal. If the principal doesn't have the specified policy, the request succeeds and makes no change. If the principal has a different policy of the same type, the request fails with a <code>ConflictException</code>.</p>
+
+        Args:
+            account_id: <p>The ID of the Amazon Web Services account that contains the principal.</p>
+            policy_arn: <p>The ARN of the policy to remove. The operation removes the assignment only if the principal currently has this policy.</p>
+            principal_arn: <p>The ARN of the user, group, or account to remove the policy from.</p>
+            revision: <p>The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a <code>ConflictException</code>. If you don't specify a value, the operation doesn't check the revision.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.delete_policy_assignment_request.DeletePolicyAssignmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.delete_policy_assignment_response.DeletePolicyAssignmentResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.delete_policy_assignment
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.delete_policy_assignment.async_delete_policy_assignment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeletePolicyAssignment")
+        )
+        input_: capo_quicksight.types.delete_policy_assignment_request.DeletePolicyAssignmentRequest = {
+            "account_id": account_id,
+            "policy_arn": policy_arn,
+            "principal_arn": principal_arn,
+        }
+        if revision is not None:
+            input_["revision"] = revision
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -6603,6 +7387,59 @@ class AsyncQuickSightClient:
         input_: capo_quicksight.types.delete_vpc_connection_request.DeleteVPCConnectionRequest = {
             "aws_account_id": aws_account_id,
             "vpc_connection_id": vpc_connection_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def describe_access_control_application(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.describe_access_control_application_response.DescribeAccessControlApplicationResponse":
+        """<p>Describes an access control application. The response includes client secret metadata, but never client secret values.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID of the access control application.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.describe_access_control_application_request.DescribeAccessControlApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.describe_access_control_application_response.DescribeAccessControlApplicationResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.describe_access_control_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.describe_access_control_application.async_describe_access_control_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeAccessControlApplication")
+        )
+        input_: capo_quicksight.types.describe_access_control_application_request.DescribeAccessControlApplicationRequest = {
+            "aws_account_id": aws_account_id,
+            "application_id": application_id,
         }
 
         response = await aexecute_pipeline(
@@ -9090,6 +9927,59 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def describe_inbound_connector(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.describe_inbound_connector_response.DescribeInboundConnectorResponse":
+        """<p>Describes an inbound connector.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id: <p>The ID of the inbound connector.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.describe_inbound_connector_request.DescribeInboundConnectorRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.describe_inbound_connector_response.DescribeInboundConnectorResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.describe_inbound_connector
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.describe_inbound_connector.async_describe_inbound_connector(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeInboundConnector")
+        )
+        input_: capo_quicksight.types.describe_inbound_connector_request.DescribeInboundConnectorRequest = {
+            "aws_account_id": aws_account_id,
+            "inbound_connector_id": inbound_connector_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def describe_ingestion(
         self,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
@@ -9364,6 +10254,65 @@ class AsyncQuickSightClient:
         input_: capo_quicksight.types.describe_knowledge_base_permissions_request.DescribeKnowledgeBasePermissionsRequest = {
             "aws_account_id": aws_account_id,
             "knowledge_base_id": knowledge_base_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def describe_knowledge_base_refresh_schedule(
+        self,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
+        knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
+        schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.describe_knowledge_base_refresh_schedule_response.DescribeKnowledgeBaseRefreshScheduleResponse":
+        """<p>Describes the refresh schedule for an Amazon Quick Sight knowledge base, including the schedule's frequency, start time, and state.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            schedule_id: <p>The unique identifier for the refresh schedule.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.invalid_request_exception.InvalidRequestException: <p>You don't have this feature activated for your account. To fix this issue, contact Amazon Web Services support.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException: <p>One or more preconditions aren't met.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.describe_knowledge_base_refresh_schedule_request.DescribeKnowledgeBaseRefreshScheduleRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.describe_knowledge_base_refresh_schedule_response.DescribeKnowledgeBaseRefreshScheduleResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.describe_knowledge_base_refresh_schedule
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.describe_knowledge_base_refresh_schedule.async_describe_knowledge_base_refresh_schedule(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeKnowledgeBaseRefreshSchedule")
+        )
+        input_: capo_quicksight.types.describe_knowledge_base_refresh_schedule_request.DescribeKnowledgeBaseRefreshScheduleRequest = {
+            "aws_account_id": aws_account_id,
+            "knowledge_base_id": knowledge_base_id,
+            "schedule_id": schedule_id,
         }
 
         response = await aexecute_pipeline(
@@ -10909,13 +11858,13 @@ class AsyncQuickSightClient:
             "capo_quicksight.types.string_list.StringList"
         ] = None,
     ) -> "capo_quicksight.types.generate_embed_url_for_anonymous_user_response.GenerateEmbedUrlForAnonymousUserResponse":
-        """<p>Generates an embed URL that you can use to embed an Amazon Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions.</p> <p>The following rules apply to the generated URL:</p> <ul> <li> <p>It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.</p> </li> <li> <p>The URL validity period should not be confused with the actual session lifetime that can be customized using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForAnonymousUser.html#QS-GenerateEmbedUrlForAnonymousUser-request-SessionLifetimeInMinutes">SessionLifetimeInMinutes</a> </code> parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Amazon Quick.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedded Analytics</a> in the <i>Amazon Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Amazon Quick Developer Portal</a>.</p>
+        """<p>Generates an embed URL that you can use to embed an Quick dashboard or visual in your website, without having to register any reader users. Before you use this action, make sure that you have configured the dashboards and permissions.</p> <p>The following rules apply to the generated URL:</p> <ul> <li> <p>It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.</p> </li> <li> <p>The URL validity period should not be confused with the actual session lifetime that can be customized using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForAnonymousUser.html#QS-GenerateEmbedUrlForAnonymousUser-request-SessionLifetimeInMinutes">SessionLifetimeInMinutes</a> </code> parameter. The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedded Analytics</a> in the <i>Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Quick Developer Portal</a>.</p>
 
         Args:
             aws_account_id: <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
             session_lifetime_in_minutes: <p>How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.</p>
-            namespace: <p>The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Amazon Quick custom namespace, set this to <code>default</code>.</p>
-            session_tags: <p>Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the <code>SessionTags</code> parameter, make sure that you have configured the relevant datasets using the <code>DataSet$RowLevelPermissionTagConfiguration</code> parameter so that session tags can be used to provide row-level security.</p> <p>When using <code>SessionTags</code> in <code>GenerateEmbedUrlForAnonymousUser</code>,</p> <ul> <li> <p>Treat <code>SessionTags</code> as security credentials. Do not expose <code>SessionTags</code> to end users or client-side code.</p> </li> <li> <p>Implement server-side controls. Ensure that <code>SessionTags</code> are set exclusively by your trusted backend services, not by parameters that end users can modify.</p> </li> <li> <p>Protect <code>SessionTags</code> from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.</p> </li> <li> <p>Review your architecture. If downstream customers or partners are allowed to call the <code>GenerateEmbedUrlForAnonymousUser</code> API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.</p> </li> </ul> <p>Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-rls-tags.html">Using Row-Level Security (RLS) with Tags</a> in the <i>Amazon Quick User Guide</i>.</p>
+            namespace: <p>The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Quick custom namespace, set this to <code>default</code>.</p>
+            session_tags: <p>Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the <code>SessionTags</code> parameter, make sure that you have configured the relevant datasets using the <code>DataSet$RowLevelPermissionTagConfiguration</code> parameter so that session tags can be used to provide row-level security.</p> <p>When using <code>SessionTags</code> in <code>GenerateEmbedUrlForAnonymousUser</code>,</p> <ul> <li> <p>Treat <code>SessionTags</code> as security credentials. Do not expose <code>SessionTags</code> to end users or client-side code.</p> </li> <li> <p>Implement server-side controls. Ensure that <code>SessionTags</code> are set exclusively by your trusted backend services, not by parameters that end users can modify.</p> </li> <li> <p>Protect <code>SessionTags</code> from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.</p> </li> <li> <p>Review your architecture. If downstream customers or partners are allowed to call the <code>GenerateEmbedUrlForAnonymousUser</code> API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.</p> </li> </ul> <p>Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-rls-tags.html">Using Row-Level Security (RLS) with Tags</a> in the <i>Quick User Guide</i>.</p>
             authorized_resource_arns: <p>The Amazon Resource Names (ARNs) for the Quick Sight resources that the user is authorized to access during the lifetime of the session.</p> <p>If you choose <code>Dashboard</code> embedding experience, pass the list of dashboard ARNs in the account that you want the user to be able to view.</p> <p>If you want to make changes to the theme of your embedded content, pass a list of theme ARNs that the anonymous users need access to.</p> <p>Currently, you can pass up to 25 theme ARNs in each API call.</p>
             experience_configuration: <p>The configuration of the experience that you are embedding.</p>
             allowed_domains: <p>The domains that you want to add to the allow list for access to the generated URL that is then embedded. This optional parameter overrides the static domains that are configured in the Manage Quick Sight menu in the Amazon Quick Sight console. Instead, it allows only the domains that you include in this parameter. You can list up to three domains or subdomains in each API call.</p> <p>To include all subdomains under a specific domain to the allow list, use <code>*</code>. For example, <code>https://*.sapp.amazon.com</code> includes all subdomains under <code>https://sapp.amazon.com</code>.</p>
@@ -11008,7 +11957,7 @@ class AsyncQuickSightClient:
             "capo_quicksight.types.string_list.StringList"
         ] = None,
     ) -> "capo_quicksight.types.generate_embed_url_for_registered_user_response.GenerateEmbedUrlForRegisteredUserResponse":
-        """<p>Generates an embed URL that you can use to embed an Amazon Quick experience in your website. This action can be used for any type of user registered in an Amazon Quick account. Before you use this action, make sure that you have configured the relevant Amazon Quick resource and permissions.</p> <p>The following rules apply to the generated URL:</p> <ul> <li> <p>It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.</p> </li> <li> <p>The URL validity period should not be confused with the actual session lifetime that can be customized using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForRegisteredUser.html#QS-GenerateEmbedUrlForRegisteredUser-request-SessionLifetimeInMinutes">SessionLifetimeInMinutes</a> </code> parameter.</p> <p>The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Amazon Quick.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedded Analytics</a> in the <i>Amazon Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Amazon Quick Developer Portal</a>.</p>
+        """<p>Generates an embed URL that you can use to embed an Quick experience in your website. This action can be used for any type of user registered in an Quick account. Before you use this action, make sure that you have configured the relevant Quick resource and permissions.</p> <p>The following rules apply to the generated URL:</p> <ul> <li> <p>It contains a temporary bearer token. It is valid for 5 minutes after it is generated. Once redeemed within this period, it cannot be re-used again.</p> </li> <li> <p>The URL validity period should not be confused with the actual session lifetime that can be customized using the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_GenerateEmbedUrlForRegisteredUser.html#QS-GenerateEmbedUrlForRegisteredUser-request-SessionLifetimeInMinutes">SessionLifetimeInMinutes</a> </code> parameter.</p> <p>The resulting user session is valid for 15 minutes (minimum) to 10 hours (maximum). The default session duration is 10 hours.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedded Analytics</a> in the <i>Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Quick Developer Portal</a>.</p>
 
         Args:
             aws_account_id: <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
@@ -11180,7 +12129,7 @@ class AsyncQuickSightClient:
             "capo_quicksight.types.additional_dashboard_id_list.AdditionalDashboardIdList"
         ] = None,
     ) -> "capo_quicksight.types.get_dashboard_embed_url_response.GetDashboardEmbedUrlResponse":
-        """<p>Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions. </p> <p>Currently, you can use <code>GetDashboardEmbedURL</code> only from the server, not from the user's browser. The following rules apply to the generated URL:</p> <ul> <li> <p>They must be used together.</p> </li> <li> <p>They can be used one time only.</p> </li> <li> <p>They are valid for 5 minutes after you run this command.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> <li> <p>The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional <code>SessionLifetimeInMinutes</code> parameter to customize session duration.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics-deprecated.html">Embedding Analytics Using GetDashboardEmbedUrl</a> in the <i>Amazon Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Amazon Quick Developer Portal</a>.</p>
+        """<p>Generates a temporary session URL and authorization code(bearer token) that you can use to embed an Amazon Quick Sight read-only dashboard in your website or application. Before you use this command, make sure that you have configured the dashboards and permissions. </p> <p>Currently, you can use <code>GetDashboardEmbedURL</code> only from the server, not from the user's browser. The following rules apply to the generated URL:</p> <ul> <li> <p>They must be used together.</p> </li> <li> <p>They can be used one time only.</p> </li> <li> <p>They are valid for 5 minutes after you run this command.</p> </li> <li> <p>You are charged only when the URL is used or there is interaction with Quick.</p> </li> <li> <p>The resulting user session is valid for 15 minutes (default) up to 10 hours (maximum). You can use the optional <code>SessionLifetimeInMinutes</code> parameter to customize session duration.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics-deprecated.html">Embedding Analytics Using GetDashboardEmbedUrl</a> in the <i>Quick User Guide</i>.</p> <p>For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the <a href="https://docs.aws.amazon.com/quicksight/latest/user/quicksight-dev-portal.html">Quick Developer Portal</a>.</p>
 
         Args:
             aws_account_id: <p>The ID for the Amazon Web Services account that contains the dashboard that you're embedding.</p>
@@ -11190,7 +12139,7 @@ class AsyncQuickSightClient:
             undo_redo_disabled: <p>Remove the undo/redo button on the embedded dashboard. The default is FALSE, which enables the undo/redo button.</p>
             reset_disabled: <p>Remove the reset button on the embedded dashboard. The default is FALSE, which enables the reset button.</p>
             state_persistence_enabled: <p>Adds persistence of state for the user session in an embedded dashboard. Persistence applies to the sheet and the parameter settings. These are control settings that the dashboard subscriber (Amazon Quick Sight reader) chooses while viewing the dashboard. If this is set to <code>TRUE</code>, the settings are the same when the subscriber reopens the same dashboard URL. The state is stored in Amazon Quick Sight, not in a browser cookie. If this is set to FALSE, the state of the user session is not persisted. The default is <code>FALSE</code>.</p>
-            user_arn: <p>The Amazon Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any Amazon Quick users in your account (readers, authors, or admins) authenticated as one of the following:</p> <ul> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.</p> </li> </ul> <p>Omit this parameter for users in the third group – IAM users and IAM role-based sessions.</p>
+            user_arn: <p>The Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any Quick users in your account (readers, authors, or admins) authenticated as one of the following:</p> <ul> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.</p> </li> </ul> <p>Omit this parameter for users in the third group – IAM users and IAM role-based sessions.</p>
             namespace: <p>The Amazon Quick Sight namespace that contains the dashboard IDs in this request. If you're not using a custom namespace, set <code>Namespace = default</code>.</p>
             additional_dashboard_ids: <p>A list of one or more dashboard IDs that you want anonymous users to have tempporary access to. Currently, the <code>IdentityType</code> parameter must be set to <code>ANONYMOUS</code> because other identity types authenticate as Quick or IAM users. For example, if you set "<code>--dashboard-id dash_id1 --dashboard-id dash_id2 dash_id3 identity-type ANONYMOUS</code>", the session can access all three dashboards.</p>
 
@@ -11450,6 +12399,62 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def get_policy_assignment(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_type: "capo_quicksight.types.policy_type.PolicyType",
+        principal_arn: "capo_quicksight.types.principal_arn.PrincipalArn",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+    ) -> "capo_quicksight.types.get_policy_assignment_response.GetPolicyAssignmentResponse":
+        """<p>Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no policy of that type, the response contains no policy details.</p>
+
+        Args:
+            account_id: <p>The ID of the Amazon Web Services account that contains the principal.</p>
+            policy_type: <p>The type of policy to describe. Choose one of the following values:</p> <ul> <li> <p> <code>LIMITS_PROFILE</code> – A limits profile that sets resource usage limits.</p> </li> <li> <p> <code>CUSTOM_PERMISSIONS</code> – A custom permissions profile that restricts the capabilities available to a principal.</p> </li> </ul>
+            principal_arn: <p>The ARN of the user, group, or account.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.get_policy_assignment_request.GetPolicyAssignmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.get_policy_assignment_response.GetPolicyAssignmentResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.get_policy_assignment
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.get_policy_assignment.async_get_policy_assignment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetPolicyAssignment")
+        )
+        input_: capo_quicksight.types.get_policy_assignment_request.GetPolicyAssignmentRequest = {
+            "account_id": account_id,
+            "policy_type": policy_type,
+            "principal_arn": principal_arn,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def get_session_embed_url(
         self,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
@@ -11461,13 +12466,13 @@ class AsyncQuickSightClient:
         ] = None,
         user_arn: Optional["capo_quicksight.types.arn.Arn"] = None,
     ) -> "capo_quicksight.types.get_session_embed_url_response.GetSessionEmbedUrlResponse":
-        """<p>Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use <code>GetSessionEmbedUrl</code> where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateUser.html">UpdateUser</a> </code> API operation. Use <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_RegisterUser.html">RegisterUser</a> </code> API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the <i>Amazon Quick User Guide</i>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedding Analytics</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html">Customizing Access to the Amazon Quick Console</a> </p> </li> </ul>
+        """<p>Generates a session URL and authorization code that you can use to embed the Amazon Amazon Quick Sight console in your web server code. Use <code>GetSessionEmbedUrl</code> where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who access an embedded Amazon Quick Sight console need belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_UpdateUser.html">UpdateUser</a> </code> API operation. Use <code> <a href="https://docs.aws.amazon.com/quicksight/latest/APIReference/API_RegisterUser.html">RegisterUser</a> </code> API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the <i>Quick User Guide</i>:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html">Embedding Analytics</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/quicksight/latest/user/customizing-permissions-to-the-quicksight-console.html">Customizing Access to the Quick Console</a> </p> </li> </ul>
 
         Args:
             aws_account_id: <p>The ID for the Amazon Web Services account associated with your Amazon Quick Sight subscription.</p>
             entry_point: <p>The URL you use to access the embedded session. The entry point URL is constrained to the following paths:</p> <ul> <li> <p> <code>/start</code> </p> </li> <li> <p> <code>/start/analyses</code> </p> </li> <li> <p> <code>/start/dashboards</code> </p> </li> <li> <p> <code>/start/favorites</code> </p> </li> <li> <p> <code>/dashboards/<i>DashboardId</i> </code> - where <code>DashboardId</code> is the actual ID key from the Amazon Quick Sight console URL of the dashboard</p> </li> <li> <p> <code>/analyses/<i>AnalysisId</i> </code> - where <code>AnalysisId</code> is the actual ID key from the Amazon Quick Sight console URL of the analysis</p> </li> </ul>
             session_lifetime_in_minutes: <p>How many minutes the session is valid. The session lifetime must be 15-600 minutes.</p>
-            user_arn: <p>The Amazon Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any type of Amazon Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:</p> <ol> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation</p> </li> </ol> <p>Omit this parameter for users in the third group, IAM users and IAM role-based sessions.</p>
+            user_arn: <p>The Quick user's Amazon Resource Name (ARN), for use with <code>QUICKSIGHT</code> identity type. You can use this for any type of Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:</p> <ol> <li> <p>Active Directory (AD) users or group members</p> </li> <li> <p>Invited nonfederated users</p> </li> <li> <p>IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation</p> </li> </ol> <p>Omit this parameter for users in the third group, IAM users and IAM role-based sessions.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -11529,6 +12534,97 @@ class AsyncQuickSightClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def list_access_control_applications(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_access_control_applications_request_max_results_integer.ListAccessControlApplicationsRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_quicksight.types.list_access_control_applications_response.ListAccessControlApplicationsResponse":
+        """<p>Lists the access control applications in a Quick Sight account in the current Amazon Web Services Region. You can filter the results by namespace. Quick Sight paginates the results. To retrieve additional results, use the <code>NextToken</code> parameter.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            namespace: <p>The namespace to filter by. If you don't specify a namespace, access control applications in all namespaces are returned.</p>
+            max_results: <p>The maximum number of results to return. The default is 100.</p>
+            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.list_access_control_applications_request.ListAccessControlApplicationsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.list_access_control_applications_response.ListAccessControlApplicationsResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.list_access_control_applications
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.list_access_control_applications.async_list_access_control_applications(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListAccessControlApplications")
+        )
+        input_: capo_quicksight.types.list_access_control_applications_request.ListAccessControlApplicationsRequest = {
+            "aws_account_id": aws_account_id
+        }
+        if namespace is not None:
+            input_["namespace"] = namespace
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_access_control_applications(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        namespace: Optional["capo_quicksight.types.namespace.Namespace"] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_access_control_applications_request_max_results_integer.ListAccessControlApplicationsRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_quicksight.types.access_control_application_summary.AccessControlApplicationSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_access_control_applications(
+                aws_account_id,
+                config_overrides=config_overrides,
+                namespace=namespace,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("access_control_applications",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def list_action_connectors(
         self,
@@ -13438,6 +14534,192 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def list_inbound_connector_application_associations(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_inbound_connector_application_associations_request_max_results_integer.ListInboundConnectorApplicationAssociationsRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_quicksight.types.list_inbound_connector_application_associations_response.ListInboundConnectorApplicationAssociationsResponse":
+        """<p>Lists the access control applications that are associated with an inbound connector. Quick Sight paginates the results. To retrieve additional results, use the <code>NextToken</code> parameter.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id: <p>The ID of the inbound connector.</p>
+            max_results: <p>The maximum number of results to return. The default is 100.</p>
+            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.list_inbound_connector_application_associations_request.ListInboundConnectorApplicationAssociationsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.list_inbound_connector_application_associations_response.ListInboundConnectorApplicationAssociationsResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.list_inbound_connector_application_associations
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.list_inbound_connector_application_associations.async_list_inbound_connector_application_associations(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListInboundConnectorApplicationAssociations"),
+        )
+        input_: capo_quicksight.types.list_inbound_connector_application_associations_request.ListInboundConnectorApplicationAssociationsRequest = {
+            "aws_account_id": aws_account_id,
+            "inbound_connector_id": inbound_connector_id,
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_inbound_connector_application_associations(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_inbound_connector_application_associations_request_max_results_integer.ListInboundConnectorApplicationAssociationsRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[str] = None,
+    ) -> "AsyncIterator[capo_quicksight.types.inbound_connector_application_association_summary.InboundConnectorApplicationAssociationSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_inbound_connector_application_associations(
+                aws_account_id,
+                inbound_connector_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("application_associations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_inbound_connectors(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_inbound_connectors_request_max_results_integer.ListInboundConnectorsRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[str] = None,
+        type: Optional[
+            "capo_quicksight.types.inbound_connector_type_filter_list.InboundConnectorTypeFilterList"
+        ] = None,
+    ) -> "capo_quicksight.types.list_inbound_connectors_response.ListInboundConnectorsResponse":
+        """<p>Lists the inbound connectors in a Quick Sight account. You can filter the results by connector type. Quick Sight paginates the results. To retrieve additional results, use the <code>NextToken</code> parameter.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            max_results: <p>The maximum number of results to return. The default is 100.</p>
+            next_token: <p>The token for the next set of results, or null if there are no more results.</p>
+            type: <p>The inbound connector type to filter by.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.list_inbound_connectors_request.ListInboundConnectorsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.list_inbound_connectors_response.ListInboundConnectorsResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.list_inbound_connectors
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.list_inbound_connectors.async_list_inbound_connectors(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListInboundConnectors")
+        )
+        input_: capo_quicksight.types.list_inbound_connectors_request.ListInboundConnectorsRequest = {
+            "aws_account_id": aws_account_id
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if type is not None:
+            input_["type"] = type
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_inbound_connectors(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_inbound_connectors_request_max_results_integer.ListInboundConnectorsRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[str] = None,
+        type: Optional[
+            "capo_quicksight.types.inbound_connector_type_filter_list.InboundConnectorTypeFilterList"
+        ] = None,
+    ) -> "AsyncIterator[capo_quicksight.types.inbound_connector_summary.InboundConnectorSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_inbound_connectors(
+                aws_account_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                type=type,
+            )
+            _page = _resolve_path(_response, ("inbound_connector_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_ingestions(
         self,
         data_set_id: "capo_quicksight.types.string.String",
@@ -13524,6 +14806,95 @@ class AsyncQuickSightClient:
                 max_results=max_results,
             )
             _page = _resolve_path(_response, ("ingestions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_knowledge_base_refresh_schedules(
+        self,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
+        knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
+    ) -> "capo_quicksight.types.list_knowledge_base_refresh_schedules_response.ListKnowledgeBaseRefreshSchedulesResponse":
+        """<p>Lists the refresh schedules for an Amazon Quick Sight knowledge base. Currently, a knowledge base can have only one refresh schedule, so the list contains at most one schedule. Results are paginated. To retrieve the next page of results, use the <code>NextToken</code> value from the previous response.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            next_token: <p>The token for the next set of results. If you don't specify a value, the request returns the first page of results.</p>
+            max_results: <p>The maximum number of results to return in a single page. Valid values are 1 through 100. If you don't specify a value, the default is 25.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_next_token_exception.InvalidNextTokenException: <p>The <code>NextToken</code> value isn't valid.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException: <p>One or more preconditions aren't met.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.list_knowledge_base_refresh_schedules_request.ListKnowledgeBaseRefreshSchedulesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.list_knowledge_base_refresh_schedules_response.ListKnowledgeBaseRefreshSchedulesResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.list_knowledge_base_refresh_schedules
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.list_knowledge_base_refresh_schedules.async_list_knowledge_base_refresh_schedules(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListKnowledgeBaseRefreshSchedules")
+        )
+        input_: capo_quicksight.types.list_knowledge_base_refresh_schedules_request.ListKnowledgeBaseRefreshSchedulesRequest = {
+            "aws_account_id": aws_account_id,
+            "knowledge_base_id": knowledge_base_id,
+        }
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_knowledge_base_refresh_schedules(
+        self,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
+        knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        next_token: Optional["capo_quicksight.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_quicksight.types.max_results.MaxResults"] = None,
+    ) -> "AsyncIterator[capo_quicksight.types.knowledge_base_refresh_schedule_summary.KnowledgeBaseRefreshScheduleSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_knowledge_base_refresh_schedules(
+                aws_account_id,
+                knowledge_base_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("schedule_summaries",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -13880,6 +15251,110 @@ class AsyncQuickSightClient:
                 max_results=max_results,
             )
             _page = _resolve_path(_response, ("o_auth_client_applications",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_principals_for_policy(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        principal_type: Optional[
+            "capo_quicksight.types.principal_type.PrincipalType"
+        ] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_principals_for_policy_request_max_results_integer.ListPrincipalsForPolicyRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[
+            "capo_quicksight.types.list_principals_for_policy_request_next_token_string.ListPrincipalsForPolicyRequestNextTokenString"
+        ] = None,
+    ) -> "capo_quicksight.types.list_principals_for_policy_response.ListPrincipalsForPolicyResponse":
+        """<p>Lists the Amazon Quick Sight principals that have a governance policy. This operation returns paginated results. A page can contain fewer results than <code>MaxResults</code>, or none, and still include a <code>NextToken</code>. Continue to call the operation until the response doesn't include a <code>NextToken</code>. We recommend that you use pagination to make sure that the operation returns quickly and successfully.</p> <p>Results are eventually consistent and might not reflect recent changes. If the policy has no assignments, the response contains an empty <code>Principals</code> list. If the policy doesn't exist, the request fails with a <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            account_id: <p>The ID of the Amazon Web Services account that contains the policy.</p>
+            policy_arn: <p>The ARN of the policy.</p>
+            principal_type: <p>An optional filter that limits the results to principals of the specified type. If you don't specify a value, the operation returns principals of all types. You can specify one of the following values:</p> <ul> <li> <p> <code>USER</code> – An Amazon Quick Sight user.</p> </li> <li> <p> <code>GROUP</code> – An Amazon Quick Sight group.</p> </li> <li> <p> <code>ACCOUNT</code> – The Amazon Quick Sight account.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return in a single call. Valid range is 1–100. If you don't specify a value, the operation returns up to 100 results.</p>
+            next_token: <p>The token returned by a previous call. Use it to get the next page of results.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.list_principals_for_policy_request.ListPrincipalsForPolicyRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.list_principals_for_policy_response.ListPrincipalsForPolicyResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.list_principals_for_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.list_principals_for_policy.async_list_principals_for_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPrincipalsForPolicy")
+        )
+        input_: capo_quicksight.types.list_principals_for_policy_request.ListPrincipalsForPolicyRequest = {
+            "account_id": account_id,
+            "policy_arn": policy_arn,
+        }
+        if principal_type is not None:
+            input_["principal_type"] = principal_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_principals_for_policy(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        principal_type: Optional[
+            "capo_quicksight.types.principal_type.PrincipalType"
+        ] = None,
+        max_results: Optional[
+            "capo_quicksight.types.list_principals_for_policy_request_max_results_integer.ListPrincipalsForPolicyRequestMaxResultsInteger"
+        ] = None,
+        next_token: Optional[
+            "capo_quicksight.types.list_principals_for_policy_request_next_token_string.ListPrincipalsForPolicyRequestNextTokenString"
+        ] = None,
+    ) -> "AsyncIterator[capo_quicksight.types.policy_principal.PolicyPrincipal]":
+        _token = next_token
+        while True:
+            _response = await self.list_principals_for_policy(
+                account_id,
+                policy_arn,
+                config_overrides=config_overrides,
+                principal_type=principal_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("principals",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -15539,6 +17014,73 @@ class AsyncQuickSightClient:
             "data_set_id": data_set_id,
             "data_set_refresh_properties": data_set_refresh_properties,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_policy_assignment(
+        self,
+        account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        policy_arn: "capo_quicksight.types.policy_arn.PolicyArn",
+        principal_arn: "capo_quicksight.types.principal_arn.PrincipalArn",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        existing_policy_arn: Optional[
+            "capo_quicksight.types.policy_arn.PolicyArn"
+        ] = None,
+        revision: Optional["capo_quicksight.types.revision.Revision"] = None,
+    ) -> "capo_quicksight.types.put_policy_assignment_response.PutPolicyAssignmentResponse":
+        """<p>Assigns a governance policy to an Amazon Quick Sight principal. A principal can have one policy of each policy type. If the principal already has a policy of the same type, this operation replaces it.</p> <p>To make the change conditional, specify <code>ExistingPolicyArn</code>, <code>Revision</code>, or both. If the current assignment doesn't match, the request fails with a <code>ConflictException</code> and makes no change. If the principal already has the specified policy, the request succeeds and makes no change.</p>
+
+        Args:
+            account_id: <p>The ID of the Amazon Web Services account that contains the policy and the principal.</p>
+            policy_arn: <p>The Amazon Resource Name (ARN) of the policy to assign.</p>
+            principal_arn: <p>The ARN of the user, group, or account to assign the policy to.</p>
+            existing_policy_arn: <p>The ARN of the policy that you expect the principal to have before this request. If the principal has a different policy of the same type, or no policy of that type, the request fails with a <code>ConflictException</code> and makes no change. If you don't specify a value, the operation doesn't check the existing assignment.</p>
+            revision: <p>The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a <code>ConflictException</code>. If you don't specify a value, the operation doesn't check the revision.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.put_policy_assignment_request.PutPolicyAssignmentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.put_policy_assignment_response.PutPolicyAssignmentResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.put_policy_assignment
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.put_policy_assignment.async_put_policy_assignment(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutPolicyAssignment")
+        )
+        input_: capo_quicksight.types.put_policy_assignment_request.PutPolicyAssignmentRequest = {
+            "account_id": account_id,
+            "policy_arn": policy_arn,
+            "principal_arn": principal_arn,
+        }
+        if existing_policy_arn is not None:
+            input_["existing_policy_arn"] = existing_policy_arn
+        if revision is not None:
+            input_["revision"] = revision
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -17481,6 +19023,163 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def update_access_control_application(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        name: Optional["capo_quicksight.types.resource_name.ResourceName"] = None,
+        description: Optional[
+            "capo_quicksight.types.access_control_application_description.AccessControlApplicationDescription"
+        ] = None,
+        idp_authorizing_configuration: Optional[
+            "capo_quicksight.types.idp_authorizing_config_update_input.IdpAuthorizingConfigUpdateInput"
+        ] = None,
+        quick_authentication_configuration: Optional[
+            "capo_quicksight.types.quick_authentication_config_input.QuickAuthenticationConfigInput"
+        ] = None,
+        status: Optional[
+            "capo_quicksight.types.access_control_application_status.AccessControlApplicationStatus"
+        ] = None,
+    ) -> "capo_quicksight.types.update_access_control_application_response.UpdateAccessControlApplicationResponse":
+        """<p>Updates an access control application. You can change its name, description, status, IdP settings such as the client ID and issuer URL, and its Quick Sight authentication settings such as redirect URIs.</p> <p>You can't change the <code>IdpAuthorizingType</code>, the <code>QuickAuthenticationType</code>, or the trusted token issuer after the application is created. To manage client secrets, use <code>CreateAccessControlApplicationSecret</code>, <code>UpdateAccessControlApplicationSecret</code>, and <code>DeleteAccessControlApplicationSecret</code>.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID of the access control application.</p>
+            name: <p>The new name of the access control application.</p>
+            description: <p>The new description of the access control application.</p>
+            idp_authorizing_configuration: <p>The identity provider settings to update, such as the client ID and issuer URL. You can't change the <code>IdpAuthorizingType</code> or the trusted token issuer. To manage client secrets, use the client secret operations.</p>
+            quick_authentication_configuration: <p>The Quick Sight authentication settings to update, such as redirect URIs. You can't change the <code>QuickAuthenticationType</code>.</p>
+            status: <p>The new status of the access control application.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.update_access_control_application_request.UpdateAccessControlApplicationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.update_access_control_application_response.UpdateAccessControlApplicationResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.update_access_control_application
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.update_access_control_application.async_update_access_control_application(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAccessControlApplication")
+        )
+        input_: capo_quicksight.types.update_access_control_application_request.UpdateAccessControlApplicationRequest = {
+            "aws_account_id": aws_account_id,
+            "application_id": application_id,
+        }
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if idp_authorizing_configuration is not None:
+            input_["idp_authorizing_configuration"] = idp_authorizing_configuration
+        if quick_authentication_configuration is not None:
+            input_["quick_authentication_configuration"] = (
+                quick_authentication_configuration
+            )
+        if status is not None:
+            input_["status"] = status
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_access_control_application_secret(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        application_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        client_secret_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        update_regional_secret_manager_arns: Optional[
+            "capo_quicksight.types.regional_secret_manager_arn_map.RegionalSecretManagerArnMap"
+        ] = None,
+        remove_regional_secret_manager_arns: Optional[
+            "capo_quicksight.types.aws_region_list.AwsRegionList"
+        ] = None,
+    ) -> "capo_quicksight.types.update_access_control_application_secret_response.UpdateAccessControlApplicationSecretResponse":
+        """<p>Updates the Amazon Web Services Secrets Manager secret ARNs of an IdP-provided client secret. You can add, replace, or remove the ARN for a Region, but you can't remove the last remaining Region. To remove it, delete the client secret.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            application_id: <p>The ID of the access control application.</p>
+            client_secret_id: <p>The ID of the client secret.</p>
+            update_regional_secret_manager_arns: <p>The Region ARNs to add or replace. The Region in each ARN must match its key.</p>
+            remove_regional_secret_manager_arns: <p>The Regions whose ARNs to remove. You can't remove the last remaining Region. To remove it, delete the client secret instead.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.update_access_control_application_secret_request.UpdateAccessControlApplicationSecretRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.update_access_control_application_secret_response.UpdateAccessControlApplicationSecretResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.update_access_control_application_secret
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.update_access_control_application_secret.async_update_access_control_application_secret(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateAccessControlApplicationSecret")
+        )
+        input_: capo_quicksight.types.update_access_control_application_secret_request.UpdateAccessControlApplicationSecretRequest = {
+            "aws_account_id": aws_account_id,
+            "application_id": application_id,
+            "client_secret_id": client_secret_id,
+        }
+        if update_regional_secret_manager_arns is not None:
+            input_["update_regional_secret_manager_arns"] = (
+                update_regional_secret_manager_arns
+            )
+        if remove_regional_secret_manager_arns is not None:
+            input_["remove_regional_secret_manager_arns"] = (
+                remove_regional_secret_manager_arns
+            )
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_account_customization(
         self,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
@@ -19002,6 +20701,9 @@ class AsyncQuickSightClient:
         semantic_model_configuration: Optional[
             "capo_quicksight.types.semantic_model_configuration.SemanticModelConfiguration"
         ] = None,
+        unmaterialized_calculated_columns: Optional[
+            "capo_quicksight.types.unmaterialized_calculated_column_list.UnmaterializedCalculatedColumnList"
+        ] = None,
     ) -> "capo_quicksight.types.update_data_set_response.UpdateDataSetResponse":
         """<p>Updates a dataset. Partial updates are not supported by this operation.</p>
 
@@ -19021,6 +20723,7 @@ class AsyncQuickSightClient:
             performance_configuration: <p>The configuration for the performance optimization of the dataset that contains a <code>UniqueKey</code> configuration.</p>
             data_prep_configuration: <p>The data preparation configuration for the dataset. This configuration defines the source tables, transformation steps, and destination tables used to prepare the data. Required when using the new data preparation experience.</p>
             semantic_model_configuration: <p>The semantic model configuration for the dataset. This configuration defines how the prepared data is structured for an analysis, including table mappings and row-level security configurations. Required when using the new data preparation experience.</p>
+            unmaterialized_calculated_columns: <p>A list of unmaterialized calculated columns for the dataset. These columns are computed at analysis time and are not stored in the prepared data. You can only use this with the new data preparation experience.</p>
 
         Raises:
             capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
@@ -19094,6 +20797,10 @@ class AsyncQuickSightClient:
             input_["data_prep_configuration"] = data_prep_configuration
         if semantic_model_configuration is not None:
             input_["semantic_model_configuration"] = semantic_model_configuration
+        if unmaterialized_calculated_columns is not None:
+            input_["unmaterialized_calculated_columns"] = (
+                unmaterialized_calculated_columns
+            )
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -19935,6 +21642,154 @@ class AsyncQuickSightClient:
         await response.response.aclose()
         return response.output
 
+    async def update_inbound_connector(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        name: Optional["capo_quicksight.types.resource_name.ResourceName"] = None,
+        description: Optional[
+            "capo_quicksight.types.inbound_connector_description.InboundConnectorDescription"
+        ] = None,
+        inbound_connector_configuration: Optional[
+            "capo_quicksight.types.inbound_connector_config.InboundConnectorConfig"
+        ] = None,
+        inbound_connector_status: Optional[
+            "capo_quicksight.types.inbound_connector_status.InboundConnectorStatus"
+        ] = None,
+    ) -> "capo_quicksight.types.update_inbound_connector_response.UpdateInboundConnectorResponse":
+        """<p>Updates an inbound connector. You can change its name, description, status, and configuration. You can't change the connector type after the connector is created.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id: <p>The ID of the inbound connector.</p>
+            name: <p>The new name of the inbound connector.</p>
+            description: <p>The new description of the inbound connector.</p>
+            inbound_connector_configuration: <p>The new configuration of the inbound connector. You can't change the <code>InboundConnectorType</code>.</p>
+            inbound_connector_status: <p>The new status of the inbound connector.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.update_inbound_connector_request.UpdateInboundConnectorRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.update_inbound_connector_response.UpdateInboundConnectorResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.update_inbound_connector
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.update_inbound_connector.async_update_inbound_connector(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateInboundConnector")
+        )
+        input_: capo_quicksight.types.update_inbound_connector_request.UpdateInboundConnectorRequest = {
+            "aws_account_id": aws_account_id,
+            "inbound_connector_id": inbound_connector_id,
+        }
+        if name is not None:
+            input_["name"] = name
+        if description is not None:
+            input_["description"] = description
+        if inbound_connector_configuration is not None:
+            input_["inbound_connector_configuration"] = inbound_connector_configuration
+        if inbound_connector_status is not None:
+            input_["inbound_connector_status"] = inbound_connector_status
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_inbound_connector_application_associations(
+        self,
+        aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
+        inbound_connector_id: "capo_quicksight.types.short_restrictive_resource_id.ShortRestrictiveResourceId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        associate_access_control_applications: Optional[
+            "capo_quicksight.types.inbound_connector_association_arn_list.InboundConnectorAssociationArnList"
+        ] = None,
+        disassociate_access_control_applications: Optional[
+            "capo_quicksight.types.inbound_connector_association_arn_list.InboundConnectorAssociationArnList"
+        ] = None,
+    ) -> "capo_quicksight.types.update_inbound_connector_application_associations_response.UpdateInboundConnectorApplicationAssociationsResponse":
+        """<p>Associates access control applications with an inbound connector, disassociates them from it, or both. You can add up to 20 associations and remove up to 20 associations in each request. An inbound connector supports up to 6,000 associations.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the Quick Sight account.</p>
+            inbound_connector_id: <p>The ID of the inbound connector.</p>
+            associate_access_control_applications: <p>The ARNs of up to 20 access control applications to associate with the inbound connector. ARNs that are already associated are ignored.</p>
+            disassociate_access_control_applications: <p>The ARNs of up to 20 access control applications to disassociate from the inbound connector. ARNs that aren't associated are ignored.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.update_inbound_connector_application_associations_request.UpdateInboundConnectorApplicationAssociationsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.update_inbound_connector_application_associations_response.UpdateInboundConnectorApplicationAssociationsResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.update_inbound_connector_application_associations
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.update_inbound_connector_application_associations.async_update_inbound_connector_application_associations(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateInboundConnectorApplicationAssociations"),
+        )
+        input_: capo_quicksight.types.update_inbound_connector_application_associations_request.UpdateInboundConnectorApplicationAssociationsRequest = {
+            "aws_account_id": aws_account_id,
+            "inbound_connector_id": inbound_connector_id,
+        }
+        if associate_access_control_applications is not None:
+            input_["associate_access_control_applications"] = (
+                associate_access_control_applications
+            )
+        if disassociate_access_control_applications is not None:
+            input_["disassociate_access_control_applications"] = (
+                disassociate_access_control_applications
+            )
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def update_ip_restriction(
         self,
         aws_account_id: "capo_quicksight.types.aws_account_id.AwsAccountId",
@@ -20227,6 +22082,79 @@ class AsyncQuickSightClient:
             input_["grant_permissions"] = grant_permissions
         if revoke_permissions is not None:
             input_["revoke_permissions"] = revoke_permissions
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_knowledge_base_refresh_schedule(
+        self,
+        aws_account_id: "capo_quicksight.types.kb_aws_account_id.KbAwsAccountId",
+        knowledge_base_id: "capo_quicksight.types.knowledge_base_id.KnowledgeBaseId",
+        schedule_id: "capo_quicksight.types.schedule_id.ScheduleId",
+        *,
+        config_overrides: Optional[AsyncQuickSightClientConfig] = None,
+        schedule_frequency: Optional[
+            "capo_quicksight.types.knowledge_base_refresh_frequency.KnowledgeBaseRefreshFrequency"
+        ] = None,
+        start_time: Optional[datetime.datetime] = None,
+        state: Optional["capo_quicksight.types.schedule_state.ScheduleState"] = None,
+    ) -> "capo_quicksight.types.update_knowledge_base_refresh_schedule_response.UpdateKnowledgeBaseRefreshScheduleResponse":
+        """<p>Updates the refresh schedule for an Amazon Quick Sight knowledge base. Use this operation to change how often the knowledge base refreshes, or to enable or disable the schedule. Specify the schedule by its <code>ScheduleId</code>. The operation changes only the fields that you provide. Any field that you omit keeps its existing value.</p>
+
+        Args:
+            aws_account_id: <p>The ID of the Amazon Web Services account that contains the knowledge base.</p>
+            knowledge_base_id: <p>The unique identifier for the knowledge base.</p>
+            schedule_id: <p>The unique identifier for the refresh schedule to update.</p>
+            schedule_frequency: <p>The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs. If you don't specify this parameter, the schedule keeps its existing frequency.</p>
+            start_time: <p>The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify this parameter, the schedule keeps its existing start time.</p>
+            state: <p>The state of the refresh schedule. A schedule that isn't <code>ENABLED</code> doesn't run refreshes. If you don't specify this parameter, the schedule keeps its existing state.</p>
+
+        Raises:
+            capo_quicksight.errors.access_denied_exception.AccessDeniedException: <p>You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct permissions, and that you are using the correct credentials.</p>
+            capo_quicksight.errors.conflict_exception.ConflictException: <p>Updating or deleting a resource can cause an inconsistent state.</p>
+            capo_quicksight.errors.internal_failure_exception.InternalFailureException: <p>An internal failure occurred.</p>
+            capo_quicksight.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One or more parameters has a value that isn't valid.</p>
+            capo_quicksight.errors.limit_exceeded_exception.LimitExceededException: <p>A limit is exceeded.</p>
+            capo_quicksight.errors.precondition_not_met_exception.PreconditionNotMetException: <p>One or more preconditions aren't met.</p>
+            capo_quicksight.errors.resource_not_found_exception.ResourceNotFoundException: <p>One or more resources can't be found.</p>
+            capo_quicksight.errors.throttling_exception.ThrottlingException: <p>Access is throttled.</p>
+            capo_quicksight.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_quicksight.types.update_knowledge_base_refresh_schedule_request.UpdateKnowledgeBaseRefreshScheduleRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_quicksight.types.update_knowledge_base_refresh_schedule_response.UpdateKnowledgeBaseRefreshScheduleResponse"
+        ]:
+            import capo_quicksight._operations.quick_sight_20180401.update_knowledge_base_refresh_schedule
+
+            (
+                output,
+                http_response,
+            ) = await capo_quicksight._operations.quick_sight_20180401.update_knowledge_base_refresh_schedule.async_update_knowledge_base_refresh_schedule(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateKnowledgeBaseRefreshSchedule")
+        )
+        input_: capo_quicksight.types.update_knowledge_base_refresh_schedule_request.UpdateKnowledgeBaseRefreshScheduleRequest = {
+            "aws_account_id": aws_account_id,
+            "knowledge_base_id": knowledge_base_id,
+            "schedule_id": schedule_id,
+        }
+        if schedule_frequency is not None:
+            input_["schedule_frequency"] = schedule_frequency
+        if start_time is not None:
+            input_["start_time"] = start_time
+        if state is not None:
+            input_["state"] = state
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

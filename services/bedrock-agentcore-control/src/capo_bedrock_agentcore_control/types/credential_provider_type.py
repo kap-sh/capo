@@ -8,6 +8,7 @@ CredentialProviderType: TypeAlias = Literal[
     "API_KEY",
     "CALLER_IAM_CREDENTIALS",
     "JWT_PASSTHROUGH",
+    "JWT_SVID",
 ]
 
 

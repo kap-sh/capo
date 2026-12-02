@@ -6,6 +6,7 @@ Program: TypeAlias = Literal[
     "SOLUTION_PROVIDER",
     "DISTRIBUTION",
     "DISTRIBUTION_SELLER",
+    "MANAGED_SERVICES_PROVIDER",
 ]
 
 

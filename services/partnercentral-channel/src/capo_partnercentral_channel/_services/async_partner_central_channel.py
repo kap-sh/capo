@@ -19,6 +19,9 @@ from capo_partnercentral_channel._auth._providers import (
 )
 from capo_partnercentral_channel._auth._zapros_handler import AuthMiddleware
 from capo_partnercentral_channel._pagination import resolve_path as _resolve_path
+from capo_partnercentral_channel._resources.partner_central_channel.channel_contract_resource import (
+    AsyncChannelContractResource,
+)
 from capo_partnercentral_channel._resources.partner_central_channel.channel_handshake_resource import (
     AsyncChannelHandshakeResource,
 )
@@ -48,31 +51,49 @@ if TYPE_CHECKING:
     import capo_partnercentral_channel.types.accept_channel_handshake_response
     import capo_partnercentral_channel.types.account_id
     import capo_partnercentral_channel.types.account_id_list
+    import capo_partnercentral_channel.types.account_scope
     import capo_partnercentral_channel.types.associated_resource_identifier
     import capo_partnercentral_channel.types.associated_resource_identifier_list
     import capo_partnercentral_channel.types.association_type
     import capo_partnercentral_channel.types.association_type_list
+    import capo_partnercentral_channel.types.cancel_channel_contract_request
+    import capo_partnercentral_channel.types.cancel_channel_contract_response
     import capo_partnercentral_channel.types.cancel_channel_handshake_request
     import capo_partnercentral_channel.types.cancel_channel_handshake_response
+    import capo_partnercentral_channel.types.cancellation_reason
     import capo_partnercentral_channel.types.catalog
+    import capo_partnercentral_channel.types.channel_contract_identifier
+    import capo_partnercentral_channel.types.channel_contract_payload
+    import capo_partnercentral_channel.types.channel_contract_status_filter_list
+    import capo_partnercentral_channel.types.channel_contract_summary
+    import capo_partnercentral_channel.types.channel_contract_type
     import capo_partnercentral_channel.types.channel_handshake_identifier
     import capo_partnercentral_channel.types.channel_handshake_payload
     import capo_partnercentral_channel.types.channel_handshake_summary
     import capo_partnercentral_channel.types.client_token
+    import capo_partnercentral_channel.types.create_channel_contract_request
+    import capo_partnercentral_channel.types.create_channel_contract_response
     import capo_partnercentral_channel.types.create_channel_handshake_request
     import capo_partnercentral_channel.types.create_channel_handshake_response
     import capo_partnercentral_channel.types.create_program_management_account_request
     import capo_partnercentral_channel.types.create_program_management_account_response
     import capo_partnercentral_channel.types.create_relationship_request
     import capo_partnercentral_channel.types.create_relationship_response
+    import capo_partnercentral_channel.types.date_time
     import capo_partnercentral_channel.types.delete_program_management_account_request
     import capo_partnercentral_channel.types.delete_program_management_account_response
     import capo_partnercentral_channel.types.delete_relationship_request
     import capo_partnercentral_channel.types.delete_relationship_response
+    import capo_partnercentral_channel.types.get_channel_contract_request
+    import capo_partnercentral_channel.types.get_channel_contract_response
     import capo_partnercentral_channel.types.get_relationship_request
     import capo_partnercentral_channel.types.get_relationship_response
     import capo_partnercentral_channel.types.handshake_status_list
     import capo_partnercentral_channel.types.handshake_type
+    import capo_partnercentral_channel.types.list_channel_contracts_request
+    import capo_partnercentral_channel.types.list_channel_contracts_response
+    import capo_partnercentral_channel.types.list_channel_contracts_type_filters
+    import capo_partnercentral_channel.types.list_channel_contracts_type_sort
     import capo_partnercentral_channel.types.list_channel_handshakes_request
     import capo_partnercentral_channel.types.list_channel_handshakes_response
     import capo_partnercentral_channel.types.list_channel_handshakes_type_filters
@@ -95,6 +116,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_channel.types.program_management_account_identifier_list
     import capo_partnercentral_channel.types.program_management_account_status_list
     import capo_partnercentral_channel.types.program_management_account_summary
+    import capo_partnercentral_channel.types.program_management_account_type
     import capo_partnercentral_channel.types.reject_channel_handshake_request
     import capo_partnercentral_channel.types.reject_channel_handshake_response
     import capo_partnercentral_channel.types.relationship_display_name
@@ -195,6 +217,7 @@ class AsyncPartnerCentralChannelClient:
         )
 
         # resources
+        self.channel_contract_resource = AsyncChannelContractResource(self)
         self.channel_handshake_resource = AsyncChannelHandshakeResource(self)
         self.program_management_account_resource = (
             AsyncProgramManagementAccountResource(self)
@@ -316,6 +339,9 @@ class AsyncPartnerCentralChannelClient:
             Example for TagResource
 
             >>> await client.tag_resource(resource_arn='arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/program-management-account/pma-u8ic702rtzng8/relationship/rs-l9o4fj3b5zb91', tags=[{'key': 'ExampleKey', 'value': 'ExampleValue'}])
+            Example for TagResource - ChannelContract
+
+            >>> await client.tag_resource(resource_arn='arn:aws:partnercentral:us-east-1:123456789012:catalog/AWS/channel-contract/cc-4fj3bd2o3vb91', tags=[{'key': 'ExampleKey', 'value': 'ExampleValue'}])
         """
 
         async def _handler(
@@ -399,6 +425,381 @@ class AsyncPartnerCentralChannelClient:
             "resource_arn": resource_arn,
             "tag_keys": tag_keys,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_channel_contract(
+        self,
+        contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
+        payload: "capo_partnercentral_channel.types.channel_contract_payload.ChannelContractPayload",
+        *,
+        config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+        client_token: Optional[
+            "capo_partnercentral_channel.types.client_token.ClientToken"
+        ] = None,
+        tags: Optional["capo_partnercentral_channel.types.tag_list.TagList"] = None,
+    ) -> "capo_partnercentral_channel.types.create_channel_contract_response.CreateChannelContractResponse":
+        """<p>Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically.</p>
+
+        Args:
+            contract_type: <p>The type of channel contract to create (for example, managed services attestation).</p>
+            catalog: <p>The catalog identifier for the channel contract.</p>
+            payload: <p>The payload containing specific details for the contract type.</p>
+            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+            tags: <p>Key-value pairs to associate with the channel contract.</p>
+
+        Raises:
+            capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
+            capo_partnercentral_channel.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred while processing the request.</p>
+            capo_partnercentral_channel.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_partnercentral_channel.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests being sent in a short period.</p>
+            capo_partnercentral_channel.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
+            capo_partnercentral_channel.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the resource.</p>
+            capo_partnercentral_channel.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota limit.</p>
+            capo_partnercentral_channel.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example for CreateChannelContract - MANAGED_SERVICES_ATTESTATION
+
+            >>> await client.create_channel_contract(contract_type='MANAGED_SERVICES_ATTESTATION', catalog='AWS', payload={'managedServicesAttestationPayload': {'legalEntityName': 'Example Partner Corp', 'signatoryName': 'Mary Major', 'signatoryEmail': 'mary.major@example.com', 'programManagementAccountIdentifier': 'pma-abcdef123456g', 'relationshipIdentifier': 'rs-abc123def456g', 'endDate': '2027-03-31T00:00:00Z', 'supportedServices': ['MONITORING', 'SECURITY'], 'memberAccountIds': ['111122224444'], 'legalEntityAddress': {'addressLine': '123 Any Street', 'addressLine2': 'Suite 100', 'city': 'Anytown', 'stateOrRegion': 'WA', 'postalCode': '98101', 'countryCode': 'US'}}}, client_token='clientToken')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_partnercentral_channel.types.create_channel_contract_request.CreateChannelContractRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_partnercentral_channel.types.create_channel_contract_response.CreateChannelContractResponse"
+        ]:
+            import capo_partnercentral_channel._operations.partner_central_channel.create_channel_contract
+
+            (
+                output,
+                http_response,
+            ) = await capo_partnercentral_channel._operations.partner_central_channel.create_channel_contract.async_create_channel_contract(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_channel.types.create_channel_contract_request.CreateChannelContractRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_channel.types.create_channel_contract_request
+
+            return capo_partnercentral_channel.types.create_channel_contract_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateChannelContract", redact_input=_redact_input),
+        )
+        input_: capo_partnercentral_channel.types.create_channel_contract_request.CreateChannelContractRequest = {
+            "contract_type": contract_type,
+            "catalog": catalog,
+            "payload": payload,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_channel_contract(
+        self,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
+        identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
+        *,
+        config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+    ) -> "capo_partnercentral_channel.types.get_channel_contract_response.GetChannelContractResponse":
+        """<p>Retrieves details of a specific channel contract.</p>
+
+        Args:
+            catalog: <p>The catalog identifier for the channel contract.</p>
+            identifier: <p>The unique identifier of the channel contract to retrieve.</p>
+
+        Raises:
+            capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
+            capo_partnercentral_channel.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred while processing the request.</p>
+            capo_partnercentral_channel.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_partnercentral_channel.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests being sent in a short period.</p>
+            capo_partnercentral_channel.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
+            capo_partnercentral_channel.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example for GetChannelContract - MANAGED_SERVICES_ATTESTATION
+
+            >>> await client.get_channel_contract(catalog='AWS', identifier='cc-4fj3bd2o3vb91')
+            Example for GetChannelContract - CANCELED
+
+            >>> await client.get_channel_contract(catalog='AWS', identifier='cc-9xq4rt6w2zp81')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_partnercentral_channel.types.get_channel_contract_request.GetChannelContractRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_partnercentral_channel.types.get_channel_contract_response.GetChannelContractResponse"
+        ]:
+            import capo_partnercentral_channel._operations.partner_central_channel.get_channel_contract
+
+            (
+                output,
+                http_response,
+            ) = await capo_partnercentral_channel._operations.partner_central_channel.get_channel_contract.async_get_channel_contract(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_partnercentral_channel.types.get_channel_contract_response.GetChannelContractResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_channel.types.get_channel_contract_response
+
+            return capo_partnercentral_channel.types.get_channel_contract_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetChannelContract", redact_output=_redact_output),
+        )
+        input_: capo_partnercentral_channel.types.get_channel_contract_request.GetChannelContractRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_channel_contracts(
+        self,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
+        contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
+        *,
+        config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+        statuses: Optional[
+            "capo_partnercentral_channel.types.channel_contract_status_filter_list.ChannelContractStatusFilterList"
+        ] = None,
+        contract_type_filters: Optional[
+            "capo_partnercentral_channel.types.list_channel_contracts_type_filters.ListChannelContractsTypeFilters"
+        ] = None,
+        contract_type_sort: Optional[
+            "capo_partnercentral_channel.types.list_channel_contracts_type_sort.ListChannelContractsTypeSort"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_partnercentral_channel.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_partnercentral_channel.types.list_channel_contracts_response.ListChannelContractsResponse":
+        """<p>Lists channel contracts based on specified criteria.</p>
+
+        Args:
+            catalog: <p>The catalog identifier to filter channel contracts.</p>
+            contract_type: <p>Filter results by contract type.</p>
+            statuses: <p>Filter results by channel contract status.</p>
+            contract_type_filters: <p>Type-specific filters for channel contracts.</p>
+            contract_type_sort: <p>Type-specific sorting options for channel contracts.</p>
+            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token: <p>Token for retrieving the next page of results.</p>
+
+        Raises:
+            capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
+            capo_partnercentral_channel.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred while processing the request.</p>
+            capo_partnercentral_channel.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_partnercentral_channel.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests being sent in a short period.</p>
+            capo_partnercentral_channel.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
+            capo_partnercentral_channel.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example for ListChannelContracts - MANAGED_SERVICES_ATTESTATION
+
+            >>> await client.list_channel_contracts(catalog='AWS', contract_type='MANAGED_SERVICES_ATTESTATION', statuses=['PENDING'], contract_type_filters={'managedServicesAttestationTypeFilters': {'relationshipIdentifiers': ['rs-abc123def456g'], 'legalEntityNames': ['Example Partner Corp']}}, contract_type_sort={'managedServicesAttestationTypeSort': {'sortBy': 'UpdatedAt', 'sortOrder': 'Descending'}}, max_results=20)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_partnercentral_channel.types.list_channel_contracts_request.ListChannelContractsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_partnercentral_channel.types.list_channel_contracts_response.ListChannelContractsResponse"
+        ]:
+            import capo_partnercentral_channel._operations.partner_central_channel.list_channel_contracts
+
+            (
+                output,
+                http_response,
+            ) = await capo_partnercentral_channel._operations.partner_central_channel.list_channel_contracts.async_list_channel_contracts(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_partnercentral_channel.types.list_channel_contracts_request.ListChannelContractsRequest",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_channel.types.list_channel_contracts_request
+
+            return capo_partnercentral_channel.types.list_channel_contracts_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_partnercentral_channel.types.list_channel_contracts_response.ListChannelContractsResponse",
+        ) -> dict[str, Any]:
+            import capo_partnercentral_channel.types.list_channel_contracts_response
+
+            return capo_partnercentral_channel.types.list_channel_contracts_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "ListChannelContracts",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_partnercentral_channel.types.list_channel_contracts_request.ListChannelContractsRequest = {
+            "catalog": catalog,
+            "contract_type": contract_type,
+        }
+        if statuses is not None:
+            input_["statuses"] = statuses
+        if contract_type_filters is not None:
+            input_["contract_type_filters"] = contract_type_filters
+        if contract_type_sort is not None:
+            input_["contract_type_sort"] = contract_type_sort
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_channel_contracts(
+        self,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
+        contract_type: "capo_partnercentral_channel.types.channel_contract_type.ChannelContractType",
+        *,
+        config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+        statuses: Optional[
+            "capo_partnercentral_channel.types.channel_contract_status_filter_list.ChannelContractStatusFilterList"
+        ] = None,
+        contract_type_filters: Optional[
+            "capo_partnercentral_channel.types.list_channel_contracts_type_filters.ListChannelContractsTypeFilters"
+        ] = None,
+        contract_type_sort: Optional[
+            "capo_partnercentral_channel.types.list_channel_contracts_type_sort.ListChannelContractsTypeSort"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_partnercentral_channel.types.next_token.NextToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_partnercentral_channel.types.channel_contract_summary.ChannelContractSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_channel_contracts(
+                catalog,
+                contract_type,
+                config_overrides=config_overrides,
+                statuses=statuses,
+                contract_type_filters=contract_type_filters,
+                contract_type_sort=contract_type_sort,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def cancel_channel_contract(
+        self,
+        catalog: "capo_partnercentral_channel.types.catalog.Catalog",
+        identifier: "capo_partnercentral_channel.types.channel_contract_identifier.ChannelContractIdentifier",
+        *,
+        config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+        reason: Optional[
+            "capo_partnercentral_channel.types.cancellation_reason.CancellationReason"
+        ] = None,
+        client_token: Optional[
+            "capo_partnercentral_channel.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_partnercentral_channel.types.cancel_channel_contract_response.CancelChannelContractResponse":
+        """<p>Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException.</p>
+
+        Args:
+            catalog: <p>The catalog identifier for the channel contract.</p>
+            identifier: <p>The unique identifier of the channel contract to cancel.</p>
+            reason: <p>The reason for canceling the channel contract. Later requests don't change or remove it.</p>
+            client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
+
+        Raises:
+            capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
+            capo_partnercentral_channel.errors.internal_server_exception.InternalServerException: <p>An internal server error occurred while processing the request.</p>
+            capo_partnercentral_channel.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found.</p>
+            capo_partnercentral_channel.errors.throttling_exception.ThrottlingException: <p>The request was throttled due to too many requests being sent in a short period.</p>
+            capo_partnercentral_channel.errors.validation_exception.ValidationException: <p>The request failed validation due to invalid input parameters.</p>
+            capo_partnercentral_channel.errors.conflict_exception.ConflictException: <p>The request could not be completed due to a conflict with the current state of the resource.</p>
+            capo_partnercentral_channel.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example for CancelChannelContract
+
+            >>> await client.cancel_channel_contract(catalog='AWS', identifier='cc-4fj3bd2o3vb91', reason='No longer providing managed services for this customer', client_token='clientToken')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_partnercentral_channel.types.cancel_channel_contract_request.CancelChannelContractRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_partnercentral_channel.types.cancel_channel_contract_response.CancelChannelContractResponse"
+        ]:
+            import capo_partnercentral_channel._operations.partner_central_channel.cancel_channel_contract
+
+            (
+                output,
+                http_response,
+            ) = await capo_partnercentral_channel._operations.partner_central_channel.cancel_channel_contract.async_cancel_channel_contract(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CancelChannelContract")
+        )
+        input_: capo_partnercentral_channel.types.cancel_channel_contract_request.CancelChannelContractRequest = {
+            "catalog": catalog,
+            "identifier": identifier,
+        }
+        if reason is not None:
+            input_["reason"] = reason
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -829,6 +1230,9 @@ class AsyncPartnerCentralChannelClient:
             "capo_partnercentral_channel.types.client_token.ClientToken"
         ] = None,
         tags: Optional["capo_partnercentral_channel.types.tag_list.TagList"] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.create_program_management_account_response.CreateProgramManagementAccountResponse":
         """<p>Creates a new program management account for managing partner relationships.</p>
 
@@ -839,6 +1243,7 @@ class AsyncPartnerCentralChannelClient:
             account_id: <p>The AWS account ID to associate with the program management account.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
             tags: <p>Key-value pairs to associate with the program management account.</p>
+            type: <p>The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -854,6 +1259,9 @@ class AsyncPartnerCentralChannelClient:
             Example for CreateProgramManagementAccount
 
             >>> await client.create_program_management_account(catalog='AWS', program='SOLUTION_PROVIDER', display_name='TestDisplayName', account_id='111122223333', client_token='clientToken')
+            Example for CreateProgramManagementAccount - MANAGED_SERVICES
+
+            >>> await client.create_program_management_account(catalog='AWS', program='MANAGED_SERVICES_PROVIDER', display_name='TestManagedServices', account_id='111122223333', client_token='clientToken', type='MANAGED_SERVICES')
         """
 
         async def _handler(
@@ -885,6 +1293,8 @@ class AsyncPartnerCentralChannelClient:
         input_["client_token"] = client_token
         if tags is not None:
             input_["tags"] = tags
+        if type is not None:
+            input_["type"] = type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1055,6 +1465,9 @@ class AsyncPartnerCentralChannelClient:
         next_token: Optional[
             "capo_partnercentral_channel.types.next_token.NextToken"
         ] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.list_program_management_accounts_response.ListProgramManagementAccountsResponse":
         """<p>Lists program management accounts based on specified criteria.</p>
 
@@ -1067,6 +1480,7 @@ class AsyncPartnerCentralChannelClient:
             statuses: <p>Filter by program management account statuses.</p>
             sort: <p>Sorting options for the results.</p>
             next_token: <p>Token for retrieving the next page of results.</p>
+            type: <p>Filter by program management account type.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1117,6 +1531,8 @@ class AsyncPartnerCentralChannelClient:
             input_["sort"] = sort
         if next_token is not None:
             input_["next_token"] = next_token
+        if type is not None:
+            input_["type"] = type
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1150,6 +1566,9 @@ class AsyncPartnerCentralChannelClient:
         next_token: Optional[
             "capo_partnercentral_channel.types.next_token.NextToken"
         ] = None,
+        type: Optional[
+            "capo_partnercentral_channel.types.program_management_account_type.ProgramManagementAccountType"
+        ] = None,
     ) -> "AsyncIterator[capo_partnercentral_channel.types.program_management_account_summary.ProgramManagementAccountSummary]":
         _token = next_token
         while True:
@@ -1163,6 +1582,7 @@ class AsyncPartnerCentralChannelClient:
                 statuses=statuses,
                 sort=sort,
                 next_token=_token,
+                type=type,
             )
             _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
@@ -1176,11 +1596,13 @@ class AsyncPartnerCentralChannelClient:
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         association_type: "capo_partnercentral_channel.types.association_type.AssociationType",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        associated_account_id: "capo_partnercentral_channel.types.account_id.AccountId",
         display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName",
         sector: "capo_partnercentral_channel.types.sector.Sector",
         *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+        associated_account_id: Optional[
+            "capo_partnercentral_channel.types.account_id.AccountId"
+        ] = None,
         resale_account_model: Optional[
             "capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel"
         ] = None,
@@ -1191,6 +1613,12 @@ class AsyncPartnerCentralChannelClient:
         requested_support_plan: Optional[
             "capo_partnercentral_channel.types.support_plan.SupportPlan"
         ] = None,
+        account_scope: Optional[
+            "capo_partnercentral_channel.types.account_scope.AccountScope"
+        ] = None,
+        start_date: Optional[
+            "capo_partnercentral_channel.types.date_time.DateTime"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.create_relationship_response.CreateRelationshipResponse":
         """<p>Creates a new partner relationship between accounts.</p>
 
@@ -1200,11 +1628,13 @@ class AsyncPartnerCentralChannelClient:
             program_management_account_identifier: <p>The identifier of the program management account for this relationship.</p>
             associated_account_id: <p>The AWS account ID to associate in this relationship.</p>
             display_name: <p>A human-readable name for the relationship.</p>
-            resale_account_model: <p>The resale account model for the relationship.</p>
+            resale_account_model: <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
             sector: <p>The business sector for the relationship.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
             tags: <p>Key-value pairs to associate with the relationship.</p>
-            requested_support_plan: <p>The support plan requested for this relationship.</p>
+            requested_support_plan: <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
+            account_scope: <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
+            start_date: <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -1220,6 +1650,9 @@ class AsyncPartnerCentralChannelClient:
             Example for CreateRelationship
 
             >>> await client.create_relationship(catalog='AWS', association_type='DOWNSTREAM_SELLER', program_management_account_identifier='pma-u8ic702rtzng8', associated_account_id='987654321012', display_name='TestDisplayName', resale_account_model='END_CUSTOMER', sector='COMMERCIAL', client_token='clientToken')
+            Example for CreateRelationship - MANAGED_SERVICES_END_CUSTOMER
+
+            >>> await client.create_relationship(catalog='AWS', association_type='MANAGED_SERVICES_END_CUSTOMER', program_management_account_identifier='pma-abcdef123456g', associated_account_id='987654321012', display_name='TestManagedCustomer', sector='COMMERCIAL', account_scope='ENTIRE_ORGANIZATION', start_date='2026-10-01T00:00:00Z', client_token='clientToken')
         """
 
         async def _handler(
@@ -1244,10 +1677,11 @@ class AsyncPartnerCentralChannelClient:
             "catalog": catalog,
             "association_type": association_type,
             "program_management_account_identifier": program_management_account_identifier,
-            "associated_account_id": associated_account_id,
             "display_name": display_name,
             "sector": sector,
         }
+        if associated_account_id is not None:
+            input_["associated_account_id"] = associated_account_id
         if resale_account_model is not None:
             input_["resale_account_model"] = resale_account_model
         if client_token is None:
@@ -1257,6 +1691,10 @@ class AsyncPartnerCentralChannelClient:
             input_["tags"] = tags
         if requested_support_plan is not None:
             input_["requested_support_plan"] = requested_support_plan
+        if account_scope is not None:
+            input_["account_scope"] = account_scope
+        if start_date is not None:
+            input_["start_date"] = start_date
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1293,6 +1731,9 @@ class AsyncPartnerCentralChannelClient:
             Example for GetRelationship
 
             >>> await client.get_relationship(catalog='AWS', program_management_account_identifier='pma-u8ic702rtzng8', identifier='rs-l9o4fj3b5zb91')
+            Example for GetRelationship - MANAGED_SERVICES_END_CUSTOMER
+
+            >>> await client.get_relationship(catalog='AWS', program_management_account_identifier='pma-abcdef123456g', identifier='rs-abc123def456g')
         """
 
         async def _handler(
@@ -1352,7 +1793,7 @@ class AsyncPartnerCentralChannelClient:
             program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
             revision: <p>The current revision number of the relationship.</p>
             display_name: <p>The new display name for the relationship.</p>
-            requested_support_plan: <p>The updated support plan for the relationship.</p>
+            requested_support_plan: <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

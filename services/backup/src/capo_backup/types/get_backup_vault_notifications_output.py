@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_backup.types.arn
     import capo_backup.types.backup_vault_events
     import capo_backup.types.backup_vault_name
+    import capo_backup.types.reports_in_s3_configuration
 
 
 class GetBackupVaultNotificationsOutput(TypedDict, closed=True):
@@ -23,6 +24,10 @@ class GetBackupVaultNotificationsOutput(TypedDict, closed=True):
         "capo_backup.types.backup_vault_events.BackupVaultEvents"
     ]
     """<p>An array of events that indicate the status of jobs to back up resources to the backup vault.</p>"""
+    reports_in_s3: NotRequired[
+        "capo_backup.types.reports_in_s3_configuration.ReportsInS3Configuration"
+    ]
+    """<p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -39,6 +44,14 @@ def serialize_json(value: GetBackupVaultNotificationsOutput) -> dict:
 
         out["BackupVaultEvents"] = capo_backup.types.backup_vault_events.serialize_json(
             value["backup_vault_events"]
+        )
+    if "reports_in_s3" in value:
+        import capo_backup.types.reports_in_s3_configuration
+
+        out["ReportsInS3"] = (
+            capo_backup.types.reports_in_s3_configuration.serialize_json(
+                value["reports_in_s3"]
+            )
         )
     return out
 
@@ -57,6 +70,14 @@ def deserialize_json(data: dict) -> GetBackupVaultNotificationsOutput:
         out["backup_vault_events"] = (
             capo_backup.types.backup_vault_events.deserialize_json(
                 data["BackupVaultEvents"]
+            )
+        )
+    if data.get("ReportsInS3") is not None:
+        import capo_backup.types.reports_in_s3_configuration
+
+        out["reports_in_s3"] = (
+            capo_backup.types.reports_in_s3_configuration.deserialize_json(
+                data["ReportsInS3"]
             )
         )
     return out

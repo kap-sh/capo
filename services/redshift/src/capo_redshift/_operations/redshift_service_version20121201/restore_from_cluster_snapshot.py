@@ -50,6 +50,7 @@ import capo_redshift.types.aqua_configuration_status
 import capo_redshift.types.cluster
 import capo_redshift.types.cluster_security_group_name_list
 import capo_redshift.types.iam_role_arn_list
+import capo_redshift.types.identity_configuration
 import capo_redshift.types.restore_from_cluster_snapshot_message
 import capo_redshift.types.restore_from_cluster_snapshot_result
 import capo_redshift.types.vpc_security_group_id_list

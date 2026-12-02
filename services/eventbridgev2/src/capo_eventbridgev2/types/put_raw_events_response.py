@@ -11,10 +11,11 @@ if TYPE_CHECKING:
 
 class PutRawEventsResponse(TypedDict, closed=True):
     failed_entry_count: "capo_eventbridgev2.types.integer.Integer"
-    """The number of entries in the batch that failed to be published."""
+    """<p>The number of entries in the batch that failed to be published.</p>"""
     entries: NotRequired[
         "capo_eventbridgev2.types.put_raw_events_result_entry_list.PutRawEventsResultEntryList"
     ]
+    """<p>List of per-entry publish results, in the same order as the request entries.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

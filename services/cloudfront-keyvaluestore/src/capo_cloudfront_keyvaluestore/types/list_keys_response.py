@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class ListKeysResponse(TypedDict, closed=True):
     next_token: NotRequired["str"]
-    """<p>If nextToken is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.</p>"""
+    """<p>If <code>nextToken</code> is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.</p>"""
     items: NotRequired[
         "capo_cloudfront_keyvaluestore.types.list_keys_response_list.ListKeysResponseList"
     ]
-    """<p>Key value pairs</p>"""
+    """<p>The key-value pairs.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -18,22 +18,22 @@ class ListCapacityReservationsOutput(TypedDict, closed=True):
     """<p>The capacity reservations for the current account.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCapacityReservationsOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListCapacityReservationsOutput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     import capo_athena.types.capacity_reservations_list
 
     out["CapacityReservations"] = (
-        capo_athena.types.capacity_reservations_list.serialize_aws_json_1_1(
+        capo_athena.types.capacity_reservations_list.serialize_json(
             value["capacity_reservations"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListCapacityReservationsOutput:
+def deserialize_json(data: dict) -> ListCapacityReservationsOutput:
     out: ListCapacityReservationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCapacityReservationsOutput:
         import capo_athena.types.capacity_reservations_list
 
         out["capacity_reservations"] = (
-            capo_athena.types.capacity_reservations_list.deserialize_aws_json_1_1(
+            capo_athena.types.capacity_reservations_list.deserialize_json(
                 data["CapacityReservations"]
             )
         )

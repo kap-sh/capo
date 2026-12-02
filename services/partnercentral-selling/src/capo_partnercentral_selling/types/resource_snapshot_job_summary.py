@@ -15,11 +15,11 @@ class ResourceSnapshotJobSummary(TypedDict, closed=True):
     id: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_job_identifier.ResourceSnapshotJobIdentifier"
     ]
-    """<p> The unique identifier for the resource snapshot job within the AWS Partner Central system. This ID is used for direct references to the job within the service. </p>"""
+    """<p>The unique identifier for the resource snapshot job within the AWS Partner Central system. This ID is used for direct references to the job within the service. </p>"""
     arn: NotRequired[
         "capo_partnercentral_selling.types.resource_snapshot_job_arn.ResourceSnapshotJobArn"
     ]
-    """<p> The Amazon Resource Name (ARN) for the resource snapshot job. </p>"""
+    """<p>The Amazon Resource Name (ARN) for the resource snapshot job.</p>"""
     engagement_id: NotRequired[
         "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier"
     ]

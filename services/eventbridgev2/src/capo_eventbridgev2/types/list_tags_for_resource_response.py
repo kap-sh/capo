@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class ListTagsForResourceResponse(TypedDict, closed=True):
     tags: NotRequired["capo_eventbridgev2.types.tag_map.TagMap"]
+    """<p>Tags attached to a resource, as key-value pairs.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

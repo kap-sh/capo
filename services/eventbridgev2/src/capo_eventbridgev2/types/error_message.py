@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Human-readable explanation of why a publish batch entry failed."""
+"""<p>Human-readable explanation of why a publish batch entry failed.</p>"""
 ErrorMessage: TypeAlias = str

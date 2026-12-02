@@ -48,8 +48,12 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.get_product_output
     import capo_marketplace_discovery.types.list_fulfillment_options_input
     import capo_marketplace_discovery.types.list_fulfillment_options_output
+    import capo_marketplace_discovery.types.list_listing_attributes_input
+    import capo_marketplace_discovery.types.list_listing_attributes_output
     import capo_marketplace_discovery.types.list_purchase_options_input
     import capo_marketplace_discovery.types.list_purchase_options_output
+    import capo_marketplace_discovery.types.listing_attribute_results
+    import capo_marketplace_discovery.types.listing_attribute_type_list
     import capo_marketplace_discovery.types.listing_facet_list
     import capo_marketplace_discovery.types.listing_id
     import capo_marketplace_discovery.types.listing_summary
@@ -193,15 +197,15 @@ class MarketplaceDiscoveryClient:
         """<p>Provides details about a listing, such as descriptions, badges, categories, pricing model summaries, reviews, and associated products and offers.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             listing_id: <p>The unique identifier of the listing to retrieve.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
-            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -214,6 +218,12 @@ class MarketplaceDiscoveryClient:
             GetListing for multi-product listing
 
             >>> client.get_listing(locale='en-US', listing_id='prodview-sampleMultiProductId')
+            GetListing for listing available without a subscription
+
+            >>> client.get_listing(locale='en-US', listing_id='prodview-sampleNoSubscriptionId')
+            GetListing for listing not available for new subscriptions
+
+            >>> client.get_listing(locale='en-US', listing_id='prodview-sampleUnavailableId')
         """
 
         def _handler(
@@ -257,15 +267,15 @@ class MarketplaceDiscoveryClient:
         """<p>Provides details about an offer, such as the pricing model, seller of record, availability dates, badges, and associated products.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             offer_id: <p>The unique identifier of the offer to retrieve.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
-            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -324,15 +334,15 @@ class MarketplaceDiscoveryClient:
         """<p>Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             offer_set_id: <p>The unique identifier of the offer set to retrieve.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
-            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -389,26 +399,29 @@ class MarketplaceDiscoveryClient:
             "capo_marketplace_discovery.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_discovery.types.get_offer_terms_output.GetOfferTermsOutput":
-        """<p>Returns the terms attached to an offer, such as pricing terms (usage-based, contract, BYOL, free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms.</p>
+        """<p>Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             offer_id: <p>The unique identifier of the offer whose terms to retrieve.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to get more results.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>
+            max_results: <p>The maximum number of terms to return in each call. If you omit this field, the default is 10. Use <code>nextToken</code> to retrieve the next page.</p>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
-            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
             GetOfferTerms for Usage-based ML Model offer
 
             >>> client.get_offer_terms(locale='en-US', offer_id='offer-sampleUsageBasedId')
+            GetOfferTerms for Usage-based offer with regional pricing
+
+            >>> client.get_offer_terms(locale='en-US', offer_id='offer-sampleRegionalPricingId')
             GetOfferTerms for BYOL offer
 
             >>> client.get_offer_terms(locale='en-US', offer_id='offer-sampleByolId')
@@ -516,15 +529,15 @@ class MarketplaceDiscoveryClient:
         """<p>Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             product_id: <p>The unique identifier of the product to retrieve.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
-            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -537,6 +550,12 @@ class MarketplaceDiscoveryClient:
             GetProduct for professional services with NOT_APPLICABLE status
 
             >>> client.get_product(locale='en-US', product_id='prod-sampleProServId')
+            GetProduct for product available without a subscription
+
+            >>> client.get_product(locale='en-US', product_id='prod-sampleNoSubscriptionId')
+            GetProduct for product not available for new subscriptions
+
+            >>> client.get_product(locale='en-US', product_id='prod-sampleUnavailableId')
         """
 
         def _handler(
@@ -581,20 +600,20 @@ class MarketplaceDiscoveryClient:
             "capo_marketplace_discovery.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_discovery.types.list_fulfillment_options_output.ListFulfillmentOptionsOutput":
-        """<p>Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes.</p>
+        """<p>Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             product_id: <p>The unique identifier of the product for which to list fulfillment options.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to get more results.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>
+            max_results: <p>The maximum number of fulfillment options to return in each call. If you omit this field, the default is 25. Use <code>nextToken</code> to retrieve the next page.</p>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
-            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -698,6 +717,143 @@ class MarketplaceDiscoveryClient:
             if not _token:
                 break
 
+    def list_listing_attributes(
+        self,
+        listing_id: "capo_marketplace_discovery.types.listing_id.ListingId",
+        attribute_types: "capo_marketplace_discovery.types.listing_attribute_type_list.ListingAttributeTypeList",
+        *,
+        config_overrides: Optional[MarketplaceDiscoveryClientConfig] = None,
+        locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
+        max_results: Optional[
+            "capo_marketplace_discovery.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_marketplace_discovery.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_marketplace_discovery.types.list_listing_attributes_output.ListListingAttributesOutput":
+        """<p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
+
+        Args:
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
+            listing_id: <p>The unique identifier of the listing whose attributes are requested.</p>
+            attribute_types: <p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl>
+            max_results: <p>The maximum number of attributes to return in each call. If you omit this field, the default is 25. Use <code>nextToken</code> to retrieve the next page.</p>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
+
+        Raises:
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
+            capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+            capo_marketplace_discovery.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+            capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List case studies for a listing
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['CASE_STUDY'])
+            List case studies with pagination
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['CASE_STUDY'], max_results=1)
+            List specializations for a listing
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['SPECIALIZATION_DETAIL'])
+            Request multiple Trust Center attribute types
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_SOURCE', 'TRUST_CENTER_CERTIFICATION', 'TRUST_CENTER_DOCUMENT'], max_results=25)
+            List a Trust Center certification
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_CERTIFICATION'])
+            List a Trust Center document that requires access
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_DOCUMENT'])
+            List a view-only Trust Center document
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_DOCUMENT'])
+            List a downloadable Trust Center document
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_DOCUMENT'])
+            List Trust Center controls
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_CONTROL'])
+            List a Trust Center frequently asked question
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_FAQ'])
+            List Trust Center updates
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleListingId', attribute_types=['TRUST_CENTER_UPDATE'])
+            Valid attribute types that do not apply to the listing
+
+            >>> client.list_listing_attributes(locale='en-US', listing_id='prodview-sampleNonApplicableId', attribute_types=['TRUST_CENTER_CERTIFICATION'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_marketplace_discovery.types.list_listing_attributes_input.ListListingAttributesInput]",
+        ) -> OperationResponse[
+            "capo_marketplace_discovery.types.list_listing_attributes_output.ListListingAttributesOutput"
+        ]:
+            import capo_marketplace_discovery._operations.aws_marketplace_discovery.list_listing_attributes
+
+            output, http_response = (
+                capo_marketplace_discovery._operations.aws_marketplace_discovery.list_listing_attributes.list_listing_attributes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListListingAttributes")
+        )
+        input_: capo_marketplace_discovery.types.list_listing_attributes_input.ListListingAttributesInput = {
+            "listing_id": listing_id,
+            "attribute_types": attribute_types,
+        }
+        if locale is not None:
+            input_["locale"] = locale
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_listing_attributes(
+        self,
+        listing_id: "capo_marketplace_discovery.types.listing_id.ListingId",
+        attribute_types: "capo_marketplace_discovery.types.listing_attribute_type_list.ListingAttributeTypeList",
+        *,
+        config_overrides: Optional[MarketplaceDiscoveryClientConfig] = None,
+        locale: Optional["capo_marketplace_discovery.types.locale.Locale"] = None,
+        max_results: Optional[
+            "capo_marketplace_discovery.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_marketplace_discovery.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_marketplace_discovery.types.listing_attribute_results.ListingAttributeResults]":
+        _token = next_token
+        while True:
+            _response = self.list_listing_attributes(
+                listing_id,
+                attribute_types,
+                config_overrides=config_overrides,
+                locale=locale,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("listing_attributes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_purchase_options(
         self,
         *,
@@ -713,19 +869,19 @@ class MarketplaceDiscoveryClient:
             "capo_marketplace_discovery.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_discovery.types.list_purchase_options_output.ListPurchaseOptionsOutput":
-        """<p>Returns the purchase options (offers and offer sets) available to the buyer. You can filter results by product, seller, purchase option type, visibility scope, and availability status.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>
+        """<p>Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
-            filters: <p>Filters to narrow the results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to get more results.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
+            filters: <p>Filters to narrow the results. A result must match every filter. Within one filter, a result matches if it has any of the values.</p>
+            max_results: <p>The maximum number of purchase options to return in each call. If you omit this field, the default is 25. Use <code>nextToken</code> to retrieve the next page.</p>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -821,20 +977,20 @@ class MarketplaceDiscoveryClient:
             "capo_marketplace_discovery.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_discovery.types.search_facets_output.SearchFacetsOutput":
-        """<p>Returns available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.</p>
+        """<p>Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             search_text: <p>The search query text to filter listings before retrieving facets.</p>
-            filters: <p>Filters to apply before retrieving facets. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.</p>
-            facet_types: <p>A list of specific facet types to retrieve. If empty or null, all available facets are returned.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>
+            filters: <p>Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.</p>
+            facet_types: <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -846,6 +1002,18 @@ class MarketplaceDiscoveryClient:
             Retrieve facets for security listings with ratings between 3.0 and 5.0 stars
 
             >>> client.search_facets(locale='en-US', filters=[{'filterType': 'CATEGORY', 'filterValues': ['security']}, {'filterType': 'MIN_AVERAGE_CUSTOMER_RATING', 'filterValues': ['3.0']}, {'filterType': 'MAX_AVERAGE_CUSTOMER_RATING', 'filterValues': ['5.0']}], facet_types=['PRICING_MODEL', 'AVERAGE_CUSTOMER_RATING'])
+            Get specialization facets
+            Retrieve specialization and specialization category facets for listings that earned the Travel and Hospitality Services Competency
+
+            >>> client.search_facets(locale='en-US', filters=[{'filterType': 'SPECIALIZATION', 'filterValues': ['spec-0ae8wm2xxde76e']}], facet_types=['SPECIALIZATION', 'SPECIALIZATION_CATEGORY'])
+            Get certification facets
+            Retrieve certification values available for filtering
+
+            >>> client.search_facets(locale='en-US', facet_types=['CERTIFICATES'])
+            Get Trust Center availability facets
+            Retrieve Trust Center availability for filtering
+
+            >>> client.search_facets(locale='en-US', facet_types=['TRUST_CENTER'])
         """
 
         def _handler(
@@ -944,29 +1112,33 @@ class MarketplaceDiscoveryClient:
             "capo_marketplace_discovery.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_discovery.types.search_listings_output.SearchListingsOutput":
-        """<p>Returns a list of product listings based on search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating.</p>
+        """<p>Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
 
         Args:
-            locale: <p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>
+            locale: <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
             search_text: <p>The search query text to find relevant listings.</p>
-            filters: <p>Filters to narrow search results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.</p>
-            max_results: <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to get more results.</p>
-            sort_by: <p>The field to sort results by. Valid values are <code>RELEVANCE</code> and <code>AVERAGE_CUSTOMER_RATING</code>.</p>
-            sort_order: <p>The sort direction. Valid values are <code>DESCENDING</code> and <code>ASCENDING</code>.</p>
-            next_token: <p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>
+            filters: <p>Filters to narrow search results. A result must match every filter. Within one filter, a result matches if it has any of the values.</p>
+            max_results: <p>The maximum number of listings to return in each call. If you omit this field, the default is 25. Use <code>nextToken</code> to retrieve the next page.</p>
+            sort_by: <p>The field to sort results by. If you do not specify a value, the service sorts by <code>RELEVANCE</code>. This field has one of the following values:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Sorts by average customer rating.</p> </dd> <dt>RELEVANCE</dt> <dd> <p>Sorts by relevance to the search query.</p> </dd> </dl>
+            sort_order: <p>The sort direction. If you do not specify a value, the service sorts in <code>DESCENDING</code> order. This field has one of the following values:</p> <dl> <dt>ASCENDING</dt> <dd> <p>Sorts from lowest to highest.</p> </dd> <dt>DESCENDING</dt> <dd> <p>Sorts from highest to lowest.</p> </dd> </dl>
+            next_token: <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
 
         Raises:
-            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_marketplace_discovery.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
             capo_marketplace_discovery.errors.internal_server_exception.InternalServerException: <p>Unexpected error during processing of the request.</p>
-            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
-            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service.</p>
+            capo_marketplace_discovery.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+            capo_marketplace_discovery.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
             capo_marketplace_discovery.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
             Search for machine learning listings
-            Search for SaaS listings in the machine learning category with sorting by relevance
+            Search for ISO 27001 certified SaaS listings in the machine learning category, sorted by relevance
 
-            >>> client.search_listings(locale='en-US', search_text='computer vision', filters=[{'filterType': 'CATEGORY', 'filterValues': ['machine-learning']}, {'filterType': 'FULFILLMENT_OPTION_TYPE', 'filterValues': ['SAAS']}], max_results=25, sort_by='RELEVANCE', sort_order='DESCENDING')
+            >>> client.search_listings(locale='en-US', search_text='computer vision', filters=[{'filterType': 'CATEGORY', 'filterValues': ['machine-learning']}, {'filterType': 'FULFILLMENT_OPTION_TYPE', 'filterValues': ['SAAS']}, {'filterType': 'CERTIFICATES', 'filterValues': ['ISO_27001']}], max_results=25, sort_by='RELEVANCE', sort_order='DESCENDING')
+            Search listings with a Trust Center source and no certifications
+            Return Trust Center source information when no certifications are available
+
+            >>> client.search_listings(locale='en-US', search_text='security', filters=[{'filterType': 'TRUST_CENTER', 'filterValues': ['HAS_TRUST_CENTER']}], max_results=1)
         """
 
         def _handler(

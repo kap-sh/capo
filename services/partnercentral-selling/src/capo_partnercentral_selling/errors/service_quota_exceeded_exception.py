@@ -8,6 +8,7 @@ from capo_partnercentral_selling.errors import ServiceError
 
 class ServiceQuotaExceededException_(TypedDict, closed=True):
     message: NotRequired["str"]
+    """<p>A message that describes which quota the request exceeded.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

@@ -41,7 +41,7 @@ class Address(TypedDict, closed=True):
     subnet_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the subnet where the IP address is allocated.</p>"""
     service_managed: NotRequired["capo_ec2.types.service_managed.ServiceManaged"]
-    """<p>The service that manages the elastic IP address.</p> <note> <p>The only option supported today is <code>alb</code>.</p> </note>"""
+    """<p>The service that manages the elastic IP address.</p>"""
     instance_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the instance that the address is associated with (if any).</p>"""
     public_ip: NotRequired["capo_ec2.types.string.String"]

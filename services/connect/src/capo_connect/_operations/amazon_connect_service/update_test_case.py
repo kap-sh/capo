@@ -20,6 +20,7 @@ import capo_connect.errors.invalid_request_exception
 import capo_connect.errors.invalid_test_case_exception
 import capo_connect.errors.resource_not_found_exception
 import capo_connect.errors.throttling_exception
+import capo_connect.types.synthetic_customer_configuration
 import capo_connect.types.test_case_entry_point
 import capo_connect.types.test_case_status
 import capo_connect.types.timestamp

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The event payload of a PutEvents entry, as a valid JSON string."""
+"""<p>The event payload of a PutEvents entry, as a valid JSON string.</p>"""
 EventDetail: TypeAlias = str

@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class AmazonMachineImageRecommendation(TypedDict, closed=True):
     instance_type: "str"
-    """<p>The recommended EC2 instance type for this AMI.</p>"""
+    """<p>The recommended Amazon Elastic Compute Cloud (Amazon EC2) instance type for this AMI.</p>"""
     security_groups: NotRequired[
         "capo_marketplace_discovery.types.amazon_machine_image_security_group_list.AmazonMachineImageSecurityGroupList"
     ]

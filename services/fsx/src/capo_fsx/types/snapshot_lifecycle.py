@@ -7,6 +7,7 @@ SnapshotLifecycle: TypeAlias = Literal[
     "CREATING",
     "DELETING",
     "AVAILABLE",
+    "FAILED",
 ]
 
 

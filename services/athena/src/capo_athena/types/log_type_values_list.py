@@ -8,10 +8,10 @@ if TYPE_CHECKING:
 LogTypeValuesList: TypeAlias = list["capo_athena.types.log_type_value.LogTypeValue"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogTypeValuesList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: LogTypeValuesList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> LogTypeValuesList:
+def deserialize_json(data: list) -> LogTypeValuesList:
     return [item for item in data if item is not None]

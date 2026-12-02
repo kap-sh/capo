@@ -42,6 +42,7 @@ ExportableIdleField: TypeAlias = Literal[
     "Finding",
     "FindingDescription",
     "Tags",
+    "UtilizationMetricsVolumeConsumedBytesMaximum",
 ]
 
 

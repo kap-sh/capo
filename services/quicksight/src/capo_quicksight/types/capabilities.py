@@ -727,6 +727,18 @@ class Capabilities(TypedDict, closed=True):
         "capo_quicksight.types.capability_state.CapabilityState"
     ]
     """<p>The ability to use Model Context Protocol actions.</p>"""
+    local_mcp_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create, update, and use local Model Context Protocol (MCP) actions. This capability includes <code>CreateAndUpdateLocalMCPAction</code> and <code>UseLocalMCPAction</code>.</p>"""
+    create_and_update_local_mcp_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update local Model Context Protocol (MCP) server configurations. Denying this capability does not by itself deny use of previously configured local MCP servers.</p>"""
+    use_local_mcp_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to start local Model Context Protocol (MCP) servers and use their actions, including actions from previously configured local MCP servers.</p>"""
     open_api_action: NotRequired[
         "capo_quicksight.types.capability_state.CapabilityState"
     ]
@@ -3679,6 +3691,28 @@ def serialize_json(value: Capabilities) -> dict:
 
         out["UseMCPAction"] = capo_quicksight.types.capability_state.serialize_json(
             value["use_mcp_action"]
+        )
+    if "local_mcp_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["LocalMCPAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["local_mcp_action"]
+        )
+    if "create_and_update_local_mcp_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateLocalMCPAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_local_mcp_action"]
+            )
+        )
+    if "use_local_mcp_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseLocalMCPAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_local_mcp_action"]
+            )
         )
     if "open_api_action" in value:
         import capo_quicksight.types.capability_state
@@ -8068,6 +8102,30 @@ def deserialize_json(data: dict) -> Capabilities:
 
         out["use_mcp_action"] = capo_quicksight.types.capability_state.deserialize_json(
             data["UseMCPAction"]
+        )
+    if data.get("LocalMCPAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["local_mcp_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["LocalMCPAction"]
+            )
+        )
+    if data.get("CreateAndUpdateLocalMCPAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_local_mcp_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateLocalMCPAction"]
+            )
+        )
+    if data.get("UseLocalMCPAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_local_mcp_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseLocalMCPAction"]
+            )
         )
     if data.get("OpenAPIAction") is not None:
         import capo_quicksight.types.capability_state

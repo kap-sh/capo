@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Revision ID of a resource policy. A new revision ID is generated on every successful write."""
+"""<p>Revision ID of a resource policy. A new revision ID is generated on every successful write.</p>"""
 PolicyRevisionId: TypeAlias = str

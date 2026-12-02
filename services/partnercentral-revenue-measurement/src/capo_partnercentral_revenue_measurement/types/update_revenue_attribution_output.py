@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import datetime
 
+    import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_id
     import capo_partnercentral_revenue_measurement.types.revision_token
 
@@ -24,6 +25,10 @@ class UpdateRevenueAttributionOutput(TypedDict, closed=True):
         "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
     ]
     """<p>The latest revision of the attribution after the update.</p>"""
+    context: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.revenue_attribution_context.RevenueAttributionContext"
+    ]
+    """<p>The context stored on the revenue attribution after the update.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -42,6 +47,14 @@ def serialize_cbor(value: UpdateRevenueAttributionOutput) -> dict:
     )
     if "latest_revision" in value:
         out["LatestRevision"] = value["latest_revision"]
+    if "context" in value:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["Context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
+                value["context"]
+            )
+        )
     return out
 
 
@@ -73,4 +86,12 @@ def deserialize_cbor(data: dict) -> UpdateRevenueAttributionOutput:
         )
     if data.get("LatestRevision") is not None:
         out["latest_revision"] = data["LatestRevision"]
+    if data.get("Context") is not None:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.deserialize_cbor(
+                data["Context"]
+            )
+        )
     return out

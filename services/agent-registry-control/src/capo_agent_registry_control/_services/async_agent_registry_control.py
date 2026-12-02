@@ -19,6 +19,12 @@ from capo_agent_registry_control._auth._providers import (
 )
 from capo_agent_registry_control._auth._zapros_handler import AuthMiddleware
 from capo_agent_registry_control._pagination import resolve_path as _resolve_path
+from capo_agent_registry_control._resources.agent_registry_control.association_resource import (
+    AsyncAssociationResource,
+)
+from capo_agent_registry_control._resources.agent_registry_control.publisher_resource import (
+    AsyncPublisherResource,
+)
 from capo_agent_registry_control._resources.agent_registry_control.registry_record_resource import (
     AsyncRegistryRecordResource,
 )
@@ -42,26 +48,40 @@ from capo_agent_registry_control._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_agent_registry_control.types.approval_configuration
+    import capo_agent_registry_control.types.associate_publisher_request
+    import capo_agent_registry_control.types.associate_publisher_response
+    import capo_agent_registry_control.types.association_approval_status
     import capo_agent_registry_control.types.auto_detection_configuration
+    import capo_agent_registry_control.types.category_list
     import capo_agent_registry_control.types.client_token
+    import capo_agent_registry_control.types.create_publisher_request
+    import capo_agent_registry_control.types.create_publisher_response
     import capo_agent_registry_control.types.create_registry_record_request
     import capo_agent_registry_control.types.create_registry_record_response
     import capo_agent_registry_control.types.create_registry_request
     import capo_agent_registry_control.types.create_registry_response
     import capo_agent_registry_control.types.custom_metadata_document
     import capo_agent_registry_control.types.custom_metadata_schema_configuration
+    import capo_agent_registry_control.types.delete_publisher_request
     import capo_agent_registry_control.types.delete_registry_record_request
     import capo_agent_registry_control.types.delete_registry_record_response
     import capo_agent_registry_control.types.delete_registry_request
     import capo_agent_registry_control.types.delete_registry_response
     import capo_agent_registry_control.types.description
     import capo_agent_registry_control.types.descriptors
+    import capo_agent_registry_control.types.disassociate_publisher_request
     import capo_agent_registry_control.types.discovery_configuration
     import capo_agent_registry_control.types.encryption_configuration
+    import capo_agent_registry_control.types.get_publisher_request
     import capo_agent_registry_control.types.get_registry_record_request
     import capo_agent_registry_control.types.get_registry_record_response
     import capo_agent_registry_control.types.get_registry_request
     import capo_agent_registry_control.types.get_registry_response
+    import capo_agent_registry_control.types.identifier
+    import capo_agent_registry_control.types.list_publisher_associations_request
+    import capo_agent_registry_control.types.list_publisher_associations_response
+    import capo_agent_registry_control.types.list_publishers_request
+    import capo_agent_registry_control.types.list_publishers_response
     import capo_agent_registry_control.types.list_registries_request
     import capo_agent_registry_control.types.list_registries_response
     import capo_agent_registry_control.types.list_registry_records_request
@@ -71,11 +91,22 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.max_results
     import capo_agent_registry_control.types.next_token
     import capo_agent_registry_control.types.provenance_list
+    import capo_agent_registry_control.types.publisher
+    import capo_agent_registry_control.types.publisher_association
+    import capo_agent_registry_control.types.publisher_identifier_arn
+    import capo_agent_registry_control.types.publisher_summary
+    import capo_agent_registry_control.types.quarantine_action_reason
+    import capo_agent_registry_control.types.quarantine_registered_workload_request
+    import capo_agent_registry_control.types.quarantine_registered_workload_response
     import capo_agent_registry_control.types.record_identifier
     import capo_agent_registry_control.types.record_type
+    import capo_agent_registry_control.types.record_visibility_configuration_document
+    import capo_agent_registry_control.types.record_visibility_configuration_update
     import capo_agent_registry_control.types.registry_filter_list
     import capo_agent_registry_control.types.registry_identifier
     import capo_agent_registry_control.types.registry_name
+    import capo_agent_registry_control.types.registry_record_arn
+    import capo_agent_registry_control.types.registry_record_artifact_upload
     import capo_agent_registry_control.types.registry_record_display_name
     import capo_agent_registry_control.types.registry_record_filter_list
     import capo_agent_registry_control.types.registry_record_name
@@ -84,14 +115,21 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.registry_record_version
     import capo_agent_registry_control.types.registry_summary
     import capo_agent_registry_control.types.resource_arn
+    import capo_agent_registry_control.types.status_reason
+    import capo_agent_registry_control.types.subdomain
     import capo_agent_registry_control.types.submit_registry_record_for_approval_request
     import capo_agent_registry_control.types.submit_registry_record_for_approval_response
     import capo_agent_registry_control.types.tag_key_list
+    import capo_agent_registry_control.types.tag_map
     import capo_agent_registry_control.types.tag_resource_request
     import capo_agent_registry_control.types.tag_resource_response
     import capo_agent_registry_control.types.tags_map
+    import capo_agent_registry_control.types.unquarantine_registered_workload_request
+    import capo_agent_registry_control.types.unquarantine_registered_workload_response
     import capo_agent_registry_control.types.untag_resource_request
     import capo_agent_registry_control.types.untag_resource_response
+    import capo_agent_registry_control.types.update_publisher_association_approval_status_request
+    import capo_agent_registry_control.types.update_publisher_association_approval_status_response
     import capo_agent_registry_control.types.update_registry_record_request
     import capo_agent_registry_control.types.update_registry_record_response
     import capo_agent_registry_control.types.update_registry_record_status_request
@@ -106,6 +144,9 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.updated_descriptors
     import capo_agent_registry_control.types.updated_discovery_configuration
     import capo_agent_registry_control.types.updated_display_name
+    import capo_agent_registry_control.types.updated_registry_record_artifact
+    import capo_agent_registry_control.types.validate_publisher_request
+    import capo_agent_registry_control.types.validate_publisher_response
 
 
 class AsyncAgentRegistryControlClientConfig(TypedDict, total=False, closed=True):
@@ -181,6 +222,8 @@ class AsyncAgentRegistryControlClient:
         )
 
         # resources
+        self.association_resource = AsyncAssociationResource(self)
+        self.publisher_resource = AsyncPublisherResource(self)
         self.registry_record_resource = AsyncRegistryRecordResource(self)
         self.registry_resource = AsyncRegistryResource(self)
 
@@ -374,12 +417,633 @@ class AsyncAgentRegistryControlClient:
         await response.response.aclose()
         return response.output
 
+    async def update_publisher_association_approval_status(
+        self,
+        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
+        approval_status: "capo_agent_registry_control.types.association_approval_status.AssociationApprovalStatus",
+        approval_status_reason: "capo_agent_registry_control.types.status_reason.StatusReason",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.update_publisher_association_approval_status_response.UpdatePublisherAssociationApprovalStatusResponse":
+        """<p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>
+
+        Args:
+            record_arn: <p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>
+            approval_status: <p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>
+            approval_status_reason: <p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.update_publisher_association_approval_status_request.UpdatePublisherAssociationApprovalStatusRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.update_publisher_association_approval_status_response.UpdatePublisherAssociationApprovalStatusResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.update_publisher_association_approval_status
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.update_publisher_association_approval_status.async_update_publisher_association_approval_status(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_agent_registry_control.types.update_publisher_association_approval_status_request.UpdatePublisherAssociationApprovalStatusRequest",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.update_publisher_association_approval_status_request
+
+            return capo_agent_registry_control.types.update_publisher_association_approval_status_request.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "UpdatePublisherAssociationApprovalStatus", redact_input=_redact_input
+            ),
+        )
+        input_: capo_agent_registry_control.types.update_publisher_association_approval_status_request.UpdatePublisherAssociationApprovalStatusRequest = {
+            "record_arn": record_arn,
+            "approval_status": approval_status,
+            "approval_status_reason": approval_status_reason,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def disassociate_publisher(
+        self,
+        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> None:
+        """<p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>
+
+        Args:
+            record_arn: <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.disassociate_publisher_request.DisassociatePublisherRequest]",
+        ) -> AsyncOperationResponse[None]:
+            import capo_agent_registry_control._operations.agent_registry_control.disassociate_publisher
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.disassociate_publisher.async_disassociate_publisher(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisassociatePublisher")
+        )
+        input_: capo_agent_registry_control.types.disassociate_publisher_request.DisassociatePublisherRequest = {
+            "record_arn": record_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_publisher_associations(
+        self,
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+        publisher_arn: Optional[
+            "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn"
+        ] = None,
+        max_results: Optional[
+            "capo_agent_registry_control.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_agent_registry_control.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_agent_registry_control.types.list_publisher_associations_response.ListPublisherAssociationsResponse":
+        """<p>Lists the registry record associations that your account created. Specify <code>publisherArn</code> to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list.</p>
+
+        Args:
+            publisher_arn: <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
+            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.list_publisher_associations_request.ListPublisherAssociationsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.list_publisher_associations_response.ListPublisherAssociationsResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.list_publisher_associations
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.list_publisher_associations.async_list_publisher_associations(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_agent_registry_control.types.list_publisher_associations_response.ListPublisherAssociationsResponse",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.list_publisher_associations_response
+
+            return capo_agent_registry_control.types.list_publisher_associations_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ListPublisherAssociations", redact_output=_redact_output),
+        )
+        input_: capo_agent_registry_control.types.list_publisher_associations_request.ListPublisherAssociationsRequest = {}
+        if publisher_arn is not None:
+            input_["publisher_arn"] = publisher_arn
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_publisher_associations(
+        self,
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+        publisher_arn: Optional[
+            "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn"
+        ] = None,
+        max_results: Optional[
+            "capo_agent_registry_control.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_agent_registry_control.types.next_token.NextToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_agent_registry_control.types.publisher_association.PublisherAssociation]":
+        _token = next_token
+        while True:
+            _response = await self.list_publisher_associations(
+                config_overrides=config_overrides,
+                publisher_arn=publisher_arn,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def associate_publisher(
+        self,
+        record_arn: "capo_agent_registry_control.types.registry_record_arn.RegistryRecordArn",
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+        subdomain: Optional[
+            "capo_agent_registry_control.types.subdomain.Subdomain"
+        ] = None,
+        categories: Optional[
+            "capo_agent_registry_control.types.category_list.CategoryList"
+        ] = None,
+        client_token: Optional[
+            "capo_agent_registry_control.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_agent_registry_control.types.associate_publisher_response.AssociatePublisherResponse":
+        """<p>Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be <code>APPROVED</code>, and the publisher must be <code>ACTIVE</code>. A registry record supports only one publisher association. The new association starts in <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its status.</p> </li> <li> <p>The registry record already has an association. To change it, call <code>DisassociatePublisher</code> first.</p> </li> <li> <p>Another registry record already uses the same public identifier. Specify a different <code>subdomain</code> or different <code>categories</code>.</p> </li> </ul> <p>To retry safely, repeat the request with the same <code>clientToken</code>. A retry returns the original association instead of failing.</p> <p>If the publisher has reached its association quota, the request fails with <code>ServiceQuotaExceededException</code>. You can remove an unused association or request a quota increase.</p> <p>If your account doesn't own the registry record, the request fails with <code>AccessDeniedException</code>. Call the operation from the account that owns the registry record.</p> <p>If a service that the request depends on is temporarily unavailable, the request fails with <code>DependencyException</code>. Retry the request.</p>
+
+        Args:
+            record_arn: <p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>
+            publisher_arn: <p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>
+            subdomain: <p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>
+            categories: <p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.dependency_exception.DependencyException: <p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.associate_publisher_request.AssociatePublisherRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.associate_publisher_response.AssociatePublisherResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.associate_publisher
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.associate_publisher.async_associate_publisher(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_agent_registry_control.types.associate_publisher_response.AssociatePublisherResponse",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.associate_publisher_response
+
+            return capo_agent_registry_control.types.associate_publisher_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("AssociatePublisher", redact_output=_redact_output),
+        )
+        input_: capo_agent_registry_control.types.associate_publisher_request.AssociatePublisherRequest = {
+            "record_arn": record_arn,
+            "publisher_arn": publisher_arn,
+        }
+        if subdomain is not None:
+            input_["subdomain"] = subdomain
+        if categories is not None:
+            input_["categories"] = categories
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_publisher(
+        self,
+        value: "capo_agent_registry_control.types.identifier.Identifier",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+        tags: Optional["capo_agent_registry_control.types.tag_map.TagMap"] = None,
+        client_token: Optional[
+            "capo_agent_registry_control.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_agent_registry_control.types.create_publisher_response.CreatePublisherResponse":
+        """<p>Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you complete the <code>domainChallenge</code> in the response.</p> <p>Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with <code>ConflictException</code>, unless the request repeats the original <code>clientToken</code>, which returns the existing publisher. The request also fails with <code>ConflictException</code> if another account has already verified the domain. If your account has reached its publisher quota, the request fails with <code>ServiceQuotaExceededException</code>. You can delete an unused publisher or request a quota increase.</p>
+
+        Args:
+            value: <p>The domain that the publisher represents.</p>
+            tags: <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.create_publisher_request.CreatePublisherRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.create_publisher_response.CreatePublisherResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.create_publisher
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.create_publisher.async_create_publisher(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_agent_registry_control.types.create_publisher_response.CreatePublisherResponse",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.create_publisher_response
+
+            return capo_agent_registry_control.types.create_publisher_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreatePublisher", redact_output=_redact_output),
+        )
+        input_: capo_agent_registry_control.types.create_publisher_request.CreatePublisherRequest = {
+            "value": value
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_publisher(
+        self,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.publisher.Publisher":
+        """<p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            publisher_arn: <p>The Amazon Resource Name (ARN) of the publisher to get.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource was not found.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.get_publisher_request.GetPublisherRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.publisher.Publisher"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.get_publisher
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.get_publisher.async_get_publisher(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_agent_registry_control.types.publisher.Publisher",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.publisher
+
+            return capo_agent_registry_control.types.publisher.redact_sensitive(output)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetPublisher", redact_output=_redact_output),
+        )
+        input_: capo_agent_registry_control.types.get_publisher_request.GetPublisherRequest = {
+            "publisher_arn": publisher_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_publisher(
+        self,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> None:
+        """<p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            publisher_arn: <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource was not found.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.delete_publisher_request.DeletePublisherRequest]",
+        ) -> AsyncOperationResponse[None]:
+            import capo_agent_registry_control._operations.agent_registry_control.delete_publisher
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.delete_publisher.async_delete_publisher(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeletePublisher")
+        )
+        input_: capo_agent_registry_control.types.delete_publisher_request.DeletePublisherRequest = {
+            "publisher_arn": publisher_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_publishers(
+        self,
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+        max_results: Optional[
+            "capo_agent_registry_control.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_agent_registry_control.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_agent_registry_control.types.list_publishers_response.ListPublishersResponse":
+        """<p>Lists the publishers that your account owns, followed by the <code>ACTIVE</code> publishers that are shared with your account.</p>
+
+        Args:
+            max_results: <p>The maximum number of results to return in a single call.</p>
+            next_token: <p>The token for the next page of results. Use the value returned in the previous response.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.list_publishers_request.ListPublishersRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.list_publishers_response.ListPublishersResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.list_publishers
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.list_publishers.async_list_publishers(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPublishers")
+        )
+        input_: capo_agent_registry_control.types.list_publishers_request.ListPublishersRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_publishers(
+        self,
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+        max_results: Optional[
+            "capo_agent_registry_control.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_agent_registry_control.types.next_token.NextToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_agent_registry_control.types.publisher_summary.PublisherSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_publishers(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def validate_publisher(
+        self,
+        publisher_arn: "capo_agent_registry_control.types.publisher_identifier_arn.PublisherIdentifierArn",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.validate_publisher_response.ValidatePublisherResponse":
+        """<p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>
+
+        Args:
+            publisher_arn: <p>The Amazon Resource Name (ARN) of the publisher to verify again.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.validate_publisher_request.ValidatePublisherRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.validate_publisher_response.ValidatePublisherResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.validate_publisher
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.validate_publisher.async_validate_publisher(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_agent_registry_control.types.validate_publisher_response.ValidatePublisherResponse",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.validate_publisher_response
+
+            return capo_agent_registry_control.types.validate_publisher_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ValidatePublisher", redact_output=_redact_output),
+        )
+        input_: capo_agent_registry_control.types.validate_publisher_request.ValidatePublisherRequest = {
+            "publisher_arn": publisher_arn
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_registry_record(
         self,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
         name: "capo_agent_registry_control.types.registry_record_name.RegistryRecordName",
         record_type: "capo_agent_registry_control.types.record_type.RecordType",
-        descriptors: "capo_agent_registry_control.types.descriptors.Descriptors",
         *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
         display_name: Optional[
@@ -387,6 +1051,12 @@ class AsyncAgentRegistryControlClient:
         ] = None,
         description: Optional[
             "capo_agent_registry_control.types.description.Description"
+        ] = None,
+        descriptors: Optional[
+            "capo_agent_registry_control.types.descriptors.Descriptors"
+        ] = None,
+        artifact: Optional[
+            "capo_agent_registry_control.types.registry_record_artifact_upload.RegistryRecordArtifactUpload"
         ] = None,
         record_version: Optional[
             "capo_agent_registry_control.types.registry_record_version.RegistryRecordVersion"
@@ -402,7 +1072,7 @@ class AsyncAgentRegistryControlClient:
         ] = None,
         tags: Optional["capo_agent_registry_control.types.tags_map.TagsMap"] = None,
     ) -> "capo_agent_registry_control.types.create_registry_record_response.CreateRegistryRecordResponse":
-        """<p>Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. Creation is asynchronous: the record is returned with the CREATING status while it is processed.</p>
+        """<p>Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in <code>artifact</code>, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the <code>CREATING</code> status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the <code>CREATE_PENDING_AUTH</code> status instead.</p>
 
         Args:
             registry_id: <p>The identifier of the registry in which to create the record (ARN or ID)</p>
@@ -411,6 +1081,7 @@ class AsyncAgentRegistryControlClient:
             description: <p>The description of the registry record</p>
             record_type: <p>The type of the registry record, which determines the descriptor format</p>
             descriptors: <p>The typed descriptor content for the registry record</p>
+            artifact: <p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>
             record_version: <p>The version of the registry record</p>
             client_token: <p>Client token for idempotency</p>
             provenance: <p>The provenance lineage entries for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected.</p>
@@ -452,20 +1123,36 @@ class AsyncAgentRegistryControlClient:
                 input_
             )
 
+        def _redact_output(
+            output: "capo_agent_registry_control.types.create_registry_record_response.CreateRegistryRecordResponse",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.create_registry_record_response
+
+            return capo_agent_registry_control.types.create_registry_record_response.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
             config_overrides,
-            OperationLogging("CreateRegistryRecord", redact_input=_redact_input),
+            OperationLogging(
+                "CreateRegistryRecord",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
         )
         input_: capo_agent_registry_control.types.create_registry_record_request.CreateRegistryRecordRequest = {
             "registry_id": registry_id,
             "name": name,
             "record_type": record_type,
-            "descriptors": descriptors,
         }
         if display_name is not None:
             input_["display_name"] = display_name
         if description is not None:
             input_["description"] = description
+        if descriptors is not None:
+            input_["descriptors"] = descriptors
+        if artifact is not None:
+            input_["artifact"] = artifact
         if record_version is not None:
             input_["record_version"] = record_version
         if client_token is None:
@@ -493,7 +1180,7 @@ class AsyncAgentRegistryControlClient:
         *,
         config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
     ) -> "capo_agent_registry_control.types.get_registry_record_response.GetRegistryRecordResponse":
-        """<p>Retrieves the details of a registry record</p>
+        """<p>Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in <code>artifact</code> and the source that the registry last synchronized the skill from in <code>synchronizedSource</code>.</p>
 
         Args:
             registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
@@ -571,6 +1258,9 @@ class AsyncAgentRegistryControlClient:
         descriptors: Optional[
             "capo_agent_registry_control.types.updated_descriptors.UpdatedDescriptors"
         ] = None,
+        artifact: Optional[
+            "capo_agent_registry_control.types.updated_registry_record_artifact.UpdatedRegistryRecordArtifact"
+        ] = None,
         record_version: Optional[
             "capo_agent_registry_control.types.registry_record_version.RegistryRecordVersion"
         ] = None,
@@ -578,11 +1268,12 @@ class AsyncAgentRegistryControlClient:
             "capo_agent_registry_control.types.updated_custom_metadata_map.UpdatedCustomMetadataMap"
         ] = None,
         trigger_synchronization: Optional[bool] = None,
+        force_authentication: Optional[bool] = None,
         provenance: Optional[
             "capo_agent_registry_control.types.provenance_list.ProvenanceList"
         ] = None,
     ) -> "capo_agent_registry_control.types.update_registry_record_response.UpdateRegistryRecordResponse":
-        """<p>Updates a registry record. The update is asynchronous: the record is returned with the UPDATING status while it is processed. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.</p>
+        """<p>Updates a registry record. The update is asynchronous: the operation returns the record with the <code>UPDATING</code> status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the <code>UPDATE_PENDING_AUTH</code> status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged.</p>
 
         Args:
             registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
@@ -592,9 +1283,11 @@ class AsyncAgentRegistryControlClient:
             description: <p>The updated description of the registry record. Omit to leave the description unchanged; provide an empty wrapper to unset it.</p>
             record_type: <p>The updated type of the registry record. Omit to leave the record type unchanged.</p>
             descriptors: <p>The updated typed descriptor content for the registry record. Omit to leave the descriptors unchanged.</p>
+            artifact: <p>The change to the record's uploaded skill package. Omit it to keep the current package, specify an empty object to remove an uploaded package, or specify <code>optionalValue</code> to upload a new package. An empty object doesn't remove a package that the record synchronizes from a source. To stop that synchronization, remove <code>skillPackage</code>. A request that changes <code>skillMd.data</code> replaces the record's package with that text, even if you omit this member.</p>
             record_version: <p>The updated version of the registry record. Omit to leave the version unchanged.</p>
             custom_metadata: <p>The updated custom metadata for the registry record. Values can be strings (maximum 128 characters) or native JSON booleans (<code>true</code> or <code>false</code>). Omit to leave the existing metadata unchanged. Supply the wrapper with a full replacement set to update, or with a null value to clear all metadata.</p>
-            trigger_synchronization: <p>Whether to trigger synchronization of the record's descriptor content from its source</p>
+            trigger_synchronization: <p>Specifies whether to synchronize the record's descriptor content from its source. For a skill record, the registry reads the stored <code>skillMd.source</code> or <code>skillPackage.source</code> again, because it doesn't watch the source for changes. For a GitHub source, the operation also returns a new authorization link when one is needed. An update that sets a different skill source starts a synchronization even if you omit this member.</p>
+            force_authentication: <p>Specifies whether to ask a GitHub user to authorize access again, even when the current authorization still works, for example to use a different GitHub account. You can use it only together with <code>triggerSynchronization</code>, for a GitHub source whose credential provider uses the <code>AUTHORIZATION_CODE</code> grant. The new authorization also replaces the one that the same IAM principal's other records in the registry use for the same host, credential provider, scopes, and custom parameters.</p>
             provenance: <p>The provenance lineage re-assertion for the registry record. This field is reserved for the Amazon Web Services Agent Registry auto-detection service principal. Requests that include this field from other callers are rejected. The source identity of an existing lineage is immutable; a re-assertion may only refresh the source details.</p>
 
         Raises:
@@ -662,12 +1355,16 @@ class AsyncAgentRegistryControlClient:
             input_["record_type"] = record_type
         if descriptors is not None:
             input_["descriptors"] = descriptors
+        if artifact is not None:
+            input_["artifact"] = artifact
         if record_version is not None:
             input_["record_version"] = record_version
         if custom_metadata is not None:
             input_["custom_metadata"] = custom_metadata
         if trigger_synchronization is not None:
             input_["trigger_synchronization"] = trigger_synchronization
+        if force_authentication is not None:
+            input_["force_authentication"] = force_authentication
         if provenance is not None:
             input_["provenance"] = provenance
 
@@ -843,6 +1540,86 @@ class AsyncAgentRegistryControlClient:
             if not _token:
                 break
 
+    async def quarantine_registered_workload(
+        self,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
+        record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
+        reason: "capo_agent_registry_control.types.quarantine_action_reason.QuarantineActionReason",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.quarantine_registered_workload_response.QuarantineRegisteredWorkloadResponse":
+        """<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>
+
+        Args:
+            registry_id: <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+            record_id: <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+            reason: <p>The reason for quarantining the workload.</p>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource was not found.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.quarantine_registered_workload_request.QuarantineRegisteredWorkloadRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.quarantine_registered_workload_response.QuarantineRegisteredWorkloadResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.quarantine_registered_workload
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.quarantine_registered_workload.async_quarantine_registered_workload(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_agent_registry_control.types.quarantine_registered_workload_request.QuarantineRegisteredWorkloadRequest",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.quarantine_registered_workload_request
+
+            return capo_agent_registry_control.types.quarantine_registered_workload_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_agent_registry_control.types.quarantine_registered_workload_response.QuarantineRegisteredWorkloadResponse",
+        ) -> dict[str, Any]:
+            import capo_agent_registry_control.types.quarantine_registered_workload_response
+
+            return capo_agent_registry_control.types.quarantine_registered_workload_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "QuarantineRegisteredWorkload",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_agent_registry_control.types.quarantine_registered_workload_request.QuarantineRegisteredWorkloadRequest = {
+            "registry_id": registry_id,
+            "record_id": record_id,
+            "reason": reason,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def submit_registry_record_for_approval(
         self,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
@@ -885,6 +1662,60 @@ class AsyncAgentRegistryControlClient:
             config_overrides, OperationLogging("SubmitRegistryRecordForApproval")
         )
         input_: capo_agent_registry_control.types.submit_registry_record_for_approval_request.SubmitRegistryRecordForApprovalRequest = {
+            "registry_id": registry_id,
+            "record_id": record_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def unquarantine_registered_workload(
+        self,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
+        record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
+        *,
+        config_overrides: Optional[AsyncAgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.unquarantine_registered_workload_response.UnquarantineRegisteredWorkloadResponse":
+        """<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>
+
+        Args:
+            registry_id: <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+            record_id: <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+
+        Raises:
+            capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
+            capo_agent_registry_control.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_agent_registry_control.errors.internal_server_exception.InternalServerException: <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+            capo_agent_registry_control.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource was not found.</p>
+            capo_agent_registry_control.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+            capo_agent_registry_control.errors.validation_exception.ValidationException: <p>The request failed validation of one or more input fields.</p>
+            capo_agent_registry_control.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_agent_registry_control.types.unquarantine_registered_workload_request.UnquarantineRegisteredWorkloadRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_agent_registry_control.types.unquarantine_registered_workload_response.UnquarantineRegisteredWorkloadResponse"
+        ]:
+            import capo_agent_registry_control._operations.agent_registry_control.unquarantine_registered_workload
+
+            (
+                output,
+                http_response,
+            ) = await capo_agent_registry_control._operations.agent_registry_control.unquarantine_registered_workload.async_unquarantine_registered_workload(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UnquarantineRegisteredWorkload")
+        )
+        input_: capo_agent_registry_control.types.unquarantine_registered_workload_request.UnquarantineRegisteredWorkloadRequest = {
             "registry_id": registry_id,
             "record_id": record_id,
         }
@@ -984,6 +1815,9 @@ class AsyncAgentRegistryControlClient:
         auto_detection_configuration: Optional[
             "capo_agent_registry_control.types.auto_detection_configuration.AutoDetectionConfiguration"
         ] = None,
+        record_visibility_configuration: Optional[
+            "capo_agent_registry_control.types.record_visibility_configuration_document.RecordVisibilityConfigurationDocument"
+        ] = None,
     ) -> "capo_agent_registry_control.types.create_registry_response.CreateRegistryResponse":
         """<p>Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY.</p>
 
@@ -997,6 +1831,7 @@ class AsyncAgentRegistryControlClient:
             approval_configuration: <p>Approval configuration for registry records</p>
             custom_metadata_schema_configuration: <p>The optional custom metadata schema configuration for the registry. When provided, registry records can carry structured metadata validated against this schema.</p>
             auto_detection_configuration: <p>The optional auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. Omit this field for registries whose records are managed exclusively through the Agent Registry Control API.</p>
+            record_visibility_configuration: <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1058,6 +1893,8 @@ class AsyncAgentRegistryControlClient:
             )
         if auto_detection_configuration is not None:
             input_["auto_detection_configuration"] = auto_detection_configuration
+        if record_visibility_configuration is not None:
+            input_["record_visibility_configuration"] = record_visibility_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1150,6 +1987,9 @@ class AsyncAgentRegistryControlClient:
         auto_detection_configuration: Optional[
             "capo_agent_registry_control.types.updated_auto_detection_configuration.UpdatedAutoDetectionConfiguration"
         ] = None,
+        record_visibility_configuration: Optional[
+            "capo_agent_registry_control.types.record_visibility_configuration_update.RecordVisibilityConfigurationUpdate"
+        ] = None,
     ) -> "capo_agent_registry_control.types.update_registry_response.UpdateRegistryResponse":
         """<p>Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed.</p>
 
@@ -1161,6 +2001,7 @@ class AsyncAgentRegistryControlClient:
             approval_configuration: <p>The updated approval configuration. The change applies only to records that move to PENDING_APPROVAL after the update; records already in PENDING_APPROVAL are unaffected.</p>
             custom_metadata_schema_configuration: <p>The new custom metadata schema configuration, which replaces the current one. You can add fields and allowed values, but you can't remove a field or an allowed value, or change a field's type.</p>
             auto_detection_configuration: <p>The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply <code>optionalValue</code> to replace it.</p>
+            record_visibility_configuration: <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
 
         Raises:
             capo_agent_registry_control.errors.access_denied_exception.AccessDeniedException: <p>The caller is not authorized to perform the requested action.</p>
@@ -1231,6 +2072,8 @@ class AsyncAgentRegistryControlClient:
             )
         if auto_detection_configuration is not None:
             input_["auto_detection_configuration"] = auto_detection_configuration
+        if record_visibility_configuration is not None:
+            input_["record_visibility_configuration"] = record_visibility_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

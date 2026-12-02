@@ -3,7 +3,10 @@
 from typing import Literal, TypeAlias, cast
 
 """Selects which member-account credential GetSpaceCredentialsForOrganization returns."""
-OrganizationCredentialType: TypeAlias = Literal["SPACE_OPERATION",]
+OrganizationCredentialType: TypeAlias = Literal[
+    "SPACE_OPERATION",
+    "PROVISIONING",
+]
 
 
 # --- rpcv2Cbor ser/de ---

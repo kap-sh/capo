@@ -17,9 +17,9 @@ class PutKeyRequest(TypedDict, closed=True):
     value: "capo_cloudfront_keyvaluestore.types.value.Value"
     """<p>The value to put.</p>"""
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
     if_match: "capo_cloudfront_keyvaluestore.types.etag.Etag"
-    """<p>The current version (ETag) of the Key Value Store that you are putting keys into, which you can get using DescribeKeyValueStore.</p>"""
+    """<p>The current version (<code>ETag</code>) of the key value store that you are putting keys into, which you can get by using the <code>DescribeKeyValueStore</code> API operation.</p>"""
 
 
 # --- restJson1 ser/de ---

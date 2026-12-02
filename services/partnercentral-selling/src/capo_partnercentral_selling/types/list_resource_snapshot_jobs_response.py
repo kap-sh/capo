@@ -12,7 +12,7 @@ class ListResourceSnapshotJobsResponse(TypedDict, closed=True):
     resource_snapshot_job_summaries: "capo_partnercentral_selling.types.resource_snapshot_job_summary_list.ResourceSnapshotJobSummaryList"
     """<p> An array of resource snapshot job summary objects. </p>"""
     next_token: NotRequired["str"]
-    """<p> The token to retrieve the next set of results. If there are no additional results, this value is null. </p>"""
+    """<p>The token to retrieve the next set of results. If there are no additional results, this value is null. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_compute_optimizer_automation.types.account_id
     import capo_compute_optimizer_automation.types.enrollment_status
     import capo_compute_optimizer_automation.types.organization_rule_mode
+    import capo_compute_optimizer_automation.types.organization_rule_mode_source
 
 
 class AccountInfo(TypedDict, closed=True):
@@ -19,6 +20,10 @@ class AccountInfo(TypedDict, closed=True):
     """<p> The enrollment status of the account: Active, Inactive, Pending, or Failed. </p>"""
     organization_rule_mode: "capo_compute_optimizer_automation.types.organization_rule_mode.OrganizationRuleMode"
     """<p>Specifies whether the management account can create Automation rules that implement optimization actions for this account. </p>"""
+    organization_rule_mode_source: NotRequired[
+        "capo_compute_optimizer_automation.types.organization_rule_mode_source.OrganizationRuleModeSource"
+    ]
+    """<p>Information about the source of the account's effective organization rule mode. </p>"""
     status_reason: NotRequired["str"]
     """<p>The reason for the current Automation enrollment status. </p>"""
     last_updated_timestamp: "datetime.datetime"
@@ -43,6 +48,14 @@ def serialize_aws_json_1_0(value: AccountInfo) -> dict:
             value["organization_rule_mode"]
         )
     )
+    if "organization_rule_mode_source" in value:
+        import capo_compute_optimizer_automation.types.organization_rule_mode_source
+
+        out["organizationRuleModeSource"] = (
+            capo_compute_optimizer_automation.types.organization_rule_mode_source.serialize_aws_json_1_0(
+                value["organization_rule_mode_source"]
+            )
+        )
     if "status_reason" in value:
         out["statusReason"] = value["status_reason"]
     import capo_compute_optimizer_automation.types._prelude.timestamp
@@ -91,6 +104,14 @@ def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
             "capo_compute_optimizer_automation.types.organization_rule_mode.OrganizationRuleMode",
             "",
         )
+    if data.get("organizationRuleModeSource") is not None:
+        import capo_compute_optimizer_automation.types.organization_rule_mode_source
+
+        out["organization_rule_mode_source"] = (
+            capo_compute_optimizer_automation.types.organization_rule_mode_source.deserialize_aws_json_1_0(
+                data["organizationRuleModeSource"]
+            )
+        )
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]
     if data.get("lastUpdatedTimestamp") is not None:
@@ -128,6 +149,14 @@ def serialize_cbor(value: AccountInfo) -> dict:
             value["organization_rule_mode"]
         )
     )
+    if "organization_rule_mode_source" in value:
+        import capo_compute_optimizer_automation.types.organization_rule_mode_source
+
+        out["organizationRuleModeSource"] = (
+            capo_compute_optimizer_automation.types.organization_rule_mode_source.serialize_cbor(
+                value["organization_rule_mode_source"]
+            )
+        )
     if "status_reason" in value:
         out["statusReason"] = value["status_reason"]
     import capo_compute_optimizer_automation.types._prelude.timestamp
@@ -175,6 +204,14 @@ def deserialize_cbor(data: dict) -> AccountInfo:
         out["organization_rule_mode"] = typing.cast(
             "capo_compute_optimizer_automation.types.organization_rule_mode.OrganizationRuleMode",
             "",
+        )
+    if data.get("organizationRuleModeSource") is not None:
+        import capo_compute_optimizer_automation.types.organization_rule_mode_source
+
+        out["organization_rule_mode_source"] = (
+            capo_compute_optimizer_automation.types.organization_rule_mode_source.deserialize_cbor(
+                data["organizationRuleModeSource"]
+            )
         )
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]

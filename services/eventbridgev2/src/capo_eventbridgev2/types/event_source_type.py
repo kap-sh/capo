@@ -2,10 +2,11 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Origin type of an EventSource: an AWS service's events (AWS_SERVICE_EVENTS) or a partner event source's events (PARTNER_EVENTS)."""
+"""<p>Origin type of an EventSource.</p> <ul> <li> <p>AWS_SERVICE_EVENTS - Events from an AWS service.</p> </li> <li> <p>PARTNER_EVENTS - Events from a partner event source.</p> </li> <li> <p>WEBHOOK_EVENTS - Events that a third-party provider sends to a webhook URL.</p> </li> </ul>"""
 EventSourceType: TypeAlias = Literal[
     "AWS_SERVICE_EVENTS",
     "PARTNER_EVENTS",
+    "WEBHOOK_EVENTS",
 ]
 
 

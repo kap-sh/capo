@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_compute_optimizer_automation.types.organization_configuration_account_ids
+    import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
     import capo_compute_optimizer_automation.types.rule_apply_order
 
 
@@ -17,7 +18,19 @@ class OrganizationConfiguration(TypedDict, closed=True):
     account_ids: NotRequired[
         "capo_compute_optimizer_automation.types.organization_configuration_account_ids.OrganizationConfigurationAccountIds"
     ]
-    """<p>List of specific Amazon Web Services account IDs where the organization rule should be applied.</p>"""
+    """<p>The specific Amazon Web Services account IDs where the organization rule should be applied. You can specify up to 50 account IDs.</p>"""
+    organizational_unit_ids: NotRequired[
+        "capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.OrganizationConfigurationOrganizationalUnitIds"
+    ]
+    """<p>The organizational unit (OU) or organization root IDs to include in the organization rule scope. The rule applies to accounts in the specified OUs and their child OUs. You can specify up to 150 IDs.</p>"""
+    excluded_organizational_unit_ids: NotRequired[
+        "capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.OrganizationConfigurationOrganizationalUnitIds"
+    ]
+    """<p>The organizational unit (OU) or organization root IDs to exclude from the organization rule scope. The rule doesn't apply to accounts in the specified OUs or their child OUs. You can specify up to 150 IDs.</p>"""
+    excluded_account_ids: NotRequired[
+        "capo_compute_optimizer_automation.types.organization_configuration_account_ids.OrganizationConfigurationAccountIds"
+    ]
+    """<p>The Amazon Web Services account IDs to exclude from the organization rule scope. You can specify up to 50 account IDs. An excluded account remains excluded even if it is in an included OU.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -39,6 +52,30 @@ def serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
                 value["account_ids"]
             )
         )
+    if "organizational_unit_ids" in value:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["organizationalUnitIds"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_aws_json_1_0(
+                value["organizational_unit_ids"]
+            )
+        )
+    if "excluded_organizational_unit_ids" in value:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["excludedOrganizationalUnitIds"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_aws_json_1_0(
+                value["excluded_organizational_unit_ids"]
+            )
+        )
+    if "excluded_account_ids" in value:
+        import capo_compute_optimizer_automation.types.organization_configuration_account_ids
+
+        out["excludedAccountIds"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_aws_json_1_0(
+                value["excluded_account_ids"]
+            )
+        )
     return out
 
 
@@ -58,6 +95,30 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
         out["account_ids"] = (
             capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_aws_json_1_0(
                 data["accountIds"]
+            )
+        )
+    if data.get("organizationalUnitIds") is not None:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["organizational_unit_ids"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_aws_json_1_0(
+                data["organizationalUnitIds"]
+            )
+        )
+    if data.get("excludedOrganizationalUnitIds") is not None:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["excluded_organizational_unit_ids"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_aws_json_1_0(
+                data["excludedOrganizationalUnitIds"]
+            )
+        )
+    if data.get("excludedAccountIds") is not None:
+        import capo_compute_optimizer_automation.types.organization_configuration_account_ids
+
+        out["excluded_account_ids"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_aws_json_1_0(
+                data["excludedAccountIds"]
             )
         )
     return out
@@ -82,6 +143,30 @@ def serialize_cbor(value: OrganizationConfiguration) -> dict:
                 value["account_ids"]
             )
         )
+    if "organizational_unit_ids" in value:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["organizationalUnitIds"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_cbor(
+                value["organizational_unit_ids"]
+            )
+        )
+    if "excluded_organizational_unit_ids" in value:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["excludedOrganizationalUnitIds"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_cbor(
+                value["excluded_organizational_unit_ids"]
+            )
+        )
+    if "excluded_account_ids" in value:
+        import capo_compute_optimizer_automation.types.organization_configuration_account_ids
+
+        out["excludedAccountIds"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_cbor(
+                value["excluded_account_ids"]
+            )
+        )
     return out
 
 
@@ -101,6 +186,30 @@ def deserialize_cbor(data: dict) -> OrganizationConfiguration:
         out["account_ids"] = (
             capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_cbor(
                 data["accountIds"]
+            )
+        )
+    if data.get("organizationalUnitIds") is not None:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["organizational_unit_ids"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_cbor(
+                data["organizationalUnitIds"]
+            )
+        )
+    if data.get("excludedOrganizationalUnitIds") is not None:
+        import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
+
+        out["excluded_organizational_unit_ids"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_cbor(
+                data["excludedOrganizationalUnitIds"]
+            )
+        )
+    if data.get("excludedAccountIds") is not None:
+        import capo_compute_optimizer_automation.types.organization_configuration_account_ids
+
+        out["excluded_account_ids"] = (
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_cbor(
+                data["excludedAccountIds"]
             )
         )
     return out

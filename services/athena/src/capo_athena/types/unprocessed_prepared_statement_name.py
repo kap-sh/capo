@@ -19,8 +19,8 @@ class UnprocessedPreparedStatementName(TypedDict, closed=True):
     """<p>The error message containing the reason why the prepared statement could not be returned. The following error messages are possible:</p> <ul> <li> <p> <code>INVALID_INPUT</code> - The name of the prepared statement that was provided is not valid (for example, the name is too long).</p> </li> <li> <p> <code>STATEMENT_NOT_FOUND</code> - A prepared statement with the name provided could not be found.</p> </li> <li> <p> <code>UNAUTHORIZED</code> - The requester does not have permission to access the workgroup that contains the prepared statement.</p> </li> </ul>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnprocessedPreparedStatementName) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UnprocessedPreparedStatementName) -> dict:
     out: dict = {}
     if "statement_name" in value:
         out["StatementName"] = value["statement_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: UnprocessedPreparedStatementName) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UnprocessedPreparedStatementName:
+def deserialize_json(data: dict) -> UnprocessedPreparedStatementName:
     out: UnprocessedPreparedStatementName = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:
         out["statement_name"] = data["StatementName"]

@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 from capo_cloudwatch._protocol.xml import Element
 
 if TYPE_CHECKING:
+    import capo_cloudwatch.types.boolean
     import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
     import capo_cloudwatch.types.timestamp
 
@@ -24,6 +25,8 @@ class UpdateOTelEnrichmentOutput(TypedDict, closed=True):
     """<p>The date and time that enrichment started for the account.</p>"""
     updated_at: NotRequired["capo_cloudwatch.types.timestamp.Timestamp"]
     """<p>The date and time that the enrichment configuration for the account was last stored.</p>"""
+    enable_tag_enrichment: NotRequired["capo_cloudwatch.types.boolean.Boolean"]
+    """<p>Specifies whether enriched metrics include resource tag labels for the account after the update. If the request omits <code>EnableTagEnrichment</code>, this is the value that was already stored.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -57,6 +60,8 @@ def serialize_aws_json_1_0(value: UpdateOTelEnrichmentOutput) -> dict:
         out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
             value["updated_at"]
         )
+    if "enable_tag_enrichment" in value:
+        out["EnableTagEnrichment"] = value["enable_tag_enrichment"]
     return out
 
 
@@ -90,6 +95,8 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateOTelEnrichmentOutput:
         out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
+    if data.get("EnableTagEnrichment") is not None:
+        out["enable_tag_enrichment"] = data["EnableTagEnrichment"]
     return out
 
 
@@ -121,6 +128,13 @@ def serialize_query(
 
         capo_cloudwatch.types.timestamp.serialize_query(
             value["updated_at"], pairs, f"{key_prefix}UpdatedAt"
+        )
+    if "enable_tag_enrichment" in value:
+        pairs.append(
+            (
+                f"{key_prefix}EnableTagEnrichment",
+                "true" if value["enable_tag_enrichment"] else "false",
+            )
         )
 
 
@@ -158,6 +172,11 @@ def deserialize_query(el: Element) -> UpdateOTelEnrichmentOutput:
         out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_query(
             child_updated_at
         )
+    child_enable_tag_enrichment = el.find("EnableTagEnrichment")
+    if child_enable_tag_enrichment is not None:
+        out["enable_tag_enrichment"] = (
+            child_enable_tag_enrichment.text or ""
+        ).lower() == "true"
     return out
 
 
@@ -192,6 +211,8 @@ def serialize_cbor(value: UpdateOTelEnrichmentOutput) -> dict:
         out["UpdatedAt"] = capo_cloudwatch.types.timestamp.serialize_cbor(
             value["updated_at"]
         )
+    if "enable_tag_enrichment" in value:
+        out["EnableTagEnrichment"] = value["enable_tag_enrichment"]
     return out
 
 
@@ -225,4 +246,6 @@ def deserialize_cbor(data: dict) -> UpdateOTelEnrichmentOutput:
         out["updated_at"] = capo_cloudwatch.types.timestamp.deserialize_cbor(
             data["UpdatedAt"]
         )
+    if data.get("EnableTagEnrichment") is not None:
+        out["enable_tag_enrichment"] = data["EnableTagEnrichment"]
     return out

@@ -30,6 +30,8 @@ class PullThroughCacheRule(TypedDict, closed=True):
     """<p>The ARN of the Secrets Manager secret associated with the pull through cache rule.</p>"""
     custom_role_arn: NotRequired["capo_ecr.types.custom_role_arn.CustomRoleArn"]
     """<p>The ARN of the IAM role associated with the pull through cache rule.</p>"""
+    upstream_role_arn: NotRequired["capo_ecr.types.custom_role_arn.CustomRoleArn"]
+    """<p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.</p>"""
     upstream_repository_prefix: NotRequired[
         "capo_ecr.types.pull_through_cache_rule_repository_prefix.PullThroughCacheRuleRepositoryPrefix"
     ]
@@ -59,6 +61,8 @@ def serialize_aws_json_1_1(value: PullThroughCacheRule) -> dict:
         out["credentialArn"] = value["credential_arn"]
     if "custom_role_arn" in value:
         out["customRoleArn"] = value["custom_role_arn"]
+    if "upstream_role_arn" in value:
+        out["upstreamRoleArn"] = value["upstream_role_arn"]
     if "upstream_repository_prefix" in value:
         out["upstreamRepositoryPrefix"] = value["upstream_repository_prefix"]
     if "upstream_registry" in value:
@@ -96,6 +100,8 @@ def deserialize_aws_json_1_1(data: dict) -> PullThroughCacheRule:
         out["credential_arn"] = data["credentialArn"]
     if data.get("customRoleArn") is not None:
         out["custom_role_arn"] = data["customRoleArn"]
+    if data.get("upstreamRoleArn") is not None:
+        out["upstream_role_arn"] = data["upstreamRoleArn"]
     if data.get("upstreamRepositoryPrefix") is not None:
         out["upstream_repository_prefix"] = data["upstreamRepositoryPrefix"]
     if data.get("upstreamRegistry") is not None:

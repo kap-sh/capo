@@ -24,3 +24,9 @@ title: EngagementContextPayload
       show_source: true
       merge_init_into_class: false
       heading_level: 2
+
+::: capo_partnercentral_selling.types.engagement_context_payload.EngagementContextPayloadCustomerAccountMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2

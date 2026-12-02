@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_agent_registry.types.record_type
     import capo_agent_registry.types.registry_arn
     import capo_agent_registry.types.registry_record_arn
+    import capo_agent_registry.types.registry_record_artifact_download
     import capo_agent_registry.types.registry_record_display_name
     import capo_agent_registry.types.registry_record_id
     import capo_agent_registry.types.registry_record_name
@@ -54,6 +55,10 @@ class RegistryRecordSummary(TypedDict, closed=True):
         "capo_agent_registry.types.custom_metadata_document.CustomMetadataDocument"
     ]
     """<p> The custom metadata attached to this registry record. Values are strings (maximum 128 characters) or booleans. This field is only present if the registry has a custom metadata schema configured.</p>"""
+    artifact: NotRequired[
+        "capo_agent_registry.types.registry_record_artifact_download.RegistryRecordArtifactDownload"
+    ]
+    """<p> The skill package of the record's latest approved revision, as the package's SHA-256 checksum and a download URL that is valid for up to 5 minutes. Only <code>BatchGetDiscoverableRegistryRecord</code> returns this member, not <code>SearchDiscoverableRegistryRecords</code>. Absent when the record has no skill package.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -95,6 +100,14 @@ def serialize_json(value: RegistryRecordSummary) -> dict:
     )
     if "custom_metadata" in value:
         out["customMetadata"] = value["custom_metadata"]
+    if "artifact" in value:
+        import capo_agent_registry.types.registry_record_artifact_download
+
+        out["artifact"] = (
+            capo_agent_registry.types.registry_record_artifact_download.serialize_json(
+                value["artifact"]
+            )
+        )
     return out
 
 
@@ -180,6 +193,14 @@ def deserialize_json(data: dict) -> RegistryRecordSummary:
         out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
     if data.get("customMetadata") is not None:
         out["custom_metadata"] = data["customMetadata"]
+    if data.get("artifact") is not None:
+        import capo_agent_registry.types.registry_record_artifact_download
+
+        out["artifact"] = (
+            capo_agent_registry.types.registry_record_artifact_download.deserialize_json(
+                data["artifact"]
+            )
+        )
     return out
 
 
@@ -195,4 +216,12 @@ def redact_sensitive(value: RegistryRecordSummary) -> dict[str, Any]:
         )
     if "custom_metadata" in value:
         out["custom_metadata"] = "*** Sensitive Data Redacted ***"
+    if "artifact" in value:
+        import capo_agent_registry.types.registry_record_artifact_download
+
+        out["artifact"] = (
+            capo_agent_registry.types.registry_record_artifact_download.redact_sensitive(
+                value["artifact"]
+            )
+        )
     return out

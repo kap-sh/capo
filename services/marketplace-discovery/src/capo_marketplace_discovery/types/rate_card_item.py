@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_marketplace_discovery.types.bounded_string
     import capo_marketplace_discovery.types.dimension_label_list
+    import capo_marketplace_discovery.types.regional_price_list
 
 
 class RateCardItem(TypedDict, closed=True):
@@ -21,11 +22,15 @@ class RateCardItem(TypedDict, closed=True):
     dimension_labels: NotRequired[
         "capo_marketplace_discovery.types.dimension_label_list.DimensionLabelList"
     ]
-    """<p>Labels used to categorize this dimension, such as by region.</p>"""
+    """<p>Labels that categorize this dimension, such as by region.</p>"""
     unit: "capo_marketplace_discovery.types.bounded_string.BoundedString"
     """<p>The unit of measurement for the dimension.</p>"""
     price: "capo_marketplace_discovery.types.bounded_string.BoundedString"
     """<p>The price per unit for the dimension.</p>"""
+    regional_prices: (
+        "capo_marketplace_discovery.types.regional_price_list.RegionalPriceList"
+    )
+    """<p>The price overrides for the dimension in individual AWS Regions. When a Regional price is present for an AWS Region, it replaces the default price.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -45,6 +50,13 @@ def serialize_json(value: RateCardItem) -> dict:
         )
     out["unit"] = value["unit"]
     out["price"] = value["price"]
+    import capo_marketplace_discovery.types.regional_price_list
+
+    out["regionalPrices"] = (
+        capo_marketplace_discovery.types.regional_price_list.serialize_json(
+            value.get("regional_prices", [])
+        )
+    )
     return out
 
 
@@ -76,4 +88,14 @@ def deserialize_json(data: dict) -> RateCardItem:
         out["price"] = data["price"]
     else:
         out["price"] = ""
+    if data.get("regionalPrices") is not None:
+        import capo_marketplace_discovery.types.regional_price_list
+
+        out["regional_prices"] = (
+            capo_marketplace_discovery.types.regional_price_list.deserialize_json(
+                data["regionalPrices"]
+            )
+        )
+    else:
+        out["regional_prices"] = []
     return out

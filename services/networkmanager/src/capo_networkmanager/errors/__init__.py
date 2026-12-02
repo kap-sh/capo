@@ -26,6 +26,7 @@ from .conflict_exception import ConflictException as ConflictException
 from .core_network_policy_exception import (
     CoreNetworkPolicyException as CoreNetworkPolicyException,
 )
+from .dry_run_operation import DryRunOperation as DryRunOperation
 from .internal_server_exception import (
     InternalServerException as InternalServerException,
 )

@@ -18,6 +18,7 @@ import capo_network_security_manager.errors.validation_exception
 import capo_network_security_manager.types.entity_status_filter
 import capo_network_security_manager.types.list_templates_input
 import capo_network_security_manager.types.list_templates_output
+import capo_network_security_manager.types.template_owner
 import capo_network_security_manager.types.template_summary_list
 from capo_network_security_manager._protocol.errors import parse_error_metadata_json
 from capo_network_security_manager._rule_engine._endpoint_rule_set import (
@@ -114,6 +115,7 @@ def build_request(
         )
     )  # noqa: F841
     import capo_network_security_manager.types.entity_status_filter
+    import capo_network_security_manager.types.template_owner
 
     url = endpoint.url.rstrip("/") + "/templates"
     params: list[tuple[str, str]] = []
@@ -127,6 +129,15 @@ def build_request(
                 "status",
                 capo_network_security_manager.types.entity_status_filter.serialize_json(
                     input_["status"]
+                ),
+            )
+        )
+    if "template_owner" in input_:
+        params.append(
+            (
+                "templateOwner",
+                capo_network_security_manager.types.template_owner.serialize_json(
+                    input_["template_owner"]
                 ),
             )
         )

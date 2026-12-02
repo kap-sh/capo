@@ -11,8 +11,10 @@ if TYPE_CHECKING:
     import capo_ec2.types.date_time
     import capo_ec2.types.integer
     import capo_ec2.types.long
+    import capo_ec2.types.multi_availability_zone_volume_configuration
     import capo_ec2.types.operator_response
     import capo_ec2.types.string
+    import capo_ec2.types.trim_on_attach
     import capo_ec2.types.volume_modification_state
     import capo_ec2.types.volume_type
 
@@ -54,6 +56,18 @@ class VolumeModification(TypedDict, closed=True):
     """<p>The modification completion or failure time.</p>"""
     operator: NotRequired["capo_ec2.types.operator_response.OperatorResponse"]
     """<p>The service provider that manages the resource.</p>"""
+    original_multi_availability_zone_configuration: NotRequired[
+        "capo_ec2.types.multi_availability_zone_volume_configuration.MultiAvailabilityZoneVolumeConfiguration"
+    ]
+    """<p>The Multi-Availability Zone configuration of the volume before the modification.</p>"""
+    target_multi_availability_zone_configuration: NotRequired[
+        "capo_ec2.types.multi_availability_zone_volume_configuration.MultiAvailabilityZoneVolumeConfiguration"
+    ]
+    """<p>The Multi-Availability Zone configuration that the volume is being modified to.</p>"""
+    target_trim_on_attach: NotRequired["capo_ec2.types.trim_on_attach.TrimOnAttach"]
+    """<p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>"""
+    original_trim_on_attach: NotRequired["capo_ec2.types.trim_on_attach.TrimOnAttach"]
+    """<p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -130,6 +144,34 @@ def serialize_ec2_query(
 
         capo_ec2.types.operator_response.serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
+        )
+    if "original_multi_availability_zone_configuration" in value:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        capo_ec2.types.multi_availability_zone_volume_configuration.serialize_ec2_query(
+            value["original_multi_availability_zone_configuration"],
+            pairs,
+            f"{key_prefix}OriginalMultiAvailabilityZoneConfiguration",
+        )
+    if "target_multi_availability_zone_configuration" in value:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        capo_ec2.types.multi_availability_zone_volume_configuration.serialize_ec2_query(
+            value["target_multi_availability_zone_configuration"],
+            pairs,
+            f"{key_prefix}TargetMultiAvailabilityZoneConfiguration",
+        )
+    if "target_trim_on_attach" in value:
+        import capo_ec2.types.trim_on_attach
+
+        capo_ec2.types.trim_on_attach.serialize_ec2_query(
+            value["target_trim_on_attach"], pairs, f"{key_prefix}TargetTrimOnAttach"
+        )
+    if "original_trim_on_attach" in value:
+        import capo_ec2.types.trim_on_attach
+
+        capo_ec2.types.trim_on_attach.serialize_ec2_query(
+            value["original_trim_on_attach"], pairs, f"{key_prefix}OriginalTrimOnAttach"
         )
 
 
@@ -213,5 +255,45 @@ def deserialize_ec2_query(el: Element) -> VolumeModification:
 
         out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
             child_operator
+        )
+    child_original_multi_availability_zone_configuration = el.find(
+        "originalMultiAvailabilityZoneConfiguration"
+    )
+    if child_original_multi_availability_zone_configuration is not None:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        out["original_multi_availability_zone_configuration"] = (
+            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+                child_original_multi_availability_zone_configuration
+            )
+        )
+    child_target_multi_availability_zone_configuration = el.find(
+        "targetMultiAvailabilityZoneConfiguration"
+    )
+    if child_target_multi_availability_zone_configuration is not None:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        out["target_multi_availability_zone_configuration"] = (
+            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+                child_target_multi_availability_zone_configuration
+            )
+        )
+    child_target_trim_on_attach = el.find("targetTrimOnAttach")
+    if child_target_trim_on_attach is not None:
+        import capo_ec2.types.trim_on_attach
+
+        out["target_trim_on_attach"] = (
+            capo_ec2.types.trim_on_attach.deserialize_ec2_query(
+                child_target_trim_on_attach
+            )
+        )
+    child_original_trim_on_attach = el.find("originalTrimOnAttach")
+    if child_original_trim_on_attach is not None:
+        import capo_ec2.types.trim_on_attach
+
+        out["original_trim_on_attach"] = (
+            capo_ec2.types.trim_on_attach.deserialize_ec2_query(
+                child_original_trim_on_attach
+            )
         )
     return out

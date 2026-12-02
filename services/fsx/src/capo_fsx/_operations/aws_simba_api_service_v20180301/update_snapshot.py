@@ -12,9 +12,11 @@ import capo_fsx._auth._signers
 import capo_fsx._auth._sigv4
 import capo_fsx._protocol.eventstream
 import capo_fsx.errors.bad_request
+import capo_fsx.errors.incompatible_parameter_error
 import capo_fsx.errors.internal_server_error
 import capo_fsx.errors.snapshot_not_found
 import capo_fsx.types.snapshot
+import capo_fsx.types.update_ontap_snapshot_configuration
 import capo_fsx.types.update_snapshot_request
 import capo_fsx.types.update_snapshot_response
 from capo_fsx._protocol.errors import parse_error_metadata_json
@@ -33,6 +35,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "BadRequest":
             raise capo_fsx.errors.bad_request.BadRequest.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "IncompatibleParameterError":
+            raise capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError.from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":

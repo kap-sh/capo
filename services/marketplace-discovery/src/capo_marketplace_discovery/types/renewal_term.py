@@ -26,7 +26,7 @@ class RenewalTerm(TypedDict, closed=True):
     adjustment_deadline: NotRequired[
         "capo_marketplace_discovery.types.bounded_string.BoundedString"
     ]
-    """<p>The duration before the agreement end date by which the renewal price is finalized, represented in ISO 8601 format (for example, P30D). Only applicable with <code>PercentageRange</code>.</p>"""
+    """<p>The duration before the agreement end date by which the renewal price is finalized, represented in ISO 8601 format (for example, P30D). This field applies only with <code>PercentageRange</code>.</p>"""
     price_increase: NotRequired[
         "capo_marketplace_discovery.types.price_increase.PriceIncrease"
     ]

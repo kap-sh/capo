@@ -9,6 +9,7 @@ Category: TypeAlias = Literal[
     "ACTIVATED",
     "THIRD_PARTY",
     "AWS_TYPES",
+    "AWS_MANAGED",
 ]
 
 

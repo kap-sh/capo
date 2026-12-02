@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The type of an entity that you associate with an opportunity. Valid values are <code>Solutions</code>, <code>AwsProducts</code>, <code>AwsMarketplaceOffers</code>, <code>AwsMarketplaceOfferSets</code>, <code>AwsMarketplaceSolutions</code>, and <code>AwsMarketplaceProducts</code>.</p>"""
 RelatedEntityType: TypeAlias = Literal[
     "Solutions",
     "AwsProducts",

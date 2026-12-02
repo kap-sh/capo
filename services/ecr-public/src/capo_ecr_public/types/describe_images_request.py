@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_ecr_public.types.next_token
     import capo_ecr_public.types.registry_id
     import capo_ecr_public.types.repository_name
+    import capo_ecr_public.types.repository_type
 
 
 class DescribeImagesRequest(TypedDict, closed=True):
@@ -17,6 +18,8 @@ class DescribeImagesRequest(TypedDict, closed=True):
     """<p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.</p>"""
     repository_name: "capo_ecr_public.types.repository_name.RepositoryName"
     """<p>The repository that contains the images to describe.</p>"""
+    repository_type: NotRequired["capo_ecr_public.types.repository_type.RepositoryType"]
+    """<p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p> <ul> <li> <p> <code>FREE</code>: A free repository.</p> </li> <li> <p> <code>PREMIUM</code>: A premium repository that holds paid content.</p> </li> </ul>"""
     image_ids: NotRequired[
         "capo_ecr_public.types.image_identifier_list.ImageIdentifierList"
     ]
@@ -33,6 +36,14 @@ def serialize_aws_json_1_1(value: DescribeImagesRequest) -> dict:
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
     out["repositoryName"] = value["repository_name"]
+    if "repository_type" in value:
+        import capo_ecr_public.types.repository_type
+
+        out["repositoryType"] = (
+            capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
+                value["repository_type"]
+            )
+        )
     if "image_ids" in value:
         import capo_ecr_public.types.image_identifier_list
 
@@ -56,6 +67,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImagesRequest:
         out["repository_name"] = data["repositoryName"]
     else:
         out["repository_name"] = ""
+    if data.get("repositoryType") is not None:
+        import capo_ecr_public.types.repository_type
+
+        out["repository_type"] = (
+            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+                data["repositoryType"]
+            )
+        )
     if data.get("imageIds") is not None:
         import capo_ecr_public.types.image_identifier_list
 

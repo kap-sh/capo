@@ -43,7 +43,7 @@ class Criteria(TypedDict, closed=True):
     restart_needed: NotRequired[
         "capo_compute_optimizer_automation.types.string_criteria_condition_list.StringCriteriaConditionList"
     ]
-    """<p>Filter criteria indicating whether the recommended action requires a resource restart.</p>"""
+    """<p>Filter criteria indicating whether the recommended action requires a resource restart. Valid values are <code>true</code> and <code>false</code>. Values are case-sensitive unless you use an <code>IgnoreCase</code> comparison operator. For example, <code>StringEquals</code> with the value <code>False</code> matches no recommended actions.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

@@ -13,14 +13,14 @@ class CustomerContentEncryptionConfiguration(TypedDict, closed=True):
     """<p>The customer managed KMS key that is used to encrypt the user's data stores in Athena.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomerContentEncryptionConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CustomerContentEncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKey"] = value["kms_key"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomerContentEncryptionConfiguration:
+def deserialize_json(data: dict) -> CustomerContentEncryptionConfiguration:
     out: CustomerContentEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKey") is not None:
         out["kms_key"] = data["KmsKey"]

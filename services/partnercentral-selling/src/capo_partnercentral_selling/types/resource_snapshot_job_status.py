@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The status of a resource snapshot job. <code>Running</code> means the job is actively running. <code>Stopped</code> means the job isn't running.</p>"""
 ResourceSnapshotJobStatus: TypeAlias = Literal[
     "Running",
     "Stopped",

@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.budgets#Budget``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_budgets.types.auto_adjust_data
     import capo_budgets.types.billing_view_arn
+    import capo_budgets.types.budget_limit_dimensions
     import capo_budgets.types.budget_name
     import capo_budgets.types.budget_type
     import capo_budgets.types.calculated_spend
@@ -18,6 +19,8 @@ if TYPE_CHECKING:
     import capo_budgets.types.metrics
     import capo_budgets.types.planned_budget_limits
     import capo_budgets.types.spend
+    import capo_budgets.types.spend_attributions
+    import capo_budgets.types.spend_summary
     import capo_budgets.types.time_period
     import capo_budgets.types.time_unit
 
@@ -27,6 +30,14 @@ class Budget(TypedDict, closed=True):
     r"""<p>The name of a budget. The name must be unique within an account. The <code>:</code> and <code>\</code> characters, and the "/action/" substring, aren't allowed in <code>BudgetName</code>.</p> <p>Budget names are validated for content. Names that contain phone numbers, URLs, or email addresses combined with certain terms may be rejected.</p>"""
     budget_limit: NotRequired["capo_budgets.types.spend.Spend"]
     """<p>The total amount of cost, usage, RI utilization, RI coverage, Savings Plans utilization, or Savings Plans coverage that you want to track with your budget.</p> <p> <code>BudgetLimit</code> is required for cost or usage budgets, but optional for RI or Savings Plans utilization or coverage budgets. RI and Savings Plans utilization or coverage budgets default to <code>100</code>. This is the only valid value for RI or Savings Plans utilization or coverage budgets. You can't use <code>BudgetLimit</code> with <code>PlannedBudgetLimits</code> for <code>CreateBudget</code> and <code>UpdateBudget</code> actions. </p>"""
+    budget_limit_dimensions: NotRequired[
+        "capo_budgets.types.budget_limit_dimensions.BudgetLimitDimensions"
+    ]
+    """<p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p> <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>"""
+    spend_attributions: NotRequired[
+        "capo_budgets.types.spend_attributions.SpendAttributions"
+    ]
+    """<p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>"""
     planned_budget_limits: NotRequired[
         "capo_budgets.types.planned_budget_limits.PlannedBudgetLimits"
     ]
@@ -57,6 +68,8 @@ class Budget(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) that uniquely identifies a specific billing view. The ARN is used to specify which particular billing view you want to interact with or retrieve information from when making API calls related to Amazon Web Services Billing and Cost Management features. The BillingViewArn can be retrieved by calling the ListBillingViews API.</p>"""
     health_status: NotRequired["capo_budgets.types.health_status.HealthStatus"]
     """<p>The current operational state of a Billing View derived resource.</p>"""
+    spend_summary: NotRequired["capo_budgets.types.spend_summary.SpendSummary"]
+    """<p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -68,6 +81,22 @@ def serialize_aws_json_1_1(value: Budget) -> dict:
 
         out["BudgetLimit"] = capo_budgets.types.spend.serialize_aws_json_1_1(
             value["budget_limit"]
+        )
+    if "budget_limit_dimensions" in value:
+        import capo_budgets.types.budget_limit_dimensions
+
+        out["BudgetLimitDimensions"] = (
+            capo_budgets.types.budget_limit_dimensions.serialize_aws_json_1_1(
+                value["budget_limit_dimensions"]
+            )
+        )
+    if "spend_attributions" in value:
+        import capo_budgets.types.spend_attributions
+
+        out["SpendAttributions"] = (
+            capo_budgets.types.spend_attributions.serialize_aws_json_1_1(
+                value["spend_attributions"]
+            )
         )
     if "planned_budget_limits" in value:
         import capo_budgets.types.planned_budget_limits
@@ -149,6 +178,12 @@ def serialize_aws_json_1_1(value: Budget) -> dict:
         out["HealthStatus"] = capo_budgets.types.health_status.serialize_aws_json_1_1(
             value["health_status"]
         )
+    if "spend_summary" in value:
+        import capo_budgets.types.spend_summary
+
+        out["SpendSummary"] = capo_budgets.types.spend_summary.serialize_aws_json_1_1(
+            value["spend_summary"]
+        )
     return out
 
 
@@ -163,6 +198,22 @@ def deserialize_aws_json_1_1(data: dict) -> Budget:
 
         out["budget_limit"] = capo_budgets.types.spend.deserialize_aws_json_1_1(
             data["BudgetLimit"]
+        )
+    if data.get("BudgetLimitDimensions") is not None:
+        import capo_budgets.types.budget_limit_dimensions
+
+        out["budget_limit_dimensions"] = (
+            capo_budgets.types.budget_limit_dimensions.deserialize_aws_json_1_1(
+                data["BudgetLimitDimensions"]
+            )
+        )
+    if data.get("SpendAttributions") is not None:
+        import capo_budgets.types.spend_attributions
+
+        out["spend_attributions"] = (
+            capo_budgets.types.spend_attributions.deserialize_aws_json_1_1(
+                data["SpendAttributions"]
+            )
         )
     if data.get("PlannedBudgetLimits") is not None:
         import capo_budgets.types.planned_budget_limits
@@ -259,5 +310,24 @@ def deserialize_aws_json_1_1(data: dict) -> Budget:
             capo_budgets.types.health_status.deserialize_aws_json_1_1(
                 data["HealthStatus"]
             )
+        )
+    if data.get("SpendSummary") is not None:
+        import capo_budgets.types.spend_summary
+
+        out["spend_summary"] = (
+            capo_budgets.types.spend_summary.deserialize_aws_json_1_1(
+                data["SpendSummary"]
+            )
+        )
+    return out
+
+
+def redact_sensitive(value: Budget) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "filter_expression" in value:
+        import capo_budgets.types.expression
+
+        out["filter_expression"] = capo_budgets.types.expression.redact_sensitive(
+            value["filter_expression"]
         )
     return out

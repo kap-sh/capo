@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.budgets#Budgets``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 if TYPE_CHECKING:
     import capo_budgets.types.budget
@@ -27,3 +27,9 @@ def deserialize_aws_json_1_1(data: list) -> Budgets:
             continue
         out.append(capo_budgets.types.budget.deserialize_aws_json_1_1(item))
     return out
+
+
+def redact_sensitive(value: Budgets) -> list[Any]:
+    import capo_budgets.types.budget
+
+    return [capo_budgets.types.budget.redact_sensitive(item) for item in value]

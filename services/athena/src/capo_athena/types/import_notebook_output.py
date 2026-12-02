@@ -13,15 +13,15 @@ class ImportNotebookOutput(TypedDict, closed=True):
     """<p>The ID assigned to the imported notebook.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportNotebookOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ImportNotebookOutput) -> dict:
     out: dict = {}
     if "notebook_id" in value:
         out["NotebookId"] = value["notebook_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImportNotebookOutput:
+def deserialize_json(data: dict) -> ImportNotebookOutput:
     out: ImportNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:
         out["notebook_id"] = data["NotebookId"]

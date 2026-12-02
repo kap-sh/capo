@@ -506,6 +506,7 @@
 - [PerformanceIssueDetails](performance_issue_details.md)
 - [PotentiallySensitiveOptionSettingValue](potentially_sensitive_option_setting_value.md)
 - [PotentiallySensitiveParameterValue](potentially_sensitive_parameter_value.md)
+- [PrimaryEndpoint](primary_endpoint.md)
 - [ProcessorFeature](processor_feature.md)
 - [ProcessorFeatureList](processor_feature_list.md)
 - [PromoteReadReplicaDBClusterMessage](promote_read_replica_db_cluster_message.md)

@@ -64,7 +64,7 @@ class ProcessPaymentResource:
             agent_name: <p>The agent name associated with this request, used for observability.</p>
             payment_manager_arn: <p>The ARN of the payment manager.</p>
             payment_session_id: <p>The ID of the payment session.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to use.</p>
+            payment_instrument_id: <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
             payment_type: <p>The type of payment to process.</p>
             payment_input: <p>The payment input details specific to the payment type.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
@@ -177,7 +177,7 @@ class AsyncProcessPaymentResource:
             agent_name: <p>The agent name associated with this request, used for observability.</p>
             payment_manager_arn: <p>The ARN of the payment manager.</p>
             payment_session_id: <p>The ID of the payment session.</p>
-            payment_instrument_id: <p>The ID of the payment instrument to use.</p>
+            payment_instrument_id: <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
             payment_type: <p>The type of payment to process.</p>
             payment_input: <p>The payment input details specific to the payment type.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>

@@ -20,7 +20,7 @@ class SelfManagedActiveDirectoryConfigurationUpdates(TypedDict, closed=True):
     password: NotRequired["capo_fsx.types.directory_password.DirectoryPassword"]
     """<p>Specifies the updated password for the service account on your self-managed Active Directory domain. Amazon FSx uses this account to join to your self-managed Active Directory domain.</p>"""
     dns_ips: NotRequired["capo_fsx.types.dns_ips.DnsIps"]
-    """<p>A list of up to three DNS server or domain controller IP addresses in your self-managed Active Directory domain.</p>"""
+    """<p>A list of IP addresses of DNS servers or domain controllers in the self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.</p>"""
     domain_name: NotRequired[
         "capo_fsx.types.active_directory_fully_qualified_name.ActiveDirectoryFullyQualifiedName"
     ]

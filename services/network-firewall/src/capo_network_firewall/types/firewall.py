@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_network_firewall.types.description
     import capo_network_firewall.types.enabled_analysis_types
     import capo_network_firewall.types.encryption_configuration
+    import capo_network_firewall.types.igw_firewall_configuration
     import capo_network_firewall.types.nat_gateway_create_mappings_list
     import capo_network_firewall.types.number_of_associations
     import capo_network_firewall.types.proxy_settings
@@ -75,6 +76,10 @@ class Firewall(TypedDict, closed=True):
     """<p>The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.</p>"""
     availability_zone_change_protection: "capo_network_firewall.types.boolean.Boolean"
     """<p>A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to <code>TRUE</code>, you must first disable this protection before adding or removing Availability Zones.</p>"""
+    igw_firewall_configuration: NotRequired[
+        "capo_network_firewall.types.igw_firewall_configuration.IgwFirewallConfiguration"
+    ]
+    """<p>Contains the settings that configure an internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC. Network Firewall returns this setting only for an internet gateway firewall. For a standard firewall, this setting isn't present.</p>"""
     nat_gateway_create_mappings: NotRequired[
         "capo_network_firewall.types.nat_gateway_create_mappings_list.NatGatewayCreateMappingsList"
     ]
@@ -162,6 +167,14 @@ def serialize_aws_json_1_0(value: Firewall) -> dict:
     out["AvailabilityZoneChangeProtection"] = value.get(
         "availability_zone_change_protection", False
     )
+    if "igw_firewall_configuration" in value:
+        import capo_network_firewall.types.igw_firewall_configuration
+
+        out["IgwFirewallConfiguration"] = (
+            capo_network_firewall.types.igw_firewall_configuration.serialize_aws_json_1_0(
+                value["igw_firewall_configuration"]
+            )
+        )
     if "nat_gateway_create_mappings" in value:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
@@ -287,6 +300,14 @@ def deserialize_aws_json_1_0(data: dict) -> Firewall:
         ]
     else:
         out["availability_zone_change_protection"] = False
+    if data.get("IgwFirewallConfiguration") is not None:
+        import capo_network_firewall.types.igw_firewall_configuration
+
+        out["igw_firewall_configuration"] = (
+            capo_network_firewall.types.igw_firewall_configuration.deserialize_aws_json_1_0(
+                data["IgwFirewallConfiguration"]
+            )
+        )
     if data.get("NatGatewayCreateMappings") is not None:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
@@ -385,6 +406,14 @@ def serialize_cbor(value: Firewall) -> dict:
     out["AvailabilityZoneChangeProtection"] = value.get(
         "availability_zone_change_protection", False
     )
+    if "igw_firewall_configuration" in value:
+        import capo_network_firewall.types.igw_firewall_configuration
+
+        out["IgwFirewallConfiguration"] = (
+            capo_network_firewall.types.igw_firewall_configuration.serialize_cbor(
+                value["igw_firewall_configuration"]
+            )
+        )
     if "nat_gateway_create_mappings" in value:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 
@@ -508,6 +537,14 @@ def deserialize_cbor(data: dict) -> Firewall:
         ]
     else:
         out["availability_zone_change_protection"] = False
+    if data.get("IgwFirewallConfiguration") is not None:
+        import capo_network_firewall.types.igw_firewall_configuration
+
+        out["igw_firewall_configuration"] = (
+            capo_network_firewall.types.igw_firewall_configuration.deserialize_cbor(
+                data["IgwFirewallConfiguration"]
+            )
+        )
     if data.get("NatGatewayCreateMappings") is not None:
         import capo_network_firewall.types.nat_gateway_create_mappings_list
 

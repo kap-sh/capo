@@ -32,7 +32,7 @@ class ContainerFulfillmentOption(TypedDict, closed=True):
     ]
     """<p>The AWS services supported by this container deployment.</p>"""
     release_notes: NotRequired["str"]
-    """<p>Release notes describing changes in this version of the fulfillment option.</p>"""
+    """<p>Release notes that describe the changes in this version of the fulfillment option.</p>"""
     usage_instructions: NotRequired["str"]
     """<p>Instructions on how to deploy and use this container image.</p>"""
 

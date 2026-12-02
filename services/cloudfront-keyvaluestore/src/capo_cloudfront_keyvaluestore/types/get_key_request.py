@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class GetKeyRequest(TypedDict, closed=True):
     kvs_arn: "capo_cloudfront_keyvaluestore.types.kvs_arn.KvsARN"
-    """<p>The Amazon Resource Name (ARN) of the Key Value Store.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the key value store.</p>"""
     key: "capo_cloudfront_keyvaluestore.types.key.Key"
     """<p>The key to get.</p>"""
 

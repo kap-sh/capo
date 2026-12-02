@@ -14,26 +14,31 @@ if TYPE_CHECKING:
     import capo_mediaconvert.types.__list_of_frame_metric_type
     import capo_mediaconvert.types.av1_adaptive_quantization
     import capo_mediaconvert.types.av1_bit_depth
+    import capo_mediaconvert.types.av1_fast_decode
     import capo_mediaconvert.types.av1_film_grain_synthesis
     import capo_mediaconvert.types.av1_framerate_control
     import capo_mediaconvert.types.av1_framerate_conversion_algorithm
+    import capo_mediaconvert.types.av1_gop_size_units
     import capo_mediaconvert.types.av1_qvbr_settings
     import capo_mediaconvert.types.av1_rate_control_mode
     import capo_mediaconvert.types.av1_scene_change_detect
     import capo_mediaconvert.types.av1_spatial_adaptive_quantization
+    import capo_mediaconvert.types.av1_temporal_adaptive_quantization
 
 
 class Av1Settings(TypedDict, closed=True):
     adaptive_quantization: NotRequired[
         "capo_mediaconvert.types.av1_adaptive_quantization.Av1AdaptiveQuantization"
     ]
-    """Specify the strength of any adaptive quantization filters that you enable. The value that you choose here applies to Spatial adaptive quantization."""
+    """Specify whether MediaConvert applies adaptive quantization in this output. With AV1, adaptive quantization is on or off; there is no strength to choose. Choose Auto to let MediaConvert manage adaptive quantization for you. MediaConvert enables both Spatial adaptive quantization and Temporal adaptive quantization, and you can't specify either one yourself. To choose the filters yourself, set Adaptive quantization to any of the strength values, Low, Medium, High, Higher or Max, and then use the related settings Spatial adaptive quantization and Temporal adaptive quantization. With AV1 these strength values all behave the same, because AV1 adaptive quantization has no strength. If you don't want MediaConvert to do any adaptive quantization in this transcode, set Adaptive quantization to Off. Related settings: The value that you choose here applies to the following settings: Av1SpatialAdaptiveQuantization and Av1TemporalAdaptiveQuantization."""
     bit_depth: NotRequired["capo_mediaconvert.types.av1_bit_depth.Av1BitDepth"]
     """Specify the Bit depth. You can choose 8-bit or 10-bit."""
     bitrate: NotRequired[
         "capo_mediaconvert.types.__integer_min1000_max1152000000.__integerMin1000Max1152000000"
     ]
     """Specify the average bitrate in bits per second. Required when Rate control mode is CBR."""
+    fast_decode: NotRequired["capo_mediaconvert.types.av1_fast_decode.Av1FastDecode"]
+    """Choose Enabled to limit the AV1 feature set that MediaConvert uses, which reduces the complexity of decoding your output in software. Keep the default value, Disabled, unless your playback devices need the simpler bitstream. Encoding with Fast decode is slightly slower and gives comparable video quality."""
     film_grain_synthesis: NotRequired[
         "capo_mediaconvert.types.av1_film_grain_synthesis.Av1FilmGrainSynthesis"
     ]
@@ -55,7 +60,11 @@ class Av1Settings(TypedDict, closed=True):
     ]
     """When you use the API for transcode jobs that use frame rate conversion, specify the frame rate as a fraction. For example, 24000 / 1001 = 23.976 fps. Use FramerateNumerator to specify the numerator of this fraction. In this example, use 24000 for the value of FramerateNumerator. When you use the console for transcode jobs that use frame rate conversion, provide the value as a decimal number for Framerate. In this example, specify 23.976."""
     gop_size: NotRequired["capo_mediaconvert.types.__double_min0.__doubleMin0"]
-    """Specify the GOP length (keyframe interval) in frames. With AV1, MediaConvert doesn't support GOP length in seconds. This value must be greater than zero and preferably equal to 1 + ((numberBFrames + 1) * x), where x is an integer value."""
+    """Specify the GOP length (keyframe interval). Use GOP size units to say whether this value is in frames or in seconds. This value must be greater than zero. With AV1, MediaConvert can't choose the GOP length for you, so you must specify it."""
+    gop_size_units: NotRequired[
+        "capo_mediaconvert.types.av1_gop_size_units.Av1GopSizeUnits"
+    ]
+    """Specify the units for GOP size. If you don't specify a value, MediaConvert treats GOP size as a number of frames. With AV1, MediaConvert can't choose the GOP length for you, so there is no automatic option here: specify the GOP length in the related setting GOP size, in frames or in seconds."""
     max_bitrate: NotRequired[
         "capo_mediaconvert.types.__integer_min1000_max1152000000.__integerMin1000Max1152000000"
     ]
@@ -63,7 +72,7 @@ class Av1Settings(TypedDict, closed=True):
     number_b_frames_between_reference_frames: NotRequired[
         "capo_mediaconvert.types.__integer_min0_max15.__integerMin0Max15"
     ]
-    """Specify from the number of B-frames, in the range of 0-15. For AV1 encoding, we recommend using 7 or 15. Choose a larger number for a lower bitrate and smaller file size; choose a smaller number for better video quality."""
+    """Specify the number of B-frames between reference frames, in the range of 0-15. For AV1 encoding, we recommend the default value, 15, which gives the lowest bitrate and smallest file size. Choose a smaller number for better video quality at a higher bitrate."""
     per_frame_metrics: NotRequired[
         "capo_mediaconvert.types.__list_of_frame_metric_type.__listOfFrameMetricType"
     ]
@@ -79,7 +88,7 @@ class Av1Settings(TypedDict, closed=True):
     scene_change_detect: NotRequired[
         "capo_mediaconvert.types.av1_scene_change_detect.Av1SceneChangeDetect"
     ]
-    """Optional. Use this setting to have the service insert I-frames at scene changes that it automatically detects. For AV1, scene change detection is disabled by default. Choose Enabled to insert I-frames at detected scene changes, which can improve video quality. If this output uses QVBR, you can instead choose Transition detection for further video quality improvement. For more information about QVBR, see https://docs.aws.amazon.com/console/mediaconvert/cbr-vbr-qvbr."""
+    """Keep the default value, Enabled, to have MediaConvert insert I-frames at scene changes that it automatically detects, which improves video quality. Choose Disabled if you need a strictly fixed keyframe cadence instead. With AV1, MediaConvert doesn't support Transition detection. Transition detection is accepted for backward compatibility but behaves exactly the same as Enabled, so we recommend that you use Enabled instead. It also keeps the QVBR requirement it has for other codecs: if you choose Transition detection in an AV1 output, Rate control mode must be QVBR. Choose Enabled to get the same result with any rate control mode."""
     slices: NotRequired[
         "capo_mediaconvert.types.__integer_min1_max32.__integerMin1Max32"
     ]
@@ -95,7 +104,11 @@ class Av1Settings(TypedDict, closed=True):
     spatial_adaptive_quantization: NotRequired[
         "capo_mediaconvert.types.av1_spatial_adaptive_quantization.Av1SpatialAdaptiveQuantization"
     ]
-    """Keep the default value, Enabled, to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: When you enable spatial adaptive quantization, set the value for Adaptive quantization depending on your content. For homogeneous content, such as cartoons and video games, set it to Low. For content with a wider variety of textures, set it to High or Higher."""
+    """Only use this setting when you set Adaptive quantization to one of the strength values, Low, Medium, High, Higher or Max. When you set Adaptive quantization to Auto, MediaConvert enables this feature for you and you can't specify it manually. When you enable adaptive quantization, the default value for Av1SpatialAdaptiveQuantization is Enabled. Keep this default value to adjust quantization within each frame based on spatial variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas that can sustain more distortion with no noticeable visual degradation and uses more bits on areas where any small distortion will be noticeable. For example, complex textured blocks are encoded with fewer bits and smooth textured blocks are encoded with more bits. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen with a lot of complex texture, you might choose to disable this feature. Related setting: With AV1 this filter is on or off; the Adaptive quantization value does not change its strength."""
+    temporal_adaptive_quantization: NotRequired[
+        "capo_mediaconvert.types.av1_temporal_adaptive_quantization.Av1TemporalAdaptiveQuantization"
+    ]
+    """Only use this setting when you set Adaptive quantization to one of the strength values, Low, Medium, High, Higher or Max. When you set Adaptive quantization to Auto, MediaConvert enables this feature for you and you can't specify it manually. When you enable adaptive quantization, the default value for Av1TemporalAdaptiveQuantization is Enabled. Keep this default value to adjust quantization within each frame based on temporal variation of content complexity. When you enable this feature, the encoder uses fewer bits on areas of the frame that aren't moving and uses more bits on complex objects with sharp edges that move a lot. For example, this feature improves the readability of text tickers on newscasts and scoreboards on sports matches. Enabling this feature will almost always improve your video quality. Note, though, that this feature doesn't take into account where the viewer's attention is likely to be. If viewers are likely to be focusing their attention on a part of the screen that doesn't have moving objects with sharp edges, such as sports athletes' faces, you might choose to set Av1TemporalAdaptiveQuantization to Disabled. Related setting: With AV1 this filter is on or off; the Adaptive quantization value does not change its strength."""
 
 
 # --- restJson1 ser/de ---
@@ -117,6 +130,12 @@ def serialize_json(value: Av1Settings) -> dict:
         )
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
+    if "fast_decode" in value:
+        import capo_mediaconvert.types.av1_fast_decode
+
+        out["fastDecode"] = capo_mediaconvert.types.av1_fast_decode.serialize_json(
+            value["fast_decode"]
+        )
     if "film_grain_synthesis" in value:
         import capo_mediaconvert.types.av1_film_grain_synthesis
 
@@ -154,6 +173,12 @@ def serialize_json(value: Av1Settings) -> dict:
             else "-Infinity"
             if value["gop_size"] == float("-inf")
             else value["gop_size"]
+        )
+    if "gop_size_units" in value:
+        import capo_mediaconvert.types.av1_gop_size_units
+
+        out["gopSizeUnits"] = capo_mediaconvert.types.av1_gop_size_units.serialize_json(
+            value["gop_size_units"]
         )
     if "max_bitrate" in value:
         out["maxBitrate"] = value["max_bitrate"]
@@ -205,6 +230,14 @@ def serialize_json(value: Av1Settings) -> dict:
                 value["spatial_adaptive_quantization"]
             )
         )
+    if "temporal_adaptive_quantization" in value:
+        import capo_mediaconvert.types.av1_temporal_adaptive_quantization
+
+        out["temporalAdaptiveQuantization"] = (
+            capo_mediaconvert.types.av1_temporal_adaptive_quantization.serialize_json(
+                value["temporal_adaptive_quantization"]
+            )
+        )
     return out
 
 
@@ -226,6 +259,12 @@ def deserialize_json(data: dict) -> Av1Settings:
         )
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]
+    if data.get("fastDecode") is not None:
+        import capo_mediaconvert.types.av1_fast_decode
+
+        out["fast_decode"] = capo_mediaconvert.types.av1_fast_decode.deserialize_json(
+            data["fastDecode"]
+        )
     if data.get("filmGrainSynthesis") is not None:
         import capo_mediaconvert.types.av1_film_grain_synthesis
 
@@ -256,6 +295,14 @@ def deserialize_json(data: dict) -> Av1Settings:
         out["framerate_numerator"] = data["framerateNumerator"]
     if data.get("gopSize") is not None:
         out["gop_size"] = float(data["gopSize"])
+    if data.get("gopSizeUnits") is not None:
+        import capo_mediaconvert.types.av1_gop_size_units
+
+        out["gop_size_units"] = (
+            capo_mediaconvert.types.av1_gop_size_units.deserialize_json(
+                data["gopSizeUnits"]
+            )
+        )
     if data.get("maxBitrate") is not None:
         out["max_bitrate"] = data["maxBitrate"]
     if data.get("numberBFramesBetweenReferenceFrames") is not None:
@@ -306,6 +353,14 @@ def deserialize_json(data: dict) -> Av1Settings:
         out["spatial_adaptive_quantization"] = (
             capo_mediaconvert.types.av1_spatial_adaptive_quantization.deserialize_json(
                 data["spatialAdaptiveQuantization"]
+            )
+        )
+    if data.get("temporalAdaptiveQuantization") is not None:
+        import capo_mediaconvert.types.av1_temporal_adaptive_quantization
+
+        out["temporal_adaptive_quantization"] = (
+            capo_mediaconvert.types.av1_temporal_adaptive_quantization.deserialize_json(
+                data["temporalAdaptiveQuantization"]
             )
         )
     return out

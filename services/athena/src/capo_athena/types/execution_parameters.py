@@ -10,10 +10,10 @@ ExecutionParameters: TypeAlias = list[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionParameters) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: ExecutionParameters) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ExecutionParameters:
+def deserialize_json(data: list) -> ExecutionParameters:
     return [item for item in data if item is not None]

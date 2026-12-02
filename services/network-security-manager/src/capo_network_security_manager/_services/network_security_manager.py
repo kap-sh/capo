@@ -112,10 +112,14 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.list_deployment_snapshots_output
     import capo_network_security_manager.types.list_deployments_input
     import capo_network_security_manager.types.list_deployments_output
+    import capo_network_security_manager.types.list_entity_coverages_input
+    import capo_network_security_manager.types.list_entity_coverages_output
     import capo_network_security_manager.types.list_policies_input
     import capo_network_security_manager.types.list_policies_output
     import capo_network_security_manager.types.list_policy_snapshots_input
     import capo_network_security_manager.types.list_policy_snapshots_output
+    import capo_network_security_manager.types.list_protected_resource_coverages_input
+    import capo_network_security_manager.types.list_protected_resource_coverages_output
     import capo_network_security_manager.types.list_resource_associations_input
     import capo_network_security_manager.types.list_resource_associations_output
     import capo_network_security_manager.types.list_resource_synchronization_statuses_input
@@ -146,6 +150,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.put_admin_account_request
     import capo_network_security_manager.types.put_admin_account_response
     import capo_network_security_manager.types.resource_association
+    import capo_network_security_manager.types.resource_coverage_summary
     import capo_network_security_manager.types.resource_identifier
     import capo_network_security_manager.types.resource_synchronization_status_summary
     import capo_network_security_manager.types.rule_firewall_type
@@ -160,6 +165,8 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.scope_reference_list
     import capo_network_security_manager.types.scope_summary
     import capo_network_security_manager.types.sensitive_string
+    import capo_network_security_manager.types.service_resource_type
+    import capo_network_security_manager.types.specialized_scope_type
     import capo_network_security_manager.types.synchronization_status
     import capo_network_security_manager.types.tag_key_list
     import capo_network_security_manager.types.tag_map
@@ -169,6 +176,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.template_firewall_type
     import capo_network_security_manager.types.template_identifier
     import capo_network_security_manager.types.template_name
+    import capo_network_security_manager.types.template_owner
     import capo_network_security_manager.types.template_summary
     import capo_network_security_manager.types.untag_resource_input
     import capo_network_security_manager.types.untag_resource_output
@@ -696,6 +704,200 @@ class NetworkSecurityManagerClient:
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("resource_synchronization_statuses",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_entity_coverages(
+        self,
+        entity_arn: "capo_network_security_manager.types.arn.Arn",
+        *,
+        config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
+        resource_owner_account_id: Optional[
+            "capo_network_security_manager.types.account_id.AccountId"
+        ] = None,
+        max_results: Optional[
+            "capo_network_security_manager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_network_security_manager.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_network_security_manager.types.list_entity_coverages_output.ListEntityCoveragesOutput":
+        """<p>Lists the protected resources that the specified Network Security Manager entity covers. You can filter the results to the resources owned by a single account and page through them. You must call this operation from the administrator account that owns the Network Security Manager entity.</p>
+
+        Args:
+            entity_arn: <p>The Amazon Resource Name (ARN) of the Network Security Manager entity to list covered resources for. The ARN must not include a <code>:DRAFT</code> qualifier.</p>
+            resource_owner_account_id: <p>Filters the results to the protected resources owned by the specified AWS account.</p>
+            max_results: <p>The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+
+        Raises:
+            capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
+            capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
+            capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
+            capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_network_security_manager.types.list_entity_coverages_input.ListEntityCoveragesInput]",
+        ) -> OperationResponse[
+            "capo_network_security_manager.types.list_entity_coverages_output.ListEntityCoveragesOutput"
+        ]:
+            import capo_network_security_manager._operations.piccolo_customer_api_service.list_entity_coverages
+
+            output, http_response = (
+                capo_network_security_manager._operations.piccolo_customer_api_service.list_entity_coverages.list_entity_coverages(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListEntityCoverages")
+        )
+        input_: capo_network_security_manager.types.list_entity_coverages_input.ListEntityCoveragesInput = {
+            "entity_arn": entity_arn
+        }
+        if resource_owner_account_id is not None:
+            input_["resource_owner_account_id"] = resource_owner_account_id
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_entity_coverages(
+        self,
+        entity_arn: "capo_network_security_manager.types.arn.Arn",
+        *,
+        config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
+        resource_owner_account_id: Optional[
+            "capo_network_security_manager.types.account_id.AccountId"
+        ] = None,
+        max_results: Optional[
+            "capo_network_security_manager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_network_security_manager.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_network_security_manager.types.resource_coverage_summary.ResourceCoverageSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_entity_coverages(
+                entity_arn,
+                config_overrides=config_overrides,
+                resource_owner_account_id=resource_owner_account_id,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("resource_coverages",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_protected_resource_coverages(
+        self,
+        resource_arn: "capo_network_security_manager.types.arn.Arn",
+        *,
+        config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
+        entity_type: Optional[
+            "capo_network_security_manager.types.service_resource_type.ServiceResourceType"
+        ] = None,
+        max_results: Optional[
+            "capo_network_security_manager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_network_security_manager.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_network_security_manager.types.list_protected_resource_coverages_output.ListProtectedResourceCoveragesOutput":
+        """<p>Lists the AWS Network Security Manager entities that cover the specified protected resource. You can filter the results by entity type and page through them. You must own the resource.</p>
+
+        Args:
+            resource_arn: <p>The Amazon Resource Name (ARN) of the protected resource to list coverage for. You must own the resource.</p>
+            entity_type: <p>Filters the results by the type of the entity that covers the resource. The only supported value is <code>Policy</code>.</p>
+            max_results: <p>The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
+            next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
+
+        Raises:
+            capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
+            capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
+            capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
+            capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
+            capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_network_security_manager.types.list_protected_resource_coverages_input.ListProtectedResourceCoveragesInput]",
+        ) -> OperationResponse[
+            "capo_network_security_manager.types.list_protected_resource_coverages_output.ListProtectedResourceCoveragesOutput"
+        ]:
+            import capo_network_security_manager._operations.piccolo_customer_api_service.list_protected_resource_coverages
+
+            output, http_response = (
+                capo_network_security_manager._operations.piccolo_customer_api_service.list_protected_resource_coverages.list_protected_resource_coverages(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListProtectedResourceCoverages")
+        )
+        input_: capo_network_security_manager.types.list_protected_resource_coverages_input.ListProtectedResourceCoveragesInput = {
+            "resource_arn": resource_arn
+        }
+        if entity_type is not None:
+            input_["entity_type"] = entity_type
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_protected_resource_coverages(
+        self,
+        resource_arn: "capo_network_security_manager.types.arn.Arn",
+        *,
+        config_overrides: Optional[NetworkSecurityManagerClientConfig] = None,
+        entity_type: Optional[
+            "capo_network_security_manager.types.service_resource_type.ServiceResourceType"
+        ] = None,
+        max_results: Optional[
+            "capo_network_security_manager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_network_security_manager.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_network_security_manager.types.resource_coverage_summary.ResourceCoverageSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_protected_resource_coverages(
+                resource_arn,
+                config_overrides=config_overrides,
+                entity_type=entity_type,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("resource_coverages",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -1460,6 +1662,7 @@ class NetworkSecurityManagerClient:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2125,6 +2328,7 @@ class NetworkSecurityManagerClient:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2674,6 +2878,7 @@ class NetworkSecurityManagerClient:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -2825,6 +3030,9 @@ class NetworkSecurityManagerClient:
         scope_description: Optional[
             "capo_network_security_manager.types.description.Description"
         ] = None,
+        specialized_scope_type: Optional[
+            "capo_network_security_manager.types.specialized_scope_type.SpecializedScopeType"
+        ] = None,
         is_published: Optional[
             "capo_network_security_manager.types.is_published.IsPublished"
         ] = None,
@@ -2837,6 +3045,7 @@ class NetworkSecurityManagerClient:
             scope_name: <p>The name of the scope.</p>
             scope_description: <p>A description of the scope.</p>
             scope_configuration: <p>The configuration that defines which accounts and resources are in scope.</p>
+            specialized_scope_type: <p>The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.</p>
             is_published: <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
             tags: <p>The tags to add to the resource when it is created.</p>
 
@@ -2884,6 +3093,8 @@ class NetworkSecurityManagerClient:
         input_["client_token"] = client_token
         if scope_description is not None:
             input_["scope_description"] = scope_description
+        if specialized_scope_type is not None:
+            input_["specialized_scope_type"] = specialized_scope_type
         if is_published is not None:
             input_["is_published"] = is_published
         if tags is not None:
@@ -3207,6 +3418,7 @@ class NetworkSecurityManagerClient:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -3636,6 +3848,9 @@ class NetworkSecurityManagerClient:
         status: Optional[
             "capo_network_security_manager.types.entity_status_filter.EntityStatusFilter"
         ] = None,
+        template_owner: Optional[
+            "capo_network_security_manager.types.template_owner.TemplateOwner"
+        ] = None,
     ) -> (
         "capo_network_security_manager.types.list_templates_output.ListTemplatesOutput"
     ):
@@ -3645,6 +3860,7 @@ class NetworkSecurityManagerClient:
             max_results: <p>The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned <code>nextToken</code> value in a subsequent call.</p>
             next_token: <p>The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.</p>
             status: <p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>
+            template_owner: <p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>
 
         Raises:
             capo_network_security_manager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient permissions to perform this action.</p>
@@ -3684,6 +3900,8 @@ class NetworkSecurityManagerClient:
             input_["next_token"] = next_token
         if status is not None:
             input_["status"] = status
+        if template_owner is not None:
+            input_["template_owner"] = template_owner
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3706,6 +3924,9 @@ class NetworkSecurityManagerClient:
         status: Optional[
             "capo_network_security_manager.types.entity_status_filter.EntityStatusFilter"
         ] = None,
+        template_owner: Optional[
+            "capo_network_security_manager.types.template_owner.TemplateOwner"
+        ] = None,
     ) -> (
         "Iterator[capo_network_security_manager.types.template_summary.TemplateSummary]"
     ):
@@ -3716,6 +3937,7 @@ class NetworkSecurityManagerClient:
                 max_results=max_results,
                 next_token=_token,
                 status=status,
+                template_owner=template_owner,
             )
             _page = _resolve_path(_response, ("templates",))
             for _item in _page or []:
@@ -3747,6 +3969,7 @@ class NetworkSecurityManagerClient:
             capo_network_security_manager.errors.internal_server_exception.InternalServerException: <p>The request processing failed because of an internal error in the service. This is a retryable error.</p>
             capo_network_security_manager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource was not found. Verify that the resource identifier is correct and that the resource exists, then try your request again.</p>
             capo_network_security_manager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The request would exceed a service quota.</p>
+            capo_network_security_manager.errors.tag_policy_violation_exception.TagPolicyViolationException: <p>The request violates a tag policy that is in effect for the account or organization.</p>
             capo_network_security_manager.errors.throttling_exception.ThrottlingException: <p>The request was denied because of request throttling. Reduce your request rate and try again.</p>
             capo_network_security_manager.errors.validation_exception.ValidationException: <p>The request failed validation. For details, see the <code>reason</code> and <code>fieldList</code> members of the response.</p>
             capo_network_security_manager.errors.UnknownServiceError: The service returned an error code this client does not model.

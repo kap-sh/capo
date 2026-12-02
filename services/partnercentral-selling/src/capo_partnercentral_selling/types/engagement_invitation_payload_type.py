@@ -2,9 +2,11 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The type of payload that an engagement invitation carries. Valid values are <code>OpportunityInvitation</code>, <code>LeadInvitation</code>, and <code>AccountPlanningInvitation</code>.</p>"""
 EngagementInvitationPayloadType: TypeAlias = Literal[
     "OpportunityInvitation",
     "LeadInvitation",
+    "AccountPlanningInvitation",
 ]
 
 

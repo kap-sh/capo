@@ -9,10 +9,10 @@ ColumnNullable: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnNullable) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: ColumnNullable) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ColumnNullable:
+def deserialize_json(data: str) -> ColumnNullable:
     return cast(ColumnNullable, data)

@@ -19,6 +19,7 @@ import capo_network_firewall.errors.resource_not_found_exception
 import capo_network_firewall.errors.throttling_exception
 import capo_network_firewall.types.associate_firewall_policy_request
 import capo_network_firewall.types.associate_firewall_policy_response
+import capo_network_firewall.types.firewall_type
 from capo_network_firewall._protocol.errors import parse_error_metadata_json
 from capo_network_firewall._rule_engine._endpoint_rule_set import (
     EndpointParams,

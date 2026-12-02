@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     import capo_rds.types.master_user_secret
     import capo_rds.types.option_group_membership_list
     import capo_rds.types.pending_modified_values
+    import capo_rds.types.primary_endpoint
     import capo_rds.types.processor_feature_list
     import capo_rds.types.read_replica_db_cluster_identifier_list
     import capo_rds.types.read_replica_db_instance_identifier_list
@@ -58,6 +59,8 @@ class DBInstance(TypedDict, closed=True):
     """<p>The initial database name that you provided (if required) when you created the DB instance. This name is returned for the life of your DB instance. For an RDS for Oracle CDB instance, the name identifies the PDB rather than the CDB.</p>"""
     endpoint: NotRequired["capo_rds.types.endpoint.Endpoint"]
     """<p>The connection endpoint for the DB instance.</p> <note> <p>The endpoint might not be shown for instances with the status of <code>creating</code>.</p> </note>"""
+    primary_endpoint: NotRequired["capo_rds.types.primary_endpoint.PrimaryEndpoint"]
+    """<p>Specifies the connection endpoint for the DB instance that currently has the primary role.</p> <p>This endpoint points to the new primary DB instance after a switchover, so you don't have to connect to a different DNS name.</p> <p>A read replica reports the same primary endpoint as the DB instance it replicates from. When you promote a read replica, it reports its own primary endpoint.</p>"""
     allocated_storage: NotRequired["capo_rds.types.integer.Integer"]
     """<p>The amount of storage in gibibytes (GiB) allocated for the DB instance.</p>"""
     instance_create_time: NotRequired["capo_rds.types.t_stamp.TStamp"]
@@ -293,6 +296,10 @@ class DBInstance(TypedDict, closed=True):
         "capo_rds.types.db_capacity_reservation_identifier.DBCapacityReservationIdentifier"
     ]
     """<p>The identifier of the DB capacity reservation associated with this DB instance. Amazon RDS doesn't return this value if the DB instance doesn't use a DB capacity reservation.</p>"""
+    vpc_networking_enabled: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Indicates whether the DB instance uses VPC networking. For a DB instance in an Aurora PostgreSQL DB cluster without VPC networking, the value is <code>false</code>.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -321,6 +328,12 @@ def serialize_query(
 
         capo_rds.types.endpoint.serialize_query(
             value["endpoint"], pairs, f"{key_prefix}Endpoint"
+        )
+    if "primary_endpoint" in value:
+        import capo_rds.types.primary_endpoint
+
+        capo_rds.types.primary_endpoint.serialize_query(
+            value["primary_endpoint"], pairs, f"{key_prefix}PrimaryEndpoint"
         )
     if "allocated_storage" in value:
         pairs.append((f"{key_prefix}AllocatedStorage", str(value["allocated_storage"])))
@@ -810,6 +823,13 @@ def serialize_query(
                 str(value["db_capacity_reservation_identifier"]),
             )
         )
+    if "vpc_networking_enabled" in value:
+        pairs.append(
+            (
+                f"{key_prefix}VPCNetworkingEnabled",
+                "true" if value["vpc_networking_enabled"] else "false",
+            )
+        )
 
 
 def deserialize_query(el: Element) -> DBInstance:
@@ -837,6 +857,13 @@ def deserialize_query(el: Element) -> DBInstance:
         import capo_rds.types.endpoint
 
         out["endpoint"] = capo_rds.types.endpoint.deserialize_query(child_endpoint)
+    child_primary_endpoint = el.find("PrimaryEndpoint")
+    if child_primary_endpoint is not None:
+        import capo_rds.types.primary_endpoint
+
+        out["primary_endpoint"] = capo_rds.types.primary_endpoint.deserialize_query(
+            child_primary_endpoint
+        )
     child_allocated_storage = el.find("AllocatedStorage")
     if child_allocated_storage is not None:
         out["allocated_storage"] = int(child_allocated_storage.text or "")
@@ -1336,6 +1363,11 @@ def deserialize_query(el: Element) -> DBInstance:
         out["db_capacity_reservation_identifier"] = str(
             child_db_capacity_reservation_identifier.text or ""
         )
+    child_vpc_networking_enabled = el.find("VPCNetworkingEnabled")
+    if child_vpc_networking_enabled is not None:
+        out["vpc_networking_enabled"] = (
+            child_vpc_networking_enabled.text or ""
+        ).lower() == "true"
     return out
 
 

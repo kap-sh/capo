@@ -6,9 +6,11 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_partnercentral_channel.types.account_id
+    import capo_partnercentral_channel.types.account_scope
     import capo_partnercentral_channel.types.arn
     import capo_partnercentral_channel.types.association_type
     import capo_partnercentral_channel.types.catalog
+    import capo_partnercentral_channel.types.channel_contract_id
     import capo_partnercentral_channel.types.date_time
     import capo_partnercentral_channel.types.program_management_account_id
     import capo_partnercentral_channel.types.relationship_display_name
@@ -46,15 +48,25 @@ class RelationshipDetail(TypedDict, closed=True):
     resale_account_model: NotRequired[
         "capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel"
     ]
-    """<p>The resale account model for the relationship.</p>"""
+    """<p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>"""
     sector: NotRequired["capo_partnercentral_channel.types.sector.Sector"]
     """<p>The business sector for the relationship.</p>"""
+    account_scope: NotRequired[
+        "capo_partnercentral_channel.types.account_scope.AccountScope"
+    ]
+    """<p>The account scope of the managed services relationship. Applies only to managed services relationships.</p>"""
+    channel_contract_id: NotRequired[
+        "capo_partnercentral_channel.types.channel_contract_id.ChannelContractId"
+    ]
+    """<p>The identifier of the channel contract currently in effect for the relationship. Applies only to managed services relationships.</p>"""
     created_at: NotRequired["capo_partnercentral_channel.types.date_time.DateTime"]
     """<p>The timestamp when the relationship was created.</p>"""
     updated_at: NotRequired["capo_partnercentral_channel.types.date_time.DateTime"]
     """<p>The timestamp when the relationship was last updated.</p>"""
     start_date: NotRequired["capo_partnercentral_channel.types.date_time.DateTime"]
     """<p>The start date of the relationship.</p>"""
+    end_date: NotRequired["capo_partnercentral_channel.types.date_time.DateTime"]
+    """<p>The end date of the relationship.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -96,6 +108,16 @@ def serialize_aws_json_1_0(value: RelationshipDetail) -> dict:
         out["sector"] = capo_partnercentral_channel.types.sector.serialize_aws_json_1_0(
             value["sector"]
         )
+    if "account_scope" in value:
+        import capo_partnercentral_channel.types.account_scope
+
+        out["accountScope"] = (
+            capo_partnercentral_channel.types.account_scope.serialize_aws_json_1_0(
+                value["account_scope"]
+            )
+        )
+    if "channel_contract_id" in value:
+        out["channelContractId"] = value["channel_contract_id"]
     if "created_at" in value:
         import capo_partnercentral_channel.types.date_time
 
@@ -118,6 +140,14 @@ def serialize_aws_json_1_0(value: RelationshipDetail) -> dict:
         out["startDate"] = (
             capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
                 value["start_date"]
+            )
+        )
+    if "end_date" in value:
+        import capo_partnercentral_channel.types.date_time
+
+        out["endDate"] = (
+            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
+                value["end_date"]
             )
         )
     return out
@@ -163,6 +193,16 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
                 data["sector"]
             )
         )
+    if data.get("accountScope") is not None:
+        import capo_partnercentral_channel.types.account_scope
+
+        out["account_scope"] = (
+            capo_partnercentral_channel.types.account_scope.deserialize_aws_json_1_0(
+                data["accountScope"]
+            )
+        )
+    if data.get("channelContractId") is not None:
+        out["channel_contract_id"] = data["channelContractId"]
     if data.get("createdAt") is not None:
         import capo_partnercentral_channel.types.date_time
 
@@ -185,6 +225,14 @@ def deserialize_aws_json_1_0(data: dict) -> RelationshipDetail:
         out["start_date"] = (
             capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
                 data["startDate"]
+            )
+        )
+    if data.get("endDate") is not None:
+        import capo_partnercentral_channel.types.date_time
+
+        out["end_date"] = (
+            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+                data["endDate"]
             )
         )
     return out

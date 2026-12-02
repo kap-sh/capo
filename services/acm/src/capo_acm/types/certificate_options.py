@@ -14,7 +14,7 @@ class CertificateOptions(TypedDict, closed=True):
     certificate_transparency_logging_preference: NotRequired[
         "capo_acm.types.certificate_transparency_logging_preference.CertificateTransparencyLoggingPreference"
     ]
-    """<p>This parameter has been deprecated. Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log.</p>"""
+    """<p>This parameter has been deprecated. Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log.</p>"""
     export: NotRequired["capo_acm.types.certificate_export.CertificateExport"]
     """<p>You can opt in to allow the export of your certificates by specifying <code>ENABLED</code>. You cannot update the value of <code>Export</code> after the the certificate is created.</p>"""
     validation_method: NotRequired["capo_acm.types.validation_method.ValidationMethod"]

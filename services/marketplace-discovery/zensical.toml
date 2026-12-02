@@ -25,6 +25,7 @@ nav = [
       "sync-client/operations/get_offer_terms.md",
       "sync-client/operations/get_product.md",
       "sync-client/operations/list_fulfillment_options.md",
+      "sync-client/operations/list_listing_attributes.md",
       "sync-client/operations/list_purchase_options.md",
       "sync-client/operations/search_facets.md",
       "sync-client/operations/search_listings.md",
@@ -32,6 +33,7 @@ nav = [
     { "Paginators" = [
       "sync-client/paginators/iter_get_offer_terms.md",
       "sync-client/paginators/iter_list_fulfillment_options.md",
+      "sync-client/paginators/iter_list_listing_attributes.md",
       "sync-client/paginators/iter_list_purchase_options.md",
       "sync-client/paginators/iter_search_facets.md",
       "sync-client/paginators/iter_search_listings.md",
@@ -46,6 +48,7 @@ nav = [
       "async-client/operations/get_offer_terms.md",
       "async-client/operations/get_product.md",
       "async-client/operations/list_fulfillment_options.md",
+      "async-client/operations/list_listing_attributes.md",
       "async-client/operations/list_purchase_options.md",
       "async-client/operations/search_facets.md",
       "async-client/operations/search_listings.md",
@@ -53,6 +56,7 @@ nav = [
     { "Paginators" = [
       "async-client/paginators/iter_get_offer_terms.md",
       "async-client/paginators/iter_list_fulfillment_options.md",
+      "async-client/paginators/iter_list_listing_attributes.md",
       "async-client/paginators/iter_list_purchase_options.md",
       "async-client/paginators/iter_search_facets.md",
       "async-client/paginators/iter_search_listings.md",

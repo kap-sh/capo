@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_glue.types.glossary_long_description
-    import capo_glue.types.glossary_short_description
     import capo_glue.types.glossary_term_id
     import capo_glue.types.glossary_term_name
     import capo_glue.types.hash_string
+    import capo_glue.types.update_glossary_term_long_description
+    import capo_glue.types.update_glossary_term_short_description
 
 
 class UpdateGlossaryTermRequest(TypedDict, closed=True):
@@ -18,13 +18,13 @@ class UpdateGlossaryTermRequest(TypedDict, closed=True):
     name: NotRequired["capo_glue.types.glossary_term_name.GlossaryTermName"]
     """<p>The updated name of the glossary term.</p>"""
     short_description: NotRequired[
-        "capo_glue.types.glossary_short_description.GlossaryShortDescription"
+        "capo_glue.types.update_glossary_term_short_description.UpdateGlossaryTermShortDescription"
     ]
-    """<p>The updated short description of the glossary term.</p>"""
+    """The new short description. Omit it to keep the current one; set it to an empty string to clear it."""
     long_description: NotRequired[
-        "capo_glue.types.glossary_long_description.GlossaryLongDescription"
+        "capo_glue.types.update_glossary_term_long_description.UpdateGlossaryTermLongDescription"
     ]
-    """<p>The updated long description of the glossary term.</p>"""
+    """The new long description. Omit it to keep the current one; set it to an empty string to clear it."""
     client_token: NotRequired["capo_glue.types.hash_string.HashString"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
 

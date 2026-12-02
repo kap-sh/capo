@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     import capo_continuum.types.exploit_effect
     import capo_continuum.types.validation_proof_code
     import capo_continuum.types.validation_proof_output
+    import capo_continuum.types.validation_proof_result_materials
+    import capo_continuum.types.validation_proof_setting
 
 
 class ValidationExecutedProof(TypedDict, closed=True):
@@ -21,6 +23,14 @@ class ValidationExecutedProof(TypedDict, closed=True):
     """What the execution printed, including the agent's own PASS/FAIL assertions. Absent when the run printed nothing retained."""
     observed_effect: NotRequired["capo_continuum.types.exploit_effect.ExploitEffect"]
     """Effect the execution actually produced. `observedEffect` rather than `effect`: this one was witnessed, and the name has to stay distinguishable from `ValidationSourceAnalysis.inferredEffect`, which was not."""
+    setting: NotRequired[
+        "capo_continuum.types.validation_proof_setting.ValidationProofSetting"
+    ]
+    """Agent-declared real boundary, conditions and substitutions. Absent: not recorded."""
+    result_materials: NotRequired[
+        "capo_continuum.types.validation_proof_result_materials.ValidationProofResultMaterials"
+    ]
+    """Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded."""
 
 
 # --- restJson1 ser/de ---
@@ -42,6 +52,20 @@ def serialize_json(value: ValidationExecutedProof) -> dict:
 
         out["observedEffect"] = capo_continuum.types.exploit_effect.serialize_json(
             value["observed_effect"]
+        )
+    if "setting" in value:
+        import capo_continuum.types.validation_proof_setting
+
+        out["setting"] = capo_continuum.types.validation_proof_setting.serialize_json(
+            value["setting"]
+        )
+    if "result_materials" in value:
+        import capo_continuum.types.validation_proof_result_materials
+
+        out["resultMaterials"] = (
+            capo_continuum.types.validation_proof_result_materials.serialize_json(
+                value["result_materials"]
+            )
         )
     return out
 
@@ -67,5 +91,19 @@ def deserialize_json(data: dict) -> ValidationExecutedProof:
 
         out["observed_effect"] = capo_continuum.types.exploit_effect.deserialize_json(
             data["observedEffect"]
+        )
+    if data.get("setting") is not None:
+        import capo_continuum.types.validation_proof_setting
+
+        out["setting"] = capo_continuum.types.validation_proof_setting.deserialize_json(
+            data["setting"]
+        )
+    if data.get("resultMaterials") is not None:
+        import capo_continuum.types.validation_proof_result_materials
+
+        out["result_materials"] = (
+            capo_continuum.types.validation_proof_result_materials.deserialize_json(
+                data["resultMaterials"]
+            )
         )
     return out

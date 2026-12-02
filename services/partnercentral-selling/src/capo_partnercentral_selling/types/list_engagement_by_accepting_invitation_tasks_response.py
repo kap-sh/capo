@@ -14,7 +14,7 @@ class ListEngagementByAcceptingInvitationTasksResponse(TypedDict, closed=True):
     ]
     """<p> An array of <code>EngagementByAcceptingInvitationTaskSummary</code> objects, each representing a task that matches the specified filters. The array may be empty if no tasks match the criteria. </p>"""
     next_token: NotRequired["str"]
-    """<p> A token used for pagination to retrieve the next page of results.If there are more results available, this field will contain a token that can be used in a subsequent API call to retrieve the next page. If there are no more results, this field will be null or an empty string. </p>"""
+    """<p>A token used for pagination to retrieve the next page of results.If there are more results available, this field will contain a token that can be used in a subsequent API call to retrieve the next page. If there are no more results, this field will be null or an empty string. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

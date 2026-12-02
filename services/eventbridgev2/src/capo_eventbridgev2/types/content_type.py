@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Content type of the event data."""
+"""<p>Content type of the event data.</p>"""
 ContentType: TypeAlias = str

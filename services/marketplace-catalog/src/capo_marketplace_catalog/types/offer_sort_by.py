@@ -7,6 +7,7 @@ OfferSortBy: TypeAlias = Literal[
     "Name",
     "ProductId",
     "ResaleAuthorizationId",
+    "SubsidiaryAuthorizationId",
     "ReleaseDate",
     "AvailabilityEndDate",
     "BuyerAccounts",

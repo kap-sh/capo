@@ -11,9 +11,11 @@ if TYPE_CHECKING:
     import capo_route_53.types.child_health_check_list
     import capo_route_53.types.disabled
     import capo_route_53.types.enable_sni
+    import capo_route_53.types.endpoint_type
     import capo_route_53.types.failure_threshold
     import capo_route_53.types.fully_qualified_domain_name
     import capo_route_53.types.health_check_region_list
+    import capo_route_53.types.health_check_source_id
     import capo_route_53.types.health_check_type
     import capo_route_53.types.health_threshold
     import capo_route_53.types.insufficient_data_health_status
@@ -29,7 +31,7 @@ if TYPE_CHECKING:
 
 class HealthCheckConfig(TypedDict, closed=True):
     ip_address: NotRequired["capo_route_53.types.ip_address.IPAddress"]
-    """<p>The IPv4 or IPv6 IP address of the endpoint that you want Amazon Route 53 to perform health checks on. If you don't specify a value for <code>IPAddress</code>, Route 53 sends a DNS request to resolve the domain name that you specify in <code>FullyQualifiedDomainName</code> at the interval that you specify in <code>RequestInterval</code>. Using an IP address returned by DNS, Route 53 then checks the health of the endpoint.</p> <p>Use one of the following formats for the value of <code>IPAddress</code>: </p> <ul> <li> <p> <b>IPv4 address</b>: four values between 0 and 255, separated by periods (.), for example, <code>192.0.2.44</code>.</p> </li> <li> <p> <b>IPv6 address</b>: eight groups of four hexadecimal values, separated by colons (:), for example, <code>2001:0db8:85a3:0000:0000:abcd:0001:2345</code>. You can also shorten IPv6 addresses as described in RFC 5952, for example, <code>2001:db8:85a3::abcd:1:2345</code>.</p> </li> </ul> <p>If the endpoint is an EC2 instance, we recommend that you create an Elastic IP address, associate it with your EC2 instance, and specify the Elastic IP address for <code>IPAddress</code>. This ensures that the IP address of your instance will never change.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-FullyQualifiedDomainName">FullyQualifiedDomainName</a>. </p> <p>Constraints: Route 53 can't check the health of endpoints for which the IP address is in local, private, non-routable, or multicast ranges. For more information about IP addresses for which you can't create health checks, see the following documents:</p> <ul> <li> <p> <a href="https://tools.ietf.org/html/rfc5735">RFC 5735, Special Use IPv4 Addresses</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc6598">RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc5156">RFC 5156, Special-Use IPv6 Addresses</a> </p> </li> </ul> <p>When the value of <code>Type</code> is <code>CALCULATED</code> or <code>CLOUDWATCH_METRIC</code>, omit <code>IPAddress</code>.</p>"""
+    """<p>The IPv4 or IPv6 IP address of the endpoint that you want Amazon Route 53 to perform health checks on. If you don't specify a value for <code>IPAddress</code>, Route 53 sends a DNS request to resolve the domain name that you specify in <code>FullyQualifiedDomainName</code> at the interval that you specify in <code>RequestInterval</code>. Using an IP address returned by DNS, Route 53 then checks the health of the endpoint.</p> <p>Use one of the following formats for the value of <code>IPAddress</code>: </p> <ul> <li> <p> <b>IPv4 address</b>: four values between 0 and 255, separated by periods (.), for example, <code>192.0.2.44</code>.</p> </li> <li> <p> <b>IPv6 address</b>: eight groups of four hexadecimal values, separated by colons (:), for example, <code>2001:0db8:85a3:0000:0000:abcd:0001:2345</code>. You can also shorten IPv6 addresses as described in RFC 5952, for example, <code>2001:db8:85a3::abcd:1:2345</code>.</p> </li> </ul> <p>For a public health check, if the endpoint is an EC2 instance, we recommend that you create an Elastic IP address, associate it with your EC2 instance, and specify the Elastic IP address for <code>IPAddress</code>. This ensures that the IP address of your instance will never change.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-FullyQualifiedDomainName">FullyQualifiedDomainName</a>. </p> <p>Constraints: For a public health check (<code>EndpointType</code> of <code>PUBLIC</code>, the default), Route 53 can't check the health of endpoints for which the IP address is in local, private, non-routable, or multicast ranges. For more information about IP addresses for which you can't create public health checks, see the following documents:</p> <ul> <li> <p> <a href="https://tools.ietf.org/html/rfc5735">RFC 5735, Special Use IPv4 Addresses</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc6598">RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc5156">RFC 5156, Special-Use IPv6 Addresses</a> </p> </li> </ul> <p>For a private endpoint health check (<code>EndpointType</code> of <code>PRIVATE</code>), if you specify <code>IPAddress</code>, it must be a private IPv4 or IPv6 address. Route 53 sends health checks to it from the health check source that you specify in <code>HealthCheckSourceId</code>.</p> <p>When the value of <code>Type</code> is <code>CALCULATED</code> or <code>CLOUDWATCH_METRIC</code>, omit <code>IPAddress</code>.</p>"""
     port: NotRequired["capo_route_53.types.port.Port"]
     """<p>The port on the endpoint that you want Amazon Route 53 to perform health checks on.</p> <note> <p>Don't specify a value for <code>Port</code> when you specify a value for <code>Type</code> of <code>CLOUDWATCH_METRIC</code> or <code>CALCULATED</code>.</p> </note>"""
     type: "capo_route_53.types.health_check_type.HealthCheckType"
@@ -82,6 +84,12 @@ class HealthCheckConfig(TypedDict, closed=True):
         "capo_route_53.types.routing_control_arn.RoutingControlArn"
     ]
     """<p>The Amazon Resource Name (ARN) for the Route 53 Application Recovery Controller routing control.</p> <p>For more information about Route 53 Application Recovery Controller, see <a href="https://docs.aws.amazon.com/r53recovery/latest/dg/what-is-route-53-recovery.html">Route 53 Application Recovery Controller Developer Guide.</a>.</p>"""
+    endpoint_type: NotRequired["capo_route_53.types.endpoint_type.EndpointType"]
+    """<p>Specifies whether the health check targets a public endpoint or a private endpoint in a virtual private cloud (VPC). Valid values:</p> <ul> <li> <p> <code>PUBLIC</code>: The health check targets an endpoint that is reachable over the internet. This is the default.</p> </li> <li> <p> <code>PRIVATE</code>: The health check targets a private endpoint in your virtual private cloud. You must also specify <code>HealthCheckSourceId</code>. <code>PRIVATE</code> isn't supported for health checks with a <code>Type</code> of <code>CALCULATED</code>, <code>CLOUDWATCH_METRIC</code>, or <code>RECOVERY_CONTROL</code>.</p> </li> </ul> <important> <p>You can't change the value of <code>EndpointType</code> after you create a health check.</p> </important>"""
+    health_check_source_id: NotRequired[
+        "capo_route_53.types.health_check_source_id.HealthCheckSourceId"
+    ]
+    """<p>The ID of the health check source that Route 53 uses to send health checks to a private endpoint. Required when <code>EndpointType</code> is <code>PRIVATE</code>.</p> <p>You can change <code>HealthCheckSourceId</code> on an existing private health check. You can't add it to a public health check.</p> <p>Each health check source supports a limited number of active health checks. If you reach that limit, specify a different health check source.</p>"""
 
 
 # --- restXml ser/de ---
@@ -144,6 +152,16 @@ def serialize_xml(value: HealthCheckConfig, parent: Element, tag: str) -> None:
         )
     if "routing_control_arn" in value:
         SubElement(el, "RoutingControlArn").text = str(value["routing_control_arn"])
+    if "endpoint_type" in value:
+        import capo_route_53.types.endpoint_type
+
+        capo_route_53.types.endpoint_type.serialize_xml(
+            value["endpoint_type"], el, "EndpointType"
+        )
+    if "health_check_source_id" in value:
+        SubElement(el, "HealthCheckSourceId").text = str(
+            value["health_check_source_id"]
+        )
 
 
 def deserialize_xml(el: Element) -> HealthCheckConfig:
@@ -232,4 +250,14 @@ def deserialize_xml(el: Element) -> HealthCheckConfig:
     child_routing_control_arn = el.find("RoutingControlArn")
     if child_routing_control_arn is not None:
         out["routing_control_arn"] = str(child_routing_control_arn.text or "")
+    child_endpoint_type = el.find("EndpointType")
+    if child_endpoint_type is not None:
+        import capo_route_53.types.endpoint_type
+
+        out["endpoint_type"] = capo_route_53.types.endpoint_type.deserialize_xml(
+            child_endpoint_type
+        )
+    child_health_check_source_id = el.find("HealthCheckSourceId")
+    if child_health_check_source_id is not None:
+        out["health_check_source_id"] = str(child_health_check_source_id.text or "")
     return out

@@ -22,27 +22,22 @@ class CreatePreparedStatementInput(TypedDict, closed=True):
     """<p>The description of the prepared statement.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePreparedStatementInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreatePreparedStatementInput) -> dict:
     out: dict = {}
     out["StatementName"] = value["statement_name"]
-    out["WorkGroup"] = value["work_group"]
     out["QueryStatement"] = value["query_statement"]
     if "description" in value:
         out["Description"] = value["description"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreatePreparedStatementInput:
+def deserialize_json(data: dict) -> CreatePreparedStatementInput:
     out: CreatePreparedStatementInput = {}  # type: ignore[typeddict-item]
     if data.get("StatementName") is not None:
         out["statement_name"] = data["StatementName"]
     else:
         out["statement_name"] = ""
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     if data.get("QueryStatement") is not None:
         out["query_statement"] = data["QueryStatement"]
     else:

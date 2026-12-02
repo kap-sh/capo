@@ -8,7 +8,7 @@ from capo_continuum.errors import ServiceError
 
 class ResourceNotFoundException_(TypedDict, closed=True):
     message: "str"
-    """Description of the resource that was not found."""
+    """<p>Error description.</p>"""
 
 
 # --- restJson1 ser/de ---

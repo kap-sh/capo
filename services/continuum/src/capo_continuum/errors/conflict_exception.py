@@ -8,7 +8,7 @@ from capo_continuum.errors import ServiceError
 
 class ConflictException_(TypedDict, closed=True):
     message: "str"
-    """Description of the conflict."""
+    """<p>Error description.</p>"""
 
 
 # --- restJson1 ser/de ---

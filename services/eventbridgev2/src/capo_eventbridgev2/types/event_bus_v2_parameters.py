@@ -14,15 +14,15 @@ class EventBusV2Parameters(TypedDict, closed=True):
     metadata: NotRequired[
         "capo_eventbridgev2.types.event_bus_v2_metadata_map.EventBusV2MetadataMap"
     ]
-    """Customer-defined metadata forwarded with each event."""
+    """<p>Customer-defined metadata forwarded with each event.</p>"""
     system_metadata: NotRequired[
         "capo_eventbridgev2.types.event_bus_v2_system_metadata.EventBusV2SystemMetadata"
     ]
-    """Customer-controllable system metadata attached to each forwarded event."""
+    """<p>Customer-controllable system metadata attached to each forwarded event.</p>"""
     deduplication_configuration: NotRequired[
         "capo_eventbridgev2.types.deduplication_configuration.DeduplicationConfiguration"
     ]
-    """Deduplication settings applied to the forwarded events on the downstream bus."""
+    """<p>Deduplication settings applied to the forwarded events on the downstream bus.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

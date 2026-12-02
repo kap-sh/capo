@@ -18,6 +18,7 @@ import capo_backup.errors.resource_not_found_exception
 import capo_backup.errors.service_unavailable_exception
 import capo_backup.types.backup_vault_events
 import capo_backup.types.put_backup_vault_notifications_input
+import capo_backup.types.reports_in_s3_configuration
 from capo_backup._protocol.errors import parse_error_metadata_json
 from capo_backup._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_backup._services._pipeline import (

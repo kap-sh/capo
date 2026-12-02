@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A two-letter country code, such as <code>US</code>.</p>"""
 CountryCode: TypeAlias = Literal[
     "US",
     "AF",

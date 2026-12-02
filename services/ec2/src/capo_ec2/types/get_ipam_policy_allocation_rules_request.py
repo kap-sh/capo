@@ -28,7 +28,7 @@ class GetIpamPolicyAllocationRulesRequest(TypedDict, closed=True):
     resource_type: NotRequired[
         "capo_ec2.types.ipam_policy_resource_type.IpamPolicyResourceType"
     ]
-    """<p>The resource type for which to get the allocation rules.</p> <p>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:</p> <ul> <li> <p>Elastic IP addresses</p> </li> </ul>"""
+    """<p>The resource type for which to get the allocation rules.</p> <p>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:</p> <ul> <li> <p>Elastic IP addresses</p> </li> <li> <p>Application Load Balancers</p> </li> <li> <p>Amazon RDS</p> </li> <li> <p>NAT gateways in regional availability mode</p> </li> <li> <p>Lambda Network Connector</p> </li> <li> <p>Automated Internet Firewall</p> </li> </ul>"""
     max_results: NotRequired["capo_ec2.types.ipam_max_results.IpamMaxResults"]
     """<p>The maximum number of results to return in a single call.</p>"""
     next_token: NotRequired["capo_ec2.types.next_token.NextToken"]

@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     import capo_continuum.types.finding_validation
     import capo_continuum.types.finding_vulnerability_list
     import capo_continuum.types.issue_id
+    import capo_continuum.types.not_pursued_reason
     import capo_continuum.types.scan_run_id
     import capo_continuum.types.source_finding_id
 
@@ -168,6 +169,10 @@ class GetCodeFindingOutput(TypedDict, closed=True):
     """The issue Continuum created from this finding."""
     completed_at: NotRequired["datetime.datetime"]
     """When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight."""
+    not_pursued_reason: NotRequired[
+        "capo_continuum.types.not_pursued_reason.NotPursuedReason"
+    ]
+    """May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE."""
 
 
 # --- restJson1 ser/de ---
@@ -360,6 +365,14 @@ def serialize_json(value: GetCodeFindingOutput) -> dict:
 
         out["completedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
             value["completed_at"]
+        )
+    if "not_pursued_reason" in value:
+        import capo_continuum.types.not_pursued_reason
+
+        out["notPursuedReason"] = (
+            capo_continuum.types.not_pursued_reason.serialize_json(
+                value["not_pursued_reason"]
+            )
         )
     return out
 
@@ -607,5 +620,13 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
 
         out["completed_at"] = datetime.datetime.fromisoformat(
             data["completedAt"].replace("Z", "+00:00")
+        )
+    if data.get("notPursuedReason") is not None:
+        import capo_continuum.types.not_pursued_reason
+
+        out["not_pursued_reason"] = (
+            capo_continuum.types.not_pursued_reason.deserialize_json(
+                data["notPursuedReason"]
+            )
         )
     return out

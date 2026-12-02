@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A three-letter ISO 4217 currency code, such as <code>USD</code>.</p>"""
 CurrencyCode: TypeAlias = Literal[
     "USD",
     "EUR",

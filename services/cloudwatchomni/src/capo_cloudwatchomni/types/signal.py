@@ -9,6 +9,7 @@ Signal: TypeAlias = Literal[
     "TRACES",
     "CONFIG",
     "UNKNOWN",
+    "PROFILES",
 ]
 
 

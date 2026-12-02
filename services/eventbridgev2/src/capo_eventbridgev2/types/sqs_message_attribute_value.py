@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class SqsMessageAttributeValue(TypedDict, closed=True):
     data_type: "capo_eventbridgev2.types.string.String"
-    """Attribute data type. Requiredness, the accepted vocabulary, and any custom label belong to SQS, which rejects an attribute without a data type on delivery."""
+    """<p>Attribute data type. Requiredness, the accepted vocabulary, and any custom label belong to SQS, which rejects an attribute without a data type on delivery.</p>"""
     string_value: NotRequired["capo_eventbridgev2.types.string.String"]
-    """String attribute value. A JSONata expression resolves once per delivered event."""
+    """<p>String attribute value. A JSONata expression resolves once per delivered event.</p>"""
     binary_value: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Base64-encoded literal binary attribute value."""
+    """<p>Base64-encoded literal binary attribute value.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

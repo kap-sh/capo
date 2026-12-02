@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_route53resolver.types.category
     import capo_route53resolver.types.creator_request_id
     import capo_route53resolver.types.domain_list_type
+    import capo_route53resolver.types.firewall_domain_list_status
     import capo_route53resolver.types.name
     import capo_route53resolver.types.resource_id
     import capo_route53resolver.types.service_principle
@@ -35,6 +36,18 @@ class FirewallDomainListMetadata(TypedDict, closed=True):
     """<p>The type of the managed domain list, for example <code>THREAT</code>.</p>"""
     category: NotRequired["capo_route53resolver.types.category.Category"]
     """<p>The category of the domain list.</p>"""
+    firewall_rule_group_id: NotRequired[
+        "capo_route53resolver.types.resource_id.ResourceId"
+    ]
+    """<p>For an AutoAllowlist domain list, the ID of the firewall rule group that contains the auto-allowlist rule that owns this domain list. Use it to navigate to the rule group and its VPC associations. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
+    firewall_threat_protection_id: NotRequired[
+        "capo_route53resolver.types.resource_id.ResourceId"
+    ]
+    """<p>For an AutoAllowlist domain list, the threat protection ID of the auto-allowlist rule that owns this domain list. Provide it to <a>ListFirewallRuleDomains</a> to review the observed, allowed, and denied domains. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>.</p>"""
+    status: NotRequired[
+        "capo_route53resolver.types.firewall_domain_list_status.FirewallDomainListStatus"
+    ]
+    """<p>For an AutoAllowlist domain list, the status of the list: <code>IMPORTING</code> while domains are being copied from the source domain list specified at rule creation, <code>COMPLETE_IMPORT_FAILED</code> if that copy failed, <code>UPDATING</code> while a change made with <a>UpdateFirewallDomains</a> is being applied, <code>COMPLETE</code> otherwise, and <code>DELETING</code> while the owning rule is being deleted. The first change that you make after a failed copy replaces <code>COMPLETE_IMPORT_FAILED</code> with <code>UPDATING</code> and then <code>COMPLETE</code>. Present only when <code>ManagedListType</code> is <code>AUTOALLOWLIST</code>. Use <a>GetFirewallDomainList</a> for the status of other domain lists.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -60,6 +73,18 @@ def serialize_aws_json_1_1(value: FirewallDomainListMetadata) -> dict:
         )
     if "category" in value:
         out["Category"] = value["category"]
+    if "firewall_rule_group_id" in value:
+        out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
+    if "firewall_threat_protection_id" in value:
+        out["FirewallThreatProtectionId"] = value["firewall_threat_protection_id"]
+    if "status" in value:
+        import capo_route53resolver.types.firewall_domain_list_status
+
+        out["Status"] = (
+            capo_route53resolver.types.firewall_domain_list_status.serialize_aws_json_1_1(
+                value["status"]
+            )
+        )
     return out
 
 
@@ -85,4 +110,16 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallDomainListMetadata:
         )
     if data.get("Category") is not None:
         out["category"] = data["Category"]
+    if data.get("FirewallRuleGroupId") is not None:
+        out["firewall_rule_group_id"] = data["FirewallRuleGroupId"]
+    if data.get("FirewallThreatProtectionId") is not None:
+        out["firewall_threat_protection_id"] = data["FirewallThreatProtectionId"]
+    if data.get("Status") is not None:
+        import capo_route53resolver.types.firewall_domain_list_status
+
+        out["status"] = (
+            capo_route53resolver.types.firewall_domain_list_status.deserialize_aws_json_1_1(
+                data["Status"]
+            )
+        )
     return out

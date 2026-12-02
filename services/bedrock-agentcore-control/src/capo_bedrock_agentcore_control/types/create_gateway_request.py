@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.kms_key_arn
     import capo_bedrock_agentcore_control.types.role_arn
     import capo_bedrock_agentcore_control.types.tags_map
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
 
 
 class CreateGatewayRequest(TypedDict, closed=True):
@@ -72,6 +73,10 @@ class CreateGatewayRequest(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.domain_override.DomainOverride"
     ]
     """<p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -154,6 +159,8 @@ def serialize_json(value: CreateGatewayRequest) -> dict:
                 value["domain_override"]
             )
         )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     return out
 
 
@@ -249,6 +256,8 @@ def deserialize_json(data: dict) -> CreateGatewayRequest:
                 data["domainOverride"]
             )
         )
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     return out
 
 

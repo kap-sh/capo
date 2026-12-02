@@ -11,6 +11,8 @@ Metric: TypeAlias = Literal[
     "UsageQuantity",
     "NormalizedUsageAmount",
     "Hours",
+    "PublicOnDemandCost",
+    "EstimatedContractedCost",
 ]
 
 

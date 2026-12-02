@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 class GitHubAuthorizationConfiguration(TypedDict, closed=True):
     authorization_code: "capo_continuum.types.authorization_code.AuthorizationCode"
-    """The OAuth authorization code returned by GitHub after the user authorizes the application."""
+    """OAuth authorization code returned by GitHub after the user authorizes the application."""
     state: "capo_continuum.types.o_auth_state.OAuthState"
-    """The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization."""
+    """Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once."""
     redirect_url: NotRequired["capo_continuum.types.redirect_url.RedirectUrl"]
-    """The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation."""
+    """Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned."""
 
 
 # --- restJson1 ser/de ---
@@ -50,4 +50,6 @@ def redact_sensitive(value: GitHubAuthorizationConfiguration) -> dict[str, Any]:
         out["authorization_code"] = "*** Sensitive Data Redacted ***"
     if "state" in value:
         out["state"] = "*** Sensitive Data Redacted ***"
+    if "redirect_url" in value:
+        out["redirect_url"] = "*** Sensitive Data Redacted ***"
     return out

@@ -20,6 +20,7 @@ import capo_dlm.types.get_lifecycle_policies_request
 import capo_dlm.types.get_lifecycle_policies_response
 import capo_dlm.types.gettable_policy_state_values
 import capo_dlm.types.lifecycle_policy_summary_list
+import capo_dlm.types.policy_class_values
 import capo_dlm.types.policy_id_list
 import capo_dlm.types.resource_type_values_list
 import capo_dlm.types.tags_to_add_filter_list
@@ -122,6 +123,7 @@ def build_request(
     )  # noqa: F841
     import capo_dlm.types.default_policies_type_values
     import capo_dlm.types.gettable_policy_state_values
+    import capo_dlm.types.policy_class_values
     import capo_dlm.types.resource_type_values
 
     url = endpoint.url.rstrip("/") + "/policies"
@@ -158,6 +160,15 @@ def build_request(
                 "defaultPolicyType",
                 capo_dlm.types.default_policies_type_values.serialize_json(
                     input_["default_policy_type"]
+                ),
+            )
+        )
+    if "policy_class" in input_:
+        params.append(
+            (
+                "policyClass",
+                capo_dlm.types.policy_class_values.serialize_json(
+                    input_["policy_class"]
                 ),
             )
         )

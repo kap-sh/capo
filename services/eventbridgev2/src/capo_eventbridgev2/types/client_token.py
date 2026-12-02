@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted."""
+"""<p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>"""
 ClientToken: TypeAlias = str

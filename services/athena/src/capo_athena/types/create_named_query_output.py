@@ -13,15 +13,15 @@ class CreateNamedQueryOutput(TypedDict, closed=True):
     """<p>The unique ID of the query.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNamedQueryOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateNamedQueryOutput) -> dict:
     out: dict = {}
     if "named_query_id" in value:
         out["NamedQueryId"] = value["named_query_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateNamedQueryOutput:
+def deserialize_json(data: dict) -> CreateNamedQueryOutput:
     out: CreateNamedQueryOutput = {}  # type: ignore[typeddict-item]
     if data.get("NamedQueryId") is not None:
         out["named_query_id"] = data["NamedQueryId"]

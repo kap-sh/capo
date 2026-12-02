@@ -12,7 +12,10 @@ if TYPE_CHECKING:
     import capo_inspector2.types.package_manager
     import capo_inspector2.types.package_name
     import capo_inspector2.types.package_release
+    import capo_inspector2.types.package_url
     import capo_inspector2.types.package_version
+    import capo_inspector2.types.runtime_reachability
+    import capo_inspector2.types.runtime_reachability_reason
     import capo_inspector2.types.source_layer_hash
     import capo_inspector2.types.vulnerable_package_remediation
 
@@ -48,6 +51,16 @@ class VulnerablePackage(TypedDict, closed=True):
         "capo_inspector2.types.lambda_layer_arn.LambdaLayerArn"
     ]
     """<p>The Amazon Resource Number (ARN) of the Amazon Web Services Lambda function affected by a finding.</p>"""
+    runtime_reachability: NotRequired[
+        "capo_inspector2.types.runtime_reachability.RuntimeReachability"
+    ]
+    """<p>The runtime reachability status of the vulnerable package. For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-runtime-reachability.html">Understanding runtime reachability</a> in the Amazon Inspector user guide.</p>"""
+    runtime_reachability_reason: NotRequired[
+        "capo_inspector2.types.runtime_reachability_reason.RuntimeReachabilityReason"
+    ]
+    """<p>The reason for the runtime reachability status of the vulnerable package. For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-runtime-reachability.html">Understanding runtime reachability</a> in the Amazon Inspector user guide.</p>"""
+    purl: NotRequired["capo_inspector2.types.package_url.PackageUrl"]
+    """<p>The package URL (purl) of the vulnerable package.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -72,6 +85,12 @@ def serialize_json(value: VulnerablePackage) -> dict:
         out["remediation"] = value["remediation"]
     if "source_lambda_layer_arn" in value:
         out["sourceLambdaLayerArn"] = value["source_lambda_layer_arn"]
+    if "runtime_reachability" in value:
+        out["runtimeReachability"] = value["runtime_reachability"]
+    if "runtime_reachability_reason" in value:
+        out["runtimeReachabilityReason"] = value["runtime_reachability_reason"]
+    if "purl" in value:
+        out["purl"] = value["purl"]
     return out
 
 
@@ -105,4 +124,10 @@ def deserialize_json(data: dict) -> VulnerablePackage:
         out["remediation"] = data["remediation"]
     if data.get("sourceLambdaLayerArn") is not None:
         out["source_lambda_layer_arn"] = data["sourceLambdaLayerArn"]
+    if data.get("runtimeReachability") is not None:
+        out["runtime_reachability"] = data["runtimeReachability"]
+    if data.get("runtimeReachabilityReason") is not None:
+        out["runtime_reachability_reason"] = data["runtimeReachabilityReason"]
+    if data.get("purl") is not None:
+        out["purl"] = data["purl"]
     return out

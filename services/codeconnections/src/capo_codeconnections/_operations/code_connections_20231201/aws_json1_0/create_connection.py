@@ -11,9 +11,11 @@ from typing_extensions import Never
 import capo_codeconnections._auth._signers
 import capo_codeconnections._auth._sigv4
 import capo_codeconnections._protocol.eventstream
+import capo_codeconnections.errors.invalid_input_exception
 import capo_codeconnections.errors.limit_exceeded_exception
 import capo_codeconnections.errors.resource_not_found_exception
 import capo_codeconnections.errors.resource_unavailable_exception
+import capo_codeconnections.errors.unsupported_provider_type_exception
 import capo_codeconnections.types.create_connection_input
 import capo_codeconnections.types.create_connection_output
 import capo_codeconnections.types.provider_type
@@ -32,6 +34,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "InvalidInputException":
+            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_0(
+                data, message, response=response
+            )
         case "LimitExceededException":
             raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_0(
                 data, message, response=response
@@ -42,6 +48,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ResourceUnavailableException":
             raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_0(
+                data, message, response=response
+            )
+        case "UnsupportedProviderTypeException":
+            raise capo_codeconnections.errors.unsupported_provider_type_exception.UnsupportedProviderTypeException.from_aws_json_1_0(
                 data, message, response=response
             )
         case _:

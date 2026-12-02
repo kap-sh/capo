@@ -13,15 +13,15 @@ class CreateNotebookOutput(TypedDict, closed=True):
     """<p>A unique identifier for the notebook.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotebookOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateNotebookOutput) -> dict:
     out: dict = {}
     if "notebook_id" in value:
         out["NotebookId"] = value["notebook_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateNotebookOutput:
+def deserialize_json(data: dict) -> CreateNotebookOutput:
     out: CreateNotebookOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookId") is not None:
         out["notebook_id"] = data["NotebookId"]

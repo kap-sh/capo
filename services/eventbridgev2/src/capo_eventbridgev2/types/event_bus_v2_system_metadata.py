@@ -10,9 +10,9 @@ if TYPE_CHECKING:
 
 class EventBusV2SystemMetadata(TypedDict, closed=True):
     event_group_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Event group ID for FIFO ordering on the downstream bus. Accepts a literal or a JSONata expression."""
+    """<p>Event group ID for FIFO ordering on the downstream bus. Accepts a literal or a JSONata expression.</p>"""
     deduplication_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Deduplication ID for FIFO deduplication on the downstream bus. Accepts a literal or a JSONata expression."""
+    """<p>Deduplication ID for FIFO deduplication on the downstream bus. Accepts a literal or a JSONata expression.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

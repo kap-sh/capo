@@ -22,7 +22,7 @@ class OpportunitySummaryView(TypedDict, closed=True):
     lifecycle: NotRequired[
         "capo_partnercentral_selling.types.life_cycle_for_view.LifeCycleForView"
     ]
-    """<p> Contains information about the opportunity's lifecycle, including its current stage, status, and important dates such as creation and last modification times. </p>"""
+    """<p>Contains information about the opportunity's lifecycle, including its current stage, status, and important dates such as creation and last modification times. </p>"""
     opportunity_team: NotRequired[
         "capo_partnercentral_selling.types.partner_opportunity_team_members_list.PartnerOpportunityTeamMembersList"
     ]
@@ -32,11 +32,13 @@ class OpportunitySummaryView(TypedDict, closed=True):
     ]
     """<p> Identifies the type of support the partner needs from AWS. </p>"""
     customer: NotRequired["capo_partnercentral_selling.types.customer.Customer"]
+    """<p>Contains details about the customer that the opportunity belongs to.</p>"""
     project: NotRequired["capo_partnercentral_selling.types.project_view.ProjectView"]
-    """<p> Contains summary information about the project associated with the opportunity, including project name, description, timeline, and other relevant details. </p>"""
+    """<p>Contains summary information about the project associated with the opportunity, including project name, description, timeline, and other relevant details. </p>"""
     related_entity_identifiers: NotRequired[
         "capo_partnercentral_selling.types.related_entity_identifiers.RelatedEntityIdentifiers"
     ]
+    """<p>Lists the identifiers of entities that relate to the opportunity, such as AWS products, partner solutions, and AWS Marketplace offers.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

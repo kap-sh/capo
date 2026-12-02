@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_network_firewall.types.address_translations
     import capo_network_firewall.types.attachment
     import capo_network_firewall.types.nat_gateway_attachments_list
     import capo_network_firewall.types.sync_state_config
@@ -15,6 +16,10 @@ class SyncState(TypedDict, closed=True):
     """<p>The configuration and status for a single firewall subnet. For each configured subnet, Network Firewall creates the attachment by instantiating the firewall endpoint in the subnet so that it's ready to take traffic. </p>"""
     config: NotRequired["capo_network_firewall.types.sync_state_config.SyncStateConfig"]
     """<p>The configuration status of the firewall endpoint in a single VPC subnet. Network Firewall provides each endpoint with the rules that are configured in the firewall policy. Each time you add a subnet or modify the associated firewall policy, Network Firewall synchronizes the rules in the endpoint, so it can properly filter network traffic. </p>"""
+    address_translations: NotRequired[
+        "capo_network_firewall.types.address_translations.AddressTranslations"
+    ]
+    """<p>The public IP addresses that an internet gateway firewall uses for network address translation in this Availability Zone. Network Firewall allocates these addresses in your account and adds or removes addresses automatically based on traffic. This setting is only present for an internet gateway firewall.</p>"""
     nat_gateway_attachments: NotRequired[
         "capo_network_firewall.types.nat_gateway_attachments_list.NatGatewayAttachmentsList"
     ]
@@ -38,6 +43,14 @@ def serialize_aws_json_1_0(value: SyncState) -> dict:
         out["Config"] = (
             capo_network_firewall.types.sync_state_config.serialize_aws_json_1_0(
                 value["config"]
+            )
+        )
+    if "address_translations" in value:
+        import capo_network_firewall.types.address_translations
+
+        out["AddressTranslations"] = (
+            capo_network_firewall.types.address_translations.serialize_aws_json_1_0(
+                value["address_translations"]
             )
         )
     if "nat_gateway_attachments" in value:
@@ -69,6 +82,14 @@ def deserialize_aws_json_1_0(data: dict) -> SyncState:
                 data["Config"]
             )
         )
+    if data.get("AddressTranslations") is not None:
+        import capo_network_firewall.types.address_translations
+
+        out["address_translations"] = (
+            capo_network_firewall.types.address_translations.deserialize_aws_json_1_0(
+                data["AddressTranslations"]
+            )
+        )
     if data.get("NatGatewayAttachments") is not None:
         import capo_network_firewall.types.nat_gateway_attachments_list
 
@@ -95,6 +116,14 @@ def serialize_cbor(value: SyncState) -> dict:
         out["Config"] = capo_network_firewall.types.sync_state_config.serialize_cbor(
             value["config"]
         )
+    if "address_translations" in value:
+        import capo_network_firewall.types.address_translations
+
+        out["AddressTranslations"] = (
+            capo_network_firewall.types.address_translations.serialize_cbor(
+                value["address_translations"]
+            )
+        )
     if "nat_gateway_attachments" in value:
         import capo_network_firewall.types.nat_gateway_attachments_list
 
@@ -119,6 +148,14 @@ def deserialize_cbor(data: dict) -> SyncState:
 
         out["config"] = capo_network_firewall.types.sync_state_config.deserialize_cbor(
             data["Config"]
+        )
+    if data.get("AddressTranslations") is not None:
+        import capo_network_firewall.types.address_translations
+
+        out["address_translations"] = (
+            capo_network_firewall.types.address_translations.deserialize_cbor(
+                data["AddressTranslations"]
+            )
         )
     if data.get("NatGatewayAttachments") is not None:
         import capo_network_firewall.types.nat_gateway_attachments_list

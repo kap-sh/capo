@@ -13,13 +13,17 @@ if TYPE_CHECKING:
 
 class UpdateEventBusRequest(TypedDict, closed=True):
     event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     description: NotRequired["capo_eventbridgev2.types.description.Description"]
+    """<p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>"""
     encryption_configuration: NotRequired[
         "capo_eventbridgev2.types.encryption_configuration.EncryptionConfiguration"
     ]
+    """<p>Encryption configuration for an event bus.</p>"""
     storage_configuration: NotRequired[
         "capo_eventbridgev2.types.storage_configuration.StorageConfiguration"
     ]
+    """<p>Event storage configuration for an event bus.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

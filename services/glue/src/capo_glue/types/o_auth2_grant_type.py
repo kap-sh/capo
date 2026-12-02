@@ -7,6 +7,7 @@ OAuth2GrantType: TypeAlias = Literal[
     "CLIENT_CREDENTIALS",
     "JWT_BEARER",
     "REFRESH_TOKEN",
+    "TOKEN_EXCHANGE",
 ]
 
 

@@ -8,8 +8,8 @@ if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.allocation_effective_date_string
     import capo_partnercentral_revenue_measurement.types.allocation_status
     import capo_partnercentral_revenue_measurement.types.catalog_name
-    import capo_partnercentral_revenue_measurement.types.marketplace_product_id
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field
+    import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier
     import capo_partnercentral_revenue_measurement.types.next_token
     import capo_partnercentral_revenue_measurement.types.revision_token
     import capo_partnercentral_revenue_measurement.types.sort_order
@@ -18,9 +18,11 @@ if TYPE_CHECKING:
 class ListMarketplaceRevenueShareAllocationsInput(TypedDict, closed=True):
     catalog: "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName"
     """<p>The catalog containing the allocations.</p>"""
-    product_id: "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId"
-    """<p>The AWS Marketplace product identifier for the parent revenue share.</p>"""
-    status: NotRequired[
+    marketplace_revenue_share_identifier: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_identifier.MarketplaceRevenueShareIdentifier"
+    ]
+    """<p>The parent marketplace revenue share, by ID (mrs-...) or ARN.</p>"""
+    status_filter: NotRequired[
         "capo_partnercentral_revenue_measurement.types.allocation_status.AllocationStatus"
     ]
     """<p>Filter by allocation status.</p>"""
@@ -32,6 +34,14 @@ class ListMarketplaceRevenueShareAllocationsInput(TypedDict, closed=True):
         "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
     ]
     """<p>Exclusive upper bound for EffectiveFrom date filter (half-open range).</p>"""
+    after_effective_until: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+    ]
+    """<p>Inclusive lower bound for EffectiveUntil date filter.</p>"""
+    before_effective_until: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.allocation_effective_date_string.AllocationEffectiveDateString"
+    ]
+    """<p>Exclusive upper bound for EffectiveUntil date filter (half-open range).</p>"""
     sort_by: NotRequired[
         "capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field.MarketplaceRevenueShareAllocationSortField"
     ]
@@ -39,7 +49,7 @@ class ListMarketplaceRevenueShareAllocationsInput(TypedDict, closed=True):
     sort_order: NotRequired[
         "capo_partnercentral_revenue_measurement.types.sort_order.SortOrder"
     ]
-    """<p>The direction to sort results. Defaults to DESCENDING.</p>"""
+    """<p>The direction to sort results. Defaults to ASCENDING.</p>"""
     max_results: NotRequired["int"]
     """<p>Maximum number of results per page.</p>"""
     next_token: NotRequired[
@@ -62,19 +72,26 @@ def serialize_cbor(value: ListMarketplaceRevenueShareAllocationsInput) -> dict:
             value["catalog"]
         )
     )
-    out["ProductId"] = value["product_id"]
-    if "status" in value:
+    if "marketplace_revenue_share_identifier" in value:
+        out["MarketplaceRevenueShareIdentifier"] = value[
+            "marketplace_revenue_share_identifier"
+        ]
+    if "status_filter" in value:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
-        out["Status"] = (
+        out["StatusFilter"] = (
             capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
-                value["status"]
+                value["status_filter"]
             )
         )
     if "after_effective_from" in value:
         out["AfterEffectiveFrom"] = value["after_effective_from"]
     if "before_effective_from" in value:
         out["BeforeEffectiveFrom"] = value["before_effective_from"]
+    if "after_effective_until" in value:
+        out["AfterEffectiveUntil"] = value["after_effective_until"]
+    if "before_effective_until" in value:
+        out["BeforeEffectiveUntil"] = value["before_effective_until"]
     if "sort_by" in value:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field
 
@@ -118,22 +135,26 @@ def deserialize_cbor(data: dict) -> ListMarketplaceRevenueShareAllocationsInput:
         out["catalog"] = typing.cast(
             "capo_partnercentral_revenue_measurement.types.catalog_name.CatalogName", ""
         )
-    if data.get("ProductId") is not None:
-        out["product_id"] = data["ProductId"]
-    else:
-        out["product_id"] = ""
-    if data.get("Status") is not None:
+    if data.get("MarketplaceRevenueShareIdentifier") is not None:
+        out["marketplace_revenue_share_identifier"] = data[
+            "MarketplaceRevenueShareIdentifier"
+        ]
+    if data.get("StatusFilter") is not None:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
-        out["status"] = (
+        out["status_filter"] = (
             capo_partnercentral_revenue_measurement.types.allocation_status.deserialize_cbor(
-                data["Status"]
+                data["StatusFilter"]
             )
         )
     if data.get("AfterEffectiveFrom") is not None:
         out["after_effective_from"] = data["AfterEffectiveFrom"]
     if data.get("BeforeEffectiveFrom") is not None:
         out["before_effective_from"] = data["BeforeEffectiveFrom"]
+    if data.get("AfterEffectiveUntil") is not None:
+        out["after_effective_until"] = data["AfterEffectiveUntil"]
+    if data.get("BeforeEffectiveUntil") is not None:
+        out["before_effective_until"] = data["BeforeEffectiveUntil"]
     if data.get("SortBy") is not None:
         import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_allocation_sort_field
 

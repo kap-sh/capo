@@ -35,6 +35,7 @@ class ResourceDetails(TypedDict, closed=True):
     machine_image: NotRequired[
         "capo_inspector2.types.machine_image_details.MachineImageDetails"
     ]
+    """<p>An object that contains details about the Amazon Machine Image (AMI) involved in the finding.</p>"""
     vm: NotRequired["capo_inspector2.types.vm.Vm"]
     """<p>An object that contains details about a VM instance involved in the finding.</p>"""
     image: NotRequired["capo_inspector2.types.image.Image"]

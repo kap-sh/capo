@@ -16,28 +16,28 @@ class Classification(TypedDict, closed=True):
     """<p>A set of properties specified within a configuration classification.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Classification) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: Classification) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "properties" in value:
         import capo_athena.types.parameters_map
 
-        out["Properties"] = capo_athena.types.parameters_map.serialize_aws_json_1_1(
+        out["Properties"] = capo_athena.types.parameters_map.serialize_json(
             value["properties"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Classification:
+def deserialize_json(data: dict) -> Classification:
     out: Classification = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Properties") is not None:
         import capo_athena.types.parameters_map
 
-        out["properties"] = capo_athena.types.parameters_map.deserialize_aws_json_1_1(
+        out["properties"] = capo_athena.types.parameters_map.deserialize_json(
             data["Properties"]
         )
     return out

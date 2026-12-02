@@ -15,6 +15,7 @@ import capo_backup.errors.service_unavailable_exception
 import capo_backup.types.describe_region_settings_input
 import capo_backup.types.describe_region_settings_output
 import capo_backup.types.resource_type_management_preference
+import capo_backup.types.resource_type_opt_in_incremental
 import capo_backup.types.resource_type_opt_in_preference
 from capo_backup._protocol.errors import parse_error_metadata_json
 from capo_backup._rule_engine._endpoint_rule_set import EndpointParams, resolve

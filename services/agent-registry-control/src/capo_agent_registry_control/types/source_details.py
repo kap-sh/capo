@@ -10,6 +10,9 @@ from capo_agent_registry_control.types._unknown import UnknownUnionMember
 if TYPE_CHECKING:
     import capo_agent_registry_control.types.agent_core_gateway_source_details
     import capo_agent_registry_control.types.agent_core_runtime_source_details
+    import capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details
+    import capo_agent_registry_control.types.eks_deployment_source_details
+    import capo_agent_registry_control.types.quick_agent_source_details
 
 
 class SourceDetailsAgentcoreRuntimeMember(TypedDict, closed=True):
@@ -20,9 +23,24 @@ class SourceDetailsAgentcoreGatewayMember(TypedDict, closed=True):
     agentcoreGateway: "capo_agent_registry_control.types.agent_core_gateway_source_details.AgentCoreGatewaySourceDetails"
 
 
+class SourceDetailsQuickAgentMember(TypedDict, closed=True):
+    quickAgent: "capo_agent_registry_control.types.quick_agent_source_details.QuickAgentSourceDetails"
+
+
+class SourceDetailsDevopsAgentAgentSpaceMember(TypedDict, closed=True):
+    devopsAgentAgentSpace: "capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details.DevOpsAgentAgentSpaceSourceDetails"
+
+
+class SourceDetailsEksDeploymentMember(TypedDict, closed=True):
+    eksDeployment: "capo_agent_registry_control.types.eks_deployment_source_details.EksDeploymentSourceDetails"
+
+
 SourceDetails: TypeAlias = (
     SourceDetailsAgentcoreRuntimeMember
     | SourceDetailsAgentcoreGatewayMember
+    | SourceDetailsQuickAgentMember
+    | SourceDetailsDevopsAgentAgentSpaceMember
+    | SourceDetailsEksDeploymentMember
     | UnknownUnionMember
 )
 
@@ -49,6 +67,30 @@ def serialize_json(value: SourceDetails) -> dict:
                 value["agentcoreGateway"]
             )
         }
+    elif "quickAgent" in value:
+        import capo_agent_registry_control.types.quick_agent_source_details
+
+        return {
+            "quickAgent": capo_agent_registry_control.types.quick_agent_source_details.serialize_json(
+                value["quickAgent"]
+            )
+        }
+    elif "devopsAgentAgentSpace" in value:
+        import capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details
+
+        return {
+            "devopsAgentAgentSpace": capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details.serialize_json(
+                value["devopsAgentAgentSpace"]
+            )
+        }
+    elif "eksDeployment" in value:
+        import capo_agent_registry_control.types.eks_deployment_source_details
+
+        return {
+            "eksDeployment": capo_agent_registry_control.types.eks_deployment_source_details.serialize_json(
+                value["eksDeployment"]
+            )
+        }
     else:
         raise SerializationError("SourceDetails: no variant present")
 
@@ -68,6 +110,30 @@ def deserialize_json(data: dict) -> SourceDetails:
         return {
             "agentcoreGateway": capo_agent_registry_control.types.agent_core_gateway_source_details.deserialize_json(
                 data["agentcoreGateway"]
+            )
+        }
+    elif data.get("quickAgent") is not None:
+        import capo_agent_registry_control.types.quick_agent_source_details
+
+        return {
+            "quickAgent": capo_agent_registry_control.types.quick_agent_source_details.deserialize_json(
+                data["quickAgent"]
+            )
+        }
+    elif data.get("devopsAgentAgentSpace") is not None:
+        import capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details
+
+        return {
+            "devopsAgentAgentSpace": capo_agent_registry_control.types.dev_ops_agent_agent_space_source_details.deserialize_json(
+                data["devopsAgentAgentSpace"]
+            )
+        }
+    elif data.get("eksDeployment") is not None:
+        import capo_agent_registry_control.types.eks_deployment_source_details
+
+        return {
+            "eksDeployment": capo_agent_registry_control.types.eks_deployment_source_details.deserialize_json(
+                data["eksDeployment"]
             )
         }
     else:

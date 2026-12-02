@@ -7,10 +7,14 @@ from typing_extensions import NotRequired, TypedDict
 from capo_ec2._protocol.xml import Element
 
 if TYPE_CHECKING:
+    import capo_ec2.types.availability_zone_id
+    import capo_ec2.types.availability_zone_name
+    import capo_ec2.types.boxed_integer
     import capo_ec2.types.secondary_network_id
     import capo_ec2.types.secondary_network_ipv4_cidr_block_association_list
     import capo_ec2.types.secondary_network_state
     import capo_ec2.types.secondary_network_type
+    import capo_ec2.types.secondary_network_vlan_mode
     import capo_ec2.types.string
     import capo_ec2.types.tag_list
 
@@ -26,6 +30,10 @@ class SecondaryNetwork(TypedDict, closed=True):
     """<p>The ID of the Amazon Web Services account that owns the secondary network.</p>"""
     type: NotRequired["capo_ec2.types.secondary_network_type.SecondaryNetworkType"]
     """<p>The type of the secondary network.</p>"""
+    vlan_mode: NotRequired[
+        "capo_ec2.types.secondary_network_vlan_mode.SecondaryNetworkVlanMode"
+    ]
+    """<p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>"""
     state: NotRequired["capo_ec2.types.secondary_network_state.SecondaryNetworkState"]
     """<p>The state of the secondary network.</p>"""
     state_reason: NotRequired["capo_ec2.types.string.String"]
@@ -33,9 +41,19 @@ class SecondaryNetwork(TypedDict, closed=True):
     ipv4_cidr_block_associations: NotRequired[
         "capo_ec2.types.secondary_network_ipv4_cidr_block_association_list.SecondaryNetworkIpv4CidrBlockAssociationList"
     ]
-    """<p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>"""
+    """<p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>"""
     tags: NotRequired["capo_ec2.types.tag_list.TagList"]
     """<p>The tags assigned to the secondary network.</p>"""
+    availability_zone: NotRequired[
+        "capo_ec2.types.availability_zone_name.AvailabilityZoneName"
+    ]
+    """<p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>"""
+    availability_zone_id: NotRequired[
+        "capo_ec2.types.availability_zone_id.AvailabilityZoneId"
+    ]
+    """<p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>"""
+    default_native_vlan: NotRequired["capo_ec2.types.boxed_integer.BoxedInteger"]
+    """<p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -59,6 +77,12 @@ def serialize_ec2_query(
         capo_ec2.types.secondary_network_type.serialize_ec2_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
+    if "vlan_mode" in value:
+        import capo_ec2.types.secondary_network_vlan_mode
+
+        capo_ec2.types.secondary_network_vlan_mode.serialize_ec2_query(
+            value["vlan_mode"], pairs, f"{key_prefix}VlanMode"
+        )
     if "state" in value:
         import capo_ec2.types.secondary_network_state
 
@@ -81,6 +105,16 @@ def serialize_ec2_query(
         capo_ec2.types.tag_list.serialize_ec2_query(
             value["tags"], pairs, f"{key_prefix}TagSet"
         )
+    if "availability_zone" in value:
+        pairs.append((f"{key_prefix}AvailabilityZone", str(value["availability_zone"])))
+    if "availability_zone_id" in value:
+        pairs.append(
+            (f"{key_prefix}AvailabilityZoneId", str(value["availability_zone_id"]))
+        )
+    if "default_native_vlan" in value:
+        pairs.append(
+            (f"{key_prefix}DefaultNativeVlan", str(value["default_native_vlan"]))
+        )
 
 
 def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
@@ -100,6 +134,15 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
 
         out["type"] = capo_ec2.types.secondary_network_type.deserialize_ec2_query(
             child_type
+        )
+    child_vlan_mode = el.find("vlanMode")
+    if child_vlan_mode is not None:
+        import capo_ec2.types.secondary_network_vlan_mode
+
+        out["vlan_mode"] = (
+            capo_ec2.types.secondary_network_vlan_mode.deserialize_ec2_query(
+                child_vlan_mode
+            )
         )
     child_state = el.find("state")
     if child_state is not None:
@@ -125,4 +168,13 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
         import capo_ec2.types.tag_list
 
         out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+    child_availability_zone = el.find("availabilityZone")
+    if child_availability_zone is not None:
+        out["availability_zone"] = str(child_availability_zone.text or "")
+    child_availability_zone_id = el.find("availabilityZoneId")
+    if child_availability_zone_id is not None:
+        out["availability_zone_id"] = str(child_availability_zone_id.text or "")
+    child_default_native_vlan = el.find("defaultNativeVlan")
+    if child_default_native_vlan is not None:
+        out["default_native_vlan"] = int(child_default_native_vlan.text or "")
     return out

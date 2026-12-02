@@ -34,8 +34,8 @@ class ColumnInfo(TypedDict, closed=True):
     """<p>Indicates whether values in the column are case-sensitive.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ColumnInfo) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ColumnInfo) -> dict:
     out: dict = {}
     if "catalog_name" in value:
         out["CatalogName"] = value["catalog_name"]
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: ColumnInfo) -> dict:
     if "nullable" in value:
         import capo_athena.types.column_nullable
 
-        out["Nullable"] = capo_athena.types.column_nullable.serialize_aws_json_1_1(
+        out["Nullable"] = capo_athena.types.column_nullable.serialize_json(
             value["nullable"]
         )
     out["CaseSensitive"] = value.get("case_sensitive", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ColumnInfo:
+def deserialize_json(data: dict) -> ColumnInfo:
     out: ColumnInfo = {}  # type: ignore[typeddict-item]
     if data.get("CatalogName") is not None:
         out["catalog_name"] = data["CatalogName"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnInfo:
     if data.get("Nullable") is not None:
         import capo_athena.types.column_nullable
 
-        out["nullable"] = capo_athena.types.column_nullable.deserialize_aws_json_1_1(
+        out["nullable"] = capo_athena.types.column_nullable.deserialize_json(
             data["Nullable"]
         )
     if data.get("CaseSensitive") is not None:

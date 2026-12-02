@@ -15,6 +15,7 @@ from capo_neptune_graph._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_neptune_graph.types.compute_configuration
     import capo_neptune_graph.types.create_graph_input
     import capo_neptune_graph.types.create_graph_output
     import capo_neptune_graph.types.delete_graph_input
@@ -61,7 +62,6 @@ class GraphResource:
     def create_graph(
         self,
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
-        provisioned_memory: "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory",
         *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
@@ -76,8 +76,14 @@ class GraphResource:
             "capo_neptune_graph.types.replica_count.ReplicaCount"
         ] = None,
         deletion_protection: Optional[bool] = None,
+        provisioned_memory: Optional[
+            "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
+        ] = None,
+        compute_configuration: Optional[
+            "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+        ] = None,
     ) -> "capo_neptune_graph.types.create_graph_output.CreateGraphOutput":
-        """<p>Creates a new Neptune Analytics graph.</p>
+        """<p>Creates a new Neptune Analytics graph.</p> <p>Neptune Analytics supports two types of graphs, selected using <code>computeConfiguration</code>:</p> <ul> <li> <p> <i>Provisioned graphs</i> use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.</p> </li> <li> <p> <i>Graph sessions</i> use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.</p> </li> </ul>
 
         Args:
             graph_name: <p>A name for the new Neptune Analytics graph to be created.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
@@ -87,7 +93,8 @@ class GraphResource:
             vector_search_configuration: <p>Specifies the number of dimensions for vector embeddings that will be loaded into the graph. The value is specified as <code>dimension=</code>value. Max = 65,535</p>
             replica_count: <p>The number of replicas in other AZs. Min =0, Max = 2, Default = 1.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
             deletion_protection: <p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p>
+            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration: <p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -116,8 +123,7 @@ class GraphResource:
             config_overrides, OperationLogging("CreateGraph")
         )
         input_: capo_neptune_graph.types.create_graph_input.CreateGraphInput = {
-            "graph_name": graph_name,
-            "provisioned_memory": provisioned_memory,
+            "graph_name": graph_name
         }
         if tags is not None:
             input_["tags"] = tags
@@ -131,6 +137,10 @@ class GraphResource:
             input_["replica_count"] = replica_count
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
+        if provisioned_memory is not None:
+            input_["provisioned_memory"] = provisioned_memory
+        if compute_configuration is not None:
+            input_["compute_configuration"] = compute_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -354,6 +364,9 @@ class GraphResource:
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
         ] = None,
+        compute_configuration: Optional[
+            "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+        ] = None,
         deletion_protection: Optional[bool] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         replica_count: Optional[
@@ -366,7 +379,8 @@ class GraphResource:
         Args:
             snapshot_identifier: <p>The ID of the snapshot in question.</p>
             graph_name: <p>A name for the new Neptune Analytics graph to be created from the snapshot.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p>
+            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration: <p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>
             deletion_protection: <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
             tags: <p>Adds metadata tags to the snapshot. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
             replica_count: <p>The number of replicas in other AZs. Min =0, Max = 2, Default =1</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
@@ -405,6 +419,8 @@ class GraphResource:
         }
         if provisioned_memory is not None:
             input_["provisioned_memory"] = provisioned_memory
+        if compute_configuration is not None:
+            input_["compute_configuration"] = compute_configuration
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
         if tags is not None:
@@ -428,7 +444,7 @@ class GraphResource:
         *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.start_graph_output.StartGraphOutput":
-        """<p>Starts the specific graph.</p>
+        """<p>Starts the specific graph.</p> <note> <p>Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.</p> </note>
 
         Args:
             graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
@@ -477,7 +493,7 @@ class GraphResource:
         *,
         config_overrides: Optional[NeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.stop_graph_output.StopGraphOutput":
-        """<p>Stops the specific graph.</p>
+        """<p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
 
         Args:
             graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
@@ -529,6 +545,9 @@ class GraphResource:
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
         ] = None,
+        compute_configuration: Optional[
+            "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+        ] = None,
         deletion_protection: Optional[bool] = None,
     ) -> "capo_neptune_graph.types.update_graph_output.UpdateGraphOutput":
         """<p>Updates the configuration of a specified Neptune Analytics graph</p>
@@ -536,7 +555,8 @@ class GraphResource:
         Args:
             graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
             public_connectivity: <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable.</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p>
+            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration: <p>The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.</p>
             deletion_protection: <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
 
         Raises:
@@ -572,6 +592,8 @@ class GraphResource:
             input_["public_connectivity"] = public_connectivity
         if provisioned_memory is not None:
             input_["provisioned_memory"] = provisioned_memory
+        if compute_configuration is not None:
+            input_["compute_configuration"] = compute_configuration
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
 
@@ -591,7 +613,6 @@ class AsyncGraphResource:
     async def create_graph(
         self,
         graph_name: "capo_neptune_graph.types.graph_name.GraphName",
-        provisioned_memory: "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory",
         *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
@@ -606,8 +627,14 @@ class AsyncGraphResource:
             "capo_neptune_graph.types.replica_count.ReplicaCount"
         ] = None,
         deletion_protection: Optional[bool] = None,
+        provisioned_memory: Optional[
+            "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
+        ] = None,
+        compute_configuration: Optional[
+            "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+        ] = None,
     ) -> "capo_neptune_graph.types.create_graph_output.CreateGraphOutput":
-        """<p>Creates a new Neptune Analytics graph.</p>
+        """<p>Creates a new Neptune Analytics graph.</p> <p>Neptune Analytics supports two types of graphs, selected using <code>computeConfiguration</code>:</p> <ul> <li> <p> <i>Provisioned graphs</i> use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.</p> </li> <li> <p> <i>Graph sessions</i> use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.</p> </li> </ul>
 
         Args:
             graph_name: <p>A name for the new Neptune Analytics graph to be created.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
@@ -617,7 +644,8 @@ class AsyncGraphResource:
             vector_search_configuration: <p>Specifies the number of dimensions for vector embeddings that will be loaded into the graph. The value is specified as <code>dimension=</code>value. Max = 65,535</p>
             replica_count: <p>The number of replicas in other AZs. Min =0, Max = 2, Default = 1.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
             deletion_protection: <p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p>
+            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration: <p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>
 
         Raises:
             capo_neptune_graph.errors.conflict_exception.ConflictException: <p>Raised when a conflict is encountered.</p>
@@ -647,8 +675,7 @@ class AsyncGraphResource:
             config_overrides, OperationLogging("CreateGraph")
         )
         input_: capo_neptune_graph.types.create_graph_input.CreateGraphInput = {
-            "graph_name": graph_name,
-            "provisioned_memory": provisioned_memory,
+            "graph_name": graph_name
         }
         if tags is not None:
             input_["tags"] = tags
@@ -662,6 +689,10 @@ class AsyncGraphResource:
             input_["replica_count"] = replica_count
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
+        if provisioned_memory is not None:
+            input_["provisioned_memory"] = provisioned_memory
+        if compute_configuration is not None:
+            input_["compute_configuration"] = compute_configuration
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -889,6 +920,9 @@ class AsyncGraphResource:
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
         ] = None,
+        compute_configuration: Optional[
+            "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+        ] = None,
         deletion_protection: Optional[bool] = None,
         tags: Optional["capo_neptune_graph.types.tag_map.TagMap"] = None,
         replica_count: Optional[
@@ -901,7 +935,8 @@ class AsyncGraphResource:
         Args:
             snapshot_identifier: <p>The ID of the snapshot in question.</p>
             graph_name: <p>A name for the new Neptune Analytics graph to be created from the snapshot.</p> <p>The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p>
+            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration: <p>The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.</p>
             deletion_protection: <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
             tags: <p>Adds metadata tags to the snapshot. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.</p>
             replica_count: <p>The number of replicas in other AZs. Min =0, Max = 2, Default =1</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>
@@ -941,6 +976,8 @@ class AsyncGraphResource:
         }
         if provisioned_memory is not None:
             input_["provisioned_memory"] = provisioned_memory
+        if compute_configuration is not None:
+            input_["compute_configuration"] = compute_configuration
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
         if tags is not None:
@@ -964,7 +1001,7 @@ class AsyncGraphResource:
         *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.start_graph_output.StartGraphOutput":
-        """<p>Starts the specific graph.</p>
+        """<p>Starts the specific graph.</p> <note> <p>Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.</p> </note>
 
         Args:
             graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
@@ -1014,7 +1051,7 @@ class AsyncGraphResource:
         *,
         config_overrides: Optional[AsyncNeptuneGraphClientConfig] = None,
     ) -> "capo_neptune_graph.types.stop_graph_output.StopGraphOutput":
-        """<p>Stops the specific graph.</p>
+        """<p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
 
         Args:
             graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
@@ -1067,6 +1104,9 @@ class AsyncGraphResource:
         provisioned_memory: Optional[
             "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
         ] = None,
+        compute_configuration: Optional[
+            "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+        ] = None,
         deletion_protection: Optional[bool] = None,
     ) -> "capo_neptune_graph.types.update_graph_output.UpdateGraphOutput":
         """<p>Updates the configuration of a specified Neptune Analytics graph</p>
@@ -1074,7 +1114,8 @@ class AsyncGraphResource:
         Args:
             graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
             public_connectivity: <p>Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (<code>true</code> to enable, or <code>false</code> to disable.</p>
-            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p>
+            provisioned_memory: <p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.</p> <p>Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>
+            compute_configuration: <p>The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.</p>
             deletion_protection: <p>A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.</p>
 
         Raises:
@@ -1111,6 +1152,8 @@ class AsyncGraphResource:
             input_["public_connectivity"] = public_connectivity
         if provisioned_memory is not None:
             input_["provisioned_memory"] = provisioned_memory
+        if compute_configuration is not None:
+            input_["compute_configuration"] = compute_configuration
         if deletion_protection is not None:
             input_["deletion_protection"] = deletion_protection
 

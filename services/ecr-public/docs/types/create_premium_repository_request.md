@@ -1,0 +1,8 @@
+---
+title: CreatePremiumRepositoryRequest
+---
+
+::: capo_ecr_public.types.create_premium_repository_request.CreatePremiumRepositoryRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

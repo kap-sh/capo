@@ -20,8 +20,8 @@ class CapacityAssignmentConfiguration(TypedDict, closed=True):
     """<p>The list of assignments that make up the capacity assignment configuration.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityAssignmentConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CapacityAssignmentConfiguration) -> dict:
     out: dict = {}
     if "capacity_reservation_name" in value:
         out["CapacityReservationName"] = value["capacity_reservation_name"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: CapacityAssignmentConfiguration) -> dict:
         import capo_athena.types.capacity_assignments_list
 
         out["CapacityAssignments"] = (
-            capo_athena.types.capacity_assignments_list.serialize_aws_json_1_1(
+            capo_athena.types.capacity_assignments_list.serialize_json(
                 value["capacity_assignments"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CapacityAssignmentConfiguration:
+def deserialize_json(data: dict) -> CapacityAssignmentConfiguration:
     out: CapacityAssignmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservationName") is not None:
         out["capacity_reservation_name"] = data["CapacityReservationName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityAssignmentConfiguration:
         import capo_athena.types.capacity_assignments_list
 
         out["capacity_assignments"] = (
-            capo_athena.types.capacity_assignments_list.deserialize_aws_json_1_1(
+            capo_athena.types.capacity_assignments_list.deserialize_json(
                 data["CapacityAssignments"]
             )
         )

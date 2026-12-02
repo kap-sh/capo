@@ -87,6 +87,10 @@ def deserialize_aws_json_1_1(data: dict) -> CreateBudgetRequest:
 
 def redact_sensitive(value: CreateBudgetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
+    if "budget" in value:
+        import capo_budgets.types.budget
+
+        out["budget"] = capo_budgets.types.budget.redact_sensitive(value["budget"])
     if "notifications_with_subscribers" in value:
         import capo_budgets.types.notification_with_subscribers_list
 

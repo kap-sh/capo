@@ -13,15 +13,15 @@ if TYPE_CHECKING:
 
 class ListPurchaseOptionsInput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
-    """<p>A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.</p>"""
+    """<p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>"""
     filters: NotRequired[
         "capo_marketplace_discovery.types.purchase_option_filter_list.PurchaseOptionFilterList"
     ]
-    """<p>Filters to narrow the results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.</p>"""
+    """<p>Filters to narrow the results. A result must match every filter. Within one filter, a result matches if it has any of the values.</p>"""
     max_results: NotRequired["capo_marketplace_discovery.types.max_results.MaxResults"]
-    """<p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to get more results.</p>"""
+    """<p>The maximum number of purchase options to return in each call. If you omit this field, the default is 25. Use <code>nextToken</code> to retrieve the next page.</p>"""
     next_token: NotRequired["capo_marketplace_discovery.types.next_token.NextToken"]
-    """<p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>"""
+    """<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

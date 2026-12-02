@@ -28,6 +28,9 @@ from .invalid_request_exception import (
     InvalidRequestException as InvalidRequestException,
 )
 from .metadata_exception import MetadataException as MetadataException
+from .range_not_satisfiable_exception import (
+    RangeNotSatisfiableException as RangeNotSatisfiableException,
+)
 from .resource_not_found_exception import (
     ResourceNotFoundException as ResourceNotFoundException,
 )

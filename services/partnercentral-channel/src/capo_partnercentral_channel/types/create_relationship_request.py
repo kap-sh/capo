@@ -6,9 +6,11 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_partnercentral_channel.types.account_id
+    import capo_partnercentral_channel.types.account_scope
     import capo_partnercentral_channel.types.association_type
     import capo_partnercentral_channel.types.catalog
     import capo_partnercentral_channel.types.client_token
+    import capo_partnercentral_channel.types.date_time
     import capo_partnercentral_channel.types.program_management_account_identifier
     import capo_partnercentral_channel.types.relationship_display_name
     import capo_partnercentral_channel.types.resale_account_model
@@ -26,14 +28,16 @@ class CreateRelationshipRequest(TypedDict, closed=True):
     """<p>The type of association for the relationship (e.g., reseller, distributor).</p>"""
     program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier"
     """<p>The identifier of the program management account for this relationship.</p>"""
-    associated_account_id: "capo_partnercentral_channel.types.account_id.AccountId"
+    associated_account_id: NotRequired[
+        "capo_partnercentral_channel.types.account_id.AccountId"
+    ]
     """<p>The AWS account ID to associate in this relationship.</p>"""
     display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName"
     """<p>A human-readable name for the relationship.</p>"""
     resale_account_model: NotRequired[
         "capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel"
     ]
-    """<p>The resale account model for the relationship.</p>"""
+    """<p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>"""
     sector: "capo_partnercentral_channel.types.sector.Sector"
     """<p>The business sector for the relationship.</p>"""
     client_token: NotRequired[
@@ -45,7 +49,13 @@ class CreateRelationshipRequest(TypedDict, closed=True):
     requested_support_plan: NotRequired[
         "capo_partnercentral_channel.types.support_plan.SupportPlan"
     ]
-    """<p>The support plan requested for this relationship.</p>"""
+    """<p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>"""
+    account_scope: NotRequired[
+        "capo_partnercentral_channel.types.account_scope.AccountScope"
+    ]
+    """<p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>"""
+    start_date: NotRequired["capo_partnercentral_channel.types.date_time.DateTime"]
+    """<p>The start date of the managed services relationship. Applies only to managed services relationships.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -62,7 +72,8 @@ def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
     out["programManagementAccountIdentifier"] = value[
         "program_management_account_identifier"
     ]
-    out["associatedAccountId"] = value["associated_account_id"]
+    if "associated_account_id" in value:
+        out["associatedAccountId"] = value["associated_account_id"]
     out["displayName"] = value["display_name"]
     if "resale_account_model" in value:
         import capo_partnercentral_channel.types.resale_account_model
@@ -91,6 +102,22 @@ def serialize_aws_json_1_0(value: CreateRelationshipRequest) -> dict:
         out["requestedSupportPlan"] = (
             capo_partnercentral_channel.types.support_plan.serialize_aws_json_1_0(
                 value["requested_support_plan"]
+            )
+        )
+    if "account_scope" in value:
+        import capo_partnercentral_channel.types.account_scope
+
+        out["accountScope"] = (
+            capo_partnercentral_channel.types.account_scope.serialize_aws_json_1_0(
+                value["account_scope"]
+            )
+        )
+    if "start_date" in value:
+        import capo_partnercentral_channel.types.date_time
+
+        out["startDate"] = (
+            capo_partnercentral_channel.types.date_time.serialize_aws_json_1_0(
+                value["start_date"]
             )
         )
     return out
@@ -124,8 +151,6 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRelationshipRequest:
         out["program_management_account_identifier"] = ""
     if data.get("associatedAccountId") is not None:
         out["associated_account_id"] = data["associatedAccountId"]
-    else:
-        out["associated_account_id"] = ""
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
     else:
@@ -168,6 +193,22 @@ def deserialize_aws_json_1_0(data: dict) -> CreateRelationshipRequest:
         out["requested_support_plan"] = (
             capo_partnercentral_channel.types.support_plan.deserialize_aws_json_1_0(
                 data["requestedSupportPlan"]
+            )
+        )
+    if data.get("accountScope") is not None:
+        import capo_partnercentral_channel.types.account_scope
+
+        out["account_scope"] = (
+            capo_partnercentral_channel.types.account_scope.deserialize_aws_json_1_0(
+                data["accountScope"]
+            )
+        )
+    if data.get("startDate") is not None:
+        import capo_partnercentral_channel.types.date_time
+
+        out["start_date"] = (
+            capo_partnercentral_channel.types.date_time.deserialize_aws_json_1_0(
+                data["startDate"]
             )
         )
     return out

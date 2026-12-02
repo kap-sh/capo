@@ -50,6 +50,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.accept_transit_gateway_multicast_domain_associations_result
     import capo_ec2.types.accept_transit_gateway_peering_attachment_request
     import capo_ec2.types.accept_transit_gateway_peering_attachment_result
+    import capo_ec2.types.accept_transit_gateway_sse_connect_attachment_request
+    import capo_ec2.types.accept_transit_gateway_sse_connect_attachment_result
     import capo_ec2.types.accept_transit_gateway_vpc_attachment_request
     import capo_ec2.types.accept_transit_gateway_vpc_attachment_result
     import capo_ec2.types.accept_vpc_endpoint_connections_request
@@ -430,6 +432,12 @@ if TYPE_CHECKING:
     import capo_ec2.types.create_route_server_result
     import capo_ec2.types.create_route_table_request
     import capo_ec2.types.create_route_table_result
+    import capo_ec2.types.create_secondary_network_acl_association_request
+    import capo_ec2.types.create_secondary_network_acl_association_result
+    import capo_ec2.types.create_secondary_network_acl_entries_request
+    import capo_ec2.types.create_secondary_network_acl_entries_result
+    import capo_ec2.types.create_secondary_network_acl_request
+    import capo_ec2.types.create_secondary_network_acl_result
     import capo_ec2.types.create_secondary_network_request
     import capo_ec2.types.create_secondary_network_result
     import capo_ec2.types.create_secondary_subnet_request
@@ -505,6 +513,18 @@ if TYPE_CHECKING:
     import capo_ec2.types.create_verified_access_trust_provider_oidc_options
     import capo_ec2.types.create_verified_access_trust_provider_request
     import capo_ec2.types.create_verified_access_trust_provider_result
+    import capo_ec2.types.create_virtual_edge_network_gateway_allowed_advertisement_request
+    import capo_ec2.types.create_virtual_edge_network_gateway_allowed_advertisement_result
+    import capo_ec2.types.create_virtual_edge_network_gateway_request
+    import capo_ec2.types.create_virtual_edge_network_gateway_result
+    import capo_ec2.types.create_virtual_edge_network_gateway_route_table_association_request
+    import capo_ec2.types.create_virtual_edge_network_gateway_route_table_association_result
+    import capo_ec2.types.create_virtual_edge_network_gateway_route_table_request
+    import capo_ec2.types.create_virtual_edge_network_gateway_route_table_result
+    import capo_ec2.types.create_virtual_edge_network_gateway_routes_request
+    import capo_ec2.types.create_virtual_edge_network_gateway_routes_result
+    import capo_ec2.types.create_virtual_edge_network_route_server_peer_request
+    import capo_ec2.types.create_virtual_edge_network_route_server_peer_result
     import capo_ec2.types.create_volume_permission_modifications
     import capo_ec2.types.create_volume_request
     import capo_ec2.types.create_vpc_block_public_access_exclusion_request
@@ -649,6 +669,12 @@ if TYPE_CHECKING:
     import capo_ec2.types.delete_route_server_request
     import capo_ec2.types.delete_route_server_result
     import capo_ec2.types.delete_route_table_request
+    import capo_ec2.types.delete_secondary_network_acl_association_request
+    import capo_ec2.types.delete_secondary_network_acl_association_result
+    import capo_ec2.types.delete_secondary_network_acl_entries_request
+    import capo_ec2.types.delete_secondary_network_acl_entries_result
+    import capo_ec2.types.delete_secondary_network_acl_request
+    import capo_ec2.types.delete_secondary_network_acl_result
     import capo_ec2.types.delete_secondary_network_request
     import capo_ec2.types.delete_secondary_network_result
     import capo_ec2.types.delete_secondary_subnet_request
@@ -709,6 +735,18 @@ if TYPE_CHECKING:
     import capo_ec2.types.delete_verified_access_instance_result
     import capo_ec2.types.delete_verified_access_trust_provider_request
     import capo_ec2.types.delete_verified_access_trust_provider_result
+    import capo_ec2.types.delete_virtual_edge_network_gateway_allowed_advertisement_request
+    import capo_ec2.types.delete_virtual_edge_network_gateway_allowed_advertisement_result
+    import capo_ec2.types.delete_virtual_edge_network_gateway_request
+    import capo_ec2.types.delete_virtual_edge_network_gateway_result
+    import capo_ec2.types.delete_virtual_edge_network_gateway_route_table_association_request
+    import capo_ec2.types.delete_virtual_edge_network_gateway_route_table_association_result
+    import capo_ec2.types.delete_virtual_edge_network_gateway_route_table_request
+    import capo_ec2.types.delete_virtual_edge_network_gateway_route_table_result
+    import capo_ec2.types.delete_virtual_edge_network_gateway_routes_request
+    import capo_ec2.types.delete_virtual_edge_network_gateway_routes_result
+    import capo_ec2.types.delete_virtual_edge_network_route_server_peer_request
+    import capo_ec2.types.delete_virtual_edge_network_route_server_peer_result
     import capo_ec2.types.delete_volume_request
     import capo_ec2.types.delete_vpc_block_public_access_exclusion_request
     import capo_ec2.types.delete_vpc_block_public_access_exclusion_result
@@ -1073,6 +1111,15 @@ if TYPE_CHECKING:
     import capo_ec2.types.describe_secondary_interfaces_max_results
     import capo_ec2.types.describe_secondary_interfaces_request
     import capo_ec2.types.describe_secondary_interfaces_result
+    import capo_ec2.types.describe_secondary_network_acl_associations_max_results
+    import capo_ec2.types.describe_secondary_network_acl_associations_request
+    import capo_ec2.types.describe_secondary_network_acl_associations_result
+    import capo_ec2.types.describe_secondary_network_acl_entries_max_results
+    import capo_ec2.types.describe_secondary_network_acl_entries_request
+    import capo_ec2.types.describe_secondary_network_acl_entries_result
+    import capo_ec2.types.describe_secondary_network_acls_max_results
+    import capo_ec2.types.describe_secondary_network_acls_request
+    import capo_ec2.types.describe_secondary_network_acls_result
     import capo_ec2.types.describe_secondary_networks_max_results
     import capo_ec2.types.describe_secondary_networks_request
     import capo_ec2.types.describe_secondary_networks_result
@@ -1175,6 +1222,30 @@ if TYPE_CHECKING:
     import capo_ec2.types.describe_verified_access_trust_providers_max_results
     import capo_ec2.types.describe_verified_access_trust_providers_request
     import capo_ec2.types.describe_verified_access_trust_providers_result
+    import capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_request
+    import capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_result
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_request
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_request
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_result
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_request
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_result
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_request
+    import capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result
+    import capo_ec2.types.describe_virtual_edge_network_gateway_routes_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateway_routes_request
+    import capo_ec2.types.describe_virtual_edge_network_gateway_routes_result
+    import capo_ec2.types.describe_virtual_edge_network_gateways_max_results
+    import capo_ec2.types.describe_virtual_edge_network_gateways_request
+    import capo_ec2.types.describe_virtual_edge_network_gateways_result
+    import capo_ec2.types.describe_virtual_edge_network_route_server_peers_max_results
+    import capo_ec2.types.describe_virtual_edge_network_route_server_peers_request
+    import capo_ec2.types.describe_virtual_edge_network_route_server_peers_result
     import capo_ec2.types.describe_volume_attribute_request
     import capo_ec2.types.describe_volume_attribute_result
     import capo_ec2.types.describe_volume_status_request
@@ -1419,6 +1490,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.export_verified_access_instance_client_configuration_result
     import capo_ec2.types.export_vm_task_id
     import capo_ec2.types.external_authority_configuration
+    import capo_ec2.types.failover_volumes_request
+    import capo_ec2.types.failover_volumes_result
     import capo_ec2.types.fast_launch_image_id_list
     import capo_ec2.types.fast_launch_launch_template_specification_request
     import capo_ec2.types.fast_launch_snapshot_configuration_request
@@ -1715,6 +1788,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.instance_id_list
     import capo_ec2.types.instance_id_string_list
     import capo_ec2.types.instance_id_update_string_list
+    import capo_ec2.types.instance_id_with_volume_resolver
     import capo_ec2.types.instance_image_metadata
     import capo_ec2.types.instance_interruption_behavior
     import capo_ec2.types.instance_ipv6_address_list
@@ -2078,6 +2152,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.move_capacity_reservation_instances_request
     import capo_ec2.types.move_capacity_reservation_instances_result
     import capo_ec2.types.moving_address_status
+    import capo_ec2.types.multi_availability_zone_volume_configuration_modify_request
+    import capo_ec2.types.multi_availability_zone_volume_configuration_request
     import capo_ec2.types.nat_flex_cost_allocation_policy_document
     import capo_ec2.types.nat_gateway
     import capo_ec2.types.nat_gateway_id
@@ -2214,6 +2290,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.reject_transit_gateway_multicast_domain_associations_result
     import capo_ec2.types.reject_transit_gateway_peering_attachment_request
     import capo_ec2.types.reject_transit_gateway_peering_attachment_result
+    import capo_ec2.types.reject_transit_gateway_sse_connect_attachment_request
+    import capo_ec2.types.reject_transit_gateway_sse_connect_attachment_result
     import capo_ec2.types.reject_transit_gateway_vpc_attachment_request
     import capo_ec2.types.reject_transit_gateway_vpc_attachment_result
     import capo_ec2.types.reject_vpc_endpoint_connections_request
@@ -2355,9 +2433,20 @@ if TYPE_CHECKING:
     import capo_ec2.types.secondary_interface
     import capo_ec2.types.secondary_interface_id_list
     import capo_ec2.types.secondary_network
+    import capo_ec2.types.secondary_network_acl
+    import capo_ec2.types.secondary_network_acl_address_type
+    import capo_ec2.types.secondary_network_acl_association
+    import capo_ec2.types.secondary_network_acl_association_id
+    import capo_ec2.types.secondary_network_acl_association_id_list
+    import capo_ec2.types.secondary_network_acl_entry
+    import capo_ec2.types.secondary_network_acl_entry_key_request_list
+    import capo_ec2.types.secondary_network_acl_entry_request_list
+    import capo_ec2.types.secondary_network_acl_id
+    import capo_ec2.types.secondary_network_acl_id_list
     import capo_ec2.types.secondary_network_id
     import capo_ec2.types.secondary_network_id_list
     import capo_ec2.types.secondary_network_type
+    import capo_ec2.types.secondary_network_vlan_mode
     import capo_ec2.types.secondary_subnet
     import capo_ec2.types.secondary_subnet_id
     import capo_ec2.types.secondary_subnet_id_list
@@ -2436,6 +2525,8 @@ if TYPE_CHECKING:
     import capo_ec2.types.subnet_id_list
     import capo_ec2.types.subnet_id_string_list
     import capo_ec2.types.subscription
+    import capo_ec2.types.supplementary_availability_zone_id
+    import capo_ec2.types.supplementary_availability_zone_name
     import capo_ec2.types.supportability_instance_type_list
     import capo_ec2.types.supportability_market_type
     import capo_ec2.types.tag_description
@@ -2524,6 +2615,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.transit_gateway_subnet_id_list
     import capo_ec2.types.transit_gateway_vpc_attachment
     import capo_ec2.types.transport_protocol
+    import capo_ec2.types.trim_on_attach
     import capo_ec2.types.trunk_interface_association
     import capo_ec2.types.trunk_interface_association_id
     import capo_ec2.types.trunk_interface_association_id_list
@@ -2574,6 +2666,29 @@ if TYPE_CHECKING:
     import capo_ec2.types.verified_access_trust_provider_id_list
     import capo_ec2.types.version_description
     import capo_ec2.types.version_string_list
+    import capo_ec2.types.virtual_edge_network_gateway
+    import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement
+    import capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list
+    import capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list
+    import capo_ec2.types.virtual_edge_network_gateway_id
+    import capo_ec2.types.virtual_edge_network_gateway_id_list
+    import capo_ec2.types.virtual_edge_network_gateway_route
+    import capo_ec2.types.virtual_edge_network_gateway_route_fib_entry
+    import capo_ec2.types.virtual_edge_network_gateway_route_request_list
+    import capo_ec2.types.virtual_edge_network_gateway_route_rib_entry
+    import capo_ec2.types.virtual_edge_network_gateway_route_table
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_address_type
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_association
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_association_bgp_options_request
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_association_id
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_association_id_list
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_id
+    import capo_ec2.types.virtual_edge_network_gateway_route_table_id_list
+    import capo_ec2.types.virtual_edge_network_route_server_peer
+    import capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request
+    import capo_ec2.types.virtual_edge_network_route_server_peer_endpoint
+    import capo_ec2.types.virtual_edge_network_route_server_peer_id
+    import capo_ec2.types.virtual_edge_network_route_server_peer_id_list
     import capo_ec2.types.virtualization_type_set
     import capo_ec2.types.volume
     import capo_ec2.types.volume_attachment
@@ -3062,6 +3177,57 @@ class EC2Client:
             config_overrides, OperationLogging("AcceptTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.accept_transit_gateway_peering_attachment_request.AcceptTransitGatewayPeeringAttachmentRequest = {}
+        if transit_gateway_attachment_id is not None:
+            input_["transit_gateway_attachment_id"] = transit_gateway_attachment_id
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def accept_transit_gateway_sse_connect_attachment(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        transit_gateway_attachment_id: Optional[
+            "capo_ec2.types.transit_gateway_attachment_id.TransitGatewayAttachmentId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.accept_transit_gateway_sse_connect_attachment_result.AcceptTransitGatewaySseConnectAttachmentResult":
+        """<p>Accepts an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).</p> <p>The attachment must be in the <code>pendingAcceptance</code> state. To reject the attachment, use <a>RejectTransitGatewaySseConnectAttachment</a>.</p>
+
+        Args:
+            transit_gateway_attachment_id: <p>The ID of the SSE Connect attachment to accept.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.accept_transit_gateway_sse_connect_attachment_request.AcceptTransitGatewaySseConnectAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.accept_transit_gateway_sse_connect_attachment_result.AcceptTransitGatewaySseConnectAttachmentResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.accept_transit_gateway_sse_connect_attachment
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.accept_transit_gateway_sse_connect_attachment.accept_transit_gateway_sse_connect_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("AcceptTransitGatewaySseConnectAttachment"),
+        )
+        input_: capo_ec2.types.accept_transit_gateway_sse_connect_attachment_request.AcceptTransitGatewaySseConnectAttachmentRequest = {}
         if transit_gateway_attachment_id is not None:
             input_["transit_gateway_attachment_id"] = transit_gateway_attachment_id
         if dry_run is not None:
@@ -7006,13 +7172,13 @@ class EC2Client:
 
         Args:
             source_volume_id: <p>The ID of the source EBS volume to copy.</p>
-            iops: <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized. </p> <p>Valid ranges:</p> <ul> <li> <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p> </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p> </li> <li> <p>io2: <code>100 - 256,000</code> IOPS</p> </li> </ul> <note> <p> <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p> </note>
-            size: <p>The size of the volume copy, in GiBs. The size must be equal to or greater than the size of the source volume. If not specified, the size defaults to the size of the source volume.</p> <p>Maximum supported sizes:</p> <ul> <li> <p>gp2: <code>16,384</code> GiB</p> </li> <li> <p>gp3: <code>65,536</code> GiB</p> </li> <li> <p>io1: <code>16,384</code> GiB</p> </li> <li> <p>io2: <code>65,536</code> GiB</p> </li> <li> <p>st1 and sc1: <code>16,384</code> GiB</p> </li> <li> <p>standard: <code>1024</code> GiB</p> </li> </ul>
+            iops: <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized. </p> <p>Valid ranges:</p> <ul> <li> <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p> </li> <li> <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code> </p> </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p> </li> <li> <p>io2: <code>100 - 256,000</code> IOPS</p> </li> <li> <p>io2a: <code>100 - 256,000</code> IOPS</p> </li> </ul> <note> <p> <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p> </note>
+            size: <p>The size of the volume copy, in GiBs. The size must be equal to or greater than the size of the source volume. If not specified, the size defaults to the size of the source volume.</p> <p>Maximum supported sizes:</p> <ul> <li> <p>gp2: <code>16,384</code> GiB</p> </li> <li> <p>gp3: <code>65,536</code> GiB</p> </li> <li> <p>gp3a: <code>65,536</code> GiB</p> </li> <li> <p>io1: <code>16,384</code> GiB</p> </li> <li> <p>io2: <code>65,536</code> GiB</p> </li> <li> <p>io2a: <code>65,536</code> GiB</p> </li> <li> <p>st1 and sc1: <code>16,384</code> GiB</p> </li> <li> <p>standard: <code>1024</code> GiB</p> </li> </ul>
             volume_type: <p>The volume type for the volume copy. If not specified, the volume type defaults to <code>gp2</code>.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
             tag_specifications: <p>The tags to apply to the volume copy during creation.</p>
-            multi_attach_enabled: <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
-            throughput: <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p> <p></p>
+            multi_attach_enabled: <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
+            throughput: <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p> <p></p>
             client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html"> Ensure Idempotency</a>.</p>
             encrypted: <p>Indicates whether to encrypt the volume copy. If the source volume is encrypted, the service always encrypts the copy regardless of this value. Set to <code>true</code> to encrypt a copy of an unencrypted source volume during the copy operation. If you set <code>Encrypted</code> to <code>true</code> but do not specify <code>KmsKeyId</code>, the service uses the default KMS key for EBS encryption in your account.</p>
             kms_key_id: <p>The identifier of the KMS key to use for encryption of the volume copy. Specify a symmetric encryption KMS key. You can specify a KMS key using the key ID, key ARN, alias name, or alias ARN. If you set <code>Encrypted</code> to <code>true</code> but do not specify this parameter, the service uses the default KMS key for EBS encryption in your account. For cross-account volume copies, this must be a KMS key in the calling account.</p>
@@ -12460,18 +12626,34 @@ class EC2Client:
         network_type: Optional[
             "capo_ec2.types.secondary_network_type.SecondaryNetworkType"
         ] = None,
+        vlan_mode: Optional[
+            "capo_ec2.types.secondary_network_vlan_mode.SecondaryNetworkVlanMode"
+        ] = None,
         tag_specifications: Optional[
             "capo_ec2.types.tag_specification_list.TagSpecificationList"
         ] = None,
+        availability_zone: Optional[
+            "capo_ec2.types.availability_zone_name.AvailabilityZoneName"
+        ] = None,
+        availability_zone_id: Optional[
+            "capo_ec2.types.availability_zone_id.AvailabilityZoneId"
+        ] = None,
+        default_native_vlan: Optional[
+            "capo_ec2.types.boxed_integer.BoxedInteger"
+        ] = None,
     ) -> "capo_ec2.types.create_secondary_network_result.CreateSecondaryNetworkResult":
-        """<p>Creates a secondary network.</p> <p>The allowed size for a secondary network CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).</p>
+        """<p>Creates a secondary network.</p>
 
         Args:
             client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            ipv4_cidr_block: <p>The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.</p>
-            network_type: <p>The type of secondary network.</p>
+            ipv4_cidr_block: <p>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for <code>rdma</code> secondary networks, and not supported for <code>virtual-edge</code> secondary networks.</p>
+            network_type: <p>The type of secondary network. To create a virtual edge network, specify <code>virtual-edge</code>.</p>
+            vlan_mode: <p>The VLAN mode of the secondary network. Required for <code>virtual-edge</code> secondary networks, and not supported for <code>rdma</code> secondary networks.</p>
             tag_specifications: <p>The tags to assign to the secondary network.</p>
+            availability_zone: <p>The Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. Supported only for <code>virtual-edge</code> secondary networks.</p>
+            availability_zone_id: <p>The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts. Supported only for <code>virtual-edge</code> secondary networks.</p>
+            default_native_vlan: <p>The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary networks.</p>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -12510,8 +12692,224 @@ class EC2Client:
             input_["ipv4_cidr_block"] = ipv4_cidr_block
         if network_type is not None:
             input_["network_type"] = network_type
+        if vlan_mode is not None:
+            input_["vlan_mode"] = vlan_mode
         if tag_specifications is not None:
             input_["tag_specifications"] = tag_specifications
+        if availability_zone is not None:
+            input_["availability_zone"] = availability_zone
+        if availability_zone_id is not None:
+            input_["availability_zone_id"] = availability_zone_id
+        if default_native_vlan is not None:
+            input_["default_native_vlan"] = default_native_vlan
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_secondary_network_acl(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        address_type: Optional[
+            "capo_ec2.types.secondary_network_acl_address_type.SecondaryNetworkAclAddressType"
+        ] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        secondary_network_id: Optional[
+            "capo_ec2.types.secondary_network_id.SecondaryNetworkId"
+        ] = None,
+        tag_specifications: Optional[
+            "capo_ec2.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+    ) -> "capo_ec2.types.create_secondary_network_acl_result.CreateSecondaryNetworkAclResult":
+        """<p>Creates a secondary network ACL in a secondary network.</p> <p>A secondary network ACL provides stateless filtering of inbound and outbound traffic for the secondary subnets that it is associated with.</p> <p>A secondary network ACL doesn't filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied. This operation is supported only for <code>virtual-edge</code> secondary networks.</p>
+
+        Args:
+            address_type: <p>The address family of the secondary network ACL.</p>
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            secondary_network_id: <p>The ID of the secondary network in which to create the secondary network ACL.</p>
+            tag_specifications: <p>The tags to assign to the secondary network ACL.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a secondary network ACL
+            This example creates an IPv4 secondary network ACL in a secondary network.
+
+            >>> client.create_secondary_network_acl(secondary_network_id='sn-1234567890abcdef0', address_type='ipv4', client_token='550e8400-e29b-41d4-a716-446655440000', tag_specifications=[{'ResourceType': 'secondary-network-acl', 'Tags': [{'Key': 'Name', 'Value': 'Prod Network ACL'}, {'Key': 'Environment', 'Value': 'Production'}]}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_secondary_network_acl_request.CreateSecondaryNetworkAclRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_secondary_network_acl_result.CreateSecondaryNetworkAclResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_secondary_network_acl
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_secondary_network_acl.create_secondary_network_acl(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSecondaryNetworkAcl")
+        )
+        input_: capo_ec2.types.create_secondary_network_acl_request.CreateSecondaryNetworkAclRequest = {}
+        if address_type is not None:
+            input_["address_type"] = address_type
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if secondary_network_id is not None:
+            input_["secondary_network_id"] = secondary_network_id
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_secondary_network_acl_association(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        secondary_network_acl_id: Optional[
+            "capo_ec2.types.secondary_network_acl_id.SecondaryNetworkAclId"
+        ] = None,
+        secondary_subnet_id: Optional[
+            "capo_ec2.types.secondary_subnet_id.SecondarySubnetId"
+        ] = None,
+        tag_specifications: Optional[
+            "capo_ec2.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+    ) -> "capo_ec2.types.create_secondary_network_acl_association_result.CreateSecondaryNetworkAclAssociationResult":
+        """<p>Associates a secondary network ACL with a secondary subnet. The secondary network ACL and the secondary subnet must belong to the same secondary network. The address family of the secondary network ACL must match the address family of the secondary subnet's CIDR block. This operation is supported only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            secondary_network_acl_id: <p>The ID of the secondary network ACL.</p>
+            secondary_subnet_id: <p>The ID of the secondary subnet.</p>
+            tag_specifications: <p>The tags to assign to the secondary network ACL association.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To associate a secondary network ACL with a secondary subnet
+            This example associates a secondary network ACL with a secondary subnet.
+
+            >>> client.create_secondary_network_acl_association(secondary_network_acl_id='snacl-1234567890abcdef0', secondary_subnet_id='ss-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000', tag_specifications=[{'ResourceType': 'secondary-network-acl-association', 'Tags': [{'Key': 'Name', 'Value': 'Prod Network ACL Association'}, {'Key': 'Environment', 'Value': 'Production'}]}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_secondary_network_acl_association_request.CreateSecondaryNetworkAclAssociationRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_secondary_network_acl_association_result.CreateSecondaryNetworkAclAssociationResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_secondary_network_acl_association
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_secondary_network_acl_association.create_secondary_network_acl_association(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSecondaryNetworkAclAssociation")
+        )
+        input_: capo_ec2.types.create_secondary_network_acl_association_request.CreateSecondaryNetworkAclAssociationRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if secondary_network_acl_id is not None:
+            input_["secondary_network_acl_id"] = secondary_network_acl_id
+        if secondary_subnet_id is not None:
+            input_["secondary_subnet_id"] = secondary_subnet_id
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_secondary_network_acl_entries(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        entries: Optional[
+            "capo_ec2.types.secondary_network_acl_entry_request_list.SecondaryNetworkAclEntryRequestList"
+        ] = None,
+        secondary_network_acl_id: Optional[
+            "capo_ec2.types.secondary_network_acl_id.SecondaryNetworkAclId"
+        ] = None,
+    ) -> "capo_ec2.types.create_secondary_network_acl_entries_result.CreateSecondaryNetworkAclEntriesResult":
+        """<p>Creates one or more entries in a secondary network ACL.</p> <p>Each secondary network ACL has a set of numbered ingress entries and a separate set of numbered egress entries. When determining whether a packet is allowed in or out of a secondary subnet that is associated with the secondary network ACL, we process the entries in ascending order by rule number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            entries: <p>The entries to create.</p>
+            secondary_network_acl_id: <p>The ID of the secondary network ACL.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create entries in a secondary network ACL
+            This example creates two inbound entries: one that allows HTTPS from anywhere, and one that allows BGP (TCP port 179) from the secondary subnet.
+
+            >>> client.create_secondary_network_acl_entries(secondary_network_acl_id='snacl-1234567890abcdef0', entries=[{'RuleNumber': 100, 'Direction': 'ingress', 'Action': 'allow', 'Protocol': 6, 'PortRange': {'From': 443, 'To': 443}, 'Ipv4CidrBlock': '0.0.0.0/0'}, {'RuleNumber': 110, 'Direction': 'ingress', 'Action': 'allow', 'Protocol': 6, 'PortRange': {'From': 179, 'To': 179}, 'Ipv4CidrBlock': '10.0.0.0/24'}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_secondary_network_acl_entries_request.CreateSecondaryNetworkAclEntriesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_secondary_network_acl_entries_result.CreateSecondaryNetworkAclEntriesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_secondary_network_acl_entries
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_secondary_network_acl_entries.create_secondary_network_acl_entries(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateSecondaryNetworkAclEntries")
+        )
+        input_: capo_ec2.types.create_secondary_network_acl_entries_request.CreateSecondaryNetworkAclEntriesRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if entries is not None:
+            input_["entries"] = entries
+        if secondary_network_acl_id is not None:
+            input_["secondary_network_acl_id"] = secondary_network_acl_id
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -12540,17 +12938,19 @@ class EC2Client:
         tag_specifications: Optional[
             "capo_ec2.types.tag_specification_list.TagSpecificationList"
         ] = None,
+        ipv6_cidr_block: Optional["capo_ec2.types.string.String"] = None,
     ) -> "capo_ec2.types.create_secondary_subnet_result.CreateSecondarySubnetResult":
-        """<p>Creates a secondary subnet in a secondary network.</p> <p>A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block.</p> <p>The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses and the last IP address in each secondary subnet for internal use.</p>
+        """<p>Creates a secondary subnet in a secondary network.</p> <p>A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block.</p> <p>For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary subnet for internal use. In an <code>rdma</code> secondary subnet, Amazon Web Services reserves the first four IP addresses and the last IP address. In a <code>virtual-edge</code> secondary subnet, Amazon Web Services reserves the first five IP addresses and the last IP address.</p>
 
         Args:
             client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
-            availability_zone: <p>The Availability Zone for the secondary subnet. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
-            availability_zone_id: <p>The ID of the Availability Zone for the secondary subnet. This option is preferred over <code>AvailabilityZone</code> as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+            availability_zone: <p>The Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network.</p>
+            availability_zone_id: <p>The ID of the Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            ipv4_cidr_block: <p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.</p>
+            ipv4_cidr_block: <p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.</p>
             secondary_network_id: <p>The ID of the secondary network in which to create the secondary subnet.</p>
             tag_specifications: <p>The tags to assign to the secondary subnet.</p>
+            ipv6_cidr_block: <p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for <code>virtual-edge</code> secondary networks.</p>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -12595,6 +12995,8 @@ class EC2Client:
             input_["secondary_network_id"] = secondary_network_id
         if tag_specifications is not None:
             input_["tag_specifications"] = tag_specifications
+        if ipv6_cidr_block is not None:
+            input_["ipv6_cidr_block"] = ipv6_cidr_block
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -14931,6 +15333,472 @@ class EC2Client:
         response.response.close()
         return response.output
 
+    def create_virtual_edge_network_gateway(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        secondary_network_id: Optional[
+            "capo_ec2.types.secondary_network_id.SecondaryNetworkId"
+        ] = None,
+        tag_specifications: Optional[
+            "capo_ec2.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+    ) -> "capo_ec2.types.create_virtual_edge_network_gateway_result.CreateVirtualEdgeNetworkGatewayResult":
+        """<p>Creates a virtual edge network gateway in a secondary network.</p> <p>The secondary network must have the network type <code>virtual-edge</code>. The virtual edge network gateway is in the same Availability Zone as the secondary network.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            secondary_network_id: <p>The ID of the secondary network in which to create the virtual edge network gateway.</p>
+            tag_specifications: <p>The tags to assign to the virtual edge network gateway.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a virtual edge network gateway
+            This example creates a virtual edge network gateway in a secondary network.
+
+            >>> client.create_virtual_edge_network_gateway(secondary_network_id='sn-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000', tag_specifications=[{'ResourceType': 'virtual-edge-network-gateway', 'Tags': [{'Key': 'Name', 'Value': 'Prod Virtual Edge Network Gateway'}, {'Key': 'Environment', 'Value': 'Production'}]}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_virtual_edge_network_gateway_request.CreateVirtualEdgeNetworkGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_virtual_edge_network_gateway_result.CreateVirtualEdgeNetworkGatewayResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway.create_virtual_edge_network_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateVirtualEdgeNetworkGateway")
+        )
+        input_: capo_ec2.types.create_virtual_edge_network_gateway_request.CreateVirtualEdgeNetworkGatewayRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if secondary_network_id is not None:
+            input_["secondary_network_id"] = secondary_network_id
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_virtual_edge_network_gateway_allowed_advertisement(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id.VirtualEdgeNetworkGatewayId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        ipam_pool_id: Optional["capo_ec2.types.ipam_pool_id.IpamPoolId"] = None,
+        ipv4_cidr_block: Optional["capo_ec2.types.string.String"] = None,
+        ipv4_netmask_length: Optional[
+            "capo_ec2.types.boxed_integer.BoxedInteger"
+        ] = None,
+        ipv6_cidr_block: Optional["capo_ec2.types.string.String"] = None,
+        ipv6_netmask_length: Optional[
+            "capo_ec2.types.boxed_integer.BoxedInteger"
+        ] = None,
+        types: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement_type_list.VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList"
+        ] = None,
+    ) -> "capo_ec2.types.create_virtual_edge_network_gateway_allowed_advertisement_result.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult":
+        """<p>Creates an allowed advertisement for a virtual edge network gateway.</p> <p>An allowed advertisement specifies a CIDR block that the virtual edge network gateway is allowed to advertise, and where the CIDR block can be advertised.</p> <p>Specify one of the following combinations:</p> <ul> <li> <p> <code>IpamPoolId</code> and exactly one of <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, to allow a CIDR block from an IPAM pool.</p> </li> <li> <p>Exactly one of <code>Ipv4NetmaskLength</code> or <code>Ipv6NetmaskLength</code>, without <code>IpamPoolId</code> or a CIDR block, to have Amazon allocate a CIDR block of that size for you.</p> </li> </ul>
+
+        Args:
+            virtual_edge_network_gateway_id: <p>The ID of the virtual edge network gateway.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            ipam_pool_id: <p>The ID of the IPAM pool that manages the CIDR block to advertise. If you specify <code>IpamPoolId</code>, you must also specify <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>.</p>
+            ipv4_cidr_block: <p>The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in <code>IpamPoolId</code>, and its prefix length must be /24 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.</p>
+            ipv4_netmask_length: <p>The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid values are from 28 to 30. You can't specify <code>Ipv4NetmaskLength</code> with <code>IpamPoolId</code> or a CIDR block. When you specify a netmask length, the only supported type is <code>internet</code>.</p>
+            ipv6_cidr_block: <p>The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in <code>IpamPoolId</code>, and its prefix length must be /48 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.</p>
+            ipv6_netmask_length: <p>The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid values are from 52 to 64. You can't specify <code>Ipv6NetmaskLength</code> with <code>IpamPoolId</code> or a CIDR block. When you specify a netmask length, the only supported type is <code>internet</code>.</p>
+            types: <p>The locations where the CIDR block can be advertised. <code>internet</code> also includes <code>aws-global-network</code>, so you can't specify both.</p> <p>If you specify a netmask length instead of an IPAM pool and CIDR block, the only supported type is <code>internet</code>. The type defaults to <code>internet</code> if you omit this parameter. Otherwise, you must specify at least one type.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To allow a CIDR block from an IPAM pool to be advertised
+            This example allows the virtual edge network gateway to advertise a CIDR block from an IPAM pool to the internet.
+
+            >>> client.create_virtual_edge_network_gateway_allowed_advertisement(virtual_edge_network_gateway_id='vengw-1234567890abcdef0', ipam_pool_id='ipam-pool-1234567890abcdef0', ipv4_cidr_block='203.0.113.0/24', types=['internet'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_virtual_edge_network_gateway_allowed_advertisement_request.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_virtual_edge_network_gateway_allowed_advertisement_result.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_allowed_advertisement
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_allowed_advertisement.create_virtual_edge_network_gateway_allowed_advertisement(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"),
+        )
+        input_: capo_ec2.types.create_virtual_edge_network_gateway_allowed_advertisement_request.CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = {}
+        if virtual_edge_network_gateway_id is not None:
+            input_["virtual_edge_network_gateway_id"] = virtual_edge_network_gateway_id
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if ipam_pool_id is not None:
+            input_["ipam_pool_id"] = ipam_pool_id
+        if ipv4_cidr_block is not None:
+            input_["ipv4_cidr_block"] = ipv4_cidr_block
+        if ipv4_netmask_length is not None:
+            input_["ipv4_netmask_length"] = ipv4_netmask_length
+        if ipv6_cidr_block is not None:
+            input_["ipv6_cidr_block"] = ipv6_cidr_block
+        if ipv6_netmask_length is not None:
+            input_["ipv6_netmask_length"] = ipv6_netmask_length
+        if types is not None:
+            input_["types"] = types
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_virtual_edge_network_gateway_routes(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        routes: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_request_list.VirtualEdgeNetworkGatewayRouteRequestList"
+        ] = None,
+    ) -> "capo_ec2.types.create_virtual_edge_network_gateway_routes_result.CreateVirtualEdgeNetworkGatewayRoutesResult":
+        """<p>Creates one or more static routes in a virtual edge network gateway route table.</p> <p>The request creates all of the specified routes or none of them. Each destination CIDR block must be unique in the request and must not already exist in the route table.</p>
+
+        Args:
+            virtual_edge_network_gateway_route_table_id: <p>The ID of the virtual edge network gateway route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            routes: <p>The routes to create.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create routes in a route table
+            This example creates two routes in a route table. The first sends a public prefix to a secondary interface and announces it to the internet. The second is a default route to the internet.
+
+            >>> client.create_virtual_edge_network_gateway_routes(virtual_edge_network_gateway_route_table_id='vengw-rtb-1234567890abcdef0', routes=[{'Ipv4DestinationCidrBlock': '203.0.113.0/24', 'TargetType': 'subnet', 'Targets': [{'SecondaryInterfaceId': 'si-1234567890abcdef0', 'Weight': 1}], 'ReachabilityScopes': ['internet']}, {'Ipv4DestinationCidrBlock': '0.0.0.0/0', 'TargetType': 'internet'}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_virtual_edge_network_gateway_routes_request.CreateVirtualEdgeNetworkGatewayRoutesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_virtual_edge_network_gateway_routes_result.CreateVirtualEdgeNetworkGatewayRoutesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_routes
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_routes.create_virtual_edge_network_gateway_routes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateVirtualEdgeNetworkGatewayRoutes")
+        )
+        input_: capo_ec2.types.create_virtual_edge_network_gateway_routes_request.CreateVirtualEdgeNetworkGatewayRoutesRequest = {}
+        if virtual_edge_network_gateway_route_table_id is not None:
+            input_["virtual_edge_network_gateway_route_table_id"] = (
+                virtual_edge_network_gateway_route_table_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if routes is not None:
+            input_["routes"] = routes
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_virtual_edge_network_gateway_route_table(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        virtual_edge_network_gateway_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id.VirtualEdgeNetworkGatewayId"
+        ] = None,
+        address_type: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_address_type.VirtualEdgeNetworkGatewayRouteTableAddressType"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        tag_specifications: Optional[
+            "capo_ec2.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+    ) -> "capo_ec2.types.create_virtual_edge_network_gateway_route_table_result.CreateVirtualEdgeNetworkGatewayRouteTableResult":
+        """<p>Creates a route table for a virtual edge network gateway.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            virtual_edge_network_gateway_id: <p>The ID of the virtual edge network gateway in which to create the route table.</p>
+            address_type: <p>The address family of the route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            tag_specifications: <p>The tags to assign to the virtual edge network gateway route table.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a virtual edge network gateway route table
+            This example creates an IPv4 route table for a virtual edge network gateway.
+
+            >>> client.create_virtual_edge_network_gateway_route_table(virtual_edge_network_gateway_id='vengw-1234567890abcdef0', address_type='ipv4', client_token='550e8400-e29b-41d4-a716-446655440000', tag_specifications=[{'ResourceType': 'virtual-edge-network-gateway-route-table', 'Tags': [{'Key': 'Name', 'Value': 'Prod Route Table'}, {'Key': 'Environment', 'Value': 'Production'}]}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_virtual_edge_network_gateway_route_table_request.CreateVirtualEdgeNetworkGatewayRouteTableRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_virtual_edge_network_gateway_route_table_result.CreateVirtualEdgeNetworkGatewayRouteTableResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_route_table
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_route_table.create_virtual_edge_network_gateway_route_table(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateVirtualEdgeNetworkGatewayRouteTable"),
+        )
+        input_: capo_ec2.types.create_virtual_edge_network_gateway_route_table_request.CreateVirtualEdgeNetworkGatewayRouteTableRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if virtual_edge_network_gateway_id is not None:
+            input_["virtual_edge_network_gateway_id"] = virtual_edge_network_gateway_id
+        if address_type is not None:
+            input_["address_type"] = address_type
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_virtual_edge_network_gateway_route_table_association(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        bgp_options: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_association_bgp_options_request.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest"
+        ] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        secondary_subnet_id: Optional[
+            "capo_ec2.types.secondary_subnet_id.SecondarySubnetId"
+        ] = None,
+        tag_specifications: Optional[
+            "capo_ec2.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+    ) -> "capo_ec2.types.create_virtual_edge_network_gateway_route_table_association_result.CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult":
+        """<p>Associates a virtual edge network gateway route table with a secondary subnet.</p> <p>The secondary subnet must be in the same secondary network as the route table. The address family of the route table must match the address family of the secondary subnet CIDR block.</p>
+
+        Args:
+            bgp_options: <p>The BGP options for routes advertised by route server peers in the secondary subnet.</p>
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            virtual_edge_network_gateway_route_table_id: <p>The ID of the virtual edge network gateway route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            secondary_subnet_id: <p>The ID of the secondary subnet.</p>
+            tag_specifications: <p>The tags to assign to the virtual edge network gateway route table association.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To associate a route table with a secondary subnet
+            This example associates a route table with a secondary subnet, with route propagation enabled and a maximum prefix length of /28.
+
+            >>> client.create_virtual_edge_network_gateway_route_table_association(virtual_edge_network_gateway_route_table_id='vengw-rtb-1234567890abcdef0', secondary_subnet_id='ss-1234567890abcdef0', bgp_options={'RoutePropagationEnabled': True, 'RouteFilter': {'MaxPrefixLength': 28}}, client_token='550e8400-e29b-41d4-a716-446655440000', tag_specifications=[{'ResourceType': 'virtual-edge-network-gateway-route-table-association', 'Tags': [{'Key': 'Name', 'Value': 'Prod Route Table Association'}, {'Key': 'Environment', 'Value': 'Production'}]}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_virtual_edge_network_gateway_route_table_association_request.CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_virtual_edge_network_gateway_route_table_association_result.CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_route_table_association
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_virtual_edge_network_gateway_route_table_association.create_virtual_edge_network_gateway_route_table_association(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateVirtualEdgeNetworkGatewayRouteTableAssociation"),
+        )
+        input_: capo_ec2.types.create_virtual_edge_network_gateway_route_table_association_request.CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest = {}
+        if bgp_options is not None:
+            input_["bgp_options"] = bgp_options
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if virtual_edge_network_gateway_route_table_id is not None:
+            input_["virtual_edge_network_gateway_route_table_id"] = (
+                virtual_edge_network_gateway_route_table_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if secondary_subnet_id is not None:
+            input_["secondary_subnet_id"] = secondary_subnet_id
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_virtual_edge_network_route_server_peer(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        amazon_side_asn: Optional["capo_ec2.types.long.Long"] = None,
+        bgp_options: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_bgp_options_request.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        ipv4_peer_address_range: Optional["capo_ec2.types.string.String"] = None,
+        ipv6_peer_address_range: Optional["capo_ec2.types.string.String"] = None,
+        secondary_subnet_id: Optional[
+            "capo_ec2.types.secondary_subnet_id.SecondarySubnetId"
+        ] = None,
+        tag_specifications: Optional[
+            "capo_ec2.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+        route_server_endpoint: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_endpoint.VirtualEdgeNetworkRouteServerPeerEndpoint"
+        ] = None,
+    ) -> "capo_ec2.types.create_virtual_edge_network_route_server_peer_result.CreateVirtualEdgeNetworkRouteServerPeerResult":
+        """<p>Creates a virtual edge network route server peer in a secondary subnet.</p> <p>A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP daemon in the secondary subnet.</p> <p>Each secondary subnet has two route server endpoints, <code>endpoint-1</code> and <code>endpoint-2</code>. Each route server peer connects to one endpoint, so for redundancy, create a route server peer for each endpoint with the same settings.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            amazon_side_asn: <p>The autonomous system number (ASN) for the Amazon side of the BGP session. The ASN must be a private ASN in the range 64512-65534 or 4200000000-4294967294.</p>
+            bgp_options: <p>The BGP options for the route server peer.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            ipv4_peer_address_range: <p>The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify <code>Ipv4PeerAddressRange</code> for an IPv4 secondary subnet or <code>Ipv6PeerAddressRange</code> for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.</p>
+            ipv6_peer_address_range: <p>The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify <code>Ipv4PeerAddressRange</code> for an IPv4 secondary subnet or <code>Ipv6PeerAddressRange</code> for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.</p>
+            secondary_subnet_id: <p>The ID of the secondary subnet in which to create the route server peer.</p>
+            tag_specifications: <p>The tags to assign to the route server peer.</p>
+            route_server_endpoint: <p>The route server endpoint in the secondary subnet to peer with. Each route server peer connects to one endpoint, and each endpoint is an independent BGP speaker.</p> <p>For redundancy, create a route server peer for each endpoint, with the same peer address range, ASNs, and BGP options. If you create a peer for only one endpoint, BGP sessions to the other endpoint don't come up and you have no route server redundancy.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a route server peer
+            This example creates a route server peer for endpoint-1 (10.0.0.3) that uses BFD. For redundancy, make a second call with RouteServerEndpoint set to endpoint-2.
+
+            >>> client.create_virtual_edge_network_route_server_peer(secondary_subnet_id='ss-1234567890abcdef0', amazon_side_asn=64512, bgp_options={'PeerAsn': 65001, 'PeerLivenessDetection': 'bfd', 'BfdConfiguration': {'Duration': 100, 'Multiplier': 3}}, ipv4_peer_address_range='10.0.0.16/29', route_server_endpoint='endpoint-1', client_token='550e8400-e29b-41d4-a716-446655440000', tag_specifications=[{'ResourceType': 'virtual-edge-network-route-server-peer', 'Tags': [{'Key': 'Name', 'Value': 'Prod Route Server Peer'}, {'Key': 'Environment', 'Value': 'Production'}]}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.create_virtual_edge_network_route_server_peer_request.CreateVirtualEdgeNetworkRouteServerPeerRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.create_virtual_edge_network_route_server_peer_result.CreateVirtualEdgeNetworkRouteServerPeerResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.create_virtual_edge_network_route_server_peer
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.create_virtual_edge_network_route_server_peer.create_virtual_edge_network_route_server_peer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateVirtualEdgeNetworkRouteServerPeer"),
+        )
+        input_: capo_ec2.types.create_virtual_edge_network_route_server_peer_request.CreateVirtualEdgeNetworkRouteServerPeerRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if amazon_side_asn is not None:
+            input_["amazon_side_asn"] = amazon_side_asn
+        if bgp_options is not None:
+            input_["bgp_options"] = bgp_options
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if ipv4_peer_address_range is not None:
+            input_["ipv4_peer_address_range"] = ipv4_peer_address_range
+        if ipv6_peer_address_range is not None:
+            input_["ipv6_peer_address_range"] = ipv6_peer_address_range
+        if secondary_subnet_id is not None:
+            input_["secondary_subnet_id"] = secondary_subnet_id
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+        if route_server_endpoint is not None:
+            input_["route_server_endpoint"] = route_server_endpoint
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def create_volume(
         self,
         *,
@@ -14956,32 +15824,46 @@ class EC2Client:
         client_token: Optional["capo_ec2.types.string.String"] = None,
         volume_initialization_rate: Optional["capo_ec2.types.integer.Integer"] = None,
         operator: Optional["capo_ec2.types.operator_request.OperatorRequest"] = None,
+        multi_availability_zone_configuration: Optional[
+            "capo_ec2.types.multi_availability_zone_volume_configuration_request.MultiAvailabilityZoneVolumeConfigurationRequest"
+        ] = None,
+        trim_on_attach: Optional["capo_ec2.types.trim_on_attach.TrimOnAttach"] = None,
         dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
     ) -> "capo_ec2.types.volume.Volume":
         """<p>Creates an EBS volume that can be attached to an instance in the same Availability Zone.</p> <p>You can create a new empty volume or restore a volume from an EBS snapshot. Any Amazon Web Services Marketplace product codes from the snapshot are propagated to the volume.</p> <p>You can create encrypted volumes. Encrypted volumes must be attached to instances that support Amazon EBS encryption. Volumes that are created from encrypted snapshots are also automatically encrypted. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html">Amazon EBS encryption</a> in the <i>Amazon EBS User Guide</i>.</p> <p>You can tag your volumes during creation. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html">Tag your Amazon EC2 resources</a> in the <i>Amazon EC2 User Guide</i>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html">Create an Amazon EBS volume</a> in the <i>Amazon EBS User Guide</i>.</p>
 
         Args:
-            availability_zone: <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p> <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
+            availability_zone: <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p> <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
             availability_zone_id: <p>The ID of the Availability Zone in which to create the volume. For example, <code>use1-az1</code>.</p> <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
             encrypted: <p>Indicates whether the volume should be encrypted. The effect of setting the encryption state to <code>true</code> depends on the volume origin (new or from a snapshot), starting encryption state, ownership, and whether encryption by default is enabled. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/work-with-ebs-encr.html#encryption-by-default">Encryption by default</a> in the <i>Amazon EBS User Guide</i>.</p> <p>Encrypted Amazon EBS volumes must be attached to instances that support Amazon EBS encryption. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption_supported_instances">Supported instance types</a>.</p>
-            iops: <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types. </p> <p>Valid ranges:</p> <ul> <li> <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p> </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p> </li> <li> <p>io2: <code>100 - 256,000</code> IOPS</p> </li> </ul> <note> <p> <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p> </note>
+            iops: <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. </p> <p>Valid ranges:</p> <ul> <li> <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p> </li> <li> <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code> </p> </li> <li> <p>io1: <code>100 - 64,000</code> IOPS</p> </li> <li> <p>io2: <code>100 - 256,000</code> IOPS</p> </li> <li> <p>io2a: <code>100 - 256,000</code> IOPS</p> </li> </ul> <note> <p> <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p> </note>
             kms_key_id: <p>The identifier of the KMS key to use for Amazon EBS encryption. If this parameter is not specified, your KMS key for Amazon EBS is used. If <code>KmsKeyId</code> is specified, the encrypted state must be <code>true</code>.</p> <p>You can specify the KMS key using any of the following:</p> <ul> <li> <p>Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.</p> </li> <li> <p>Key alias. For example, alias/ExampleAlias.</p> </li> <li> <p>Key ARN. For example, arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.</p> </li> <li> <p>Alias ARN. For example, arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.</p> </li> </ul> <p>Amazon Web Services authenticates the KMS key asynchronously. Therefore, if you specify an ID, alias, or ARN that is not valid, the action can appear to complete, but eventually fails.</p>
             outpost_arn: <p>The Amazon Resource Name (ARN) of the Outpost on which to create the volume.</p> <p>If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an Amazon Web Services Region with an instance on an Amazon Web Services outpost, or the other way around.</p>
-            size: <p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size, and you can specify a volume size that is equal to or larger than the snapshot size.</p> <p>Valid sizes:</p> <ul> <li> <p>gp2: <code>1 - 16,384</code> GiB</p> </li> <li> <p>gp3: <code>1 - 65,536</code> GiB</p> </li> <li> <p>io1: <code>4 - 16,384</code> GiB</p> </li> <li> <p>io2: <code>4 - 65,536</code> GiB</p> </li> <li> <p>st1 and sc1: <code>125 - 16,384</code> GiB</p> </li> <li> <p>standard: <code>1 - 1024</code> GiB</p> </li> </ul>
+            size: <p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size, and you can specify a volume size that is equal to or larger than the snapshot size.</p> <p>Valid sizes:</p> <ul> <li> <p>gp2: <code>1 - 16,384</code> GiB</p> </li> <li> <p>gp3: <code>1 - 65,536</code> GiB</p> </li> <li> <p>gp3a: <code>1 - 65,536</code> GiB</p> </li> <li> <p>io1: <code>4 - 16,384</code> GiB</p> </li> <li> <p>io2: <code>4 - 65,536</code> GiB</p> </li> <li> <p>io2a: <code>4 - 65,536</code> GiB</p> </li> <li> <p>st1 and sc1: <code>125 - 16,384</code> GiB</p> </li> <li> <p>standard: <code>1 - 1024</code> GiB</p> </li> </ul>
             snapshot_id: <p>The snapshot from which to create the volume. You must specify either a snapshot ID or a volume size.</p>
-            volume_type: <p>The volume type. This parameter can be one of the following values:</p> <ul> <li> <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code> </p> </li> <li> <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code> </p> </li> <li> <p>Throughput Optimized HDD: <code>st1</code> </p> </li> <li> <p>Cold HDD: <code>sc1</code> </p> </li> <li> <p>Magnetic: <code>standard</code> </p> </li> </ul> <important> <p>Throughput Optimized HDD (<code>st1</code>) and Cold HDD (<code>sc1</code>) volumes can't be used as boot volumes.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EBS User Guide</i>.</p> <p>Default: <code>gp2</code> </p>
+            volume_type: <p>The volume type. This parameter can be one of the following values:</p> <ul> <li> <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code> </p> </li> <li> <p>General Purpose Adaptive SSD: <code>gp3a</code> </p> </li> <li> <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code> </p> </li> <li> <p>Provisioned IOPS Adaptive SSD: <code>io2a</code> </p> </li> <li> <p>Throughput Optimized HDD: <code>st1</code> </p> </li> <li> <p>Cold HDD: <code>sc1</code> </p> </li> <li> <p>Magnetic: <code>standard</code> </p> </li> </ul> <important> <p>Throughput Optimized HDD (<code>st1</code>) and Cold HDD (<code>sc1</code>) volumes can't be used as boot volumes.</p> </important> <p>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EBS User Guide</i>.</p> <p>Default: <code>gp2</code> </p>
             tag_specifications: <p>The tags to apply to the volume during creation.</p>
-            multi_attach_enabled: <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
-            throughput: <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
+            multi_attach_enabled: <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+            throughput: <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
             client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
             volume_initialization_rate: <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume initialization</i>. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.</p> <p>This parameter is supported only for volumes created from snapshots. Omit this parameter if:</p> <ul> <li> <p>You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.</p> <note> <p>If you specify a snapshot that is enabled for fast snapshot restore and a volume initialization rate, the volume will be initialized at the specified rate instead of fast snapshot restore.</p> </note> </li> <li> <p>You want to create a volume that is initialized at the default rate.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html"> Initialize Amazon EBS volumes</a> in the <i>Amazon EC2 User Guide</i>.</p> <p>Valid range: 100 - 300 MiB/s</p>
             operator: <p>Reserved for internal use.</p>
+            multi_availability_zone_configuration: <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+            trim_on_attach: <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p> <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>: The volume reports TRIM support to the operating system.</p> </li> <li> <p> <code>disabled</code>: The volume does not report TRIM support to the operating system.</p> </li> </ul>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
+            To create a volume that reports TRIM support
+            This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports TRIM support to the operating system when it is attached to an instance.
+
+            >>> client.create_volume(availability_zone='us-east-1a', size=100, volume_type='gp3a', trim_on_attach='enabled')
+            To create a Multi-AZ volume
+            This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.
+
+            >>> client.create_volume(availability_zone='us-east-1a', size=100, volume_type='gp3', multi_availability_zone_configuration={'ConfigurationType': 'multi-az-1', 'StandbyAvailabilityZones': [{'AvailabilityZone': 'us-east-1b'}]})
             To create a new Provisioned IOPS (SSD) volume from a snapshot
             This example creates a new Provisioned IOPS (SSD) volume with 1000 provisioned IOPS from a snapshot in the Availability Zone ``us-east-1a``.
 
@@ -15039,6 +15921,12 @@ class EC2Client:
             input_["volume_initialization_rate"] = volume_initialization_rate
         if operator is not None:
             input_["operator"] = operator
+        if multi_availability_zone_configuration is not None:
+            input_["multi_availability_zone_configuration"] = (
+                multi_availability_zone_configuration
+            )
+        if trim_on_attach is not None:
+            input_["trim_on_attach"] = trim_on_attach
         if dry_run is not None:
             input_["dry_run"] = dry_run
 
@@ -18956,7 +19844,7 @@ class EC2Client:
             "capo_ec2.types.secondary_network_id.SecondaryNetworkId"
         ] = None,
     ) -> "capo_ec2.types.delete_secondary_network_result.DeleteSecondaryNetworkResult":
-        """<p>Deletes a secondary network. You must delete all secondary subnets in the secondary network before you can delete the secondary network.</p>
+        """<p>Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary network ACLs in the secondary network before you can delete the secondary network.</p>
 
         Args:
             client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
@@ -19007,6 +19895,192 @@ class EC2Client:
         response.response.close()
         return response.output
 
+    def delete_secondary_network_acl(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        secondary_network_acl_id: Optional[
+            "capo_ec2.types.secondary_network_acl_id.SecondaryNetworkAclId"
+        ] = None,
+    ) -> "capo_ec2.types.delete_secondary_network_acl_result.DeleteSecondaryNetworkAclResult":
+        """<p>Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete it. You don't need to delete its entries first.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            secondary_network_acl_id: <p>The ID of the secondary network ACL.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a secondary network ACL
+            This example deletes a secondary network ACL.
+
+            >>> client.delete_secondary_network_acl(secondary_network_acl_id='snacl-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_secondary_network_acl_request.DeleteSecondaryNetworkAclRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_secondary_network_acl_result.DeleteSecondaryNetworkAclResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_secondary_network_acl
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_secondary_network_acl.delete_secondary_network_acl(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSecondaryNetworkAcl")
+        )
+        input_: capo_ec2.types.delete_secondary_network_acl_request.DeleteSecondaryNetworkAclRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if secondary_network_acl_id is not None:
+            input_["secondary_network_acl_id"] = secondary_network_acl_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_secondary_network_acl_association(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        secondary_network_acl_association_id: Optional[
+            "capo_ec2.types.secondary_network_acl_association_id.SecondaryNetworkAclAssociationId"
+        ] = None,
+    ) -> "capo_ec2.types.delete_secondary_network_acl_association_result.DeleteSecondaryNetworkAclAssociationResult":
+        """<p>Deletes an association between a secondary network ACL and a secondary subnet.</p> <p>A secondary subnet that isn't associated with a secondary network ACL denies all inbound and outbound traffic.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            secondary_network_acl_association_id: <p>The ID of the secondary network ACL association.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a secondary network ACL association
+            This example deletes a secondary network ACL association.
+
+            >>> client.delete_secondary_network_acl_association(secondary_network_acl_association_id='snacl-assoc-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_secondary_network_acl_association_request.DeleteSecondaryNetworkAclAssociationRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_secondary_network_acl_association_result.DeleteSecondaryNetworkAclAssociationResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_secondary_network_acl_association
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_secondary_network_acl_association.delete_secondary_network_acl_association(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSecondaryNetworkAclAssociation")
+        )
+        input_: capo_ec2.types.delete_secondary_network_acl_association_request.DeleteSecondaryNetworkAclAssociationRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if secondary_network_acl_association_id is not None:
+            input_["secondary_network_acl_association_id"] = (
+                secondary_network_acl_association_id
+            )
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_secondary_network_acl_entries(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        entries: Optional[
+            "capo_ec2.types.secondary_network_acl_entry_key_request_list.SecondaryNetworkAclEntryKeyRequestList"
+        ] = None,
+        secondary_network_acl_id: Optional[
+            "capo_ec2.types.secondary_network_acl_id.SecondaryNetworkAclId"
+        ] = None,
+    ) -> "capo_ec2.types.delete_secondary_network_acl_entries_result.DeleteSecondaryNetworkAclEntriesResult":
+        """<p>Deletes one or more entries from a secondary network ACL.</p> <p>You identify each entry by its direction and rule number.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            entries: <p>The entries to delete. Each entry must exist in the secondary network ACL.</p>
+            secondary_network_acl_id: <p>The ID of the secondary network ACL.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete an entry from a secondary network ACL
+            This example deletes an inbound entry from a secondary network ACL.
+
+            >>> client.delete_secondary_network_acl_entries(secondary_network_acl_id='snacl-1234567890abcdef0', entries=[{'Direction': 'ingress', 'RuleNumber': 100}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_secondary_network_acl_entries_request.DeleteSecondaryNetworkAclEntriesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_secondary_network_acl_entries_result.DeleteSecondaryNetworkAclEntriesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_secondary_network_acl_entries
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_secondary_network_acl_entries.delete_secondary_network_acl_entries(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteSecondaryNetworkAclEntries")
+        )
+        input_: capo_ec2.types.delete_secondary_network_acl_entries_request.DeleteSecondaryNetworkAclEntriesRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if entries is not None:
+            input_["entries"] = entries
+        if secondary_network_acl_id is not None:
+            input_["secondary_network_acl_id"] = secondary_network_acl_id
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_secondary_subnet(
         self,
         *,
@@ -19017,7 +20091,7 @@ class EC2Client:
             "capo_ec2.types.secondary_subnet_id.SecondarySubnetId"
         ] = None,
     ) -> "capo_ec2.types.delete_secondary_subnet_result.DeleteSecondarySubnetResult":
-        """<p>Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.</p>
+        """<p>Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.</p> <p>A <code>virtual-edge</code> secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.</p>
 
         Args:
             client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
@@ -20642,6 +21716,394 @@ class EC2Client:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_virtual_edge_network_gateway(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        virtual_edge_network_gateway_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id.VirtualEdgeNetworkGatewayId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.delete_virtual_edge_network_gateway_result.DeleteVirtualEdgeNetworkGatewayResult":
+        """<p>Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed advertisements prior to deletion.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            virtual_edge_network_gateway_id: <p>The ID of the virtual edge network gateway.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a virtual edge network gateway
+            This example deletes a virtual edge network gateway.
+
+            >>> client.delete_virtual_edge_network_gateway(virtual_edge_network_gateway_id='vengw-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_virtual_edge_network_gateway_request.DeleteVirtualEdgeNetworkGatewayRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_virtual_edge_network_gateway_result.DeleteVirtualEdgeNetworkGatewayResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway.delete_virtual_edge_network_gateway(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteVirtualEdgeNetworkGateway")
+        )
+        input_: capo_ec2.types.delete_virtual_edge_network_gateway_request.DeleteVirtualEdgeNetworkGatewayRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if virtual_edge_network_gateway_id is not None:
+            input_["virtual_edge_network_gateway_id"] = virtual_edge_network_gateway_id
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_virtual_edge_network_gateway_allowed_advertisement(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id.VirtualEdgeNetworkGatewayId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        ipv4_cidr_block: Optional["capo_ec2.types.string.String"] = None,
+        ipv6_cidr_block: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.delete_virtual_edge_network_gateway_allowed_advertisement_result.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult":
+        """<p>Deletes an allowed advertisement from a virtual edge network gateway.</p> <p>An allowed advertisement is identified by the ID of the virtual edge network gateway and its CIDR block.</p> <p>An allowed advertisement must not be used by a secondary subnet, and must not cover an advertised route, prior to deletion.</p>
+
+        Args:
+            virtual_edge_network_gateway_id: <p>The ID of the virtual edge network gateway.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            ipv4_cidr_block: <p>The IPv4 CIDR block of the allowed advertisement. You must specify either <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, but not both.</p>
+            ipv6_cidr_block: <p>The IPv6 CIDR block of the allowed advertisement. You must specify either <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, but not both.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete an allowed advertisement
+            This example deletes the allowed advertisement for a CIDR block from a virtual edge network gateway.
+
+            >>> client.delete_virtual_edge_network_gateway_allowed_advertisement(virtual_edge_network_gateway_id='vengw-1234567890abcdef0', ipv4_cidr_block='203.0.113.0/24')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_virtual_edge_network_gateway_allowed_advertisement_request.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_virtual_edge_network_gateway_allowed_advertisement_result.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_allowed_advertisement
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_allowed_advertisement.delete_virtual_edge_network_gateway_allowed_advertisement(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"),
+        )
+        input_: capo_ec2.types.delete_virtual_edge_network_gateway_allowed_advertisement_request.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest = {}
+        if virtual_edge_network_gateway_id is not None:
+            input_["virtual_edge_network_gateway_id"] = virtual_edge_network_gateway_id
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if ipv4_cidr_block is not None:
+            input_["ipv4_cidr_block"] = ipv4_cidr_block
+        if ipv6_cidr_block is not None:
+            input_["ipv6_cidr_block"] = ipv6_cidr_block
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_virtual_edge_network_gateway_routes(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        ipv4_destination_cidr_blocks: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list.VirtualEdgeNetworkGatewayDestinationCidrBlockList"
+        ] = None,
+        ipv6_destination_cidr_blocks: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_destination_cidr_block_list.VirtualEdgeNetworkGatewayDestinationCidrBlockList"
+        ] = None,
+    ) -> "capo_ec2.types.delete_virtual_edge_network_gateway_routes_result.DeleteVirtualEdgeNetworkGatewayRoutesResult":
+        """<p>Deletes one or more static routes from a virtual edge network gateway route table.</p> <p>You identify each route by its destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or none of them are.</p>
+
+        Args:
+            virtual_edge_network_gateway_route_table_id: <p>The ID of the virtual edge network gateway route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            ipv4_destination_cidr_blocks: <p>The IPv4 destination CIDR blocks of the routes to delete. You must specify either <code>Ipv4DestinationCidrBlocks</code> or <code>Ipv6DestinationCidrBlocks</code>, but not both.</p>
+            ipv6_destination_cidr_blocks: <p>The IPv6 destination CIDR blocks of the routes to delete. You must specify either <code>Ipv4DestinationCidrBlocks</code> or <code>Ipv6DestinationCidrBlocks</code>, but not both.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a route from a route table
+            This example deletes the default route from a route table.
+
+            >>> client.delete_virtual_edge_network_gateway_routes(virtual_edge_network_gateway_route_table_id='vengw-rtb-1234567890abcdef0', ipv4_destination_cidr_blocks=['0.0.0.0/0'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_virtual_edge_network_gateway_routes_request.DeleteVirtualEdgeNetworkGatewayRoutesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_virtual_edge_network_gateway_routes_result.DeleteVirtualEdgeNetworkGatewayRoutesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_routes
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_routes.delete_virtual_edge_network_gateway_routes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteVirtualEdgeNetworkGatewayRoutes")
+        )
+        input_: capo_ec2.types.delete_virtual_edge_network_gateway_routes_request.DeleteVirtualEdgeNetworkGatewayRoutesRequest = {}
+        if virtual_edge_network_gateway_route_table_id is not None:
+            input_["virtual_edge_network_gateway_route_table_id"] = (
+                virtual_edge_network_gateway_route_table_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if ipv4_destination_cidr_blocks is not None:
+            input_["ipv4_destination_cidr_blocks"] = ipv4_destination_cidr_blocks
+        if ipv6_destination_cidr_blocks is not None:
+            input_["ipv6_destination_cidr_blocks"] = ipv6_destination_cidr_blocks
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_virtual_edge_network_gateway_route_table(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.delete_virtual_edge_network_gateway_route_table_result.DeleteVirtualEdgeNetworkGatewayRouteTableResult":
+        """<p>Deletes a virtual edge network gateway route table. A route table must not have any route table associations prior to deletion. You don't need to delete the routes in the route table first.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            virtual_edge_network_gateway_route_table_id: <p>The ID of the virtual edge network gateway route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a virtual edge network gateway route table
+            This example deletes a route table.
+
+            >>> client.delete_virtual_edge_network_gateway_route_table(virtual_edge_network_gateway_route_table_id='vengw-rtb-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_virtual_edge_network_gateway_route_table_request.DeleteVirtualEdgeNetworkGatewayRouteTableRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_virtual_edge_network_gateway_route_table_result.DeleteVirtualEdgeNetworkGatewayRouteTableResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_route_table
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_route_table.delete_virtual_edge_network_gateway_route_table(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteVirtualEdgeNetworkGatewayRouteTable"),
+        )
+        input_: capo_ec2.types.delete_virtual_edge_network_gateway_route_table_request.DeleteVirtualEdgeNetworkGatewayRouteTableRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if virtual_edge_network_gateway_route_table_id is not None:
+            input_["virtual_edge_network_gateway_route_table_id"] = (
+                virtual_edge_network_gateway_route_table_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_virtual_edge_network_gateway_route_table_association(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        virtual_edge_network_gateway_route_table_association_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_association_id.VirtualEdgeNetworkGatewayRouteTableAssociationId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.delete_virtual_edge_network_gateway_route_table_association_result.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult":
+        """<p>Deletes an association between a virtual edge network gateway route table and a secondary subnet.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            virtual_edge_network_gateway_route_table_association_id: <p>The ID of the virtual edge network gateway route table association.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a route table association
+            This example deletes a route table association.
+
+            >>> client.delete_virtual_edge_network_gateway_route_table_association(virtual_edge_network_gateway_route_table_association_id='vengw-rtb-assoc-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_virtual_edge_network_gateway_route_table_association_request.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_virtual_edge_network_gateway_route_table_association_result.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_route_table_association
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_gateway_route_table_association.delete_virtual_edge_network_gateway_route_table_association(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"),
+        )
+        input_: capo_ec2.types.delete_virtual_edge_network_gateway_route_table_association_request.DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if virtual_edge_network_gateway_route_table_association_id is not None:
+            input_["virtual_edge_network_gateway_route_table_association_id"] = (
+                virtual_edge_network_gateway_route_table_association_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_virtual_edge_network_route_server_peer(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        client_token: Optional["capo_ec2.types.string.String"] = None,
+        virtual_edge_network_route_server_peer_id: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_id.VirtualEdgeNetworkRouteServerPeerId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.delete_virtual_edge_network_route_server_peer_result.DeleteVirtualEdgeNetworkRouteServerPeerResult":
+        """<p>Deletes a virtual edge network route server peer.</p>
+
+        Args:
+            client_token: <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+            virtual_edge_network_route_server_peer_id: <p>The ID of the route server peer.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a route server peer
+            This example deletes a route server peer.
+
+            >>> client.delete_virtual_edge_network_route_server_peer(virtual_edge_network_route_server_peer_id='venrsp-1234567890abcdef0', client_token='550e8400-e29b-41d4-a716-446655440000')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.delete_virtual_edge_network_route_server_peer_request.DeleteVirtualEdgeNetworkRouteServerPeerRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.delete_virtual_edge_network_route_server_peer_result.DeleteVirtualEdgeNetworkRouteServerPeerResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_route_server_peer
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.delete_virtual_edge_network_route_server_peer.delete_virtual_edge_network_route_server_peer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteVirtualEdgeNetworkRouteServerPeer"),
+        )
+        input_: capo_ec2.types.delete_virtual_edge_network_route_server_peer_request.DeleteVirtualEdgeNetworkRouteServerPeerRequest = {}
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if virtual_edge_network_route_server_peer_id is not None:
+            input_["virtual_edge_network_route_server_peer_id"] = (
+                virtual_edge_network_route_server_peer_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -26389,7 +27851,7 @@ class EC2Client:
             max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
             next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            filters: <p>The filters.</p> <ul> <li> <p> <code>architecture</code> - The image architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> | <code>arm64_mac</code>).</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS volume.</p> </li> <li> <p> <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in GiB.</p> </li> <li> <p> <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume (<code>io1</code> | <code>io2</code> | <code>gp2</code> | <code>gp3</code> | <code>sc1 </code>| <code>st1</code> | <code>standard</code>).</p> </li> <li> <p> <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS volume is encrypted.</p> </li> <li> <p> <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>creation-date</code> - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>description</code> - The description of the image (provided during image creation).</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether enhanced networking with ENA is enabled.</p> </li> <li> <p> <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type (<code>ovm</code> | <code>xen</code>).</p> </li> <li> <p> <code>image-allowed</code> - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.</p> </li> <li> <p> <code>image-id</code> - The ID of the image.</p> </li> <li> <p> <code>image-watermark.source-image-creation-time</code> - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.source-image-id</code> - The ID of the AMI to which the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.source-image-region</code> - The Region where the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.watermark-creation-time</code> - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.watermark-key</code> - The watermark identifier, in <code>accountId:watermarkName</code> format (for example, <code>123456789012:approvedAmi</code>).</p> </li> <li> <p> <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> | <code>ramdisk</code>).</p> </li> <li> <p> <code>instance-type-specification.supported-instance-type</code> – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>instance-type-specification.unsupported-instance-type</code> – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>is-public</code> - A Boolean that indicates whether the image is public.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>manifest-location</code> - The location of the image manifest.</p> </li> <li> <p> <code>name</code> - The name of the AMI (provided during image creation).</p> </li> <li> <p> <code>owner-alias</code> - The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>platform</code> - The platform. The only supported value is <code>windows</code>.</p> </li> <li> <p> <code>product-code</code> - The product code.</p> </li> <li> <p> <code>product-code.type</code> - The type of the product code (<code>marketplace</code>).</p> </li> <li> <p> <code>public-ssm-parameter-name</code> - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under <code>aws/service/</code>. Returns all AMIs that have ever been associated with the parameter, including previous versions.</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>critical</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.</p> </li> <li> <p> <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>high</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.highest-finding-severity-label</code> - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:</p> <ul> <li> <p> <code>informational</code> - CVSS score of 0.</p> </li> <li> <p> <code>low</code> - CVSS score of 0.1 to 3.9.</p> </li> <li> <p> <code>medium</code> - CVSS score of 4.0 to 6.9.</p> </li> <li> <p> <code>high</code> - CVSS score of 7.0 to 8.9.</p> </li> <li> <p> <code>critical</code> - CVSS score of 9.0 to 10.0.</p> </li> </ul> </li> <li> <p> <code>scan-result.informational-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an <code>informational</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>low</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>medium</code> severity finding on the AMI.</p> </li> <li> <p> <code>source-image-id</code> - The ID of the source AMI from which the AMI was created.</p> </li> <li> <p> <code>source-image-region</code> - The Region of the source AMI.</p> </li> <li> <p> <code>source-instance-id</code> - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>.</p> </li> <li> <p> <code>state</code> - The state of the image (<code>available</code> | <code>pending</code> | <code>failed</code>).</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - The message for the state change.</p> </li> <li> <p> <code>sriov-net-support</code> - A value of <code>simple</code> indicates that enhanced networking with the Intel 82599 VF interface is enabled.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> | <code>hvm</code>).</p> </li> </ul>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>architecture</code> - The image architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> | <code>arm64_mac</code>).</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS volume.</p> </li> <li> <p> <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in GiB.</p> </li> <li> <p> <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>sc1 </code>| <code>st1</code> | <code>standard</code>).</p> </li> <li> <p> <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS volume is encrypted.</p> </li> <li> <p> <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>creation-date</code> - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>description</code> - The description of the image (provided during image creation).</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether enhanced networking with ENA is enabled.</p> </li> <li> <p> <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type (<code>ovm</code> | <code>xen</code>).</p> </li> <li> <p> <code>image-allowed</code> - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.</p> </li> <li> <p> <code>image-id</code> - The ID of the image.</p> </li> <li> <p> <code>image-watermark.source-image-creation-time</code> - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.source-image-id</code> - The ID of the AMI to which the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.source-image-region</code> - The Region where the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.watermark-creation-time</code> - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.watermark-key</code> - The watermark identifier, in <code>accountId:watermarkName</code> format (for example, <code>123456789012:approvedAmi</code>).</p> </li> <li> <p> <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> | <code>ramdisk</code>).</p> </li> <li> <p> <code>instance-type-specification.supported-instance-type</code> – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>instance-type-specification.unsupported-instance-type</code> – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>is-public</code> - A Boolean that indicates whether the image is public.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>manifest-location</code> - The location of the image manifest.</p> </li> <li> <p> <code>name</code> - The name of the AMI (provided during image creation).</p> </li> <li> <p> <code>owner-alias</code> - The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>platform</code> - The platform. The only supported value is <code>windows</code>.</p> </li> <li> <p> <code>product-code</code> - The product code.</p> </li> <li> <p> <code>product-code.type</code> - The type of the product code (<code>marketplace</code>).</p> </li> <li> <p> <code>public-ssm-parameter-name</code> - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under <code>aws/service/</code>. Returns all AMIs that have ever been associated with the parameter, including previous versions.</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>critical</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.</p> </li> <li> <p> <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>high</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.highest-finding-severity-label</code> - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:</p> <ul> <li> <p> <code>informational</code> - CVSS score of 0.</p> </li> <li> <p> <code>low</code> - CVSS score of 0.1 to 3.9.</p> </li> <li> <p> <code>medium</code> - CVSS score of 4.0 to 6.9.</p> </li> <li> <p> <code>high</code> - CVSS score of 7.0 to 8.9.</p> </li> <li> <p> <code>critical</code> - CVSS score of 9.0 to 10.0.</p> </li> </ul> </li> <li> <p> <code>scan-result.informational-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an <code>informational</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>low</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>medium</code> severity finding on the AMI.</p> </li> <li> <p> <code>source-image-id</code> - The ID of the source AMI from which the AMI was created.</p> </li> <li> <p> <code>source-image-region</code> - The Region of the source AMI.</p> </li> <li> <p> <code>source-instance-id</code> - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>.</p> </li> <li> <p> <code>state</code> - The state of the image (<code>available</code> | <code>pending</code> | <code>failed</code>).</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - The message for the state change.</p> </li> <li> <p> <code>sriov-net-support</code> - A value of <code>simple</code> indicates that enhanced networking with the Intel 82599 VF interface is enabled.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> | <code>hvm</code>).</p> </li> </ul>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -33358,7 +34820,7 @@ class EC2Client:
 
         Args:
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.attachment-id</code> - The ID of the secondary interface attachment.</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance to which the secondary interface is attached.</p> </li> <li> <p> <code>attachment.instance-owner-id</code> - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p> </li> <li> <p> <code>attachment.status</code> - The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>private-ipv4-addresses.private-ip-address</code> - The private IPv4 address associated with the secondary interface.</p> </li> <li> <p> <code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary interface.</p> </li> <li> <p> <code>secondary-interface-arn</code> - The ARN of the secondary interface.</p> </li> <li> <p> <code>secondary-interface-id</code> - The ID of the secondary interface.</p> </li> <li> <p> <code>secondary-interface-type</code> - The type of secondary interface (<code>secondary</code>).</p> </li> <li> <p> <code>secondary-network-id</code> - The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p> </li> <li> <p> <code>secondary-subnet-id</code> - The ID of the secondary subnet.</p> </li> <li> <p> <code>status</code> - The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>attachment.attachment-id</code> – The ID of the secondary interface attachment.</p> </li> <li> <p> <code>attachment.ena-queue-count</code> – The number of ENA queues for the secondary interface.</p> </li> <li> <p> <code>attachment.instance-id</code> – The ID of the instance to which the secondary interface is attached.</p> </li> <li> <p> <code>attachment.instance-owner-id</code> – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p> </li> <li> <p> <code>attachment.status</code> – The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>ipv6-addresses.ipv6-address</code> – An IPv6 address associated with the secondary interface.</p> </li> <li> <p> <code>private-ipv4-addresses.private-ip-address</code> – The private IPv4 address associated with the secondary interface.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary interface.</p> </li> <li> <p> <code>secondary-interface-arn</code> – The ARN of the secondary interface.</p> </li> <li> <p> <code>secondary-interface-id</code> – The ID of the secondary interface.</p> </li> <li> <p> <code>secondary-interface-type</code> – The type of secondary interface (<code>secondary</code>).</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>status</code> – The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vlan-mode</code> – The VLAN mode of the secondary interface (<code>access</code>).</p> </li> </ul>
             max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
             next_token: <p>The token for the next page of results.</p>
             secondary_interface_ids: <p>The IDs of the secondary interfaces.</p>
@@ -33445,6 +34907,304 @@ class EC2Client:
             if not _token:
                 break
 
+    def describe_secondary_network_acl_associations(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acl_associations_max_results.DescribeSecondaryNetworkAclAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_association_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_association_id_list.SecondaryNetworkAclAssociationIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acl_associations_result.DescribeSecondaryNetworkAclAssociationsResult":
+        """<p>Describes one or more secondary network ACL associations.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the association.</p> </li> <li> <p> <code>secondary-network-acl-association-arn</code> – The ARN of the association.</p> </li> <li> <p> <code>secondary-network-acl-association-id</code> – The ID of the association.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the association (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_acl_association_ids: <p>The IDs of the secondary network ACL associations.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe specified secondary network ACL associations
+            This example describes the specified secondary network ACL associations.
+
+            >>> client.describe_secondary_network_acl_associations(secondary_network_acl_association_ids=['snacl-assoc-1234567890abcdef0', 'snacl-assoc-1234567890abcdef1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_secondary_network_acl_associations_request.DescribeSecondaryNetworkAclAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_secondary_network_acl_associations_result.DescribeSecondaryNetworkAclAssociationsResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_secondary_network_acl_associations
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_secondary_network_acl_associations.describe_secondary_network_acl_associations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeSecondaryNetworkAclAssociations"),
+        )
+        input_: capo_ec2.types.describe_secondary_network_acl_associations_request.DescribeSecondaryNetworkAclAssociationsRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if secondary_network_acl_association_ids is not None:
+            input_["secondary_network_acl_association_ids"] = (
+                secondary_network_acl_association_ids
+            )
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_secondary_network_acl_associations(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acl_associations_max_results.DescribeSecondaryNetworkAclAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_association_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_association_id_list.SecondaryNetworkAclAssociationIdList"
+        ] = None,
+    ) -> "Iterator[capo_ec2.types.secondary_network_acl_association.SecondaryNetworkAclAssociation]":
+        _token = next_token
+        while True:
+            _response = self.describe_secondary_network_acl_associations(
+                config_overrides=config_overrides,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+                secondary_network_acl_association_ids=secondary_network_acl_association_ids,
+            )
+            _page = _resolve_path(_response, ("secondary_network_acl_associations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_secondary_network_acl_entries(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acl_entries_max_results.DescribeSecondaryNetworkAclEntriesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acl_entries_result.DescribeSecondaryNetworkAclEntriesResult":
+        """<p>Describes the entries in your secondary network ACLs.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>action</code> – The action for the entry (<code>allow</code> | <code>deny</code>).</p> </li> <li> <p> <code>direction</code> – The direction of traffic for the entry (<code>ingress</code> | <code>egress</code>).</p> </li> <li> <p> <code>ipv4-cidr-block</code> – The IPv4 CIDR block of the entry.</p> </li> <li> <p> <code>ipv6-cidr-block</code> – The IPv6 CIDR block of the entry.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network ACL.</p> </li> <li> <p> <code>port-range.from</code> – The first port in the port range of the entry.</p> </li> <li> <p> <code>port-range.to</code> – The last port in the port range of the entry.</p> </li> <li> <p> <code>protocol</code> – The protocol number of the entry.</p> </li> <li> <p> <code>rule-number</code> – The rule number of the entry.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the entries in a secondary network ACL
+            This example describes the entries in the specified secondary network ACL.
+
+            >>> client.describe_secondary_network_acl_entries(filters=[{'Name': 'secondary-network-acl-id', 'Values': ['snacl-1234567890abcdef0']}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_secondary_network_acl_entries_request.DescribeSecondaryNetworkAclEntriesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_secondary_network_acl_entries_result.DescribeSecondaryNetworkAclEntriesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_secondary_network_acl_entries
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_secondary_network_acl_entries.describe_secondary_network_acl_entries(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeSecondaryNetworkAclEntries")
+        )
+        input_: capo_ec2.types.describe_secondary_network_acl_entries_request.DescribeSecondaryNetworkAclEntriesRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_secondary_network_acl_entries(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acl_entries_max_results.DescribeSecondaryNetworkAclEntriesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> (
+        "Iterator[capo_ec2.types.secondary_network_acl_entry.SecondaryNetworkAclEntry]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.describe_secondary_network_acl_entries(
+                config_overrides=config_overrides,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("secondary_network_acl_entries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_secondary_network_acls(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acls_max_results.DescribeSecondaryNetworkAclsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_id_list.SecondaryNetworkAclIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acls_result.DescribeSecondaryNetworkAclsResult":
+        """<p>Describes one or more secondary network ACLs.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>address-type</code> – The address family of the secondary network ACL (<code>ipv4</code> | <code>ipv6</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-acl-arn</code> – The ARN of the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the secondary network ACL (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_acl_ids: <p>The IDs of the secondary network ACLs.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe specified secondary network ACLs
+            This example describes the specified secondary network ACLs.
+
+            >>> client.describe_secondary_network_acls(secondary_network_acl_ids=['snacl-1234567890abcdef0', 'snacl-1234567890abcdef1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_secondary_network_acls_request.DescribeSecondaryNetworkAclsRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_secondary_network_acls_result.DescribeSecondaryNetworkAclsResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_secondary_network_acls
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_secondary_network_acls.describe_secondary_network_acls(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeSecondaryNetworkAcls")
+        )
+        input_: capo_ec2.types.describe_secondary_network_acls_request.DescribeSecondaryNetworkAclsRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if secondary_network_acl_ids is not None:
+            input_["secondary_network_acl_ids"] = secondary_network_acl_ids
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_secondary_network_acls(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acls_max_results.DescribeSecondaryNetworkAclsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_id_list.SecondaryNetworkAclIdList"
+        ] = None,
+    ) -> "Iterator[capo_ec2.types.secondary_network_acl.SecondaryNetworkAcl]":
+        _token = next_token
+        while True:
+            _response = self.describe_secondary_network_acls(
+                config_overrides=config_overrides,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+                secondary_network_acl_ids=secondary_network_acl_ids,
+            )
+            _page = _resolve_path(_response, ("secondary_network_acls",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def describe_secondary_networks(
         self,
         *,
@@ -33463,7 +35223,7 @@ class EC2Client:
 
         Args:
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipv4-cidr-block-association.association-id</code> - The association ID for an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> - An IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> - The state of an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary network.</p> </li> <li> <p> <code>secondary-network-id</code> - The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-arn</code> - The ARN of the secondary network.</p> </li> <li> <p> <code>state</code> - The state of the secondary network (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> - The type of the secondary network (<code>rdma</code>).</p> </li> </ul>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>availability-zone</code> – The Availability Zone of the secondary network.</p> </li> <li> <p> <code>availability-zone-id</code> – The ID of the Availability Zone of the secondary network.</p> </li> <li> <p> <code>default-native-vlan</code> – The default native VLAN ID of the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-arn</code> – The ARN of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the secondary network (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>vlan-mode</code> – The VLAN mode of the secondary network (<code>access</code>).</p> </li> </ul>
             max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
             next_token: <p>The token for the next page of results.</p>
             secondary_network_ids: <p>The IDs of the secondary networks.</p>
@@ -33568,7 +35328,7 @@ class EC2Client:
 
         Args:
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            filters: <p>The filters.</p> <ul> <li> <p> <code>ipv4-cidr-block-association.association-id</code> - The association ID for an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> - An IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> - The state of an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary subnet.</p> </li> <li> <p> <code>secondary-network-id</code> - The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p> </li> <li> <p> <code>secondary-subnet-id</code> - The ID of the secondary subnet.</p> </li> <li> <p> <code>secondary-subnet-arn</code> - The ARN of the secondary subnet.</p> </li> <li> <p> <code>state</code> - The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.association-id</code> – The association ID for an IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.ipv6-cidr-block</code> – An IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.state</code> – The state of an IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary subnet.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>secondary-subnet-arn</code> – The ARN of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
             max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
             next_token: <p>The token for the next page of results.</p>
             secondary_subnet_ids: <p>The IDs of the secondary subnets.</p>
@@ -34640,7 +36400,7 @@ class EC2Client:
             max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
             spot_instance_request_ids: <p>The IDs of the Spot Instance requests.</p>
-            filters: <p>The filters.</p> <ul> <li> <p> <code>availability-zone-group</code> - The Availability Zone group.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the Spot Instance request was created.</p> </li> <li> <p> <code>fault-code</code> - The fault code related to the request.</p> </li> <li> <p> <code>fault-message</code> - The fault message related to the request.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance that fulfilled the request.</p> </li> <li> <p> <code>launch-group</code> - The Spot Instance launch group.</p> </li> <li> <p> <code>launch.block-device-mapping.delete-on-termination</code> - Indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>launch.block-device-mapping.device-name</code> - The device name for the volume in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>launch.block-device-mapping.snapshot-id</code> - The ID of the snapshot for the EBS volume.</p> </li> <li> <p> <code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p> </li> <li> <p> <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p> </li> <li> <p> <code>launch.group-id</code> - The ID of the security group for the instance.</p> </li> <li> <p> <code>launch.group-name</code> - The name of the security group for the instance.</p> </li> <li> <p> <code>launch.image-id</code> - The ID of the AMI.</p> </li> <li> <p> <code>launch.instance-type</code> - The type of instance (for example, <code>m3.medium</code>).</p> </li> <li> <p> <code>launch.kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>launch.key-name</code> - The name of the key pair the instance launched with.</p> </li> <li> <p> <code>launch.monitoring-enabled</code> - Whether detailed monitoring is enabled for the Spot Instance.</p> </li> <li> <p> <code>launch.ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>launched-availability-zone</code> - The Availability Zone in which the request is launched.</p> </li> <li> <p> <code>launched-availability-zone-id</code> - The ID of the Availability Zone in which the request is launched.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Indicates whether the IP address is the primary private IP address.</p> </li> <li> <p> <code>network-interface.delete-on-termination</code> - Indicates whether the network interface is deleted when the instance is terminated.</p> </li> <li> <p> <code>network-interface.description</code> - A description of the network interface.</p> </li> <li> <p> <code>network-interface.device-index</code> - The index of the device for the network interface attachment on the instance.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of the security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The primary private IP address of the network interface.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>product-description</code> - The product description associated with the instance (<code>Linux/UNIX</code> | <code>Windows</code>).</p> </li> <li> <p> <code>spot-instance-request-id</code> - The Spot Instance request ID.</p> </li> <li> <p> <code>spot-price</code> - The maximum hourly price for any Spot Instance launched to fulfill the request.</p> </li> <li> <p> <code>state</code> - The state of the Spot Instance request (<code>open</code> | <code>active</code> | <code>closed</code> | <code>cancelled</code> | <code>failed</code>). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html">Spot request status</a> in the <i>Amazon EC2 User Guide</i>.</p> </li> <li> <p> <code>status-code</code> - The short code describing the most recent evaluation of your Spot Instance request.</p> </li> <li> <p> <code>status-message</code> - The message explaining the status of the Spot Instance request.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> - The type of Spot Instance request (<code>one-time</code> | <code>persistent</code>).</p> </li> <li> <p> <code>valid-from</code> - The start date of the request.</p> </li> <li> <p> <code>valid-until</code> - The end date of the request.</p> </li> </ul>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>availability-zone-group</code> - The Availability Zone group.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the Spot Instance request was created.</p> </li> <li> <p> <code>fault-code</code> - The fault code related to the request.</p> </li> <li> <p> <code>fault-message</code> - The fault message related to the request.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance that fulfilled the request.</p> </li> <li> <p> <code>launch-group</code> - The Spot Instance launch group.</p> </li> <li> <p> <code>launch.block-device-mapping.delete-on-termination</code> - Indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>launch.block-device-mapping.device-name</code> - The device name for the volume in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>launch.block-device-mapping.snapshot-id</code> - The ID of the snapshot for the EBS volume.</p> </li> <li> <p> <code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p> </li> <li> <p> <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p> </li> <li> <p> <code>launch.group-id</code> - The ID of the security group for the instance.</p> </li> <li> <p> <code>launch.group-name</code> - The name of the security group for the instance.</p> </li> <li> <p> <code>launch.image-id</code> - The ID of the AMI.</p> </li> <li> <p> <code>launch.instance-type</code> - The type of instance (for example, <code>m3.medium</code>).</p> </li> <li> <p> <code>launch.kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>launch.key-name</code> - The name of the key pair the instance launched with.</p> </li> <li> <p> <code>launch.monitoring-enabled</code> - Whether detailed monitoring is enabled for the Spot Instance.</p> </li> <li> <p> <code>launch.ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>launched-availability-zone</code> - The Availability Zone in which the request is launched.</p> </li> <li> <p> <code>launched-availability-zone-id</code> - The ID of the Availability Zone in which the request is launched.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Indicates whether the IP address is the primary private IP address.</p> </li> <li> <p> <code>network-interface.delete-on-termination</code> - Indicates whether the network interface is deleted when the instance is terminated.</p> </li> <li> <p> <code>network-interface.description</code> - A description of the network interface.</p> </li> <li> <p> <code>network-interface.device-index</code> - The index of the device for the network interface attachment on the instance.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of the security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The primary private IP address of the network interface.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>product-description</code> - The product description associated with the instance (<code>Linux/UNIX</code> | <code>Windows</code>).</p> </li> <li> <p> <code>spot-instance-request-id</code> - The Spot Instance request ID.</p> </li> <li> <p> <code>spot-price</code> - The maximum hourly price for any Spot Instance launched to fulfill the request.</p> </li> <li> <p> <code>state</code> - The state of the Spot Instance request (<code>open</code> | <code>active</code> | <code>closed</code> | <code>cancelled</code> | <code>failed</code>). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html">Spot request status</a> in the <i>Amazon EC2 User Guide</i>.</p> </li> <li> <p> <code>status-code</code> - The short code describing the most recent evaluation of your Spot Instance request.</p> </li> <li> <p> <code>status-message</code> - The message explaining the status of the Spot Instance request.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> - The type of Spot Instance request (<code>one-time</code> | <code>persistent</code>).</p> </li> <li> <p> <code>valid-from</code> - The start date of the request.</p> </li> <li> <p> <code>valid-until</code> - The end date of the request.</p> </li> </ul>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -37306,6 +39066,823 @@ class EC2Client:
             if not _token:
                 break
 
+    def describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_max_results.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_result.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult":
+        """<p>Describes the allowed advertisements for your virtual edge network gateways.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipam-pool-id</code> – The ID of the IPAM pool.</p> </li> <li> <p> <code>ipv4-cidr-block</code> – The IPv4 CIDR block of the allowed advertisement.</p> </li> <li> <p> <code>ipv6-cidr-block</code> – The IPv6 CIDR block of the allowed advertisement.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the allowed advertisement.</p> </li> <li> <p> <code>state</code> – The state of the allowed advertisement (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>types</code> – A location where the CIDR block can be advertised (<code>internet</code> | <code>aws-global-network</code>).</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the allowed advertisements for a virtual edge network gateway
+            This example describes the allowed advertisements for the specified virtual edge network gateway.
+
+            >>> client.describe_virtual_edge_network_gateway_allowed_advertisements(filters=[{'Name': 'virtual-edge-network-gateway-id', 'Values': ['vengw-1234567890abcdef0']}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_request.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_result.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_allowed_advertisements
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_allowed_advertisements.describe_virtual_edge_network_gateway_allowed_advertisements(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_request.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateway_allowed_advertisements(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_allowed_advertisements_max_results.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway_allowed_advertisement.VirtualEdgeNetworkGatewayAllowedAdvertisement]":
+        _token = next_token
+        while True:
+            _response = (
+                self.describe_virtual_edge_network_gateway_allowed_advertisements(
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=_token,
+                )
+            )
+            _page = _resolve_path(
+                _response, ("virtual_edge_network_gateway_allowed_advertisements",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_gateway_routes(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_routes_max_results.DescribeVirtualEdgeNetworkGatewayRoutesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_routes_result.DescribeVirtualEdgeNetworkGatewayRoutesResult":
+        """<p>Describes the static routes in your virtual edge network gateway route tables.</p> <p>This operation returns only static routes. For more information about viewing all routes in a route table, including routes learned from route server peers, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.</p>
+
+        Args:
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipv4-destination-cidr-block</code> – The IPv4 destination CIDR block of the route.</p> </li> <li> <p> <code>ipv6-destination-cidr-block</code> – The IPv6 destination CIDR block of the route.</p> </li> <li> <p> <code>mtu</code> – The maximum transmission unit (MTU) of the route (<code>1500</code> | <code>8500</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route.</p> </li> <li> <p> <code>reachability-scope</code> – A reachability scope of the route (<code>internet</code> | <code>aws-global-network</code>).</p> </li> <li> <p> <code>route-preference</code> – The preference used to choose between routes to the same destination, where a lower value wins.</p> </li> <li> <p> <code>target-type</code> – The target type of the route (<code>blackhole</code> | <code>internet</code> | <code>subnet</code>).</p> </li> <li> <p> <code>target.ipv4-address</code> – The IPv4 address of a route target.</p> </li> <li> <p> <code>target.ipv6-address</code> – The IPv6 address of a route target.</p> </li> <li> <p> <code>target.secondary-interface-id</code> – The ID of the secondary interface of a route target.</p> </li> <li> <p> <code>target.secondary-subnet-id</code> – The ID of the secondary subnet of a route target.</p> </li> <li> <p> <code>target.weight</code> – The weight of a route target.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the virtual edge network gateway route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the static routes in a route table
+            This example describes the static routes in the specified route table.
+
+            >>> client.describe_virtual_edge_network_gateway_routes(filters=[{'Name': 'virtual-edge-network-gateway-route-table-id', 'Values': ['vengw-rtb-1234567890abcdef0']}])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateway_routes_request.DescribeVirtualEdgeNetworkGatewayRoutesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_routes_result.DescribeVirtualEdgeNetworkGatewayRoutesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_routes
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_routes.describe_virtual_edge_network_gateway_routes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkGatewayRoutes"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateway_routes_request.DescribeVirtualEdgeNetworkGatewayRoutesRequest = {}
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateway_routes(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_routes_max_results.DescribeVirtualEdgeNetworkGatewayRoutesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway_route.VirtualEdgeNetworkGatewayRoute]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_gateway_routes(
+                config_overrides=config_overrides,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("virtual_edge_network_gateway_routes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_association_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_association_id_list.VirtualEdgeNetworkGatewayRouteTableAssociationIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult":
+        """<p>Describes one or more virtual edge network gateway route table associations.</p>
+
+        Args:
+            virtual_edge_network_gateway_route_table_association_ids: <p>The IDs of the virtual edge network gateway route table associations.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>bgp-options.route-filter.max-prefix-length</code> – The maximum prefix length in the route filter of the association.</p> </li> <li> <p> <code>bgp-options.route-propagation-enabled</code> – Indicates whether route propagation is enabled for the association (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the association.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the association (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-association-arn</code> – The ARN of the association.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-association-id</code> – The ID of the association.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the virtual edge network gateway route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe specified route table associations
+            This example describes the specified route table associations.
+
+            >>> client.describe_virtual_edge_network_gateway_route_table_associations(virtual_edge_network_gateway_route_table_association_ids=['vengw-rtb-assoc-1234567890abcdef0', 'vengw-rtb-assoc-1234567890abcdef1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_request.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_table_associations
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_table_associations.describe_virtual_edge_network_gateway_route_table_associations(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_request.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest = {}
+        if virtual_edge_network_gateway_route_table_association_ids is not None:
+            input_["virtual_edge_network_gateway_route_table_association_ids"] = (
+                virtual_edge_network_gateway_route_table_association_ids
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateway_route_table_associations(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_association_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_association_id_list.VirtualEdgeNetworkGatewayRouteTableAssociationIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway_route_table_association.VirtualEdgeNetworkGatewayRouteTableAssociation]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_gateway_route_table_associations(
+                config_overrides=config_overrides,
+                virtual_edge_network_gateway_route_table_association_ids=virtual_edge_network_gateway_route_table_association_ids,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(
+                _response, ("virtual_edge_network_gateway_route_table_associations",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_result.DescribeVirtualEdgeNetworkGatewayRouteTableFibResult":
+        """<p>Describes the forwarding information base (FIB) of a virtual edge network gateway route table.</p> <p>The FIB contains the routes that are applied to traffic. For more information about viewing all candidate routes, including routes that are filtered out of the FIB, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.</p>
+
+        Args:
+            virtual_edge_network_gateway_route_table_id: <p>The ID of the virtual edge network gateway route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipv4-destination-cidr-block</code> – The IPv4 destination CIDR block of the route.</p> </li> <li> <p> <code>ipv6-destination-cidr-block</code> – The IPv6 destination CIDR block of the route.</p> </li> <li> <p> <code>mtu</code> – The maximum transmission unit (MTU) of the route.</p> </li> <li> <p> <code>target-type</code> – The target type of the route (<code>blackhole</code> | <code>internet</code> | <code>subnet</code>).</p> </li> <li> <p> <code>target.ipv4-address</code> – The IPv4 address of a route target.</p> </li> <li> <p> <code>target.ipv6-address</code> – The IPv6 address of a route target.</p> </li> <li> <p> <code>target.secondary-interface-id</code> – The ID of the secondary interface of a route target.</p> </li> <li> <p> <code>target.secondary-subnet-id</code> – The ID of the secondary subnet of a route target.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the FIB of a route table
+            This example describes the FIB of the specified route table, with a route learned from a route server peer and a static default route.
+
+            >>> client.describe_virtual_edge_network_gateway_route_table_fib(virtual_edge_network_gateway_route_table_id='vengw-rtb-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_request.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_result.DescribeVirtualEdgeNetworkGatewayRouteTableFibResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_table_fib
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_table_fib.describe_virtual_edge_network_gateway_route_table_fib(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTableFib"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_request.DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest = {}
+        if virtual_edge_network_gateway_route_table_id is not None:
+            input_["virtual_edge_network_gateway_route_table_id"] = (
+                virtual_edge_network_gateway_route_table_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateway_route_table_fib(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_fib_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableFibMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway_route_fib_entry.VirtualEdgeNetworkGatewayRouteFibEntry]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_gateway_route_table_fib(
+                config_overrides=config_overrides,
+                virtual_edge_network_gateway_route_table_id=virtual_edge_network_gateway_route_table_id,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("virtual_edge_network_gateway_routes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_result.DescribeVirtualEdgeNetworkGatewayRouteTableRibResult":
+        """<p>Describes the routing information base (RIB) of a virtual edge network gateway route table.</p> <p>The RIB contains all candidate routes for the route table, including static routes and routes learned from route server peers. For each route, <code>filtered</code> indicates whether the route is filtered out of the forwarding information base (FIB), and <code>filteredReason</code> indicates why. To view only the routes that are applied to traffic, use <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.</p>
+
+        Args:
+            virtual_edge_network_gateway_route_table_id: <p>The ID of the virtual edge network gateway route table.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>announcement-target</code> – The highest target to which the route is announced (<code>local</code> | <code>aws-global-network</code> | <code>internet</code>).</p> </li> <li> <p> <code>border-scope</code> – The border scope of the route (<code>region</code> | <code>continental</code> | <code>global</code>).</p> </li> <li> <p> <code>filtered</code> – Indicates whether the route is filtered out of the FIB (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>filtered-reason</code> – The reason that the route is filtered out of the FIB (<code>another-route-preferred</code> | <code>bogon-or-martian</code> | <code>dampened</code> | <code>internal-error</code> | <code>invalid-prepend-value</code> | <code>invalid-scope-community-value</code> | <code>prefix-length-exceeded</code> | <code>prefix-limit-exceeded</code> | <code>prefix-not-allowed</code> | <code>private-prefix-requires-community</code> | <code>route-propagation-disabled</code> | <code>transit-violation</code>).</p> </li> <li> <p> <code>internet-scope</code> – The internet scope of the route (<code>city</code>).</p> </li> <li> <p> <code>ipv4-destination-cidr-block</code> – The IPv4 destination CIDR block of the route.</p> </li> <li> <p> <code>ipv6-destination-cidr-block</code> – The IPv6 destination CIDR block of the route.</p> </li> <li> <p> <code>mtu</code> – The maximum transmission unit (MTU) of the route.</p> </li> <li> <p> <code>origin</code> – The origin of the route (<code>create-virtual-edge-network-gateway-route</code> | <code>route-server-peer-endpoint-1</code> | <code>route-server-peer-endpoint-2</code>).</p> </li> <li> <p> <code>prepend-count</code> – The number of AS path prepends for the route.</p> </li> <li> <p> <code>route-preference</code> – The preference used to choose between routes to the same destination, where a lower value wins.</p> </li> <li> <p> <code>status</code> – The status of the route (<code>active</code> | <code>mismatch</code>).</p> </li> <li> <p> <code>target-type</code> – The target type of the route (<code>blackhole</code> | <code>internet</code> | <code>subnet</code>).</p> </li> <li> <p> <code>target.ipv4-address</code> – The IPv4 address of a route target.</p> </li> <li> <p> <code>target.ipv6-address</code> – The IPv6 address of a route target.</p> </li> <li> <p> <code>target.secondary-interface-id</code> – The ID of the secondary interface of a route target.</p> </li> <li> <p> <code>target.secondary-subnet-id</code> – The ID of the secondary subnet of a route target.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the RIB of a route table
+            This example describes the RIB of the specified route table. It contains a route learned from a route server peer and announced to the global network, plus a static default route.
+
+            >>> client.describe_virtual_edge_network_gateway_route_table_rib(virtual_edge_network_gateway_route_table_id='vengw-rtb-1234567890abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_request.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_result.DescribeVirtualEdgeNetworkGatewayRouteTableRibResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_table_rib
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_table_rib.describe_virtual_edge_network_gateway_route_table_rib(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTableRib"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_request.DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest = {}
+        if virtual_edge_network_gateway_route_table_id is not None:
+            input_["virtual_edge_network_gateway_route_table_id"] = (
+                virtual_edge_network_gateway_route_table_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateway_route_table_rib(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_id: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id.VirtualEdgeNetworkGatewayRouteTableId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_rib_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableRibMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway_route_rib_entry.VirtualEdgeNetworkGatewayRouteRibEntry]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_gateway_route_table_rib(
+                config_overrides=config_overrides,
+                virtual_edge_network_gateway_route_table_id=virtual_edge_network_gateway_route_table_id,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("virtual_edge_network_gateway_routes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_gateway_route_tables(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id_list.VirtualEdgeNetworkGatewayRouteTableIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_max_results.DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result.DescribeVirtualEdgeNetworkGatewayRouteTablesResult":
+        """<p>Describes one or more virtual edge network gateway route tables.</p> <p>To view the routes in a route table, use <a>DescribeVirtualEdgeNetworkGatewayRoutes</a>, <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>, or <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.</p>
+
+        Args:
+            virtual_edge_network_gateway_route_table_ids: <p>The IDs of the virtual edge network gateway route tables.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route table.</p> </li> <li> <p> <code>state</code> – The state of the route table (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-arn</code> – The ARN of the route table.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe specified virtual edge network gateway route tables
+            This example describes the specified route tables.
+
+            >>> client.describe_virtual_edge_network_gateway_route_tables(virtual_edge_network_gateway_route_table_ids=['vengw-rtb-1234567890abcdef0', 'vengw-rtb-1234567890abcdef1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_request.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result.DescribeVirtualEdgeNetworkGatewayRouteTablesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_tables
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateway_route_tables.describe_virtual_edge_network_gateway_route_tables(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTables"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_request.DescribeVirtualEdgeNetworkGatewayRouteTablesRequest = {}
+        if virtual_edge_network_gateway_route_table_ids is not None:
+            input_["virtual_edge_network_gateway_route_table_ids"] = (
+                virtual_edge_network_gateway_route_table_ids
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateway_route_tables(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id_list.VirtualEdgeNetworkGatewayRouteTableIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_max_results.DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway_route_table.VirtualEdgeNetworkGatewayRouteTable]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_gateway_route_tables(
+                config_overrides=config_overrides,
+                virtual_edge_network_gateway_route_table_ids=virtual_edge_network_gateway_route_table_ids,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(
+                _response, ("virtual_edge_network_gateway_route_tables",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_gateways(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id_list.VirtualEdgeNetworkGatewayIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateways_max_results.DescribeVirtualEdgeNetworkGatewaysMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateways_result.DescribeVirtualEdgeNetworkGatewaysResult":
+        """<p>Describes one or more virtual edge network gateways.</p>
+
+        Args:
+            virtual_edge_network_gateway_ids: <p>The IDs of the virtual edge network gateways.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the virtual edge network gateway.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the virtual edge network gateway (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-arn</code> – The ARN of the virtual edge network gateway.</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe specified virtual edge network gateways
+            This example describes the specified virtual edge network gateways.
+
+            >>> client.describe_virtual_edge_network_gateways(virtual_edge_network_gateway_ids=['vengw-1234567890abcdef0', 'vengw-1234567890abcdef1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_gateways_request.DescribeVirtualEdgeNetworkGatewaysRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_gateways_result.DescribeVirtualEdgeNetworkGatewaysResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateways
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_gateways.describe_virtual_edge_network_gateways(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeVirtualEdgeNetworkGateways")
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_gateways_request.DescribeVirtualEdgeNetworkGatewaysRequest = {}
+        if virtual_edge_network_gateway_ids is not None:
+            input_["virtual_edge_network_gateway_ids"] = (
+                virtual_edge_network_gateway_ids
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_gateways(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_gateway_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id_list.VirtualEdgeNetworkGatewayIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateways_max_results.DescribeVirtualEdgeNetworkGatewaysMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_gateway.VirtualEdgeNetworkGateway]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_gateways(
+                config_overrides=config_overrides,
+                virtual_edge_network_gateway_ids=virtual_edge_network_gateway_ids,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("virtual_edge_network_gateways",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def describe_virtual_edge_network_route_server_peers(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_route_server_peer_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_id_list.VirtualEdgeNetworkRouteServerPeerIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_route_server_peers_max_results.DescribeVirtualEdgeNetworkRouteServerPeersMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_route_server_peers_result.DescribeVirtualEdgeNetworkRouteServerPeersResult":
+        """<p>Describes one or more virtual edge network route server peers.</p>
+
+        Args:
+            virtual_edge_network_route_server_peer_ids: <p>The IDs of the route server peers.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>amazon-side-asn</code> – The ASN for the Amazon side of the BGP session.</p> </li> <li> <p> <code>bgp-options.bfd-configuration.duration</code> – The BFD duration, in milliseconds.</p> </li> <li> <p> <code>bgp-options.bfd-configuration.multiplier</code> – The BFD multiplier.</p> </li> <li> <p> <code>bgp-options.peer-asn</code> – The ASN of the peer.</p> </li> <li> <p> <code>bgp-options.peer-liveness-detection</code> – The liveness detection method for the peer (<code>bgp-keepalive</code> | <code>bfd</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route server peer.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the route server peer (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-route-server-peer-arn</code> – The ARN of the route server peer.</p> </li> <li> <p> <code>virtual-edge-network-route-server-peer-id</code> – The ID of the route server peer.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe specified route server peers
+            This example describes the specified route server peers.
+
+            >>> client.describe_virtual_edge_network_route_server_peers(virtual_edge_network_route_server_peer_ids=['venrsp-1234567890abcdef0', 'venrsp-1234567890abcdef1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.describe_virtual_edge_network_route_server_peers_request.DescribeVirtualEdgeNetworkRouteServerPeersRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.describe_virtual_edge_network_route_server_peers_result.DescribeVirtualEdgeNetworkRouteServerPeersResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_route_server_peers
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.describe_virtual_edge_network_route_server_peers.describe_virtual_edge_network_route_server_peers(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeVirtualEdgeNetworkRouteServerPeers"),
+        )
+        input_: capo_ec2.types.describe_virtual_edge_network_route_server_peers_request.DescribeVirtualEdgeNetworkRouteServerPeersRequest = {}
+        if virtual_edge_network_route_server_peer_ids is not None:
+            input_["virtual_edge_network_route_server_peer_ids"] = (
+                virtual_edge_network_route_server_peer_ids
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+        if filters is not None:
+            input_["filters"] = filters
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_describe_virtual_edge_network_route_server_peers(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        virtual_edge_network_route_server_peer_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_id_list.VirtualEdgeNetworkRouteServerPeerIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_route_server_peers_max_results.DescribeVirtualEdgeNetworkRouteServerPeersMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "Iterator[capo_ec2.types.virtual_edge_network_route_server_peer.VirtualEdgeNetworkRouteServerPeer]":
+        _token = next_token
+        while True:
+            _response = self.describe_virtual_edge_network_route_server_peers(
+                config_overrides=config_overrides,
+                virtual_edge_network_route_server_peer_ids=virtual_edge_network_route_server_peer_ids,
+                dry_run=dry_run,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(
+                _response, ("virtual_edge_network_route_server_peers",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def describe_volume_attribute(
         self,
         *,
@@ -37387,7 +39964,7 @@ class EC2Client:
             volume_ids: <p>The volume IDs. If not specified, then all volumes are included in the response.</p>
             include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.attach-time</code> - The time stamp when the attachment initiated.</p> </li> <li> <p> <code>attachment.delete-on-termination</code> - Whether the volume is deleted on instance termination.</p> </li> <li> <p> <code>attachment.device</code> - The device name specified in the block device mapping (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance the volume is attached to.</p> </li> <li> <p> <code>attachment.status</code> - The attachment state (<code>attaching</code> | <code>attached</code> | <code>detaching</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone in which the volume was created.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone in which the volume was created.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the volume was created.</p> </li> <li> <p> <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>fast-restored</code> - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed volume.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the volume. Only valid for managed volumes, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>size</code> - The size of the volume, in GiB.</p> </li> <li> <p> <code>snapshot-id</code> - The snapshot from which the volume was created.</p> </li> <li> <p> <code>status</code> - The state of the volume (<code>creating</code> | <code>available</code> | <code>in-use</code> | <code>deleting</code> | <code>deleted</code> | <code>error</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>volume-id</code> - The volume ID.</p> </li> <li> <p> <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p> </li> </ul>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.attach-time</code> - The time stamp when the attachment initiated.</p> </li> <li> <p> <code>attachment.delete-on-termination</code> - Whether the volume is deleted on instance termination.</p> </li> <li> <p> <code>attachment.device</code> - The device name specified in the block device mapping (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance the volume is attached to.</p> </li> <li> <p> <code>attachment.status</code> - The attachment state (<code>attaching</code> | <code>attached</code> | <code>detaching</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone in which the volume was created.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone in which the volume was created.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the volume was created.</p> </li> <li> <p> <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>fast-restored</code> - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed volume.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the volume. Only valid for managed volumes, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>size</code> - The size of the volume, in GiB.</p> </li> <li> <p> <code>snapshot-id</code> - The snapshot from which the volume was created.</p> </li> <li> <p> <code>status</code> - The state of the volume (<code>creating</code> | <code>available</code> | <code>in-use</code> | <code>deleting</code> | <code>deleted</code> | <code>error</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>volume-id</code> - The volume ID.</p> </li> <li> <p> <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p> </li> </ul>
             next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
             max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
 
@@ -37395,6 +39972,14 @@ class EC2Client:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
+            To describe the TRIM setting and state of a volume
+            This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.
+
+            >>> client.describe_volumes(volume_ids=['vol-1234567890abcdef0'])
+            To describe a Multi-AZ volume
+            This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.
+
+            >>> client.describe_volumes(volume_ids=['vol-1234567890abcdef0'])
             To describe all volumes
             This example describes all of your volumes in the default region.
 
@@ -37493,13 +40078,23 @@ class EC2Client:
         Args:
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
             volume_ids: <p>The IDs of the volumes.</p>
-            filters: <p>The filters.</p> <ul> <li> <p> <code>modification-state</code> - The current modification state (modifying | optimizing | completed | failed).</p> </li> <li> <p> <code>original-iops</code> - The original IOPS rate of the volume.</p> </li> <li> <p> <code>original-size</code> - The original size of the volume, in GiB.</p> </li> <li> <p> <code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p> </li> <li> <p> <code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p> </li> <li> <p> <code>start-time</code> - The modification start time.</p> </li> <li> <p> <code>target-iops</code> - The target IOPS rate of the volume.</p> </li> <li> <p> <code>target-size</code> - The target size of the volume, in GiB.</p> </li> <li> <p> <code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p> </li> <li> <p> <code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p> </li> <li> <p> <code>volume-id</code> - The ID of the volume.</p> </li> </ul>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>modification-state</code> - The current modification state (modifying | optimizing | completed | failed).</p> </li> <li> <p> <code>original-iops</code> - The original IOPS rate of the volume.</p> </li> <li> <p> <code>original-size</code> - The original size of the volume, in GiB.</p> </li> <li> <p> <code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p> </li> <li> <p> <code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p> </li> <li> <p> <code>start-time</code> - The modification start time.</p> </li> <li> <p> <code>target-iops</code> - The target IOPS rate of the volume.</p> </li> <li> <p> <code>target-size</code> - The target size of the volume, in GiB.</p> </li> <li> <p> <code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p> </li> <li> <p> <code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p> </li> <li> <p> <code>volume-id</code> - The ID of the volume.</p> </li> </ul>
             next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
             max_results: <p>The maximum number of results (up to a limit of 500) to be returned in a paginated request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
             include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe a modification of the TRIM setting of a volume
+            This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.
+
+            >>> client.describe_volumes_modifications(volume_ids=['vol-1234567890abcdef0'])
+            To describe a modification of a Multi-AZ volume
+            This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+
+            >>> client.describe_volumes_modifications(volume_ids=['vol-1234567890abcdef0'])
         """
 
         def _handler(
@@ -37599,6 +40194,14 @@ class EC2Client:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
+            To describe the status of a Multi-AZ volume
+            This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.
+
+            >>> client.describe_volume_status(volume_ids=['vol-1234567890abcdef0'])
+            To describe the status of a Multi-AZ volume that is catching up
+            This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.
+
+            >>> client.describe_volume_status(volume_ids=['vol-1234567890abcdef0'])
             To describe the status of a single volume
             This example describes the status for the volume ``vol-1234567890abcdef0``.
 
@@ -43494,6 +46097,74 @@ class EC2Client:
         response.response.close()
         return response.output
 
+    def failover_volumes(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        volume_id: Optional["capo_ec2.types.volume_id.VolumeId"] = None,
+        instance_id: Optional[
+            "capo_ec2.types.instance_id_with_volume_resolver.InstanceIdWithVolumeResolver"
+        ] = None,
+        source_active_availability_zone: Optional[
+            "capo_ec2.types.supplementary_availability_zone_name.SupplementaryAvailabilityZoneName"
+        ] = None,
+        source_active_availability_zone_id: Optional[
+            "capo_ec2.types.supplementary_availability_zone_id.SupplementaryAvailabilityZoneId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.failover_volumes_result.FailoverVolumesResult":
+        """<p>Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails over all Multi-AZ volumes that are attached to an instance and have their active replica in the instance's Availability Zone. During a failover, EBS promotes the standby replica to the active replica. After the failover, the volume's active and standby Availability Zones are swapped.</p> <p>Specify either a <code>VolumeId</code> or an <code>InstanceId</code>:</p> <ul> <li> <p> <code>VolumeId</code>: Fails over the specified volume.</p> </li> <li> <p> <code>InstanceId</code>: Fails over all Multi-AZ volumes that are attached to the instance and have their active replica in the instance's Availability Zone. The following attached volumes are not failed over:</p> <ul> <li> <p>Volumes that are not Multi-AZ volumes.</p> </li> <li> <p>Multi-AZ volumes whose standby replica is in the instance's Availability Zone.</p> </li> </ul> <p>When you specify <code>InstanceId</code>, all of the volumes fail over together, and the failover is crash-consistent across all of the volumes. The failover is atomic: either all of the volumes fail over, or none of them do.</p> </li> </ul>
+
+        Args:
+            volume_id: <p>The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's active replica must be in the Availability Zone specified by <code>SourceActiveAvailabilityZone</code> or <code>SourceActiveAvailabilityZoneId</code>.</p> <p>Either <code>VolumeId</code> or <code>InstanceId</code> must be specified, but not both.</p>
+            instance_id: <p>The ID of the instance. The instance must be in the Availability Zone specified by <code>SourceActiveAvailabilityZone</code> or <code>SourceActiveAvailabilityZoneId</code>. EBS fails over all Multi-AZ volumes that are attached to the instance and have their active replica in the specified Availability Zone.</p> <p>Either <code>VolumeId</code> or <code>InstanceId</code> must be specified, but not both.</p>
+            source_active_availability_zone: <p>The name of the Availability Zone that the volume's active replica is in, or that the instance is in. For example, <code>us-east-1a</code>.</p> <p>Either <code>SourceActiveAvailabilityZone</code> or <code>SourceActiveAvailabilityZoneId</code> must be specified, but not both.</p>
+            source_active_availability_zone_id: <p>The ID of the Availability Zone that the volume's active replica is in, or that the instance is in. For example, <code>use1-az1</code>.</p> <p>Either <code>SourceActiveAvailabilityZone</code> or <code>SourceActiveAvailabilityZoneId</code> must be specified, but not both.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.failover_volumes_request.FailoverVolumesRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.failover_volumes_result.FailoverVolumesResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.failover_volumes
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.failover_volumes.failover_volumes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("FailoverVolumes")
+        )
+        input_: capo_ec2.types.failover_volumes_request.FailoverVolumesRequest = {}
+        if volume_id is not None:
+            input_["volume_id"] = volume_id
+        if instance_id is not None:
+            input_["instance_id"] = instance_id
+        if source_active_availability_zone is not None:
+            input_["source_active_availability_zone"] = source_active_availability_zone
+        if source_active_availability_zone_id is not None:
+            input_["source_active_availability_zone_id"] = (
+                source_active_availability_zone_id
+            )
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_active_vpn_tunnel_status(
         self,
         *,
@@ -46038,7 +48709,7 @@ class EC2Client:
             ipam_policy_id: <p>The ID of the IPAM policy for which to get allocation rules.</p>
             filters: <p>One or more filters for the allocation rules.</p>
             locale: <p>The locale for which to get the allocation rules.</p>
-            resource_type: <p>The resource type for which to get the allocation rules.</p> <p>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:</p> <ul> <li> <p>Elastic IP addresses</p> </li> </ul>
+            resource_type: <p>The resource type for which to get the allocation rules.</p> <p>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:</p> <ul> <li> <p>Elastic IP addresses</p> </li> <li> <p>Application Load Balancers</p> </li> <li> <p>Amazon RDS</p> </li> <li> <p>NAT gateways in regional availability mode</p> </li> <li> <p>Lambda Network Connector</p> </li> <li> <p>Automated Internet Firewall</p> </li> </ul>
             max_results: <p>The maximum number of results to return in a single call.</p>
             next_token: <p>The token for the next page of results.</p>
 
@@ -52403,7 +55074,7 @@ class EC2Client:
             dry_run: <p>A check for whether you have the required permissions for the action without actually making the request and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
             ipam_policy_id: <p>The ID of the IPAM policy whose allocation rules you want to modify.</p>
             locale: <p>The locale for which to modify the allocation rules.</p>
-            resource_type: <p>The resource type for which to modify the allocation rules.</p> <p>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:</p> <ul> <li> <p>Elastic IP addresses</p> </li> </ul>
+            resource_type: <p>The resource type for which to modify the allocation rules.</p> <p>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:</p> <ul> <li> <p>Elastic IP addresses</p> </li> <li> <p>Application Load Balancers</p> </li> <li> <p>Amazon RDS</p> </li> <li> <p>NAT gateways in regional availability mode</p> </li> <li> <p>Lambda Network Connector</p> </li> <li> <p>Automated Internet Firewall</p> </li> </ul>
             allocation_rules: <p>The new allocation rules to apply to the IPAM policy.</p> <p>Allocation rules are optional configurations within an IPAM policy that map Amazon Web Services resource types to specific IPAM pools. If no rules are defined, the resource types default to using Amazon-provided IP addresses.</p>
 
         Raises:
@@ -55514,20 +58185,40 @@ class EC2Client:
         iops: Optional["capo_ec2.types.integer.Integer"] = None,
         throughput: Optional["capo_ec2.types.integer.Integer"] = None,
         multi_attach_enabled: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        multi_availability_zone_configuration: Optional[
+            "capo_ec2.types.multi_availability_zone_volume_configuration_modify_request.MultiAvailabilityZoneVolumeConfigurationModifyRequest"
+        ] = None,
+        trim_on_attach: Optional["capo_ec2.types.trim_on_attach.TrimOnAttach"] = None,
     ) -> "capo_ec2.types.modify_volume_result.ModifyVolumeResult":
         """<p>You can modify several parameters of an existing EBS volume, including volume size, volume type, and IOPS capacity. If your EBS volume is attached to a current-generation EC2 instance type, you might be able to apply these changes without stopping the instance or detaching the volume from it. For more information about modifying EBS volumes, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html">Amazon EBS Elastic Volumes</a> in the <i>Amazon EBS User Guide</i>.</p> <p>When you complete a resize operation on your volume, you need to extend the volume's file-system size to take advantage of the new storage capacity. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html">Extend the file system</a>.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-modifications.html">Monitor the progress of volume modifications</a> in the <i>Amazon EBS User Guide</i>.</p> <p>With previous-generation instance types, resizing an EBS volume might require detaching and reattaching the volume or stopping and restarting the instance.</p> <p>After you initiate a volume modification, you must wait for that modification to reach the <code>completed</code> state before you can initiate another modification for the same volume. You can modify a volume up to four times within a rolling 24-hour period, as long as the volume is in the <code>in-use</code> or <code>available</code> state, and all previous modifications for that volume are <code>completed</code>. If you exceed this limit, you get an error message that indicates when you can perform your next modification.</p>
 
         Args:
             dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
             volume_id: <p>The ID of the volume.</p>
-            size: <p>The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume.</p> <p>The following are the supported volumes sizes for each volume type:</p> <ul> <li> <p> <code>gp2</code>: 1 - 16,384 GiB</p> </li> <li> <p> <code>gp3</code>: 1 - 65,536 GiB</p> </li> <li> <p> <code>io1</code>: 4 - 16,384 GiB</p> </li> <li> <p> <code>io2</code>: 4 - 65,536 GiB</p> </li> <li> <p> <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p> <code>standard</code>: 1 - 1024 GiB</p> </li> </ul> <p>Default: The existing size is retained.</p>
+            size: <p>The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume.</p> <p>The following are the supported volumes sizes for each volume type:</p> <ul> <li> <p> <code>gp2</code>: 1 - 16,384 GiB</p> </li> <li> <p> <code>gp3</code>: 1 - 65,536 GiB</p> </li> <li> <p> <code>gp3a</code>: 1 - 65,536 GiB</p> </li> <li> <p> <code>io1</code>: 4 - 16,384 GiB</p> </li> <li> <p> <code>io2</code>: 4 - 65,536 GiB</p> </li> <li> <p> <code>io2a</code>: 4 - 65,536 GiB</p> </li> <li> <p> <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p> </li> <li> <p> <code>standard</code>: 1 - 1024 GiB</p> </li> </ul> <p>Default: The existing size is retained.</p>
             volume_type: <p>The target EBS volume type of the volume. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EBS User Guide</i>.</p> <p>Default: The existing type is retained.</p>
-            iops: <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p> <p>The following are the supported values for each volume type:</p> <ul> <li> <p> <code>gp3</code>: 3,000 - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100 - 64,000 IOPS</p> </li> <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li> </ul> <note> <p> <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p> </note> <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>
-            throughput: <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. The maximum value is 2,000.</p> <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>. Otherwise, the default value is 125.</p> <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
-            multi_attach_enabled: <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+            iops: <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p> <p>The following are the supported values for each volume type:</p> <ul> <li> <p> <code>gp3</code>: 3,000 - 80,000 IOPS</p> </li> <li> <p> <code>gp3a</code>: 1,000 - 80,000 IOPS</p> </li> <li> <p> <code>io1</code>: 100 - 64,000 IOPS</p> </li> <li> <p> <code>io2</code>: 100 - 256,000 IOPS</p> </li> <li> <p> <code>io2a</code>: 100 - 256,000 IOPS</p> </li> </ul> <note> <p> <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p> </note> <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>
+            throughput: <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is 2,000.</p> <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default value is 125.</p> <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
+            multi_attach_enabled: <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+            multi_availability_zone_configuration: <p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in <code>StandbyAvailabilityZones</code>.</p>
+            trim_on_attach: <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p> <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>: The volume reports TRIM support to the operating system.</p> </li> <li> <p> <code>disabled</code>: The volume does not report TRIM support to the operating system.</p> </li> </ul>
 
         Raises:
             capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To change the TRIM setting of a volume
+            This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting applies the next time the volume is attached to an instance.
+
+            >>> client.modify_volume(volume_id='vol-1234567890abcdef0', trim_on_attach='disabled')
+            To move the standby replica of a Multi-AZ volume to a different Availability Zone
+            This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+
+            >>> client.modify_volume(volume_id='vol-1234567890abcdef0', multi_availability_zone_configuration={'StandbyAvailabilityZones': [{'AvailabilityZone': 'us-east-1c'}]})
+            To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone
+            This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example force-detaches the volume from that instance as part of the move.
+
+            >>> client.modify_volume(volume_id='vol-1234567890abcdef0', multi_availability_zone_configuration={'ForceDetachStandby': True, 'StandbyAvailabilityZones': [{'AvailabilityZoneId': 'use1-az4'}]})
         """
 
         def _handler(
@@ -55562,6 +58253,12 @@ class EC2Client:
             input_["throughput"] = throughput
         if multi_attach_enabled is not None:
             input_["multi_attach_enabled"] = multi_attach_enabled
+        if multi_availability_zone_configuration is not None:
+            input_["multi_availability_zone_configuration"] = (
+                multi_availability_zone_configuration
+            )
+        if trim_on_attach is not None:
+            input_["trim_on_attach"] = trim_on_attach
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -58234,6 +60931,57 @@ class EC2Client:
             config_overrides, OperationLogging("RejectTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.reject_transit_gateway_peering_attachment_request.RejectTransitGatewayPeeringAttachmentRequest = {}
+        if transit_gateway_attachment_id is not None:
+            input_["transit_gateway_attachment_id"] = transit_gateway_attachment_id
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def reject_transit_gateway_sse_connect_attachment(
+        self,
+        *,
+        config_overrides: Optional[EC2ClientConfig] = None,
+        transit_gateway_attachment_id: Optional[
+            "capo_ec2.types.transit_gateway_attachment_id.TransitGatewayAttachmentId"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.reject_transit_gateway_sse_connect_attachment_result.RejectTransitGatewaySseConnectAttachmentResult":
+        """<p>Rejects an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).</p> <p>The attachment must be in the <code>pendingAcceptance</code> state. To accept the attachment, use <a>AcceptTransitGatewaySseConnectAttachment</a>.</p>
+
+        Args:
+            transit_gateway_attachment_id: <p>The ID of the SSE Connect attachment to reject.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+
+        Raises:
+            capo_ec2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_ec2.types.reject_transit_gateway_sse_connect_attachment_request.RejectTransitGatewaySseConnectAttachmentRequest]",
+        ) -> OperationResponse[
+            "capo_ec2.types.reject_transit_gateway_sse_connect_attachment_result.RejectTransitGatewaySseConnectAttachmentResult"
+        ]:
+            import capo_ec2._operations.amazon_ec2.reject_transit_gateway_sse_connect_attachment
+
+            output, http_response = (
+                capo_ec2._operations.amazon_ec2.reject_transit_gateway_sse_connect_attachment.reject_transit_gateway_sse_connect_attachment(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("RejectTransitGatewaySseConnectAttachment"),
+        )
+        input_: capo_ec2.types.reject_transit_gateway_sse_connect_attachment_request.RejectTransitGatewaySseConnectAttachmentRequest = {}
         if transit_gateway_attachment_id is not None:
             input_["transit_gateway_attachment_id"] = transit_gateway_attachment_id
         if dry_run is not None:

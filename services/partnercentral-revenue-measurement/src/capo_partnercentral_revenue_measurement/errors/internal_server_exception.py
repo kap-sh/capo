@@ -8,6 +8,7 @@ from capo_partnercentral_revenue_measurement.errors import ServiceError
 
 class InternalServerException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message describing the internal server error.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

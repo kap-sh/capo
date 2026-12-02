@@ -15,6 +15,7 @@ import capo_iam.errors.invalid_input_exception
 import capo_iam.errors.no_such_entity_exception
 import capo_iam.errors.service_failure_exception
 import capo_iam.types.client_id_list_type
+import capo_iam.types.context_provider
 import capo_iam.types.date_type
 import capo_iam.types.get_open_id_connect_provider_request
 import capo_iam.types.get_open_id_connect_provider_response

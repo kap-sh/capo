@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_sts.types.source_identity_type
     import capo_sts.types.subject
     import capo_sts.types.subject_type
+    import capo_sts.types.trusted_identity_propagation_context
 
 
 class AssumeRoleWithSAMLResponse(TypedDict, closed=True):
@@ -28,13 +29,13 @@ class AssumeRoleWithSAMLResponse(TypedDict, closed=True):
     packed_policy_size: NotRequired[
         "capo_sts.types.non_negative_integer_type.nonNegativeIntegerType"
     ]
-    """<p>A percentage value that indicates the packed size of the session policies and session tags combined passed in the request. The request fails if the packed size is greater than 100 percent, which means the policies and tags exceeded the allowed space.</p>"""
+    """<p>The percentage (0-100) of the maximum allowed session token size that the returned session token consumes.</p> <p>This field is deprecated. Use <code>SessionTokenUtilization</code> instead.</p>"""
     subject: NotRequired["capo_sts.types.subject.Subject"]
-    """<p>The value of the <code>NameID</code> element in the <code>Subject</code> element of the SAML assertion.</p>"""
+    """<p>The value of the <code>NameID</code> element in the <code>Subject</code> element of the SAML assertion.</p> <p>This is not the trusted identity propagation subject (<code>aws:OriginIdentity/Subject</code>). When the session carries trusted identity propagation context, that value is returned in <code>TrustedIdentityPropagationContext</code>.</p>"""
     subject_type: NotRequired["capo_sts.types.subject_type.SubjectType"]
-    """<p> The format of the name ID, as defined by the <code>Format</code> attribute in the <code>NameID</code> element of the SAML assertion. Typical examples of the format are <code>transient</code> or <code>persistent</code>. </p> <p> If the format includes the prefix <code>urn:oasis:names:tc:SAML:2.0:nameid-format</code>, that prefix is removed. For example, <code>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</code> is returned as <code>transient</code>. If the format includes any other prefix, the format is returned with no modifications.</p>"""
+    """<p> The format of the name ID, as defined by the <code>Format</code> attribute in the <code>NameID</code> element of the SAML assertion. Typical examples of the format are <code>transient</code> or <code>persistent</code>. </p> <p> If the format includes the prefix <code>urn:oasis:names:tc:SAML:2.0:nameid-format</code>, that prefix is removed. For example, <code>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</code> is returned as <code>transient</code>. If the format includes any other prefix, the format is returned with no modifications.</p> <p>This is not the trusted identity propagation subject type (<code>aws:OriginIdentity/SubjectType</code>). When the session carries trusted identity propagation context, that value is returned in <code>TrustedIdentityPropagationContext</code>.</p>"""
     issuer: NotRequired["capo_sts.types.issuer.Issuer"]
-    """<p>The value of the <code>Issuer</code> element of the SAML assertion.</p>"""
+    """<p>The value of the <code>Issuer</code> element of the SAML assertion.</p> <p>This is not the trusted identity propagation issuer (<code>aws:OriginIdentity/Issuer</code>). When the session carries trusted identity propagation context, that value is returned in <code>TrustedIdentityPropagationContext</code>.</p>"""
     audience: NotRequired["capo_sts.types.audience.Audience"]
     """<p> The value of the <code>Recipient</code> attribute of the <code>SubjectConfirmationData</code> element of the SAML assertion. </p>"""
     name_qualifier: NotRequired["capo_sts.types.name_qualifier.NameQualifier"]
@@ -49,6 +50,10 @@ class AssumeRoleWithSAMLResponse(TypedDict, closed=True):
     session_token_size: NotRequired[
         "capo_sts.types.session_token_size_type.sessionTokenSizeType"
     ]
+    trusted_identity_propagation_context: NotRequired[
+        "capo_sts.types.trusted_identity_propagation_context.TrustedIdentityPropagationContext"
+    ]
+    """<p>The trusted identity propagation context that Amazon Web Services STS set in the session from the SAML assertion, through the context provider attached to the SAML identity provider. It is present only when Amazon Web Services STS set such context in the session. It contains the <code>aws:OriginIdentity/Subject</code>, <code>aws:OriginIdentity/SubjectType</code>, <code>aws:OriginIdentity/Issuer</code> and <code>aws:OriginIdentity/FederatedProviderArn</code> keys and the <code>aws:TransactionContext/IdentityProvider/*</code> keys that Amazon Web Services STS set in the session. Other keys in the session, such as <code>aws:IdentityCenterInstanceArn</code> and <code>aws:IdentityStoreArn</code> for an identity provider with an Identity Center instance attached, are not returned.</p> <p>Its <code>OriginIdentity</code> members share the names <code>Subject</code>, <code>SubjectType</code> and <code>Issuer</code> with members of this response but carry the trusted identity propagation values, which differ from the SAML assertion values.</p> <p>It is not returned when the SAML assertion is encrypted, even though the session carries the context.</p> <p>This element contains information about the end user. Do not log it.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -94,6 +99,14 @@ def serialize_query(
     if "session_token_size" in value:
         pairs.append(
             (f"{key_prefix}SessionTokenSize", str(value["session_token_size"]))
+        )
+    if "trusted_identity_propagation_context" in value:
+        import capo_sts.types.trusted_identity_propagation_context
+
+        capo_sts.types.trusted_identity_propagation_context.serialize_query(
+            value["trusted_identity_propagation_context"],
+            pairs,
+            f"{key_prefix}TrustedIdentityPropagationContext",
         )
 
 
@@ -142,6 +155,17 @@ def deserialize_query(el: Element) -> AssumeRoleWithSAMLResponse:
     child_session_token_size = el.find("SessionTokenSize")
     if child_session_token_size is not None:
         out["session_token_size"] = int(child_session_token_size.text or "")
+    child_trusted_identity_propagation_context = el.find(
+        "TrustedIdentityPropagationContext"
+    )
+    if child_trusted_identity_propagation_context is not None:
+        import capo_sts.types.trusted_identity_propagation_context
+
+        out["trusted_identity_propagation_context"] = (
+            capo_sts.types.trusted_identity_propagation_context.deserialize_query(
+                child_trusted_identity_propagation_context
+            )
+        )
     return out
 
 
@@ -153,4 +177,6 @@ def redact_sensitive(value: AssumeRoleWithSAMLResponse) -> dict[str, Any]:
         out["credentials"] = capo_sts.types.credentials.redact_sensitive(
             value["credentials"]
         )
+    if "trusted_identity_propagation_context" in value:
+        out["trusted_identity_propagation_context"] = "*** Sensitive Data Redacted ***"
     return out

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_network_security_manager.types.entity_status_filter
     import capo_network_security_manager.types.max_results
     import capo_network_security_manager.types.next_token
+    import capo_network_security_manager.types.template_owner
 
 
 class ListTemplatesInput(TypedDict, closed=True):
@@ -21,6 +22,10 @@ class ListTemplatesInput(TypedDict, closed=True):
         "capo_network_security_manager.types.entity_status_filter.EntityStatusFilter"
     ]
     """<p>Filters the results by status, either <code>ACTIVE</code> or <code>DRAFT</code>.</p>"""
+    template_owner: NotRequired[
+        "capo_network_security_manager.types.template_owner.TemplateOwner"
+    ]
+    """<p>Specifies which templates to list. The default is <code>CUSTOMER</code>. Valid values:</p> <ul> <li> <p> <code>CUSTOMER</code> – Lists the templates in your account.</p> </li> <li> <p> <code>AWS</code> – Lists the AWS managed templates.</p> </li> </ul>"""
 
 
 # --- restJson1 ser/de ---

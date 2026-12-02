@@ -14,6 +14,7 @@ import capo_cloudfront._protocol.eventstream
 import capo_cloudfront.errors.access_denied
 import capo_cloudfront.errors.cname_already_exists
 import capo_cloudfront.errors.continuous_deployment_policy_in_use
+import capo_cloudfront.errors.entity_limit_exceeded
 import capo_cloudfront.errors.entity_not_found
 import capo_cloudfront.errors.illegal_field_level_encryption_config_association_with_cache_behavior
 import capo_cloudfront.errors.illegal_origin_access_configuration
@@ -120,6 +121,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ContinuousDeploymentPolicyInUse":
             raise capo_cloudfront.errors.continuous_deployment_policy_in_use.ContinuousDeploymentPolicyInUse.from_xml(
+                error_el, message, response=response
+            )
+        case "EntityLimitExceeded":
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":

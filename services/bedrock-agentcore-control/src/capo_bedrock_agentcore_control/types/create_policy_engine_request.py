@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.client_token
+    import capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations
     import capo_bedrock_agentcore_control.types.description
     import capo_bedrock_agentcore_control.types.kms_key_arn
     import capo_bedrock_agentcore_control.types.policy_engine_name
@@ -29,6 +30,10 @@ class CreatePolicyEngineRequest(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>"""
     tags: NotRequired["capo_bedrock_agentcore_control.types.tags_map.TagsMap"]
     """<p>A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>"""
+    policy_information_provider_configuration: NotRequired[
+        "capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations.CreatePolicyInformationProviderConfigurations"
+    ]
+    """<p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -46,6 +51,14 @@ def serialize_json(value: CreatePolicyEngineRequest) -> dict:
 
         out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
             value["tags"]
+        )
+    if "policy_information_provider_configuration" in value:
+        import capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations
+
+        out["policyInformationProviderConfiguration"] = (
+            capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations.serialize_json(
+                value["policy_information_provider_configuration"]
+            )
         )
     return out
 
@@ -67,6 +80,14 @@ def deserialize_json(data: dict) -> CreatePolicyEngineRequest:
 
         out["tags"] = capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
             data["tags"]
+        )
+    if data.get("policyInformationProviderConfiguration") is not None:
+        import capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations
+
+        out["policy_information_provider_configuration"] = (
+            capo_bedrock_agentcore_control.types.create_policy_information_provider_configurations.deserialize_json(
+                data["policyInformationProviderConfiguration"]
+            )
         )
     return out
 

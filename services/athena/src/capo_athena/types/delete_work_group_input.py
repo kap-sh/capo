@@ -16,21 +16,12 @@ class DeleteWorkGroupInput(TypedDict, closed=True):
     """<p>The option to delete the workgroup and its contents even if the workgroup contains any named queries, query executions, or notebooks.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWorkGroupInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: DeleteWorkGroupInput) -> dict:
     out: dict = {}
-    out["WorkGroup"] = value["work_group"]
-    if "recursive_delete_option" in value:
-        out["RecursiveDeleteOption"] = value["recursive_delete_option"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeleteWorkGroupInput:
+def deserialize_json(data: dict) -> DeleteWorkGroupInput:
     out: DeleteWorkGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
-    if data.get("RecursiveDeleteOption") is not None:
-        out["recursive_delete_option"] = data["RecursiveDeleteOption"]
     return out

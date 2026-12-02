@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import datetime
 
     import capo_lambda_microvms.types.idle_policy
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.microvm_identifier
     import capo_lambda_microvms.types.microvm_image_arn
     import capo_lambda_microvms.types.microvm_state
@@ -42,6 +43,10 @@ class RunMicrovmResponse(TypedDict, closed=True):
         "capo_lambda_microvms.types.non_blank_string.NonBlankString"
     ]
     """<p>The reason for why the MicroVM is in the current state.</p>"""
+    kms_key_identifier: NotRequired[
+        "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+    ]
+    """<p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>"""
     ingress_network_connectors: NotRequired[
         "capo_lambda_microvms.types.network_connector_list.NetworkConnectorList"
     ]
@@ -88,6 +93,8 @@ def serialize_json(value: RunMicrovmResponse) -> dict:
         )
     if "state_reason" in value:
         out["stateReason"] = value["state_reason"]
+    if "kms_key_identifier" in value:
+        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     if "ingress_network_connectors" in value:
         import capo_lambda_microvms.types.network_connector_list
 
@@ -171,6 +178,8 @@ def deserialize_json(data: dict) -> RunMicrovmResponse:
         )
     if data.get("stateReason") is not None:
         out["state_reason"] = data["stateReason"]
+    if data.get("kmsKeyIdentifier") is not None:
+        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("ingressNetworkConnectors") is not None:
         import capo_lambda_microvms.types.network_connector_list
 

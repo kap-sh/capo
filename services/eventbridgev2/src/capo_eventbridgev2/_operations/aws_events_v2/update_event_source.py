@@ -15,6 +15,7 @@ import capo_eventbridgev2.errors.concurrent_modification_exception
 import capo_eventbridgev2.errors.internal_exception
 import capo_eventbridgev2.errors.invalid_input_exception
 import capo_eventbridgev2.errors.invalid_state_exception
+import capo_eventbridgev2.errors.limit_exceeded_exception
 import capo_eventbridgev2.errors.resource_not_found_exception
 import capo_eventbridgev2.errors.throttling_exception
 import capo_eventbridgev2.types.event_source_configuration
@@ -57,6 +58,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidStateException":
             raise capo_eventbridgev2.errors.invalid_state_exception.InvalidStateException.from_cbor(
+                data, message, response=response
+            )
+        case "LimitExceededException":
+            raise capo_eventbridgev2.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":

@@ -7,6 +7,8 @@ JobCategory: TypeAlias = Literal[
     "SyntheticDataGeneration",
     "DataQualityEvaluation",
     "AgentRFTEvaluation",
+    "GenAIEvaluation",
+    "GapAnalysis",
     "DataTransformation",
 ]
 

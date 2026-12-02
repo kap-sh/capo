@@ -8,22 +8,22 @@ if TYPE_CHECKING:
 DatabaseList: TypeAlias = list["capo_athena.types.database.Database"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: DatabaseList) -> list:
     import capo_athena.types.database
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.database.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.database.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DatabaseList:
+def deserialize_json(data: list) -> DatabaseList:
     import capo_athena.types.database
 
     out: DatabaseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.database.deserialize_aws_json_1_1(item))
+        out.append(capo_athena.types.database.deserialize_json(item))
     return out

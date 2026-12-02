@@ -31,43 +31,39 @@ class DataCatalog(TypedDict, closed=True):
     """<p>Text of the error that occurred during data catalog creation or deletion.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataCatalog) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: DataCatalog) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_athena.types.data_catalog_type
 
-    out["Type"] = capo_athena.types.data_catalog_type.serialize_aws_json_1_1(
-        value["type"]
-    )
+    out["Type"] = capo_athena.types.data_catalog_type.serialize_json(value["type"])
     if "parameters" in value:
         import capo_athena.types.parameters_map
 
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
             value["parameters"]
         )
     if "status" in value:
         import capo_athena.types.data_catalog_status
 
-        out["Status"] = capo_athena.types.data_catalog_status.serialize_aws_json_1_1(
+        out["Status"] = capo_athena.types.data_catalog_status.serialize_json(
             value["status"]
         )
     if "connection_type" in value:
         import capo_athena.types.connection_type
 
-        out["ConnectionType"] = (
-            capo_athena.types.connection_type.serialize_aws_json_1_1(
-                value["connection_type"]
-            )
+        out["ConnectionType"] = capo_athena.types.connection_type.serialize_json(
+            value["connection_type"]
         )
     if "error" in value:
         out["Error"] = value["error"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataCatalog:
+def deserialize_json(data: dict) -> DataCatalog:
     out: DataCatalog = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -78,9 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataCatalog:
     if data.get("Type") is not None:
         import capo_athena.types.data_catalog_type
 
-        out["type"] = capo_athena.types.data_catalog_type.deserialize_aws_json_1_1(
-            data["Type"]
-        )
+        out["type"] = capo_athena.types.data_catalog_type.deserialize_json(data["Type"])
     else:
         import typing
 
@@ -90,22 +84,20 @@ def deserialize_aws_json_1_1(data: dict) -> DataCatalog:
     if data.get("Parameters") is not None:
         import capo_athena.types.parameters_map
 
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
             data["Parameters"]
         )
     if data.get("Status") is not None:
         import capo_athena.types.data_catalog_status
 
-        out["status"] = capo_athena.types.data_catalog_status.deserialize_aws_json_1_1(
+        out["status"] = capo_athena.types.data_catalog_status.deserialize_json(
             data["Status"]
         )
     if data.get("ConnectionType") is not None:
         import capo_athena.types.connection_type
 
-        out["connection_type"] = (
-            capo_athena.types.connection_type.deserialize_aws_json_1_1(
-                data["ConnectionType"]
-            )
+        out["connection_type"] = capo_athena.types.connection_type.deserialize_json(
+            data["ConnectionType"]
         )
     if data.get("Error") is not None:
         out["error"] = data["Error"]

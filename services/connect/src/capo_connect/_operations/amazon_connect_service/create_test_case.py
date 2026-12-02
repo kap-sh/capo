@@ -25,6 +25,7 @@ import capo_connect.errors.service_quota_exceeded_exception
 import capo_connect.errors.throttling_exception
 import capo_connect.types.create_test_case_request
 import capo_connect.types.create_test_case_response
+import capo_connect.types.synthetic_customer_configuration
 import capo_connect.types.tag_map
 import capo_connect.types.test_case_entry_point
 import capo_connect.types.test_case_status

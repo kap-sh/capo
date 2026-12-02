@@ -15,7 +15,7 @@ class CostCategoryValues(TypedDict, closed=True):
     values: NotRequired["capo_cost_explorer.types.values.Values"]
     """<p>The specific value of the cost category.</p>"""
     match_options: NotRequired["capo_cost_explorer.types.match_options.MatchOptions"]
-    """<p>The match options that you can use to filter your results. MatchOptions is only applicable for actions related to cost category. The default values for <code>MatchOptions</code> is <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. </p>"""
+    """<p>The match options that you can use to filter your results. The supported values depend on the operation. Refer to the documentation for each specific API to see what is supported. For example, <code>GetCostAndUsage</code> supports the following values:</p> <ul> <li> <p> <code>EQUALS</code> - Matches values exactly.</p> </li> <li> <p> <code>ABSENT</code> - Matches costs that don't have a value for the key.</p> </li> <li> <p> <code>CASE_SENSITIVE</code> - Matches values with case sensitivity.</p> </li> </ul> <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

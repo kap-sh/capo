@@ -19,8 +19,8 @@ class S3LoggingConfiguration(TypedDict, closed=True):
     """<p>The Amazon S3 destination URI for log publishing.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3LoggingConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: S3LoggingConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "kms_key" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: S3LoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3LoggingConfiguration:
+def deserialize_json(data: dict) -> S3LoggingConfiguration:
     out: S3LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

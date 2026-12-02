@@ -17,6 +17,7 @@ import capo_neptune_graph.errors.internal_server_exception
 import capo_neptune_graph.errors.resource_not_found_exception
 import capo_neptune_graph.errors.throttling_exception
 import capo_neptune_graph.errors.validation_exception
+import capo_neptune_graph.types.compute_configuration
 import capo_neptune_graph.types.delete_graph_input
 import capo_neptune_graph.types.delete_graph_output
 import capo_neptune_graph.types.graph_status

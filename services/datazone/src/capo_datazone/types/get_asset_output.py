@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.asset_id
     import capo_datazone.types.asset_listing_details
     import capo_datazone.types.asset_name
+    import capo_datazone.types.asset_ownership_transfer
     import capo_datazone.types.asset_type_identifier
     import capo_datazone.types.created_at
     import capo_datazone.types.created_by
@@ -71,6 +72,10 @@ class GetAssetOutput(TypedDict, closed=True):
         "capo_datazone.types.time_series_data_point_summary_form_output_list.TimeSeriesDataPointSummaryFormOutputList"
     ]
     """<p>The latest data point that was imported into the time series form for the asset. </p>"""
+    ownership_transfer: NotRequired[
+        "capo_datazone.types.asset_ownership_transfer.AssetOwnershipTransfer"
+    ]
+    """<p>The most recent ownership transfer of the asset. The response omits this member if the asset has never had an ownership transfer.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -142,6 +147,14 @@ def serialize_json(value: GetAssetOutput) -> dict:
         out["latestTimeSeriesDataPointFormsOutput"] = (
             capo_datazone.types.time_series_data_point_summary_form_output_list.serialize_json(
                 value["latest_time_series_data_point_forms_output"]
+            )
+        )
+    if "ownership_transfer" in value:
+        import capo_datazone.types.asset_ownership_transfer
+
+        out["ownershipTransfer"] = (
+            capo_datazone.types.asset_ownership_transfer.serialize_json(
+                value["ownership_transfer"]
             )
         )
     return out
@@ -241,6 +254,14 @@ def deserialize_json(data: dict) -> GetAssetOutput:
         out["latest_time_series_data_point_forms_output"] = (
             capo_datazone.types.time_series_data_point_summary_form_output_list.deserialize_json(
                 data["latestTimeSeriesDataPointFormsOutput"]
+            )
+        )
+    if data.get("ownershipTransfer") is not None:
+        import capo_datazone.types.asset_ownership_transfer
+
+        out["ownership_transfer"] = (
+            capo_datazone.types.asset_ownership_transfer.deserialize_json(
+                data["ownershipTransfer"]
             )
         )
     return out

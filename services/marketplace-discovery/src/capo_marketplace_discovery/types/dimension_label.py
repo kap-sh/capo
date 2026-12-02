@@ -13,7 +13,7 @@ class DimensionLabel(TypedDict, closed=True):
     label_type: (
         "capo_marketplace_discovery.types.dimension_label_type.DimensionLabelType"
     )
-    """<p>The type of the dimension label, such as <code>Region</code> or <code>SagemakerOption</code>.</p>"""
+    """<p>The type of the dimension label. This field has one of the following values:</p> <dl> <dt>Region</dt> <dd> <p>The label groups dimensions by AWS Region.</p> </dd> <dt>SagemakerOption</dt> <dd> <p>The label groups dimensions by Amazon SageMaker option.</p> </dd> </dl>"""
     label_value: "capo_marketplace_discovery.types.bounded_string.BoundedString"
     """<p>The value used to group dimensions together.</p>"""
     display_name: NotRequired[

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Identifier for a routing rule"""
+"""<p>Identifier for a routing rule</p>"""
 RuleId: TypeAlias = str

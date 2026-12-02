@@ -13,9 +13,11 @@ if TYPE_CHECKING:
 
 class ValidationException_(TypedDict, closed=True):
     message: "str"
+    """<p>Error description.</p>"""
     field_list: NotRequired[
         "capo_continuum.types.validation_exception_field_list.ValidationExceptionFieldList"
     ]
+    """<p>The fields that failed validation, if the failure is about specific fields.</p>"""
 
 
 # --- restJson1 ser/de ---

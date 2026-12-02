@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The name of a software package implicated by a finding."""
+"""<p>A package name, from 1 to 512 characters.</p>"""
 PackageName: TypeAlias = str

@@ -27,13 +27,13 @@ class PurchaseOptionSummary(TypedDict, closed=True):
     purchase_option_type: (
         "capo_marketplace_discovery.types.purchase_option_type.PurchaseOptionType"
     )
-    """<p>The type of purchase option. Values are <code>OFFER</code> for a single-product offer or <code>OFFERSET</code> for a bundled offer set.</p>"""
+    """<p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> </dl>"""
     purchase_option_name: NotRequired[
         "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     ]
     """<p>The display name of the purchase option.</p>"""
     available_from_time: NotRequired["datetime.datetime"]
-    """<p>The date and time when the purchase option became available to the buyer.</p>"""
+    """<p>The date and time when the purchase option became available to you.</p>"""
     expiration_time: NotRequired["datetime.datetime"]
     """<p>The date and time when the purchase option expires and is no longer available for procurement.</p>"""
     seller_of_record: (
@@ -43,7 +43,7 @@ class PurchaseOptionSummary(TypedDict, closed=True):
     badges: NotRequired[
         "capo_marketplace_discovery.types.purchase_option_badge_list.PurchaseOptionBadgeList"
     ]
-    """<p>Badges indicating special attributes of the purchase option, such as private pricing or future dated.</p>"""
+    """<p>Badges indicating special attributes of the purchase option, such as private pricing or future-dated.</p>"""
     associated_entities: "capo_marketplace_discovery.types.purchase_option_associated_entity_list.PurchaseOptionAssociatedEntityList"
     """<p>The products, offers, and offer sets associated with this purchase option.</p>"""
 

@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class CoverageCost(TypedDict, closed=True):
     on_demand_cost: NotRequired["capo_cost_explorer.types.on_demand_cost.OnDemandCost"]
-    """<p>How much an On-Demand Instance costs.</p>"""
+    """<p>The cost of the On-Demand Instance usage that reservations didn't cover (the usage in <code>OnDemandHours</code>), at public On-Demand rates. It doesn't include Spot usage or usage that Savings Plans covered. This isn't your billed cost. It's 0 for usage that has no public On-Demand rate.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

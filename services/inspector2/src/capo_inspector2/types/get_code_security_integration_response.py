@@ -9,6 +9,8 @@ if TYPE_CHECKING:
 
     import capo_inspector2.types.authorization_url
     import capo_inspector2.types.code_security_integration_arn
+    import capo_inspector2.types.code_security_integration_vpc_configuration
+    import capo_inspector2.types.instance_url
     import capo_inspector2.types.integration_name
     import capo_inspector2.types.integration_status
     import capo_inspector2.types.integration_type
@@ -36,6 +38,12 @@ class GetCodeSecurityIntegrationResponse(TypedDict, closed=True):
         "capo_inspector2.types.authorization_url.AuthorizationUrl"
     ]
     """<p>The URL used to authorize the integration with the repository provider. This is only returned if reauthorization is required to fix a connection issue. Otherwise, it is null.</p>"""
+    vpc_configuration: NotRequired[
+        "capo_inspector2.types.code_security_integration_vpc_configuration.CodeSecurityIntegrationVpcConfiguration"
+    ]
+    """<p>The VPC configuration associated with the integration, if it connects to a repository provider in a private network.</p>"""
+    instance_url: NotRequired["capo_inspector2.types.instance_url.InstanceUrl"]
+    """<p>The URL of the self-managed GitLab or GitHub Enterprise Server instance associated with the integration.</p>"""
     tags: NotRequired["capo_inspector2.types.tag_map.TagMap"]
     """<p>The tags associated with the code security integration.</p>"""
 
@@ -66,6 +74,16 @@ def serialize_json(value: GetCodeSecurityIntegrationResponse) -> dict:
     )
     if "authorization_url" in value:
         out["authorizationUrl"] = value["authorization_url"]
+    if "vpc_configuration" in value:
+        import capo_inspector2.types.code_security_integration_vpc_configuration
+
+        out["vpcConfiguration"] = (
+            capo_inspector2.types.code_security_integration_vpc_configuration.serialize_json(
+                value["vpc_configuration"]
+            )
+        )
+    if "instance_url" in value:
+        out["instanceUrl"] = value["instance_url"]
     if "tags" in value:
         import capo_inspector2.types.tag_map
 
@@ -137,6 +155,16 @@ def deserialize_json(data: dict) -> GetCodeSecurityIntegrationResponse:
         )
     if data.get("authorizationUrl") is not None:
         out["authorization_url"] = data["authorizationUrl"]
+    if data.get("vpcConfiguration") is not None:
+        import capo_inspector2.types.code_security_integration_vpc_configuration
+
+        out["vpc_configuration"] = (
+            capo_inspector2.types.code_security_integration_vpc_configuration.deserialize_json(
+                data["vpcConfiguration"]
+            )
+        )
+    if data.get("instanceUrl") is not None:
+        out["instance_url"] = data["instanceUrl"]
     if data.get("tags") is not None:
         import capo_inspector2.types.tag_map
 
@@ -148,4 +176,14 @@ def redact_sensitive(value: GetCodeSecurityIntegrationResponse) -> dict[str, Any
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"
+    if "vpc_configuration" in value:
+        import capo_inspector2.types.code_security_integration_vpc_configuration
+
+        out["vpc_configuration"] = (
+            capo_inspector2.types.code_security_integration_vpc_configuration.redact_sensitive(
+                value["vpc_configuration"]
+            )
+        )
+    if "instance_url" in value:
+        out["instance_url"] = "*** Sensitive Data Redacted ***"
     return out

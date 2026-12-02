@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.production_variant_list
     import capo_sagemaker.types.role_arn
     import capo_sagemaker.types.tag_list
+    import capo_sagemaker.types.tracing_config
     import capo_sagemaker.types.vpc_config
 
 
@@ -54,6 +55,8 @@ class CreateEndpointConfigInput(TypedDict, closed=True):
     """<p>Sets whether all model containers deployed to the endpoint are isolated. If they are, no inbound or outbound network calls can be made to or from the model containers.</p>"""
     metrics_config: NotRequired["capo_sagemaker.types.metrics_config.MetricsConfig"]
     """<p>The configuration parameters for utilization metrics.</p>"""
+    tracing_config: NotRequired["capo_sagemaker.types.tracing_config.TracingConfig"]
+    """<p>The configuration for tracing the inference requests that the endpoint receives.</p>"""
     cross_region_traffic_config: NotRequired[
         "capo_sagemaker.types.cross_region_traffic_config.CrossRegionTrafficConfig"
     ]
@@ -129,6 +132,14 @@ def serialize_aws_json_1_1(value: CreateEndpointConfigInput) -> dict:
         out["MetricsConfig"] = (
             capo_sagemaker.types.metrics_config.serialize_aws_json_1_1(
                 value["metrics_config"]
+            )
+        )
+    if "tracing_config" in value:
+        import capo_sagemaker.types.tracing_config
+
+        out["TracingConfig"] = (
+            capo_sagemaker.types.tracing_config.serialize_aws_json_1_1(
+                value["tracing_config"]
             )
         )
     if "cross_region_traffic_config" in value:
@@ -210,6 +221,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateEndpointConfigInput:
         out["metrics_config"] = (
             capo_sagemaker.types.metrics_config.deserialize_aws_json_1_1(
                 data["MetricsConfig"]
+            )
+        )
+    if data.get("TracingConfig") is not None:
+        import capo_sagemaker.types.tracing_config
+
+        out["tracing_config"] = (
+            capo_sagemaker.types.tracing_config.deserialize_aws_json_1_1(
+                data["TracingConfig"]
             )
         )
     if data.get("CrossRegionTrafficConfig") is not None:

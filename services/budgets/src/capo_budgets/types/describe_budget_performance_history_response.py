@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.budgets#DescribeBudgetPerformanceHistoryResponse``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -45,4 +45,17 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetPerformanceHistoryResp
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
+    return out
+
+
+def redact_sensitive(value: DescribeBudgetPerformanceHistoryResponse) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "budget_performance_history" in value:
+        import capo_budgets.types.budget_performance_history
+
+        out["budget_performance_history"] = (
+            capo_budgets.types.budget_performance_history.redact_sensitive(
+                value["budget_performance_history"]
+            )
+        )
     return out

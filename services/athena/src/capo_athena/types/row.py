@@ -13,22 +13,20 @@ class Row(TypedDict, closed=True):
     """<p>The data that populates a row in a query result table.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Row) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: Row) -> dict:
     out: dict = {}
     if "data" in value:
         import capo_athena.types.datum_list
 
-        out["Data"] = capo_athena.types.datum_list.serialize_aws_json_1_1(value["data"])
+        out["Data"] = capo_athena.types.datum_list.serialize_json(value["data"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Row:
+def deserialize_json(data: dict) -> Row:
     out: Row = {}  # type: ignore[typeddict-item]
     if data.get("Data") is not None:
         import capo_athena.types.datum_list
 
-        out["data"] = capo_athena.types.datum_list.deserialize_aws_json_1_1(
-            data["Data"]
-        )
+        out["data"] = capo_athena.types.datum_list.deserialize_json(data["Data"])
     return out

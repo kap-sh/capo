@@ -5,7 +5,9 @@ from typing_extensions import TypedDict
 
 class ValidationExceptionField(TypedDict, closed=True):
     path: "str"
+    """<p>The path to the field that failed validation.</p>"""
     message: "str"
+    """<p>Why the field failed validation.</p>"""
 
 
 # --- restJson1 ser/de ---

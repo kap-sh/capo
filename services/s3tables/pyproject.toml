@@ -31,6 +31,10 @@ Changelog = "https://github.com/kap-sh/capo/blob/main/services/s3tables/CHANGELO
 [project.optional-dependencies]
 # Async file request bodies via Body.async_from_path
 anyio = ["anyio>=3.0"]
+# Faster CRC32C; the checksums are identical either way
+crc32c = ["google-crc32c"]
+# The XXHASH64, XXHASH3 and XXHASH128 checksum algorithms
+xxhash = ["xxhash"]
 # IAM Identity Center (SSO), assume-role and web-identity credentials providers
 sso = [
     "capo-sso>=0.2.0",

@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_athena.types.database_string
     import capo_athena.types.description_string
     import capo_athena.types.name_string
+    import capo_athena.types.named_query_compatibility_result
     import capo_athena.types.named_query_id
     import capo_athena.types.query_string
     import capo_athena.types.work_group_name
@@ -26,10 +27,14 @@ class NamedQuery(TypedDict, closed=True):
     """<p>The unique identifier of the query.</p>"""
     work_group: NotRequired["capo_athena.types.work_group_name.WorkGroupName"]
     """<p>The name of the workgroup that contains the named query.</p>"""
+    compatibility_result: NotRequired[
+        "capo_athena.types.named_query_compatibility_result.NamedQueryCompatibilityResult"
+    ]
+    """<p>The result of translating the named query to DuckDB, if a translation has been performed.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NamedQuery) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: NamedQuery) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -40,10 +45,18 @@ def serialize_aws_json_1_1(value: NamedQuery) -> dict:
         out["NamedQueryId"] = value["named_query_id"]
     if "work_group" in value:
         out["WorkGroup"] = value["work_group"]
+    if "compatibility_result" in value:
+        import capo_athena.types.named_query_compatibility_result
+
+        out["CompatibilityResult"] = (
+            capo_athena.types.named_query_compatibility_result.serialize_json(
+                value["compatibility_result"]
+            )
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NamedQuery:
+def deserialize_json(data: dict) -> NamedQuery:
     out: NamedQuery = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -63,4 +76,12 @@ def deserialize_aws_json_1_1(data: dict) -> NamedQuery:
         out["named_query_id"] = data["NamedQueryId"]
     if data.get("WorkGroup") is not None:
         out["work_group"] = data["WorkGroup"]
+    if data.get("CompatibilityResult") is not None:
+        import capo_athena.types.named_query_compatibility_result
+
+        out["compatibility_result"] = (
+            capo_athena.types.named_query_compatibility_result.deserialize_json(
+                data["CompatibilityResult"]
+            )
+        )
     return out

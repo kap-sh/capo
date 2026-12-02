@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The AWS partition where the opportunity will run. A partition is a group of AWS Regions with its own endpoints and IAM configuration. The only value is <code>aws-eusc</code>, which stands for the AWS European Sovereign Cloud.</p>"""
 AwsPartition: TypeAlias = Literal["aws-eusc",]
 
 

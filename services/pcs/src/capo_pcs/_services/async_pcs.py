@@ -70,6 +70,7 @@ if TYPE_CHECKING:
     import capo_pcs.types.get_compute_node_group_response
     import capo_pcs.types.get_queue_request
     import capo_pcs.types.get_queue_response
+    import capo_pcs.types.instance_health_checks_request
     import capo_pcs.types.instance_list
     import capo_pcs.types.instance_profile_arn
     import capo_pcs.types.key_pair_name
@@ -113,6 +114,7 @@ if TYPE_CHECKING:
     import capo_pcs.types.update_compute_node_group_request
     import capo_pcs.types.update_compute_node_group_response
     import capo_pcs.types.update_compute_node_group_slurm_configuration_request
+    import capo_pcs.types.update_instance_health_checks_request
     import capo_pcs.types.update_node_lifecycle_actions_request
     import capo_pcs.types.update_queue_request
     import capo_pcs.types.update_queue_response
@@ -804,6 +806,9 @@ class AsyncPCSClient:
         node_lifecycle_actions: Optional[
             "capo_pcs.types.node_lifecycle_actions_request.NodeLifecycleActionsRequest"
         ] = None,
+        instance_health_checks: Optional[
+            "capo_pcs.types.instance_health_checks_request.InstanceHealthChecksRequest"
+        ] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
         tags: Optional["capo_pcs.types.request_tag_map.RequestTagMap"] = None,
     ) -> "capo_pcs.types.create_compute_node_group_response.CreateComputeNodeGroupResponse":
@@ -824,6 +829,7 @@ class AsyncPCSClient:
             instance_configs: <p>A list of EC2 instance configurations that PCS can provision in the compute node group.</p>
             slurm_configuration: <p>Additional options related to the Slurm scheduler.</p>
             node_lifecycle_actions: <p>The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.</p>
+            instance_health_checks: <p>The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object (<code>{}</code>). Instance health checks require Slurm version 26.05 or later.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.</p>
             tags: <p>1 or more tags added to the resource. Each tag consists of a tag key and tag value. The tag value is optional and can be an empty string.</p>
 
@@ -882,6 +888,8 @@ class AsyncPCSClient:
             input_["slurm_configuration"] = slurm_configuration
         if node_lifecycle_actions is not None:
             input_["node_lifecycle_actions"] = node_lifecycle_actions
+        if instance_health_checks is not None:
+            input_["instance_health_checks"] = instance_health_checks
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -932,6 +940,9 @@ class AsyncPCSClient:
         node_lifecycle_actions: Optional[
             "capo_pcs.types.update_node_lifecycle_actions_request.UpdateNodeLifecycleActionsRequest"
         ] = None,
+        instance_health_checks: Optional[
+            "capo_pcs.types.update_instance_health_checks_request.UpdateInstanceHealthChecksRequest"
+        ] = None,
         client_token: Optional["capo_pcs.types.sb_client_token.SBClientToken"] = None,
     ) -> "capo_pcs.types.update_compute_node_group_response.UpdateComputeNodeGroupResponse":
         """<p>Updates a compute node group. You can update many of the fields related to your compute node group including the configurations for networking, compute nodes, and settings specific to your scheduler (such as Slurm).</p>
@@ -950,6 +961,7 @@ class AsyncPCSClient:
             iam_instance_profile_arn: <p>The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have the <code>pcs:RegisterComputeNodeGroupInstance</code> permission and the role name must start with <code>AWSPCS</code> or must have the path <code>/aws-pcs/</code>. For more information, see <a href="https://docs.aws.amazon.com/pcs/latest/userguide/security-instance-profiles.html">IAM instance profiles for PCS</a> in the <i>PCS User Guide</i>.</p>
             slurm_configuration: <p>Additional options related to the Slurm scheduler.</p>
             node_lifecycle_actions: <p>The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.</p>
+            instance_health_checks: <p>The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object (<code>{}</code>). Instance health checks require Slurm version 26.05 or later.</p> <p>The settings that you specify replace all of the current instance health check settings of the compute node group. Include every setting that you want to keep. If you omit this member, the current settings don't change. If you omit <code>healthMonitoring</code> or <code>deepHealthChecks</code>, that check is turned off. You can also turn off a check: set <code>healthMonitoring.mode</code> or <code>deepHealthChecks.onStart.profile</code> to <code>NONE</code> and omit its <code>repairAction</code>. When you change these settings, PCS drains and replaces the instances in the compute node group.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.</p>
 
         Raises:
@@ -1009,6 +1021,8 @@ class AsyncPCSClient:
             input_["slurm_configuration"] = slurm_configuration
         if node_lifecycle_actions is not None:
             input_["node_lifecycle_actions"] = node_lifecycle_actions
+        if instance_health_checks is not None:
+            input_["instance_health_checks"] = instance_health_checks
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token

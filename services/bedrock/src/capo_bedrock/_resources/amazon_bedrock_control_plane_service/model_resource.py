@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_bedrock.types.list_foundation_models_response
     import capo_bedrock.types.model_customization
     import capo_bedrock.types.model_modality
+    import capo_bedrock.types.project_identifier
     import capo_bedrock.types.provider
     from capo_bedrock._services.async_bedrock import (
         AsyncBedrockClient,
@@ -40,11 +41,15 @@ class ModelResource:
         model_identifier: "capo_bedrock.types.get_foundation_model_identifier.GetFoundationModelIdentifier",
         *,
         config_overrides: Optional[BedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.get_foundation_model_response.GetFoundationModelResponse":
         """<p>Get details about a Amazon Bedrock foundation model.</p>
 
         Args:
             model_identifier: <p>The model identifier. </p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. A model outside the project's available model catalog causes a <code>ResourceNotFoundException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -75,6 +80,8 @@ class ModelResource:
         input_: capo_bedrock.types.get_foundation_model_request.GetFoundationModelRequest = {
             "model_identifier": model_identifier
         }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -98,6 +105,9 @@ class ModelResource:
         by_inference_type: Optional[
             "capo_bedrock.types.inference_type.InferenceType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.list_foundation_models_response.ListFoundationModelsResponse":
         """<p>Lists Amazon Bedrock foundation models that you can use. You can filter the results with the request parameters. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models.html">Foundation models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
@@ -106,6 +116,7 @@ class ModelResource:
             by_customization_type: <p>Return models that support the customization type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
             by_output_modality: <p>Return models that support the output modality that you specify.</p>
             by_inference_type: <p>Return models that support the inference type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -141,6 +152,8 @@ class ModelResource:
             input_["by_output_modality"] = by_output_modality
         if by_inference_type is not None:
             input_["by_inference_type"] = by_inference_type
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -160,11 +173,15 @@ class AsyncModelResource:
         model_identifier: "capo_bedrock.types.get_foundation_model_identifier.GetFoundationModelIdentifier",
         *,
         config_overrides: Optional[AsyncBedrockClientConfig] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.get_foundation_model_response.GetFoundationModelResponse":
         """<p>Get details about a Amazon Bedrock foundation model.</p>
 
         Args:
             model_identifier: <p>The model identifier. </p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance.</p> <p>A project that doesn't exist or is archived causes a <code>ValidationException</code>. A model outside the project's available model catalog causes a <code>ResourceNotFoundException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -196,6 +213,8 @@ class AsyncModelResource:
         input_: capo_bedrock.types.get_foundation_model_request.GetFoundationModelRequest = {
             "model_identifier": model_identifier
         }
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -219,6 +238,9 @@ class AsyncModelResource:
         by_inference_type: Optional[
             "capo_bedrock.types.inference_type.InferenceType"
         ] = None,
+        project_identifier: Optional[
+            "capo_bedrock.types.project_identifier.ProjectIdentifier"
+        ] = None,
     ) -> "capo_bedrock.types.list_foundation_models_response.ListFoundationModelsResponse":
         """<p>Lists Amazon Bedrock foundation models that you can use. You can filter the results with the request parameters. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models.html">Foundation models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
 
@@ -227,6 +249,7 @@ class AsyncModelResource:
             by_customization_type: <p>Return models that support the customization type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Custom models</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
             by_output_modality: <p>Return models that support the output modality that you specify.</p>
             by_inference_type: <p>Return models that support the inference type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>
+            project_identifier: <p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a <code>ValidationException</code>.</p>
 
         Raises:
             capo_bedrock.errors.access_denied_exception.AccessDeniedException: <p>The request is denied because of missing access permissions.</p>
@@ -263,6 +286,8 @@ class AsyncModelResource:
             input_["by_output_modality"] = by_output_modality
         if by_inference_type is not None:
             input_["by_inference_type"] = by_inference_type
+        if project_identifier is not None:
+            input_["project_identifier"] = project_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

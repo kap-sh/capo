@@ -34,7 +34,7 @@ class CreateVocabularyFilterRequest(TypedDict, closed=True):
     encryption_configuration: NotRequired[
         "capo_transcribe.types.encryption_configuration.EncryptionConfiguration"
     ]
-    """<p>Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an AWS-owned key if a key is not supplied.</p>"""
+    """<p>Specifies the encryption configuration for your custom vocabulary filter. Your vocabulary filter artifacts are encrypted with the specified KMS key or with an Amazon Web Services owned key if a key is not supplied.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

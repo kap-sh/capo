@@ -9,6 +9,7 @@ from capo_cloudfront._protocol.xml import Element, SubElement
 if TYPE_CHECKING:
     import capo_cloudfront.types.boolean
     import capo_cloudfront.types.string
+    import capo_cloudfront.types.viewer_fallback
 
 
 class UpdateConnectionGroupRequest(TypedDict, closed=True):
@@ -22,6 +23,8 @@ class UpdateConnectionGroupRequest(TypedDict, closed=True):
     """<p>The ID of the Anycast static IP list.</p>"""
     enabled: NotRequired["capo_cloudfront.types.boolean.boolean"]
     """<p>Whether the connection group is enabled.</p>"""
+    viewer_fallback: NotRequired["capo_cloudfront.types.viewer_fallback.ViewerFallback"]
+    """<p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>"""
 
 
 # --- restXml ser/de ---
@@ -37,6 +40,12 @@ def serialize_xml(
         SubElement(el, "AnycastIpListId").text = str(value["anycast_ip_list_id"])
     if "enabled" in value:
         SubElement(el, "Enabled").text = "true" if value["enabled"] else "false"
+    if "viewer_fallback" in value:
+        import capo_cloudfront.types.viewer_fallback
+
+        capo_cloudfront.types.viewer_fallback.serialize_xml(
+            value["viewer_fallback"], el, "ViewerFallback"
+        )
 
 
 def deserialize_xml(el: Element) -> UpdateConnectionGroupRequest:
@@ -50,4 +59,11 @@ def deserialize_xml(el: Element) -> UpdateConnectionGroupRequest:
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
         out["enabled"] = (child_enabled.text or "").lower() == "true"
+    child_viewer_fallback = el.find("ViewerFallback")
+    if child_viewer_fallback is not None:
+        import capo_cloudfront.types.viewer_fallback
+
+        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback.deserialize_xml(
+            child_viewer_fallback
+        )
     return out

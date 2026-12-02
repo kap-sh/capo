@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_sagemaker.types.access_control_configuration
     import capo_sagemaker.types.account_default_status
     import capo_sagemaker.types.default_domain_id_list
     import capo_sagemaker.types.mlflow_app_arn
@@ -37,6 +38,10 @@ class UpdateMlflowAppRequest(TypedDict, closed=True):
         "capo_sagemaker.types.account_default_status.AccountDefaultStatus"
     ]
     """<p>Indicates whether this this MLflow App is the default for the account.</p>"""
+    access_control_configuration: NotRequired[
+        "capo_sagemaker.types.access_control_configuration.AccessControlConfiguration"
+    ]
+    """<p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -74,6 +79,14 @@ def serialize_aws_json_1_1(value: UpdateMlflowAppRequest) -> dict:
                 value["account_default_status"]
             )
         )
+    if "access_control_configuration" in value:
+        import capo_sagemaker.types.access_control_configuration
+
+        out["AccessControlConfiguration"] = (
+            capo_sagemaker.types.access_control_configuration.serialize_aws_json_1_1(
+                value["access_control_configuration"]
+            )
+        )
     return out
 
 
@@ -109,6 +122,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateMlflowAppRequest:
         out["account_default_status"] = (
             capo_sagemaker.types.account_default_status.deserialize_aws_json_1_1(
                 data["AccountDefaultStatus"]
+            )
+        )
+    if data.get("AccessControlConfiguration") is not None:
+        import capo_sagemaker.types.access_control_configuration
+
+        out["access_control_configuration"] = (
+            capo_sagemaker.types.access_control_configuration.deserialize_aws_json_1_1(
+                data["AccessControlConfiguration"]
             )
         )
     return out

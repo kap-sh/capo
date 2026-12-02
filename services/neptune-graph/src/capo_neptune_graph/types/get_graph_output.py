@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import datetime
 
+    import capo_neptune_graph.types.compute_configuration
     import capo_neptune_graph.types.graph_id
     import capo_neptune_graph.types.graph_name
     import capo_neptune_graph.types.graph_status
@@ -33,7 +34,11 @@ class GetGraphOutput(TypedDict, closed=True):
     provisioned_memory: NotRequired[
         "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
     ]
-    """<p>The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.</p>"""
+    """<p>The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.</p> <note> <p>This field is deprecated. For backward compatibility, it returns <code>memory</code> for a <code>provisionedGraph</code> and <code>minMemory</code> for a <code>graphSession</code>. Use <code>computeConfiguration</code> instead.</p> </note>"""
+    compute_configuration: NotRequired[
+        "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+    ]
+    """<p>The compute configuration of the graph: either a provisioned graph or a graph session.</p>"""
     endpoint: NotRequired["str"]
     """<p>The graph endpoint.</p>"""
     public_connectivity: NotRequired["bool"]
@@ -41,6 +46,7 @@ class GetGraphOutput(TypedDict, closed=True):
     vector_search_configuration: NotRequired[
         "capo_neptune_graph.types.vector_search_configuration.VectorSearchConfiguration"
     ]
+    """<p>The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.</p>"""
     replica_count: NotRequired["capo_neptune_graph.types.replica_count.ReplicaCount"]
     """<p>The number of replicas for the graph.</p>"""
     kms_key_identifier: NotRequired["capo_neptune_graph.types.kms_key_arn.KmsKeyArn"]
@@ -75,6 +81,14 @@ def serialize_json(value: GetGraphOutput) -> dict:
         )
     if "provisioned_memory" in value:
         out["provisionedMemory"] = value["provisioned_memory"]
+    if "compute_configuration" in value:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["computeConfiguration"] = (
+            capo_neptune_graph.types.compute_configuration.serialize_json(
+                value["compute_configuration"]
+            )
+        )
     if "endpoint" in value:
         out["endpoint"] = value["endpoint"]
     if "public_connectivity" in value:
@@ -132,6 +146,14 @@ def deserialize_json(data: dict) -> GetGraphOutput:
         )
     if data.get("provisionedMemory") is not None:
         out["provisioned_memory"] = data["provisionedMemory"]
+    if data.get("computeConfiguration") is not None:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["compute_configuration"] = (
+            capo_neptune_graph.types.compute_configuration.deserialize_json(
+                data["computeConfiguration"]
+            )
+        )
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
     if data.get("publicConnectivity") is not None:

@@ -16,7 +16,7 @@ class ConfigurableUpfrontRateCardItem(TypedDict, closed=True):
     selector: "capo_marketplace_discovery.types.selector.Selector"
     """<p>The selector criteria for this rate card, such as duration.</p>"""
     constraints: "capo_marketplace_discovery.types.constraints.Constraints"
-    """<p>Constraints on how the buyer can configure this rate card, such as whether multiple dimensions can be selected.</p>"""
+    """<p>Constraints on how you can configure this rate card, such as whether you can select multiple dimensions.</p>"""
     rate_card: "capo_marketplace_discovery.types.rate_card_list.RateCardList"
     """<p>The per-unit rates for this configuration.</p>"""
 

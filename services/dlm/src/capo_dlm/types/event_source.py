@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class EventSource(TypedDict, closed=True):
     type: NotRequired["capo_dlm.types.event_source_values.EventSourceValues"]
-    """<p>The source of the event. Currently only managed CloudWatch Events rules are supported.</p>"""
+    """<p>The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.</p>"""
     parameters: NotRequired["capo_dlm.types.event_parameters.EventParameters"]
     """<p>Information about the event.</p>"""
 

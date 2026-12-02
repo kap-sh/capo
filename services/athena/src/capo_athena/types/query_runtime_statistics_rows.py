@@ -19,8 +19,8 @@ class QueryRuntimeStatisticsRows(TypedDict, closed=True):
     """<p>The number of rows returned by the query.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryRuntimeStatisticsRows) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryRuntimeStatisticsRows) -> dict:
     out: dict = {}
     if "input_rows" in value:
         out["InputRows"] = value["input_rows"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: QueryRuntimeStatisticsRows) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryRuntimeStatisticsRows:
+def deserialize_json(data: dict) -> QueryRuntimeStatisticsRows:
     out: QueryRuntimeStatisticsRows = {}  # type: ignore[typeddict-item]
     if data.get("InputRows") is not None:
         out["input_rows"] = data["InputRows"]

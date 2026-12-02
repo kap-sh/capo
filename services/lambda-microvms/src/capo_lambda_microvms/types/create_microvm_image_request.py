@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_lambda_microvms.types.environment_variable_map
     import capo_lambda_microvms.types.hooks
     import capo_lambda_microvms.types.image_name
+    import capo_lambda_microvms.types.kms_key_identifier
     import capo_lambda_microvms.types.logging
     import capo_lambda_microvms.types.network_connector_list
     import capo_lambda_microvms.types.non_blank_string
@@ -52,6 +53,10 @@ class CreateMicrovmImageRequest(TypedDict, closed=True):
         "capo_lambda_microvms.types.environment_variable_map.EnvironmentVariableMap"
     ]
     """<p>Environment variables set in the MicroVM runtime environment.</p>"""
+    kms_key_identifier: NotRequired[
+        "capo_lambda_microvms.types.kms_key_identifier.KmsKeyIdentifier"
+    ]
+    """<p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>"""
     name: "capo_lambda_microvms.types.image_name.ImageName"
     """<p>The name of the MicroVM image. Must be unique within the AWS account.</p>"""
     tags: NotRequired["capo_lambda_microvms.types.tags.Tags"]
@@ -122,6 +127,8 @@ def serialize_json(value: CreateMicrovmImageRequest) -> dict:
                 value["environment_variables"]
             )
         )
+    if "kms_key_identifier" in value:
+        out["kmsKeyIdentifier"] = value["kms_key_identifier"]
     out["name"] = value["name"]
     if "tags" in value:
         import capo_lambda_microvms.types.tags
@@ -204,6 +211,8 @@ def deserialize_json(data: dict) -> CreateMicrovmImageRequest:
                 data["environmentVariables"]
             )
         )
+    if data.get("kmsKeyIdentifier") is not None:
+        out["kms_key_identifier"] = data["kmsKeyIdentifier"]
     if data.get("name") is not None:
         out["name"] = data["name"]
     else:

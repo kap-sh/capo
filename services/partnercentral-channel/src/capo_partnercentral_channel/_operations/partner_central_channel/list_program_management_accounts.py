@@ -25,6 +25,7 @@ import capo_partnercentral_channel.types.program_list
 import capo_partnercentral_channel.types.program_management_account_display_name_list
 import capo_partnercentral_channel.types.program_management_account_status_list
 import capo_partnercentral_channel.types.program_management_account_summaries
+import capo_partnercentral_channel.types.program_management_account_type
 from capo_partnercentral_channel._protocol.errors import parse_error_metadata_json
 from capo_partnercentral_channel._rule_engine._endpoint_rule_set import (
     EndpointParams,

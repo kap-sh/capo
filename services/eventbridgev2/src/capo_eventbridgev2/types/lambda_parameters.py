@@ -13,15 +13,15 @@ class LambdaParameters(TypedDict, closed=True):
     invocation_type: NotRequired[
         "capo_eventbridgev2.types.invocation_type.InvocationType"
     ]
-    """Lambda invocation type. EVENT invokes the function asynchronously; REQUEST_RESPONSE waits for its result."""
+    """<p>Lambda invocation type. EVENT invokes the function asynchronously; REQUEST_RESPONSE waits for its result.</p>"""
     qualifier: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Lambda qualifier: $LATEST, $LATEST.PUBLISHED, a numeric version, or an alias. Accepts a JSONata expression."""
+    """<p>Lambda qualifier: $LATEST, $LATEST.PUBLISHED, a numeric version, or an alias. Accepts a JSONata expression.</p>"""
     durable_execution_name: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Durable execution name. Accepts a JSONata expression."""
+    """<p>Durable execution name. Accepts a JSONata expression.</p>"""
     tenant_id: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Tenant identifier. Accepts a JSONata expression."""
+    """<p>Tenant identifier. Accepts a JSONata expression.</p>"""
     invocation_timeout_seconds: NotRequired["capo_eventbridgev2.types.string.String"]
-    """Timeout in seconds for each invocation of the target. String-typed so the value may be a JSONata expression."""
+    """<p>Timeout in seconds for each invocation of the target. String-typed so the value may be a JSONata expression.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

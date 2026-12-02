@@ -21,6 +21,7 @@ import capo_sts.types.assume_role_with_saml_response
 import capo_sts.types.assumed_role_user
 import capo_sts.types.credentials
 import capo_sts.types.policy_descriptor_list_type
+import capo_sts.types.trusted_identity_propagation_context
 from capo_sts._protocol.errors import find_error_element, parse_error_metadata
 from capo_sts._protocol.xml import fromstring
 from capo_sts._rule_engine._endpoint_rule_set import EndpointParams, resolve

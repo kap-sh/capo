@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     import capo_redshift.types.accept_reserved_node_exchange_input_message
     import capo_redshift.types.accept_reserved_node_exchange_output_message
     import capo_redshift.types.account_attribute_list
+    import capo_redshift.types.account_identity_configuration
     import capo_redshift.types.action_type
     import capo_redshift.types.application_type
     import capo_redshift.types.aqua_configuration_status
@@ -235,6 +236,7 @@ if TYPE_CHECKING:
     import capo_redshift.types.hsm_configuration_message
     import capo_redshift.types.iam_role_arn_list
     import capo_redshift.types.idc_display_name_string
+    import capo_redshift.types.identity_configuration
     import capo_redshift.types.identity_namespace_string
     import capo_redshift.types.inbound_integration
     import capo_redshift.types.inbound_integration_arn
@@ -257,6 +259,8 @@ if TYPE_CHECKING:
     import capo_redshift.types.long
     import capo_redshift.types.long_optional
     import capo_redshift.types.maintenance_track
+    import capo_redshift.types.modify_account_attributes_message
+    import capo_redshift.types.modify_account_attributes_result
     import capo_redshift.types.modify_aqua_input_message
     import capo_redshift.types.modify_aqua_output_message
     import capo_redshift.types.modify_authentication_profile_message
@@ -1318,6 +1322,9 @@ class RedshiftClient:
         extra_compute_for_automatic_optimization: Optional[
             "capo_redshift.types.boolean_optional.BooleanOptional"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift.types.create_cluster_result.CreateClusterResult":
         r"""<p>Creates a new cluster with the specified parameters.</p> <p>To create a cluster in Virtual Private Cloud (VPC), you must provide a cluster subnet group name. The cluster subnet group identifies the subnets of your VPC that Amazon Redshift uses when creating the cluster. For more information about managing clusters, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Amazon Redshift Clusters</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p> <p>VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:</p> <ul> <li> <p>Creating a public cluster</p> </li> <li> <p>Restoring a public cluster</p> </li> <li> <p>Modifying a private cluster to be public</p> </li> <li> <p>Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group</p> </li> </ul> <p>For more information about VPC BPA, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html">Block public access to VPCs and subnets</a> in the <i>Amazon VPC User Guide</i>.</p>
 
@@ -1363,6 +1370,7 @@ class RedshiftClient:
             redshift_idc_application_arn: <p>The Amazon resource name (ARN) of the Amazon Redshift IAM Identity Center application.</p>
             catalog_name: <p>The name of the Glue data catalog that will be associated with the cluster enabled with Amazon Redshift federated permissions.</p> <p>Constraints:</p> <ul> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Can only contain lowercase letters (a-z), numbers (0-9), underscores (_), and hyphens (-).</p> </li> </ul> <p>Pattern: <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p> <p>Example: <code>my-catalog_01</code> </p>
             extra_compute_for_automatic_optimization: <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
+            identity_configuration: <p>The identity configuration for the cluster.</p>
 
         Raises:
             capo_redshift.errors.cluster_already_exists_fault.ClusterAlreadyExistsFault: <p>The account already has a cluster with the given identifier.</p>
@@ -1524,6 +1532,8 @@ class RedshiftClient:
             input_["extra_compute_for_automatic_optimization"] = (
                 extra_compute_for_automatic_optimization
             )
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3868,7 +3878,7 @@ class RedshiftClient:
             "capo_redshift.types.attribute_name_list.AttributeNameList"
         ] = None,
     ) -> "capo_redshift.types.account_attribute_list.AccountAttributeList":
-        """<p>Returns a list of attributes attached to an account</p>
+        """<p>Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.</p>
 
         Args:
             attribute_names: <p>A list of attribute names.</p>
@@ -8448,6 +8458,54 @@ class RedshiftClient:
             if not _token:
                 break
 
+    def modify_account_attributes(
+        self,
+        *,
+        config_overrides: Optional[RedshiftClientConfig] = None,
+        identity_configuration: Optional[
+            "capo_redshift.types.account_identity_configuration.AccountIdentityConfiguration"
+        ] = None,
+    ) -> "capo_redshift.types.modify_account_attributes_result.ModifyAccountAttributesResult":
+        """<p>Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+
+        Args:
+            identity_configuration: <p>The identity configuration to apply to the account.</p>
+
+        Raises:
+            capo_redshift.errors.unauthorized_operation.UnauthorizedOperation: <p>Your account is not authorized to perform the requested operation.</p>
+            capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault: <p>The requested operation isn't supported.</p>
+            capo_redshift.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_redshift.types.modify_account_attributes_message.ModifyAccountAttributesMessage]",
+        ) -> OperationResponse[
+            "capo_redshift.types.modify_account_attributes_result.ModifyAccountAttributesResult"
+        ]:
+            import capo_redshift._operations.redshift_service_version20121201.modify_account_attributes
+
+            output, http_response = (
+                capo_redshift._operations.redshift_service_version20121201.modify_account_attributes.modify_account_attributes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ModifyAccountAttributes")
+        )
+        input_: capo_redshift.types.modify_account_attributes_message.ModifyAccountAttributesMessage = {}
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def modify_aqua_configuration(
         self,
         *,
@@ -8628,6 +8686,9 @@ class RedshiftClient:
         extra_compute_for_automatic_optimization: Optional[
             "capo_redshift.types.boolean_optional.BooleanOptional"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift.types.modify_cluster_result.ModifyClusterResult":
         r"""<p>Modifies the settings for a cluster.</p> <p>You can also change node type and the number of nodes to scale up or down the cluster. When resizing a cluster, you must specify both the number of nodes and the node type even if one of the parameters does not change.</p> <p>You can add another security or parameter group, or change the admin user password. Resetting a cluster password or modifying the security groups associated with a cluster do not need a reboot. However, modifying a parameter group requires a reboot for parameters to take effect. For more information about managing clusters, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html">Amazon Redshift Clusters</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p> <p>VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:</p> <ul> <li> <p>Creating a public cluster</p> </li> <li> <p>Restoring a public cluster</p> </li> <li> <p>Modifying a private cluster to be public</p> </li> <li> <p>Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group</p> </li> </ul> <p>For more information about VPC BPA, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html">Block public access to VPCs and subnets</a> in the <i>Amazon VPC User Guide</i>.</p>
 
@@ -8638,7 +8699,7 @@ class RedshiftClient:
             number_of_nodes: <p>The new number of nodes of the cluster. If you specify a new number of nodes, you must also specify the node type parameter.</p> <p> For more information about resizing clusters, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/rs-resize-tutorial.html">Resizing Clusters in Amazon Redshift</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p> <p>Valid Values: Integer greater than <code>0</code>.</p>
             cluster_security_groups: <p>A list of cluster security groups to be authorized on this cluster. This change is asynchronously applied as soon as possible.</p> <p>Security groups currently associated with the cluster, and not in the list of groups to apply, will be revoked from the cluster.</p> <p>Constraints:</p> <ul> <li> <p>Must be 1 to 255 alphanumeric characters or hyphens</p> </li> <li> <p>First character must be a letter</p> </li> <li> <p>Cannot end with a hyphen or contain two consecutive hyphens</p> </li> </ul>
             vpc_security_group_ids: <p>A list of virtual private cloud (VPC) security groups to be associated with the cluster. This change is asynchronously applied as soon as possible.</p>
-            master_user_password: <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response. </p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <note> <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p> </note> <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>"</code> (double quote), <code>\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>
+            master_user_password: <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response. </p> <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p> <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p> <note> <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p> </note> <p>Default: Uses existing setting.</p> <p>Constraints:</p> <ul> <li> <p>Must be between 8 and 64 characters in length.</p> </li> <li> <p>Must contain at least one uppercase letter.</p> </li> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Must contain one number.</p> </li> <li> <p>Can be any printable ASCII character (ASCII code 33-126) except <code>'</code> (single quote), <code>"</code> (double quote), <code>\</code>, <code>/</code>, or <code>@</code>.</p> </li> </ul>
             cluster_parameter_group_name: <p>The name of the cluster parameter group to apply to this cluster. This change is applied only after the cluster is rebooted. To reboot a cluster use <a>RebootCluster</a>. </p> <p>Default: Uses existing setting.</p> <p>Constraints: The cluster parameter group must be in the same parameter group family that matches the cluster version.</p>
             automated_snapshot_retention_period: <p>The number of days that automated snapshots are retained. If the value is 0, automated snapshots are disabled. Even if automated snapshots are disabled, you can still create manual snapshots when you want with <a>CreateClusterSnapshot</a>. </p> <p>If you decrease the automated snapshot retention period from its current value, existing automated snapshots that fall outside of the new retention period will be immediately deleted.</p> <p>You can't disable automated snapshots for RG or RA3 node types. Set the automated retention period from 1-35 days.</p> <p>Default: Uses existing setting.</p> <p>Constraints: Must be a value from 0 to 35.</p>
             manual_snapshot_retention_period: <p>The default for number of days that a newly created manual snapshot is retained. If the value is -1, the manual snapshot is retained indefinitely. This value doesn't retroactively change the retention periods of existing manual snapshots.</p> <p>The value must be either -1 or an integer between 1 and 3,653.</p> <p>The default value is -1.</p>
@@ -8662,6 +8723,7 @@ class RedshiftClient:
             ip_address_type: <p>The IP address types that the cluster supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
             multi_az: <p>If true and the cluster is currently only deployed in a single Availability Zone, the cluster will be modified to be deployed in two Availability Zones.</p>
             extra_compute_for_automatic_optimization: <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
+            identity_configuration: <p>The identity configuration for the cluster.</p>
 
         Raises:
             capo_redshift.errors.cluster_already_exists_fault.ClusterAlreadyExistsFault: <p>The account already has a cluster with the given identifier.</p>
@@ -8796,6 +8858,8 @@ class RedshiftClient:
             input_["extra_compute_for_automatic_optimization"] = (
                 extra_compute_for_automatic_optimization
             )
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -10545,6 +10609,9 @@ class RedshiftClient:
         redshift_idc_application_arn: Optional[
             "capo_redshift.types.string.String"
         ] = None,
+        identity_configuration: Optional[
+            "capo_redshift.types.identity_configuration.IdentityConfiguration"
+        ] = None,
     ) -> "capo_redshift.types.restore_from_cluster_snapshot_result.RestoreFromClusterSnapshotResult":
         """<p>Creates a new cluster from a snapshot. By default, Amazon Redshift creates the resulting cluster with the same configuration as the original cluster from which the snapshot was created, except that the new cluster is created with the default cluster security and parameter groups. After Amazon Redshift creates the cluster, you can use the <a>ModifyCluster</a> API to associate a different security group and different parameter group with the restored cluster. If you are using a DS node type, you can also choose to change to another DS node type of the same size during restore.</p> <p>If you restore a cluster into a VPC, you must provide a cluster subnet group where you want the cluster restored.</p> <p>VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own in a Region from reaching or being reached from the internet through internet gateways and egress-only internet gateways. If a subnet group for a provisioned cluster is in an account with VPC BPA turned on, the following capabilities are blocked:</p> <ul> <li> <p>Creating a public cluster</p> </li> <li> <p>Restoring a public cluster</p> </li> <li> <p>Modifying a private cluster to be public</p> </li> <li> <p>Adding a subnet with VPC BPA turned on to the subnet group when there's at least one public cluster within the group</p> </li> </ul> <p>For more information about VPC BPA, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html">Block public access to VPCs and subnets</a> in the <i>Amazon VPC User Guide</i>.</p> <p> For more information about working with snapshots, go to <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html">Amazon Redshift Snapshots</a> in the <i>Amazon Redshift Cluster Management Guide</i>.</p>
 
@@ -10588,6 +10655,7 @@ class RedshiftClient:
             multi_az: <p>If true, the snapshot will be restored to a cluster deployed in two Availability Zones.</p>
             catalog_name: <p>The name of the Glue Data Catalog that will be associated with the cluster enabled with Amazon Redshift federated permissions.</p> <p>Constraints:</p> <ul> <li> <p>Must contain at least one lowercase letter.</p> </li> <li> <p>Can only contain lowercase letters (a-z), numbers (0-9), underscores (_), and hyphens (-).</p> </li> </ul> <p>Pattern: <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p> <p>Example: <code>my-catalog_01</code> </p>
             redshift_idc_application_arn: <p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a cluster enabled with Amazon Redshift federated permissions.</p>
+            identity_configuration: <p>The identity configuration for the restored cluster.</p>
 
         Raises:
             capo_redshift.errors.access_to_snapshot_denied_fault.AccessToSnapshotDeniedFault: <p>The owner of the specified snapshot has not authorized your account to access the snapshot.</p>
@@ -10746,6 +10814,8 @@ class RedshiftClient:
             input_["catalog_name"] = catalog_name
         if redshift_idc_application_arn is not None:
             input_["redshift_idc_application_arn"] = redshift_idc_application_arn
+        if identity_configuration is not None:
+            input_["identity_configuration"] = identity_configuration
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

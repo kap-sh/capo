@@ -13,7 +13,7 @@ class DescribeImagesResponse(TypedDict, closed=True):
     image_details: NotRequired[
         "capo_ecr_public.types.image_detail_list.ImageDetailList"
     ]
-    """<p>A list of <a>ImageDetail</a> objects that contain data about the image.</p>"""
+    """<p>A list of <code>ImageDetail</code> objects that contain data about the image.</p>"""
     next_token: NotRequired["capo_ecr_public.types.next_token.NextToken"]
     """<p>The <code>nextToken</code> value to include in a future <code>DescribeImages</code> request. When the results of a <code>DescribeImages</code> request exceed <code>maxResults</code>, you can use this value to retrieve the next page of results. If there are no more results to return, this value is <code>null</code>.</p>"""
 

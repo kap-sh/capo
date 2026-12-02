@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The payment type or procurement method that the customer uses to acquire the solution. You can specify <code>Contract</code>, <code>Pay-as-you-go</code>, or <code>Subscription</code>.</p>"""
 RevenueModel: TypeAlias = Literal[
     "Contract",
     "Pay-as-you-go",

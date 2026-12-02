@@ -1,0 +1,8 @@
+---
+title: LeaderboardType
+---
+
+::: capo_sagemaker.types.leaderboard_type.LeaderboardType
+    options:
+      show_source: true
+      merge_init_into_class: false

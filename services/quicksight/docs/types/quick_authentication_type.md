@@ -1,0 +1,8 @@
+---
+title: QuickAuthenticationType
+---
+
+::: capo_quicksight.types.quick_authentication_type.QuickAuthenticationType
+    options:
+      show_source: true
+      merge_init_into_class: false

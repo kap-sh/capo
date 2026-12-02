@@ -22,6 +22,8 @@ class UpdateLinkRequest(TypedDict, closed=True):
         "capo_rtbfabric.types.link_timeout_in_millis.LinkTimeoutInMillis"
     ]
     """<p>The timeout value in milliseconds.</p>"""
+    client_token: NotRequired["str"]
+    """<p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -35,6 +37,8 @@ def serialize_json(value: UpdateLinkRequest) -> dict:
         )
     if "timeout_in_millis" in value:
         out["timeoutInMillis"] = value["timeout_in_millis"]
+    if "client_token" in value:
+        out["clientToken"] = value["client_token"]
     return out
 
 
@@ -48,4 +52,6 @@ def deserialize_json(data: dict) -> UpdateLinkRequest:
         )
     if data.get("timeoutInMillis") is not None:
         out["timeout_in_millis"] = data["timeoutInMillis"]
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

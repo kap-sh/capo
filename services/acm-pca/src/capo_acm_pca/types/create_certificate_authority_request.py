@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.idempotency_token
     import capo_acm_pca.types.key_storage_security_standard
     import capo_acm_pca.types.revocation_configuration
+    import capo_acm_pca.types.service_affiliation
     import capo_acm_pca.types.tag_list
 
 
@@ -40,7 +41,11 @@ class CreateCertificateAuthorityRequest(TypedDict, closed=True):
     usage_mode: NotRequired[
         "capo_acm_pca.types.certificate_authority_usage_mode.CertificateAuthorityUsageMode"
     ]
-    """<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>"""
+    """<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>"""
+    service_affiliation: NotRequired[
+        "capo_acm_pca.types.service_affiliation.ServiceAffiliation"
+    ]
+    """<p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -88,6 +93,14 @@ def serialize_aws_json_1_1(value: CreateCertificateAuthorityRequest) -> dict:
         out["UsageMode"] = (
             capo_acm_pca.types.certificate_authority_usage_mode.serialize_aws_json_1_1(
                 value["usage_mode"]
+            )
+        )
+    if "service_affiliation" in value:
+        import capo_acm_pca.types.service_affiliation
+
+        out["ServiceAffiliation"] = (
+            capo_acm_pca.types.service_affiliation.serialize_aws_json_1_1(
+                value["service_affiliation"]
             )
         )
     return out
@@ -151,6 +164,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateCertificateAuthorityRequest:
                 data["UsageMode"]
             )
         )
+    if data.get("ServiceAffiliation") is not None:
+        import capo_acm_pca.types.service_affiliation
+
+        out["service_affiliation"] = (
+            capo_acm_pca.types.service_affiliation.deserialize_aws_json_1_1(
+                data["ServiceAffiliation"]
+            )
+        )
     return out
 
 
@@ -199,6 +220,14 @@ def serialize_cbor(value: CreateCertificateAuthorityRequest) -> dict:
         out["UsageMode"] = (
             capo_acm_pca.types.certificate_authority_usage_mode.serialize_cbor(
                 value["usage_mode"]
+            )
+        )
+    if "service_affiliation" in value:
+        import capo_acm_pca.types.service_affiliation
+
+        out["ServiceAffiliation"] = (
+            capo_acm_pca.types.service_affiliation.serialize_cbor(
+                value["service_affiliation"]
             )
         )
     return out
@@ -260,6 +289,14 @@ def deserialize_cbor(data: dict) -> CreateCertificateAuthorityRequest:
         out["usage_mode"] = (
             capo_acm_pca.types.certificate_authority_usage_mode.deserialize_cbor(
                 data["UsageMode"]
+            )
+        )
+    if data.get("ServiceAffiliation") is not None:
+        import capo_acm_pca.types.service_affiliation
+
+        out["service_affiliation"] = (
+            capo_acm_pca.types.service_affiliation.deserialize_cbor(
+                data["ServiceAffiliation"]
             )
         )
     return out

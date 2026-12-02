@@ -33,7 +33,7 @@ class ProcessPaymentRequest(TypedDict, closed=True):
     payment_instrument_id: (
         "capo_bedrock_agentcore.types.payment_instrument_id.PaymentInstrumentId"
     )
-    """<p>The ID of the payment instrument to use.</p>"""
+    """<p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>"""
     payment_type: "capo_bedrock_agentcore.types.payment_type.PaymentType"
     """<p>The type of payment to process.</p>"""
     payment_input: "capo_bedrock_agentcore.types.payment_input.PaymentInput"

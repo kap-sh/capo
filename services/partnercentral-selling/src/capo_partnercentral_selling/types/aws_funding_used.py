@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>Specifies whether a marketing development fund (MDF) funds the marketing activity. The value is <code>Yes</code> if an MDF funds the activity, or <code>No</code> if it doesn't.</p>"""
 AwsFundingUsed: TypeAlias = Literal[
     "Yes",
     "No",

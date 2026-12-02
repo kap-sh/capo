@@ -29,17 +29,16 @@ class StartCalculationExecutionRequest(TypedDict, closed=True):
     """<p>A unique case-sensitive string used to ensure the request to create the calculation is idempotent (executes only once). If another <code>StartCalculationExecutionRequest</code> is received, the same response is returned and another calculation is not created. If a parameter has changed, an error is returned.</p> <important> <p>This token is listed as not required because Amazon Web Services SDKs (for example the Amazon Web Services SDK for Java) auto-generate the token for users. If you are not using the Amazon Web Services SDK or the Amazon Web Services CLI, you must provide this token or the action will fail.</p> </important>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCalculationExecutionRequest) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: StartCalculationExecutionRequest) -> dict:
     out: dict = {}
-    out["SessionId"] = value["session_id"]
     if "description" in value:
         out["Description"] = value["description"]
     if "calculation_configuration" in value:
         import capo_athena.types.calculation_configuration
 
         out["CalculationConfiguration"] = (
-            capo_athena.types.calculation_configuration.serialize_aws_json_1_1(
+            capo_athena.types.calculation_configuration.serialize_json(
                 value["calculation_configuration"]
             )
         )
@@ -50,19 +49,15 @@ def serialize_aws_json_1_1(value: StartCalculationExecutionRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartCalculationExecutionRequest:
+def deserialize_json(data: dict) -> StartCalculationExecutionRequest:
     out: StartCalculationExecutionRequest = {}  # type: ignore[typeddict-item]
-    if data.get("SessionId") is not None:
-        out["session_id"] = data["SessionId"]
-    else:
-        out["session_id"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("CalculationConfiguration") is not None:
         import capo_athena.types.calculation_configuration
 
         out["calculation_configuration"] = (
-            capo_athena.types.calculation_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.calculation_configuration.deserialize_json(
                 data["CalculationConfiguration"]
             )
         )

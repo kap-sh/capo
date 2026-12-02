@@ -26,7 +26,7 @@ class ListTableMigrationsRequest(TypedDict, closed=True):
     state: NotRequired["capo_s3tables.types.migration_state.MigrationState"]
     """<p>The state to filter the list by. For the valid values, see the <code>state</code> member of <code>GetTableMigration</code>.</p>"""
     has_valid_plan: NotRequired["bool"]
-    """<p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>"""
+    """<p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>"""
     max_results: NotRequired[
         "capo_s3tables.types.list_table_migrations_limit.ListTableMigrationsLimit"
     ]

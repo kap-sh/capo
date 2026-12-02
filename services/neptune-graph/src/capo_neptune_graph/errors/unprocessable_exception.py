@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class UnprocessableException_(TypedDict, closed=True):
     message: "str"
+    """<p>A message describing the problem.</p>"""
     reason: "capo_neptune_graph.types.unprocessable_exception_reason.UnprocessableExceptionReason"
     """<p>The reason for the unprocessable exception.</p>"""
 

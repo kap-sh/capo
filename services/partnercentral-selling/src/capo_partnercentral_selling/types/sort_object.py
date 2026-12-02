@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class SortObject(TypedDict, closed=True):
     sort_by: NotRequired["capo_partnercentral_selling.types.sort_by.SortBy"]
-    """<p> Specifies the field by which to sort the resource snapshot jobs. </p>"""
+    """<p>Specifies the field by which to sort the resource snapshot jobs.</p>"""
     sort_order: NotRequired["capo_partnercentral_selling.types.sort_order.SortOrder"]
-    """<p> Determines the order in which the sorted results are presented. </p>"""
+    """<p>Determines the order in which the sorted results are presented.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

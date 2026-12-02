@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_eks.types.boxed_boolean
     import capo_eks.types.string
+    import capo_eks.types.workload_identity_config_request
 
 
 class UpdatePodIdentityAssociationRequest(TypedDict, closed=True):
@@ -24,6 +25,10 @@ class UpdatePodIdentityAssociationRequest(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the target IAM role to associate with the service account. This role is assumed by using the EKS Pod Identity association role, then the credentials for this role are injected into the Pod.</p> <p>When you run applications on Amazon EKS, your application might need to access Amazon Web Services resources from a different role that exists in the same or different Amazon Web Services account. For example, your application running in “Account A” might need to access resources, such as buckets in “Account B” or within “Account A” itself. You can create a association to access Amazon Web Services resources in “Account B” by creating two IAM roles: a role in “Account A” and a role in “Account B” (which can be the same or different account), each with the necessary trust and permission policies. After you provide these roles in the <i>IAM role</i> and <i>Target IAM role</i> fields, EKS will perform role chaining to ensure your application gets the required permissions. This means Role A will assume Role B, allowing your Pods to securely access resources like S3 buckets in the target account.</p>"""
     policy: NotRequired["capo_eks.types.string.String"]
     """<p>An optional IAM policy in JSON format (as an escaped string) that applies additional restrictions to this pod identity association beyond the IAM policies attached to the IAM role. This policy is applied as the intersection of the role's policies and this policy, allowing you to reduce the permissions that applications in the pods can use. Use this policy to enforce least privilege access while still leveraging a shared IAM role across multiple applications.</p> <p> <b>Important considerations</b> </p> <ul> <li> <p> <b>Session tags:</b> When using this policy, <code>disableSessionTags</code> must be set to <code>true</code>.</p> </li> <li> <p> <b>Target role permissions:</b> If you specify both a <code>TargetRoleArn</code> and a policy, the policy restrictions apply only to the target role's permissions, not to the initial role used for assuming the target role.</p> </li> </ul>"""
+    workload_identity_config: NotRequired[
+        "capo_eks.types.workload_identity_config_request.WorkloadIdentityConfigRequest"
+    ]
+    """<p>The workload identity configuration to change on the association. Omit a member to keep its current value. To change the template or provider, provide both ARNs, even if only one changes. Changing the ARNs doesn't change <code>enabled</code>.</p> <ul> <li> <p> <b>Enable:</b> Set <code>enabled</code> to <code>true</code>. Provide <code>templateArn</code> and <code>providerArn</code> unless the association already has them. The trust policy of the IAM role must allow <code>sts:SetContext</code>. Workload identity applies only to Pods that are created after it's enabled. Recreate existing Pods to have them receive the identity.</p> </li> <li> <p> <b>Disable:</b> Set <code>enabled</code> to <code>false</code>. The association keeps its ARNs, so you can enable workload identity again without providing them.</p> </li> <li> <p> <b>Clear the ARNs:</b> Set <code>templateArn</code> and <code>providerArn</code> to an empty string. You can do this only while workload identity is disabled, or in the same request that disables it.</p> </li> </ul> <p>You can't use <code>targetRoleArn</code> while workload identity is enabled. To switch to workload identity, set <code>enabled</code> to <code>true</code> and clear <code>targetRoleArn</code> in the same request. To switch back, set <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in the same request.</p> <p>Changes to workload identity can take several hours to take effect. Workloads that are already running might continue to receive new workload identities until their current session expires, and identities that were already issued remain valid until they expire.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -39,6 +44,14 @@ def serialize_json(value: UpdatePodIdentityAssociationRequest) -> dict:
         out["targetRoleArn"] = value["target_role_arn"]
     if "policy" in value:
         out["policy"] = value["policy"]
+    if "workload_identity_config" in value:
+        import capo_eks.types.workload_identity_config_request
+
+        out["workloadIdentityConfig"] = (
+            capo_eks.types.workload_identity_config_request.serialize_json(
+                value["workload_identity_config"]
+            )
+        )
     return out
 
 
@@ -54,4 +67,12 @@ def deserialize_json(data: dict) -> UpdatePodIdentityAssociationRequest:
         out["target_role_arn"] = data["targetRoleArn"]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
+    if data.get("workloadIdentityConfig") is not None:
+        import capo_eks.types.workload_identity_config_request
+
+        out["workload_identity_config"] = (
+            capo_eks.types.workload_identity_config_request.deserialize_json(
+                data["workloadIdentityConfig"]
+            )
+        )
     return out

@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_glue.types.asset_form_map
     import capo_glue.types.asset_id
     import capo_glue.types.asset_name
+    import capo_glue.types.asset_type_id
     import capo_glue.types.created_at
 
 
@@ -19,6 +20,8 @@ class PutAssetResponse(TypedDict, closed=True):
     """<p>The name of the asset.</p>"""
     description: NotRequired["capo_glue.types.asset_description.AssetDescription"]
     """<p>The description of the asset.</p>"""
+    asset_type_id: "capo_glue.types.asset_type_id.AssetTypeId"
+    """<p>The identifier of the asset type for this asset.</p>"""
     created_at: NotRequired["capo_glue.types.created_at.CreatedAt"]
     """<p>The timestamp at which the asset was created.</p>"""
     forms: NotRequired["capo_glue.types.asset_form_map.AssetFormMap"]
@@ -32,6 +35,7 @@ def serialize_aws_json_1_1(value: PutAssetResponse) -> dict:
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
+    out["AssetTypeId"] = value["asset_type_id"]
     if "created_at" in value:
         import capo_glue.types.created_at
 
@@ -59,6 +63,10 @@ def deserialize_aws_json_1_1(data: dict) -> PutAssetResponse:
         out["name"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
+    if data.get("AssetTypeId") is not None:
+        out["asset_type_id"] = data["AssetTypeId"]
+    else:
+        out["asset_type_id"] = ""
     if data.get("CreatedAt") is not None:
         import capo_glue.types.created_at
 

@@ -12,6 +12,7 @@ from typing_extensions import Never
 import capo_backup._auth._signers
 import capo_backup._auth._sigv4
 import capo_backup._protocol.eventstream
+import capo_backup.errors.conflict_exception
 import capo_backup.errors.invalid_parameter_value_exception
 import capo_backup.errors.invalid_request_exception
 import capo_backup.errors.missing_parameter_value_exception
@@ -32,6 +33,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "ConflictException":
+            raise capo_backup.errors.conflict_exception.ConflictException.from_json(
+                data, message, response=response
+            )
         case "InvalidParameterValueException":
             raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
                 data, message, response=response

@@ -26,15 +26,15 @@ class CreateWorkGroupInput(TypedDict, closed=True):
     """<p>A list of comma separated tags to add to the workgroup that is created.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateWorkGroupInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateWorkGroupInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "configuration" in value:
         import capo_athena.types.work_group_configuration
 
         out["Configuration"] = (
-            capo_athena.types.work_group_configuration.serialize_aws_json_1_1(
+            capo_athena.types.work_group_configuration.serialize_json(
                 value["configuration"]
             )
         )
@@ -43,11 +43,11 @@ def serialize_aws_json_1_1(value: CreateWorkGroupInput) -> dict:
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateWorkGroupInput:
+def deserialize_json(data: dict) -> CreateWorkGroupInput:
     out: CreateWorkGroupInput = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkGroupInput:
         import capo_athena.types.work_group_configuration
 
         out["configuration"] = (
-            capo_athena.types.work_group_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.work_group_configuration.deserialize_json(
                 data["Configuration"]
             )
         )
@@ -66,5 +66,5 @@ def deserialize_aws_json_1_1(data: dict) -> CreateWorkGroupInput:
     if data.get("Tags") is not None:
         import capo_athena.types.tag_list
 
-        out["tags"] = capo_athena.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
     return out

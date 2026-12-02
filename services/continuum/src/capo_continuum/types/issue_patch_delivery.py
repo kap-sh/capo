@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_continuum.types.issue_patch_delivery_count
     import capo_continuum.types.issue_patch_delivery_failure_reasons
+    import capo_continuum.types.issue_patch_delivery_skipped_reasons
     import capo_continuum.types.issue_patch_delivery_status
 
 
@@ -29,6 +30,10 @@ class IssuePatchDelivery(TypedDict, closed=True):
         "capo_continuum.types.issue_patch_delivery_failure_reasons.IssuePatchDeliveryFailureReasons"
     ]
     """Distinct reasons of the failed deliveries, in ascending order. Present only when failedCount is greater than zero."""
+    skipped_reasons: NotRequired[
+        "capo_continuum.types.issue_patch_delivery_skipped_reasons.IssuePatchDeliverySkippedReasons"
+    ]
+    """Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason."""
 
 
 # --- restJson1 ser/de ---
@@ -48,6 +53,14 @@ def serialize_json(value: IssuePatchDelivery) -> dict:
         out["failureReasons"] = (
             capo_continuum.types.issue_patch_delivery_failure_reasons.serialize_json(
                 value["failure_reasons"]
+            )
+        )
+    if "skipped_reasons" in value:
+        import capo_continuum.types.issue_patch_delivery_skipped_reasons
+
+        out["skippedReasons"] = (
+            capo_continuum.types.issue_patch_delivery_skipped_reasons.serialize_json(
+                value["skipped_reasons"]
             )
         )
     return out
@@ -88,6 +101,14 @@ def deserialize_json(data: dict) -> IssuePatchDelivery:
         out["failure_reasons"] = (
             capo_continuum.types.issue_patch_delivery_failure_reasons.deserialize_json(
                 data["failureReasons"]
+            )
+        )
+    if data.get("skippedReasons") is not None:
+        import capo_continuum.types.issue_patch_delivery_skipped_reasons
+
+        out["skipped_reasons"] = (
+            capo_continuum.types.issue_patch_delivery_skipped_reasons.deserialize_json(
+                data["skippedReasons"]
             )
         )
     return out

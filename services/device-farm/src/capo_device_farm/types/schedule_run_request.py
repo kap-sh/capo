@@ -29,7 +29,7 @@ class ScheduleRunRequest(TypedDict, closed=True):
     device_selection_configuration: NotRequired[
         "capo_device_farm.types.device_selection_configuration.DeviceSelectionConfiguration"
     ]
-    """<p>The filter criteria used to dynamically select a set of devices for a test run and the maximum number of devices to be included in the run.</p> <p>Either <b> <code>devicePoolArn</code> </b> or <b> <code>deviceSelectionConfiguration</code> </b> is required in a request.</p>"""
+    """<p>The filter criteria used to dynamically select a set of devices for a test run and the maximum number of devices to be included in the run.</p> <p>Either <b> <code>devicePoolArn</code> </b> or <b> <code>deviceSelectionConfiguration</code> </b> is required in a request.</p> <note> <p>If the filters select devices by attribute and do not include a <code>DEVICE_TYPE</code> filter, only physical devices are selected. If the filters select devices by ARN, the run uses the devices you list.</p> </note>"""
     name: NotRequired["capo_device_farm.types.name.Name"]
     """<p>The name for the run to be scheduled.</p>"""
     test: "capo_device_farm.types.schedule_run_test.ScheduleRunTest"

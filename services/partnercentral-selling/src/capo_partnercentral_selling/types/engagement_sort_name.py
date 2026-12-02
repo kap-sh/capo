@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The name of the field that sorts a list of engagements. The only valid value is <code>CreatedDate</code>.</p>"""
 EngagementSortName: TypeAlias = Literal["CreatedDate",]
 
 

@@ -33,11 +33,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_athena.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_athena.errors.internal_server_exception.InternalServerException.from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_json(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput:
     out: capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput = (
-        capo_athena.types.batch_get_named_query_output.deserialize_aws_json_1_1(
+        capo_athena.types.batch_get_named_query_output.deserialize_json(
             json.loads(response.read())
         )
     )
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput:
     out: capo_athena.types.batch_get_named_query_output.BatchGetNamedQueryOutput = (
-        capo_athena.types.batch_get_named_query_output.deserialize_aws_json_1_1(
+        capo_athena.types.batch_get_named_query_output.deserialize_json(
             json.loads(await response.aread())
         )
     )
@@ -106,15 +106,14 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = endpoint.url.rstrip("/") + "/batch-get-named-queries"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    headers["X-Amz-Target"] = "AmazonAthena.BatchGetNamedQuery"
     body: bytes | None = json.dumps(
-        capo_athena.types.batch_get_named_query_input.serialize_aws_json_1_1(input_),
+        capo_athena.types.batch_get_named_query_input.serialize_json(input_),
         allow_nan=False,
     ).encode()
-    headers["content-type"] = "application/x-amz-json-1.1"
+    headers["content-type"] = "application/json"
     signer = (
         None
         if options.anonymous

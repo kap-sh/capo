@@ -14,12 +14,17 @@ if TYPE_CHECKING:
 
 class PutEventsResultEntry(TypedDict, closed=True):
     event_id: NotRequired["capo_eventbridgev2.types.event_id.EventId"]
+    """<p>Unique event ID assigned by the service.</p>"""
     sequence_number: NotRequired[
         "capo_eventbridgev2.types.sequence_number.SequenceNumber"
     ]
+    """<p>Sequence number assigned to the message for ordering within the message group.</p>"""
     success_code: NotRequired["capo_eventbridgev2.types.success_code.SuccessCode"]
+    """<p>Indicates the outcome for a successfully processed publish entry.</p>"""
     error_code: NotRequired["capo_eventbridgev2.types.error_code.ErrorCode"]
+    """<p>Error code if the entry failed.</p>"""
     error_message: NotRequired["capo_eventbridgev2.types.error_message.ErrorMessage"]
+    """<p>Error message if the entry failed.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

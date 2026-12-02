@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-LifecycleDeleteAfterEvent: TypeAlias = Literal["DELETE_AFTER_COPY",]
+LifecycleDeleteAfterEvent: TypeAlias = Literal[
+    "DELETE_AFTER_COPY",
+    "DELETE_AFTER_NEXT_BACKUP",
+]
 
 
 # --- restJson1 ser/de ---

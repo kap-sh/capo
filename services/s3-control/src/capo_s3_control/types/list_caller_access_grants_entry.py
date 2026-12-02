@@ -21,7 +21,7 @@ class ListCallerAccessGrantsEntry(TypedDict, closed=True):
     application_arn: NotRequired[
         "capo_s3_control.types.identity_center_application_arn.IdentityCenterApplicationArn"
     ]
-    """<p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application. </p>"""
+    """<p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application. </p> <p>Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.</p>"""
     access_grants_instance_arn: NotRequired[
         "capo_s3_control.types.access_grants_instance_arn.AccessGrantsInstanceArn"
     ]

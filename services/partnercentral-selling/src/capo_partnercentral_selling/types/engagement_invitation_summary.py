@@ -29,7 +29,7 @@ class EngagementInvitationSummary(TypedDict, closed=True):
     engagement_id: NotRequired[
         "capo_partnercentral_selling.types.engagement_identifier.EngagementIdentifier"
     ]
-    """<p> The identifier of the Engagement associated with this invitation. This links the invitation to its parent Engagement. </p>"""
+    """<p>The identifier of the Engagement associated with this invitation. This links the invitation to its parent Engagement. </p>"""
     engagement_title: NotRequired[
         "capo_partnercentral_selling.types.engagement_title.EngagementTitle"
     ]

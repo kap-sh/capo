@@ -15,7 +15,7 @@ class GetSpaceCredentialsForOrganizationInput(TypedDict, closed=True):
     context: "capo_cloudwatchomni.types.space_credential_request_context.SpaceCredentialRequestContext"
     """Context for credential resolution."""
     credential_type: "capo_cloudwatchomni.types.organization_credential_type.OrganizationCredentialType"
-    """Selects which member-account credential to return. Set this to SPACE_OPERATION."""
+    """Selects which member-account credential to return."""
 
 
 # --- rpcv2Cbor ser/de ---

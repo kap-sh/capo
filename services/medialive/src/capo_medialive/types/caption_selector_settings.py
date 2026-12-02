@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     import capo_medialive.types.scte27_source_settings
     import capo_medialive.types.smart_subtitle_source_settings
     import capo_medialive.types.teletext_source_settings
+    import capo_medialive.types.webvtt_source_settings
 
 
 class CaptionSelectorSettings(TypedDict, closed=True):
@@ -39,6 +40,9 @@ class CaptionSelectorSettings(TypedDict, closed=True):
     ]
     smart_subtitle_source_settings: NotRequired[
         "capo_medialive.types.smart_subtitle_source_settings.SmartSubtitleSourceSettings"
+    ]
+    webvtt_source_settings: NotRequired[
+        "capo_medialive.types.webvtt_source_settings.WebvttSourceSettings"
     ]
 
 
@@ -109,6 +113,14 @@ def serialize_json(value: CaptionSelectorSettings) -> dict:
                 value["smart_subtitle_source_settings"]
             )
         )
+    if "webvtt_source_settings" in value:
+        import capo_medialive.types.webvtt_source_settings
+
+        out["webvttSourceSettings"] = (
+            capo_medialive.types.webvtt_source_settings.serialize_json(
+                value["webvtt_source_settings"]
+            )
+        )
     return out
 
 
@@ -176,6 +188,14 @@ def deserialize_json(data: dict) -> CaptionSelectorSettings:
         out["smart_subtitle_source_settings"] = (
             capo_medialive.types.smart_subtitle_source_settings.deserialize_json(
                 data["smartSubtitleSourceSettings"]
+            )
+        )
+    if data.get("webvttSourceSettings") is not None:
+        import capo_medialive.types.webvtt_source_settings
+
+        out["webvtt_source_settings"] = (
+            capo_medialive.types.webvtt_source_settings.deserialize_json(
+                data["webvttSourceSettings"]
             )
         )
     return out

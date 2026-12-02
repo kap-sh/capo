@@ -17,6 +17,7 @@ import capo_codeconnections.errors.internal_server_exception
 import capo_codeconnections.errors.invalid_input_exception
 import capo_codeconnections.errors.limit_exceeded_exception
 import capo_codeconnections.errors.resource_already_exists_exception
+import capo_codeconnections.errors.resource_not_found_exception
 import capo_codeconnections.errors.throttling_exception
 import capo_codeconnections.types.create_repository_link_input
 import capo_codeconnections.types.create_repository_link_output
@@ -58,6 +59,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ResourceAlreadyExistsException":
             raise capo_codeconnections.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_aws_json_1_0(
+                data, message, response=response
+            )
+        case "ResourceNotFoundException":
+            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":

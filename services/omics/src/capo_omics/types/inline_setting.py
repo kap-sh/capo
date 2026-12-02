@@ -30,7 +30,7 @@ class InlineSetting(TypedDict, closed=True):
     run_tags: NotRequired["capo_omics.types.tag_map.TagMap"]
     """<p>Per-run Amazon Web Services tags. Merged with <code>defaultRunSetting.runTags</code>; values in this object take precedence when keys overlap.</p>"""
     engine_settings: NotRequired["capo_omics.types.engine_settings.EngineSettings"]
-    """<p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>"""
+    """<p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>"""
 
 
 # --- restJson1 ser/de ---

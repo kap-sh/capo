@@ -18,20 +18,20 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
     """<p>Expiration time of the auth token.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSessionEndpointResponse) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetSessionEndpointResponse) -> dict:
     out: dict = {}
     out["EndpointUrl"] = value["endpoint_url"]
     out["AuthToken"] = value["auth_token"]
     import capo_athena.types.timestamp
 
-    out["AuthTokenExpirationTime"] = capo_athena.types.timestamp.serialize_aws_json_1_1(
+    out["AuthTokenExpirationTime"] = capo_athena.types.timestamp.serialize_json(
         value["auth_token_expiration_time"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointResponse:
+def deserialize_json(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("EndpointUrl") is not None:
         out["endpoint_url"] = data["EndpointUrl"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSessionEndpointResponse:
         import capo_athena.types.timestamp
 
         out["auth_token_expiration_time"] = (
-            capo_athena.types.timestamp.deserialize_aws_json_1_1(
+            capo_athena.types.timestamp.deserialize_json(
                 data["AuthTokenExpirationTime"]
             )
         )

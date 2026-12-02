@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_ecr_public.types.arn
+    import capo_ecr_public.types.associated_repository_list
     import capo_ecr_public.types.creation_timestamp
     import capo_ecr_public.types.registry_id
     import capo_ecr_public.types.repository_name
@@ -25,6 +26,10 @@ class Repository(TypedDict, closed=True):
         "capo_ecr_public.types.creation_timestamp.CreationTimestamp"
     ]
     """<p>The date and time, in JavaScript date format, when the repository was created.</p>"""
+    associated_repositories: NotRequired[
+        "capo_ecr_public.types.associated_repository_list.AssociatedRepositoryList"
+    ]
+    """<p>The repositories that are associated with this repository.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -46,6 +51,14 @@ def serialize_aws_json_1_1(value: Repository) -> dict:
                 value["created_at"]
             )
         )
+    if "associated_repositories" in value:
+        import capo_ecr_public.types.associated_repository_list
+
+        out["associatedRepositories"] = (
+            capo_ecr_public.types.associated_repository_list.serialize_aws_json_1_1(
+                value["associated_repositories"]
+            )
+        )
     return out
 
 
@@ -65,6 +78,14 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
         out["created_at"] = (
             capo_ecr_public.types.creation_timestamp.deserialize_aws_json_1_1(
                 data["createdAt"]
+            )
+        )
+    if data.get("associatedRepositories") is not None:
+        import capo_ecr_public.types.associated_repository_list
+
+        out["associated_repositories"] = (
+            capo_ecr_public.types.associated_repository_list.deserialize_aws_json_1_1(
+                data["associatedRepositories"]
             )
         )
     return out

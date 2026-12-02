@@ -7,11 +7,11 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_glue.types.crawl_id
     import capo_glue.types.crawler_history_state
+    import capo_glue.types.crawler_history_summary
     import capo_glue.types.description_string
     import capo_glue.types.log_group
     import capo_glue.types.log_stream
     import capo_glue.types.message_prefix
-    import capo_glue.types.name_string
     import capo_glue.types.non_negative_double
     import capo_glue.types.timestamp
 
@@ -25,7 +25,9 @@ class CrawlerHistory(TypedDict, closed=True):
     """<p>The date and time on which the crawl started.</p>"""
     end_time: NotRequired["capo_glue.types.timestamp.Timestamp"]
     """<p>The date and time on which the crawl ended.</p>"""
-    summary: NotRequired["capo_glue.types.name_string.NameString"]
+    summary: NotRequired[
+        "capo_glue.types.crawler_history_summary.CrawlerHistorySummary"
+    ]
     """<p>A run summary for the specific crawl in JSON. Contains the catalog tables and partitions that were added, updated, or deleted.</p>"""
     error_message: NotRequired["capo_glue.types.description_string.DescriptionString"]
     """<p>If an error occurred, the error message associated with the crawl.</p>"""

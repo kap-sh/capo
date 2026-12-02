@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class OpportunityQuality(TypedDict, closed=True):
     score: NotRequired["int"]
-    """<p>Deal quality score based on opportunity content completeness and sales methodology criteria. Values range from 0 to 100.</p>"""
+    """<p>Deal quality score assigned to the opportunity. Values range from 0 to 100.</p>"""
     trend: NotRequired["str"]
     """<p>Direction of score change since last scoring iteration. Known values: <code>Improving</code>, <code>Declining</code>, <code>No Change</code>.</p>"""
 

@@ -73,6 +73,7 @@
 - [CentralizationRuleSource](centralization_rule_source.md)
 - [CentralizationRuleSummaries](centralization_rule_summaries.md)
 - [CentralizationRuleSummary](centralization_rule_summary.md)
+- [CentralizeWithDataProtection](centralize_with_data_protection.md)
 - [ClientToken](client_token.md)
 - [CloudtrailParameters](cloudtrail_parameters.md)
 - [Condition](condition.md)

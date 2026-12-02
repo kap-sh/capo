@@ -8,10 +8,10 @@ if TYPE_CHECKING:
 SupportedDPUSizeList: TypeAlias = list["capo_athena.types.integer.Integer"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SupportedDPUSizeList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: SupportedDPUSizeList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SupportedDPUSizeList:
+def deserialize_json(data: list) -> SupportedDPUSizeList:
     return [item for item in data if item is not None]

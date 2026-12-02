@@ -65,6 +65,8 @@ class GetAwsOpportunitySummaryResponse(TypedDict, closed=True):
     """<p>Provides details about the project associated with the AWS Opportunity, including the customer’s business problem, expected outcomes, and project scope. This information is crucial for understanding the broader context of the opportunity.</p>"""
     cosell_motion: NotRequired["str"]
     """<p>Engagement classification for this opportunity. Read-only. Null before scoring. Known values: <code>AWS Field-engaged</code>, <code>Agent-engaged</code>, <code>Partner-led</code>.</p>"""
+    cosell_motion_reason: NotRequired["str"]
+    """<p>The plain-language reason for the current <code>CosellMotion</code> value. Read-only. Null when <code>CosellMotion</code> is null.</p>"""
     software_revenue: NotRequired[
         "capo_partnercentral_selling.types.aws_software_revenue.AwsSoftwareRevenue"
     ]
@@ -160,6 +162,8 @@ def serialize_aws_json_1_0(value: GetAwsOpportunitySummaryResponse) -> dict:
         )
     if "cosell_motion" in value:
         out["CosellMotion"] = value["cosell_motion"]
+    if "cosell_motion_reason" in value:
+        out["CosellMotionReason"] = value["cosell_motion_reason"]
     if "software_revenue" in value:
         import capo_partnercentral_selling.types.aws_software_revenue
 
@@ -258,6 +262,8 @@ def deserialize_aws_json_1_0(data: dict) -> GetAwsOpportunitySummaryResponse:
         )
     if data.get("CosellMotion") is not None:
         out["cosell_motion"] = data["CosellMotion"]
+    if data.get("CosellMotionReason") is not None:
+        out["cosell_motion_reason"] = data["CosellMotionReason"]
     if data.get("SoftwareRevenue") is not None:
         import capo_partnercentral_selling.types.aws_software_revenue
 

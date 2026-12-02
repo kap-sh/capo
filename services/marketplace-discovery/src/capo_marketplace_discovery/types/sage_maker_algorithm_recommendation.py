@@ -5,9 +5,9 @@ from typing_extensions import NotRequired, TypedDict
 
 class SageMakerAlgorithmRecommendation(TypedDict, closed=True):
     recommended_batch_transform_instance_type: "str"
-    """<p>The recommended instance type for batch inference.</p>"""
+    """<p>The instance type that the seller recommends for batch transform jobs with this algorithm.</p>"""
     recommended_realtime_inference_instance_type: NotRequired["str"]
-    """<p>The recommended instance type for real-time inference.</p>"""
+    """<p>The instance type that the seller recommends for real-time inference endpoints with this algorithm.</p>"""
     recommended_training_instance_type: "str"
     """<p>The recommended instance type for training.</p>"""
 

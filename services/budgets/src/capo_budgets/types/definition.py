@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_budgets.types.block_service_action_definition
     import capo_budgets.types.iam_action_definition
     import capo_budgets.types.scp_action_definition
     import capo_budgets.types.ssm_action_definition
@@ -23,6 +24,10 @@ class Definition(TypedDict, closed=True):
         "capo_budgets.types.ssm_action_definition.SsmActionDefinition"
     ]
     """<p>The Amazon Web Services Systems Manager (SSM) action definition details. </p>"""
+    block_service_action_definition: NotRequired[
+        "capo_budgets.types.block_service_action_definition.BlockServiceActionDefinition"
+    ]
+    """<p>The block service action definition details. </p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -52,6 +57,14 @@ def serialize_aws_json_1_1(value: Definition) -> dict:
                 value["ssm_action_definition"]
             )
         )
+    if "block_service_action_definition" in value:
+        import capo_budgets.types.block_service_action_definition
+
+        out["BlockServiceActionDefinition"] = (
+            capo_budgets.types.block_service_action_definition.serialize_aws_json_1_1(
+                value["block_service_action_definition"]
+            )
+        )
     return out
 
 
@@ -79,6 +92,14 @@ def deserialize_aws_json_1_1(data: dict) -> Definition:
         out["ssm_action_definition"] = (
             capo_budgets.types.ssm_action_definition.deserialize_aws_json_1_1(
                 data["SsmActionDefinition"]
+            )
+        )
+    if data.get("BlockServiceActionDefinition") is not None:
+        import capo_budgets.types.block_service_action_definition
+
+        out["block_service_action_definition"] = (
+            capo_budgets.types.block_service_action_definition.deserialize_aws_json_1_1(
+                data["BlockServiceActionDefinition"]
             )
         )
     return out

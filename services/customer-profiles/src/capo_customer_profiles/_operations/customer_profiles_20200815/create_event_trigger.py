@@ -21,6 +21,7 @@ import capo_customer_profiles.types.create_event_trigger_request
 import capo_customer_profiles.types.create_event_trigger_response
 import capo_customer_profiles.types.event_trigger_conditions
 import capo_customer_profiles.types.event_trigger_limits
+import capo_customer_profiles.types.intent_filter_definition
 import capo_customer_profiles.types.tag_map
 import capo_customer_profiles.types.timestamp
 from capo_customer_profiles._protocol.errors import parse_error_metadata_json

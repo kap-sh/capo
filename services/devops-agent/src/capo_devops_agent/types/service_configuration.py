@@ -29,10 +29,17 @@ if TYPE_CHECKING:
     import capo_devops_agent.types.service_now_configuration
     import capo_devops_agent.types.slack_configuration
     import capo_devops_agent.types.source_aws_configuration
+    import capo_devops_agent.types.source_aws_org_configuration
 
 
 class ServiceConfigurationSourceAwsMember(TypedDict, closed=True):
     sourceAws: "capo_devops_agent.types.source_aws_configuration.SourceAwsConfiguration"
+
+
+class ServiceConfigurationSourceAwsOrgMember(TypedDict, closed=True):
+    sourceAwsOrg: (
+        "capo_devops_agent.types.source_aws_org_configuration.SourceAwsOrgConfiguration"
+    )
 
 
 class ServiceConfigurationAwsMember(TypedDict, closed=True):
@@ -125,6 +132,7 @@ class ServiceConfigurationReleaseManagementMember(TypedDict, closed=True):
 
 ServiceConfiguration: TypeAlias = (
     ServiceConfigurationSourceAwsMember
+    | ServiceConfigurationSourceAwsOrgMember
     | ServiceConfigurationAwsMember
     | ServiceConfigurationGithubMember
     | ServiceConfigurationSlackMember
@@ -161,6 +169,14 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         return {
             "sourceAws": capo_devops_agent.types.source_aws_configuration.serialize_json(
                 value["sourceAws"]
+            )
+        }
+    elif "sourceAwsOrg" in value:
+        import capo_devops_agent.types.source_aws_org_configuration
+
+        return {
+            "sourceAwsOrg": capo_devops_agent.types.source_aws_org_configuration.serialize_json(
+                value["sourceAwsOrg"]
             )
         }
     elif "aws" in value:
@@ -336,6 +352,14 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
                 data["sourceAws"]
             )
         }
+    elif data.get("sourceAwsOrg") is not None:
+        import capo_devops_agent.types.source_aws_org_configuration
+
+        return {
+            "sourceAwsOrg": capo_devops_agent.types.source_aws_org_configuration.deserialize_json(
+                data["sourceAwsOrg"]
+            )
+        }
     elif data.get("aws") is not None:
         import capo_devops_agent.types.aws_configuration
 
@@ -507,6 +531,14 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
 
 def redact_sensitive(value: ServiceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
+    if "sourceAwsOrg" in value:
+        import capo_devops_agent.types.source_aws_org_configuration
+
+        out["sourceAwsOrg"] = (
+            capo_devops_agent.types.source_aws_org_configuration.redact_sensitive(
+                value["sourceAwsOrg"]
+            )
+        )
     if "pagerduty" in value:
         import capo_devops_agent.types.pager_duty_configuration
 

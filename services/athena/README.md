@@ -38,6 +38,22 @@ async def main():
             print(item)
 ```
 
+## Streaming Response
+
+Some operations return a streaming response body. Use the operation as an async context manager and iterate over the response field to read chunks.
+
+```python
+from capo_athena import AsyncAthenaClient
+
+
+async def main():
+    async with AsyncAthenaClient() as athena:
+        # Example: call get_query_result_stream and read the streaming response
+        async with athena.get_query_result_stream() as response:
+            async for chunk in response["body"]:
+                print(chunk)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

@@ -1,0 +1,6 @@
+"""Generated from Smithy shape ``com.amazonaws.sagemaker#LeaderboardCandidateDimensionKey``."""
+
+from typing import TypeAlias
+
+"""The key of a leaderboard candidate dimension, in upper snake case. The following keys are supported; requests with any other key are rejected with a ValidationException. - RAG_KNOWLEDGE_BASE_ARN: the ARN of the Amazon Bedrock Knowledge Base used for retrieval, optionally followed by a ":<12 hexadecimal characters>" revision suffix. - RAG_PROMPT_TEMPLATE_ARN: the versioned ARN of the Amazon Bedrock prompt used as the RAG prompt template. Optional; when absent, the default RAG prompt template is used. Requires RAG_KNOWLEDGE_BASE_ARN. - RAG_NUMBER_OF_RESULTS: the number of passages retrieved from the Knowledge Base, as a decimal integer from 1 to 100 with no leading zeros. Required when RAG_KNOWLEDGE_BASE_ARN is set; specify the value even when it is the default. - PROMPT_TEMPLATE_ARN: the ARN of the candidate's prompt template. Equivalent to the PromptTemplateArn field of the customer model configuration. Keys prefixed with RAG_ describe retrieval-augmented generation (RAG): the Knowledge Base, the RAG prompt template, and the number of passages retrieved. RAG_KNOWLEDGE_BASE_ARN and RAG_NUMBER_OF_RESULTS must be set together."""
+LeaderboardCandidateDimensionKey: TypeAlias = str

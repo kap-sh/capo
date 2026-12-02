@@ -16,8 +16,8 @@ class CalculationStatistics(TypedDict, closed=True):
     """<p>The progress of the calculation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CalculationStatistics) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CalculationStatistics) -> dict:
     out: dict = {}
     if "dpu_execution_in_millis" in value:
         out["DpuExecutionInMillis"] = value["dpu_execution_in_millis"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: CalculationStatistics) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CalculationStatistics:
+def deserialize_json(data: dict) -> CalculationStatistics:
     out: CalculationStatistics = {}  # type: ignore[typeddict-item]
     if data.get("DpuExecutionInMillis") is not None:
         out["dpu_execution_in_millis"] = data["DpuExecutionInMillis"]

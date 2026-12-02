@@ -24,8 +24,10 @@ import capo_mwaa_serverless.types.engine_version
 import capo_mwaa_serverless.types.environment
 import capo_mwaa_serverless.types.get_workflow_request
 import capo_mwaa_serverless.types.get_workflow_response
+import capo_mwaa_serverless.types.identity_context_status
 import capo_mwaa_serverless.types.logging_configuration
 import capo_mwaa_serverless.types.network_configuration
+import capo_mwaa_serverless.types.on_behalf_of_details
 import capo_mwaa_serverless.types.schedule_configuration
 import capo_mwaa_serverless.types.timestamp_value
 import capo_mwaa_serverless.types.workflow_status

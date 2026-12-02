@@ -5,10 +5,10 @@ from typing import Literal, TypeAlias, cast
 NotebookType: TypeAlias = Literal["IPYNB",]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookType) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: NotebookType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NotebookType:
+def deserialize_json(data: str) -> NotebookType:
     return cast(NotebookType, data)

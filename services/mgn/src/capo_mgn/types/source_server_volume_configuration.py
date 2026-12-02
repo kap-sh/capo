@@ -16,9 +16,9 @@ class SourceServerVolumeConfiguration(TypedDict, closed=True):
     volume_type: NotRequired["capo_mgn.types.volume_type.VolumeType"]
     """<p>EBS volume type.</p>"""
     iops: NotRequired["capo_mgn.types.iops.Iops"]
-    """<p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>"""
+    """<p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>"""
     throughput: NotRequired["capo_mgn.types.throughput.Throughput"]
-    """<p>Throughput in MiB/s, for gp3 volumes only.</p>"""
+    """<p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>"""
     volume_initialization_rate: NotRequired[
         "capo_mgn.types.volume_initialization_rate.VolumeInitializationRate"
     ]

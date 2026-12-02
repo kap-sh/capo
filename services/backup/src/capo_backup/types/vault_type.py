@@ -6,6 +6,7 @@ VaultType: TypeAlias = Literal[
     "BACKUP_VAULT",
     "LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
     "RESTORE_ACCESS_BACKUP_VAULT",
+    "LOCAL_BACKUP_VAULT",
 ]
 
 

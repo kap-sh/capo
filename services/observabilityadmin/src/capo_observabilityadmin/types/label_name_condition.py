@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class LabelNameCondition(TypedDict, closed=True):
     label_name: NotRequired["str"]
-    """<p> The label name to match, supporting alphanumeric characters, underscores, hyphens, and colons. </p>"""
+    """<p> The label name to match, supporting alphanumeric characters, underscores, hyphens, colons, and periods. </p>"""
 
 
 # --- restJson1 ser/de ---

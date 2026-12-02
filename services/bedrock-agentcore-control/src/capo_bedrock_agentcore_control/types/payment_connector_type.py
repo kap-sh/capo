@@ -5,6 +5,10 @@ from typing import Literal, TypeAlias, cast
 PaymentConnectorType: TypeAlias = Literal[
     "CoinbaseCDP",
     "StripePrivy",
+    "Stripe",
+    "PayPal",
+    "AmazonPay",
+    "AwsBilling",
 ]
 
 

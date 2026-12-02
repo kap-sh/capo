@@ -144,6 +144,52 @@ def resolve(p: EndpointParams) -> Endpoint:  # type: ignore
                             },
                             headers={},
                         )
+            if string_equals(
+                get_attr(_locals["PartitionResult"], interpolate("name", p, _locals)),
+                interpolate("aws-eusc", p, _locals),
+            ):
+                if p.UseFIPS is False:
+                    if p.UseDualStack is False:
+                        return Endpoint(
+                            url=interpolate(
+                                "https://cloudfront.amazonaws.eu", p, _locals
+                            ),
+                            properties={
+                                "authSchemes": [
+                                    {
+                                        "name": interpolate("sigv4", p, _locals),
+                                        "signingRegion": interpolate(
+                                            "eusc-de-east-1", p, _locals
+                                        ),
+                                    }
+                                ]
+                            },
+                            headers={},
+                        )
+            if string_equals(
+                get_attr(_locals["PartitionResult"], interpolate("name", p, _locals)),
+                interpolate("aws-eusc", p, _locals),
+            ):
+                if p.UseFIPS is False:
+                    if p.UseDualStack is True:
+                        return Endpoint(
+                            url=interpolate(
+                                "https://cloudfront.global.api.amazonwebservices.eu",
+                                p,
+                                _locals,
+                            ),
+                            properties={
+                                "authSchemes": [
+                                    {
+                                        "name": interpolate("sigv4", p, _locals),
+                                        "signingRegion": interpolate(
+                                            "eusc-de-east-1", p, _locals
+                                        ),
+                                    }
+                                ]
+                            },
+                            headers={},
+                        )
             if p.UseFIPS is True:
                 if p.UseDualStack is True:
                     if True is get_attr(

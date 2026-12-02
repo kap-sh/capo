@@ -8,6 +8,7 @@ from capo_partnercentral_selling.errors import ServiceError
 
 class InternalServerException_(TypedDict, closed=True):
     message: NotRequired["str"]
+    """<p>A message that describes the internal error.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

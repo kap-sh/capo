@@ -23,6 +23,9 @@ from ._base import (
 )
 from .access_denied_exception import AccessDeniedException as AccessDeniedException
 from .alias_exists_exception import AliasExistsException as AliasExistsException
+from .cached_cimdurl_does_not_exist_exception import (
+    CachedCIMDURLDoesNotExistException as CachedCIMDURLDoesNotExistException,
+)
 from .code_delivery_failure_exception import (
     CodeDeliveryFailureException as CodeDeliveryFailureException,
 )

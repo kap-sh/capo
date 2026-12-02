@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class GetIntegrationInput(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
-    """The unique identifier of the integration to retrieve."""
+    """<p>The unique identifier of the integration to retrieve.</p>"""
 
 
 # --- restJson1 ser/de ---

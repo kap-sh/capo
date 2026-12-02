@@ -13,7 +13,7 @@ class PurchaseOptionBadge(TypedDict, closed=True):
     display_name: "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     """<p>The human-readable name of the badge.</p>"""
     badge_type: "capo_marketplace_discovery.types.purchase_option_badge_type.PurchaseOptionBadgeType"
-    """<p>The machine-readable type of the badge.</p>"""
+    """<p>The machine-readable type of the badge. See <code>PurchaseOptionBadgeType</code> for the values.</p>"""
 
 
 # --- restJson1 ser/de ---

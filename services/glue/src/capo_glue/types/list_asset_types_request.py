@@ -5,12 +5,14 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_glue.types.page_size
+    import capo_glue.types.asset_type_max_results
     import capo_glue.types.token
 
 
 class ListAssetTypesRequest(TypedDict, closed=True):
-    max_results: NotRequired["capo_glue.types.page_size.PageSize"]
+    max_results: NotRequired[
+        "capo_glue.types.asset_type_max_results.AssetTypeMaxResults"
+    ]
     """<p>The maximum number of results to return in the response.</p>"""
     next_token: NotRequired["capo_glue.types.token.Token"]
     """<p>A continuation token, if this is a continuation call.</p>"""

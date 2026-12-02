@@ -23,8 +23,8 @@ class QueryStagePlanNode(TypedDict, closed=True):
     """<p>Source plan node IDs.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryStagePlanNode) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryStagePlanNode) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -33,21 +33,19 @@ def serialize_aws_json_1_1(value: QueryStagePlanNode) -> dict:
     if "children" in value:
         import capo_athena.types.query_stage_plan_nodes
 
-        out["Children"] = (
-            capo_athena.types.query_stage_plan_nodes.serialize_aws_json_1_1(
-                value["children"]
-            )
+        out["Children"] = capo_athena.types.query_stage_plan_nodes.serialize_json(
+            value["children"]
         )
     if "remote_sources" in value:
         import capo_athena.types.string_list
 
-        out["RemoteSources"] = capo_athena.types.string_list.serialize_aws_json_1_1(
+        out["RemoteSources"] = capo_athena.types.string_list.serialize_json(
             value["remote_sources"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryStagePlanNode:
+def deserialize_json(data: dict) -> QueryStagePlanNode:
     out: QueryStagePlanNode = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,15 +54,13 @@ def deserialize_aws_json_1_1(data: dict) -> QueryStagePlanNode:
     if data.get("Children") is not None:
         import capo_athena.types.query_stage_plan_nodes
 
-        out["children"] = (
-            capo_athena.types.query_stage_plan_nodes.deserialize_aws_json_1_1(
-                data["Children"]
-            )
+        out["children"] = capo_athena.types.query_stage_plan_nodes.deserialize_json(
+            data["Children"]
         )
     if data.get("RemoteSources") is not None:
         import capo_athena.types.string_list
 
-        out["remote_sources"] = capo_athena.types.string_list.deserialize_aws_json_1_1(
+        out["remote_sources"] = capo_athena.types.string_list.deserialize_json(
             data["RemoteSources"]
         )
     return out

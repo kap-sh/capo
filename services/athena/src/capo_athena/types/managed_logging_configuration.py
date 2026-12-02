@@ -16,8 +16,8 @@ class ManagedLoggingConfiguration(TypedDict, closed=True):
     """<p>The KMS key ARN to encrypt the logs stored in managed log persistence.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedLoggingConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ManagedLoggingConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "kms_key" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: ManagedLoggingConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedLoggingConfiguration:
+def deserialize_json(data: dict) -> ManagedLoggingConfiguration:
     out: ManagedLoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

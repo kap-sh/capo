@@ -13,9 +13,13 @@ if TYPE_CHECKING:
 
 class ListEventBusesRequest(TypedDict, closed=True):
     name_prefix: NotRequired["capo_eventbridgev2.types.event_bus_name.EventBusName"]
+    """<p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>"""
     event_bus_account_id: NotRequired["capo_eventbridgev2.types.account_id.AccountId"]
+    """<p>AWS Account Id.</p>"""
     next_token: NotRequired["capo_eventbridgev2.types.next_token.NextToken"]
+    """<p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>"""
     max_results: NotRequired["capo_eventbridgev2.types.max_results.MaxResults"]
+    """<p>Maximum number of results to return in one page of a List operation.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

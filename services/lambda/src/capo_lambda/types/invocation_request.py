@@ -23,7 +23,7 @@ class InvocationRequest(TypedDict, closed=True):
     log_type: NotRequired["capo_lambda.types.log_type.LogType"]
     """<p>Set to <code>Tail</code> to include the execution log in the response. Applies to synchronously invoked functions only.</p>"""
     client_context: NotRequired["capo_lambda.types.string.String"]
-    """<p>Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the <code>ClientContext</code> object to your function for synchronous invocations only.</p>"""
+    """<p>Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the <code>ClientContext</code> object to your function for synchronous invocations only.</p> <p> <code>ClientContext</code> is logged to CloudTrail if you turn on data events.</p>"""
     durable_execution_name: NotRequired[
         "capo_lambda.types.durable_execution_name.DurableExecutionName"
     ]

@@ -8,10 +8,10 @@ if TYPE_CHECKING:
 NamedQueryIdList: TypeAlias = list["capo_athena.types.named_query_id.NamedQueryId"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NamedQueryIdList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: NamedQueryIdList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> NamedQueryIdList:
+def deserialize_json(data: list) -> NamedQueryIdList:
     return [item for item in data if item is not None]

@@ -12,7 +12,7 @@ class GitHubDetails(TypedDict, closed=True):
     organization_name: NotRequired[
         "capo_continuum.types.git_hub_organization_name.GitHubOrganizationName"
     ]
-    """The name of the GitHub organization associated with the integration."""
+    """<p>The name of the GitHub organization associated with the integration.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_neptune_graph.types.compute_configuration
     import capo_neptune_graph.types.graph_name
     import capo_neptune_graph.types.kms_key_arn
     import capo_neptune_graph.types.provisioned_memory
@@ -30,8 +31,14 @@ class CreateGraphInput(TypedDict, closed=True):
     """<p>The number of replicas in other AZs. Min =0, Max = 2, Default = 1.</p> <important> <p> Additional charges equivalent to the m-NCUs selected for the graph apply for each replica. </p> </important>"""
     deletion_protection: NotRequired["bool"]
     """<p>Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (<code>true</code> or <code>false</code>).</p>"""
-    provisioned_memory: "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
-    """<p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p>"""
+    provisioned_memory: NotRequired[
+        "capo_neptune_graph.types.provisioned_memory.ProvisionedMemory"
+    ]
+    """<p>The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16</p> <note> <p>This field is deprecated. We recommend using <code>computeConfiguration</code> instead.</p> </note>"""
+    compute_configuration: NotRequired[
+        "capo_neptune_graph.types.compute_configuration.ComputeConfiguration"
+    ]
+    """<p>The compute configuration for the new graph. Specify <code>provisionedGraph</code> to create a provisioned graph with dedicated, always-available compute, or <code>graphSession</code> to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -58,7 +65,16 @@ def serialize_json(value: CreateGraphInput) -> dict:
         out["replicaCount"] = value["replica_count"]
     if "deletion_protection" in value:
         out["deletionProtection"] = value["deletion_protection"]
-    out["provisionedMemory"] = value["provisioned_memory"]
+    if "provisioned_memory" in value:
+        out["provisionedMemory"] = value["provisioned_memory"]
+    if "compute_configuration" in value:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["computeConfiguration"] = (
+            capo_neptune_graph.types.compute_configuration.serialize_json(
+                value["compute_configuration"]
+            )
+        )
     return out
 
 
@@ -90,6 +106,12 @@ def deserialize_json(data: dict) -> CreateGraphInput:
         out["deletion_protection"] = data["deletionProtection"]
     if data.get("provisionedMemory") is not None:
         out["provisioned_memory"] = data["provisionedMemory"]
-    else:
-        out["provisioned_memory"] = 0
+    if data.get("computeConfiguration") is not None:
+        import capo_neptune_graph.types.compute_configuration
+
+        out["compute_configuration"] = (
+            capo_neptune_graph.types.compute_configuration.deserialize_json(
+                data["computeConfiguration"]
+            )
+        )
     return out

@@ -15,15 +15,15 @@ class SessionAlreadyExistsException_(TypedDict, closed=True):
     message: NotRequired["capo_athena.types.error_message.ErrorMessage"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionAlreadyExistsException_) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: SessionAlreadyExistsException_) -> dict:
     out: dict = {}
     if "message" in value:
         out["Message"] = value["message"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionAlreadyExistsException_:
+def deserialize_json(data: dict) -> SessionAlreadyExistsException_:
     out: SessionAlreadyExistsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -53,7 +53,7 @@ class SessionAlreadyExistsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "SessionAlreadyExistsException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(deserialize_json(data), message, response=response)

@@ -10,24 +10,22 @@ QueryStagePlanNodes: TypeAlias = list[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryStagePlanNodes) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryStagePlanNodes) -> list:
     import capo_athena.types.query_stage_plan_node
 
     out: list = []
     for item in value:
-        out.append(capo_athena.types.query_stage_plan_node.serialize_aws_json_1_1(item))
+        out.append(capo_athena.types.query_stage_plan_node.serialize_json(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> QueryStagePlanNodes:
+def deserialize_json(data: list) -> QueryStagePlanNodes:
     import capo_athena.types.query_stage_plan_node
 
     out: QueryStagePlanNodes = []
     for item in data:
         if item is None:
             continue
-        out.append(
-            capo_athena.types.query_stage_plan_node.deserialize_aws_json_1_1(item)
-        )
+        out.append(capo_athena.types.query_stage_plan_node.deserialize_json(item))
     return out

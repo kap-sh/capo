@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.budgets#Expressions``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 if TYPE_CHECKING:
     import capo_budgets.types.expression
@@ -27,3 +27,9 @@ def deserialize_aws_json_1_1(data: list) -> Expressions:
             continue
         out.append(capo_budgets.types.expression.deserialize_aws_json_1_1(item))
     return out
+
+
+def redact_sensitive(value: Expressions) -> list[Any]:
+    import capo_budgets.types.expression
+
+    return [capo_budgets.types.expression.redact_sensitive(item) for item in value]

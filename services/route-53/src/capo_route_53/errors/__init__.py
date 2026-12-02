@@ -52,10 +52,14 @@ from .delegation_set_not_reusable import (
     DelegationSetNotReusable as DelegationSetNotReusable,
 )
 from .dnssec_not_found import DNSSECNotFound as DNSSECNotFound
+from .feature_not_enabled import FeatureNotEnabled as FeatureNotEnabled
 from .health_check_already_exists import (
     HealthCheckAlreadyExists as HealthCheckAlreadyExists,
 )
 from .health_check_in_use import HealthCheckInUse as HealthCheckInUse
+from .health_check_source_already_exists import (
+    HealthCheckSourceAlreadyExists as HealthCheckSourceAlreadyExists,
+)
 from .health_check_version_mismatch import (
     HealthCheckVersionMismatch as HealthCheckVersionMismatch,
 )
@@ -117,6 +121,9 @@ from .no_such_cloud_watch_logs_log_group import (
 from .no_such_delegation_set import NoSuchDelegationSet as NoSuchDelegationSet
 from .no_such_geo_location import NoSuchGeoLocation as NoSuchGeoLocation
 from .no_such_health_check import NoSuchHealthCheck as NoSuchHealthCheck
+from .no_such_health_check_source import (
+    NoSuchHealthCheckSource as NoSuchHealthCheckSource,
+)
 from .no_such_hosted_zone import NoSuchHostedZone as NoSuchHostedZone
 from .no_such_key_signing_key import NoSuchKeySigningKey as NoSuchKeySigningKey
 from .no_such_query_logging_config import (
@@ -140,6 +147,9 @@ from .query_logging_config_already_exists import (
     QueryLoggingConfigAlreadyExists as QueryLoggingConfigAlreadyExists,
 )
 from .throttling_exception import ThrottlingException as ThrottlingException
+from .too_many_health_check_sources import (
+    TooManyHealthCheckSources as TooManyHealthCheckSources,
+)
 from .too_many_health_checks import TooManyHealthChecks as TooManyHealthChecks
 from .too_many_hosted_zones import TooManyHostedZones as TooManyHostedZones
 from .too_many_key_signing_keys import TooManyKeySigningKeys as TooManyKeySigningKeys

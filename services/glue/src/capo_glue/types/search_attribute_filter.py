@@ -6,15 +6,17 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_glue.types.search_attribute
-    import capo_glue.types.search_filter_operator
+    import capo_glue.types.search_filter_comparator
     import capo_glue.types.search_filter_value
 
 
 class SearchAttributeFilter(TypedDict, closed=True):
     attribute: "capo_glue.types.search_attribute.SearchAttribute"
     """<p>The attribute name to filter on.</p>"""
-    operator: "capo_glue.types.search_filter_operator.SearchFilterOperator"
-    """<p>The comparison operator. Valid values are <code>equals</code>, <code>greaterThan</code>, <code>greaterThanOrEquals</code>, <code>lessThan</code>, <code>lessThanOrEquals</code>, and <code>notExists</code>.</p>"""
+    comparator: NotRequired[
+        "capo_glue.types.search_filter_comparator.SearchFilterComparator"
+    ]
+    """<p>The comparison operator. Valid values are <code>EQUALS</code>, <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUALS</code>, <code>LESS_THAN</code>, <code>LESS_THAN_OR_EQUALS</code>, and <code>NOT_EXISTS</code>. This field is required.</p>"""
     value: NotRequired["capo_glue.types.search_filter_value.SearchFilterValue"]
     """<p>The value to compare against.</p>"""
 
@@ -23,11 +25,14 @@ class SearchAttributeFilter(TypedDict, closed=True):
 def serialize_aws_json_1_1(value: SearchAttributeFilter) -> dict:
     out: dict = {}
     out["Attribute"] = value["attribute"]
-    import capo_glue.types.search_filter_operator
+    if "comparator" in value:
+        import capo_glue.types.search_filter_comparator
 
-    out["Operator"] = capo_glue.types.search_filter_operator.serialize_aws_json_1_1(
-        value["operator"]
-    )
+        out["Comparator"] = (
+            capo_glue.types.search_filter_comparator.serialize_aws_json_1_1(
+                value["comparator"]
+            )
+        )
     if "value" in value:
         import capo_glue.types.search_filter_value
 
@@ -43,19 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> SearchAttributeFilter:
         out["attribute"] = data["Attribute"]
     else:
         out["attribute"] = ""
-    if data.get("Operator") is not None:
-        import capo_glue.types.search_filter_operator
+    if data.get("Comparator") is not None:
+        import capo_glue.types.search_filter_comparator
 
-        out["operator"] = (
-            capo_glue.types.search_filter_operator.deserialize_aws_json_1_1(
-                data["Operator"]
+        out["comparator"] = (
+            capo_glue.types.search_filter_comparator.deserialize_aws_json_1_1(
+                data["Comparator"]
             )
-        )
-    else:
-        import typing
-
-        out["operator"] = typing.cast(
-            "capo_glue.types.search_filter_operator.SearchFilterOperator", ""
         )
     if data.get("Value") is not None:
         import capo_glue.types.search_filter_value

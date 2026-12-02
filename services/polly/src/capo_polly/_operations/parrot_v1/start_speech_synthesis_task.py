@@ -11,6 +11,7 @@ from typing_extensions import Never
 import capo_polly._auth._signers
 import capo_polly._auth._sigv4
 import capo_polly._protocol.eventstream
+import capo_polly.errors.conflict_exception
 import capo_polly.errors.engine_not_supported_exception
 import capo_polly.errors.invalid_s3_bucket_exception
 import capo_polly.errors.invalid_s3_key_exception
@@ -20,6 +21,7 @@ import capo_polly.errors.invalid_ssml_exception
 import capo_polly.errors.language_not_supported_exception
 import capo_polly.errors.lexicon_not_found_exception
 import capo_polly.errors.marks_not_supported_for_format_exception
+import capo_polly.errors.resource_not_found_exception
 import capo_polly.errors.service_failure_exception
 import capo_polly.errors.ssml_marks_not_supported_for_text_type_exception
 import capo_polly.errors.text_length_exceeded_exception
@@ -47,6 +49,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "ConflictException":
+            raise capo_polly.errors.conflict_exception.ConflictException.from_json(
+                data, message, response=response
+            )
         case "EngineNotSupportedException":
             raise capo_polly.errors.engine_not_supported_exception.EngineNotSupportedException.from_json(
                 data, message, response=response
@@ -81,6 +87,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "MarksNotSupportedForFormatException":
             raise capo_polly.errors.marks_not_supported_for_format_exception.MarksNotSupportedForFormatException.from_json(
+                data, message, response=response
+            )
+        case "ResourceNotFoundException":
+            raise capo_polly.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":

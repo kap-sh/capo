@@ -11,16 +11,18 @@ from typing_extensions import Never
 import capo_glue._auth._signers
 import capo_glue._auth._sigv4
 import capo_glue._protocol.eventstream
+import capo_glue.errors.access_denied_exception
 import capo_glue.errors.entity_not_found_exception
 import capo_glue.errors.internal_service_exception
 import capo_glue.errors.invalid_input_exception
 import capo_glue.errors.throttling_exception
+import capo_glue.types.assets_export_result
 import capo_glue.types.created_at
-import capo_glue.types.export_encryption_configuration
-import capo_glue.types.export_setting
-import capo_glue.types.export_status
+import capo_glue.types.data_quality_export_result
 import capo_glue.types.get_data_catalog_export_configuration_input
 import capo_glue.types.get_data_catalog_export_configuration_output
+import capo_glue.types.lineage_export_result
+import capo_glue.types.s3_tables_configuration_result
 import capo_glue.types.updated_at
 from capo_glue._protocol.errors import parse_error_metadata_json
 from capo_glue._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -36,6 +38,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "AccessDeniedException":
+            raise capo_glue.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+                data, message, response=response
+            )
         case "EntityNotFoundException":
             raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
                 data, message, response=response

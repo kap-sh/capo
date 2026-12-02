@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_budgets.types.comparison_operator
+    import capo_budgets.types.in_alarm_count
     import capo_budgets.types.notification_state
     import capo_budgets.types.notification_threshold
     import capo_budgets.types.notification_type
@@ -25,6 +26,8 @@ class Notification(TypedDict, closed=True):
         "capo_budgets.types.notification_state.NotificationState"
     ]
     """<p>Specifies whether this notification is in alarm. If a budget notification is in the <code>ALARM</code> state, you passed the set threshold for the budget.</p>"""
+    in_alarm_count: NotRequired["capo_budgets.types.in_alarm_count.InAlarmCount"]
+    """<p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -67,6 +70,8 @@ def serialize_aws_json_1_1(value: Notification) -> dict:
                 value["notification_state"]
             )
         )
+    if "in_alarm_count" in value:
+        out["InAlarmCount"] = value["in_alarm_count"]
     return out
 
 
@@ -120,4 +125,6 @@ def deserialize_aws_json_1_1(data: dict) -> Notification:
                 data["NotificationState"]
             )
         )
+    if data.get("InAlarmCount") is not None:
+        out["in_alarm_count"] = data["InAlarmCount"]
     return out

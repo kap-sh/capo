@@ -1,0 +1,8 @@
+---
+title: GetDocumentInsightsResponse
+---
+
+::: capo_textract.types.get_document_insights_response.GetDocumentInsightsResponse
+    options:
+      show_source: true
+      merge_init_into_class: false

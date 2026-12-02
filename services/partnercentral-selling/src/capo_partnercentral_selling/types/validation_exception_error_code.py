@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The code that identifies the type of validation error.</p>"""
 ValidationExceptionErrorCode: TypeAlias = Literal[
     "REQUIRED_FIELD_MISSING",
     "INVALID_ENUM_VALUE",

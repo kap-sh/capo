@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.catalog_name
     import capo_partnercentral_revenue_measurement.types.client_token
+    import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_identifier
     import capo_partnercentral_revenue_measurement.types.revision_token
 
@@ -26,6 +27,10 @@ class UpdateRevenueAttributionInput(TypedDict, closed=True):
         "capo_partnercentral_revenue_measurement.types.revision_token.RevisionToken"
     )
     """<p>The current revision of the revenue attribution. Must match the server's current value.</p>"""
+    context: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.revenue_attribution_context.RevenueAttributionContext"
+    ]
+    """<p>Full-replacement context map. Omit to leave the stored context unchanged; pass an empty map to clear it.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -44,6 +49,14 @@ def serialize_cbor(value: UpdateRevenueAttributionInput) -> dict:
     if "description" in value:
         out["Description"] = value["description"]
     out["Revision"] = value["revision"]
+    if "context" in value:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["Context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
+                value["context"]
+            )
+        )
     return out
 
 
@@ -75,4 +88,12 @@ def deserialize_cbor(data: dict) -> UpdateRevenueAttributionInput:
         out["revision"] = data["Revision"]
     else:
         out["revision"] = ""
+    if data.get("Context") is not None:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.deserialize_cbor(
+                data["Context"]
+            )
+        )
     return out

@@ -8,10 +8,10 @@ QueryResultType: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryResultType) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryResultType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> QueryResultType:
+def deserialize_json(data: str) -> QueryResultType:
     return cast(QueryResultType, data)

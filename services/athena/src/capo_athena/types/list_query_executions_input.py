@@ -21,24 +21,12 @@ class ListQueryExecutionsInput(TypedDict, closed=True):
     """<p>The name of the workgroup from which queries are being returned. If a workgroup is not specified, a list of available query execution IDs for the queries in the primary workgroup is returned.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListQueryExecutionsInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListQueryExecutionsInput) -> dict:
     out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
-    if "work_group" in value:
-        out["WorkGroup"] = value["work_group"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListQueryExecutionsInput:
+def deserialize_json(data: dict) -> ListQueryExecutionsInput:
     out: ListQueryExecutionsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
     return out

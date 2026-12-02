@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ListTagsForResourceInput(TypedDict, closed=True):
     resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName"
-    """<p>The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. Currently, the only supported resource is an Amazon Polly lexicon.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the resource to list the tags for. You can tag Amazon Polly lexicons and custom voices.</p>"""
 
 
 # --- restJson1 ser/de ---

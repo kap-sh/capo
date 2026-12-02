@@ -14,13 +14,13 @@ if TYPE_CHECKING:
 
 class PutRawEventsRequestEntry(TypedDict, closed=True):
     data: "capo_eventbridgev2.types.event_data.EventData"
-    """The event data as a base64-encoded blob. Supports binary formats."""
+    """<p>The event data as a base64-encoded blob. Supports binary formats.</p>"""
     metadata: NotRequired[
         "capo_eventbridgev2.types.event_metadata_map.EventMetadataMap"
     ]
-    """Metadata key-value pairs you define. Keys must be 1-128 characters and must not contain "/"."""
+    """<p>Metadata key-value pairs you define. Keys must be 1-128 characters and must not contain "/".</p>"""
     system_metadata: "capo_eventbridgev2.types.put_raw_events_system_metadata.PutRawEventsSystemMetadata"
-    """Structured system metadata with defined properties."""
+    """<p>Structured system metadata with defined properties.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

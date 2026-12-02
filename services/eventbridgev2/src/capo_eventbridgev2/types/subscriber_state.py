@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked."""
+"""<p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>"""
 SubscriberState: TypeAlias = Literal[
     "RUNNING",
     "STOPPED",

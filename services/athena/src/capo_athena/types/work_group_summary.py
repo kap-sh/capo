@@ -32,29 +32,27 @@ class WorkGroupSummary(TypedDict, closed=True):
     """<p>The ARN of the IAM Identity Center enabled application associated with the workgroup.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkGroupSummary) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: WorkGroupSummary) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "state" in value:
         import capo_athena.types.work_group_state
 
-        out["State"] = capo_athena.types.work_group_state.serialize_aws_json_1_1(
-            value["state"]
-        )
+        out["State"] = capo_athena.types.work_group_state.serialize_json(value["state"])
     if "description" in value:
         out["Description"] = value["description"]
     if "creation_time" in value:
         import capo_athena.types.date
 
-        out["CreationTime"] = capo_athena.types.date.serialize_aws_json_1_1(
+        out["CreationTime"] = capo_athena.types.date.serialize_json(
             value["creation_time"]
         )
     if "engine_version" in value:
         import capo_athena.types.engine_version
 
-        out["EngineVersion"] = capo_athena.types.engine_version.serialize_aws_json_1_1(
+        out["EngineVersion"] = capo_athena.types.engine_version.serialize_json(
             value["engine_version"]
         )
     if "identity_center_application_arn" in value:
@@ -62,14 +60,14 @@ def serialize_aws_json_1_1(value: WorkGroupSummary) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkGroupSummary:
+def deserialize_json(data: dict) -> WorkGroupSummary:
     out: WorkGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("State") is not None:
         import capo_athena.types.work_group_state
 
-        out["state"] = capo_athena.types.work_group_state.deserialize_aws_json_1_1(
+        out["state"] = capo_athena.types.work_group_state.deserialize_json(
             data["State"]
         )
     if data.get("Description") is not None:
@@ -77,16 +75,14 @@ def deserialize_aws_json_1_1(data: dict) -> WorkGroupSummary:
     if data.get("CreationTime") is not None:
         import capo_athena.types.date
 
-        out["creation_time"] = capo_athena.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_athena.types.date.deserialize_json(
             data["CreationTime"]
         )
     if data.get("EngineVersion") is not None:
         import capo_athena.types.engine_version
 
-        out["engine_version"] = (
-            capo_athena.types.engine_version.deserialize_aws_json_1_1(
-                data["EngineVersion"]
-            )
+        out["engine_version"] = capo_athena.types.engine_version.deserialize_json(
+            data["EngineVersion"]
         )
     if data.get("IdentityCenterApplicationArn") is not None:
         out["identity_center_application_arn"] = data["IdentityCenterApplicationArn"]

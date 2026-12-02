@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.updated_custom_descriptor
     import capo_agent_registry_control.types.updated_http_descriptor
     import capo_agent_registry_control.types.updated_mcp_server_descriptor
+    import capo_agent_registry_control.types.updated_signature_agent_card_descriptor
 
 
 class UpdatedDescriptorsFields(TypedDict, closed=True):
@@ -38,6 +39,10 @@ class UpdatedDescriptorsFields(TypedDict, closed=True):
         "capo_agent_registry_control.types.updated_ag_ui_descriptor.UpdatedAgUiDescriptor"
     ]
     """<p>The patch for the AG-UI descriptor.</p>"""
+    signature_agent_card: NotRequired[
+        "capo_agent_registry_control.types.updated_signature_agent_card_descriptor.UpdatedSignatureAgentCardDescriptor"
+    ]
+    """<p>The patch for the signature agent card descriptor.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -89,6 +94,14 @@ def serialize_json(value: UpdatedDescriptorsFields) -> dict:
         out["agui"] = (
             capo_agent_registry_control.types.updated_ag_ui_descriptor.serialize_json(
                 value["agui"]
+            )
+        )
+    if "signature_agent_card" in value:
+        import capo_agent_registry_control.types.updated_signature_agent_card_descriptor
+
+        out["signatureAgentCard"] = (
+            capo_agent_registry_control.types.updated_signature_agent_card_descriptor.serialize_json(
+                value["signature_agent_card"]
             )
         )
     return out
@@ -144,6 +157,14 @@ def deserialize_json(data: dict) -> UpdatedDescriptorsFields:
                 data["agui"]
             )
         )
+    if data.get("signatureAgentCard") is not None:
+        import capo_agent_registry_control.types.updated_signature_agent_card_descriptor
+
+        out["signature_agent_card"] = (
+            capo_agent_registry_control.types.updated_signature_agent_card_descriptor.deserialize_json(
+                data["signatureAgentCard"]
+            )
+        )
     return out
 
 
@@ -179,6 +200,30 @@ def redact_sensitive(value: UpdatedDescriptorsFields) -> dict[str, Any]:
         out["custom"] = (
             capo_agent_registry_control.types.updated_custom_descriptor.redact_sensitive(
                 value["custom"]
+            )
+        )
+    if "http" in value:
+        import capo_agent_registry_control.types.updated_http_descriptor
+
+        out["http"] = (
+            capo_agent_registry_control.types.updated_http_descriptor.redact_sensitive(
+                value["http"]
+            )
+        )
+    if "agui" in value:
+        import capo_agent_registry_control.types.updated_ag_ui_descriptor
+
+        out["agui"] = (
+            capo_agent_registry_control.types.updated_ag_ui_descriptor.redact_sensitive(
+                value["agui"]
+            )
+        )
+    if "signature_agent_card" in value:
+        import capo_agent_registry_control.types.updated_signature_agent_card_descriptor
+
+        out["signature_agent_card"] = (
+            capo_agent_registry_control.types.updated_signature_agent_card_descriptor.redact_sensitive(
+                value["signature_agent_card"]
             )
         )
     return out

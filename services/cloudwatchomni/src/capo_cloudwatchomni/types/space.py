@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.arn
     import capo_cloudwatchomni.types.encryption_configuration
     import capo_cloudwatchomni.types.space_id
+    import capo_cloudwatchomni.types.space_identity_center_configuration
     import capo_cloudwatchomni.types.space_status
 
 
@@ -25,6 +26,10 @@ class Space(TypedDict, closed=True):
     """The Amazon Resource Name (ARN) of the domain the space belongs to. Absent when the space is not associated with a domain, so callers must tolerate its absence."""
     region: "str"
     """The region where this space was created."""
+    identity_center_configuration: NotRequired[
+        "capo_cloudwatchomni.types.space_identity_center_configuration.SpaceIdentityCenterConfiguration"
+    ]
+    """Identity Center settings for this space. Absent for IAM-only spaces."""
     owner_account_id: "capo_cloudwatchomni.types.account_id.AccountId"
     """AWS account ID that owns this space."""
     data_access_role_arn: "capo_cloudwatchomni.types.arn.Arn"
@@ -54,6 +59,14 @@ def serialize_cbor(value: Space) -> dict:
     if "domain_arn" in value:
         out["domainArn"] = value["domain_arn"]
     out["region"] = value["region"]
+    if "identity_center_configuration" in value:
+        import capo_cloudwatchomni.types.space_identity_center_configuration
+
+        out["identityCenterConfiguration"] = (
+            capo_cloudwatchomni.types.space_identity_center_configuration.serialize_cbor(
+                value["identity_center_configuration"]
+            )
+        )
     out["ownerAccountId"] = value["owner_account_id"]
     out["dataAccessRoleArn"] = value["data_access_role_arn"]
     import capo_cloudwatchomni.types._prelude.timestamp
@@ -106,6 +119,14 @@ def deserialize_cbor(data: dict) -> Space:
         out["region"] = data["region"]
     else:
         out["region"] = ""
+    if data.get("identityCenterConfiguration") is not None:
+        import capo_cloudwatchomni.types.space_identity_center_configuration
+
+        out["identity_center_configuration"] = (
+            capo_cloudwatchomni.types.space_identity_center_configuration.deserialize_cbor(
+                data["identityCenterConfiguration"]
+            )
+        )
     if data.get("ownerAccountId") is not None:
         out["owner_account_id"] = data["ownerAccountId"]
     else:

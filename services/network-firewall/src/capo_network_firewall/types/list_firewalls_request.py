@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_network_firewall.types.firewall_type
     import capo_network_firewall.types.pagination_max_results
     import capo_network_firewall.types.pagination_token
     import capo_network_firewall.types.vpc_ids
@@ -21,6 +22,8 @@ class ListFirewallsRequest(TypedDict, closed=True):
         "capo_network_firewall.types.pagination_max_results.PaginationMaxResults"
     ]
     """<p>The maximum number of objects that you want Network Firewall to return for this request. If more objects are available, in the response, Network Firewall provides a <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>"""
+    firewall_type: NotRequired["capo_network_firewall.types.firewall_type.FirewallType"]
+    """<p>Specifies the firewall type to filter the results by. You can specify one of the following values:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - Returns only internet gateway firewalls, which Amazon Web Services Network Security Manager creates and manages for your VPCs.</p> </li> <li> <p> <code>FIREWALL</code> - Returns only standard Network Firewall firewalls.</p> </li> </ul> <p>If you don't specify a type, the default is to return firewalls of both types.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -36,6 +39,14 @@ def serialize_aws_json_1_0(value: ListFirewallsRequest) -> dict:
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = (
+            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+                value["firewall_type"]
+            )
+        )
     return out
 
 
@@ -51,6 +62,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListFirewallsRequest:
         )
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
+                data["FirewallType"]
+            )
+        )
     return out
 
 
@@ -67,6 +86,12 @@ def serialize_cbor(value: ListFirewallsRequest) -> dict:
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+            value["firewall_type"]
+        )
     return out
 
 
@@ -82,4 +107,12 @@ def deserialize_cbor(data: dict) -> ListFirewallsRequest:
         )
     if data.get("MaxResults") is not None:
         out["max_results"] = data["MaxResults"]
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_cbor(
+                data["FirewallType"]
+            )
+        )
     return out

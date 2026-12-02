@@ -21,41 +21,37 @@ class CapacityAllocation(TypedDict, closed=True):
     """<p>The time when the capacity allocation request was completed.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityAllocation) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CapacityAllocation) -> dict:
     out: dict = {}
     import capo_athena.types.capacity_allocation_status
 
-    out["Status"] = capo_athena.types.capacity_allocation_status.serialize_aws_json_1_1(
+    out["Status"] = capo_athena.types.capacity_allocation_status.serialize_json(
         value["status"]
     )
     if "status_message" in value:
         out["StatusMessage"] = value["status_message"]
     import capo_athena.types.timestamp
 
-    out["RequestTime"] = capo_athena.types.timestamp.serialize_aws_json_1_1(
+    out["RequestTime"] = capo_athena.types.timestamp.serialize_json(
         value["request_time"]
     )
     if "request_completion_time" in value:
         import capo_athena.types.timestamp
 
-        out["RequestCompletionTime"] = (
-            capo_athena.types.timestamp.serialize_aws_json_1_1(
-                value["request_completion_time"]
-            )
+        out["RequestCompletionTime"] = capo_athena.types.timestamp.serialize_json(
+            value["request_completion_time"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CapacityAllocation:
+def deserialize_json(data: dict) -> CapacityAllocation:
     out: CapacityAllocation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_athena.types.capacity_allocation_status
 
-        out["status"] = (
-            capo_athena.types.capacity_allocation_status.deserialize_aws_json_1_1(
-                data["Status"]
-            )
+        out["status"] = capo_athena.types.capacity_allocation_status.deserialize_json(
+            data["Status"]
         )
     else:
         import typing
@@ -68,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityAllocation:
     if data.get("RequestTime") is not None:
         import capo_athena.types.timestamp
 
-        out["request_time"] = capo_athena.types.timestamp.deserialize_aws_json_1_1(
+        out["request_time"] = capo_athena.types.timestamp.deserialize_json(
             data["RequestTime"]
         )
     else:
@@ -80,9 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityAllocation:
     if data.get("RequestCompletionTime") is not None:
         import capo_athena.types.timestamp
 
-        out["request_completion_time"] = (
-            capo_athena.types.timestamp.deserialize_aws_json_1_1(
-                data["RequestCompletionTime"]
-            )
+        out["request_completion_time"] = capo_athena.types.timestamp.deserialize_json(
+            data["RequestCompletionTime"]
         )
     return out

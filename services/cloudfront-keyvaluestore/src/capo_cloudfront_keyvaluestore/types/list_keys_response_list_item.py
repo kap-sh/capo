@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class ListKeysResponseListItem(TypedDict, closed=True):
     key: "capo_cloudfront_keyvaluestore.types.key.Key"
-    """<p>The key of the key value pair.</p>"""
+    """<p>The key of the key-value pair.</p>"""
     value: "capo_cloudfront_keyvaluestore.types.value.Value"
-    """<p>The value of the key value pair.</p>"""
+    """<p>The value of the key-value pair.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -37,6 +37,7 @@ class AwsOpportunitySummaryFullView(TypedDict, closed=True):
     life_cycle: NotRequired[
         "capo_partnercentral_selling.types.aws_opportunity_life_cycle.AwsOpportunityLifeCycle"
     ]
+    """<p>Contains lifecycle details of the AWS opportunity, such as its stage, review status, and target close date.</p>"""
     opportunity_team: NotRequired[
         "capo_partnercentral_selling.types.aws_opportunity_team_members_list.AwsOpportunityTeamMembersList"
     ]
@@ -44,6 +45,7 @@ class AwsOpportunitySummaryFullView(TypedDict, closed=True):
     insights: NotRequired[
         "capo_partnercentral_selling.types.aws_opportunity_insights.AwsOpportunityInsights"
     ]
+    """<p>Contains the insights that AWS provides for the opportunity, such as the engagement score and the recommended next actions.</p>"""
     involvement_type_change_reason: NotRequired[
         "capo_partnercentral_selling.types.involvement_type_change_reason.InvolvementTypeChangeReason"
     ]
@@ -51,14 +53,19 @@ class AwsOpportunitySummaryFullView(TypedDict, closed=True):
     related_entity_ids: NotRequired[
         "capo_partnercentral_selling.types.aws_opportunity_related_entities.AwsOpportunityRelatedEntities"
     ]
+    """<p>Lists the identifiers of entities that relate to the AWS opportunity, such as AWS products and partner solutions.</p>"""
     customer: NotRequired[
         "capo_partnercentral_selling.types.aws_opportunity_customer.AwsOpportunityCustomer"
     ]
+    """<p>Contains details about the customer that the AWS opportunity belongs to.</p>"""
     project: NotRequired[
         "capo_partnercentral_selling.types.aws_opportunity_project.AwsOpportunityProject"
     ]
+    """<p>Contains details about the project that the AWS opportunity covers.</p>"""
     cosell_motion: NotRequired["str"]
     """<p>Engagement classification for this opportunity. Read-only. Null before scoring. Known values: <code>AWS Field-engaged</code>, <code>Agent-engaged</code>, <code>Partner-led</code>.</p>"""
+    cosell_motion_reason: NotRequired["str"]
+    """<p>The plain-language reason for the current <code>CosellMotion</code> value. Read-only. Null when <code>CosellMotion</code> is null.</p>"""
     software_revenue: NotRequired[
         "capo_partnercentral_selling.types.aws_software_revenue.AwsSoftwareRevenue"
     ]
@@ -152,6 +159,8 @@ def serialize_aws_json_1_0(value: AwsOpportunitySummaryFullView) -> dict:
         )
     if "cosell_motion" in value:
         out["CosellMotion"] = value["cosell_motion"]
+    if "cosell_motion_reason" in value:
+        out["CosellMotionReason"] = value["cosell_motion_reason"]
     if "software_revenue" in value:
         import capo_partnercentral_selling.types.aws_software_revenue
 
@@ -249,6 +258,8 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunitySummaryFullView:
         )
     if data.get("CosellMotion") is not None:
         out["cosell_motion"] = data["CosellMotion"]
+    if data.get("CosellMotionReason") is not None:
+        out["cosell_motion_reason"] = data["CosellMotionReason"]
     if data.get("SoftwareRevenue") is not None:
         import capo_partnercentral_selling.types.aws_software_revenue
 

@@ -24,6 +24,7 @@ import capo_cloudfront.types.customizations
 import capo_cloudfront.types.distribution_tenant
 import capo_cloudfront.types.domain_list
 import capo_cloudfront.types.managed_certificate_request
+import capo_cloudfront.types.on_domain_takeover
 import capo_cloudfront.types.parameters
 import capo_cloudfront.types.update_distribution_tenant_request
 import capo_cloudfront.types.update_distribution_tenant_result
@@ -170,6 +171,7 @@ def build_request(
     import capo_cloudfront.types.customizations
     import capo_cloudfront.types.domain_list
     import capo_cloudfront.types.managed_certificate_request
+    import capo_cloudfront.types.on_domain_takeover
     import capo_cloudfront.types.parameters
 
     root = Element("UpdateDistributionTenantRequest")
@@ -195,6 +197,10 @@ def build_request(
         )
     if "enabled" in input_:
         SubElement(root, "Enabled").text = "true" if input_["enabled"] else "false"
+    if "on_domain_takeover" in input_:
+        capo_cloudfront.types.on_domain_takeover.serialize_xml(
+            input_["on_domain_takeover"], root, "OnDomainTakeover"
+        )
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

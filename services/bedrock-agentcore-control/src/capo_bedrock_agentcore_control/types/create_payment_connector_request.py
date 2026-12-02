@@ -27,8 +27,10 @@ class CreatePaymentConnectorRequest(TypedDict, closed=True):
     """<p>A description of the payment connector.</p>"""
     type: "capo_bedrock_agentcore_control.types.payment_connector_type.PaymentConnectorType"
     """<p>The type of payment connector, which determines the payment provider integration.</p>"""
-    credential_provider_configurations: "capo_bedrock_agentcore_control.types.credentials_provider_configurations.CredentialsProviderConfigurations"
-    """<p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p>"""
+    credential_provider_configurations: NotRequired[
+        "capo_bedrock_agentcore_control.types.credentials_provider_configurations.CredentialsProviderConfigurations"
+    ]
+    """<p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>"""
     provision_mode: NotRequired[
         "capo_bedrock_agentcore_control.types.payment_connector_provision_mode.PaymentConnectorProvisionMode"
     ]
@@ -52,13 +54,14 @@ def serialize_json(value: CreatePaymentConnectorRequest) -> dict:
             value["type"]
         )
     )
-    import capo_bedrock_agentcore_control.types.credentials_provider_configurations
+    if "credential_provider_configurations" in value:
+        import capo_bedrock_agentcore_control.types.credentials_provider_configurations
 
-    out["credentialProviderConfigurations"] = (
-        capo_bedrock_agentcore_control.types.credentials_provider_configurations.serialize_json(
-            value["credential_provider_configurations"]
+        out["credentialProviderConfigurations"] = (
+            capo_bedrock_agentcore_control.types.credentials_provider_configurations.serialize_json(
+                value["credential_provider_configurations"]
+            )
         )
-    )
     if "provision_mode" in value:
         import capo_bedrock_agentcore_control.types.payment_connector_provision_mode
 
@@ -103,8 +106,6 @@ def deserialize_json(data: dict) -> CreatePaymentConnectorRequest:
                 data["credentialProviderConfigurations"]
             )
         )
-    else:
-        out["credential_provider_configurations"] = []
     if data.get("provisionMode") is not None:
         import capo_bedrock_agentcore_control.types.payment_connector_provision_mode
 

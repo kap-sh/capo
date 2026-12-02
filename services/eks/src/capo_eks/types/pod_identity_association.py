@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_eks.types.string
     import capo_eks.types.tag_map
     import capo_eks.types.timestamp
+    import capo_eks.types.workload_identity_config_response
 
 
 class PodIdentityAssociation(TypedDict, closed=True):
@@ -40,6 +41,10 @@ class PodIdentityAssociation(TypedDict, closed=True):
     """<p>The unique identifier for this EKS Pod Identity association for a target IAM role. You put this value in the trust policy of the target role, in a <code>Condition</code> to match the <code>sts.ExternalId</code>. This ensures that the target role can only be assumed by this association. This prevents the <i>confused deputy problem</i>. For more information about the confused deputy problem, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html">The confused deputy problem</a> in the <i>IAM User Guide</i>.</p> <p>If you want to use the same target role with multiple associations or other roles, use independent statements in the trust policy to allow <code>sts:AssumeRole</code> access from each role.</p>"""
     policy: NotRequired["capo_eks.types.string.String"]
     """<p>An optional IAM policy in JSON format (as an escaped string) that applies additional restrictions to this pod identity association beyond the IAM policies attached to the IAM role. This policy is applied as the intersection of the role's policies and this policy, allowing you to reduce the permissions that applications in the pods can use. Use this policy to enforce least privilege access while still leveraging a shared IAM role across multiple applications.</p>"""
+    workload_identity_config: NotRequired[
+        "capo_eks.types.workload_identity_config_response.WorkloadIdentityConfigResponse"
+    ]
+    """<p>The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -81,6 +86,14 @@ def serialize_json(value: PodIdentityAssociation) -> dict:
         out["externalId"] = value["external_id"]
     if "policy" in value:
         out["policy"] = value["policy"]
+    if "workload_identity_config" in value:
+        import capo_eks.types.workload_identity_config_response
+
+        out["workloadIdentityConfig"] = (
+            capo_eks.types.workload_identity_config_response.serialize_json(
+                value["workload_identity_config"]
+            )
+        )
     return out
 
 
@@ -122,4 +135,12 @@ def deserialize_json(data: dict) -> PodIdentityAssociation:
         out["external_id"] = data["externalId"]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
+    if data.get("workloadIdentityConfig") is not None:
+        import capo_eks.types.workload_identity_config_response
+
+        out["workload_identity_config"] = (
+            capo_eks.types.workload_identity_config_response.deserialize_json(
+                data["workloadIdentityConfig"]
+            )
+        )
     return out

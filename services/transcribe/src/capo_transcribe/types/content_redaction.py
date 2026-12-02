@@ -14,7 +14,7 @@ class ContentRedaction(TypedDict, closed=True):
     redaction_type: "capo_transcribe.types.redaction_type.RedactionType"
     """<p>Specify the category of information you want to redact; <code>PII</code> (personally identifiable information) is the only valid value. You can use <code>PiiEntityTypes</code> to choose which types of PII you want to redact. If you do not include <code>PiiEntityTypes</code> in your request, all PII is redacted.</p>"""
     redaction_output: "capo_transcribe.types.redaction_output.RedactionOutput"
-    """<p>Specify if you want only a redacted transcript, or if you want a redacted and an unredacted transcript.</p> <p>When you choose <code>redacted</code> Amazon Transcribe creates only a redacted transcript.</p> <p>When you choose <code>redacted_and_unredacted</code> Amazon Transcribe creates a redacted and an unredacted transcript (as two separate files).</p>"""
+    """<p>Specify if you want only a redacted transcript, or if you want a redacted and an unredacted transcript.</p> <p>When you choose <code>redacted</code> Amazon Transcribe creates only a redacted transcript.</p> <p>When you choose <code>redacted_and_unredacted</code> Amazon Transcribe creates a redacted and an unredacted transcript. For batch jobs, Amazon Transcribe creates two separate files. For <code>TranscribeAudio</code>, Amazon Transcribe returns them in <code>RedactedResults</code> and <code>Results</code>, or writes them as two separate files if you use <code>OutputConfiguration</code>.</p>"""
     pii_entity_types: NotRequired[
         "capo_transcribe.types.pii_entity_types.PiiEntityTypes"
     ]

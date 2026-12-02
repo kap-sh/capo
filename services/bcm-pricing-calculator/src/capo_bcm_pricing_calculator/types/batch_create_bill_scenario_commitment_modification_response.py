@@ -17,7 +17,7 @@ class BatchCreateBillScenarioCommitmentModificationResponse(TypedDict, closed=Tr
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_create_bill_scenario_commitment_modification_errors.BatchCreateBillScenarioCommitmentModificationErrors"
     ]
-    """<p> Returns the list of errors reason and the commitment item keys that cannot be created in the Bill Scenario. </p>"""
+    """<p> Returns the list of errors reason and the commitment item keys that can't be created in the Bill Scenario. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

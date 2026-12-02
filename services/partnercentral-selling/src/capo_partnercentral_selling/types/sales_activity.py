@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>A sales activity that the partner completed for the opportunity.</p>"""
 SalesActivity: TypeAlias = Literal[
     "Initialized discussions with customer",
     "Customer has shown interest in solution",

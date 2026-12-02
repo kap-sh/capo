@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class ImageNotFoundException_(TypedDict, closed=True):
     message: NotRequired["capo_ecr_public.types.exception_message.ExceptionMessage"]
+    """<p>The error message associated with the exception.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

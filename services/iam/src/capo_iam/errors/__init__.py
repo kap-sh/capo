@@ -88,6 +88,9 @@ from .no_such_entity_exception import NoSuchEntityException as NoSuchEntityExcep
 from .open_id_idp_communication_error_exception import (
     OpenIdIdpCommunicationErrorException as OpenIdIdpCommunicationErrorException,
 )
+from .organization_level_resources_exist_exception import (
+    OrganizationLevelResourcesExistException as OrganizationLevelResourcesExistException,
+)
 from .organization_not_found_exception import (
     OrganizationNotFoundException as OrganizationNotFoundException,
 )

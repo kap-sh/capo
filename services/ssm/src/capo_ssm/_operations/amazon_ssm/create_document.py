@@ -20,6 +20,7 @@ import capo_ssm.errors.max_document_size_exceeded
 import capo_ssm.errors.no_longer_supported_exception
 import capo_ssm.errors.too_many_updates
 import capo_ssm.types.attachments_source_list
+import capo_ssm.types.cloud_provider_list
 import capo_ssm.types.create_document_request
 import capo_ssm.types.create_document_result
 import capo_ssm.types.document_description

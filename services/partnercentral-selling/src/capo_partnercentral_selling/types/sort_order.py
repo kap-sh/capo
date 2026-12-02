@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The direction of a sort. Valid values are <code>ASCENDING</code> and <code>DESCENDING</code>.</p>"""
 SortOrder: TypeAlias = Literal[
     "ASCENDING",
     "DESCENDING",

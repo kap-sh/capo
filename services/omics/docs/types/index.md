@@ -390,6 +390,8 @@
 - [RunOutputUri](run_output_uri.md)
 - [RunOutputUriPrefixMode](run_output_uri_prefix_mode.md)
 - [RunParameters](run_parameters.md)
+- [RunParametersUri](run_parameters_uri.md)
+- [RunParametersUriOrPresignedUrl](run_parameters_uri_or_presigned_url.md)
 - [RunRequestId](run_request_id.md)
 - [RunResourceDigest](run_resource_digest.md)
 - [RunResourceDigestKey](run_resource_digest_key.md)

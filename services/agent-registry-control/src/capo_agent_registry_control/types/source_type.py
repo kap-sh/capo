@@ -5,6 +5,9 @@ from typing import Literal, TypeAlias, cast
 SourceType: TypeAlias = Literal[
     "AWS::BedrockAgentCore::Runtime",
     "AWS::BedrockAgentCore::Gateway",
+    "AWS::QuickSight::Agent",
+    "AWS::DevOpsAgent::AgentSpace",
+    "AWS::EKS::Deployment",
 ]
 
 

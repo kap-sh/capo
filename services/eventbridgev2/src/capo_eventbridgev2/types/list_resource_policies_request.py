@@ -12,8 +12,11 @@ if TYPE_CHECKING:
 
 class ListResourcePoliciesRequest(TypedDict, closed=True):
     resource_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn"
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     next_token: NotRequired["capo_eventbridgev2.types.next_token.NextToken"]
+    """<p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>"""
     max_results: NotRequired["capo_eventbridgev2.types.max_results.MaxResults"]
+    """<p>Maximum number of results to return in one page of a List operation.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

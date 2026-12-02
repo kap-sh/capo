@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_acm_pca.types.arn
     import capo_acm_pca.types.csr_blob
     import capo_acm_pca.types.idempotency_token
+    import capo_acm_pca.types.issue_certificate_return_value
     import capo_acm_pca.types.signing_algorithm
     import capo_acm_pca.types.validity
 
@@ -34,6 +35,10 @@ class IssueCertificateRequest(TypedDict, closed=True):
         "capo_acm_pca.types.idempotency_token.IdempotencyToken"
     ]
     """<p>Alphanumeric string that can be used to distinguish between calls to the <b>IssueCertificate</b> action. Idempotency tokens for <b>IssueCertificate</b> time out after five minutes. Therefore, if you call <b>IssueCertificate</b> multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates.</p>"""
+    return_values: NotRequired[
+        "capo_acm_pca.types.issue_certificate_return_value.IssueCertificateReturnValue"
+    ]
+    """<p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -73,6 +78,14 @@ def serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
         )
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
+    if "return_values" in value:
+        import capo_acm_pca.types.issue_certificate_return_value
+
+        out["ReturnValues"] = (
+            capo_acm_pca.types.issue_certificate_return_value.serialize_aws_json_1_1(
+                value["return_values"]
+            )
+        )
     return out
 
 
@@ -130,6 +143,14 @@ def deserialize_aws_json_1_1(data: dict) -> IssueCertificateRequest:
         )
     if data.get("IdempotencyToken") is not None:
         out["idempotency_token"] = data["IdempotencyToken"]
+    if data.get("ReturnValues") is not None:
+        import capo_acm_pca.types.issue_certificate_return_value
+
+        out["return_values"] = (
+            capo_acm_pca.types.issue_certificate_return_value.deserialize_aws_json_1_1(
+                data["ReturnValues"]
+            )
+        )
     return out
 
 
@@ -164,6 +185,14 @@ def serialize_cbor(value: IssueCertificateRequest) -> dict:
         )
     if "idempotency_token" in value:
         out["IdempotencyToken"] = value["idempotency_token"]
+    if "return_values" in value:
+        import capo_acm_pca.types.issue_certificate_return_value
+
+        out["ReturnValues"] = (
+            capo_acm_pca.types.issue_certificate_return_value.serialize_cbor(
+                value["return_values"]
+            )
+        )
     return out
 
 
@@ -215,4 +244,12 @@ def deserialize_cbor(data: dict) -> IssueCertificateRequest:
         )
     if data.get("IdempotencyToken") is not None:
         out["idempotency_token"] = data["IdempotencyToken"]
+    if data.get("ReturnValues") is not None:
+        import capo_acm_pca.types.issue_certificate_return_value
+
+        out["return_values"] = (
+            capo_acm_pca.types.issue_certificate_return_value.deserialize_cbor(
+                data["ReturnValues"]
+            )
+        )
     return out

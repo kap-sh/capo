@@ -14,10 +14,10 @@ CalculationExecutionState: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CalculationExecutionState) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: CalculationExecutionState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CalculationExecutionState:
+def deserialize_json(data: str) -> CalculationExecutionState:
     return cast(CalculationExecutionState, data)

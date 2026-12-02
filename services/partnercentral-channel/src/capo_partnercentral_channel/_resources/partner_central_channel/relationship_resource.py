@@ -16,12 +16,14 @@ from capo_partnercentral_channel._services._pipeline import (
 if TYPE_CHECKING:
     import capo_partnercentral_channel.types.account_id
     import capo_partnercentral_channel.types.account_id_list
+    import capo_partnercentral_channel.types.account_scope
     import capo_partnercentral_channel.types.association_type
     import capo_partnercentral_channel.types.association_type_list
     import capo_partnercentral_channel.types.catalog
     import capo_partnercentral_channel.types.client_token
     import capo_partnercentral_channel.types.create_relationship_request
     import capo_partnercentral_channel.types.create_relationship_response
+    import capo_partnercentral_channel.types.date_time
     import capo_partnercentral_channel.types.delete_relationship_request
     import capo_partnercentral_channel.types.delete_relationship_response
     import capo_partnercentral_channel.types.get_relationship_request
@@ -62,11 +64,13 @@ class RelationshipResource:
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         association_type: "capo_partnercentral_channel.types.association_type.AssociationType",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        associated_account_id: "capo_partnercentral_channel.types.account_id.AccountId",
         display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName",
         sector: "capo_partnercentral_channel.types.sector.Sector",
         *,
         config_overrides: Optional[PartnerCentralChannelClientConfig] = None,
+        associated_account_id: Optional[
+            "capo_partnercentral_channel.types.account_id.AccountId"
+        ] = None,
         resale_account_model: Optional[
             "capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel"
         ] = None,
@@ -77,6 +81,12 @@ class RelationshipResource:
         requested_support_plan: Optional[
             "capo_partnercentral_channel.types.support_plan.SupportPlan"
         ] = None,
+        account_scope: Optional[
+            "capo_partnercentral_channel.types.account_scope.AccountScope"
+        ] = None,
+        start_date: Optional[
+            "capo_partnercentral_channel.types.date_time.DateTime"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.create_relationship_response.CreateRelationshipResponse":
         """<p>Creates a new partner relationship between accounts.</p>
 
@@ -86,11 +96,13 @@ class RelationshipResource:
             program_management_account_identifier: <p>The identifier of the program management account for this relationship.</p>
             associated_account_id: <p>The AWS account ID to associate in this relationship.</p>
             display_name: <p>A human-readable name for the relationship.</p>
-            resale_account_model: <p>The resale account model for the relationship.</p>
+            resale_account_model: <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
             sector: <p>The business sector for the relationship.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
             tags: <p>Key-value pairs to associate with the relationship.</p>
-            requested_support_plan: <p>The support plan requested for this relationship.</p>
+            requested_support_plan: <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
+            account_scope: <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
+            start_date: <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -106,6 +118,9 @@ class RelationshipResource:
             Example for CreateRelationship
 
             >>> client.create(catalog='AWS', association_type='DOWNSTREAM_SELLER', program_management_account_identifier='pma-u8ic702rtzng8', associated_account_id='987654321012', display_name='TestDisplayName', resale_account_model='END_CUSTOMER', sector='COMMERCIAL', client_token='clientToken')
+            Example for CreateRelationship - MANAGED_SERVICES_END_CUSTOMER
+
+            >>> client.create(catalog='AWS', association_type='MANAGED_SERVICES_END_CUSTOMER', program_management_account_identifier='pma-abcdef123456g', associated_account_id='987654321012', display_name='TestManagedCustomer', sector='COMMERCIAL', account_scope='ENTIRE_ORGANIZATION', start_date='2026-10-01T00:00:00Z', client_token='clientToken')
         """
 
         def _handler(
@@ -129,10 +144,11 @@ class RelationshipResource:
             "catalog": catalog,
             "association_type": association_type,
             "program_management_account_identifier": program_management_account_identifier,
-            "associated_account_id": associated_account_id,
             "display_name": display_name,
             "sector": sector,
         }
+        if associated_account_id is not None:
+            input_["associated_account_id"] = associated_account_id
         if resale_account_model is not None:
             input_["resale_account_model"] = resale_account_model
         if client_token is None:
@@ -142,6 +158,10 @@ class RelationshipResource:
             input_["tags"] = tags
         if requested_support_plan is not None:
             input_["requested_support_plan"] = requested_support_plan
+        if account_scope is not None:
+            input_["account_scope"] = account_scope
+        if start_date is not None:
+            input_["start_date"] = start_date
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -178,6 +198,9 @@ class RelationshipResource:
             Example for GetRelationship
 
             >>> client.read(catalog='AWS', program_management_account_identifier='pma-u8ic702rtzng8', identifier='rs-l9o4fj3b5zb91')
+            Example for GetRelationship - MANAGED_SERVICES_END_CUSTOMER
+
+            >>> client.read(catalog='AWS', program_management_account_identifier='pma-abcdef123456g', identifier='rs-abc123def456g')
         """
 
         def _handler(
@@ -236,7 +259,7 @@ class RelationshipResource:
             program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
             revision: <p>The current revision number of the relationship.</p>
             display_name: <p>The new display name for the relationship.</p>
-            requested_support_plan: <p>The updated support plan for the relationship.</p>
+            requested_support_plan: <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -464,11 +487,13 @@ class AsyncRelationshipResource:
         catalog: "capo_partnercentral_channel.types.catalog.Catalog",
         association_type: "capo_partnercentral_channel.types.association_type.AssociationType",
         program_management_account_identifier: "capo_partnercentral_channel.types.program_management_account_identifier.ProgramManagementAccountIdentifier",
-        associated_account_id: "capo_partnercentral_channel.types.account_id.AccountId",
         display_name: "capo_partnercentral_channel.types.relationship_display_name.RelationshipDisplayName",
         sector: "capo_partnercentral_channel.types.sector.Sector",
         *,
         config_overrides: Optional[AsyncPartnerCentralChannelClientConfig] = None,
+        associated_account_id: Optional[
+            "capo_partnercentral_channel.types.account_id.AccountId"
+        ] = None,
         resale_account_model: Optional[
             "capo_partnercentral_channel.types.resale_account_model.ResaleAccountModel"
         ] = None,
@@ -479,6 +504,12 @@ class AsyncRelationshipResource:
         requested_support_plan: Optional[
             "capo_partnercentral_channel.types.support_plan.SupportPlan"
         ] = None,
+        account_scope: Optional[
+            "capo_partnercentral_channel.types.account_scope.AccountScope"
+        ] = None,
+        start_date: Optional[
+            "capo_partnercentral_channel.types.date_time.DateTime"
+        ] = None,
     ) -> "capo_partnercentral_channel.types.create_relationship_response.CreateRelationshipResponse":
         """<p>Creates a new partner relationship between accounts.</p>
 
@@ -488,11 +519,13 @@ class AsyncRelationshipResource:
             program_management_account_identifier: <p>The identifier of the program management account for this relationship.</p>
             associated_account_id: <p>The AWS account ID to associate in this relationship.</p>
             display_name: <p>A human-readable name for the relationship.</p>
-            resale_account_model: <p>The resale account model for the relationship.</p>
+            resale_account_model: <p>The resale account model for the relationship. Applies only to billing transfer relationships.</p>
             sector: <p>The business sector for the relationship.</p>
             client_token: <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
             tags: <p>Key-value pairs to associate with the relationship.</p>
-            requested_support_plan: <p>The support plan requested for this relationship.</p>
+            requested_support_plan: <p>The support plan requested for this relationship. Applies only to billing transfer relationships.</p>
+            account_scope: <p>The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.</p>
+            start_date: <p>The start date of the managed services relationship. Applies only to managed services relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>
@@ -508,6 +541,9 @@ class AsyncRelationshipResource:
             Example for CreateRelationship
 
             >>> await client.create(catalog='AWS', association_type='DOWNSTREAM_SELLER', program_management_account_identifier='pma-u8ic702rtzng8', associated_account_id='987654321012', display_name='TestDisplayName', resale_account_model='END_CUSTOMER', sector='COMMERCIAL', client_token='clientToken')
+            Example for CreateRelationship - MANAGED_SERVICES_END_CUSTOMER
+
+            >>> await client.create(catalog='AWS', association_type='MANAGED_SERVICES_END_CUSTOMER', program_management_account_identifier='pma-abcdef123456g', associated_account_id='987654321012', display_name='TestManagedCustomer', sector='COMMERCIAL', account_scope='ENTIRE_ORGANIZATION', start_date='2026-10-01T00:00:00Z', client_token='clientToken')
         """
 
         async def _handler(
@@ -532,10 +568,11 @@ class AsyncRelationshipResource:
             "catalog": catalog,
             "association_type": association_type,
             "program_management_account_identifier": program_management_account_identifier,
-            "associated_account_id": associated_account_id,
             "display_name": display_name,
             "sector": sector,
         }
+        if associated_account_id is not None:
+            input_["associated_account_id"] = associated_account_id
         if resale_account_model is not None:
             input_["resale_account_model"] = resale_account_model
         if client_token is None:
@@ -545,6 +582,10 @@ class AsyncRelationshipResource:
             input_["tags"] = tags
         if requested_support_plan is not None:
             input_["requested_support_plan"] = requested_support_plan
+        if account_scope is not None:
+            input_["account_scope"] = account_scope
+        if start_date is not None:
+            input_["start_date"] = start_date
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -581,6 +622,9 @@ class AsyncRelationshipResource:
             Example for GetRelationship
 
             >>> await client.read(catalog='AWS', program_management_account_identifier='pma-u8ic702rtzng8', identifier='rs-l9o4fj3b5zb91')
+            Example for GetRelationship - MANAGED_SERVICES_END_CUSTOMER
+
+            >>> await client.read(catalog='AWS', program_management_account_identifier='pma-abcdef123456g', identifier='rs-abc123def456g')
         """
 
         async def _handler(
@@ -640,7 +684,7 @@ class AsyncRelationshipResource:
             program_management_account_identifier: <p>The identifier of the program management account associated with the relationship.</p>
             revision: <p>The current revision number of the relationship.</p>
             display_name: <p>The new display name for the relationship.</p>
-            requested_support_plan: <p>The updated support plan for the relationship.</p>
+            requested_support_plan: <p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>
 
         Raises:
             capo_partnercentral_channel.errors.access_denied_exception.AccessDeniedException: <p>The request was denied due to insufficient permissions.</p>

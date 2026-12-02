@@ -33,6 +33,7 @@ import capo_appstream.types.streaming_experience_settings
 import capo_appstream.types.update_stack_request
 import capo_appstream.types.update_stack_result
 import capo_appstream.types.user_setting_list
+import capo_appstream.types.web_authn_redirection
 from capo_appstream._protocol.errors import parse_error_metadata_json
 from capo_appstream._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_appstream._services._pipeline import (

@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_ssm.types.attachments_source_list
+    import capo_ssm.types.cloud_provider_list
     import capo_ssm.types.document_content
     import capo_ssm.types.document_display_name
     import capo_ssm.types.document_format
@@ -38,6 +39,8 @@ class UpdateDocumentRequest(TypedDict, closed=True):
     """<p>Specify the document format for the new document version. The document format can be JSON, YAML, or TEXT. JSON is the default format.</p>"""
     target_type: NotRequired["capo_ssm.types.target_type.TargetType"]
     """<p>Specify a new target type for the document.</p>"""
+    cloud_providers: NotRequired["capo_ssm.types.cloud_provider_list.CloudProviderList"]
+    """<p>The cloud providers that the new document version can run against. Valid values include the following:</p> <ul> <li> <p> <code>AWS</code> - The document runs against Amazon Web Services resources.</p> </li> <li> <p> <code>Azure</code> - The document runs against Microsoft Azure resources.</p> </li> <li> <p> <code>GCP</code> - The document runs against Google Cloud resources.</p> </li> </ul> <p>If you don't specify a value, the new version uses the cloud providers of the latest version.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -67,6 +70,14 @@ def serialize_aws_json_1_1(value: UpdateDocumentRequest) -> dict:
         )
     if "target_type" in value:
         out["TargetType"] = value["target_type"]
+    if "cloud_providers" in value:
+        import capo_ssm.types.cloud_provider_list
+
+        out["CloudProviders"] = (
+            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+                value["cloud_providers"]
+            )
+        )
     return out
 
 
@@ -104,4 +115,12 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDocumentRequest:
         )
     if data.get("TargetType") is not None:
         out["target_type"] = data["TargetType"]
+    if data.get("CloudProviders") is not None:
+        import capo_ssm.types.cloud_provider_list
+
+        out["cloud_providers"] = (
+            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+                data["CloudProviders"]
+            )
+        )
     return out

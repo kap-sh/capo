@@ -23,6 +23,7 @@ import capo_sagemaker.types.metrics_config
 import capo_sagemaker.types.pending_deployment_summary
 import capo_sagemaker.types.production_variant_summary_list
 import capo_sagemaker.types.timestamp
+import capo_sagemaker.types.tracing_config
 from capo_sagemaker._protocol.errors import parse_error_metadata_json
 from capo_sagemaker._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_sagemaker._services._pipeline import (

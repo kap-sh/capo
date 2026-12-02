@@ -22,7 +22,7 @@ class Lifecycle(TypedDict, closed=True):
     delete_after_event: NotRequired[
         "capo_backup.types.lifecycle_delete_after_event.LifecycleDeleteAfterEvent"
     ]
-    """<p>The event after which a recovery point is deleted. A recovery point with both <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after whichever condition is satisfied first. Not valid as an input.</p>"""
+    """<p>The event after which a recovery point is deleted. A recovery point with both <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after whichever condition is satisfied first. Not valid as an input.</p> <p>Valid values: <code>DELETE_AFTER_COPY</code> | <code>DELETE_AFTER_NEXT_BACKUP</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

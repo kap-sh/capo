@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The market segment that a lead's company belongs to.</p>"""
 LeadMarketSegment: TypeAlias = str

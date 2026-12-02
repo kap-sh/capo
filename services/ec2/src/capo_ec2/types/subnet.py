@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.coip_pool_id
     import capo_ec2.types.integer
+    import capo_ec2.types.network_firewall_connectivity_type
     import capo_ec2.types.private_dns_name_options_on_launch
     import capo_ec2.types.string
     import capo_ec2.types.subnet_ipv6_cidr_block_association_set
@@ -55,6 +56,10 @@ class Subnet(TypedDict, closed=True):
     """<p>The state of VPC Block Public Access (BPA).</p>"""
     type: NotRequired["capo_ec2.types.string.String"]
     """<p>Indicates if this is a subnet used with Amazon Elastic VMware Service (EVS). Possible values are <code>Elastic VMware Service</code> or no value. For more information about Amazon EVS, see <a href="https://docs.aws.amazon.com/evs/latest/APIReference/Welcome.html"> <i>Amazon Elastic VMware Service API Reference</i> </a>.</p>"""
+    network_firewall_connectivity_type: NotRequired[
+        "capo_ec2.types.network_firewall_connectivity_type.NetworkFirewallConnectivityType"
+    ]
+    """<p>The internet connectivity treatment that the Automated Internet Firewall applies to the subnet. The response includes this value only if the subnet is in a VPC that has a firewall. Possible values:</p> <ul> <li> <p> <code>az-unsupported</code>: The firewall doesn't support the subnet's Availability Zone, so it doesn't inspect traffic for the subnet.</p> </li> <li> <p> <code>bidirectional</code>: Provides bidirectional internet connectivity to every network interface that has a public IP association. Any network interface without a public IP cannot communicate with the internet unless a NAT device is explicitly inserted in the path. All inbound and outbound traffic is inspected against your firewall rules.</p> </li> <li> <p> <code>exclude</code>: The firewall doesn't inspect traffic for the subnet. The subnet bypasses the firewall, and its traffic passes directly through the internet gateway.</p> </li> <li> <p> <code>flexible</code>: Sets the connectivity for each network interface in the subnet based on whether it is associated with a public IP address. A network interface with a public IP address gets bidirectional internet connectivity. A network interface without a public IP address gets outbound-only connectivity. All traffic is inspected against your firewall rules.</p> </li> <li> <p> <code>outbound-only</code>: Provides egress-only connectivity for all network interfaces in the subnet. All outbound traffic and inbound responses are inspected against your firewall rules. Unsolicited inbound connections are dropped. For IPv4 traffic, the firewall performs NAT.</p> </li> </ul>"""
     subnet_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the subnet.</p>"""
     state: NotRequired["capo_ec2.types.subnet_state.SubnetState"]
@@ -156,6 +161,14 @@ def serialize_ec2_query(
         )
     if "type" in value:
         pairs.append((f"{key_prefix}Type", str(value["type"])))
+    if "network_firewall_connectivity_type" in value:
+        import capo_ec2.types.network_firewall_connectivity_type
+
+        capo_ec2.types.network_firewall_connectivity_type.serialize_ec2_query(
+            value["network_firewall_connectivity_type"],
+            pairs,
+            f"{key_prefix}NetworkFirewallConnectivityType",
+        )
     if "subnet_id" in value:
         pairs.append((f"{key_prefix}SubnetId", str(value["subnet_id"])))
     if "state" in value:
@@ -266,6 +279,17 @@ def deserialize_ec2_query(el: Element) -> Subnet:
     child_type = el.find("type")
     if child_type is not None:
         out["type"] = str(child_type.text or "")
+    child_network_firewall_connectivity_type = el.find(
+        "networkFirewallConnectivityType"
+    )
+    if child_network_firewall_connectivity_type is not None:
+        import capo_ec2.types.network_firewall_connectivity_type
+
+        out["network_firewall_connectivity_type"] = (
+            capo_ec2.types.network_firewall_connectivity_type.deserialize_ec2_query(
+                child_network_firewall_connectivity_type
+            )
+        )
     child_subnet_id = el.find("subnetId")
     if child_subnet_id is not None:
         out["subnet_id"] = str(child_subnet_id.text or "")

@@ -8,7 +8,6 @@ if TYPE_CHECKING:
     import capo_kafka.types.__integer
     import capo_kafka.types.__list_of_broker_ebs_volume_info
     import capo_kafka.types.__string
-    import capo_kafka.types.__string_min5_max32
     import capo_kafka.types.broker_count_update_info
     import capo_kafka.types.client_authentication
     import capo_kafka.types.configuration_info
@@ -45,7 +44,7 @@ class MutableClusterInfo(TypedDict, closed=True):
     """<p>The Apache Kafka version.</p>"""
     logging_info: NotRequired["capo_kafka.types.logging_info.LoggingInfo"]
     """<p>You can configure your MSK cluster to send broker logs to different destination types. This is a container for the configuration details related to broker logs.</p>"""
-    instance_type: NotRequired["capo_kafka.types.__string_min5_max32.__stringMin5Max32"]
+    instance_type: NotRequired["capo_kafka.types.__string.__string"]
     """<p>Information about the Amazon MSK broker type.</p>"""
     client_authentication: NotRequired[
         "capo_kafka.types.client_authentication.ClientAuthentication"

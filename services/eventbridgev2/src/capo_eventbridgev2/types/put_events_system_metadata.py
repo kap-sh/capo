@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class PutEventsSystemMetadata(TypedDict, closed=True):
     event_group_id: NotRequired["capo_eventbridgev2.types.event_group_id.EventGroupId"]
-    """Event group ID for FIFO ordering."""
+    """<p>Event group ID for FIFO ordering.</p>"""
     deduplication_id: NotRequired[
         "capo_eventbridgev2.types.event_deduplication_id.EventDeduplicationId"
     ]
-    """Deduplication ID for FIFO deduplication."""
+    """<p>Deduplication ID for FIFO deduplication.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

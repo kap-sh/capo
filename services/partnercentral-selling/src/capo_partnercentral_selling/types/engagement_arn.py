@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>The Amazon Resource Name (ARN) that identifies an engagement.</p>"""
 EngagementArn: TypeAlias = str

@@ -8,6 +8,7 @@ from capo_partnercentral_selling.errors import ServiceError
 
 class ThrottlingException_(TypedDict, closed=True):
     message: NotRequired["str"]
+    """<p>A message that describes why the service throttled the request.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

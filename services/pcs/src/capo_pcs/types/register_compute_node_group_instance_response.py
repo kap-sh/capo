@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_pcs.types.endpoints
+    import capo_pcs.types.instance_health_checks
     import capo_pcs.types.node_lifecycle_actions
     import capo_pcs.types.shared_secret
 
@@ -29,6 +30,10 @@ class RegisterComputeNodeGroupInstanceResponse(TypedDict, closed=True):
     """<p>The node lifecycle actions configured for the node group, including scripts to run when a compute node finishes bootstrapping or becomes ready to accept jobs.</p>"""
     scheduler_version: NotRequired["str"]
     """<p>The scheduler version that the cluster is running. A compute node uses this value to run the matching scheduler version.</p>"""
+    instance_health_checks: NotRequired[
+        "capo_pcs.types.instance_health_checks.InstanceHealthChecks"
+    ]
+    """<p>The instance health check settings configured for the compute node group that the compute node registered into. The compute node uses these settings to configure health monitoring and deep health checks.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -57,6 +62,14 @@ def serialize_aws_json_1_0(value: RegisterComputeNodeGroupInstanceResponse) -> d
         )
     if "scheduler_version" in value:
         out["schedulerVersion"] = value["scheduler_version"]
+    if "instance_health_checks" in value:
+        import capo_pcs.types.instance_health_checks
+
+        out["instanceHealthChecks"] = (
+            capo_pcs.types.instance_health_checks.serialize_aws_json_1_0(
+                value["instance_health_checks"]
+            )
+        )
     return out
 
 
@@ -94,6 +107,14 @@ def deserialize_aws_json_1_0(data: dict) -> RegisterComputeNodeGroupInstanceResp
         )
     if data.get("schedulerVersion") is not None:
         out["scheduler_version"] = data["schedulerVersion"]
+    if data.get("instanceHealthChecks") is not None:
+        import capo_pcs.types.instance_health_checks
+
+        out["instance_health_checks"] = (
+            capo_pcs.types.instance_health_checks.deserialize_aws_json_1_0(
+                data["instanceHealthChecks"]
+            )
+        )
     return out
 
 

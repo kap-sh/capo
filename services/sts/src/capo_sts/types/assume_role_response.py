@@ -23,7 +23,7 @@ class AssumeRoleResponse(TypedDict, closed=True):
     packed_policy_size: NotRequired[
         "capo_sts.types.non_negative_integer_type.nonNegativeIntegerType"
     ]
-    """<p>A percentage value that indicates the packed size of the session policies and session tags combined passed in the request. The request fails if the packed size is greater than 100 percent, which means the policies and tags exceeded the allowed space.</p>"""
+    """<p>The percentage (0-100) of the maximum allowed session token size that the returned session token consumes.</p> <p>This field is deprecated. Use <code>SessionTokenUtilization</code> instead.</p>"""
     source_identity: NotRequired[
         "capo_sts.types.source_identity_type.sourceIdentityType"
     ]

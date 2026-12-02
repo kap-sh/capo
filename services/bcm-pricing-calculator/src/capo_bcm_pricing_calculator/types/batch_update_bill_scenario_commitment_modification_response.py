@@ -17,7 +17,7 @@ class BatchUpdateBillScenarioCommitmentModificationResponse(TypedDict, closed=Tr
     errors: NotRequired[
         "capo_bcm_pricing_calculator.types.batch_update_bill_scenario_commitment_modification_errors.BatchUpdateBillScenarioCommitmentModificationErrors"
     ]
-    """<p> Returns the list of error reasons and commitment line item IDs that could not be updated for the Bill Scenario. </p>"""
+    """<p> Returns the list of error reasons and commitment line item IDs that couldn't be updated for the Bill Scenario. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

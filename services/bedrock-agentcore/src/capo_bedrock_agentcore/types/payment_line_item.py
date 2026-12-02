@@ -1,0 +1,56 @@
+"""Generated from Smithy shape ``com.amazonaws.bedrockagentcore#PaymentLineItem``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import TypedDict
+
+from capo_bedrock_agentcore.errors import DeserializationError
+
+if TYPE_CHECKING:
+    import capo_bedrock_agentcore.types.payment_intent_amount
+    import capo_bedrock_agentcore.types.sku
+
+
+class PaymentLineItem(TypedDict, closed=True):
+    sku: "capo_bedrock_agentcore.types.sku.Sku"
+    """The SKU identifier for this line item."""
+    quantity: "int"
+    """The quantity of this line item. Defaults to 1 if not specified."""
+    amount: "capo_bedrock_agentcore.types.payment_intent_amount.PaymentIntentAmount"
+    """The unit price of one item. The line total is `amount` × `quantity`."""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: PaymentLineItem) -> dict:
+    out: dict = {}
+    out["sku"] = value["sku"]
+    out["quantity"] = value["quantity"]
+    import capo_bedrock_agentcore.types.payment_intent_amount
+
+    out["amount"] = capo_bedrock_agentcore.types.payment_intent_amount.serialize_json(
+        value["amount"]
+    )
+    return out
+
+
+def deserialize_json(data: dict) -> PaymentLineItem:
+    out: PaymentLineItem = {}  # type: ignore[typeddict-item]
+    if data.get("sku") is not None:
+        out["sku"] = data["sku"]
+    else:
+        out["sku"] = ""
+    if data.get("quantity") is not None:
+        out["quantity"] = data["quantity"]
+    else:
+        out["quantity"] = 0
+    if data.get("amount") is not None:
+        import capo_bedrock_agentcore.types.payment_intent_amount
+
+        out["amount"] = (
+            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+                data["amount"]
+            )
+        )
+    else:
+        raise DeserializationError("PaymentLineItem.amount required")
+    return out

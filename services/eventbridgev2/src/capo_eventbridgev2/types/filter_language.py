@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Language used for filter pattern matching."""
+"""<p>Language used for filter pattern matching.</p>"""
 FilterLanguage: TypeAlias = Literal["EVENT_BRIDGE_PATTERN",]
 
 

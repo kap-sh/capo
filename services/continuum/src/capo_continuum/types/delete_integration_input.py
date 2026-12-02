@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class DeleteIntegrationInput(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
-    """The unique identifier of the integration to delete."""
+    """<p>The unique identifier of the integration to delete.</p>"""
 
 
 # --- restJson1 ser/de ---

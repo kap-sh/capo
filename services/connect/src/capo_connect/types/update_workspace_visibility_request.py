@@ -16,7 +16,7 @@ class UpdateWorkspaceVisibilityRequest(TypedDict, closed=True):
     workspace_id: "capo_connect.types.workspace_id.WorkspaceId"
     """<p>The identifier of the workspace.</p>"""
     visibility: "capo_connect.types.visibility.Visibility"
-    """<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>"""
+    """<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_network_firewall.types.encryption_configuration
+    import capo_network_firewall.types.firewall_type
     import capo_network_firewall.types.resource_arn
     import capo_network_firewall.types.resource_name
     import capo_network_firewall.types.update_token
@@ -21,6 +22,8 @@ class UpdateFirewallEncryptionConfigurationRequest(TypedDict, closed=True):
     encryption_configuration: NotRequired[
         "capo_network_firewall.types.encryption_configuration.EncryptionConfiguration"
     ]
+    firewall_type: NotRequired["capo_network_firewall.types.firewall_type.FirewallType"]
+    """<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p> <ul> <li> <p> <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p> </li> <li> <p> <code>FIREWALL</code> - A standard Network Firewall firewall.</p> </li> </ul> <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -38,6 +41,14 @@ def serialize_aws_json_1_0(value: UpdateFirewallEncryptionConfigurationRequest) 
         out["EncryptionConfiguration"] = (
             capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
                 value["encryption_configuration"]
+            )
+        )
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = (
+            capo_network_firewall.types.firewall_type.serialize_aws_json_1_0(
+                value["firewall_type"]
             )
         )
     return out
@@ -61,6 +72,14 @@ def deserialize_aws_json_1_0(
                 data["EncryptionConfiguration"]
             )
         )
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_aws_json_1_0(
+                data["FirewallType"]
+            )
+        )
     return out
 
 
@@ -81,6 +100,12 @@ def serialize_cbor(value: UpdateFirewallEncryptionConfigurationRequest) -> dict:
                 value["encryption_configuration"]
             )
         )
+    if "firewall_type" in value:
+        import capo_network_firewall.types.firewall_type
+
+        out["FirewallType"] = capo_network_firewall.types.firewall_type.serialize_cbor(
+            value["firewall_type"]
+        )
     return out
 
 
@@ -98,6 +123,14 @@ def deserialize_cbor(data: dict) -> UpdateFirewallEncryptionConfigurationRequest
         out["encryption_configuration"] = (
             capo_network_firewall.types.encryption_configuration.deserialize_cbor(
                 data["EncryptionConfiguration"]
+            )
+        )
+    if data.get("FirewallType") is not None:
+        import capo_network_firewall.types.firewall_type
+
+        out["firewall_type"] = (
+            capo_network_firewall.types.firewall_type.deserialize_cbor(
+                data["FirewallType"]
             )
         )
     return out

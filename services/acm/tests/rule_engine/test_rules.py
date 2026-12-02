@@ -309,3 +309,63 @@ def test_acm_acme_fips_in_us_gov_west_1_returns_e():
     params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=False, ServiceType='ACM-ACME')
     with pytest.raises(EndpointError, match=re.escape('FIPS endpoints are not available for ACME operations')):
         resolve(params)
+
+def test_acm_inventory_standard_endpoint_for_us_e():
+    """ACM-INVENTORY standard endpoint for us-east-1"""
+    params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory.us-east-1.api.aws'
+
+def test_acm_inventory_standard_endpoint_for_us_w():
+    """ACM-INVENTORY standard endpoint for us-west-2"""
+    params = EndpointParams(Region='us-west-2', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory.us-west-2.api.aws'
+
+def test_acm_inventory_with_dualstack_enabled_for():
+    """ACM-INVENTORY with DualStack enabled for us-east-1"""
+    params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory.us-east-1.api.aws'
+
+def test_acm_inventory_fips_endpoint_for_us_east_():
+    """ACM-INVENTORY FIPS endpoint for us-east-1"""
+    params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory-fips.us-east-1.api.aws'
+
+def test_acm_inventory_fips_with_dualstack_enable():
+    """ACM-INVENTORY FIPS with DualStack enabled for us-east-1"""
+    params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory-fips.us-east-1.api.aws'
+
+def test_acm_inventory_custom_endpoint():
+    """ACM-INVENTORY custom endpoint"""
+    params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY', Endpoint='https://custom.example.com')
+    result = resolve(params)
+    assert result.url == 'https://custom.example.com'
+
+def test_acm_inventory_standard_endpoint_for_us_g():
+    """ACM-INVENTORY standard endpoint for us-gov-west-1"""
+    params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory.us-gov-west-1.api.aws'
+
+def test_acm_inventory_standard_endpoint_for_cn_n():
+    """ACM-INVENTORY standard endpoint for cn-north-1"""
+    params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn'
+
+def test_acm_inventory_fips_endpoint_for_us_gov_w():
+    """ACM-INVENTORY FIPS endpoint for us-gov-west-1"""
+    params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory-fips.us-gov-west-1.api.aws'
+
+def test_acm_inventory_standard_endpoint_for_us_i():
+    """ACM-INVENTORY standard endpoint for us-iso-east-1"""
+    params = EndpointParams(Region='us-iso-east-1', UseFIPS=False, UseDualStack=False, ServiceType='ACM-INVENTORY')
+    result = resolve(params)
+    assert result.url == 'https://acm-inventory.us-iso-east-1.api.aws.ic.gov'

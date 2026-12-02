@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.authorizer_configuration
     import capo_bedrock_agentcore_control.types.capacity_provider_configuration
     import capo_bedrock_agentcore_control.types.client_token
+    import capo_bedrock_agentcore_control.types.cpu_configurations
     import capo_bedrock_agentcore_control.types.description
     import capo_bedrock_agentcore_control.types.environment_variables_map
     import capo_bedrock_agentcore_control.types.filesystem_configurations
@@ -23,6 +24,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.role_arn
     import capo_bedrock_agentcore_control.types.runtime_hooks_configuration
     import capo_bedrock_agentcore_control.types.tags_map
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
 
 
 class CreateAgentRuntimeRequest(TypedDict, closed=True):
@@ -78,6 +80,10 @@ class CreateAgentRuntimeRequest(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.capacity_provider_configuration.CapacityProviderConfiguration"
     ]
     """<p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>"""
+    cpu_configurations: NotRequired[
+        "capo_bedrock_agentcore_control.types.cpu_configurations.CpuConfigurations"
+    ]
+    """<p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>"""
     tags: NotRequired["capo_bedrock_agentcore_control.types.tags_map.TagsMap"]
     """<p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>"""
     platform_version: NotRequired[
@@ -92,6 +98,10 @@ class CreateAgentRuntimeRequest(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.resource_configurations.ResourceConfigurations"
     ]
     """<p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -182,6 +192,14 @@ def serialize_json(value: CreateAgentRuntimeRequest) -> dict:
                 value["capacity_provider_configuration"]
             )
         )
+    if "cpu_configurations" in value:
+        import capo_bedrock_agentcore_control.types.cpu_configurations
+
+        out["cpuConfigurations"] = (
+            capo_bedrock_agentcore_control.types.cpu_configurations.serialize_json(
+                value["cpu_configurations"]
+            )
+        )
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
@@ -206,6 +224,8 @@ def serialize_json(value: CreateAgentRuntimeRequest) -> dict:
                 value["resource_configurations"]
             )
         )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     return out
 
 
@@ -305,6 +325,14 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeRequest:
                 data["capacityProviderConfiguration"]
             )
         )
+    if data.get("cpuConfigurations") is not None:
+        import capo_bedrock_agentcore_control.types.cpu_configurations
+
+        out["cpu_configurations"] = (
+            capo_bedrock_agentcore_control.types.cpu_configurations.deserialize_json(
+                data["cpuConfigurations"]
+            )
+        )
     if data.get("tags") is not None:
         import capo_bedrock_agentcore_control.types.tags_map
 
@@ -329,6 +357,8 @@ def deserialize_json(data: dict) -> CreateAgentRuntimeRequest:
                 data["resourceConfigurations"]
             )
         )
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     return out
 
 

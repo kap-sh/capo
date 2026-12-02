@@ -16,9 +16,9 @@ class S3BucketMountConfiguration(TypedDict, closed=True):
     prefix: NotRequired["str"]
     """<p>The key prefix to mount. Only objects under this prefix are visible at the mount path. To give each session its own prefix, include <code>{runtimeSessionId}</code> (for example, <code>data/{runtimeSessionId}/</code>). If you omit the prefix, the whole bucket is mounted.</p>"""
     s3_bucket_owner: NotRequired["str"]
-    """<p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>"""
+    """<p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>"""
     s3_bucket_region: NotRequired["str"]
-    """<p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>"""
+    """<p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>"""
 
 
 # --- restJson1 ser/de ---

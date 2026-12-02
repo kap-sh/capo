@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.subnet_id
     import capo_workspaces.types.user_name
     import capo_workspaces.types.volume_encryption_key
+    import capo_workspaces.types.workspace_category
     import capo_workspaces.types.workspace_error_code
     import capo_workspaces.types.workspace_id
     import capo_workspaces.types.workspace_name
@@ -85,6 +86,8 @@ class Workspace(TypedDict, closed=True):
         "capo_workspaces.types.standby_workspaces_properties_list.StandbyWorkspacesPropertiesList"
     ]
     """<p>The properties of the standby WorkSpace</p>"""
+    workspace_category: "capo_workspaces.types.workspace_category.WorkspaceCategory"
+    """<p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -164,6 +167,13 @@ def serialize_aws_json_1_1(value: Workspace) -> dict:
                 value["standby_workspaces_properties"]
             )
         )
+    import capo_workspaces.types.workspace_category
+
+    out["WorkspaceCategory"] = (
+        capo_workspaces.types.workspace_category.serialize_aws_json_1_1(
+            value.get("workspace_category", "PERSONAL")
+        )
+    )
     return out
 
 
@@ -243,6 +253,16 @@ def deserialize_aws_json_1_1(data: dict) -> Workspace:
                 data["StandbyWorkspacesProperties"]
             )
         )
+    if data.get("WorkspaceCategory") is not None:
+        import capo_workspaces.types.workspace_category
+
+        out["workspace_category"] = (
+            capo_workspaces.types.workspace_category.deserialize_aws_json_1_1(
+                data["WorkspaceCategory"]
+            )
+        )
+    else:
+        out["workspace_category"] = "PERSONAL"
     return out
 
 
@@ -323,6 +343,11 @@ def serialize_cbor(value: Workspace) -> dict:
                 value["standby_workspaces_properties"]
             )
         )
+    import capo_workspaces.types.workspace_category
+
+    out["WorkspaceCategory"] = capo_workspaces.types.workspace_category.serialize_cbor(
+        value.get("workspace_category", "PERSONAL")
+    )
     return out
 
 
@@ -402,4 +427,14 @@ def deserialize_cbor(data: dict) -> Workspace:
                 data["StandbyWorkspacesProperties"]
             )
         )
+    if data.get("WorkspaceCategory") is not None:
+        import capo_workspaces.types.workspace_category
+
+        out["workspace_category"] = (
+            capo_workspaces.types.workspace_category.deserialize_cbor(
+                data["WorkspaceCategory"]
+            )
+        )
+    else:
+        out["workspace_category"] = "PERSONAL"
     return out

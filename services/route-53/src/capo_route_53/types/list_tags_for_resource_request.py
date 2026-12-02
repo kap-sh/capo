@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 class ListTagsForResourceRequest(TypedDict, closed=True):
     resource_type: "capo_route_53.types.tag_resource_type.TagResourceType"
-    """<p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>"""
+    """<p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for health check sources is <code>healthchecksource</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>"""
     resource_id: "capo_route_53.types.tag_resource_id.TagResourceId"
     """<p>The ID of the resource for which you want to retrieve tags.</p>"""
 

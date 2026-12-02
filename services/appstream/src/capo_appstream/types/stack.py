@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     import capo_appstream.types.string
     import capo_appstream.types.timestamp
     import capo_appstream.types.user_setting_list
+    import capo_appstream.types.web_authn_redirection
 
 
 class Stack(TypedDict, closed=True):
@@ -65,6 +66,10 @@ class Stack(TypedDict, closed=True):
         "capo_appstream.types.content_redirection.ContentRedirection"
     ]
     """<p>Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.</p>"""
+    web_authn_redirection: NotRequired[
+        "capo_appstream.types.web_authn_redirection.WebAuthnRedirection"
+    ]
+    """<p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>"""
     agent_access_config: NotRequired[
         "capo_appstream.types.agent_access_config.AgentAccessConfig"
     ]
@@ -156,6 +161,14 @@ def serialize_aws_json_1_1(value: Stack) -> dict:
         out["ContentRedirection"] = (
             capo_appstream.types.content_redirection.serialize_aws_json_1_1(
                 value["content_redirection"]
+            )
+        )
+    if "web_authn_redirection" in value:
+        import capo_appstream.types.web_authn_redirection
+
+        out["WebAuthnRedirection"] = (
+            capo_appstream.types.web_authn_redirection.serialize_aws_json_1_1(
+                value["web_authn_redirection"]
             )
         )
     if "agent_access_config" in value:
@@ -261,6 +274,14 @@ def deserialize_aws_json_1_1(data: dict) -> Stack:
                 data["ContentRedirection"]
             )
         )
+    if data.get("WebAuthnRedirection") is not None:
+        import capo_appstream.types.web_authn_redirection
+
+        out["web_authn_redirection"] = (
+            capo_appstream.types.web_authn_redirection.deserialize_aws_json_1_1(
+                data["WebAuthnRedirection"]
+            )
+        )
     if data.get("AgentAccessConfig") is not None:
         import capo_appstream.types.agent_access_config
 
@@ -361,6 +382,14 @@ def serialize_cbor(value: Stack) -> dict:
                 value["content_redirection"]
             )
         )
+    if "web_authn_redirection" in value:
+        import capo_appstream.types.web_authn_redirection
+
+        out["WebAuthnRedirection"] = (
+            capo_appstream.types.web_authn_redirection.serialize_cbor(
+                value["web_authn_redirection"]
+            )
+        )
     if "agent_access_config" in value:
         import capo_appstream.types.agent_access_config
 
@@ -458,6 +487,14 @@ def deserialize_cbor(data: dict) -> Stack:
         out["content_redirection"] = (
             capo_appstream.types.content_redirection.deserialize_cbor(
                 data["ContentRedirection"]
+            )
+        )
+    if data.get("WebAuthnRedirection") is not None:
+        import capo_appstream.types.web_authn_redirection
+
+        out["web_authn_redirection"] = (
+            capo_appstream.types.web_authn_redirection.deserialize_cbor(
+                data["WebAuthnRedirection"]
             )
         )
     if data.get("AgentAccessConfig") is not None:

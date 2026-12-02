@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.pending_deployment_summary
     import capo_sagemaker.types.production_variant_summary_list
     import capo_sagemaker.types.timestamp
+    import capo_sagemaker.types.tracing_config
 
 
 class DescribeEndpointOutput(TypedDict, closed=True):
@@ -67,6 +68,8 @@ class DescribeEndpointOutput(TypedDict, closed=True):
     """<p>An array of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantSummary.html">ProductionVariantSummary</a> objects, one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on <code>ProductionVariants</code>.</p>"""
     metrics_config: NotRequired["capo_sagemaker.types.metrics_config.MetricsConfig"]
     """<p>The configuration parameters for utilization metrics.</p>"""
+    tracing_config: NotRequired["capo_sagemaker.types.tracing_config.TracingConfig"]
+    """<p>The tracing configuration of the endpoint, if its endpoint configuration sets one.</p>"""
     cross_region_traffic_config: NotRequired[
         "capo_sagemaker.types.cross_region_traffic_config.CrossRegionTrafficConfig"
     ]
@@ -166,6 +169,14 @@ def serialize_aws_json_1_1(value: DescribeEndpointOutput) -> dict:
         out["MetricsConfig"] = (
             capo_sagemaker.types.metrics_config.serialize_aws_json_1_1(
                 value["metrics_config"]
+            )
+        )
+    if "tracing_config" in value:
+        import capo_sagemaker.types.tracing_config
+
+        out["TracingConfig"] = (
+            capo_sagemaker.types.tracing_config.serialize_aws_json_1_1(
+                value["tracing_config"]
             )
         )
     if "cross_region_traffic_config" in value:
@@ -273,6 +284,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointOutput:
         out["metrics_config"] = (
             capo_sagemaker.types.metrics_config.deserialize_aws_json_1_1(
                 data["MetricsConfig"]
+            )
+        )
+    if data.get("TracingConfig") is not None:
+        import capo_sagemaker.types.tracing_config
+
+        out["tracing_config"] = (
+            capo_sagemaker.types.tracing_config.deserialize_aws_json_1_1(
+                data["TracingConfig"]
             )
         )
     if data.get("CrossRegionTrafficConfig") is not None:

@@ -35,6 +35,7 @@ import capo_redshift.errors.unsupported_operation_fault
 import capo_redshift.errors.unsupported_option_fault
 import capo_redshift.types.cluster
 import capo_redshift.types.cluster_security_group_name_list
+import capo_redshift.types.identity_configuration
 import capo_redshift.types.modify_cluster_message
 import capo_redshift.types.modify_cluster_result
 import capo_redshift.types.vpc_security_group_id_list

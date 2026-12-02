@@ -11,6 +11,7 @@ from typing_extensions import Never
 import capo_ecr_public._auth._signers
 import capo_ecr_public._auth._sigv4
 import capo_ecr_public._protocol.eventstream
+import capo_ecr_public.errors.conflict_exception
 import capo_ecr_public.errors.image_already_exists_exception
 import capo_ecr_public.errors.image_digest_does_not_match_exception
 import capo_ecr_public.errors.image_tag_already_exists_exception
@@ -22,9 +23,11 @@ import capo_ecr_public.errors.registry_not_found_exception
 import capo_ecr_public.errors.repository_not_found_exception
 import capo_ecr_public.errors.server_exception
 import capo_ecr_public.errors.unsupported_command_exception
+import capo_ecr_public.errors.validation_exception
 import capo_ecr_public.types.image
 import capo_ecr_public.types.put_image_request
 import capo_ecr_public.types.put_image_response
+import capo_ecr_public.types.repository_type
 from capo_ecr_public._protocol.errors import parse_error_metadata_json
 from capo_ecr_public._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ecr_public._services._pipeline import (
@@ -39,6 +42,10 @@ def handle_error(response: zapros.Response) -> Never:
     data = json.loads(response.read())
     code, message = parse_error_metadata_json(response, data)
     match code:
+        case "ConflictException":
+            raise capo_ecr_public.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+                data, message, response=response
+            )
         case "ImageAlreadyExistsException":
             raise capo_ecr_public.errors.image_already_exists_exception.ImageAlreadyExistsException.from_aws_json_1_1(
                 data, message, response=response
@@ -81,6 +88,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "UnsupportedCommandException":
             raise capo_ecr_public.errors.unsupported_command_exception.UnsupportedCommandException.from_aws_json_1_1(
+                data, message, response=response
+            )
+        case "ValidationException":
+            raise capo_ecr_public.errors.validation_exception.ValidationException.from_aws_json_1_1(
                 data, message, response=response
             )
         case _:

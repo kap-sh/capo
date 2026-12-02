@@ -16,7 +16,7 @@ class DimensionValues(TypedDict, closed=True):
     values: NotRequired["capo_cost_explorer.types.values.Values"]
     """<p>The metadata values that you can use to filter and group your results. You can use <code>GetDimensionValues</code> to find specific values.</p>"""
     match_options: NotRequired["capo_cost_explorer.types.match_options.MatchOptions"]
-    """<p>The match options that you can use to filter your results.</p> <p> <code>MatchOptions</code> is only applicable for actions related to cost category and Anomaly Subscriptions. Refer to the documentation for each specific API to see what is supported.</p> <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>"""
+    """<p>The match options that you can use to filter your results.</p> <p>The supported <code>MatchOptions</code> values depend on the operation. Refer to the documentation for each specific API to see what is supported. For example, for <code>Dimensions</code> filters, <code>GetCostAndUsage</code> supports only <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. Other match options are supported only by specific operations, such as cost category rules and anomaly subscriptions.</p> <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---

@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The stage of an opportunity in its lifecycle.</p>"""
 Stage: TypeAlias = Literal[
     "Prospect",
     "Qualified",

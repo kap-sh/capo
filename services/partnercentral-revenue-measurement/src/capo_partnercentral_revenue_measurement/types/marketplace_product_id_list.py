@@ -3,10 +3,10 @@
 from typing import TYPE_CHECKING, TypeAlias
 
 if TYPE_CHECKING:
-    import capo_partnercentral_revenue_measurement.types.marketplace_product_id
+    import capo_partnercentral_revenue_measurement.types.marketplace_product_identifier
 
 MarketplaceProductIdList: TypeAlias = list[
-    "capo_partnercentral_revenue_measurement.types.marketplace_product_id.MarketplaceProductId"
+    "capo_partnercentral_revenue_measurement.types.marketplace_product_identifier.MarketplaceProductIdentifier"
 ]
 
 

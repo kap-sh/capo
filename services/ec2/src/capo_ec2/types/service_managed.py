@@ -9,6 +9,8 @@ ServiceManaged: TypeAlias = Literal[
     "nlb",
     "rnat",
     "rds",
+    "lambda-network-connector",
+    "igw-firewall",
 ]
 
 

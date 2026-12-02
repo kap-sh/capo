@@ -15,19 +15,21 @@ if TYPE_CHECKING:
 
 class PutEventsRequestEntry(TypedDict, closed=True):
     source: "capo_eventbridgev2.types.source.Source"
-    """The source of the event. The `aws.` value prefix is service-reserved and cannot be used as a value."""
+    """<p>The source of the event. The <code>aws.</code> value prefix is service-reserved and cannot be used as a value.</p>"""
     detail_type: "capo_eventbridgev2.types.detail_type.DetailType"
+    """<p>Free-form detail-type classifying an event within its source.</p>"""
     detail: NotRequired["capo_eventbridgev2.types.event_detail.EventDetail"]
-    """The event payload, as a valid JSON string."""
+    """<p>The event payload, as a valid JSON string.</p>"""
     resources: NotRequired[
         "capo_eventbridgev2.types.put_events_resource_list.PutEventsResourceList"
     ]
-    """ARNs of resources the event concerns. Included in the event delivered to subscribers."""
+    """<p>ARNs of resources the event concerns. Included in the event delivered to subscribers.</p>"""
     time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the event occurred. Defaults to the time the service receives the event when omitted."""
+    """<p>The time the event occurred. Defaults to the time the service receives the event when omitted.</p>"""
     system_metadata: NotRequired[
         "capo_eventbridgev2.types.put_events_system_metadata.PutEventsSystemMetadata"
     ]
+    """<p>System metadata for PutEvents entries. ContentType is not applicable (always application/eventbridge+json, set server-side).</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

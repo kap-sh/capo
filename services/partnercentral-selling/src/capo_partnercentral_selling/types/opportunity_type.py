@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The type of an opportunity. Valid values are <code>Net New Business</code>, <code>Flat Renewal</code>, and <code>Expansion</code>.</p>"""
 OpportunityType: TypeAlias = Literal[
     "Net New Business",
     "Flat Renewal",

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Message attribute name. The ceiling is wide enough to hold a JSONata expression, because a name may be a literal or an expression resolved once per delivered event."""
+"""<p>Message attribute name. The ceiling is wide enough to hold a JSONata expression, because a name may be a literal or an expression resolved once per delivered event.</p>"""
 MessageAttributeName: TypeAlias = str

@@ -23,6 +23,7 @@ from ._base import (
 )
 from .access_denied_exception import AccessDeniedException as AccessDeniedException
 from .conflict_exception import ConflictException as ConflictException
+from .dependency_exception import DependencyException as DependencyException
 from .internal_server_exception import (
     InternalServerException as InternalServerException,
 )

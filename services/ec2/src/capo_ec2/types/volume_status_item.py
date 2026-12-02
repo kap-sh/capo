@@ -8,6 +8,7 @@ from capo_ec2._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_ec2.types.initialization_status_details
+    import capo_ec2.types.multi_availability_zone_status_details
     import capo_ec2.types.operator_response
     import capo_ec2.types.string
     import capo_ec2.types.volume_status_actions_list
@@ -45,6 +46,10 @@ class VolumeStatusItem(TypedDict, closed=True):
     """<p>The ID of the Availability Zone.</p>"""
     operator: NotRequired["capo_ec2.types.operator_response.OperatorResponse"]
     """<p>The service provider that manages the resource.</p>"""
+    multi_availability_zone_status_details: NotRequired[
+        "capo_ec2.types.multi_availability_zone_status_details.MultiAvailabilityZoneStatusDetails"
+    ]
+    """<p>The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -99,6 +104,14 @@ def serialize_ec2_query(
 
         capo_ec2.types.operator_response.serialize_ec2_query(
             value["operator"], pairs, f"{key_prefix}Operator"
+        )
+    if "multi_availability_zone_status_details" in value:
+        import capo_ec2.types.multi_availability_zone_status_details
+
+        capo_ec2.types.multi_availability_zone_status_details.serialize_ec2_query(
+            value["multi_availability_zone_status_details"],
+            pairs,
+            f"{key_prefix}MultiAvailabilityZoneStatusDetails",
         )
 
 
@@ -163,5 +176,16 @@ def deserialize_ec2_query(el: Element) -> VolumeStatusItem:
 
         out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
             child_operator
+        )
+    child_multi_availability_zone_status_details = el.find(
+        "multiAvailabilityZoneStatusDetails"
+    )
+    if child_multi_availability_zone_status_details is not None:
+        import capo_ec2.types.multi_availability_zone_status_details
+
+        out["multi_availability_zone_status_details"] = (
+            capo_ec2.types.multi_availability_zone_status_details.deserialize_ec2_query(
+                child_multi_availability_zone_status_details
+            )
         )
     return out

@@ -41,6 +41,7 @@ import capo_quicksight.types.row_level_permission_data_set
 import capo_quicksight.types.row_level_permission_tag_configuration
 import capo_quicksight.types.semantic_model_configuration
 import capo_quicksight.types.tag_list
+import capo_quicksight.types.unmaterialized_calculated_column_list
 from capo_quicksight._protocol.errors import parse_error_metadata_json
 from capo_quicksight._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_quicksight._services._pipeline import (

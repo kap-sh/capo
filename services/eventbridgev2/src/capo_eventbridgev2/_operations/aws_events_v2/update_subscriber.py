@@ -27,6 +27,7 @@ import capo_eventbridgev2.types.point_in_time_configuration
 import capo_eventbridgev2.types.resume_position
 import capo_eventbridgev2.types.retry_policy
 import capo_eventbridgev2.types.starting_position
+import capo_eventbridgev2.types.subscriber_details
 import capo_eventbridgev2.types.subscriber_state
 import capo_eventbridgev2.types.timestamp
 import capo_eventbridgev2.types.transformer

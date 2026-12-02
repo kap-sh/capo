@@ -16,6 +16,7 @@ import capo_efs.errors.bad_request
 import capo_efs.errors.file_system_not_found
 import capo_efs.errors.internal_server_error
 import capo_efs.errors.replication_not_found
+import capo_efs.errors.throttling_exception
 import capo_efs.types.delete_replication_configuration_request
 import capo_efs.types.deletion_mode
 from capo_efs._protocol.errors import parse_error_metadata_json
@@ -46,6 +47,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ReplicationNotFound":
             raise capo_efs.errors.replication_not_found.ReplicationNotFound.from_json(
+                data, message, response=response
+            )
+        case "ThrottlingException":
+            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
                 data, message, response=response
             )
         case _:

@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 from capo_rtbfabric.errors import DeserializationError
 
@@ -25,6 +25,8 @@ class UpdateLinkRoutingRuleRequest(TypedDict, closed=True):
     """<p>The updated priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>"""
     conditions: "capo_rtbfabric.types.rule_condition.RuleCondition"
     """<p>The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>"""
+    client_token: NotRequired["str"]
+    """<p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -36,6 +38,8 @@ def serialize_json(value: UpdateLinkRoutingRuleRequest) -> dict:
     out["conditions"] = capo_rtbfabric.types.rule_condition.serialize_json(
         value["conditions"]
     )
+    if "client_token" in value:
+        out["clientToken"] = value["client_token"]
     return out
 
 
@@ -53,4 +57,6 @@ def deserialize_json(data: dict) -> UpdateLinkRoutingRuleRequest:
         )
     else:
         raise DeserializationError("UpdateLinkRoutingRuleRequest.conditions required")
+    if data.get("clientToken") is not None:
+        out["client_token"] = data["clientToken"]
     return out

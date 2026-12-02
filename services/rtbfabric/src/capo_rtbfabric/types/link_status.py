@@ -16,6 +16,8 @@ LinkStatus: TypeAlias = Literal[
     "PENDING_ISOLATION",
     "ISOLATED",
     "PENDING_RESTORATION",
+    "CREATE_FAILED",
+    "DELETE_FAILED",
 ]
 
 

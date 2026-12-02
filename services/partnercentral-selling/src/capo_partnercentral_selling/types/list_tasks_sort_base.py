@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class ListTasksSortBase(TypedDict, closed=True):
     sort_order: "capo_partnercentral_selling.types.sort_order.SortOrder"
-    """<p> Determines the order in which the sorted results are presented. </p>"""
+    """<p>Determines the order in which the sorted results are presented.</p>"""
     sort_by: "capo_partnercentral_selling.types.list_tasks_sort_name.ListTasksSortName"
-    """<p> Specifies the field by which the task list should be sorted. </p>"""
+    """<p>Specifies the field by which the task list should be sorted.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

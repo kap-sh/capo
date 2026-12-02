@@ -22,6 +22,7 @@ class ListOpportunityFromEngagementTasksRequest(TypedDict, closed=True):
     sort: NotRequired[
         "capo_partnercentral_selling.types.list_tasks_sort_base.ListTasksSortBase"
     ]
+    """<p>Specifies how to sort the returned tasks. You can sort by the time that the tasks started.</p>"""
     catalog: "capo_partnercentral_selling.types.catalog_identifier.CatalogIdentifier"
     """<p>Specifies the catalog related to the request. Valid values are <code>AWS</code> for production environments and <code>Sandbox</code> for testing or development purposes. The catalog determines which environment the task data is retrieved from.</p>"""
     task_status: NotRequired[

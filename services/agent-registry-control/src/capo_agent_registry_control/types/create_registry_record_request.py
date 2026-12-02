@@ -4,8 +4,6 @@ from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
-from capo_agent_registry_control.errors import DeserializationError
-
 if TYPE_CHECKING:
     import capo_agent_registry_control.types.client_token
     import capo_agent_registry_control.types.custom_metadata_document
@@ -14,6 +12,7 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.provenance_list
     import capo_agent_registry_control.types.record_type
     import capo_agent_registry_control.types.registry_identifier
+    import capo_agent_registry_control.types.registry_record_artifact_upload
     import capo_agent_registry_control.types.registry_record_display_name
     import capo_agent_registry_control.types.registry_record_name
     import capo_agent_registry_control.types.registry_record_version
@@ -37,8 +36,14 @@ class CreateRegistryRecordRequest(TypedDict, closed=True):
     """<p>The description of the registry record</p>"""
     record_type: "capo_agent_registry_control.types.record_type.RecordType"
     """<p>The type of the registry record, which determines the descriptor format</p>"""
-    descriptors: "capo_agent_registry_control.types.descriptors.Descriptors"
+    descriptors: NotRequired[
+        "capo_agent_registry_control.types.descriptors.Descriptors"
+    ]
     """<p>The typed descriptor content for the registry record</p>"""
+    artifact: NotRequired[
+        "capo_agent_registry_control.types.registry_record_artifact_upload.RegistryRecordArtifactUpload"
+    ]
+    """<p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>"""
     record_version: NotRequired[
         "capo_agent_registry_control.types.registry_record_version.RegistryRecordVersion"
     ]
@@ -72,11 +77,22 @@ def serialize_json(value: CreateRegistryRecordRequest) -> dict:
     out["recordType"] = capo_agent_registry_control.types.record_type.serialize_json(
         value["record_type"]
     )
-    import capo_agent_registry_control.types.descriptors
+    if "descriptors" in value:
+        import capo_agent_registry_control.types.descriptors
 
-    out["descriptors"] = capo_agent_registry_control.types.descriptors.serialize_json(
-        value["descriptors"]
-    )
+        out["descriptors"] = (
+            capo_agent_registry_control.types.descriptors.serialize_json(
+                value["descriptors"]
+            )
+        )
+    if "artifact" in value:
+        import capo_agent_registry_control.types.registry_record_artifact_upload
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.registry_record_artifact_upload.serialize_json(
+                value["artifact"]
+            )
+        )
     if "record_version" in value:
         out["recordVersion"] = value["record_version"]
     if "client_token" in value:
@@ -132,8 +148,14 @@ def deserialize_json(data: dict) -> CreateRegistryRecordRequest:
                 data["descriptors"]
             )
         )
-    else:
-        raise DeserializationError("CreateRegistryRecordRequest.descriptors required")
+    if data.get("artifact") is not None:
+        import capo_agent_registry_control.types.registry_record_artifact_upload
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.registry_record_artifact_upload.deserialize_json(
+                data["artifact"]
+            )
+        )
     if data.get("recordVersion") is not None:
         out["record_version"] = data["recordVersion"]
     if data.get("clientToken") is not None:
@@ -167,6 +189,14 @@ def redact_sensitive(value: CreateRegistryRecordRequest) -> dict[str, Any]:
         out["descriptors"] = (
             capo_agent_registry_control.types.descriptors.redact_sensitive(
                 value["descriptors"]
+            )
+        )
+    if "artifact" in value:
+        import capo_agent_registry_control.types.registry_record_artifact_upload
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.registry_record_artifact_upload.redact_sensitive(
+                value["artifact"]
             )
         )
     if "custom_metadata" in value:

@@ -8,6 +8,7 @@ from capo_elastic_load_balancing_v2._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum
+    import capo_elastic_load_balancing_v2.types.client_certificate_identity_filters
     import capo_elastic_load_balancing_v2.types.ignore_client_certificate_expiry
     import capo_elastic_load_balancing_v2.types.mode
     import capo_elastic_load_balancing_v2.types.trust_store_arn
@@ -16,7 +17,7 @@ if TYPE_CHECKING:
 
 class MutualAuthenticationAttributes(TypedDict, closed=True):
     mode: NotRequired["capo_elastic_load_balancing_v2.types.mode.Mode"]
-    """<p>The client certificate handling method. Options are <code>off</code>, <code>passthrough</code> or <code>verify</code>. The default value is <code>off</code>.</p>"""
+    """<p>The client certificate handling method. The default value is <code>off</code>.</p> <p>[Application Load Balancers] The possible values are <code>off</code>, <code>passthrough</code>, and <code>verify</code>.</p> <p>[Network Load Balancers] The possible values are <code>off</code> and <code>verify</code>.</p>"""
     trust_store_arn: NotRequired[
         "capo_elastic_load_balancing_v2.types.trust_store_arn.TrustStoreArn"
     ]
@@ -33,6 +34,10 @@ class MutualAuthenticationAttributes(TypedDict, closed=True):
         "capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum.AdvertiseTrustStoreCaNamesEnum"
     ]
     """<p>Indicates whether trust store CA certificate names are advertised.</p>"""
+    client_certificate_identity_filters: NotRequired[
+        "capo_elastic_load_balancing_v2.types.client_certificate_identity_filters.ClientCertificateIdentityFilters"
+    ]
+    """<p>[Network Load Balancers] The client certificate identity filters. The load balancer admits a connection only if the client certificate matches at least one filter. If you don't specify any filters, the load balancer admits every client certificate that passes trust store validation and revocation checks.</p> <p>You can specify filters only when the mode is <code>verify</code>. You can specify up to 100 filters per listener.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -67,6 +72,14 @@ def serialize_query(
             pairs,
             f"{key_prefix}AdvertiseTrustStoreCaNames",
         )
+    if "client_certificate_identity_filters" in value:
+        import capo_elastic_load_balancing_v2.types.client_certificate_identity_filters
+
+        capo_elastic_load_balancing_v2.types.client_certificate_identity_filters.serialize_query(
+            value["client_certificate_identity_filters"],
+            pairs,
+            f"{key_prefix}ClientCertificateIdentityFilters",
+        )
 
 
 def deserialize_query(el: Element) -> MutualAuthenticationAttributes:
@@ -98,6 +111,17 @@ def deserialize_query(el: Element) -> MutualAuthenticationAttributes:
         out["advertise_trust_store_ca_names"] = (
             capo_elastic_load_balancing_v2.types.advertise_trust_store_ca_names_enum.deserialize_query(
                 child_advertise_trust_store_ca_names
+            )
+        )
+    child_client_certificate_identity_filters = el.find(
+        "ClientCertificateIdentityFilters"
+    )
+    if child_client_certificate_identity_filters is not None:
+        import capo_elastic_load_balancing_v2.types.client_certificate_identity_filters
+
+        out["client_certificate_identity_filters"] = (
+            capo_elastic_load_balancing_v2.types.client_certificate_identity_filters.deserialize_query(
+                child_client_certificate_identity_filters
             )
         )
     return out

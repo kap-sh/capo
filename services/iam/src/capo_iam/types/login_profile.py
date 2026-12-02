@@ -23,7 +23,7 @@ class LoginProfile(TypedDict, closed=True):
     max_signin_session_duration: NotRequired[
         "capo_iam.types.max_signin_session_duration_type.maxSigninSessionDurationType"
     ]
-    """<p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the user.</p> <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>"""
+    """<p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile (the user name and password).</p> <p>This setting applies only to sessions created through OAuth-based flows (<code>signin:CreateOAuth2Token</code>). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.</p> <p>If no value is configured, the existing sign-in session behavior applies.</p>"""
 
 
 # --- awsQuery ser/de ---

@@ -115,6 +115,14 @@ def redact_sensitive(value: UpdatedMcpServerDescriptorFields) -> dict[str, Any]:
                 value["data"]
             )
         )
+    if "source" in value:
+        import capo_agent_registry_control.types.updated_descriptor_source
+
+        out["source"] = (
+            capo_agent_registry_control.types.updated_descriptor_source.redact_sensitive(
+                value["source"]
+            )
+        )
     if "additional_data" in value:
         import capo_agent_registry_control.types.updated_mcp_server_additional_data
 

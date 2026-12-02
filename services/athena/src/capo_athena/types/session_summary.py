@@ -25,8 +25,8 @@ class SessionSummary(TypedDict, closed=True):
     """<p>Contains information about the session status.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SessionSummary) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: SessionSummary) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["SessionId"] = value["session_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SessionSummary) -> dict:
     if "engine_version" in value:
         import capo_athena.types.engine_version
 
-        out["EngineVersion"] = capo_athena.types.engine_version.serialize_aws_json_1_1(
+        out["EngineVersion"] = capo_athena.types.engine_version.serialize_json(
             value["engine_version"]
         )
     if "notebook_version" in value:
@@ -43,13 +43,11 @@ def serialize_aws_json_1_1(value: SessionSummary) -> dict:
     if "status" in value:
         import capo_athena.types.session_status
 
-        out["Status"] = capo_athena.types.session_status.serialize_aws_json_1_1(
-            value["status"]
-        )
+        out["Status"] = capo_athena.types.session_status.serialize_json(value["status"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SessionSummary:
+def deserialize_json(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -58,17 +56,15 @@ def deserialize_aws_json_1_1(data: dict) -> SessionSummary:
     if data.get("EngineVersion") is not None:
         import capo_athena.types.engine_version
 
-        out["engine_version"] = (
-            capo_athena.types.engine_version.deserialize_aws_json_1_1(
-                data["EngineVersion"]
-            )
+        out["engine_version"] = capo_athena.types.engine_version.deserialize_json(
+            data["EngineVersion"]
         )
     if data.get("NotebookVersion") is not None:
         out["notebook_version"] = data["NotebookVersion"]
     if data.get("Status") is not None:
         import capo_athena.types.session_status
 
-        out["status"] = capo_athena.types.session_status.deserialize_aws_json_1_1(
+        out["status"] = capo_athena.types.session_status.deserialize_json(
             data["Status"]
         )
     return out

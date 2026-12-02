@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_pcs.types.accounting
     import capo_pcs.types.cgroup_custom_settings
+    import capo_pcs.types.job_submit_plugin_list
     import capo_pcs.types.jwt_auth
     import capo_pcs.types.slurm_auth_key
     import capo_pcs.types.slurm_custom_settings
@@ -29,6 +30,10 @@ class ClusterSlurmConfiguration(TypedDict, closed=True):
         "capo_pcs.types.cgroup_custom_settings.CgroupCustomSettings"
     ]
     """<p>Additional Cgroup-specific configuration that directly maps to Cgroup settings.</p>"""
+    job_submit_plugins: NotRequired[
+        "capo_pcs.types.job_submit_plugin_list.JobSubmitPluginList"
+    ]
+    """<p>The job submit plugins to run on the cluster controller. Use job submit plugins to execute custom scripts during job submission and job modification to validate or modify the job's configuration. Custom scripts can accept or reject jobs based on their configuration or modify the configuration before job execution.</p>"""
     auth_key: NotRequired["capo_pcs.types.slurm_auth_key.SlurmAuthKey"]
     """<p>The shared Slurm key for authentication, also known as the <b>cluster secret</b>.</p>"""
     jwt_auth: NotRequired["capo_pcs.types.jwt_auth.JwtAuth"]
@@ -66,6 +71,14 @@ def serialize_aws_json_1_0(value: ClusterSlurmConfiguration) -> dict:
         out["cgroupCustomSettings"] = (
             capo_pcs.types.cgroup_custom_settings.serialize_aws_json_1_0(
                 value["cgroup_custom_settings"]
+            )
+        )
+    if "job_submit_plugins" in value:
+        import capo_pcs.types.job_submit_plugin_list
+
+        out["jobSubmitPlugins"] = (
+            capo_pcs.types.job_submit_plugin_list.serialize_aws_json_1_0(
+                value["job_submit_plugins"]
             )
         )
     if "auth_key" in value:
@@ -121,6 +134,14 @@ def deserialize_aws_json_1_0(data: dict) -> ClusterSlurmConfiguration:
         out["cgroup_custom_settings"] = (
             capo_pcs.types.cgroup_custom_settings.deserialize_aws_json_1_0(
                 data["cgroupCustomSettings"]
+            )
+        )
+    if data.get("jobSubmitPlugins") is not None:
+        import capo_pcs.types.job_submit_plugin_list
+
+        out["job_submit_plugins"] = (
+            capo_pcs.types.job_submit_plugin_list.deserialize_aws_json_1_0(
+                data["jobSubmitPlugins"]
             )
         )
     if data.get("authKey") is not None:

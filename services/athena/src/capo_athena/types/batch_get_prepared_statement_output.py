@@ -20,14 +20,14 @@ class BatchGetPreparedStatementOutput(TypedDict, closed=True):
     """<p>A list of one or more prepared statements that were requested but could not be returned.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetPreparedStatementOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: BatchGetPreparedStatementOutput) -> dict:
     out: dict = {}
     if "prepared_statements" in value:
         import capo_athena.types.prepared_statement_details_list
 
         out["PreparedStatements"] = (
-            capo_athena.types.prepared_statement_details_list.serialize_aws_json_1_1(
+            capo_athena.types.prepared_statement_details_list.serialize_json(
                 value["prepared_statements"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: BatchGetPreparedStatementOutput) -> dict:
         import capo_athena.types.unprocessed_prepared_statement_name_list
 
         out["UnprocessedPreparedStatementNames"] = (
-            capo_athena.types.unprocessed_prepared_statement_name_list.serialize_aws_json_1_1(
+            capo_athena.types.unprocessed_prepared_statement_name_list.serialize_json(
                 value["unprocessed_prepared_statement_names"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchGetPreparedStatementOutput:
+def deserialize_json(data: dict) -> BatchGetPreparedStatementOutput:
     out: BatchGetPreparedStatementOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreparedStatements") is not None:
         import capo_athena.types.prepared_statement_details_list
 
         out["prepared_statements"] = (
-            capo_athena.types.prepared_statement_details_list.deserialize_aws_json_1_1(
+            capo_athena.types.prepared_statement_details_list.deserialize_json(
                 data["PreparedStatements"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetPreparedStatementOutput:
         import capo_athena.types.unprocessed_prepared_statement_name_list
 
         out["unprocessed_prepared_statement_names"] = (
-            capo_athena.types.unprocessed_prepared_statement_name_list.deserialize_aws_json_1_1(
+            capo_athena.types.unprocessed_prepared_statement_name_list.deserialize_json(
                 data["UnprocessedPreparedStatementNames"]
             )
         )

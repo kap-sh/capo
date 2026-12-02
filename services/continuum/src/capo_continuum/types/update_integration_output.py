@@ -21,9 +21,9 @@ class UpdateIntegrationOutput(TypedDict, closed=True):
     integration_type: "capo_continuum.types.integration_type.IntegrationType"
     provider_details: "capo_continuum.types.provider_details.ProviderDetails"
     created_at: "datetime.datetime"
-    """When the integration was created."""
+    """<p>When the integration was created.</p>"""
     updated_at: "datetime.datetime"
-    """When the integration was last updated."""
+    """<p>When the integration was last updated.</p>"""
 
 
 # --- restJson1 ser/de ---

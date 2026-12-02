@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 class GetOfferOutput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
-    """<p>The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See <code>Locale</code> for details.</p>"""
+    """<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>"""
     offer_id: "capo_marketplace_discovery.types.offer_id.OfferId"
     """<p>The unique identifier of the offer.</p>"""
     catalog: "capo_marketplace_discovery.types.catalog.Catalog"
@@ -30,11 +30,11 @@ class GetOfferOutput(TypedDict, closed=True):
     offer_name: NotRequired[
         "capo_marketplace_discovery.types.nullable_string.NullableString"
     ]
-    """<p>The display name of the offer. This is free-form text provided by the seller.</p>"""
+    """<p>The display name of the offer. The seller provides this free-form text.</p>"""
     expiration_time: NotRequired["datetime.datetime"]
-    """<p>The date and time until when the offer can be procured. This value is null for offers that never expire.</p>"""
+    """<p>The date and time until which you can procure the offer. This value is null for offers that never expire.</p>"""
     available_from_time: NotRequired["datetime.datetime"]
-    """<p>The date and time when the offer became available to the buyer.</p>"""
+    """<p>The date and time when the offer became available to you.</p>"""
     seller_of_record: (
         "capo_marketplace_discovery.types.seller_information.SellerInformation"
     )
@@ -44,15 +44,15 @@ class GetOfferOutput(TypedDict, closed=True):
     agreement_proposal_id: (
         "capo_marketplace_discovery.types.agreement_resource_id.AgreementResourceId"
     )
-    """<p>An encoded string to be passed by the acceptor of the terms when creating an agreement.</p>"""
+    """<p>An encoded string that you pass when you accept the terms and create an agreement.</p>"""
     replacement_agreement_id: NotRequired[
         "capo_marketplace_discovery.types.agreement_resource_id.AgreementResourceId"
     ]
-    """<p>The identifier of the existing agreement that this offer would replace. Enables agreement-based offer functionality.</p>"""
+    """<p>The identifier of the existing agreement that this offer would replace.</p>"""
     pricing_model: "capo_marketplace_discovery.types.pricing_model.PricingModel"
-    """<p>The pricing model that determines how buyers are charged, such as usage-based, contract, BYOL, or free.</p>"""
+    """<p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>"""
     badges: "capo_marketplace_discovery.types.purchase_option_badge_list.PurchaseOptionBadgeList"
-    """<p>Badges indicating special attributes of the offer, such as private pricing, future dated, or replacement offer.</p>"""
+    """<p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>"""
 
 
 # --- restJson1 ser/de ---

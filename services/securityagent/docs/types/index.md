@@ -118,6 +118,7 @@
 - [CloudWatchLog](cloud_watch_log.md)
 - [CodeLocation](code_location.md)
 - [CodeLocationList](code_location_list.md)
+- [CodeRemediationJobStatus](code_remediation_job_status.md)
 - [CodeRemediationStrategy](code_remediation_strategy.md)
 - [CodeRemediationTask](code_remediation_task.md)
 - [CodeRemediationTaskDetails](code_remediation_task_details.md)

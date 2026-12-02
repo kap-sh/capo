@@ -16,30 +16,26 @@ class EncryptionConfiguration(TypedDict, closed=True):
     """<p>For <code>SSE_KMS</code> and <code>CSE_KMS</code>, this is the KMS key ARN or ID.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_athena.types.encryption_option
 
-    out["EncryptionOption"] = (
-        capo_athena.types.encryption_option.serialize_aws_json_1_1(
-            value["encryption_option"]
-        )
+    out["EncryptionOption"] = capo_athena.types.encryption_option.serialize_json(
+        value["encryption_option"]
     )
     if "kms_key" in value:
         out["KmsKey"] = value["kms_key"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
+def deserialize_json(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionOption") is not None:
         import capo_athena.types.encryption_option
 
-        out["encryption_option"] = (
-            capo_athena.types.encryption_option.deserialize_aws_json_1_1(
-                data["EncryptionOption"]
-            )
+        out["encryption_option"] = capo_athena.types.encryption_option.deserialize_json(
+            data["EncryptionOption"]
         )
     else:
         import typing

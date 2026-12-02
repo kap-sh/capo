@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from typing import Any
+from urllib.parse import quote
 
 import zapros
 from typing_extensions import Never
@@ -31,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_athena.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_athena.errors.internal_server_exception.InternalServerException.from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_json(
                 data, message, response=response
             )
         case _:
@@ -45,7 +46,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput:
-    out: capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput = capo_athena.types.get_capacity_reservation_output.deserialize_aws_json_1_1(
+    out: capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput = capo_athena.types.get_capacity_reservation_output.deserialize_json(
         json.loads(response.read())
     )
     return out
@@ -54,7 +55,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput:
-    out: capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput = capo_athena.types.get_capacity_reservation_output.deserialize_aws_json_1_1(
+    out: capo_athena.types.get_capacity_reservation_output.GetCapacityReservationOutput = capo_athena.types.get_capacity_reservation_output.deserialize_json(
         json.loads(await response.aread())
     )
     return out
@@ -100,15 +101,11 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = endpoint.url.rstrip("/") + "/capacity-reservations/{Name}"
+    url = url.replace("{Name}", quote(input_["name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
-    headers["X-Amz-Target"] = "AmazonAthena.GetCapacityReservation"
-    body: bytes | None = json.dumps(
-        capo_athena.types.get_capacity_reservation_input.serialize_aws_json_1_1(input_),
-        allow_nan=False,
-    ).encode()
-    headers["content-type"] = "application/x-amz-json-1.1"
+    body: bytes | None = b""
     signer = (
         None
         if options.anonymous
@@ -118,7 +115,7 @@ def build_request(
     for k, v in params:
         normalized_url.search_params.append(k, v)
     return zapros.Request(
-        normalized_url, "POST", headers=headers, body=body, context={"signer": signer}
+        normalized_url, "GET", headers=headers, body=body, context={"signer": signer}
     )
 
 

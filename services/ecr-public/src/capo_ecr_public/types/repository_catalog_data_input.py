@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_ecr_public.types.about_text
     import capo_ecr_public.types.architecture_list
+    import capo_ecr_public.types.category_list
     import capo_ecr_public.types.logo_image_blob
     import capo_ecr_public.types.operating_system_list
     import capo_ecr_public.types.repository_description
@@ -32,6 +33,8 @@ class RepositoryCatalogDataInput(TypedDict, closed=True):
     """<p>A detailed description of the contents of the repository. It's publicly visible in the Amazon ECR Public Gallery. The text must be in markdown format.</p>"""
     usage_text: NotRequired["capo_ecr_public.types.usage_text.UsageText"]
     """<p>Detailed information about how to use the contents of the repository. It's publicly visible in the Amazon ECR Public Gallery. The usage text provides context, support information, and additional usage details for users of the repository. The text must be in markdown format.</p>"""
+    categories: NotRequired["capo_ecr_public.types.category_list.CategoryList"]
+    """<p>The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -67,6 +70,12 @@ def serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
         out["aboutText"] = value["about_text"]
     if "usage_text" in value:
         out["usageText"] = value["usage_text"]
+    if "categories" in value:
+        import capo_ecr_public.types.category_list
+
+        out["categories"] = capo_ecr_public.types.category_list.serialize_aws_json_1_1(
+            value["categories"]
+        )
     return out
 
 
@@ -102,4 +111,12 @@ def deserialize_aws_json_1_1(data: dict) -> RepositoryCatalogDataInput:
         out["about_text"] = data["aboutText"]
     if data.get("usageText") is not None:
         out["usage_text"] = data["usageText"]
+    if data.get("categories") is not None:
+        import capo_ecr_public.types.category_list
+
+        out["categories"] = (
+            capo_ecr_public.types.category_list.deserialize_aws_json_1_1(
+                data["categories"]
+            )
+        )
     return out

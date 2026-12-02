@@ -19,19 +19,19 @@ class CreateSystemTableConfigurationInput(TypedDict, closed=True):
     table_name: "capo_athena.types.system_table_name.SystemTableName"
     """<p>The system table configuration to create. The only accepted value is <code>ALL</code>, the reserved keyword that enables all system tables for the account.</p>"""
     kms_key_arn: NotRequired["capo_athena.types.kms_key_arn.KmsKeyArn"]
-    """<p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>"""
     tags: NotRequired["capo_athena.types.tag_list.TagList"]
     """<p>The tags to add to the system table configuration.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSystemTableConfigurationInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateSystemTableConfigurationInput) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     import capo_athena.types.system_table_name
 
-    out["TableName"] = capo_athena.types.system_table_name.serialize_aws_json_1_1(
+    out["TableName"] = capo_athena.types.system_table_name.serialize_json(
         value["table_name"]
     )
     if "kms_key_arn" in value:
@@ -39,21 +39,19 @@ def serialize_aws_json_1_1(value: CreateSystemTableConfigurationInput) -> dict:
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CreateSystemTableConfigurationInput:
+def deserialize_json(data: dict) -> CreateSystemTableConfigurationInput:
     out: CreateSystemTableConfigurationInput = {}  # type: ignore[typeddict-item]
     if data.get("ClientRequestToken") is not None:
         out["client_request_token"] = data["ClientRequestToken"]
     if data.get("TableName") is not None:
         import capo_athena.types.system_table_name
 
-        out["table_name"] = (
-            capo_athena.types.system_table_name.deserialize_aws_json_1_1(
-                data["TableName"]
-            )
+        out["table_name"] = capo_athena.types.system_table_name.deserialize_json(
+            data["TableName"]
         )
     else:
         import typing
@@ -66,5 +64,5 @@ def deserialize_aws_json_1_1(data: dict) -> CreateSystemTableConfigurationInput:
     if data.get("Tags") is not None:
         import capo_athena.types.tag_list
 
-        out["tags"] = capo_athena.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_athena.types.tag_list.deserialize_json(data["Tags"])
     return out

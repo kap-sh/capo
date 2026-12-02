@@ -27,6 +27,8 @@ class InstanceSecondaryInterfaceAttachment(TypedDict, closed=True):
     """<p>The attachment state.</p>"""
     network_card_index: NotRequired["capo_ec2.types.integer.Integer"]
     """<p>The index of the network card.</p>"""
+    ena_queue_count: NotRequired["capo_ec2.types.integer.Integer"]
+    """<p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -63,6 +65,8 @@ def serialize_ec2_query(
         pairs.append(
             (f"{key_prefix}NetworkCardIndex", str(value["network_card_index"]))
         )
+    if "ena_queue_count" in value:
+        pairs.append((f"{key_prefix}EnaQueueCount", str(value["ena_queue_count"])))
 
 
 def deserialize_ec2_query(el: Element) -> InstanceSecondaryInterfaceAttachment:
@@ -95,4 +99,7 @@ def deserialize_ec2_query(el: Element) -> InstanceSecondaryInterfaceAttachment:
     child_network_card_index = el.find("networkCardIndex")
     if child_network_card_index is not None:
         out["network_card_index"] = int(child_network_card_index.text or "")
+    child_ena_queue_count = el.find("enaQueueCount")
+    if child_ena_queue_count is not None:
+        out["ena_queue_count"] = int(child_ena_queue_count.text or "")
     return out

@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-AnyResourceSupportedTypes: TypeAlias = Literal["TABLE",]
+AnyResourceSupportedTypes: TypeAlias = Literal[
+    "TABLE",
+    "ALL",
+]
 
 
 # --- restJson1 ser/de ---

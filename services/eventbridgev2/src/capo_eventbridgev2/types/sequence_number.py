@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Sequence number assigned to the message for ordering within the message group."""
+"""<p>Sequence number assigned to the message for ordering within the message group.</p>"""
 SequenceNumber: TypeAlias = str

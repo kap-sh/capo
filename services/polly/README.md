@@ -18,9 +18,9 @@ from capo_polly import AsyncPollyClient
 
 async def main():
     async with AsyncPollyClient() as polly:
-        # Example: call the delete_lexicon operation
-        response = await polly.delete_lexicon()
-        print(response)
+        # Example: call the create_voice operation
+        response = await polly.create_voice()
+        print(response["voice"])
 ```
 
 ## Pagination
@@ -89,14 +89,14 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_polly import AsyncPollyClient
-from capo_polly.error import LexiconNotFoundException
+from capo_polly.error import AccessDeniedException
 
 
 async def main():
     async with AsyncPollyClient() as polly:
         try:
-            await polly.delete_lexicon()
-        except LexiconNotFoundException as e:
+            await polly.create_voice()
+        except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
 ```
@@ -116,11 +116,11 @@ from capo_polly import AsyncPollyClient
 async def main():
     async with AsyncPollyClient() as polly:
         # Default: 3 attempts for every operation
-        response = await polly.delete_lexicon()
+        response = await polly.create_voice()
 
         # Override per operation
-        response = await polly.delete_lexicon(config_overrides={"retry_max_attempts": 5})
+        response = await polly.create_voice(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await polly.delete_lexicon(config_overrides={"retry_max_attempts": 1})
+        response = await polly.create_voice(config_overrides={"retry_max_attempts": 1})
 ```

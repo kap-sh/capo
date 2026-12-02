@@ -19,8 +19,8 @@ class Database(TypedDict, closed=True):
     """<p>A set of custom key/value pairs.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Database) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: Database) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -28,13 +28,13 @@ def serialize_aws_json_1_1(value: Database) -> dict:
     if "parameters" in value:
         import capo_athena.types.parameters_map
 
-        out["Parameters"] = capo_athena.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_athena.types.parameters_map.serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Database:
+def deserialize_json(data: dict) -> Database:
     out: Database = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> Database:
     if data.get("Parameters") is not None:
         import capo_athena.types.parameters_map
 
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_aws_json_1_1(
+        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
             data["Parameters"]
         )
     return out

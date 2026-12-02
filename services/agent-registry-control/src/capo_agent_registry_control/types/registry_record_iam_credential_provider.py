@@ -16,11 +16,11 @@ class RegistryRecordIamCredentialProvider(TypedDict, closed=True):
     service: NotRequired[
         "capo_agent_registry_control.types.iam_signing_service_name.IamSigningServiceName"
     ]
-    """<p>The service name to use for request signing, such as execute-api.</p>"""
+    """<p>The service name to use for request signing, such as execute-api. For an Amazon S3 skill source, omit it or set it to <code>s3</code>.</p>"""
     region: NotRequired[
         "capo_agent_registry_control.types.iam_signing_region.IamSigningRegion"
     ]
-    """<p>The Amazon Web Services Region to use for request signing. If not specified, the Region is derived from the source URL hostname, falling back to the Region of the registry.</p>"""
+    """<p>The Amazon Web Services Region to use for request signing. If not specified, the Region is derived from the source URL hostname, falling back to the Region of the registry. For an Amazon S3 skill source, omit it or set it to the Region of the registry.</p>"""
 
 
 # --- restJson1 ser/de ---

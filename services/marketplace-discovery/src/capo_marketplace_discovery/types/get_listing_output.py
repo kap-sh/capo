@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.pricing_model_list
     import capo_marketplace_discovery.types.pricing_unit_list
     import capo_marketplace_discovery.types.promotional_media_list
+    import capo_marketplace_discovery.types.purchase_indicator_list
     import capo_marketplace_discovery.types.resource_list
     import capo_marketplace_discovery.types.review_summary
     import capo_marketplace_discovery.types.seller_engagement_list
@@ -30,7 +31,7 @@ if TYPE_CHECKING:
 
 class GetListingOutput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
-    """<p>The locale of the returned content. Indicates whether the response contains content in the requested locale, or fell back to the default locale. See <code>Locale</code> for details.</p>"""
+    """<p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>"""
     associated_entities: "capo_marketplace_discovery.types.listing_associated_entity_list.ListingAssociatedEntityList"
     """<p>The products and offers associated with this listing. Each entity contains product and offer information.</p>"""
     badges: "capo_marketplace_discovery.types.listing_badge_list.ListingBadgeList"
@@ -38,9 +39,9 @@ class GetListingOutput(TypedDict, closed=True):
     catalog: "capo_marketplace_discovery.types.catalog.Catalog"
     """<p>The name of the catalog that the listing belongs to.</p>"""
     categories: "capo_marketplace_discovery.types.category_list.CategoryList"
-    """<p>The categories used to classify this listing into logical groups.</p>"""
+    """<p>The categories that classify this listing into logical groups.</p>"""
     fulfillment_option_summaries: "capo_marketplace_discovery.types.fulfillment_option_summary_list.FulfillmentOptionSummaryList"
-    """<p>A summary of fulfillment options available for deploying or accessing the listing, such as AMI, SaaS, or Container.</p>"""
+    """<p>A summary of fulfillment options available for deploying or accessing the listing, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.</p>"""
     highlights: "capo_marketplace_discovery.types.highlight_list.HighlightList"
     """<p>A list of key features that the listing offers to customers.</p>"""
     integration_guide: NotRequired[
@@ -58,7 +59,7 @@ class GetListingOutput(TypedDict, closed=True):
     pricing_models: (
         "capo_marketplace_discovery.types.pricing_model_list.PricingModelList"
     )
-    """<p>The pricing models for offers associated with this listing, such as usage-based, contract, BYOL, or free.</p>"""
+    """<p>The pricing models for offers associated with this listing, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>"""
     pricing_units: "capo_marketplace_discovery.types.pricing_unit_list.PricingUnitList"
     """<p>The pricing units that define the billing dimensions for offers associated with this listing, such as users, hosts, or data.</p>"""
     promotional_media: (
@@ -76,13 +77,17 @@ class GetListingOutput(TypedDict, closed=True):
     seller_engagements: (
         "capo_marketplace_discovery.types.seller_engagement_list.SellerEngagementList"
     )
-    """<p>Engagement options available to potential buyers, such as requesting a private offer or requesting a demo.</p>"""
+    """<p>The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.</p>"""
     short_description: (
         "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     )
     """<p>A 1–3 sentence summary describing the key aspects of the listing.</p>"""
     use_cases: "capo_marketplace_discovery.types.use_case_list.UseCaseList"
-    """<p>Use cases associated with the listing, describing scenarios where the product can be applied.</p>"""
+    """<p>Use cases associated with the listing, describing scenarios where you can apply the product.</p>"""
+    purchase_indicators: (
+        "capo_marketplace_discovery.types.purchase_indicator_list.PurchaseIndicatorList"
+    )
+    """<p>Indicators describing purchase characteristics of this listing, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -179,6 +184,13 @@ def serialize_json(value: GetListingOutput) -> dict:
 
     out["useCases"] = capo_marketplace_discovery.types.use_case_list.serialize_json(
         value["use_cases"]
+    )
+    import capo_marketplace_discovery.types.purchase_indicator_list
+
+    out["purchaseIndicators"] = (
+        capo_marketplace_discovery.types.purchase_indicator_list.serialize_json(
+            value.get("purchase_indicators", [])
+        )
     )
     return out
 
@@ -341,4 +353,14 @@ def deserialize_json(data: dict) -> GetListingOutput:
         )
     else:
         out["use_cases"] = []
+    if data.get("purchaseIndicators") is not None:
+        import capo_marketplace_discovery.types.purchase_indicator_list
+
+        out["purchase_indicators"] = (
+            capo_marketplace_discovery.types.purchase_indicator_list.deserialize_json(
+                data["purchaseIndicators"]
+            )
+        )
+    else:
+        out["purchase_indicators"] = []
     return out

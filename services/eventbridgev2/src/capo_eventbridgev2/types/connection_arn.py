@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""EventBridge Connection ARN."""
+"""<p>EventBridge Connection ARN.</p>"""
 ConnectionArn: TypeAlias = str

@@ -13,6 +13,7 @@ import capo_route_53._auth._sigv4
 import capo_route_53._protocol.eventstream
 import capo_route_53.errors.invalid_input
 import capo_route_53.errors.no_such_health_check
+import capo_route_53.errors.no_such_health_check_source
 import capo_route_53.errors.no_such_hosted_zone
 import capo_route_53.errors.prior_request_not_complete
 import capo_route_53.errors.throttling_exception
@@ -46,6 +47,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "NoSuchHealthCheck":
             raise capo_route_53.errors.no_such_health_check.NoSuchHealthCheck.from_xml(
+                error_el, message, response=response
+            )
+        case "NoSuchHealthCheckSource":
+            raise capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource.from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":

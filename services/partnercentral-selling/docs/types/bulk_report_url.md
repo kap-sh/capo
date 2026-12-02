@@ -1,0 +1,8 @@
+---
+title: BulkReportUrl
+---
+
+::: capo_partnercentral_selling.types.bulk_report_url.BulkReportUrl
+    options:
+      show_source: true
+      merge_init_into_class: false

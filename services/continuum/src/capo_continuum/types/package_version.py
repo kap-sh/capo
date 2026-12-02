@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""A package version string. Not parsed or compared by Continuum -- version syntax is ecosystem-specific."""
+"""<p>An exact package version, from 1 to 256 characters.</p>"""
 PackageVersion: TypeAlias = str

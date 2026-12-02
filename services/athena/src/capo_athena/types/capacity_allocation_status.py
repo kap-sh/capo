@@ -9,10 +9,10 @@ CapacityAllocationStatus: TypeAlias = Literal[
 ]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityAllocationStatus) -> str:
+# --- restJson1 ser/de ---
+def serialize_json(value: CapacityAllocationStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CapacityAllocationStatus:
+def deserialize_json(data: str) -> CapacityAllocationStatus:
     return cast(CapacityAllocationStatus, data)

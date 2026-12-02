@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-TemplateFirewallType: TypeAlias = Literal["WAF",]
+TemplateFirewallType: TypeAlias = Literal[
+    "WAF",
+    "IGW_FIREWALL",
+]
 
 
 # --- restJson1 ser/de ---

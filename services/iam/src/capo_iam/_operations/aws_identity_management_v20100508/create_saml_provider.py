@@ -17,6 +17,7 @@ import capo_iam.errors.invalid_input_exception
 import capo_iam.errors.limit_exceeded_exception
 import capo_iam.errors.service_failure_exception
 import capo_iam.types.assertion_encryption_mode_type
+import capo_iam.types.context_provider
 import capo_iam.types.create_saml_provider_request
 import capo_iam.types.create_saml_provider_response
 import capo_iam.types.tag_list_type

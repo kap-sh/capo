@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class UpdateS3Configuration(TypedDict, closed=True):
     role_arn: "capo_continuum.types.integration_s3_role_arn.IntegrationS3RoleArn"
-    """The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum."""
+    """Role to use. Supply the current role when rotating only the external ID."""
     external_id: NotRequired[
         "capo_continuum.types.integration_s3_external_id.IntegrationS3ExternalId"
     ]
-    """The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response."""
+    """If omitted, the existing external ID is preserved. Sensitive; never included on read."""
 
 
 # --- restJson1 ser/de ---

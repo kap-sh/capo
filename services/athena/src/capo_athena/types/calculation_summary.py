@@ -21,8 +21,8 @@ class CalculationSummary(TypedDict, closed=True):
     """<p>Contains information about the status of the calculation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CalculationSummary) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: CalculationSummary) -> dict:
     out: dict = {}
     if "calculation_execution_id" in value:
         out["CalculationExecutionId"] = value["calculation_execution_id"]
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: CalculationSummary) -> dict:
     if "status" in value:
         import capo_athena.types.calculation_status
 
-        out["Status"] = capo_athena.types.calculation_status.serialize_aws_json_1_1(
+        out["Status"] = capo_athena.types.calculation_status.serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CalculationSummary:
+def deserialize_json(data: dict) -> CalculationSummary:
     out: CalculationSummary = {}  # type: ignore[typeddict-item]
     if data.get("CalculationExecutionId") is not None:
         out["calculation_execution_id"] = data["CalculationExecutionId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> CalculationSummary:
     if data.get("Status") is not None:
         import capo_athena.types.calculation_status
 
-        out["status"] = capo_athena.types.calculation_status.deserialize_aws_json_1_1(
+        out["status"] = capo_athena.types.calculation_status.deserialize_json(
             data["Status"]
         )
     return out

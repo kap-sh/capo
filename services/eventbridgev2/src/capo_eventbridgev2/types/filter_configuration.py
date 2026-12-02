@@ -11,8 +11,9 @@ if TYPE_CHECKING:
 
 class FilterConfiguration(TypedDict, closed=True):
     language: NotRequired["capo_eventbridgev2.types.filter_language.FilterLanguage"]
-    """Defaults to EVENT_BRIDGE_PATTERN when not specified."""
+    """<p>Defaults to EVENT_BRIDGE_PATTERN when not specified.</p>"""
     filters: NotRequired["capo_eventbridgev2.types.filter_list.FilterList"]
+    """<p>List of filters. An event must match every filter to be delivered.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

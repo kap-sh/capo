@@ -17,20 +17,27 @@ if TYPE_CHECKING:
 
 class SubscriberSummary(TypedDict, closed=True):
     subscriber_arn: NotRequired["capo_eventbridgev2.types.subscriber_arn.SubscriberArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>"""
     name: NotRequired["capo_eventbridgev2.types.subscriber_name.SubscriberName"]
+    """<p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>"""
     event_bus_arn: NotRequired["capo_eventbridgev2.types.event_bus_arn.EventBusArn"]
+    """<p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>"""
     target_arn: NotRequired[
         "capo_eventbridgev2.types.target_resource_arn.TargetResourceArn"
     ]
+    """<p>ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account.</p>"""
     type: NotRequired["capo_eventbridgev2.types.ordering_type.OrderingType"]
+    """<p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>"""
     revoked: NotRequired["bool"]
-    """True when the bus owner has revoked this subscriber. Present only when true, so a bus owner listing subscribers sees at a glance which ones they revoked. See DescribeSubscriberResponse$Revoked."""
+    """<p>True when the bus owner has revoked this subscriber. Present only when true, so a bus owner listing subscribers sees at a glance which ones they revoked. See DescribeSubscriberResponse$Revoked.</p>"""
     state: NotRequired["capo_eventbridgev2.types.subscriber_state.SubscriberState"]
+    """<p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>"""
     creation_time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the subscriber was created."""
+    """<p>The time the subscriber was created.</p>"""
     last_modified_time: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """The time the subscriber was last modified."""
+    """<p>The time the subscriber was last modified.</p>"""
     subscriber_account_id: NotRequired["capo_eventbridgev2.types.account_id.AccountId"]
+    """<p>AWS Account Id.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

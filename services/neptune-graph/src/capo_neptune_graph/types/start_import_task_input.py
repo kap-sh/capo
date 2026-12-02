@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
 class StartImportTaskInput(TypedDict, closed=True):
     import_options: NotRequired["capo_neptune_graph.types.import_options.ImportOptions"]
+    """<p>Contains options for controlling the import process. For example, if the <code>failOnError</code> key is set to <code>false</code>, the import skips problem data and attempts to continue (whereas if set to <code>true</code>, the default, or if omitted, the import operation halts immediately when an error is encountered.</p>"""
     fail_on_error: NotRequired["bool"]
     """<p>If set to true, the task halts when an import error is encountered. If set to false, the task skips the data that caused the error and continues if possible.</p>"""
     source: "str"

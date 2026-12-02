@@ -7,20 +7,26 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_continuum.types.integration_client_token
     import capo_continuum.types.integration_name
+    import capo_continuum.types.kms_key_id
     import capo_continuum.types.provider_configuration
+    import capo_continuum.types.tag_map
 
 
 class CreateIntegrationInput(TypedDict, closed=True):
     client_token: NotRequired[
         "capo_continuum.types.integration_client_token.IntegrationClientToken"
     ]
-    """An optional token identifying one create attempt within the caller's account, Region, and operation. SDKs generate a token when omitted. If a request reaches the service without a token, the service generates one for that request. Each request without a token starts a new attempt. To replay an attempt, supply the same token and identical input. Authorized users and roles in the same account can retry an attempt this way. Token records are retained for eight hours after success or terminal failure, including after deletion of a successfully created integration. Different input with the same token returns ValidationException."""
+    """Optional idempotency token identifying one create attempt within the caller's account, Region, and operation. The service treats requests with the same token and identical input as replays of the first attempt."""
     name: "capo_continuum.types.integration_name.IntegrationName"
-    """The name for the integration."""
+    """Caller-provided name for the new integration. Unique per account."""
     provider_configuration: (
         "capo_continuum.types.provider_configuration.ProviderConfiguration"
     )
-    """The provider-specific configuration required to create the integration. Only one member may be specified."""
+    """Provider-specific configuration. Exactly one union member is set."""
+    kms_key_id: NotRequired["capo_continuum.types.kms_key_id.KmsKeyId"]
+    """Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK domain on this key and binds the integration's secrets to it."""
+    tags: NotRequired["capo_continuum.types.tag_map.TagMap"]
+    """Tags to add to the integration when it's created."""
 
 
 # --- restJson1 ser/de ---
@@ -36,6 +42,12 @@ def serialize_json(value: CreateIntegrationInput) -> dict:
             value["provider_configuration"]
         )
     )
+    if "kms_key_id" in value:
+        out["kmsKeyId"] = value["kms_key_id"]
+    if "tags" in value:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
     return out
 
 
@@ -57,6 +69,12 @@ def deserialize_json(data: dict) -> CreateIntegrationInput:
         )
     else:
         out["provider_configuration"] = {"$unknown": {"name": ""}}
+    if data.get("kmsKeyId") is not None:
+        out["kms_key_id"] = data["kmsKeyId"]
+    if data.get("tags") is not None:
+        import capo_continuum.types.tag_map
+
+        out["tags"] = capo_continuum.types.tag_map.deserialize_json(data["tags"])
     return out
 
 

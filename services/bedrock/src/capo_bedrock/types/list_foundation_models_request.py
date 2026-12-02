@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_bedrock.types.inference_type
     import capo_bedrock.types.model_customization
     import capo_bedrock.types.model_modality
+    import capo_bedrock.types.project_identifier
     import capo_bedrock.types.provider
 
 
@@ -22,6 +23,10 @@ class ListFoundationModelsRequest(TypedDict, closed=True):
     """<p>Return models that support the output modality that you specify.</p>"""
     by_inference_type: NotRequired["capo_bedrock.types.inference_type.InferenceType"]
     """<p>Return models that support the inference type that you specify. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html">Provisioned Throughput</a> in the <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-service.html">Amazon Bedrock User Guide</a>.</p>"""
+    project_identifier: NotRequired[
+        "capo_bedrock.types.project_identifier.ProjectIdentifier"
+    ]
+    """<p>The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request.</p> <p>If you omit this parameter or specify <code>default</code>, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a <code>ValidationException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

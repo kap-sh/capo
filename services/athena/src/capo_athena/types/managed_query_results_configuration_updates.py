@@ -22,8 +22,8 @@ class ManagedQueryResultsConfigurationUpdates(TypedDict, closed=True):
     """<p>If set to true, it removes workgroup from Athena owned storage. The existing query results are cleaned up after 24hrs. You must provide query results in location specified under <code>ResultConfiguration$OutputLocation</code>.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedQueryResultsConfigurationUpdates) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ManagedQueryResultsConfigurationUpdates) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ManagedQueryResultsConfigurationUpdates) -> di
         import capo_athena.types.managed_query_results_encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_athena.types.managed_query_results_encryption_configuration.serialize_aws_json_1_1(
+            capo_athena.types.managed_query_results_encryption_configuration.serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ManagedQueryResultsConfigurationUpdates) -> di
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedQueryResultsConfigurationUpdates:
+def deserialize_json(data: dict) -> ManagedQueryResultsConfigurationUpdates:
     out: ManagedQueryResultsConfigurationUpdates = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedQueryResultsConfigurationUpda
         import capo_athena.types.managed_query_results_encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_athena.types.managed_query_results_encryption_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.managed_query_results_encryption_configuration.deserialize_json(
                 data["EncryptionConfiguration"]
             )
         )

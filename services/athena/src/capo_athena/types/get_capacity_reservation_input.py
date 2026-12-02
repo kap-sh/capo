@@ -13,17 +13,12 @@ class GetCapacityReservationInput(TypedDict, closed=True):
     """<p>The name of the capacity reservation.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCapacityReservationInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetCapacityReservationInput) -> dict:
     out: dict = {}
-    out["Name"] = value["name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetCapacityReservationInput:
+def deserialize_json(data: dict) -> GetCapacityReservationInput:
     out: GetCapacityReservationInput = {}  # type: ignore[typeddict-item]
-    if data.get("Name") is not None:
-        out["name"] = data["Name"]
-    else:
-        out["name"] = ""
     return out

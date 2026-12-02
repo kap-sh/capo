@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The status of an engagement invitation. <code>PENDING</code> means the receiver hasn't responded yet. <code>ACCEPTED</code> and <code>REJECTED</code> mean the receiver accepted or rejected the invitation. <code>EXPIRED</code> means the invitation expired before the receiver responded.</p>"""
 InvitationStatus: TypeAlias = Literal[
     "ACCEPTED",
     "PENDING",

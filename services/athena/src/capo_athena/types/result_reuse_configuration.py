@@ -15,27 +15,27 @@ class ResultReuseConfiguration(TypedDict, closed=True):
     """<p>Specifies whether previous query results are reused, and if so, their maximum age.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResultReuseConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ResultReuseConfiguration) -> dict:
     out: dict = {}
     if "result_reuse_by_age_configuration" in value:
         import capo_athena.types.result_reuse_by_age_configuration
 
         out["ResultReuseByAgeConfiguration"] = (
-            capo_athena.types.result_reuse_by_age_configuration.serialize_aws_json_1_1(
+            capo_athena.types.result_reuse_by_age_configuration.serialize_json(
                 value["result_reuse_by_age_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResultReuseConfiguration:
+def deserialize_json(data: dict) -> ResultReuseConfiguration:
     out: ResultReuseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResultReuseByAgeConfiguration") is not None:
         import capo_athena.types.result_reuse_by_age_configuration
 
         out["result_reuse_by_age_configuration"] = (
-            capo_athena.types.result_reuse_by_age_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.result_reuse_by_age_configuration.deserialize_json(
                 data["ResultReuseByAgeConfiguration"]
             )
         )

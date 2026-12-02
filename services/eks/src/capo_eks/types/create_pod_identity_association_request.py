@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_eks.types.boxed_boolean
     import capo_eks.types.string
     import capo_eks.types.tag_map
+    import capo_eks.types.workload_identity_config_request
 
 
 class CreatePodIdentityAssociationRequest(TypedDict, closed=True):
@@ -29,6 +30,10 @@ class CreatePodIdentityAssociationRequest(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the target IAM role to associate with the service account. This role is assumed by using the EKS Pod Identity association role, then the credentials for this role are injected into the Pod.</p> <p>When you run applications on Amazon EKS, your application might need to access Amazon Web Services resources from a different role that exists in the same or different Amazon Web Services account. For example, your application running in “Account A” might need to access resources, such as Amazon S3 buckets in “Account B” or within “Account A” itself. You can create a association to access Amazon Web Services resources in “Account B” by creating two IAM roles: a role in “Account A” and a role in “Account B” (which can be the same or different account), each with the necessary trust and permission policies. After you provide these roles in the <i>IAM role</i> and <i>Target IAM role</i> fields, EKS will perform role chaining to ensure your application gets the required permissions. This means Role A will assume Role B, allowing your Pods to securely access resources like S3 buckets in the target account.</p>"""
     policy: NotRequired["capo_eks.types.string.String"]
     """<p>An optional IAM policy in JSON format (as an escaped string) that applies additional restrictions to this pod identity association beyond the IAM policies attached to the IAM role. This policy is applied as the intersection of the role's policies and this policy, allowing you to reduce the permissions that applications in the pods can use. Use this policy to enforce least privilege access while still leveraging a shared IAM role across multiple applications.</p> <p> <b>Important considerations</b> </p> <ul> <li> <p> <b>Session tags:</b> When using this policy, <code>disableSessionTags</code> must be set to <code>true</code>.</p> </li> <li> <p> <b>Target role permissions:</b> If you specify both a <code>TargetRoleArn</code> and a policy, the policy restrictions apply only to the target role's permissions, not to the initial role used for assuming the target role.</p> </li> </ul>"""
+    workload_identity_config: NotRequired[
+        "capo_eks.types.workload_identity_config_request.WorkloadIdentityConfigRequest"
+    ]
+    """<p>The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.</p> <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide <code>templateArn</code> and <code>providerArn</code>. You can't enable workload identity on an association that also sets <code>targetRoleArn</code>.</p> <p>You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in <code>roleArn</code> must also allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -49,6 +54,14 @@ def serialize_json(value: CreatePodIdentityAssociationRequest) -> dict:
         out["targetRoleArn"] = value["target_role_arn"]
     if "policy" in value:
         out["policy"] = value["policy"]
+    if "workload_identity_config" in value:
+        import capo_eks.types.workload_identity_config_request
+
+        out["workloadIdentityConfig"] = (
+            capo_eks.types.workload_identity_config_request.serialize_json(
+                value["workload_identity_config"]
+            )
+        )
     return out
 
 
@@ -78,4 +91,12 @@ def deserialize_json(data: dict) -> CreatePodIdentityAssociationRequest:
         out["target_role_arn"] = data["targetRoleArn"]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
+    if data.get("workloadIdentityConfig") is not None:
+        import capo_eks.types.workload_identity_config_request
+
+        out["workload_identity_config"] = (
+            capo_eks.types.workload_identity_config_request.deserialize_json(
+                data["workloadIdentityConfig"]
+            )
+        )
     return out

@@ -15,6 +15,7 @@ import capo_ec2.types.create_secondary_network_request
 import capo_ec2.types.create_secondary_network_result
 import capo_ec2.types.secondary_network
 import capo_ec2.types.secondary_network_type
+import capo_ec2.types.secondary_network_vlan_mode
 import capo_ec2.types.tag_specification_list
 from capo_ec2._protocol.errors import parse_error_metadata
 from capo_ec2._protocol.xml import fromstring

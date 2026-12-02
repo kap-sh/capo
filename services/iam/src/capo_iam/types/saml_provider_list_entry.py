@@ -8,6 +8,7 @@ from capo_iam._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_iam.types.arn_type
+    import capo_iam.types.boolean_type
     import capo_iam.types.date_type
 
 
@@ -18,6 +19,8 @@ class SAMLProviderListEntry(TypedDict, closed=True):
     """<p>The expiration date and time for the SAML provider.</p>"""
     create_date: NotRequired["capo_iam.types.date_type.dateType"]
     """<p>The date and time when the SAML provider was created.</p>"""
+    is_trusted_identity_propagation_enabled: "capo_iam.types.boolean_type.booleanType"
+    """<p>Specifies whether trusted identity propagation is enabled for the SAML provider. This is <code>true</code> when an IAM Identity Center instance is associated with the provider.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -39,6 +42,14 @@ def serialize_query(
         capo_iam.types.date_type.serialize_query(
             value["create_date"], pairs, f"{key_prefix}CreateDate"
         )
+    pairs.append(
+        (
+            f"{key_prefix}IsTrustedIdentityPropagationEnabled",
+            "true"
+            if value.get("is_trusted_identity_propagation_enabled", False)
+            else "false",
+        )
+    )
 
 
 def deserialize_query(el: Element) -> SAMLProviderListEntry:
@@ -60,4 +71,13 @@ def deserialize_query(el: Element) -> SAMLProviderListEntry:
         out["create_date"] = capo_iam.types.date_type.deserialize_query(
             child_create_date
         )
+    child_is_trusted_identity_propagation_enabled = el.find(
+        "IsTrustedIdentityPropagationEnabled"
+    )
+    if child_is_trusted_identity_propagation_enabled is not None:
+        out["is_trusted_identity_propagation_enabled"] = (
+            child_is_trusted_identity_propagation_enabled.text or ""
+        ).lower() == "true"
+    else:
+        out["is_trusted_identity_propagation_enabled"] = False
     return out

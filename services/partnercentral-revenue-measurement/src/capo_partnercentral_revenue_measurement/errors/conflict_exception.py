@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 class ConflictException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message describing the conflict that occurred.</p>"""
     reason: "capo_partnercentral_revenue_measurement.types.conflict_exception_reason.ConflictExceptionReason"
     """<p>The reason for the conflict.</p>"""
 

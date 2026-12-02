@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class DeduplicationConfiguration(TypedDict, closed=True):
     deduplication_type: "capo_eventbridgev2.types.deduplication_type.DeduplicationType"
+    """<p>How duplicate events are detected: by a hash of the event content (CONTENT_BASED). To deduplicate by a caller-supplied token instead, omit DeduplicationConfiguration and set DeduplicationId on each entry.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

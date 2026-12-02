@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class DeleteKeyRequestListItem(TypedDict, closed=True):
     key: "capo_cloudfront_keyvaluestore.types.key.Key"
-    """<p>The key of the key value pair to be deleted.</p>"""
+    """<p>The key of the key-value pair to be deleted.</p>"""
 
 
 # --- restJson1 ser/de ---

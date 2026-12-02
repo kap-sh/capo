@@ -11,11 +11,11 @@ if TYPE_CHECKING:
 
 class PointInTimeConfiguration(TypedDict, closed=True):
     point_type: "capo_eventbridgev2.types.point_type.PointType"
-    """Whether to start from the horizon or a specific timestamp."""
+    """<p>Whether to start from the horizon or a specific timestamp.</p>"""
     starting_point: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """Timestamp to start from. Required when PointType is TIMESTAMP."""
+    """<p>Timestamp to start from. Required when PointType is TIMESTAMP.</p>"""
     end_point: NotRequired["capo_eventbridgev2.types.timestamp.Timestamp"]
-    """Timestamp to stop at. Optional."""
+    """<p>Timestamp to stop at. Optional.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

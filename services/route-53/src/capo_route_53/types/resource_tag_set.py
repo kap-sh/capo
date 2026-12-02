@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 class ResourceTagSet(TypedDict, closed=True):
     resource_type: NotRequired["capo_route_53.types.tag_resource_type.TagResourceType"]
-    """<p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>"""
+    """<p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for health check sources is <code>healthchecksource</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>"""
     resource_id: NotRequired["capo_route_53.types.tag_resource_id.TagResourceId"]
     """<p>The ID for the specified resource.</p>"""
     tags: NotRequired["capo_route_53.types.tag_list.TagList"]

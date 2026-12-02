@@ -11,13 +11,13 @@ if TYPE_CHECKING:
 
 class GetKeyResponse(TypedDict, closed=True):
     key: "capo_cloudfront_keyvaluestore.types.key.Key"
-    """<p>The key of the key value pair.</p>"""
+    """<p>The key of the key-value pair.</p>"""
     value: "capo_cloudfront_keyvaluestore.types.value.Value"
-    """<p>The value of the key value pair.</p>"""
+    """<p>The value of the key-value pair.</p>"""
     item_count: "int"
-    """<p>Number of key value pairs in the Key Value Store.</p>"""
+    """<p>Number of key-value pairs in the key value store.</p>"""
     total_size_in_bytes: "int"
-    """<p>Total size of the Key Value Store in bytes.</p>"""
+    """<p>Total size of the key value store in bytes.</p>"""
 
 
 # --- restJson1 ser/de ---

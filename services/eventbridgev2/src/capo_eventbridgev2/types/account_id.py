@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""AWS Account Id."""
+"""<p>AWS Account Id.</p>"""
 AccountId: TypeAlias = str

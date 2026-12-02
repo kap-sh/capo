@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_ssm.types.attachment_information_list
     import capo_ssm.types.category_enum_list
     import capo_ssm.types.category_list
+    import capo_ssm.types.cloud_provider_list
     import capo_ssm.types.date_time
     import capo_ssm.types.description_in_document
     import capo_ssm.types.document_arn
@@ -112,6 +113,8 @@ class DocumentDescription(TypedDict, closed=True):
     """<p>The classification of a document to help you identify and categorize its use.</p>"""
     category_enum: NotRequired["capo_ssm.types.category_enum_list.CategoryEnumList"]
     """<p>The value that identifies a document's category.</p>"""
+    cloud_providers: NotRequired["capo_ssm.types.cloud_provider_list.CloudProviderList"]
+    """<p>This field specifies the cloud providers that the returned version of the document can run against.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -236,6 +239,14 @@ def serialize_aws_json_1_1(value: DocumentDescription) -> dict:
 
         out["CategoryEnum"] = capo_ssm.types.category_enum_list.serialize_aws_json_1_1(
             value["category_enum"]
+        )
+    if "cloud_providers" in value:
+        import capo_ssm.types.cloud_provider_list
+
+        out["CloudProviders"] = (
+            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+                value["cloud_providers"]
+            )
         )
     return out
 
@@ -368,6 +379,14 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         out["category_enum"] = (
             capo_ssm.types.category_enum_list.deserialize_aws_json_1_1(
                 data["CategoryEnum"]
+            )
+        )
+    if data.get("CloudProviders") is not None:
+        import capo_ssm.types.cloud_provider_list
+
+        out["cloud_providers"] = (
+            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+                data["CloudProviders"]
             )
         )
     return out

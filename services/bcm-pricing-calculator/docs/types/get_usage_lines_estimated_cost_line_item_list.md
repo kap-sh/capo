@@ -1,0 +1,8 @@
+---
+title: GetUsageLinesEstimatedCostLineItemList
+---
+
+::: capo_bcm_pricing_calculator.types.get_usage_lines_estimated_cost_line_item_list.GetUsageLinesEstimatedCostLineItemList
+    options:
+      show_source: true
+      merge_init_into_class: false

@@ -7,6 +7,9 @@ VirtualClusterState: TypeAlias = Literal[
     "TERMINATING",
     "TERMINATED",
     "ARRESTED",
+    "SUBMITTED",
+    "BOOTSTRAPPING",
+    "TERMINATED_WITH_ERRORS",
 ]
 
 

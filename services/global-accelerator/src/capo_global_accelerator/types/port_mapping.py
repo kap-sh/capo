@@ -24,7 +24,7 @@ class PortMapping(TypedDict, closed=True):
     endpoint_id: NotRequired[
         "capo_global_accelerator.types.generic_string.GenericString"
     ]
-    """<p>The IP address of the VPC subnet (the subnet ID).</p>"""
+    """<p>The ID of the virtual private cloud (VPC) subnet.</p>"""
     destination_socket_address: NotRequired[
         "capo_global_accelerator.types.socket_address.SocketAddress"
     ]

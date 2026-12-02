@@ -13,9 +13,9 @@ if TYPE_CHECKING:
 class ListFulfillmentOptionsOutput(TypedDict, closed=True):
     locale: NotRequired["capo_marketplace_discovery.types.locale.Locale"]
     fulfillment_options: "capo_marketplace_discovery.types.fulfillment_options_list.FulfillmentOptionsList"
-    """<p>The fulfillment options available for the product. Each option describes how the buyer can deploy or access the product.</p>"""
+    """<p>The fulfillment options available for the product. Each option describes how you can deploy or access the product.</p>"""
     next_token: NotRequired["capo_marketplace_discovery.types.next_token.NextToken"]
-    """<p>If <code>nextToken</code> is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>"""
+    """<p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>"""
 
 
 # --- restJson1 ser/de ---

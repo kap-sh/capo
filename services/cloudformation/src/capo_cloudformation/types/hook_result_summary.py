@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 from capo_cloudformation._protocol.xml import Element
 
 if TYPE_CHECKING:
+    import capo_cloudformation.types.hook_category
     import capo_cloudformation.types.hook_failure_mode
     import capo_cloudformation.types.hook_invocation_id
     import capo_cloudformation.types.hook_invocation_point
@@ -64,6 +65,8 @@ class HookResultSummary(TypedDict, closed=True):
         "capo_cloudformation.types.hook_result_id.HookResultId"
     ]
     """<p>The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control API operation.</p> <p>Only shown in responses when the request does not specify <code>TargetType</code> and <code>TargetId</code> filters.</p>"""
+    hook_category: NotRequired["capo_cloudformation.types.hook_category.HookCategory"]
+    """<p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -125,6 +128,12 @@ def serialize_query(
     if "hook_execution_target" in value:
         pairs.append(
             (f"{key_prefix}HookExecutionTarget", str(value["hook_execution_target"]))
+        )
+    if "hook_category" in value:
+        import capo_cloudformation.types.hook_category
+
+        capo_cloudformation.types.hook_category.serialize_query(
+            value["hook_category"], pairs, f"{key_prefix}HookCategory"
         )
 
 
@@ -197,4 +206,13 @@ def deserialize_query(el: Element) -> HookResultSummary:
     child_hook_execution_target = el.find("HookExecutionTarget")
     if child_hook_execution_target is not None:
         out["hook_execution_target"] = str(child_hook_execution_target.text or "")
+    child_hook_category = el.find("HookCategory")
+    if child_hook_category is not None:
+        import capo_cloudformation.types.hook_category
+
+        out["hook_category"] = (
+            capo_cloudformation.types.hook_category.deserialize_query(
+                child_hook_category
+            )
+        )
     return out

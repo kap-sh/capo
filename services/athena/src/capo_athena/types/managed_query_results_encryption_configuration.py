@@ -13,14 +13,14 @@ class ManagedQueryResultsEncryptionConfiguration(TypedDict, closed=True):
     """<p>The ARN of an KMS key for encrypting managed query results.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedQueryResultsEncryptionConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ManagedQueryResultsEncryptionConfiguration) -> dict:
     out: dict = {}
     out["KmsKey"] = value["kms_key"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedQueryResultsEncryptionConfiguration:
+def deserialize_json(data: dict) -> ManagedQueryResultsEncryptionConfiguration:
     out: ManagedQueryResultsEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("KmsKey") is not None:
         out["kms_key"] = data["KmsKey"]

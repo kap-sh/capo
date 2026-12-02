@@ -23,8 +23,8 @@ class QueryRuntimeStatisticsTimeline(TypedDict, closed=True):
     """<p>The number of milliseconds that Athena took to run the query.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryRuntimeStatisticsTimeline) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryRuntimeStatisticsTimeline) -> dict:
     out: dict = {}
     if "query_queue_time_in_millis" in value:
         out["QueryQueueTimeInMillis"] = value["query_queue_time_in_millis"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: QueryRuntimeStatisticsTimeline) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryRuntimeStatisticsTimeline:
+def deserialize_json(data: dict) -> QueryRuntimeStatisticsTimeline:
     out: QueryRuntimeStatisticsTimeline = {}  # type: ignore[typeddict-item]
     if data.get("QueryQueueTimeInMillis") is not None:
         out["query_queue_time_in_millis"] = data["QueryQueueTimeInMillis"]

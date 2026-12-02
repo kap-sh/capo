@@ -44,14 +44,14 @@ The SDK raises exceptions for errors returned by the API. Catch them to handle f
 
 ```python
 from capo_codeconnections import AsyncCodeConnectionsClient
-from capo_codeconnections.error import LimitExceededException
+from capo_codeconnections.error import InvalidInputException
 
 
 async def main():
     async with AsyncCodeConnectionsClient() as code_connections:
         try:
             await code_connections.create_connection()
-        except LimitExceededException as e:
+        except InvalidInputException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
 ```

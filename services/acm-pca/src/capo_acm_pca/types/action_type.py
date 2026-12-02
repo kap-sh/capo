@@ -6,6 +6,10 @@ ActionType: TypeAlias = Literal[
     "IssueCertificate",
     "GetCertificate",
     "ListPermissions",
+    "CreateCertificateAuthorityAssociation",
+    "DescribeCertificateAuthority",
+    "GetCertificateAuthorityCertificate",
+    "DeleteCertificateAuthorityAssociation",
 ]
 
 

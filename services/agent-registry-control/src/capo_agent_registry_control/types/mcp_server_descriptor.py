@@ -93,4 +93,12 @@ def redact_sensitive(value: McpServerDescriptor) -> dict[str, Any]:
                 value["additional_data"]
             )
         )
+    if "source" in value:
+        import capo_agent_registry_control.types.descriptor_source
+
+        out["source"] = (
+            capo_agent_registry_control.types.descriptor_source.redact_sensitive(
+                value["source"]
+            )
+        )
     return out

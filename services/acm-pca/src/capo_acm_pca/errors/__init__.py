@@ -27,6 +27,7 @@ from .certificate_mismatch_exception import (
 from .concurrent_modification_exception import (
     ConcurrentModificationException as ConcurrentModificationException,
 )
+from .conflict_exception import ConflictException as ConflictException
 from .invalid_args_exception import InvalidArgsException as InvalidArgsException
 from .invalid_arn_exception import InvalidArnException as InvalidArnException
 from .invalid_next_token_exception import (
@@ -56,6 +57,7 @@ from .request_failed_exception import RequestFailedException as RequestFailedExc
 from .request_in_progress_exception import (
     RequestInProgressException as RequestInProgressException,
 )
+from .resource_in_use_exception import ResourceInUseException as ResourceInUseException
 from .resource_not_found_exception import (
     ResourceNotFoundException as ResourceNotFoundException,
 )

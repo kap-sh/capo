@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_partnercentral_revenue_measurement.types.allocation_effective_date_string
     import capo_partnercentral_revenue_measurement.types.catalog_name
     import capo_partnercentral_revenue_measurement.types.marketplace_product_summary
+    import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
     import capo_partnercentral_revenue_measurement.types.revenue_attribution_id
     import capo_partnercentral_revenue_measurement.types.revision_token
     import capo_partnercentral_revenue_measurement.types.tenancy_model
@@ -63,6 +64,10 @@ class GetRevenueAttributionOutput(TypedDict, closed=True):
         "capo_partnercentral_revenue_measurement.types.allocation_count.AllocationCount"
     ]
     """<p>The total number of allocations under this revenue attribution, counting both ACTIVE and INACTIVE.</p>"""
+    context: NotRequired[
+        "capo_partnercentral_revenue_measurement.types.revenue_attribution_context.RevenueAttributionContext"
+    ]
+    """<p>Program-defined key-value attributes for the revenue attribution.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---
@@ -128,6 +133,14 @@ def serialize_cbor(value: GetRevenueAttributionOutput) -> dict:
         out["TotalRevenueAttributionAllocationCount"] = value[
             "total_revenue_attribution_allocation_count"
         ]
+    if "context" in value:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["Context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.serialize_cbor(
+                value["context"]
+            )
+        )
     return out
 
 
@@ -214,4 +227,12 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         out["total_revenue_attribution_allocation_count"] = data[
             "TotalRevenueAttributionAllocationCount"
         ]
+    if data.get("Context") is not None:
+        import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
+
+        out["context"] = (
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.deserialize_cbor(
+                data["Context"]
+            )
+        )
     return out

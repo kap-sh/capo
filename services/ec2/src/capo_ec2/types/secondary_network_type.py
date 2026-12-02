@@ -4,7 +4,10 @@ from typing import Literal, TypeAlias, cast
 
 from capo_ec2._protocol.xml import Element
 
-SecondaryNetworkType: TypeAlias = Literal["rdma",]
+SecondaryNetworkType: TypeAlias = Literal[
+    "rdma",
+    "virtual-edge",
+]
 
 
 # --- ec2Query ser/de ---

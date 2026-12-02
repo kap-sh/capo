@@ -1,0 +1,8 @@
+---
+title: InventoryNotificationFrequency
+---
+
+::: capo_acm.types.inventory_notification_frequency.InventoryNotificationFrequency
+    options:
+      show_source: true
+      merge_init_into_class: false

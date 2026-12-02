@@ -5,7 +5,7 @@ from typing_extensions import TypedDict
 
 class ListTagsForResourceRequest(TypedDict, closed=True):
     resource_arn: "str"
-    """<p>The Amazon Resource Name (ARN) associated with the deployment parameter resource you want to list tags on.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the resource you want to list tags on.</p>"""
 
 
 # --- restJson1 ser/de ---

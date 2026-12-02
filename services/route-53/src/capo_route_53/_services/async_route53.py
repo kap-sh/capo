@@ -1,5 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.route53#AWSDnsV20130401``."""
 
+import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
@@ -43,8 +44,12 @@ if TYPE_CHECKING:
     import capo_route_53.types.associate_vpc_with_hosted_zone_request
     import capo_route_53.types.associate_vpc_with_hosted_zone_response
     import capo_route_53.types.change_batch
+    import capo_route_53.types.change_batch_summary
     import capo_route_53.types.change_cidr_collection_request
     import capo_route_53.types.change_cidr_collection_response
+    import capo_route_53.types.change_guardrails
+    import capo_route_53.types.change_history_sort_order
+    import capo_route_53.types.change_history_time_bound
     import capo_route_53.types.change_id
     import capo_route_53.types.change_resource_record_sets_request
     import capo_route_53.types.change_resource_record_sets_response
@@ -63,6 +68,8 @@ if TYPE_CHECKING:
     import capo_route_53.types.create_cidr_collection_response
     import capo_route_53.types.create_health_check_request
     import capo_route_53.types.create_health_check_response
+    import capo_route_53.types.create_health_check_source_request
+    import capo_route_53.types.create_health_check_source_response
     import capo_route_53.types.create_hosted_zone_request
     import capo_route_53.types.create_hosted_zone_response
     import capo_route_53.types.create_key_signing_key_request
@@ -87,6 +94,8 @@ if TYPE_CHECKING:
     import capo_route_53.types.delete_cidr_collection_response
     import capo_route_53.types.delete_health_check_request
     import capo_route_53.types.delete_health_check_response
+    import capo_route_53.types.delete_health_check_source_request
+    import capo_route_53.types.delete_health_check_source_response
     import capo_route_53.types.delete_hosted_zone_request
     import capo_route_53.types.delete_hosted_zone_response
     import capo_route_53.types.delete_key_signing_key_request
@@ -110,6 +119,7 @@ if TYPE_CHECKING:
     import capo_route_53.types.disassociate_vpc_from_hosted_zone_request
     import capo_route_53.types.disassociate_vpc_from_hosted_zone_response
     import capo_route_53.types.dns_name
+    import capo_route_53.types.dry_run
     import capo_route_53.types.enable_hosted_zone_dnssec_request
     import capo_route_53.types.enable_hosted_zone_dnssec_response
     import capo_route_53.types.enable_sni
@@ -134,8 +144,12 @@ if TYPE_CHECKING:
     import capo_route_53.types.get_health_check_last_failure_reason_response
     import capo_route_53.types.get_health_check_request
     import capo_route_53.types.get_health_check_response
+    import capo_route_53.types.get_health_check_source_request
+    import capo_route_53.types.get_health_check_source_response
     import capo_route_53.types.get_health_check_status_request
     import capo_route_53.types.get_health_check_status_response
+    import capo_route_53.types.get_hosted_zone_change_batch_request
+    import capo_route_53.types.get_hosted_zone_change_batch_response
     import capo_route_53.types.get_hosted_zone_count_request
     import capo_route_53.types.get_hosted_zone_count_response
     import capo_route_53.types.get_hosted_zone_limit_request
@@ -159,11 +173,15 @@ if TYPE_CHECKING:
     import capo_route_53.types.health_check_id
     import capo_route_53.types.health_check_nonce
     import capo_route_53.types.health_check_region_list
+    import capo_route_53.types.health_check_source
+    import capo_route_53.types.health_check_source_config
+    import capo_route_53.types.health_check_source_id
     import capo_route_53.types.health_check_version
     import capo_route_53.types.health_threshold
     import capo_route_53.types.hosted_zone
     import capo_route_53.types.hosted_zone_config
     import capo_route_53.types.hosted_zone_limit_type
+    import capo_route_53.types.hosted_zone_tier
     import capo_route_53.types.hosted_zone_type
     import capo_route_53.types.insufficient_data_health_status
     import capo_route_53.types.inverted
@@ -176,8 +194,14 @@ if TYPE_CHECKING:
     import capo_route_53.types.list_cidr_locations_response
     import capo_route_53.types.list_geo_locations_request
     import capo_route_53.types.list_geo_locations_response
+    import capo_route_53.types.list_health_check_sources_request
+    import capo_route_53.types.list_health_check_sources_response
+    import capo_route_53.types.list_health_checks_by_source_request
+    import capo_route_53.types.list_health_checks_by_source_response
     import capo_route_53.types.list_health_checks_request
     import capo_route_53.types.list_health_checks_response
+    import capo_route_53.types.list_hosted_zone_change_batches_request
+    import capo_route_53.types.list_hosted_zone_change_batches_response
     import capo_route_53.types.list_hosted_zones_by_name_request
     import capo_route_53.types.list_hosted_zones_by_name_response
     import capo_route_53.types.list_hosted_zones_by_vpc_request
@@ -186,6 +210,8 @@ if TYPE_CHECKING:
     import capo_route_53.types.list_hosted_zones_response
     import capo_route_53.types.list_query_logging_configs_request
     import capo_route_53.types.list_query_logging_configs_response
+    import capo_route_53.types.list_resource_record_set_changes_request
+    import capo_route_53.types.list_resource_record_set_changes_response
     import capo_route_53.types.list_resource_record_set_protections_request
     import capo_route_53.types.list_resource_record_set_protections_response
     import capo_route_53.types.list_resource_record_sets_request
@@ -213,12 +239,14 @@ if TYPE_CHECKING:
     import capo_route_53.types.page_marker
     import capo_route_53.types.pagination_token
     import capo_route_53.types.port
+    import capo_route_53.types.public_dns_fallback_enabled
     import capo_route_53.types.query_logging_config
     import capo_route_53.types.query_logging_config_id
     import capo_route_53.types.resettable_element_name_list
     import capo_route_53.types.resource_description
     import capo_route_53.types.resource_id
     import capo_route_53.types.resource_path
+    import capo_route_53.types.resource_record_set_change
     import capo_route_53.types.resource_record_set_identifier
     import capo_route_53.types.resource_record_set_protection
     import capo_route_53.types.resource_record_set_protection_config_batch
@@ -251,6 +279,8 @@ if TYPE_CHECKING:
     import capo_route_53.types.update_hosted_zone_comment_response
     import capo_route_53.types.update_hosted_zone_features_request
     import capo_route_53.types.update_hosted_zone_features_response
+    import capo_route_53.types.update_hosted_zone_tier_request
+    import capo_route_53.types.update_hosted_zone_tier_response
     import capo_route_53.types.update_traffic_policy_comment_request
     import capo_route_53.types.update_traffic_policy_comment_response
     import capo_route_53.types.update_traffic_policy_instance_request
@@ -664,17 +694,18 @@ class AsyncRoute53Client:
         add_tags: Optional["capo_route_53.types.tag_list.TagList"] = None,
         remove_tag_keys: Optional["capo_route_53.types.tag_key_list.TagKeyList"] = None,
     ) -> "capo_route_53.types.change_tags_for_resource_response.ChangeTagsForResourceResponse":
-        """<p>Adds, edits, or deletes tags for a health check or a hosted zone.</p> <p>For information about using tags for cost allocation, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management User Guide</i>.</p>
+        """<p>Adds, edits, or deletes tags for a health check, a health check source, or a hosted zone.</p> <p>For information about using tags for cost allocation, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management User Guide</i>.</p>
 
         Args:
-            resource_type: <p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>
+            resource_type: <p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for health check sources is <code>healthchecksource</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>
             resource_id: <p>The ID of the resource for which you want to add, change, or delete tags.</p>
-            add_tags: <p>A complex type that contains a list of the tags that you want to add to the specified health check or hosted zone and/or the tags that you want to edit <code>Value</code> for.</p> <p>You can add a maximum of 10 tags to a health check or a hosted zone.</p>
+            add_tags: <p>A complex type that contains a list of the tags that you want to add to the specified health check, health check source, or hosted zone and/or the tags that you want to edit <code>Value</code> for.</p> <p>You can add a maximum of 10 tags to a health check, a health check source, or a hosted zone.</p>
             remove_tag_keys: <p>A complex type that contains a list of the tags that you want to delete from the specified health check or hosted zone. You can specify up to 10 keys.</p>
 
         Raises:
             capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
             capo_route_53.errors.no_such_health_check.NoSuchHealthCheck: <p>No health check exists with the specified ID.</p>
+            capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource: <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
             capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
             capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete: <p>If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an <code>HTTP 400 error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.</p>
             capo_route_53.errors.throttling_exception.ThrottlingException: <p>The limit on the number of requests per second was exceeded.</p>
@@ -781,7 +812,7 @@ class AsyncRoute53Client:
         *,
         config_overrides: Optional[AsyncRoute53ClientConfig] = None,
     ) -> "capo_route_53.types.create_health_check_response.CreateHealthCheckResponse":
-        """<p>Creates a new health check.</p> <p>For information about adding health checks to resource record sets, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ResourceRecordSet.html#Route53-Type-ResourceRecordSet-HealthCheckId">HealthCheckId</a> in <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html">ChangeResourceRecordSets</a>. </p> <p> <b>ELB Load Balancers</b> </p> <p>If you're registering EC2 instances with an Elastic Load Balancing (ELB) load balancer, do not create Amazon Route 53 health checks for the EC2 instances. When you register an EC2 instance with a load balancer, you configure settings for an ELB health check, which performs a similar function to a Route 53 health check.</p> <p> <b>Private Hosted Zones</b> </p> <p>You can associate health checks with failover resource record sets in a private hosted zone. Note the following:</p> <ul> <li> <p>Route 53 health checkers are outside the VPC. To check the health of an endpoint within a VPC by IP address, you must assign a public IP address to the instance in the VPC.</p> </li> <li> <p>You can configure a health checker to check the health of an external resource that the instance relies on, such as a database server.</p> </li> <li> <p>You can create a CloudWatch metric, associate an alarm with the metric, and then create a health check that is based on the state of the alarm. For example, you might create a CloudWatch metric that checks the status of the Amazon EC2 <code>StatusCheckFailed</code> metric, add an alarm to the metric, and then create a health check that is based on the state of the alarm. For information about creating CloudWatch metrics and alarms by using the CloudWatch console, see the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html">Amazon CloudWatch User Guide</a>.</p> </li> </ul>
+        """<p>Creates a new health check.</p> <p>For information about adding health checks to resource record sets, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ResourceRecordSet.html#Route53-Type-ResourceRecordSet-HealthCheckId">HealthCheckId</a> in <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ChangeResourceRecordSets.html">ChangeResourceRecordSets</a>. </p> <p> <b>ELB Load Balancers</b> </p> <p>If you're registering EC2 instances with an Elastic Load Balancing (ELB) load balancer, do not create Amazon Route 53 health checks for the EC2 instances. When you register an EC2 instance with a load balancer, you configure settings for an ELB health check, which performs a similar function to a Route 53 health check.</p> <p> <b>Private Hosted Zones</b> </p> <p>You can associate health checks with failover resource record sets in a private hosted zone. Note the following:</p> <ul> <li> <p>For a public health check, Route 53 health checkers are outside the VPC. To check the health of an endpoint within a VPC by IP address, you must assign a public IP address to the instance in the VPC.</p> </li> <li> <p>To check the health of an endpoint within a VPC by using a private IP address, use a private endpoint health check (<code>EndpointType</code> of <code>PRIVATE</code>). For more information, see <code>CreateHealthCheckSource</code>.</p> </li> <li> <p>You can configure a health checker to check the health of an external resource that the instance relies on, such as a database server.</p> </li> <li> <p>You can create a CloudWatch metric, associate an alarm with the metric, and then create a health check that is based on the state of the alarm. For example, you might create a CloudWatch metric that checks the status of the Amazon EC2 <code>StatusCheckFailed</code> metric, add an alarm to the metric, and then create a health check that is based on the state of the alarm. For information about creating CloudWatch metrics and alarms by using the CloudWatch console, see the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html">Amazon CloudWatch User Guide</a>.</p> </li> </ul>
 
         Args:
             caller_reference: <p>A unique string that identifies the request and that allows you to retry a failed <code>CreateHealthCheck</code> request without the risk of creating two identical health checks:</p> <ul> <li> <p>If you send a <code>CreateHealthCheck</code> request with the same <code>CallerReference</code> and settings as a previous request, and if the health check doesn't exist, Amazon Route 53 creates the health check. If the health check does exist, Route 53 returns the health check configuration in the response. </p> </li> <li> <p>If you send a <code>CreateHealthCheck</code> request with the same <code>CallerReference</code> as a deleted health check, regardless of the settings, Route 53 returns a <code>HealthCheckAlreadyExists</code> error.</p> </li> <li> <p>If you send a <code>CreateHealthCheck</code> request with the same <code>CallerReference</code> as an existing health check but with different settings, Route 53 returns a <code>HealthCheckAlreadyExists</code> error.</p> </li> <li> <p>If you send a <code>CreateHealthCheck</code> request with a unique <code>CallerReference</code> but settings identical to an existing health check, Route 53 creates the health check.</p> </li> </ul> <p> Route 53 does not store the <code>CallerReference</code> for a deleted health check indefinitely. The <code>CallerReference</code> for a deleted health check will be deleted after a number of days.</p>
@@ -790,7 +821,7 @@ class AsyncRoute53Client:
         Raises:
             capo_route_53.errors.health_check_already_exists.HealthCheckAlreadyExists: <p> The health check you're attempting to create already exists. Amazon Route 53 returns this error when you submit a request that has the following values:</p> <ul> <li> <p>The same value for <code>CallerReference</code> as an existing health check, and one or more values that differ from the existing health check that has the same caller reference.</p> </li> <li> <p>The same value for <code>CallerReference</code> as a health check that you created and later deleted, regardless of the other settings in the request.</p> </li> </ul>
             capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
-            capo_route_53.errors.too_many_health_checks.TooManyHealthChecks: <p>This health check can't be created because the current account has reached the limit on the number of active health checks.</p> <p>For information about default limits, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> <p>For information about how to get the current limit for an account, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html">GetAccountLimit</a>. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support Center.</p> <p>You have reached the maximum number of active health checks for an Amazon Web Services account. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support Center.</p>
+            capo_route_53.errors.too_many_health_checks.TooManyHealthChecks: <p>This health check can't be created because the current account has reached the limit on the number of active health checks, or because the health check source for a private health check has reached its limit on active health checks. In the second case, specify a different health check source.</p> <p>For information about default limits, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> <p>For information about how to get the current limit for an account, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html">GetAccountLimit</a>. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support Center.</p>
             capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
         """
 
@@ -825,6 +856,66 @@ class AsyncRoute53Client:
         await response.response.aclose()
         return response.output
 
+    async def create_health_check_source(
+        self,
+        health_check_source_config: "capo_route_53.types.health_check_source_config.HealthCheckSourceConfig",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        caller_reference: Optional[
+            "capo_route_53.types.health_check_nonce.HealthCheckNonce"
+        ] = None,
+        tags: Optional["capo_route_53.types.tag_list.TagList"] = None,
+    ) -> "capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse":
+        """<p>Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the <code>route53:CreateHealthCheckSource</code> permission. You must also have permission to create a service-linked role.</p> <p>Specify a VPC, one subnet in each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region, and one or more security groups for each subnet. The security groups must allow outbound traffic to the endpoints that you want to check.</p> <p>Route 53 creates a health check source asynchronously, and the initial <code>HealthCheckSourceStatus</code> is <code>CREATE_PENDING</code>. Call <code>GetHealthCheckSource</code> until the status is <code>CREATE_COMPLETED</code> before you create health checks that use the source. You can't change the configuration of a health check source after you create it.</p> <p>If AWS Identity and Access Management (IAM) is still deleting the Route 53 service-linked role for your account, the request fails with <code>InvalidInput</code>. Retry after the deletion completes.</p>
+
+        Args:
+            caller_reference: <p>A unique, case-sensitive identifier that ensures that the operation completes no more than one time. If you retry a <code>CreateHealthCheckSource</code> request with the same <code>CallerReference</code> and the same settings as a previous request, Route 53 returns the existing health check source without creating a duplicate. If that health check source has a status of <code>CREATE_FAILED</code>, Route 53 tries to create it again. To create a new health check source after a failure, specify a new value for <code>CallerReference</code>. If a health check source with the same <code>CallerReference</code> already exists and the settings differ, Route 53 returns a <code>HealthCheckSourceAlreadyExists</code> error.</p>
+            health_check_source_config: <p>A complex type that contains the virtual private cloud (VPC), subnets, and security groups for the health check source.</p>
+            tags: <p>A complex type that contains a list of the tags that you want to apply to the health check source when you create it.</p>
+
+        Raises:
+            capo_route_53.errors.health_check_source_already_exists.HealthCheckSourceAlreadyExists: <p>The health check source that you're attempting to create already exists. Route 53 returns this error when you submit a request that has the same value for <code>CallerReference</code> as an existing health check source and one or more values that differ from the existing health check source. To create another health check source, specify a new value for <code>CallerReference</code>. To find the existing health check source, call <code>ListHealthCheckSources</code>.</p>
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.invalid_vpc_id.InvalidVPCId: <p>The VPC ID that you specified either isn't a valid ID or the current account is not authorized to access this VPC.</p>
+            capo_route_53.errors.too_many_health_check_sources.TooManyHealthCheckSources: <p>You can't create this health check source because the current account has reached its maximum number of health check sources. The maximum includes every health check source that hasn't reached <code>DELETE_COMPLETED</code> status, including a health check source with a status of <code>CREATE_FAILED</code>.</p> <p>For information about default limits, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> <p>For information about how to get the current limit for an account, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html">GetAccountLimit</a>. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support Center.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.create_health_check_source_request.CreateHealthCheckSourceRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.create_health_check_source_response.CreateHealthCheckSourceResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.create_health_check_source
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.create_health_check_source.async_create_health_check_source(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateHealthCheckSource")
+        )
+        input_: capo_route_53.types.create_health_check_source_request.CreateHealthCheckSourceRequest = {
+            "health_check_source_config": health_check_source_config
+        }
+        if caller_reference is None:
+            caller_reference = str(uuid.uuid4())
+        input_["caller_reference"] = caller_reference
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_hosted_zone(
         self,
         name: "capo_route_53.types.dns_name.DNSName",
@@ -838,6 +929,12 @@ class AsyncRoute53Client:
         delegation_set_id: Optional[
             "capo_route_53.types.resource_id.ResourceId"
         ] = None,
+        enable_public_dns_fallback: Optional[
+            "capo_route_53.types.public_dns_fallback_enabled.PublicDNSFallbackEnabled"
+        ] = None,
+        change_guardrails: Optional[
+            "capo_route_53.types.change_guardrails.ChangeGuardrails"
+        ] = None,
     ) -> "capo_route_53.types.create_hosted_zone_response.CreateHostedZoneResponse":
         """<p>Creates a new public or private hosted zone. You create records in a public hosted zone to define how you want to route traffic on the internet for a domain, such as example.com, and its subdomains (apex.example.com, acme.example.com). You create records in a private hosted zone to define how you want to route traffic for a domain and its subdomains within one or more Amazon Virtual Private Clouds (Amazon VPCs). </p> <important> <p>You can't convert a public hosted zone to a private hosted zone or vice versa. Instead, you must create a new hosted zone with the same name and create new resource record sets.</p> </important> <p>For more information about charges for hosted zones, see <a href="http://aws.amazon.com/route53/pricing/">Amazon Route 53 Pricing</a>.</p> <p>Note the following:</p> <ul> <li> <p>You can't create a hosted zone for a top-level domain (TLD) such as .com.</p> </li> <li> <p>For public hosted zones, Route 53 automatically creates a default SOA record and four NS records for the zone. For more information about SOA and NS records, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html">NS and SOA Records that Route 53 Creates for a Hosted Zone</a> in the <i>Amazon Route 53 Developer Guide</i>.</p> <p>If you want to use the same name servers for multiple public hosted zones, you can optionally associate a reusable delegation set with the hosted zone. See the <code>DelegationSetId</code> element.</p> </li> <li> <p>If your domain is registered with a registrar other than Route 53, you must update the name servers with your registrar to make Route 53 the DNS service for the domain. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/MigratingDNS.html">Migrating DNS Service for an Existing Domain to Amazon Route 53</a> in the <i>Amazon Route 53 Developer Guide</i>. </p> </li> </ul> <p>When you submit a <code>CreateHostedZone</code> request, the initial status of the hosted zone is <code>PENDING</code>. For public hosted zones, this means that the NS and SOA records are not yet available on all Route 53 DNS servers. When the NS and SOA records are available, the status of the zone changes to <code>INSYNC</code>.</p> <p>The <code>CreateHostedZone</code> request requires the caller to have an <code>ec2:DescribeVpcs</code> permission.</p> <note> <p>When creating private hosted zones, the Amazon VPC must belong to the same partition where the hosted zone is created. A partition is a group of Amazon Web Services Regions. Each Amazon Web Services account is scoped to one partition.</p> <p>The following are the supported partitions:</p> <ul> <li> <p> <code>aws</code> - Amazon Web Services Regions</p> </li> <li> <p> <code>aws-cn</code> - China Regions</p> </li> <li> <p> <code>aws-us-gov</code> - Amazon Web Services GovCloud (US) Region</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Access Management</a> in the <i>Amazon Web Services General Reference</i>.</p> </note>
 
@@ -847,6 +944,8 @@ class AsyncRoute53Client:
             caller_reference: <p>A unique string that identifies the request and that allows failed <code>CreateHostedZone</code> requests to be retried without the risk of executing the operation twice. You must use a unique <code>CallerReference</code> string every time you submit a <code>CreateHostedZone</code> request. <code>CallerReference</code> can be any unique string, for example, a date/time stamp.</p>
             hosted_zone_config: <p>(Optional) A complex type that contains the following optional values:</p> <ul> <li> <p>For public and private hosted zones, an optional comment</p> </li> <li> <p>For private hosted zones, an optional <code>PrivateZone</code> element</p> </li> </ul> <p>If you don't specify a comment or the <code>PrivateZone</code> element, omit <code>HostedZoneConfig</code> and the other elements.</p>
             delegation_set_id: <p>If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html">CreateReusableDelegationSet</a>.</p> <p>If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a <code>ConflictingDomainsExist</code> error.</p>
+            enable_public_dns_fallback: <p>Specifies whether to enable public DNS fallback for the hosted zone. When public DNS fallback is enabled and a query for a domain name in the private hosted zone matches no existing name (<code>NXDOMAIN</code>), Route 53 retries the query against public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.</p> <p>Set to <code>true</code> to enable public DNS fallback, or <code>false</code> to disable it. The default is <code>false</code>.</p> <p>Public DNS fallback is supported only for private hosted zones. If you specify <code>true</code> for a public hosted zone, the request fails with an <code>InvalidInput</code> error.</p>
+            change_guardrails: <p>Specify the optional Change Guardrails to turn on for the hosted zone. Each entry specifies the name and status of a guardrail. For the guardrail names and statuses, see <code>ChangeGuardrail</code>.</p> <p>Route 53 turns on the guardrails that the tier of the hosted zone includes, so you don't need to specify them. If you turn on a guardrail that the tier doesn't offer, Route 53 returns an <code>InvalidInput</code> error.</p>
 
         Raises:
             capo_route_53.errors.conflicting_domain_exists.ConflictingDomainExists: <p>The cause of this error depends on the operation that you're performing:</p> <ul> <li> <p> <b>Create a public hosted zone:</b> Two hosted zones that have the same name or that have a parent/child relationship (example.com and test.example.com) can't have any common name servers. You tried to create a hosted zone that has the same name as an existing hosted zone or that's the parent or child of an existing hosted zone, and you specified a delegation set that shares one or more name servers with the existing hosted zone. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html">CreateReusableDelegationSet</a>.</p> </li> <li> <p> <b>Create a private hosted zone:</b> A hosted zone with the specified name already exists and is already associated with the Amazon VPC that you specified.</p> </li> <li> <p> <b>Associate VPCs with a private hosted zone:</b> The VPC that you specified is already associated with another hosted zone that has the same name.</p> </li> </ul>
@@ -889,6 +988,10 @@ class AsyncRoute53Client:
             input_["hosted_zone_config"] = hosted_zone_config
         if delegation_set_id is not None:
             input_["delegation_set_id"] = delegation_set_id
+        if enable_public_dns_fallback is not None:
+            input_["enable_public_dns_fallback"] = enable_public_dns_fallback
+        if change_guardrails is not None:
+            input_["change_guardrails"] = change_guardrails
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1515,6 +1618,54 @@ class AsyncRoute53Client:
         await response.response.aclose()
         return response.output
 
+    async def delete_health_check_source(
+        self,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+    ) -> "capo_route_53.types.delete_health_check_source_response.DeleteHealthCheckSourceResponse":
+        """<p>Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with <code>InvalidInput</code>. The request also fails with <code>InvalidInput</code> if the status of the health check source is <code>CREATE_PENDING</code> or <code>CREATE_IN_PROGRESS</code>. Wait until the status is <code>CREATE_COMPLETED</code> or <code>CREATE_FAILED</code>, and then try again.</p> <p>Route 53 deletes a health check source asynchronously, and the initial <code>HealthCheckSourceStatus</code> is <code>DELETE_PENDING</code>. Call <code>GetHealthCheckSource</code> to track progress. After the deletion completes, <code>GetHealthCheckSource</code> returns <code>NoSuchHealthCheckSource</code> and the health check source no longer appears in the results of <code>ListHealthCheckSources</code>. If you delete a health check source that is already deleted, the request fails with <code>NoSuchHealthCheckSource</code>.</p> <p>To use this operation, you must have the <code>route53:DeleteHealthCheckSource</code> permission. You must also have permission to create a service-linked role.</p>
+
+        Args:
+            health_check_source_id: <p>The ID of the health check source that you want to delete.</p>
+
+        Raises:
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource: <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
+            capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete: <p>If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an <code>HTTP 400 error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.delete_health_check_source_request.DeleteHealthCheckSourceRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.delete_health_check_source_response.DeleteHealthCheckSourceResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.delete_health_check_source
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.delete_health_check_source.async_delete_health_check_source(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteHealthCheckSource")
+        )
+        input_: capo_route_53.types.delete_health_check_source_request.DeleteHealthCheckSourceRequest = {
+            "health_check_source_id": health_check_source_id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_hosted_zone(
         self,
         id: "capo_route_53.types.resource_id.ResourceId",
@@ -2098,7 +2249,7 @@ class AsyncRoute53Client:
         """<p>Gets the specified limit for the current account, for example, the maximum number of health checks that you can create using the account.</p> <p>For the default limit, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>. To request a higher limit, <a href="https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase&limitType=service-code-route53">open a case</a>.</p> <note> <p>You can also view account limits in Amazon Web Services Trusted Advisor. Sign in to the Amazon Web Services Management Console and open the Trusted Advisor console at <a href="https://console.aws.amazon.com/trustedadvisor">https://console.aws.amazon.com/trustedadvisor/</a>. Then choose <b>Service limits</b> in the navigation pane.</p> </note>
 
         Args:
-            type: <p>The limit that you want to get. Valid values include the following:</p> <ul> <li> <p> <b>MAX_HEALTH_CHECKS_BY_OWNER</b>: The maximum number of health checks that you can create using the current account.</p> </li> <li> <p> <b>MAX_HOSTED_ZONES_BY_OWNER</b>: The maximum number of hosted zones that you can create using the current account.</p> </li> <li> <p> <b>MAX_REUSABLE_DELEGATION_SETS_BY_OWNER</b>: The maximum number of reusable delegation sets that you can create using the current account.</p> </li> <li> <p> <b>MAX_TRAFFIC_POLICIES_BY_OWNER</b>: The maximum number of traffic policies that you can create using the current account.</p> </li> <li> <p> <b>MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER</b>: The maximum number of traffic policy instances that you can create using the current account. (Traffic policy instances are referred to as traffic flow policy records in the Amazon Route 53 console.)</p> </li> </ul>
+            type: <p>The limit that you want to get. Valid values include the following:</p> <ul> <li> <p> <b>MAX_HEALTH_CHECKS_BY_OWNER</b>: The maximum number of health checks that you can create using the current account.</p> </li> <li> <p> <b>MAX_HEALTH_CHECK_SOURCES_BY_OWNER</b>: The maximum number of health check sources that you can create using the current account.</p> </li> <li> <p> <b>MAX_HOSTED_ZONES_BY_OWNER</b>: The maximum number of hosted zones that you can create using the current account.</p> </li> <li> <p> <b>MAX_REUSABLE_DELEGATION_SETS_BY_OWNER</b>: The maximum number of reusable delegation sets that you can create using the current account.</p> </li> <li> <p> <b>MAX_TRAFFIC_POLICIES_BY_OWNER</b>: The maximum number of traffic policies that you can create using the current account.</p> </li> <li> <p> <b>MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER</b>: The maximum number of traffic policy instances that you can create using the current account. (Traffic policy instances are referred to as traffic flow policy records in the Amazon Route 53 console.)</p> </li> </ul>
 
         Raises:
             capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
@@ -2460,6 +2611,53 @@ class AsyncRoute53Client:
         await response.response.aclose()
         return response.output
 
+    async def get_health_check_source(
+        self,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+    ) -> "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse":
+        """<p>Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses.</p>
+
+        Args:
+            health_check_source_id: <p>The ID of the health check source that you want to get information about.</p>
+
+        Raises:
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource: <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.get_health_check_source_request.GetHealthCheckSourceRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.get_health_check_source
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.get_health_check_source.async_get_health_check_source(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetHealthCheckSource")
+        )
+        input_: capo_route_53.types.get_health_check_source_request.GetHealthCheckSourceRequest = {
+            "health_check_source_id": health_check_source_id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def get_health_check_status(
         self,
         health_check_id: "capo_route_53.types.health_check_id.HealthCheckId",
@@ -2550,6 +2748,58 @@ class AsyncRoute53Client:
         )
         input_: capo_route_53.types.get_hosted_zone_request.GetHostedZoneRequest = {
             "id": id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_hosted_zone_change_batch(
+        self,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
+        change_id: "capo_route_53.types.resource_id.ResourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+    ) -> "capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse":
+        """<p>Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that <code>ListResourceRecordSets</code> returns. For example, the name is in lowercase and ends with a dot. For an <code>UPSERT</code> or a <code>DELETE</code>, the response doesn't contain the values that the resource record set had before the change.</p> <p>If the change batch isn't in the hosted zone's retained change history, for example because it's in another hosted zone, it expired, or it's from before <code>RetentionStartsAt</code>, Route 53 returns a <code>NoSuchChange</code> error. If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p>
+
+        Args:
+            hosted_zone_id: <p>The ID of the hosted zone that contains the change batch.</p>
+            change_id: <p>The ID of the change batch that you want to get. This is the ID that <code>ChangeResourceRecordSets</code> returns in <code>ChangeInfo/Id</code>. You can specify the ID with or without the <code>/change/</code> prefix.</p>
+
+        Raises:
+            capo_route_53.errors.feature_not_enabled.FeatureNotEnabled: <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.no_such_change.NoSuchChange: <p>A change with the specified change ID does not exist.</p>
+            capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.get_hosted_zone_change_batch_request.GetHostedZoneChangeBatchRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.get_hosted_zone_change_batch_response.GetHostedZoneChangeBatchResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.get_hosted_zone_change_batch
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.get_hosted_zone_change_batch.async_get_hosted_zone_change_batch(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetHostedZoneChangeBatch")
+        )
+        input_: capo_route_53.types.get_hosted_zone_change_batch_request.GetHostedZoneChangeBatchRequest = {
+            "hosted_zone_id": hosted_zone_id,
+            "change_id": change_id,
         }
 
         response = await aexecute_pipeline(
@@ -3320,6 +3570,279 @@ class AsyncRoute53Client:
             if not _token or not _resolve_path(_response, ("is_truncated",)):
                 break
 
+    async def list_health_checks_by_source(
+        self,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        marker: Optional["capo_route_53.types.page_marker.PageMarker"] = None,
+        max_items: Optional[int] = None,
+    ) -> "capo_route_53.types.list_health_checks_by_source_response.ListHealthChecksBySourceResponse":
+        """<p>Retrieves a list of the health checks that use a specified health check source.</p> <p>Results are paginated. If <code>IsTruncated</code> is <code>true</code>, specify the <code>NextMarker</code> value for <code>marker</code> to get more results.</p>
+
+        Args:
+            health_check_source_id: <p>The ID of the health check source whose health checks you want to list.</p>
+            marker: <p>The <code>NextMarker</code> value from the previous response, if the value of <code>IsTruncated</code> was <code>true</code>. Specify it to get the next group of health checks. If <code>IsTruncated</code> was <code>false</code>, there are no more health checks to get.</p>
+            max_items: <p>The maximum number of health checks that you want <code>ListHealthChecksBySource</code> to return. Route 53 returns a maximum of 1000 health checks. If you specify a value greater than 1000, Route 53 returns only the first 1000.</p>
+
+        Raises:
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource: <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.list_health_checks_by_source_request.ListHealthChecksBySourceRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.list_health_checks_by_source_response.ListHealthChecksBySourceResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.list_health_checks_by_source
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.list_health_checks_by_source.async_list_health_checks_by_source(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListHealthChecksBySource")
+        )
+        input_: capo_route_53.types.list_health_checks_by_source_request.ListHealthChecksBySourceRequest = {
+            "health_check_source_id": health_check_source_id
+        }
+        if marker is not None:
+            input_["marker"] = marker
+        if max_items is not None:
+            input_["max_items"] = max_items
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_health_checks_by_source(
+        self,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        marker: Optional["capo_route_53.types.page_marker.PageMarker"] = None,
+        max_items: Optional[int] = None,
+    ) -> "AsyncIterator[capo_route_53.types.health_check.HealthCheck]":
+        _token = marker
+        while True:
+            _response = await self.list_health_checks_by_source(
+                health_check_source_id,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("health_checks",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token or not _resolve_path(_response, ("is_truncated",)):
+                break
+
+    async def list_health_check_sources(
+        self,
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        next_token: Optional["capo_route_53.types.page_marker.PageMarker"] = None,
+        max_results: Optional[int] = None,
+    ) -> "capo_route_53.types.list_health_check_sources_response.ListHealthCheckSourcesResponse":
+        """<p>Retrieves a list of the health check sources that are associated with the current Amazon Web Services account.</p> <p>Results are paginated. To get more results, specify the <code>NextToken</code> value from the previous response for <code>NextToken</code>.</p>
+
+        Args:
+            next_token: <p>The <code>NextToken</code> value from the previous response, if it included one. Specify it to get the next group of health check sources.</p>
+            max_results: <p>The maximum number of health check sources that you want <code>ListHealthCheckSources</code> to return. Route 53 returns a maximum of 100 health check sources. If you specify a value greater than 100, Route 53 returns only the first 100.</p>
+
+        Raises:
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.list_health_check_sources_request.ListHealthCheckSourcesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.list_health_check_sources_response.ListHealthCheckSourcesResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.list_health_check_sources
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.list_health_check_sources.async_list_health_check_sources(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListHealthCheckSources")
+        )
+        input_: capo_route_53.types.list_health_check_sources_request.ListHealthCheckSourcesRequest = {}
+        if next_token is not None:
+            input_["next_token"] = next_token
+        if max_results is not None:
+            input_["max_results"] = max_results
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_health_check_sources(
+        self,
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        next_token: Optional["capo_route_53.types.page_marker.PageMarker"] = None,
+        max_results: Optional[int] = None,
+    ) -> "AsyncIterator[capo_route_53.types.health_check_source.HealthCheckSource]":
+        _token = next_token
+        while True:
+            _response = await self.list_health_check_sources(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("health_check_sources",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    async def list_hosted_zone_change_batches(
+        self,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        submitted_after: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        submitted_before: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        start_after_change_id: Optional[
+            "capo_route_53.types.resource_id.ResourceId"
+        ] = None,
+        sort_order: Optional[
+            "capo_route_53.types.change_history_sort_order.ChangeHistorySortOrder"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_route_53.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_route_53.types.list_hosted_zone_change_batches_response.ListHostedZoneChangeBatchesResponse":
+        """<p>Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number of changes. Use this list to review who changed the hosted zone and when.</p> <p>Each change batch records one <code>ChangeResourceRecordSets</code> or <code>CreateHostedZone</code> request. A <code>CreateHostedZone</code> change batch has a <code>ChangeCount</code> of 0.</p> <p>You can read a change batch for 365 days after it was submitted, but not from before the <code>RetentionStartsAt</code> time that <code>GetHostedZone</code> returns in <code>Features/ChangeHistory</code>. If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p> <p>Results are paginated. To get the next page, use the <code>NextToken</code> value from the response. To get the changes in a change batch, use <code>GetHostedZoneChangeBatch</code>.</p>
+
+        Args:
+            hosted_zone_id: <p>The ID of the hosted zone that you want to list change batches for.</p>
+            submitted_after: <p>The start of the time range, in ISO 8601 format with a UTC offset, for example <code>2026-12-01T00:00:00Z</code> or <code>2026-12-01T05:30:00.123+05:30</code>. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes <code>SubmittedAfter</code>.</p> <p>If you don't specify a value, the range starts at <code>RetentionStartsAt</code>. If you specify a value that's earlier than <code>RetentionStartsAt</code>, Route 53 returns an <code>InvalidInput</code> error that includes the earliest time that you can specify.</p> <p>Because submit times can be slightly out of order, a returned <code>SubmittedAt</code> can fall just outside the range that you requested.</p>
+            submitted_before: <p>The end of the time range, in ISO 8601 format with a UTC offset, for example <code>2026-12-02T00:00:00Z</code> or <code>2026-12-02T05:30:00.123+05:30</code>. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes <code>SubmittedBefore</code>. The value must be at least one millisecond later than <code>SubmittedAfter</code>, or later than <code>RetentionStartsAt</code> if you omit <code>SubmittedAfter</code>.</p> <p>If the range ends within a few seconds of the current time, a later request for the same range might return more change batches.</p>
+            start_after_change_id: <p>Returns the change batches after the specified change batch, not including it. Use this to read new change batches since the last change batch that you processed.</p> <p>If you specify <code>StartAfterChangeId</code>, you must also specify <code>SortOrder</code> <code>ASCENDING</code>, and you can't specify <code>SubmittedAfter</code> or <code>SubmittedBefore</code>. If the change batch has expired, is from before <code>RetentionStartsAt</code>, or isn't in the hosted zone, Route 53 returns an <code>InvalidInput</code> error.</p>
+            sort_order: <p>The order in which you want Route 53 to return change batches. Valid values:</p> <ul> <li> <p> <code>DESCENDING</code> – Newest first. This is the default.</p> </li> <li> <p> <code>ASCENDING</code> – Oldest first.</p> </li> </ul>
+            max_results: <p>The maximum number of change batches that you want Route 53 to return in this response. Specify a value from 1 to 1,000. If you don't specify a value, Route 53 returns up to 100 change batches.</p>
+            next_token: <p>If the response to a previous <code>ListHostedZoneChangeBatches</code> request included a <code>NextToken</code> element, specify that value here to get the next page of results. If the previous request included any of the following parameters, include them with exactly the same values: <code>SubmittedAfter</code>, <code>SubmittedBefore</code>, <code>SortOrder</code>, and <code>StartAfterChangeId</code>. If you don't, Route 53 returns an <code>InvalidInput</code> error. If you don't specify <code>NextToken</code>, Route 53 returns the first page of results.</p> <p>A <code>NextToken</code> expires 24 hours after Route 53 returns it, and you can use it only with the hosted zone that it was returned for.</p>
+
+        Raises:
+            capo_route_53.errors.feature_not_enabled.FeatureNotEnabled: <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.invalid_pagination_token.InvalidPaginationToken: <p>The value that you specified to get the second or subsequent page of results is invalid.</p>
+            capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.list_hosted_zone_change_batches_request.ListHostedZoneChangeBatchesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.list_hosted_zone_change_batches_response.ListHostedZoneChangeBatchesResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.list_hosted_zone_change_batches
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.list_hosted_zone_change_batches.async_list_hosted_zone_change_batches(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListHostedZoneChangeBatches")
+        )
+        input_: capo_route_53.types.list_hosted_zone_change_batches_request.ListHostedZoneChangeBatchesRequest = {
+            "hosted_zone_id": hosted_zone_id
+        }
+        if submitted_after is not None:
+            input_["submitted_after"] = submitted_after
+        if submitted_before is not None:
+            input_["submitted_before"] = submitted_before
+        if start_after_change_id is not None:
+            input_["start_after_change_id"] = start_after_change_id
+        if sort_order is not None:
+            input_["sort_order"] = sort_order
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_hosted_zone_change_batches(
+        self,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        submitted_after: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        submitted_before: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        start_after_change_id: Optional[
+            "capo_route_53.types.resource_id.ResourceId"
+        ] = None,
+        sort_order: Optional[
+            "capo_route_53.types.change_history_sort_order.ChangeHistorySortOrder"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_route_53.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_route_53.types.change_batch_summary.ChangeBatchSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_hosted_zone_change_batches(
+                hosted_zone_id,
+                config_overrides=config_overrides,
+                submitted_after=submitted_after,
+                submitted_before=submitted_before,
+                start_after_change_id=start_after_change_id,
+                sort_order=sort_order,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("change_batch_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_hosted_zones(
         self,
         *,
@@ -3611,6 +4134,132 @@ class AsyncRoute53Client:
             if not _token:
                 break
 
+    async def list_resource_record_set_changes(
+        self,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
+        record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
+        submitted_after: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        submitted_before: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        sort_order: Optional[
+            "capo_route_53.types.change_history_sort_order.ChangeHistorySortOrder"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_route_53.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse":
+        """<p>Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify <code>RecordName</code> and <code>RecordType</code>. Weighted, latency, and other resource record sets that have the same name and type appear as separate entries, each with its <code>SetIdentifier</code>.</p> <p>A change can take a few seconds to appear in <code>ListResourceRecordSetChanges</code> after it appears in <code>ListHostedZoneChangeBatches</code>. For a complete, ordered list of changes, use <code>ListHostedZoneChangeBatches</code>.</p> <p>Results are paginated. To get the next page, use the <code>NextToken</code> value from the response.</p> <p>If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p>
+
+        Args:
+            hosted_zone_id: <p>The ID of the hosted zone that you want to list changes for.</p>
+            record_name: <p>The name of the resource record sets that you want to list changes for, for example, <code>www.example.com</code>. The name must be the name of the hosted zone or a subdomain of it. If you specify <code>RecordName</code>, you must also specify <code>RecordType</code>. If you specify neither, the results include every change in the hosted zone.</p>
+            record_type: <p>The DNS record type of the resource record sets that you want to list changes for. If you specify <code>RecordType</code>, you must also specify <code>RecordName</code>.</p>
+            submitted_after: <p>The start of the time range, in ISO 8601 format with a UTC offset, for example <code>2026-12-01T00:00:00Z</code> or <code>2026-12-01T05:30:00.123+05:30</code>. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range includes <code>SubmittedAfter</code>.</p> <p>If you don't specify a value, the range starts at <code>RetentionStartsAt</code>. If you specify a value that's earlier than <code>RetentionStartsAt</code>, Route 53 returns an <code>InvalidInput</code> error that includes the earliest time that you can specify.</p> <p>Because submit times can be slightly out of order, a returned <code>SubmittedAt</code> can fall just outside the range that you requested.</p>
+            submitted_before: <p>The end of the time range, in ISO 8601 format with a UTC offset, for example <code>2026-12-02T00:00:00Z</code> or <code>2026-12-02T05:30:00.123+05:30</code>. You can specify up to nine fractional digits. Route 53 rounds a value with more than millisecond precision up to the next millisecond. The range excludes <code>SubmittedBefore</code>. The value must be at least one millisecond later than <code>SubmittedAfter</code>, or later than <code>RetentionStartsAt</code> if you omit <code>SubmittedAfter</code>.</p> <p>If the range ends within a few seconds of the current time, a later request for the same range might return more changes.</p>
+            sort_order: <p>The order in which you want Route 53 to return changes. Valid values:</p> <ul> <li> <p> <code>DESCENDING</code> – Newest first. This is the default.</p> </li> <li> <p> <code>ASCENDING</code> – Oldest first.</p> </li> </ul>
+            max_results: <p>The maximum number of changes that you want Route 53 to return in this response. Specify a value from 1 to 100. If you don't specify a value, Route 53 returns up to 100 changes.</p>
+            next_token: <p>If the response to a previous <code>ListResourceRecordSetChanges</code> request included a <code>NextToken</code> element, specify that value here to get the next page of results. If the previous request included any of the following parameters, include them with exactly the same values: <code>SubmittedAfter</code>, <code>SubmittedBefore</code>, <code>SortOrder</code>, <code>RecordName</code>, and <code>RecordType</code>. If you don't, Route 53 returns an <code>InvalidInput</code> error. If you don't specify <code>NextToken</code>, Route 53 returns the first page of results.</p> <p>A <code>NextToken</code> expires 24 hours after Route 53 returns it, and you can use it only with the hosted zone that it was returned for.</p>
+
+        Raises:
+            capo_route_53.errors.feature_not_enabled.FeatureNotEnabled: <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.invalid_pagination_token.InvalidPaginationToken: <p>The value that you specified to get the second or subsequent page of results is invalid.</p>
+            capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.list_resource_record_set_changes_request.ListResourceRecordSetChangesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.list_resource_record_set_changes_response.ListResourceRecordSetChangesResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.list_resource_record_set_changes
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.list_resource_record_set_changes.async_list_resource_record_set_changes(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListResourceRecordSetChanges")
+        )
+        input_: capo_route_53.types.list_resource_record_set_changes_request.ListResourceRecordSetChangesRequest = {
+            "hosted_zone_id": hosted_zone_id
+        }
+        if record_name is not None:
+            input_["record_name"] = record_name
+        if record_type is not None:
+            input_["record_type"] = record_type
+        if submitted_after is not None:
+            input_["submitted_after"] = submitted_after
+        if submitted_before is not None:
+            input_["submitted_before"] = submitted_before
+        if sort_order is not None:
+            input_["sort_order"] = sort_order
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_resource_record_set_changes(
+        self,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        record_name: Optional["capo_route_53.types.dns_name.DNSName"] = None,
+        record_type: Optional["capo_route_53.types.rr_type.RRType"] = None,
+        submitted_after: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        submitted_before: Optional[
+            "capo_route_53.types.change_history_time_bound.ChangeHistoryTimeBound"
+        ] = None,
+        sort_order: Optional[
+            "capo_route_53.types.change_history_sort_order.ChangeHistorySortOrder"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_route_53.types.pagination_token.PaginationToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_route_53.types.resource_record_set_change.ResourceRecordSetChange]":
+        _token = next_token
+        while True:
+            _response = await self.list_resource_record_set_changes(
+                hosted_zone_id,
+                config_overrides=config_overrides,
+                record_name=record_name,
+                record_type=record_type,
+                submitted_after=submitted_after,
+                submitted_before=submitted_before,
+                sort_order=sort_order,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("resource_record_set_changes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_resource_record_set_protections(
         self,
         hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
@@ -3831,12 +4480,13 @@ class AsyncRoute53Client:
         """<p>Lists tags for one health check or hosted zone. </p> <p>For information about using tags for cost allocation, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management User Guide</i>.</p>
 
         Args:
-            resource_type: <p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>
+            resource_type: <p>The type of the resource.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for health check sources is <code>healthchecksource</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>
             resource_id: <p>The ID of the resource for which you want to retrieve tags.</p>
 
         Raises:
             capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
             capo_route_53.errors.no_such_health_check.NoSuchHealthCheck: <p>No health check exists with the specified ID.</p>
+            capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource: <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
             capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
             capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete: <p>If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an <code>HTTP 400 error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.</p>
             capo_route_53.errors.throttling_exception.ThrottlingException: <p>The limit on the number of requests per second was exceeded.</p>
@@ -3884,12 +4534,13 @@ class AsyncRoute53Client:
         """<p>Lists tags for up to 10 health checks or hosted zones.</p> <p>For information about using tags for cost allocation, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html">Using Cost Allocation Tags</a> in the <i>Billing and Cost Management User Guide</i>.</p>
 
         Args:
-            resource_type: <p>The type of the resources.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>
+            resource_type: <p>The type of the resources.</p> <ul> <li> <p>The resource type for health checks is <code>healthcheck</code>.</p> </li> <li> <p>The resource type for health check sources is <code>healthchecksource</code>.</p> </li> <li> <p>The resource type for hosted zones is <code>hostedzone</code>.</p> </li> </ul>
             resource_ids: <p>A complex type that contains the ResourceId element for each resource for which you want to get a list of tags.</p>
 
         Raises:
             capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
             capo_route_53.errors.no_such_health_check.NoSuchHealthCheck: <p>No health check exists with the specified ID.</p>
+            capo_route_53.errors.no_such_health_check_source.NoSuchHealthCheckSource: <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
             capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
             capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete: <p>If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an <code>HTTP 400 error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.</p>
             capo_route_53.errors.throttling_exception.ThrottlingException: <p>The limit on the number of requests per second was exceeded.</p>
@@ -4422,13 +5073,16 @@ class AsyncRoute53Client:
         reset_elements: Optional[
             "capo_route_53.types.resettable_element_name_list.ResettableElementNameList"
         ] = None,
+        health_check_source_id: Optional[
+            "capo_route_53.types.health_check_source_id.HealthCheckSourceId"
+        ] = None,
     ) -> "capo_route_53.types.update_health_check_response.UpdateHealthCheckResponse":
         """<p>Updates an existing health check. Note that some values can't be updated. </p> <p>For more information about updating health checks, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-deleting.html">Creating, Updating, and Deleting Health Checks</a> in the <i>Amazon Route 53 Developer Guide</i>.</p>
 
         Args:
             health_check_id: <p>The ID for the health check for which you want detailed information. When you created the health check, <code>CreateHealthCheck</code> returned the ID in the response, in the <code>HealthCheckId</code> element.</p>
             health_check_version: <p>A sequential counter that Amazon Route 53 sets to <code>1</code> when you create a health check and increments by 1 each time you update settings for the health check.</p> <p>We recommend that you use <code>GetHealthCheck</code> or <code>ListHealthChecks</code> to get the current value of <code>HealthCheckVersion</code> for the health check that you want to update, and that you include that value in your <code>UpdateHealthCheck</code> request. This prevents Route 53 from overwriting an intervening update:</p> <ul> <li> <p>If the value in the <code>UpdateHealthCheck</code> request matches the value of <code>HealthCheckVersion</code> in the health check, Route 53 updates the health check with the new settings.</p> </li> <li> <p>If the value of <code>HealthCheckVersion</code> in the health check is greater, the health check was changed after you got the version number. Route 53 does not update the health check, and it returns a <code>HealthCheckVersionMismatch</code> error.</p> </li> </ul>
-            ip_address: <p>The IPv4 or IPv6 IP address for the endpoint that you want Amazon Route 53 to perform health checks on. If you don't specify a value for <code>IPAddress</code>, Route 53 sends a DNS request to resolve the domain name that you specify in <code>FullyQualifiedDomainName</code> at the interval that you specify in <code>RequestInterval</code>. Using an IP address that is returned by DNS, Route 53 then checks the health of the endpoint.</p> <p>Use one of the following formats for the value of <code>IPAddress</code>: </p> <ul> <li> <p> <b>IPv4 address</b>: four values between 0 and 255, separated by periods (.), for example, <code>192.0.2.44</code>.</p> </li> <li> <p> <b>IPv6 address</b>: eight groups of four hexadecimal values, separated by colons (:), for example, <code>2001:0db8:85a3:0000:0000:abcd:0001:2345</code>. You can also shorten IPv6 addresses as described in RFC 5952, for example, <code>2001:db8:85a3::abcd:1:2345</code>.</p> </li> </ul> <p>If the endpoint is an EC2 instance, we recommend that you create an Elastic IP address, associate it with your EC2 instance, and specify the Elastic IP address for <code>IPAddress</code>. This ensures that the IP address of your instance never changes. For more information, see the applicable documentation:</p> <ul> <li> <p>Linux: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html">Elastic IP Addresses (EIP)</a> in the <i>Amazon EC2 User Guide for Linux Instances</i> </p> </li> <li> <p>Windows: <a href="https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/elastic-ip-addresses-eip.html">Elastic IP Addresses (EIP)</a> in the <i>Amazon EC2 User Guide for Windows Instances</i> </p> </li> </ul> <note> <p>If a health check already has a value for <code>IPAddress</code>, you can change the value. However, you can't update an existing health check to add or remove the value of <code>IPAddress</code>. </p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-FullyQualifiedDomainName">FullyQualifiedDomainName</a>. </p> <p>Constraints: Route 53 can't check the health of endpoints for which the IP address is in local, private, non-routable, or multicast ranges. For more information about IP addresses for which you can't create health checks, see the following documents:</p> <ul> <li> <p> <a href="https://tools.ietf.org/html/rfc5735">RFC 5735, Special Use IPv4 Addresses</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc6598">RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc5156">RFC 5156, Special-Use IPv6 Addresses</a> </p> </li> </ul>
+            ip_address: <p>The IPv4 or IPv6 IP address for the endpoint that you want Amazon Route 53 to perform health checks on. If you don't specify a value for <code>IPAddress</code>, Route 53 sends a DNS request to resolve the domain name that you specify in <code>FullyQualifiedDomainName</code> at the interval that you specify in <code>RequestInterval</code>. Using an IP address that is returned by DNS, Route 53 then checks the health of the endpoint.</p> <p>Use one of the following formats for the value of <code>IPAddress</code>: </p> <ul> <li> <p> <b>IPv4 address</b>: four values between 0 and 255, separated by periods (.), for example, <code>192.0.2.44</code>.</p> </li> <li> <p> <b>IPv6 address</b>: eight groups of four hexadecimal values, separated by colons (:), for example, <code>2001:0db8:85a3:0000:0000:abcd:0001:2345</code>. You can also shorten IPv6 addresses as described in RFC 5952, for example, <code>2001:db8:85a3::abcd:1:2345</code>.</p> </li> </ul> <p>For a public health check, if the endpoint is an EC2 instance, we recommend that you create an Elastic IP address, associate it with your EC2 instance, and specify the Elastic IP address for <code>IPAddress</code>. This ensures that the IP address of your instance never changes. For more information, see the applicable documentation:</p> <ul> <li> <p>Linux: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html">Elastic IP Addresses (EIP)</a> in the <i>Amazon EC2 User Guide for Linux Instances</i> </p> </li> <li> <p>Windows: <a href="https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/elastic-ip-addresses-eip.html">Elastic IP Addresses (EIP)</a> in the <i>Amazon EC2 User Guide for Windows Instances</i> </p> </li> </ul> <note> <p>If a health check already has a value for <code>IPAddress</code>, you can change the value. However, you can't update an existing health check to add or remove the value of <code>IPAddress</code>. </p> </note> <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-FullyQualifiedDomainName">FullyQualifiedDomainName</a>. </p> <p>Constraints: For a public health check (<code>EndpointType</code> of <code>PUBLIC</code>, the default), Route 53 can't check the health of endpoints for which the IP address is in local, private, non-routable, or multicast ranges. For more information about IP addresses for which you can't create public health checks, see the following documents:</p> <ul> <li> <p> <a href="https://tools.ietf.org/html/rfc5735">RFC 5735, Special Use IPv4 Addresses</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc6598">RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space</a> </p> </li> <li> <p> <a href="https://tools.ietf.org/html/rfc5156">RFC 5156, Special-Use IPv6 Addresses</a> </p> </li> </ul> <p>For a private endpoint health check (<code>EndpointType</code> of <code>PRIVATE</code>), if you specify <code>IPAddress</code>, it must be a private IPv4 or IPv6 address. Route 53 sends health checks to it from the health check source that you specify in <code>HealthCheckSourceId</code>.</p>
             port: <p>The port on the endpoint that you want Amazon Route 53 to perform health checks on.</p> <note> <p>Don't specify a value for <code>Port</code> when you specify a value for <code>Type</code> of <code>CLOUDWATCH_METRIC</code> or <code>CALCULATED</code>.</p> </note>
             resource_path: <p>The path that you want Amazon Route 53 to request when performing health checks. The path can be any value for which your endpoint will return an HTTP status code of 2xx or 3xx when the endpoint is healthy, for example the file /docs/route53-health-check.html. You can also include query string parameters, for example, <code>/welcome.html?language=jp&login=y</code>. </p> <p>Specify this value only if you want to change it.</p>
             fully_qualified_domain_name: <p>Amazon Route 53 behavior depends on whether you specify a value for <code>IPAddress</code>.</p> <note> <p>If a health check already has a value for <code>IPAddress</code>, you can change the value. However, you can't update an existing health check to add or remove the value of <code>IPAddress</code>. </p> </note> <p> <b>If you specify a value for</b> <code>IPAddress</code>:</p> <p>Route 53 sends health check requests to the specified IPv4 or IPv6 address and passes the value of <code>FullyQualifiedDomainName</code> in the <code>Host</code> header for all health checks except TCP health checks. This is typically the fully qualified DNS name of the endpoint on which you want Route 53 to perform health checks.</p> <p>When Route 53 checks the health of an endpoint, here is how it constructs the <code>Host</code> header:</p> <ul> <li> <p>If you specify a value of <code>80</code> for <code>Port</code> and <code>HTTP</code> or <code>HTTP_STR_MATCH</code> for <code>Type</code>, Route 53 passes the value of <code>FullyQualifiedDomainName</code> to the endpoint in the <code>Host</code> header.</p> </li> <li> <p>If you specify a value of <code>443</code> for <code>Port</code> and <code>HTTPS</code> or <code>HTTPS_STR_MATCH</code> for <code>Type</code>, Route 53 passes the value of <code>FullyQualifiedDomainName</code> to the endpoint in the <code>Host</code> header.</p> </li> <li> <p>If you specify another value for <code>Port</code> and any value except <code>TCP</code> for <code>Type</code>, Route 53 passes <i> <code>FullyQualifiedDomainName</code>:<code>Port</code> </i> to the endpoint in the <code>Host</code> header.</p> </li> </ul> <p>If you don't specify a value for <code>FullyQualifiedDomainName</code>, Route 53 substitutes the value of <code>IPAddress</code> in the <code>Host</code> header in each of the above cases.</p> <p> <b>If you don't specify a value for</b> <code>IPAddress</code>:</p> <p>If you don't specify a value for <code>IPAddress</code>, Route 53 sends a DNS request to the domain that you specify in <code>FullyQualifiedDomainName</code> at the interval you specify in <code>RequestInterval</code>. Using an IPv4 address that is returned by DNS, Route 53 then checks the health of the endpoint.</p> <p>If you don't specify a value for <code>IPAddress</code>, you can’t update the health check to remove the <code>FullyQualifiedDomainName</code>; if you don’t specify a value for <code>IPAddress</code> on creation, a <code>FullyQualifiedDomainName</code> is required.</p> <note> <p>If you don't specify a value for <code>IPAddress</code>, Route 53 uses only IPv4 to send health checks to the endpoint. If there's no resource record set with a type of A for the name that you specify for <code>FullyQualifiedDomainName</code>, the health check fails with a "DNS resolution failed" error.</p> </note> <p>If you want to check the health of weighted, latency, or failover resource record sets and you choose to specify the endpoint only by <code>FullyQualifiedDomainName</code>, we recommend that you create a separate health check for each endpoint. For example, create a health check for each HTTP server that is serving content for www.example.com. For the value of <code>FullyQualifiedDomainName</code>, specify the domain name of the server (such as <code>us-east-2-www.example.com</code>), not the name of the resource record sets (www.example.com).</p> <important> <p>In this configuration, if the value of <code>FullyQualifiedDomainName</code> matches the name of the resource record sets and you then associate the health check with those resource record sets, health check results will be unpredictable.</p> </important> <p>In addition, if the value of <code>Type</code> is <code>HTTP</code>, <code>HTTPS</code>, <code>HTTP_STR_MATCH</code>, or <code>HTTPS_STR_MATCH</code>, Route 53 passes the value of <code>FullyQualifiedDomainName</code> in the <code>Host</code> header, as it does when you specify a value for <code>IPAddress</code>. If the value of <code>Type</code> is <code>TCP</code>, Route 53 doesn't pass a <code>Host</code> header.</p>
@@ -4443,6 +5097,7 @@ class AsyncRoute53Client:
             alarm_identifier: <p>A complex type that identifies the CloudWatch alarm that you want Amazon Route 53 health checkers to use to determine whether the specified health check is healthy.</p>
             insufficient_data_health_status: <p>When CloudWatch has insufficient data about the metric to determine the alarm state, the status that you want Amazon Route 53 to assign to the health check:</p> <ul> <li> <p> <code>Healthy</code>: Route 53 considers the health check to be healthy.</p> </li> <li> <p> <code>Unhealthy</code>: Route 53 considers the health check to be unhealthy.</p> </li> <li> <p> <code>LastKnownStatus</code>: By default, Route 53 uses the status of the health check from the last time CloudWatch had sufficient data to determine the alarm state. For new health checks that have no last known status, the status for the health check is healthy.</p> </li> </ul>
             reset_elements: <p>A complex type that contains one <code>ResettableElementName</code> element for each element that you want to reset to the default value. Valid values for <code>ResettableElementName</code> include the following:</p> <ul> <li> <p> <code>ChildHealthChecks</code>: Amazon Route 53 resets <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html#Route53-Type-HealthCheckConfig-ChildHealthChecks">ChildHealthChecks</a> to null.</p> </li> <li> <p> <code>FullyQualifiedDomainName</code>: Route 53 resets <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-FullyQualifiedDomainName">FullyQualifiedDomainName</a>. to null.</p> </li> <li> <p> <code>Regions</code>: Route 53 resets the <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html#Route53-Type-HealthCheckConfig-Regions">Regions</a> list to the default set of regions. </p> </li> <li> <p> <code>ResourcePath</code>: Route 53 resets <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCheckConfig.html#Route53-Type-HealthCheckConfig-ResourcePath">ResourcePath</a> to null.</p> </li> </ul>
+            health_check_source_id: <p>The ID of the health check source from which Route 53 sends requests to the endpoint. Applies only to health checks that have an <code>EndpointType</code> of <code>PRIVATE</code>. The health check source must be in the same account and have a status of <code>CREATE_COMPLETED</code>.</p> <p>Each health check source supports a limited number of active health checks. If you reach that limit, specify a different health check source.</p>
 
         Raises:
             capo_route_53.errors.health_check_version_mismatch.HealthCheckVersionMismatch: <p>The value of <code>HealthCheckVersion</code> in the request doesn't match the value of <code>HealthCheckVersion</code> in the health check.</p>
@@ -4504,6 +5159,8 @@ class AsyncRoute53Client:
             input_["insufficient_data_health_status"] = insufficient_data_health_status
         if reset_elements is not None:
             input_["reset_elements"] = reset_elements
+        if health_check_source_id is not None:
+            input_["health_check_source_id"] = health_check_source_id
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4575,12 +5232,22 @@ class AsyncRoute53Client:
         enable_accelerated_recovery: Optional[
             "capo_route_53.types.accelerated_recovery_enabled.AcceleratedRecoveryEnabled"
         ] = None,
+        enable_public_dns_fallback: Optional[
+            "capo_route_53.types.public_dns_fallback_enabled.PublicDNSFallbackEnabled"
+        ] = None,
+        change_guardrails: Optional[
+            "capo_route_53.types.change_guardrails.ChangeGuardrails"
+        ] = None,
+        dry_run: Optional["capo_route_53.types.dry_run.DryRun"] = None,
     ) -> "capo_route_53.types.update_hosted_zone_features_response.UpdateHostedZoneFeaturesResponse":
-        """<p>Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery.</p> <p>Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable.</p>
+        """<p>Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery and public DNS fallback.</p> <p>Accelerated recovery enables you to update DNS records in your public hosted zone even when the us-east-1 region is unavailable.</p> <p>Public DNS fallback enables Route 53 to retry a query against public DNS when a query for a domain name in a private hosted zone matches no existing name (<code>NXDOMAIN</code>). Fallback does not occur when the name exists but has no record of the requested type. Public DNS fallback is supported only for private hosted zones.</p>
 
         Args:
             hosted_zone_id: <p>The ID of the hosted zone for which you want to update features. This is the unique identifier for your hosted zone.</p>
             enable_accelerated_recovery: <p>Specifies whether to enable accelerated recovery for the hosted zone. Set to <code>true</code> to enable accelerated recovery, or <code>false</code> to disable it.</p>
+            enable_public_dns_fallback: <p>Specifies whether to enable public DNS fallback for the hosted zone. Set to <code>true</code> to enable public DNS fallback, or <code>false</code> to disable it.</p> <p>Public DNS fallback applies to the entire hosted zone and to all VPCs that are associated with it. To check whether a change has propagated, call <code>GetHostedZone</code> and review <code>PublicDNSFallbackStatus</code> in the response.</p> <p>Public DNS fallback is supported only for private hosted zones.</p>
+            change_guardrails: <p>Specify the Change Guardrails to turn on or off for the hosted zone. Each entry specifies the name of a guardrail and one of the following statuses:</p> <ul> <li> <p> <code>ENABLED</code>: Turns on the guardrail.</p> </li> <li> <p> <code>DISABLED</code>: Turns off the guardrail.</p> </li> </ul> <p>Guardrails that aren't in the request keep their current status.</p> <p>You can turn on an optional guardrail only if the tier of the hosted zone offers it. You can't turn off a guardrail that the tier includes, such as <code>NS_FORMAT_CHECK</code>. In either case, Route 53 returns an <code>InvalidInput</code> error.</p>
+            dry_run: <p>Specifies whether to validate the request without changing any features. Route 53 returns the same errors as for a real request, but doesn't change the hosted zone. The default is <code>false</code>.</p>
 
         Raises:
             capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
@@ -4613,6 +5280,67 @@ class AsyncRoute53Client:
         }
         if enable_accelerated_recovery is not None:
             input_["enable_accelerated_recovery"] = enable_accelerated_recovery
+        if enable_public_dns_fallback is not None:
+            input_["enable_public_dns_fallback"] = enable_public_dns_fallback
+        if change_guardrails is not None:
+            input_["change_guardrails"] = change_guardrails
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_hosted_zone_tier(
+        self,
+        hosted_zone_id: "capo_route_53.types.resource_id.ResourceId",
+        hosted_zone_tier: "capo_route_53.types.hosted_zone_tier.HostedZoneTier",
+        *,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+        dry_run: Optional["capo_route_53.types.dry_run.DryRun"] = None,
+    ) -> "capo_route_53.types.update_hosted_zone_tier_response.UpdateHostedZoneTierResponse":
+        """<p>Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn on. For pricing information, see <a href="https://aws.amazon.com/route53/pricing/">Amazon Route 53 pricing</a> on the AWS website.</p> <p>When the hosted zone moves to a new tier, Route 53 turns on the features that the new tier includes. Route 53 also disables any enabled features that the new tier doesn't include.</p> <p>Before you move a hosted zone to a tier that doesn't offer an optional feature that you turned on, turn off that feature. You can't change the tier of a hosted zone that uses a CloudFront flat-rate pricing plan.</p>
+
+        Args:
+            hosted_zone_id: <p>Specify the ID of the hosted zone whose tier you want to change.</p>
+            hosted_zone_tier: <p>Specify the tier to move the hosted zone to. Valid values are the following:</p> <ul> <li> <p> <code>STANDARD</code>: The default tier for new hosted zones.</p> </li> <li> <p> <code>ADVANCED</code>: A tier that includes Change History and offers more optional features.</p> </li> </ul>
+            dry_run: <p>Specifies whether to validate the request without changing the tier. Route 53 returns the same errors as for a real request, but doesn't change the hosted zone. The default is <code>false</code>.</p>
+
+        Raises:
+            capo_route_53.errors.invalid_input.InvalidInput: <p>The input is not valid.</p>
+            capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone: <p>No hosted zone exists with the ID that you specified.</p>
+            capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete: <p>If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an <code>HTTP 400 error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.</p>
+            capo_route_53.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_route_53.types.update_hosted_zone_tier_request.UpdateHostedZoneTierRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_route_53.types.update_hosted_zone_tier_response.UpdateHostedZoneTierResponse"
+        ]:
+            import capo_route_53._operations.aws_dns_v20130401.update_hosted_zone_tier
+
+            (
+                output,
+                http_response,
+            ) = await capo_route_53._operations.aws_dns_v20130401.update_hosted_zone_tier.async_update_hosted_zone_tier(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateHostedZoneTier")
+        )
+        input_: capo_route_53.types.update_hosted_zone_tier_request.UpdateHostedZoneTierRequest = {
+            "hosted_zone_id": hosted_zone_id,
+            "hosted_zone_tier": hosted_zone_tier,
+        }
+        if dry_run is not None:
+            input_["dry_run"] = dry_run
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

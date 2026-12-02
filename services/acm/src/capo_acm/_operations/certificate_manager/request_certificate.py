@@ -20,11 +20,13 @@ import capo_acm.errors.tag_policy_exception
 import capo_acm.errors.too_many_tags_exception
 import capo_acm.types.certificate_managed_by
 import capo_acm.types.certificate_options
+import capo_acm.types.certificate_usage
 import capo_acm.types.domain_list
 import capo_acm.types.domain_validation_option_list
 import capo_acm.types.key_algorithm
 import capo_acm.types.request_certificate_request
 import capo_acm.types.request_certificate_response
+import capo_acm.types.root_hierarchy_type
 import capo_acm.types.tag_list
 import capo_acm.types.validation_method
 from capo_acm._protocol.errors import parse_error_metadata_json

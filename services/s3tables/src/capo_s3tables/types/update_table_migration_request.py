@@ -18,7 +18,7 @@ class UpdateTableMigrationRequest(TypedDict, closed=True):
     requested_state: (
         "capo_s3tables.types.migration_requested_state.MigrationRequestedState"
     )
-    """<p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>"""
+    """<p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>"""
     update_description: NotRequired["str"]
     """<p>A description of the update, up to 1,024 characters, with no control characters. <code>GetTableMigration</code> doesn't return it.</p>"""
 

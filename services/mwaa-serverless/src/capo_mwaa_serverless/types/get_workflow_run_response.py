@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_mwaa_serverless.types.id_string
     import capo_mwaa_serverless.types.object_map
+    import capo_mwaa_serverless.types.on_behalf_of_details
     import capo_mwaa_serverless.types.run_type
     import capo_mwaa_serverless.types.version_id
     import capo_mwaa_serverless.types.workflow_arn
@@ -28,6 +29,10 @@ class GetWorkflowRunResponse(TypedDict, closed=True):
         "capo_mwaa_serverless.types.workflow_run_detail.WorkflowRunDetail"
     ]
     """<p>Detailed information about the workflow run execution, including timing, status, and task instances.</p>"""
+    on_behalf_of: NotRequired[
+        "capo_mwaa_serverless.types.on_behalf_of_details.OnBehalfOfDetails"
+    ]
+    """<p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -59,6 +64,14 @@ def serialize_aws_json_1_0(value: GetWorkflowRunResponse) -> dict:
         out["RunDetail"] = (
             capo_mwaa_serverless.types.workflow_run_detail.serialize_aws_json_1_0(
                 value["run_detail"]
+            )
+        )
+    if "on_behalf_of" in value:
+        import capo_mwaa_serverless.types.on_behalf_of_details
+
+        out["OnBehalfOf"] = (
+            capo_mwaa_serverless.types.on_behalf_of_details.serialize_aws_json_1_0(
+                value["on_behalf_of"]
             )
         )
     return out
@@ -94,6 +107,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowRunResponse:
                 data["RunDetail"]
             )
         )
+    if data.get("OnBehalfOf") is not None:
+        import capo_mwaa_serverless.types.on_behalf_of_details
+
+        out["on_behalf_of"] = (
+            capo_mwaa_serverless.types.on_behalf_of_details.deserialize_aws_json_1_0(
+                data["OnBehalfOf"]
+            )
+        )
     return out
 
 
@@ -101,4 +122,12 @@ def redact_sensitive(value: GetWorkflowRunResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "override_parameters" in value:
         out["override_parameters"] = "*** Sensitive Data Redacted ***"
+    if "on_behalf_of" in value:
+        import capo_mwaa_serverless.types.on_behalf_of_details
+
+        out["on_behalf_of"] = (
+            capo_mwaa_serverless.types.on_behalf_of_details.redact_sensitive(
+                value["on_behalf_of"]
+            )
+        )
     return out

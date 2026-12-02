@@ -34,8 +34,8 @@ class QueryStage(TypedDict, closed=True):
     """<p>List of sub query stages that form this stage execution plan.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryStage) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryStage) -> dict:
     out: dict = {}
     if "stage_id" in value:
         out["StageId"] = value["stage_id"]
@@ -54,21 +54,19 @@ def serialize_aws_json_1_1(value: QueryStage) -> dict:
     if "query_stage_plan" in value:
         import capo_athena.types.query_stage_plan_node
 
-        out["QueryStagePlan"] = (
-            capo_athena.types.query_stage_plan_node.serialize_aws_json_1_1(
-                value["query_stage_plan"]
-            )
+        out["QueryStagePlan"] = capo_athena.types.query_stage_plan_node.serialize_json(
+            value["query_stage_plan"]
         )
     if "sub_stages" in value:
         import capo_athena.types.query_stages
 
-        out["SubStages"] = capo_athena.types.query_stages.serialize_aws_json_1_1(
+        out["SubStages"] = capo_athena.types.query_stages.serialize_json(
             value["sub_stages"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryStage:
+def deserialize_json(data: dict) -> QueryStage:
     out: QueryStage = {}  # type: ignore[typeddict-item]
     if data.get("StageId") is not None:
         out["stage_id"] = data["StageId"]
@@ -88,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> QueryStage:
         import capo_athena.types.query_stage_plan_node
 
         out["query_stage_plan"] = (
-            capo_athena.types.query_stage_plan_node.deserialize_aws_json_1_1(
+            capo_athena.types.query_stage_plan_node.deserialize_json(
                 data["QueryStagePlan"]
             )
         )
     if data.get("SubStages") is not None:
         import capo_athena.types.query_stages
 
-        out["sub_stages"] = capo_athena.types.query_stages.deserialize_aws_json_1_1(
+        out["sub_stages"] = capo_athena.types.query_stages.deserialize_json(
             data["SubStages"]
         )
     return out

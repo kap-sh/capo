@@ -8,6 +8,7 @@ from capo_partnercentral_revenue_measurement.errors import ServiceError
 
 class ThrottlingException_(TypedDict, closed=True):
     message: "str"
+    """<p>A human-readable message indicating that the request rate limit has been exceeded.</p>"""
     service_code: NotRequired["str"]
     """<p>The service code associated with the throttling error.</p>"""
     quota_code: NotRequired["str"]

@@ -13,6 +13,7 @@ import capo_sagemaker._auth._sigv4
 import capo_sagemaker._protocol.eventstream
 import capo_sagemaker.errors.conflict_exception
 import capo_sagemaker.errors.resource_not_found
+import capo_sagemaker.types.access_control_configuration
 import capo_sagemaker.types.account_default_status
 import capo_sagemaker.types.default_domain_id_list
 import capo_sagemaker.types.model_registration_mode

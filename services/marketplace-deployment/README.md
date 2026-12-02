@@ -18,9 +18,24 @@ from capo_marketplace_deployment import AsyncMarketplaceDeploymentClient
 
 async def main():
     async with AsyncMarketplaceDeploymentClient() as marketplace_deployment:
-        # Example: call the list_tags_for_resource operation
-        response = await marketplace_deployment.list_tags_for_resource()
-        print(response["tags"])
+        # Example: call the get_deployment_configuration_job operation
+        response = await marketplace_deployment.get_deployment_configuration_job()
+        print(response["job_id"])
+```
+
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_marketplace_deployment import AsyncMarketplaceDeploymentClient
+
+
+async def main():
+    async with AsyncMarketplaceDeploymentClient() as marketplace_deployment:
+        # Example: paginate over list_deployment_configuration_jobs
+        async for item in marketplace_deployment.iter_list_deployment_configuration_jobs():
+            print(item)
 ```
 
 ## Error Handling
@@ -35,7 +50,7 @@ from capo_marketplace_deployment.error import AccessDeniedException
 async def main():
     async with AsyncMarketplaceDeploymentClient() as marketplace_deployment:
         try:
-            await marketplace_deployment.list_tags_for_resource()
+            await marketplace_deployment.get_deployment_configuration_job()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -56,11 +71,11 @@ from capo_marketplace_deployment import AsyncMarketplaceDeploymentClient
 async def main():
     async with AsyncMarketplaceDeploymentClient() as marketplace_deployment:
         # Default: 3 attempts for every operation
-        response = await marketplace_deployment.list_tags_for_resource()
+        response = await marketplace_deployment.get_deployment_configuration_job()
 
         # Override per operation
-        response = await marketplace_deployment.list_tags_for_resource(config_overrides={"retry_max_attempts": 5})
+        response = await marketplace_deployment.get_deployment_configuration_job(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await marketplace_deployment.list_tags_for_resource(config_overrides={"retry_max_attempts": 1})
+        response = await marketplace_deployment.get_deployment_configuration_job(config_overrides={"retry_max_attempts": 1})
 ```

@@ -17,6 +17,7 @@ import capo_rtbfabric.errors.internal_server_exception
 import capo_rtbfabric.errors.resource_not_found_exception
 import capo_rtbfabric.errors.throttling_exception
 import capo_rtbfabric.errors.validation_exception
+import capo_rtbfabric.types.error_details
 import capo_rtbfabric.types.get_requester_gateway_request
 import capo_rtbfabric.types.get_requester_gateway_response
 import capo_rtbfabric.types.requester_gateway_status

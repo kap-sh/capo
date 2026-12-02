@@ -7,6 +7,7 @@ InputCodec: TypeAlias = Literal[
     "MPEG2",
     "AVC",
     "HEVC",
+    "JPEGXS",
 ]
 
 

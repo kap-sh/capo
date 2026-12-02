@@ -2,6 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
+"""<p>The origin of an opportunity. Valid values are <code>AWS Referral</code> and <code>Partner Referral</code>.</p>"""
 OpportunityOrigin: TypeAlias = Literal[
     "AWS Referral",
     "Partner Referral",

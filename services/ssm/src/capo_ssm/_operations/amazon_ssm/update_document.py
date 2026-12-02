@@ -22,6 +22,7 @@ import capo_ssm.errors.invalid_document_schema_version
 import capo_ssm.errors.invalid_document_version
 import capo_ssm.errors.max_document_size_exceeded
 import capo_ssm.types.attachments_source_list
+import capo_ssm.types.cloud_provider_list
 import capo_ssm.types.document_description
 import capo_ssm.types.document_format
 import capo_ssm.types.update_document_request

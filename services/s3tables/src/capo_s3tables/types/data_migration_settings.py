@@ -13,7 +13,7 @@ class DataMigrationSettings(TypedDict, closed=True):
     maintenance_settings: NotRequired[
         "capo_s3tables.types.maintenance_settings.MaintenanceSettings"
     ]
-    """<p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>"""
+    """<p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>"""
     migration_policies: NotRequired[
         "capo_s3tables.types.migration_policies.MigrationPolicies"
     ]

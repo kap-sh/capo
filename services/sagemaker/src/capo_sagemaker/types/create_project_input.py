@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_sagemaker.types.create_template_provider_list
     import capo_sagemaker.types.entity_description
+    import capo_sagemaker.types.project_config
     import capo_sagemaker.types.project_entity_name
     import capo_sagemaker.types.service_catalog_provisioning_details
     import capo_sagemaker.types.tag_list
@@ -31,6 +32,8 @@ class CreateProjectInput(TypedDict, closed=True):
         "capo_sagemaker.types.create_template_provider_list.CreateTemplateProviderList"
     ]
     """<p> An array of template provider configurations for creating infrastructure resources for the project. </p>"""
+    project_config: NotRequired["capo_sagemaker.types.project_config.ProjectConfig"]
+    """<p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -62,6 +65,14 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
                 value["template_providers"]
             )
         )
+    if "project_config" in value:
+        import capo_sagemaker.types.project_config
+
+        out["ProjectConfig"] = (
+            capo_sagemaker.types.project_config.serialize_aws_json_1_1(
+                value["project_config"]
+            )
+        )
     return out
 
 
@@ -91,6 +102,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateProjectInput:
         out["template_providers"] = (
             capo_sagemaker.types.create_template_provider_list.deserialize_aws_json_1_1(
                 data["TemplateProviders"]
+            )
+        )
+    if data.get("ProjectConfig") is not None:
+        import capo_sagemaker.types.project_config
+
+        out["project_config"] = (
+            capo_sagemaker.types.project_config.deserialize_aws_json_1_1(
+                data["ProjectConfig"]
             )
         )
     return out

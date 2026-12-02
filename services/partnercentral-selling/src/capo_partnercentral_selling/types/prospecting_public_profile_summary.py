@@ -2,4 +2,5 @@
 
 from typing import TypeAlias
 
+"""<p>A summary of the public profile of the prospected customer.</p>"""
 ProspectingPublicProfileSummary: TypeAlias = str

@@ -10,6 +10,8 @@ ClusterInstanceStatus: TypeAlias = Literal[
     "SystemUpdating",
     "DeepHealthCheckInProgress",
     "NotFound",
+    "DetachInProgress",
+    "AttachInProgress",
 ]
 
 

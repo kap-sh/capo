@@ -26,49 +26,42 @@ class UpdateWorkGroupInput(TypedDict, closed=True):
     """<p>The workgroup state that will be updated for the given workgroup.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateWorkGroupInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: UpdateWorkGroupInput) -> dict:
     out: dict = {}
-    out["WorkGroup"] = value["work_group"]
     if "description" in value:
         out["Description"] = value["description"]
     if "configuration_updates" in value:
         import capo_athena.types.work_group_configuration_updates
 
         out["ConfigurationUpdates"] = (
-            capo_athena.types.work_group_configuration_updates.serialize_aws_json_1_1(
+            capo_athena.types.work_group_configuration_updates.serialize_json(
                 value["configuration_updates"]
             )
         )
     if "state" in value:
         import capo_athena.types.work_group_state
 
-        out["State"] = capo_athena.types.work_group_state.serialize_aws_json_1_1(
-            value["state"]
-        )
+        out["State"] = capo_athena.types.work_group_state.serialize_json(value["state"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkGroupInput:
+def deserialize_json(data: dict) -> UpdateWorkGroupInput:
     out: UpdateWorkGroupInput = {}  # type: ignore[typeddict-item]
-    if data.get("WorkGroup") is not None:
-        out["work_group"] = data["WorkGroup"]
-    else:
-        out["work_group"] = ""
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("ConfigurationUpdates") is not None:
         import capo_athena.types.work_group_configuration_updates
 
         out["configuration_updates"] = (
-            capo_athena.types.work_group_configuration_updates.deserialize_aws_json_1_1(
+            capo_athena.types.work_group_configuration_updates.deserialize_json(
                 data["ConfigurationUpdates"]
             )
         )
     if data.get("State") is not None:
         import capo_athena.types.work_group_state
 
-        out["state"] = capo_athena.types.work_group_state.deserialize_aws_json_1_1(
+        out["state"] = capo_athena.types.work_group_state.deserialize_json(
             data["State"]
         )
     return out

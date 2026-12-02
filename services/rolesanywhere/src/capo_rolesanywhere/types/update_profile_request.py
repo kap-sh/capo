@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_rolesanywhere.types.profile_identifier
     import capo_rolesanywhere.types.resource_name
     import capo_rolesanywhere.types.role_arn_list
+    import capo_rolesanywhere.types.tip_configuration
 
 
 class UpdateProfileRequest(TypedDict, closed=True):
@@ -31,6 +32,10 @@ class UpdateProfileRequest(TypedDict, closed=True):
     """<p>Used to determine if a custom role session name will be accepted in a temporary credential request.</p>"""
     alias_name: NotRequired["capo_rolesanywhere.types.alias_name.AliasName"]
     """<p>The alias for the profile.</p> <p>You can use this parameter in the following ways:</p> <ul> <li> <p>To set or change the alias, specify the new alias name. After the change, the previous alias ARN no longer identifies the resource. You can then assign the previous alias to another resource of the same type. A change can take a short time to take effect for requests that use an alias ARN.</p> </li> <li> <p>To remove the alias, specify an empty string.</p> </li> <li> <p>To keep the current alias, omit this parameter.</p> </li> </ul> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p>"""
+    tip_configuration: NotRequired[
+        "capo_rolesanywhere.types.tip_configuration.TipConfiguration"
+    ]
+    """<p>The trusted identity propagation (TIP) settings for the profile. The settings that you specify replace the current settings, and a field that you omit returns to its default. If you omit this parameter, the TIP settings don't change.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -60,6 +65,14 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
         out["acceptRoleSessionName"] = value["accept_role_session_name"]
     if "alias_name" in value:
         out["aliasName"] = value["alias_name"]
+    if "tip_configuration" in value:
+        import capo_rolesanywhere.types.tip_configuration
+
+        out["tipConfiguration"] = (
+            capo_rolesanywhere.types.tip_configuration.serialize_json(
+                value["tip_configuration"]
+            )
+        )
     return out
 
 
@@ -89,4 +102,12 @@ def deserialize_json(data: dict) -> UpdateProfileRequest:
         out["accept_role_session_name"] = data["acceptRoleSessionName"]
     if data.get("aliasName") is not None:
         out["alias_name"] = data["aliasName"]
+    if data.get("tipConfiguration") is not None:
+        import capo_rolesanywhere.types.tip_configuration
+
+        out["tip_configuration"] = (
+            capo_rolesanywhere.types.tip_configuration.deserialize_json(
+                data["tipConfiguration"]
+            )
+        )
     return out

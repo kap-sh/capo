@@ -12,13 +12,19 @@ if TYPE_CHECKING:
     import capo_agent_registry_control.types.description
     import capo_agent_registry_control.types.descriptors
     import capo_agent_registry_control.types.provenance_list
+    import capo_agent_registry_control.types.quarantine_action_reason
+    import capo_agent_registry_control.types.quarantine_actor_account_id
+    import capo_agent_registry_control.types.quarantine_status
     import capo_agent_registry_control.types.record_type
     import capo_agent_registry_control.types.registry_arn
     import capo_agent_registry_control.types.registry_record_arn
+    import capo_agent_registry_control.types.registry_record_artifact_download
     import capo_agent_registry_control.types.registry_record_display_name
     import capo_agent_registry_control.types.registry_record_id
     import capo_agent_registry_control.types.registry_record_name
+    import capo_agent_registry_control.types.registry_record_publisher_association
     import capo_agent_registry_control.types.registry_record_status
+    import capo_agent_registry_control.types.registry_record_synchronized_source
     import capo_agent_registry_control.types.registry_record_version
 
 
@@ -46,7 +52,7 @@ class GetRegistryRecordResponse(TypedDict, closed=True):
     descriptors: NotRequired[
         "capo_agent_registry_control.types.descriptors.Descriptors"
     ]
-    """<p>The typed descriptors that define the content of the registry record.</p>"""
+    """<p>The typed descriptors that define the content of the registry record. For a skill record with a skill package or a synchronized source, <code>skillMd.data</code> contains the SKILL.md that the registry took from the package or the source.</p>"""
     record_version: NotRequired[
         "capo_agent_registry_control.types.registry_record_version.RegistryRecordVersion"
     ]
@@ -79,6 +85,34 @@ class GetRegistryRecordResponse(TypedDict, closed=True):
         "capo_agent_registry_control.types.custom_metadata_schema_compliance_status.CustomMetadataSchemaComplianceStatus"
     ]
     """<p>Indicates whether this record's custom metadata conforms to the registry's current schema. This status is computed at read time against the latest schema.</p>"""
+    quarantine_status: NotRequired[
+        "capo_agent_registry_control.types.quarantine_status.QuarantineStatus"
+    ]
+    """<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>"""
+    quarantined_by: NotRequired[
+        "capo_agent_registry_control.types.quarantine_actor_account_id.QuarantineActorAccountId"
+    ]
+    """<p>The Amazon Web Services account ID that quarantined the workload.</p>"""
+    quarantined_at: NotRequired[
+        "capo_agent_registry_control.types.date_timestamp.DateTimestamp"
+    ]
+    """<p>The timestamp when the workload was quarantined.</p>"""
+    quarantine_reason: NotRequired[
+        "capo_agent_registry_control.types.quarantine_action_reason.QuarantineActionReason"
+    ]
+    """<p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>"""
+    publisher_association: NotRequired[
+        "capo_agent_registry_control.types.registry_record_publisher_association.RegistryRecordPublisherAssociation"
+    ]
+    """<p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>"""
+    artifact: NotRequired[
+        "capo_agent_registry_control.types.registry_record_artifact_download.RegistryRecordArtifactDownload"
+    ]
+    """<p>The skill package of the record's latest revision, including a revision in <code>DRAFT</code> or <code>PENDING_APPROVAL</code> status, as a download URL and a SHA-256 checksum. While an update of the record is in progress or after it fails, this is the last package that passed validation, unless the update switches between an uploaded package and a synchronized one: then it is absent until the update succeeds. Absent while the record is being created or after its creation fails, and when the record has no package, for example when its content is inline or it synchronizes only SKILL.md.</p>"""
+    synchronized_source: NotRequired[
+        "capo_agent_registry_control.types.registry_record_synchronized_source.RegistryRecordSynchronizedSource"
+    ]
+    """<p>The source that the registry last synchronized the record's skill content from, including when the registry read the source and which version it read. Absent until the first successful synchronization, and after an update replaces the synchronized content, for example with an uploaded package. A failed synchronization leaves this member unchanged. After you change the source, this member shows the previous source until the registry successfully synchronizes from the new source.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -146,6 +180,50 @@ def serialize_json(value: GetRegistryRecordResponse) -> dict:
         out["customMetadataSchemaComplianceStatus"] = (
             capo_agent_registry_control.types.custom_metadata_schema_compliance_status.serialize_json(
                 value["custom_metadata_schema_compliance_status"]
+            )
+        )
+    if "quarantine_status" in value:
+        import capo_agent_registry_control.types.quarantine_status
+
+        out["quarantineStatus"] = (
+            capo_agent_registry_control.types.quarantine_status.serialize_json(
+                value["quarantine_status"]
+            )
+        )
+    if "quarantined_by" in value:
+        out["quarantinedBy"] = value["quarantined_by"]
+    if "quarantined_at" in value:
+        import capo_agent_registry_control.types.date_timestamp
+
+        out["quarantinedAt"] = (
+            capo_agent_registry_control.types.date_timestamp.serialize_json(
+                value["quarantined_at"]
+            )
+        )
+    if "quarantine_reason" in value:
+        out["quarantineReason"] = value["quarantine_reason"]
+    if "publisher_association" in value:
+        import capo_agent_registry_control.types.registry_record_publisher_association
+
+        out["publisherAssociation"] = (
+            capo_agent_registry_control.types.registry_record_publisher_association.serialize_json(
+                value["publisher_association"]
+            )
+        )
+    if "artifact" in value:
+        import capo_agent_registry_control.types.registry_record_artifact_download
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.registry_record_artifact_download.serialize_json(
+                value["artifact"]
+            )
+        )
+    if "synchronized_source" in value:
+        import capo_agent_registry_control.types.registry_record_synchronized_source
+
+        out["synchronizedSource"] = (
+            capo_agent_registry_control.types.registry_record_synchronized_source.serialize_json(
+                value["synchronized_source"]
             )
         )
     return out
@@ -260,6 +338,50 @@ def deserialize_json(data: dict) -> GetRegistryRecordResponse:
                 data["customMetadataSchemaComplianceStatus"]
             )
         )
+    if data.get("quarantineStatus") is not None:
+        import capo_agent_registry_control.types.quarantine_status
+
+        out["quarantine_status"] = (
+            capo_agent_registry_control.types.quarantine_status.deserialize_json(
+                data["quarantineStatus"]
+            )
+        )
+    if data.get("quarantinedBy") is not None:
+        out["quarantined_by"] = data["quarantinedBy"]
+    if data.get("quarantinedAt") is not None:
+        import capo_agent_registry_control.types.date_timestamp
+
+        out["quarantined_at"] = (
+            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+                data["quarantinedAt"]
+            )
+        )
+    if data.get("quarantineReason") is not None:
+        out["quarantine_reason"] = data["quarantineReason"]
+    if data.get("publisherAssociation") is not None:
+        import capo_agent_registry_control.types.registry_record_publisher_association
+
+        out["publisher_association"] = (
+            capo_agent_registry_control.types.registry_record_publisher_association.deserialize_json(
+                data["publisherAssociation"]
+            )
+        )
+    if data.get("artifact") is not None:
+        import capo_agent_registry_control.types.registry_record_artifact_download
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.registry_record_artifact_download.deserialize_json(
+                data["artifact"]
+            )
+        )
+    if data.get("synchronizedSource") is not None:
+        import capo_agent_registry_control.types.registry_record_synchronized_source
+
+        out["synchronized_source"] = (
+            capo_agent_registry_control.types.registry_record_synchronized_source.deserialize_json(
+                data["synchronizedSource"]
+            )
+        )
     return out
 
 
@@ -277,4 +399,30 @@ def redact_sensitive(value: GetRegistryRecordResponse) -> dict[str, Any]:
         )
     if "custom_metadata" in value:
         out["custom_metadata"] = "*** Sensitive Data Redacted ***"
+    if "quarantine_reason" in value:
+        out["quarantine_reason"] = "*** Sensitive Data Redacted ***"
+    if "publisher_association" in value:
+        import capo_agent_registry_control.types.registry_record_publisher_association
+
+        out["publisher_association"] = (
+            capo_agent_registry_control.types.registry_record_publisher_association.redact_sensitive(
+                value["publisher_association"]
+            )
+        )
+    if "artifact" in value:
+        import capo_agent_registry_control.types.registry_record_artifact_download
+
+        out["artifact"] = (
+            capo_agent_registry_control.types.registry_record_artifact_download.redact_sensitive(
+                value["artifact"]
+            )
+        )
+    if "synchronized_source" in value:
+        import capo_agent_registry_control.types.registry_record_synchronized_source
+
+        out["synchronized_source"] = (
+            capo_agent_registry_control.types.registry_record_synchronized_source.redact_sensitive(
+                value["synchronized_source"]
+            )
+        )
     return out

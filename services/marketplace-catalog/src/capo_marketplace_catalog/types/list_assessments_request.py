@@ -17,7 +17,7 @@ class ListAssessmentsRequest(TypedDict, closed=True):
     catalog: "capo_marketplace_catalog.types.catalog.Catalog"
     """<p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>"""
     framework_id: NotRequired["capo_marketplace_catalog.types.framework_id.FrameworkId"]
-    """<p>The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, <code>AMISecurity</code>.</p>"""
+    """<p>The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, <code>AMISecurity</code>. Required when you use <code>EntityIds</code> in <code>AssessmentTargetFilter</code>.</p>"""
     assessment_target_filter: NotRequired[
         "capo_marketplace_catalog.types.assessment_target_filter.AssessmentTargetFilter"
     ]

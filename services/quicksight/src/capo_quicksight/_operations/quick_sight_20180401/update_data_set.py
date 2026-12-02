@@ -34,6 +34,7 @@ import capo_quicksight.types.physical_table_map
 import capo_quicksight.types.row_level_permission_data_set
 import capo_quicksight.types.row_level_permission_tag_configuration
 import capo_quicksight.types.semantic_model_configuration
+import capo_quicksight.types.unmaterialized_calculated_column_list
 import capo_quicksight.types.update_data_set_request
 import capo_quicksight.types.update_data_set_response
 from capo_quicksight._protocol.errors import parse_error_metadata_json

@@ -3,6 +3,7 @@
 - [AccessDeniedException](AccessDeniedException.md)
 - [AgentRegistryControlError](AgentRegistryControlError.md)
 - [ConflictException](ConflictException.md)
+- [DependencyException](DependencyException.md)
 - [DeserializationError](DeserializationError.md)
 - [InternalServerException](InternalServerException.md)
 - [ResourceNotFoundException](ResourceNotFoundException.md)

@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_kafka.types.__integer
+    import capo_kafka.types.__list_of__integer
     import capo_kafka.types.__string
 
 
@@ -20,6 +21,8 @@ class TopicInfo(TypedDict, closed=True):
     """<p>Partition count for a topic.</p>"""
     out_of_sync_replica_count: NotRequired["capo_kafka.types.__integer.__integer"]
     """<p>Number of out-of-sync replicas for a topic.</p>"""
+    replica_ids: NotRequired["capo_kafka.types.__list_of__integer.__listOf__integer"]
+    """<p>The broker IDs hosting replicas of this topic's partitions.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -35,6 +38,12 @@ def serialize_json(value: TopicInfo) -> dict:
         out["partitionCount"] = value["partition_count"]
     if "out_of_sync_replica_count" in value:
         out["outOfSyncReplicaCount"] = value["out_of_sync_replica_count"]
+    if "replica_ids" in value:
+        import capo_kafka.types.__list_of__integer
+
+        out["replicaIds"] = capo_kafka.types.__list_of__integer.serialize_json(
+            value["replica_ids"]
+        )
     return out
 
 
@@ -50,4 +59,10 @@ def deserialize_json(data: dict) -> TopicInfo:
         out["partition_count"] = data["partitionCount"]
     if data.get("outOfSyncReplicaCount") is not None:
         out["out_of_sync_replica_count"] = data["outOfSyncReplicaCount"]
+    if data.get("replicaIds") is not None:
+        import capo_kafka.types.__list_of__integer
+
+        out["replica_ids"] = capo_kafka.types.__list_of__integer.deserialize_json(
+            data["replicaIds"]
+        )
     return out

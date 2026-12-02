@@ -8,6 +8,7 @@ from capo_bedrock_agentcore_control.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.capacity_reservation_specification
+    import capo_bedrock_agentcore_control.types.cpu_options
     import capo_bedrock_agentcore_control.types.ephemeral_block_device_mapping_list
     import capo_bedrock_agentcore_control.types.instance_profile_arn
     import capo_bedrock_agentcore_control.types.instance_requirements
@@ -53,6 +54,10 @@ class LaunchParameters(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.tags_map.TagsMap"
     ]
     """<p>The tags to propagate to all Amazon EC2 resources (instances, volumes, and network interfaces) that the capacity provider creates.</p>"""
+    cpu_options: NotRequired[
+        "capo_bedrock_agentcore_control.types.cpu_options.CpuOptions"
+    ]
+    """<p>The central processing unit (CPU) options for the instances that the capacity provider launches.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -114,6 +119,14 @@ def serialize_json(value: LaunchParameters) -> dict:
         out["propagatedTags"] = (
             capo_bedrock_agentcore_control.types.tags_map.serialize_json(
                 value["propagated_tags"]
+            )
+        )
+    if "cpu_options" in value:
+        import capo_bedrock_agentcore_control.types.cpu_options
+
+        out["cpuOptions"] = (
+            capo_bedrock_agentcore_control.types.cpu_options.serialize_json(
+                value["cpu_options"]
             )
         )
     return out
@@ -187,6 +200,14 @@ def deserialize_json(data: dict) -> LaunchParameters:
         out["propagated_tags"] = (
             capo_bedrock_agentcore_control.types.tags_map.deserialize_json(
                 data["propagatedTags"]
+            )
+        )
+    if data.get("cpuOptions") is not None:
+        import capo_bedrock_agentcore_control.types.cpu_options
+
+        out["cpu_options"] = (
+            capo_bedrock_agentcore_control.types.cpu_options.deserialize_json(
+                data["cpuOptions"]
             )
         )
     return out

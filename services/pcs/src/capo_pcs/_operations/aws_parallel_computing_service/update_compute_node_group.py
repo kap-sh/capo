@@ -29,6 +29,7 @@ import capo_pcs.types.string_list
 import capo_pcs.types.update_compute_node_group_request
 import capo_pcs.types.update_compute_node_group_response
 import capo_pcs.types.update_compute_node_group_slurm_configuration_request
+import capo_pcs.types.update_instance_health_checks_request
 import capo_pcs.types.update_node_lifecycle_actions_request
 from capo_pcs._protocol.errors import parse_error_metadata_json
 from capo_pcs._rule_engine._endpoint_rule_set import EndpointParams, resolve

@@ -12,12 +12,13 @@ if TYPE_CHECKING:
 
 class AwsServiceEventsSourceConfiguration(TypedDict, closed=True):
     aws_service: "capo_eventbridgev2.types.aws_service_source.AwsServiceSource"
+    """<p>A single AWS service source identifier, e.g. "aws.s3". Wildcards and lists are rejected.</p>"""
     pattern: NotRequired["capo_eventbridgev2.types.event_pattern.EventPattern"]
-    """A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source, account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded."""
+    """<p>A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source, account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded.</p>"""
     on_failure_configuration: NotRequired[
         "capo_eventbridgev2.types.on_failure_configuration.OnFailureConfiguration"
     ]
-    """The destination for events that could not be forwarded."""
+    """<p>The destination for events that could not be forwarded.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

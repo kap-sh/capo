@@ -6,8 +6,8 @@ from typing import TypeAlias
 Date: TypeAlias = datetime.datetime
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Date) -> float:
+# --- restJson1 ser/de ---
+def serialize_json(value: Date) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -16,5 +16,5 @@ def serialize_aws_json_1_1(value: Date) -> float:
     return value.timestamp()
 
 
-def deserialize_aws_json_1_1(data: float) -> Date:
+def deserialize_json(data: float) -> Date:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

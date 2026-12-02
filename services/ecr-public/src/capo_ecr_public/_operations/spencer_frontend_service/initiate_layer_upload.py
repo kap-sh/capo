@@ -18,6 +18,7 @@ import capo_ecr_public.errors.server_exception
 import capo_ecr_public.errors.unsupported_command_exception
 import capo_ecr_public.types.initiate_layer_upload_request
 import capo_ecr_public.types.initiate_layer_upload_response
+import capo_ecr_public.types.repository_type
 from capo_ecr_public._protocol.errors import parse_error_metadata_json
 from capo_ecr_public._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_ecr_public._services._pipeline import (

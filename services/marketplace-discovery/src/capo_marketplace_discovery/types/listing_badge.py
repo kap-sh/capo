@@ -13,7 +13,7 @@ class ListingBadge(TypedDict, closed=True):
     display_name: "capo_marketplace_discovery.types.non_empty_string.NonEmptyString"
     """<p>The human-readable name of the badge.</p>"""
     badge_type: "capo_marketplace_discovery.types.listing_badge_type.ListingBadgeType"
-    """<p>The machine-readable type of the badge.</p>"""
+    """<p>The machine-readable type of the badge. See <code>ListingBadgeType</code> for the values.</p>"""
 
 
 # --- restJson1 ser/de ---

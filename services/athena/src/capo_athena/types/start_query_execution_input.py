@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_athena.types.engine_configuration
     import capo_athena.types.execution_parameters
     import capo_athena.types.idempotency_token
+    import capo_athena.types.name_string
     import capo_athena.types.query_execution_context
     import capo_athena.types.query_string
     import capo_athena.types.result_configuration
@@ -44,10 +45,12 @@ class StartQueryExecutionInput(TypedDict, closed=True):
         "capo_athena.types.engine_configuration.EngineConfiguration"
     ]
     """<p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p> <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p> <p> <b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>"""
+    engine_version: NotRequired["capo_athena.types.name_string.NameString"]
+    """<p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartQueryExecutionInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: StartQueryExecutionInput) -> dict:
     out: dict = {}
     out["QueryString"] = value["query_string"]
     if "client_request_token" in value:
@@ -56,7 +59,7 @@ def serialize_aws_json_1_1(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.query_execution_context
 
         out["QueryExecutionContext"] = (
-            capo_athena.types.query_execution_context.serialize_aws_json_1_1(
+            capo_athena.types.query_execution_context.serialize_json(
                 value["query_execution_context"]
             )
         )
@@ -64,7 +67,7 @@ def serialize_aws_json_1_1(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.result_configuration
 
         out["ResultConfiguration"] = (
-            capo_athena.types.result_configuration.serialize_aws_json_1_1(
+            capo_athena.types.result_configuration.serialize_json(
                 value["result_configuration"]
             )
         )
@@ -74,7 +77,7 @@ def serialize_aws_json_1_1(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.execution_parameters
 
         out["ExecutionParameters"] = (
-            capo_athena.types.execution_parameters.serialize_aws_json_1_1(
+            capo_athena.types.execution_parameters.serialize_json(
                 value["execution_parameters"]
             )
         )
@@ -82,7 +85,7 @@ def serialize_aws_json_1_1(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.result_reuse_configuration
 
         out["ResultReuseConfiguration"] = (
-            capo_athena.types.result_reuse_configuration.serialize_aws_json_1_1(
+            capo_athena.types.result_reuse_configuration.serialize_json(
                 value["result_reuse_configuration"]
             )
         )
@@ -90,14 +93,16 @@ def serialize_aws_json_1_1(value: StartQueryExecutionInput) -> dict:
         import capo_athena.types.engine_configuration
 
         out["EngineConfiguration"] = (
-            capo_athena.types.engine_configuration.serialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.serialize_json(
                 value["engine_configuration"]
             )
         )
+    if "engine_version" in value:
+        out["EngineVersion"] = value["engine_version"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionInput:
+def deserialize_json(data: dict) -> StartQueryExecutionInput:
     out: StartQueryExecutionInput = {}  # type: ignore[typeddict-item]
     if data.get("QueryString") is not None:
         out["query_string"] = data["QueryString"]
@@ -109,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionInput:
         import capo_athena.types.query_execution_context
 
         out["query_execution_context"] = (
-            capo_athena.types.query_execution_context.deserialize_aws_json_1_1(
+            capo_athena.types.query_execution_context.deserialize_json(
                 data["QueryExecutionContext"]
             )
         )
@@ -117,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionInput:
         import capo_athena.types.result_configuration
 
         out["result_configuration"] = (
-            capo_athena.types.result_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.result_configuration.deserialize_json(
                 data["ResultConfiguration"]
             )
         )
@@ -127,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionInput:
         import capo_athena.types.execution_parameters
 
         out["execution_parameters"] = (
-            capo_athena.types.execution_parameters.deserialize_aws_json_1_1(
+            capo_athena.types.execution_parameters.deserialize_json(
                 data["ExecutionParameters"]
             )
         )
@@ -135,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionInput:
         import capo_athena.types.result_reuse_configuration
 
         out["result_reuse_configuration"] = (
-            capo_athena.types.result_reuse_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.result_reuse_configuration.deserialize_json(
                 data["ResultReuseConfiguration"]
             )
         )
@@ -143,8 +148,10 @@ def deserialize_aws_json_1_1(data: dict) -> StartQueryExecutionInput:
         import capo_athena.types.engine_configuration
 
         out["engine_configuration"] = (
-            capo_athena.types.engine_configuration.deserialize_aws_json_1_1(
+            capo_athena.types.engine_configuration.deserialize_json(
                 data["EngineConfiguration"]
             )
         )
+    if data.get("EngineVersion") is not None:
+        out["engine_version"] = data["EngineVersion"]
     return out

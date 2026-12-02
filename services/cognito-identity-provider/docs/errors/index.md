@@ -2,6 +2,7 @@
 
 - [AccessDeniedException](AccessDeniedException.md)
 - [AliasExistsException](AliasExistsException.md)
+- [CachedCIMDURLDoesNotExistException](CachedCIMDURLDoesNotExistException.md)
 - [CodeDeliveryFailureException](CodeDeliveryFailureException.md)
 - [CodeMismatchException](CodeMismatchException.md)
 - [CognitoIdentityProviderError](CognitoIdentityProviderError.md)

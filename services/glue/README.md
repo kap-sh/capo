@@ -20,7 +20,7 @@ async def main():
     async with AsyncGlueClient() as glue:
         # Example: call the associate_glossary_terms operation
         response = await glue.associate_glossary_terms()
-        print(response["asset_identifier"])
+        print(response["asset_id"])
 ```
 
 ## Pagination

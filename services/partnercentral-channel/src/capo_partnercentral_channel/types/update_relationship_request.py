@@ -29,7 +29,7 @@ class UpdateRelationshipRequest(TypedDict, closed=True):
     requested_support_plan: NotRequired[
         "capo_partnercentral_channel.types.support_plan.SupportPlan"
     ]
-    """<p>The updated support plan for the relationship.</p>"""
+    """<p>The updated support plan for the relationship. Applies only to billing transfer relationships.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

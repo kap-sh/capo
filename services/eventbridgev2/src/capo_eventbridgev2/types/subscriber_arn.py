@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The Amazon Resource Name (ARN) that uniquely identifies a subscriber."""
+"""<p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>"""
 SubscriberArn: TypeAlias = str

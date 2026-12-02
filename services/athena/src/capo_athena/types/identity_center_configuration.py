@@ -18,8 +18,8 @@ class IdentityCenterConfiguration(TypedDict, closed=True):
     """<p>The IAM Identity Center instance ARN that the workgroup associates to.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityCenterConfiguration) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: IdentityCenterConfiguration) -> dict:
     out: dict = {}
     if "enable_identity_center" in value:
         out["EnableIdentityCenter"] = value["enable_identity_center"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: IdentityCenterConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IdentityCenterConfiguration:
+def deserialize_json(data: dict) -> IdentityCenterConfiguration:
     out: IdentityCenterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableIdentityCenter") is not None:
         out["enable_identity_center"] = data["EnableIdentityCenter"]

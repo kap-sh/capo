@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import datetime
@@ -11,24 +11,27 @@ if TYPE_CHECKING:
     import capo_continuum.types.integration_id
     import capo_continuum.types.integration_name
     import capo_continuum.types.integration_type
+    import capo_continuum.types.kms_key_id
     import capo_continuum.types.provider_details
 
 
 class IntegrationSummary(TypedDict, closed=True):
     integration_id: "capo_continuum.types.integration_id.IntegrationId"
-    """The unique identifier of the integration."""
+    """<p>The unique identifier of the integration.</p>"""
     integration_arn: "capo_continuum.types.integration_arn.IntegrationArn"
-    """The ARN of the integration."""
+    """<p>The ARN of the integration.</p>"""
     name: "capo_continuum.types.integration_name.IntegrationName"
-    """The name of the integration."""
+    """<p>The name of the integration.</p>"""
     integration_type: "capo_continuum.types.integration_type.IntegrationType"
-    """The immutable provider type for the integration."""
+    """<p>The immutable provider type for the integration.</p>"""
     provider_details: "capo_continuum.types.provider_details.ProviderDetails"
-    """Provider-specific details for the integration."""
+    """<p>Provider-specific details for the integration.</p>"""
     created_at: "datetime.datetime"
-    """The timestamp when the integration was created."""
+    """<p>The timestamp when the integration was created.</p>"""
     updated_at: "datetime.datetime"
-    """The timestamp when the integration was last updated."""
+    """<p>The timestamp when the integration was last updated.</p>"""
+    kms_key_id: NotRequired["capo_continuum.types.kms_key_id.KmsKeyId"]
+    """ARN of the customer managed KMS key, if the integration was created with one."""
 
 
 # --- restJson1 ser/de ---
@@ -57,6 +60,8 @@ def serialize_json(value: IntegrationSummary) -> dict:
     out["updatedAt"] = capo_continuum._protocol.serialize.fmt_date_time(
         value["updated_at"]
     )
+    if "kms_key_id" in value:
+        out["kmsKeyId"] = value["kms_key_id"]
     return out
 
 
@@ -118,4 +123,6 @@ def deserialize_json(data: dict) -> IntegrationSummary:
         import datetime
 
         out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("kmsKeyId") is not None:
+        out["kms_key_id"] = data["kmsKeyId"]
     return out

@@ -15,17 +15,12 @@ class GetCalculationExecutionCodeRequest(TypedDict, closed=True):
     """<p>The calculation execution UUID.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCalculationExecutionCodeRequest) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetCalculationExecutionCodeRequest) -> dict:
     out: dict = {}
-    out["CalculationExecutionId"] = value["calculation_execution_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetCalculationExecutionCodeRequest:
+def deserialize_json(data: dict) -> GetCalculationExecutionCodeRequest:
     out: GetCalculationExecutionCodeRequest = {}  # type: ignore[typeddict-item]
-    if data.get("CalculationExecutionId") is not None:
-        out["calculation_execution_id"] = data["CalculationExecutionId"]
-    else:
-        out["calculation_execution_id"] = ""
     return out

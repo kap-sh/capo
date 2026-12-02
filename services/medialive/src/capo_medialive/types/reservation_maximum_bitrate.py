@@ -7,6 +7,7 @@ ReservationMaximumBitrate: TypeAlias = Literal[
     "MAX_10_MBPS",
     "MAX_20_MBPS",
     "MAX_50_MBPS",
+    "MAX_500_MBPS",
 ]
 
 

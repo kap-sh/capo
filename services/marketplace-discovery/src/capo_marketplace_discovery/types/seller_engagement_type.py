@@ -5,6 +5,9 @@ from typing import Literal, TypeAlias, cast
 SellerEngagementType: TypeAlias = Literal[
     "REQUEST_FOR_PRIVATE_OFFER",
     "REQUEST_FOR_DEMO",
+    "EXPRESS_PRIVATE_OFFER",
+    "BUY_NOW",
+    "TRY_FOR_FREE",
 ]
 
 

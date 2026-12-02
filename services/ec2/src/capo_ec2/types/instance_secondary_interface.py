@@ -9,10 +9,12 @@ from capo_ec2._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.instance_secondary_interface_attachment
+    import capo_ec2.types.instance_secondary_interface_ipv6_address_list
     import capo_ec2.types.instance_secondary_interface_private_ip_address_list
     import capo_ec2.types.secondary_interface_id
     import capo_ec2.types.secondary_interface_status
     import capo_ec2.types.secondary_interface_type
+    import capo_ec2.types.secondary_interface_vlan_mode
     import capo_ec2.types.secondary_network_id
     import capo_ec2.types.secondary_subnet_id
     import capo_ec2.types.string
@@ -53,6 +55,14 @@ class InstanceSecondaryInterface(TypedDict, closed=True):
         "capo_ec2.types.secondary_interface_type.SecondaryInterfaceType"
     ]
     """<p>The type of secondary interface.</p>"""
+    ipv6_addresses: NotRequired[
+        "capo_ec2.types.instance_secondary_interface_ipv6_address_list.InstanceSecondaryInterfaceIpv6AddressList"
+    ]
+    """<p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>"""
+    vlan_mode: NotRequired[
+        "capo_ec2.types.secondary_interface_vlan_mode.SecondaryInterfaceVlanMode"
+    ]
+    """<p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -106,6 +116,18 @@ def serialize_ec2_query(
 
         capo_ec2.types.secondary_interface_type.serialize_ec2_query(
             value["interface_type"], pairs, f"{key_prefix}InterfaceType"
+        )
+    if "ipv6_addresses" in value:
+        import capo_ec2.types.instance_secondary_interface_ipv6_address_list
+
+        capo_ec2.types.instance_secondary_interface_ipv6_address_list.serialize_ec2_query(
+            value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6AddressSet"
+        )
+    if "vlan_mode" in value:
+        import capo_ec2.types.secondary_interface_vlan_mode
+
+        capo_ec2.types.secondary_interface_vlan_mode.serialize_ec2_query(
+            value["vlan_mode"], pairs, f"{key_prefix}VlanMode"
         )
 
 
@@ -163,6 +185,24 @@ def deserialize_ec2_query(el: Element) -> InstanceSecondaryInterface:
         out["interface_type"] = (
             capo_ec2.types.secondary_interface_type.deserialize_ec2_query(
                 child_interface_type
+            )
+        )
+    child_ipv6_addresses = el.find("ipv6AddressSet")
+    if child_ipv6_addresses is not None:
+        import capo_ec2.types.instance_secondary_interface_ipv6_address_list
+
+        out["ipv6_addresses"] = (
+            capo_ec2.types.instance_secondary_interface_ipv6_address_list.deserialize_ec2_query(
+                child_ipv6_addresses
+            )
+        )
+    child_vlan_mode = el.find("vlanMode")
+    if child_vlan_mode is not None:
+        import capo_ec2.types.secondary_interface_vlan_mode
+
+        out["vlan_mode"] = (
+            capo_ec2.types.secondary_interface_vlan_mode.deserialize_ec2_query(
+                child_vlan_mode
             )
         )
     return out

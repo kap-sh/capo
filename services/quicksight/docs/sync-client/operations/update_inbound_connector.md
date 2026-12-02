@@ -1,0 +1,7 @@
+---
+title: update_inbound_connector
+---
+
+::: capo_quicksight._services.quick_sight.QuickSightClient.update_inbound_connector
+    options:
+      show_source: true

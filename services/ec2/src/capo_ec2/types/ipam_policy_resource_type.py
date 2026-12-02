@@ -9,6 +9,8 @@ IpamPolicyResourceType: TypeAlias = Literal[
     "eip",
     "rds",
     "rnat",
+    "lambda-network-connector",
+    "igw-firewall",
 ]
 
 

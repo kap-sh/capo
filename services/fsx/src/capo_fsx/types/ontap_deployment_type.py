@@ -7,6 +7,8 @@ OntapDeploymentType: TypeAlias = Literal[
     "SINGLE_AZ_1",
     "SINGLE_AZ_2",
     "MULTI_AZ_2",
+    "SINGLE_AZ_3",
+    "MULTI_AZ_3",
 ]
 
 

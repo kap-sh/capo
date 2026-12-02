@@ -34,10 +34,12 @@ class QueryExecutionStatistics(TypedDict, closed=True):
     """<p>Contains information about whether previous query results were reused for the query.</p>"""
     dpu_count: NotRequired["capo_athena.types.dpu_count.DpuCount"]
     """<p>The number of Data Processing Units (DPUs) that Athena used to run the query.</p>"""
+    dpu_consumed_in_millis: NotRequired["capo_athena.types.long.Long"]
+    """<p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryExecutionStatistics) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: QueryExecutionStatistics) -> dict:
     out: dict = {}
     if "engine_execution_time_in_millis" in value:
         out["EngineExecutionTimeInMillis"] = value["engine_execution_time_in_millis"]
@@ -63,7 +65,7 @@ def serialize_aws_json_1_1(value: QueryExecutionStatistics) -> dict:
         import capo_athena.types.result_reuse_information
 
         out["ResultReuseInformation"] = (
-            capo_athena.types.result_reuse_information.serialize_aws_json_1_1(
+            capo_athena.types.result_reuse_information.serialize_json(
                 value["result_reuse_information"]
             )
         )
@@ -77,10 +79,12 @@ def serialize_aws_json_1_1(value: QueryExecutionStatistics) -> dict:
             if value["dpu_count"] == float("-inf")
             else value["dpu_count"]
         )
+    if "dpu_consumed_in_millis" in value:
+        out["DpuConsumedInMillis"] = value["dpu_consumed_in_millis"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueryExecutionStatistics:
+def deserialize_json(data: dict) -> QueryExecutionStatistics:
     out: QueryExecutionStatistics = {}  # type: ignore[typeddict-item]
     if data.get("EngineExecutionTimeInMillis") is not None:
         out["engine_execution_time_in_millis"] = data["EngineExecutionTimeInMillis"]
@@ -104,10 +108,12 @@ def deserialize_aws_json_1_1(data: dict) -> QueryExecutionStatistics:
         import capo_athena.types.result_reuse_information
 
         out["result_reuse_information"] = (
-            capo_athena.types.result_reuse_information.deserialize_aws_json_1_1(
+            capo_athena.types.result_reuse_information.deserialize_json(
                 data["ResultReuseInformation"]
             )
         )
     if data.get("DpuCount") is not None:
         out["dpu_count"] = float(data["DpuCount"])
+    if data.get("DpuConsumedInMillis") is not None:
+        out["dpu_consumed_in_millis"] = data["DpuConsumedInMillis"]
     return out

@@ -18,20 +18,12 @@ class ListCapacityReservationsInput(TypedDict, closed=True):
     """<p>Specifies the maximum number of results to return.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCapacityReservationsInput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: ListCapacityReservationsInput) -> dict:
     out: dict = {}
-    if "next_token" in value:
-        out["NextToken"] = value["next_token"]
-    if "max_results" in value:
-        out["MaxResults"] = value["max_results"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ListCapacityReservationsInput:
+def deserialize_json(data: dict) -> ListCapacityReservationsInput:
     out: ListCapacityReservationsInput = {}  # type: ignore[typeddict-item]
-    if data.get("NextToken") is not None:
-        out["next_token"] = data["NextToken"]
-    if data.get("MaxResults") is not None:
-        out["max_results"] = data["MaxResults"]
     return out

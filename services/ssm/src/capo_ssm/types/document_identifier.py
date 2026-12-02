@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_ssm.types.cloud_provider_list
     import capo_ssm.types.date_time
     import capo_ssm.types.document_arn
     import capo_ssm.types.document_author
@@ -59,6 +60,8 @@ class DocumentIdentifier(TypedDict, closed=True):
     """<p>The current status of a document review.</p>"""
     author: NotRequired["capo_ssm.types.document_author.DocumentAuthor"]
     """<p>The user in your organization who created the document.</p>"""
+    cloud_providers: NotRequired["capo_ssm.types.cloud_provider_list.CloudProviderList"]
+    """<p>This field specifies the cloud providers that the default version of the document can run against.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -120,6 +123,14 @@ def serialize_aws_json_1_1(value: DocumentIdentifier) -> dict:
         )
     if "author" in value:
         out["Author"] = value["author"]
+    if "cloud_providers" in value:
+        import capo_ssm.types.cloud_provider_list
+
+        out["CloudProviders"] = (
+            capo_ssm.types.cloud_provider_list.serialize_aws_json_1_1(
+                value["cloud_providers"]
+            )
+        )
     return out
 
 
@@ -187,4 +198,12 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentIdentifier:
         )
     if data.get("Author") is not None:
         out["author"] = data["Author"]
+    if data.get("CloudProviders") is not None:
+        import capo_ssm.types.cloud_provider_list
+
+        out["cloud_providers"] = (
+            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+                data["CloudProviders"]
+            )
+        )
     return out

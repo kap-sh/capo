@@ -7,12 +7,14 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_acm.types.certificate_managed_by
     import capo_acm.types.certificate_options
+    import capo_acm.types.certificate_usage
     import capo_acm.types.domain_list
     import capo_acm.types.domain_name_string
     import capo_acm.types.domain_validation_option_list
     import capo_acm.types.idempotency_token
     import capo_acm.types.key_algorithm
     import capo_acm.types.pca_arn
+    import capo_acm.types.root_hierarchy_type
     import capo_acm.types.tag_list
     import capo_acm.types.validation_method
 
@@ -31,7 +33,7 @@ class RequestCertificateRequest(TypedDict, closed=True):
     ]
     """<p>The domain name that you want ACM to use to send you emails so that you can validate domain ownership.</p>"""
     options: NotRequired["capo_acm.types.certificate_options.CertificateOptions"]
-    """<p>You can use this parameter to specify whether to export your certificate.</p> <p>Certificate transparency logging opt-out is no longer available. All public certificates are recorded in a certificate transparency log. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency">Certificate Transparency Logging</a>.</p> <p>You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html">Certificate Manager exportable public certificate</a>.</p>"""
+    """<p>You can use this parameter to specify whether to export your certificate.</p> <p>Certificate transparency logging opt-out is no longer available. ACM records all public certificates other than Amazon N2 certificates in a certificate transparency log. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency">Certificate Transparency Logging</a>.</p> <p>You can export public ACM certificates to use with Amazon Web Services services as well as outside the Amazon Web Services Cloud. For more information, see <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html">Certificate Manager exportable public certificate</a>.</p>"""
     certificate_authority_arn: NotRequired["capo_acm.types.pca_arn.PcaArn"]
     """<p>The Amazon Resource Name (ARN) of the private certificate authority (CA) that will be used to issue the certificate. If you do not provide an ARN and you are trying to request a private certificate, ACM will attempt to issue a public certificate. For more information about private CAs, see the <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html">Amazon Web Services Private Certificate Authority</a> user guide. The ARN must have the following form: </p> <p> <code>arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012</code> </p>"""
     tags: NotRequired["capo_acm.types.tag_list.TagList"]
@@ -42,6 +44,12 @@ class RequestCertificateRequest(TypedDict, closed=True):
         "capo_acm.types.certificate_managed_by.CertificateManagedBy"
     ]
     """<p>Identifies the Amazon Web Services service that manages the certificate issued by ACM.</p>"""
+    certificate_usage: NotRequired["capo_acm.types.certificate_usage.CertificateUsage"]
+    """<p>The Extended Key Usage profile of the certificate. You can specify this parameter only when <code>RootHierarchyType</code> is <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code>. If you specify <code>CertificateUsage</code> with any other root hierarchy type, or without <code>RootHierarchyType</code>, the request fails with a <code>ValidationException</code>.</p> <ul> <li> <p> <code>CLIENT_AND_SERVER_AUTH</code> authenticates both the client and the server. Valid for both N2 root hierarchy types.</p> </li> <li> <p> <code>CLIENT_AUTH_ONLY</code> authenticates only the client. Valid only for <code>N2_AMAZON_MANAGED</code>.</p> </li> </ul> <p>Default: CLIENT_AND_SERVER_AUTH</p>"""
+    root_hierarchy_type: NotRequired[
+        "capo_acm.types.root_hierarchy_type.RootHierarchyType"
+    ]
+    """<p>The root hierarchy from which ACM issues the certificate. Specify one of the following values to request an Amazon N2 certificate:</p> <ul> <li> <p> <code>N2_AMAZON_MANAGED</code> – An Amazon N2 certificate that chains to an Amazon N2 root. The maximum validity period, which is also the default, is 395 days.</p> </li> <li> <p> <code>N2_SFG2_AMAZON_MANAGED</code> – An Amazon N2 certificate that chains to an Amazon N2 root cross-signed by Starfield G2. The maximum validity period, which is also the default, is 98 days.</p> </li> </ul> <p>You cannot specify <code>RootHierarchyType</code> together with <code>CertificateAuthorityArn</code>.</p> <p>If you omit this parameter, ACM issues a standard public certificate. A request that specifies any value other than <code>N2_AMAZON_MANAGED</code> or <code>N2_SFG2_AMAZON_MANAGED</code> fails with a <code>ValidationException</code>.</p> <p>An Amazon N2 certificate request must specify a <code>ValidationMethod</code> of <code>DNS</code>. Amazon N2 certificates are not recorded in a certificate transparency log.</p> <p>A request for a validity period longer than the maximum fails with a <code>ValidationException</code>.</p> <note> <p>Algorithms supported for an N2 certificate request include: </p> <ul> <li> <p> <code>RSA_2048</code> </p> </li> <li> <p> <code>EC_prime256v1</code> </p> </li> <li> <p> <code>EC_secp384r1</code> </p> </li> </ul> </note>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -97,6 +105,22 @@ def serialize_aws_json_1_1(value: RequestCertificateRequest) -> dict:
 
         out["ManagedBy"] = capo_acm.types.certificate_managed_by.serialize_aws_json_1_1(
             value["managed_by"]
+        )
+    if "certificate_usage" in value:
+        import capo_acm.types.certificate_usage
+
+        out["CertificateUsage"] = (
+            capo_acm.types.certificate_usage.serialize_aws_json_1_1(
+                value["certificate_usage"]
+            )
+        )
+    if "root_hierarchy_type" in value:
+        import capo_acm.types.root_hierarchy_type
+
+        out["RootHierarchyType"] = (
+            capo_acm.types.root_hierarchy_type.serialize_aws_json_1_1(
+                value["root_hierarchy_type"]
+            )
         )
     return out
 
@@ -157,6 +181,22 @@ def deserialize_aws_json_1_1(data: dict) -> RequestCertificateRequest:
         out["managed_by"] = (
             capo_acm.types.certificate_managed_by.deserialize_aws_json_1_1(
                 data["ManagedBy"]
+            )
+        )
+    if data.get("CertificateUsage") is not None:
+        import capo_acm.types.certificate_usage
+
+        out["certificate_usage"] = (
+            capo_acm.types.certificate_usage.deserialize_aws_json_1_1(
+                data["CertificateUsage"]
+            )
+        )
+    if data.get("RootHierarchyType") is not None:
+        import capo_acm.types.root_hierarchy_type
+
+        out["root_hierarchy_type"] = (
+            capo_acm.types.root_hierarchy_type.deserialize_aws_json_1_1(
+                data["RootHierarchyType"]
             )
         )
     return out

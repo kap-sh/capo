@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.budgets#Expression``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_budgets.types.expression
     import capo_budgets.types.expression_dimension_values
     import capo_budgets.types.expressions
+    import capo_budgets.types.identity_center_attribute_values
     import capo_budgets.types.product_attribute_values
     import capo_budgets.types.tag_values
 
@@ -20,6 +21,9 @@ Expression = TypedDict(
         "not": NotRequired["capo_budgets.types.expression.Expression"],
         "dimensions": NotRequired[
             "capo_budgets.types.expression_dimension_values.ExpressionDimensionValues"
+        ],
+        "identity_center_attributes": NotRequired[
+            "capo_budgets.types.identity_center_attribute_values.IdentityCenterAttributeValues"
         ],
         "tags": NotRequired["capo_budgets.types.tag_values.TagValues"],
         "cost_categories": NotRequired[
@@ -54,6 +58,14 @@ def serialize_aws_json_1_1(value: Expression) -> dict:
         out["Dimensions"] = (
             capo_budgets.types.expression_dimension_values.serialize_aws_json_1_1(
                 value["dimensions"]
+            )
+        )
+    if "identity_center_attributes" in value:
+        import capo_budgets.types.identity_center_attribute_values
+
+        out["IdentityCenterAttributes"] = (
+            capo_budgets.types.identity_center_attribute_values.serialize_aws_json_1_1(
+                value["identity_center_attributes"]
             )
         )
     if "tags" in value:
@@ -105,6 +117,14 @@ def deserialize_aws_json_1_1(data: dict) -> Expression:
                 data["Dimensions"]
             )
         )
+    if data.get("IdentityCenterAttributes") is not None:
+        import capo_budgets.types.identity_center_attribute_values
+
+        out["identity_center_attributes"] = (
+            capo_budgets.types.identity_center_attribute_values.deserialize_aws_json_1_1(
+                data["IdentityCenterAttributes"]
+            )
+        )
     if data.get("Tags") is not None:
         import capo_budgets.types.tag_values
 
@@ -125,6 +145,31 @@ def deserialize_aws_json_1_1(data: dict) -> Expression:
         out["product_attributes"] = (
             capo_budgets.types.product_attribute_values.deserialize_aws_json_1_1(
                 data["ProductAttributes"]
+            )
+        )
+    return out
+
+
+def redact_sensitive(value: Expression) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "or" in value:
+        import capo_budgets.types.expressions
+
+        out["or"] = capo_budgets.types.expressions.redact_sensitive(value["or"])
+    if "and" in value:
+        import capo_budgets.types.expressions
+
+        out["and"] = capo_budgets.types.expressions.redact_sensitive(value["and"])
+    if "not" in value:
+        import capo_budgets.types.expression
+
+        out["not"] = capo_budgets.types.expression.redact_sensitive(value["not"])
+    if "identity_center_attributes" in value:
+        import capo_budgets.types.identity_center_attribute_values
+
+        out["identity_center_attributes"] = (
+            capo_budgets.types.identity_center_attribute_values.redact_sensitive(
+                value["identity_center_attributes"]
             )
         )
     return out

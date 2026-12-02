@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class UntagResourceInput(TypedDict, closed=True):
     resource_arn: "capo_polly.types.amazon_resource_name.AmazonResourceName"
-    """<p>The Amazon Resource Name (ARN) of the resource from which to remove tags. Currently, the only supported resource is an Amazon Polly lexicon.</p>"""
+    """<p>The Amazon Resource Name (ARN) of the resource to remove tags from. You can tag Amazon Polly lexicons and custom voices.</p>"""
     tag_keys: "capo_polly.types.tag_key_list.TagKeyList"
     """<p>The keys of the tags to be removed.</p>"""
 

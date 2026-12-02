@@ -13,24 +13,20 @@ class GetDatabaseOutput(TypedDict, closed=True):
     """<p>The database returned.</p>"""
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDatabaseOutput) -> dict:
+# --- restJson1 ser/de ---
+def serialize_json(value: GetDatabaseOutput) -> dict:
     out: dict = {}
     if "database" in value:
         import capo_athena.types.database
 
-        out["Database"] = capo_athena.types.database.serialize_aws_json_1_1(
-            value["database"]
-        )
+        out["Database"] = capo_athena.types.database.serialize_json(value["database"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GetDatabaseOutput:
+def deserialize_json(data: dict) -> GetDatabaseOutput:
     out: GetDatabaseOutput = {}  # type: ignore[typeddict-item]
     if data.get("Database") is not None:
         import capo_athena.types.database
 
-        out["database"] = capo_athena.types.database.deserialize_aws_json_1_1(
-            data["Database"]
-        )
+        out["database"] = capo_athena.types.database.deserialize_json(data["Database"])
     return out

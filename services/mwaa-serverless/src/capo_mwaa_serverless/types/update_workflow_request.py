@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import capo_mwaa_serverless.types.generic_string
     import capo_mwaa_serverless.types.logging_configuration
     import capo_mwaa_serverless.types.network_configuration
+    import capo_mwaa_serverless.types.on_behalf_of_identity
     import capo_mwaa_serverless.types.role_arn
     import capo_mwaa_serverless.types.workflow_arn
 
@@ -50,6 +51,10 @@ class UpdateWorkflowRequest(TypedDict, closed=True):
     """<p>The environment variables to set for tasks in the workflow.</p> <important> <p>The variables that you specify replace all existing environment variables for the workflow. If you don't specify this parameter, the workflow has no environment variables. To keep existing environment variables, include them in the request.</p> </important>"""
     trigger_mode: NotRequired["capo_mwaa_serverless.types.generic_string.GenericString"]
     """<p>The trigger mode for the workflow execution.</p>"""
+    on_behalf_of: NotRequired[
+        "capo_mwaa_serverless.types.on_behalf_of_identity.OnBehalfOfIdentity"
+    ]
+    """<p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <important> <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p> </important>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -106,6 +111,14 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         )
     if "trigger_mode" in value:
         out["TriggerMode"] = value["trigger_mode"]
+    if "on_behalf_of" in value:
+        import capo_mwaa_serverless.types.on_behalf_of_identity
+
+        out["OnBehalfOf"] = (
+            capo_mwaa_serverless.types.on_behalf_of_identity.serialize_aws_json_1_0(
+                value["on_behalf_of"]
+            )
+        )
     return out
 
 
@@ -173,6 +186,14 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateWorkflowRequest:
         )
     if data.get("TriggerMode") is not None:
         out["trigger_mode"] = data["TriggerMode"]
+    if data.get("OnBehalfOf") is not None:
+        import capo_mwaa_serverless.types.on_behalf_of_identity
+
+        out["on_behalf_of"] = (
+            capo_mwaa_serverless.types.on_behalf_of_identity.deserialize_aws_json_1_0(
+                data["OnBehalfOf"]
+            )
+        )
     return out
 
 

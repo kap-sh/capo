@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     import capo_cloudwatchomni.types.arn
     import capo_cloudwatchomni.types.notification_status
     import capo_cloudwatchomni.types.profile_id
+    import capo_cloudwatchomni.types.slo_id
     import capo_cloudwatchomni.types.space_id
 
 
@@ -24,6 +25,8 @@ class AlertSummary(TypedDict, closed=True):
     """The stable alert identifier (see {@link Alert#alertId}). Use it to address the alert; it is also the ARN's resource id."""
     space_id: NotRequired["capo_cloudwatchomni.types.space_id.SpaceId"]
     """The ID of the space the alert belongs to."""
+    slo_id: NotRequired["capo_cloudwatchomni.types.slo_id.SloId"]
+    """The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts."""
     profile_id: NotRequired["capo_cloudwatchomni.types.profile_id.ProfileId"]
     """The ID of the access profile associated with the alert."""
     notification_status: NotRequired[
@@ -48,6 +51,8 @@ def serialize_cbor(value: AlertSummary) -> dict:
         out["alertId"] = value["alert_id"]
     if "space_id" in value:
         out["spaceId"] = value["space_id"]
+    if "slo_id" in value:
+        out["sloId"] = value["slo_id"]
     if "profile_id" in value:
         out["profileId"] = value["profile_id"]
     if "notification_status" in value:
@@ -87,6 +92,8 @@ def deserialize_cbor(data: dict) -> AlertSummary:
         out["alert_id"] = data["alertId"]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
+    if data.get("sloId") is not None:
+        out["slo_id"] = data["sloId"]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
     if data.get("notificationStatus") is not None:

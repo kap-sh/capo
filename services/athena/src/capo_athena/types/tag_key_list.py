@@ -8,10 +8,10 @@ if TYPE_CHECKING:
 TagKeyList: TypeAlias = list["capo_athena.types.tag_key.TagKey"]
 
 
-# --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagKeyList) -> list:
+# --- restJson1 ser/de ---
+def serialize_json(value: TagKeyList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TagKeyList:
+def deserialize_json(data: list) -> TagKeyList:
     return [item for item in data if item is not None]

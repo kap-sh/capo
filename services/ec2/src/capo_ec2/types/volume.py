@@ -10,10 +10,12 @@ if TYPE_CHECKING:
     import capo_ec2.types.boolean
     import capo_ec2.types.date_time
     import capo_ec2.types.integer
+    import capo_ec2.types.multi_availability_zone_volume_configuration
     import capo_ec2.types.operator_response
     import capo_ec2.types.sse_type
     import capo_ec2.types.string
     import capo_ec2.types.tag_list
+    import capo_ec2.types.trim_on_attach
     import capo_ec2.types.volume_attachment_list
     import capo_ec2.types.volume_state
     import capo_ec2.types.volume_type
@@ -27,7 +29,7 @@ class Volume(TypedDict, closed=True):
     source_volume_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the source volume from which the volume copy was created. Only for volume copies.</p>"""
     iops: NotRequired["capo_ec2.types.integer.Integer"]
-    """<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>"""
+    """<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>"""
     tags: NotRequired["capo_ec2.types.tag_list.TagList"]
     """<p>Any tags assigned to the volume.</p>"""
     volume_type: NotRequired["capo_ec2.types.volume_type.VolumeType"]
@@ -48,6 +50,12 @@ class Volume(TypedDict, closed=True):
     """<p>The Amazon Resource Name (ARN) of the volume.</p>"""
     owner_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the Amazon Web Services account that owns the volume.</p>"""
+    multi_availability_zone_configuration: NotRequired[
+        "capo_ec2.types.multi_availability_zone_volume_configuration.MultiAvailabilityZoneVolumeConfiguration"
+    ]
+    """<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>"""
+    trim_on_attach: NotRequired["capo_ec2.types.trim_on_attach.TrimOnAttach"]
+    """<p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>: The volume reports TRIM support to the operating system.</p> </li> <li> <p> <code>disabled</code>: The volume does not report TRIM support to the operating system.</p> </li> </ul>"""
     volume_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the volume.</p>"""
     size: NotRequired["capo_ec2.types.integer.Integer"]
@@ -133,6 +141,20 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}VolumeArn", str(value["volume_arn"])))
     if "owner_id" in value:
         pairs.append((f"{key_prefix}OwnerId", str(value["owner_id"])))
+    if "multi_availability_zone_configuration" in value:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        capo_ec2.types.multi_availability_zone_volume_configuration.serialize_ec2_query(
+            value["multi_availability_zone_configuration"],
+            pairs,
+            f"{key_prefix}MultiAvailabilityZoneConfiguration",
+        )
+    if "trim_on_attach" in value:
+        import capo_ec2.types.trim_on_attach
+
+        capo_ec2.types.trim_on_attach.serialize_ec2_query(
+            value["trim_on_attach"], pairs, f"{key_prefix}TrimOnAttach"
+        )
     if "volume_id" in value:
         pairs.append((f"{key_prefix}VolumeId", str(value["volume_id"])))
     if "size" in value:
@@ -227,6 +249,24 @@ def deserialize_ec2_query(el: Element) -> Volume:
     child_owner_id = el.find("ownerId")
     if child_owner_id is not None:
         out["owner_id"] = str(child_owner_id.text or "")
+    child_multi_availability_zone_configuration = el.find(
+        "multiAvailabilityZoneConfiguration"
+    )
+    if child_multi_availability_zone_configuration is not None:
+        import capo_ec2.types.multi_availability_zone_volume_configuration
+
+        out["multi_availability_zone_configuration"] = (
+            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+                child_multi_availability_zone_configuration
+            )
+        )
+    child_trim_on_attach = el.find("trimOnAttach")
+    if child_trim_on_attach is not None:
+        import capo_ec2.types.trim_on_attach
+
+        out["trim_on_attach"] = capo_ec2.types.trim_on_attach.deserialize_ec2_query(
+            child_trim_on_attach
+        )
     child_volume_id = el.find("volumeId")
     if child_volume_id is not None:
         out["volume_id"] = str(child_volume_id.text or "")

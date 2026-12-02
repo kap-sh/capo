@@ -6,6 +6,7 @@ AssetType: TypeAlias = Literal[
     "AGENT",
     "SPACE",
     "KNOWLEDGE_BASE",
+    "FLOW",
 ]
 
 

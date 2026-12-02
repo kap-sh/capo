@@ -12,6 +12,7 @@ class StorageConfiguration(TypedDict, closed=True):
     retention_period_in_days: NotRequired[
         "capo_eventbridgev2.types.retention_period_in_days.RetentionPeriodInDays"
     ]
+    """<p>Number of days events are retained on the event bus.</p>"""
 
 
 # --- rpcv2Cbor ser/de ---

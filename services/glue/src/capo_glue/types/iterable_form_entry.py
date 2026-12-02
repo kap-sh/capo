@@ -5,11 +5,13 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
-    import capo_glue.types.form_type_id
+    import capo_glue.types.iterable_form_type_id
 
 
 class IterableFormEntry(TypedDict, closed=True):
-    form_type_id: NotRequired["capo_glue.types.form_type_id.FormTypeId"]
+    form_type_id: NotRequired[
+        "capo_glue.types.iterable_form_type_id.IterableFormTypeId"
+    ]
     """<p>The form type identifier of the iterable form (for example, <code>columns</code>), used to retrieve its items via <code>ListIterableForms</code> or <code>BatchGetIterableForms</code>.</p>"""
 
 

@@ -16,25 +16,25 @@ class ProjectView(TypedDict, closed=True):
     delivery_models: NotRequired[
         "capo_partnercentral_selling.types.delivery_models.DeliveryModels"
     ]
-    """<p> Describes the deployment or consumption model for the partner solution or offering. This field indicates how the project's solution will be delivered or implemented for the customer. </p>"""
+    """<p>Describes the deployment or consumption model for the partner solution or offering. This field indicates how the project's solution will be delivered or implemented for the customer. </p>"""
     expected_customer_spend: NotRequired[
         "capo_partnercentral_selling.types.expected_customer_spend_list.ExpectedCustomerSpendList"
     ]
-    """<p> Provides information about the anticipated customer spend related to this project. This may include details such as amount, frequency, and currency of expected expenditure. </p>"""
+    """<p>Provides information about the anticipated customer spend related to this project. This may include details such as amount, frequency, and currency of expected expenditure. </p>"""
     expected_contract_duration: NotRequired[
         "capo_partnercentral_selling.types.expected_contract_duration.ExpectedContractDuration"
     ]
     """<p>Optional. The expected contract duration for this opportunity, representing the anticipated length of the contract in the unit specified by <code>Term</code>.</p>"""
     customer_use_case: NotRequired["str"]
-    """<p> Specifies the proposed solution focus or type of workload for the project. </p>"""
+    """<p>Specifies the proposed solution focus or type of workload for the project.</p>"""
     sales_activities: NotRequired[
         "capo_partnercentral_selling.types.sales_activities.SalesActivities"
     ]
-    """<p> Lists the pre-sales activities that have occurred with the end-customer related to the opportunity. This field is conditionally mandatory when the project is qualified for Co-Sell and helps drive assignment priority on the AWS side. It provides insight into the engagement level with the customer. </p>"""
+    """<p>Lists the pre-sales activities that have occurred with the end-customer related to the opportunity. This field is conditionally mandatory when the project is qualified for Co-Sell and helps drive assignment priority on the AWS side. It provides insight into the engagement level with the customer. </p>"""
     other_solution_description: NotRequired[
         "capo_partnercentral_selling.types.pii_string.PiiString"
     ]
-    """<p> Offers a description of other solutions if the standard solutions do not adequately cover the project's scope. </p>"""
+    """<p>Offers a description of other solutions if the standard solutions do not adequately cover the project's scope. </p>"""
 
 
 # --- awsJson1_0 ser/de ---

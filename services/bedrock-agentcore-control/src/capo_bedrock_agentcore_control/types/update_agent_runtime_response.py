@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_bedrock_agentcore_control.types.agent_runtime_version
     import capo_bedrock_agentcore_control.types.date_timestamp
     import capo_bedrock_agentcore_control.types.workload_identity_details
+    import capo_bedrock_agentcore_control.types.workload_identity_template_arn
 
 
 class UpdateAgentRuntimeResponse(TypedDict, closed=True):
@@ -26,6 +27,10 @@ class UpdateAgentRuntimeResponse(TypedDict, closed=True):
         "capo_bedrock_agentcore_control.types.workload_identity_details.WorkloadIdentityDetails"
     ]
     """<p>The workload identity details for the updated AgentCore Runtime.</p>"""
+    workload_identity_template_arn: NotRequired[
+        "capo_bedrock_agentcore_control.types.workload_identity_template_arn.WorkloadIdentityTemplateArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.</p>"""
     agent_runtime_version: (
         "capo_bedrock_agentcore_control.types.agent_runtime_version.AgentRuntimeVersion"
     )
@@ -53,6 +58,8 @@ def serialize_json(value: UpdateAgentRuntimeResponse) -> dict:
                 value["workload_identity_details"]
             )
         )
+    if "workload_identity_template_arn" in value:
+        out["workloadIdentityTemplateArn"] = value["workload_identity_template_arn"]
     out["agentRuntimeVersion"] = value["agent_runtime_version"]
     import capo_bedrock_agentcore_control.types.date_timestamp
 
@@ -96,6 +103,8 @@ def deserialize_json(data: dict) -> UpdateAgentRuntimeResponse:
                 data["workloadIdentityDetails"]
             )
         )
+    if data.get("workloadIdentityTemplateArn") is not None:
+        out["workload_identity_template_arn"] = data["workloadIdentityTemplateArn"]
     if data.get("agentRuntimeVersion") is not None:
         out["agent_runtime_version"] = data["agentRuntimeVersion"]
     else:

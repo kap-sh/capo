@@ -27,8 +27,8 @@ class PutAttachmentRequest(TypedDict, closed=True):
     """<p>The name of the attachment.</p>"""
     content: "capo_glue.types.form_content.FormContent"
     """<p>The JSON content of the form, conforming to the schema of the specified form type.</p>"""
-    form_type_id: "capo_glue.types.form_type_id.FormTypeId"
-    """<p>The identifier of the form type for this attachment.</p>"""
+    form_type_identifier: NotRequired["capo_glue.types.form_type_id.FormTypeId"]
+    """<p>The identifier of the form type for this attachment. This field is required.</p>"""
     client_token: NotRequired["capo_glue.types.hash_string.HashString"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
 
@@ -43,7 +43,8 @@ def serialize_aws_json_1_1(value: PutAttachmentRequest) -> dict:
         out["ItemIdentifier"] = value["item_identifier"]
     out["AttachmentName"] = value["attachment_name"]
     out["Content"] = value["content"]
-    out["FormTypeId"] = value["form_type_id"]
+    if "form_type_identifier" in value:
+        out["FormTypeIdentifier"] = value["form_type_identifier"]
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
@@ -67,10 +68,8 @@ def deserialize_aws_json_1_1(data: dict) -> PutAttachmentRequest:
         out["content"] = data["Content"]
     else:
         out["content"] = ""
-    if data.get("FormTypeId") is not None:
-        out["form_type_id"] = data["FormTypeId"]
-    else:
-        out["form_type_id"] = ""
+    if data.get("FormTypeIdentifier") is not None:
+        out["form_type_identifier"] = data["FormTypeIdentifier"]
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
     return out

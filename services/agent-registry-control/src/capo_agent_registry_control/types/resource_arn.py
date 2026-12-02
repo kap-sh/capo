@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""ARN of a taggable Agent Registry resource."""
+"""<p>The Amazon Resource Name (ARN) of a taggable Agent Registry resource.</p>"""
 ResourceArn: TypeAlias = str
