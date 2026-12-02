@@ -1,0 +1,8 @@
+---
+title: GetCredentialProviderResponse
+---
+
+::: capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse
+    options:
+      show_source: true
+      merge_init_into_class: false

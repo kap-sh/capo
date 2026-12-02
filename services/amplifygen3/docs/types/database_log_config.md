@@ -1,0 +1,8 @@
+---
+title: DatabaseLogConfig
+---
+
+::: capo_amplifygen3.types.database_log_config.DatabaseLogConfig
+    options:
+      show_source: true
+      merge_init_into_class: false

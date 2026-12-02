@@ -1,0 +1,24 @@
+"""Generated from Smithy shape ``com.amazonaws.cloudextensions#ListTagsForResourceInput``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import TypedDict
+
+if TYPE_CHECKING:
+    import capo_cloudextensions.types.arn
+
+
+class ListTagsForResourceInput(TypedDict, closed=True):
+    resource_arn: "capo_cloudextensions.types.arn.Arn"
+    """The ARN of the profile or profile entry whose tags to list."""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: ListTagsForResourceInput) -> dict:
+    out: dict = {}
+    return out
+
+
+def deserialize_json(data: dict) -> ListTagsForResourceInput:
+    out: ListTagsForResourceInput = {}  # type: ignore[typeddict-item]
+    return out

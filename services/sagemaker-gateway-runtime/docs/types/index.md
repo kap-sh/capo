@@ -1,0 +1,15 @@
+# Types
+
+- [CustomerIdentityToken](customer_identity_token.md)
+- [GatewayId](gateway_id.md)
+- [InvokeGlobalInferenceGatewayInput](invoke_global_inference_gateway_input.md)
+- [InvokeGlobalInferenceGatewayOutput](invoke_global_inference_gateway_output.md)
+- [InvokeGlobalInferenceGatewayWithResponseStreamInput](invoke_global_inference_gateway_with_response_stream_input.md)
+- [InvokeGlobalInferenceGatewayWithResponseStreamOutput](invoke_global_inference_gateway_with_response_stream_output.md)
+- [PayloadPart](payload_part.md)
+- [RequestContentType](request_content_type.md)
+- [RequestPayloadBlob](request_payload_blob.md)
+- [ResponsePayloadBlob](response_payload_blob.md)
+- [ResponseStream](response_stream.md)
+- [StreamChunkBlob](stream_chunk_blob.md)
+- [StreamErrorCode](stream_error_code.md)

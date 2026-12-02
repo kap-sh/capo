@@ -1,0 +1,26 @@
+"""Generated from Smithy shape ``com.amazonaws.amplifygen3#GetNetworkConnectorRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import TypedDict
+
+if TYPE_CHECKING:
+    import capo_amplifygen3.types.network_connector_name
+
+
+class GetNetworkConnectorRequest(TypedDict, closed=True):
+    network_connector_name: (
+        "capo_amplifygen3.types.network_connector_name.NetworkConnectorName"
+    )
+    """<p>The name of the network connector.</p>"""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: GetNetworkConnectorRequest) -> dict:
+    out: dict = {}
+    return out
+
+
+def deserialize_json(data: dict) -> GetNetworkConnectorRequest:
+    out: GetNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
+    return out

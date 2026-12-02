@@ -1,0 +1,8 @@
+---
+title: GetAgentDownloadOutput
+---
+
+::: capo_backup_external.types.get_agent_download_output.GetAgentDownloadOutput
+    options:
+      show_source: true
+      merge_init_into_class: false

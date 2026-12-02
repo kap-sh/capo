@@ -1,0 +1,33 @@
+"""Generated from Smithy shape ``com.amazonaws.apiportal#ListProductPagesRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import capo_apiportal.types.account_id
+    import capo_apiportal.types.max_results
+    import capo_apiportal.types.next_token
+    import capo_apiportal.types.product_id
+
+
+class ListProductPagesRequest(TypedDict, closed=True):
+    product_id: "capo_apiportal.types.product_id.ProductId"
+    """The identifier of the product."""
+    next_token: NotRequired["capo_apiportal.types.next_token.NextToken"]
+    """The pagination token returned by a previous call. Omit it to get the first page."""
+    max_results: NotRequired["capo_apiportal.types.max_results.MaxResults"]
+    """The maximum number of results to return in one page, from 1 to 100."""
+    resource_owner_account_id: NotRequired["capo_apiportal.types.account_id.AccountId"]
+    """The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account."""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: ListProductPagesRequest) -> dict:
+    out: dict = {}
+    return out
+
+
+def deserialize_json(data: dict) -> ListProductPagesRequest:
+    out: ListProductPagesRequest = {}  # type: ignore[typeddict-item]
+    return out

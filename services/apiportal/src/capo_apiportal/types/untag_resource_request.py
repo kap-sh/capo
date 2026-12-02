@@ -1,0 +1,27 @@
+"""Generated from Smithy shape ``com.amazonaws.apiportal#UntagResourceRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import TypedDict
+
+if TYPE_CHECKING:
+    import capo_apiportal.types.resource_arn
+    import capo_apiportal.types.tag_keys
+
+
+class UntagResourceRequest(TypedDict, closed=True):
+    resource_arn: "capo_apiportal.types.resource_arn.ResourceArn"
+    """The ARN of the resource."""
+    tag_keys: "capo_apiportal.types.tag_keys.TagKeys"
+    """The keys of the tags to remove, up to 50."""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: UntagResourceRequest) -> dict:
+    out: dict = {}
+    return out
+
+
+def deserialize_json(data: dict) -> UntagResourceRequest:
+    out: UntagResourceRequest = {}  # type: ignore[typeddict-item]
+    return out

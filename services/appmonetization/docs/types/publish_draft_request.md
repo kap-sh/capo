@@ -1,0 +1,8 @@
+---
+title: PublishDraftRequest
+---
+
+::: capo_appmonetization.types.publish_draft_request.PublishDraftRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

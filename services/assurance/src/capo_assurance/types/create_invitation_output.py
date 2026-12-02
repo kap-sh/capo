@@ -1,0 +1,57 @@
+"""Generated from Smithy shape ``com.amazonaws.assurance#CreateInvitationOutput``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import datetime
+
+    import capo_assurance.types.invitation_status
+
+
+class CreateInvitationOutput(TypedDict, closed=True):
+    status: "capo_assurance.types.invitation_status.InvitationStatus"
+    """<p>The lifecycle state of the created invitation. PENDING for a freshly created invitation. If an active invitation already exists for the same environment and account, the operation returns the current state (for example, ACTIVE) unchanged.</p>"""
+    expires_at: NotRequired["datetime.datetime"]
+    """<p>The time when the invitation expires if not accepted.</p>"""
+
+
+# --- rpcv2Cbor ser/de ---
+def serialize_cbor(value: CreateInvitationOutput) -> dict:
+    out: dict = {}
+    import capo_assurance.types.invitation_status
+
+    out["status"] = capo_assurance.types.invitation_status.serialize_cbor(
+        value["status"]
+    )
+    if "expires_at" in value:
+        import capo_assurance.types._prelude.timestamp
+
+        out["expiresAt"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
+            value["expires_at"]
+        )
+    return out
+
+
+def deserialize_cbor(data: dict) -> CreateInvitationOutput:
+    out: CreateInvitationOutput = {}  # type: ignore[typeddict-item]
+    if data.get("status") is not None:
+        import capo_assurance.types.invitation_status
+
+        out["status"] = capo_assurance.types.invitation_status.deserialize_cbor(
+            data["status"]
+        )
+    else:
+        import typing
+
+        out["status"] = typing.cast(
+            "capo_assurance.types.invitation_status.InvitationStatus", ""
+        )
+    if data.get("expiresAt") is not None:
+        import capo_assurance.types._prelude.timestamp
+
+        out["expires_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+            data["expiresAt"]
+        )
+    return out

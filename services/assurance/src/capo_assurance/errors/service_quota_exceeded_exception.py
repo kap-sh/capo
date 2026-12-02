@@ -1,0 +1,55 @@
+"""Generated from Smithy shape ``com.amazonaws.assurance#ServiceQuotaExceededException``."""
+
+import zapros
+from typing_extensions import TypedDict
+
+from capo_assurance.errors import ServiceError
+
+
+class ServiceQuotaExceededException_(TypedDict, closed=True):
+    message: "str"
+
+
+# --- rpcv2Cbor ser/de ---
+def serialize_cbor(value: ServiceQuotaExceededException_) -> dict:
+    out: dict = {}
+    out["message"] = value["message"]
+    return out
+
+
+def deserialize_cbor(data: dict) -> ServiceQuotaExceededException_:
+    out: ServiceQuotaExceededException_ = {}  # type: ignore[typeddict-item]
+    if data.get("message") is not None:
+        out["message"] = data["message"]
+    else:
+        out["message"] = ""
+    return out
+
+
+class ServiceQuotaExceededException(ServiceError):
+    """Modeled error for Smithy shape ``com.amazonaws.assurance#ServiceQuotaExceededException``."""
+
+    code: str | None = "ServiceQuotaExceededException"
+
+    def __init__(
+        self,
+        data: ServiceQuotaExceededException_,
+        message: str | None = None,
+        *,
+        response: zapros.Response,
+    ):
+        super().__init__(
+            "client",
+            is_throttling_error=False,
+            is_retryable=False,
+            code="ServiceQuotaExceededException",
+            message=message,
+            response=response,
+        )
+        self.data = data
+
+    @classmethod
+    def from_cbor(
+        cls, data: dict, message: str | None = None, *, response: zapros.Response
+    ) -> "ServiceQuotaExceededException":
+        return cls(deserialize_cbor(data), message, response=response)

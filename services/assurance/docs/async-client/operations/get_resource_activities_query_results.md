@@ -1,0 +1,7 @@
+---
+title: get_resource_activities_query_results
+---
+
+::: capo_assurance._services.async_assurance.AsyncAssuranceClient.get_resource_activities_query_results
+    options:
+      show_source: true

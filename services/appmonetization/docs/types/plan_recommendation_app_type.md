@@ -1,0 +1,8 @@
+---
+title: PlanRecommendationAppType
+---
+
+::: capo_appmonetization.types.plan_recommendation_app_type.PlanRecommendationAppType
+    options:
+      show_source: true
+      merge_init_into_class: false

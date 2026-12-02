@@ -1,0 +1,139 @@
+"""Generated from Smithy shape ``com.amazonaws.apiportal#ProductApiPageSummaryNoBody``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+from capo_apiportal.errors import DeserializationError
+
+if TYPE_CHECKING:
+    import datetime
+
+    import capo_apiportal.types.api_endpoint
+    import capo_apiportal.types.api_id
+    import capo_apiportal.types.operation_name
+    import capo_apiportal.types.product_api_page_arn
+    import capo_apiportal.types.product_api_page_id
+    import capo_apiportal.types.product_api_page_status_exception
+    import capo_apiportal.types.status
+    import capo_apiportal.types.try_it_state
+
+
+class ProductApiPageSummaryNoBody(TypedDict, closed=True):
+    product_api_page_id: "capo_apiportal.types.product_api_page_id.ProductApiPageId"
+    """The identifier of the API page."""
+    product_api_page_arn: "capo_apiportal.types.product_api_page_arn.ProductApiPageArn"
+    """The ARN of the API page."""
+    api_id: "capo_apiportal.types.api_id.ApiId"
+    """The API the page documents."""
+    operation_name: NotRequired["capo_apiportal.types.operation_name.OperationName"]
+    """The operation name shown as the page title."""
+    api_url: "capo_apiportal.types.api_endpoint.ApiEndpoint"
+    """The invoke URL shown on the page and used by Try-It."""
+    try_it_state: "capo_apiportal.types.try_it_state.TryItState"
+    """Whether Try-It is enabled on the page."""
+    updated_at: "datetime.datetime"
+    """When the resource was last updated."""
+    status: "capo_apiportal.types.status.Status"
+    """The status of the page content: `IN_PROGRESS` while it is generated, then `AVAILABLE` or `FAILED`."""
+    status_exception: NotRequired[
+        "capo_apiportal.types.product_api_page_status_exception.ProductApiPageStatusException"
+    ]
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: ProductApiPageSummaryNoBody) -> dict:
+    out: dict = {}
+    out["productApiPageId"] = value["product_api_page_id"]
+    out["productApiPageArn"] = value["product_api_page_arn"]
+    import capo_apiportal.types.api_id
+
+    out["apiId"] = capo_apiportal.types.api_id.serialize_json(value["api_id"])
+    if "operation_name" in value:
+        out["operationName"] = value["operation_name"]
+    out["apiUrl"] = value["api_url"]
+    import capo_apiportal.types.try_it_state
+
+    out["tryItState"] = capo_apiportal.types.try_it_state.serialize_json(
+        value["try_it_state"]
+    )
+    import capo_apiportal.types._prelude.timestamp
+
+    out["updatedAt"] = capo_apiportal.types._prelude.timestamp.serialize_json(
+        value["updated_at"]
+    )
+    import capo_apiportal.types.status
+
+    out["status"] = capo_apiportal.types.status.serialize_json(value["status"])
+    if "status_exception" in value:
+        import capo_apiportal.types.product_api_page_status_exception
+
+        out["statusException"] = (
+            capo_apiportal.types.product_api_page_status_exception.serialize_json(
+                value["status_exception"]
+            )
+        )
+    return out
+
+
+def deserialize_json(data: dict) -> ProductApiPageSummaryNoBody:
+    out: ProductApiPageSummaryNoBody = {}  # type: ignore[typeddict-item]
+    if data.get("productApiPageId") is not None:
+        out["product_api_page_id"] = data["productApiPageId"]
+    else:
+        out["product_api_page_id"] = ""
+    if data.get("productApiPageArn") is not None:
+        out["product_api_page_arn"] = data["productApiPageArn"]
+    else:
+        out["product_api_page_arn"] = ""
+    if data.get("apiId") is not None:
+        import capo_apiportal.types.api_id
+
+        out["api_id"] = capo_apiportal.types.api_id.deserialize_json(data["apiId"])
+    else:
+        raise DeserializationError("ProductApiPageSummaryNoBody.api_id required")
+    if data.get("operationName") is not None:
+        out["operation_name"] = data["operationName"]
+    if data.get("apiUrl") is not None:
+        out["api_url"] = data["apiUrl"]
+    else:
+        out["api_url"] = ""
+    if data.get("tryItState") is not None:
+        import capo_apiportal.types.try_it_state
+
+        out["try_it_state"] = capo_apiportal.types.try_it_state.deserialize_json(
+            data["tryItState"]
+        )
+    else:
+        import typing
+
+        out["try_it_state"] = typing.cast(
+            "capo_apiportal.types.try_it_state.TryItState", ""
+        )
+    if data.get("updatedAt") is not None:
+        import capo_apiportal.types._prelude.timestamp
+
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+            data["updatedAt"]
+        )
+    else:
+        import datetime
+
+        out["updated_at"] = datetime.datetime.fromtimestamp(0, tz=datetime.timezone.utc)
+    if data.get("status") is not None:
+        import capo_apiportal.types.status
+
+        out["status"] = capo_apiportal.types.status.deserialize_json(data["status"])
+    else:
+        import typing
+
+        out["status"] = typing.cast("capo_apiportal.types.status.Status", "")
+    if data.get("statusException") is not None:
+        import capo_apiportal.types.product_api_page_status_exception
+
+        out["status_exception"] = (
+            capo_apiportal.types.product_api_page_status_exception.deserialize_json(
+                data["statusException"]
+            )
+        )
+    return out

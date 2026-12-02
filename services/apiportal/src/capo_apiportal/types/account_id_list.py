@@ -1,0 +1,17 @@
+"""Generated from Smithy shape ``com.amazonaws.apiportal#AccountIdList``."""
+
+from typing import TYPE_CHECKING, TypeAlias
+
+if TYPE_CHECKING:
+    import capo_apiportal.types.account_id
+
+AccountIdList: TypeAlias = list["capo_apiportal.types.account_id.AccountId"]
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: AccountIdList) -> list:
+    return list(value)
+
+
+def deserialize_json(data: list) -> AccountIdList:
+    return [item for item in data if item is not None]

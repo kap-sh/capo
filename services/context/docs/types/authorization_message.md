@@ -1,0 +1,8 @@
+---
+title: AuthorizationMessage
+---
+
+::: capo_context.types.authorization_message.AuthorizationMessage
+    options:
+      show_source: true
+      merge_init_into_class: false

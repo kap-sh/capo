@@ -1,0 +1,31 @@
+"""Generated from Smithy shape ``com.amazonaws.apiportal#ListDiscoveryStatusesRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import capo_apiportal.types.discovery_source
+    import capo_apiportal.types.max_results
+    import capo_apiportal.types.next_token
+
+
+class ListDiscoveryStatusesRequest(TypedDict, closed=True):
+    discovery_source: NotRequired[
+        "capo_apiportal.types.discovery_source.DiscoverySource"
+    ]
+    max_results: NotRequired["capo_apiportal.types.max_results.MaxResults"]
+    """The maximum number of results to return in one page, from 1 to 100."""
+    next_token: NotRequired["capo_apiportal.types.next_token.NextToken"]
+    """The pagination token returned by a previous call. Omit it to get the first page."""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: ListDiscoveryStatusesRequest) -> dict:
+    out: dict = {}
+    return out
+
+
+def deserialize_json(data: dict) -> ListDiscoveryStatusesRequest:
+    out: ListDiscoveryStatusesRequest = {}  # type: ignore[typeddict-item]
+    return out

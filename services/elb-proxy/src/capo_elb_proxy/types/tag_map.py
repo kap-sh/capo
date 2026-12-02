@@ -1,0 +1,28 @@
+"""Generated from Smithy shape ``com.amazonaws.elbproxy#TagMap``."""
+
+from typing import TYPE_CHECKING, TypeAlias
+
+if TYPE_CHECKING:
+    import capo_elb_proxy.types.tag_key
+    import capo_elb_proxy.types.tag_value
+
+TagMap: TypeAlias = dict[
+    "capo_elb_proxy.types.tag_key.TagKey", "capo_elb_proxy.types.tag_value.TagValue"
+]
+
+
+# --- rpcv2Cbor ser/de ---
+def serialize_cbor(input_to_serialize: TagMap) -> dict:
+    out: dict = {}
+    for key, value in input_to_serialize.items():
+        out[key] = value
+    return out
+
+
+def deserialize_cbor(data: dict) -> TagMap:
+    out: TagMap = {}
+    for key, value in data.items():
+        if value is None:
+            continue
+        out[key] = value
+    return out

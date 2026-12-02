@@ -1,0 +1,71 @@
+"""Generated from Smithy shape ``com.amazonaws.amplifygen3#UpdateNetworkConnectorRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+if TYPE_CHECKING:
+    import capo_amplifygen3.types.network_connector_name
+    import capo_amplifygen3.types.network_connector_role_arn
+    import capo_amplifygen3.types.security_group_id_list
+    import capo_amplifygen3.types.subnet_id_list
+
+
+class UpdateNetworkConnectorRequest(TypedDict, closed=True):
+    network_connector_name: (
+        "capo_amplifygen3.types.network_connector_name.NetworkConnectorName"
+    )
+    """<p>The name of the network connector.</p>"""
+    subnet_ids: NotRequired["capo_amplifygen3.types.subnet_id_list.SubnetIdList"]
+    """<p>The IDs of the subnets.</p>"""
+    security_group_ids: NotRequired[
+        "capo_amplifygen3.types.security_group_id_list.SecurityGroupIdList"
+    ]
+    """<p>The IDs of the security groups.</p>"""
+    network_connector_role_arn: NotRequired[
+        "capo_amplifygen3.types.network_connector_role_arn.NetworkConnectorRoleArn"
+    ]
+    """<p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>"""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: UpdateNetworkConnectorRequest) -> dict:
+    out: dict = {}
+    if "subnet_ids" in value:
+        import capo_amplifygen3.types.subnet_id_list
+
+        out["SubnetIds"] = capo_amplifygen3.types.subnet_id_list.serialize_json(
+            value["subnet_ids"]
+        )
+    if "security_group_ids" in value:
+        import capo_amplifygen3.types.security_group_id_list
+
+        out["SecurityGroupIds"] = (
+            capo_amplifygen3.types.security_group_id_list.serialize_json(
+                value["security_group_ids"]
+            )
+        )
+    if "network_connector_role_arn" in value:
+        out["NetworkConnectorRoleArn"] = value["network_connector_role_arn"]
+    return out
+
+
+def deserialize_json(data: dict) -> UpdateNetworkConnectorRequest:
+    out: UpdateNetworkConnectorRequest = {}  # type: ignore[typeddict-item]
+    if data.get("SubnetIds") is not None:
+        import capo_amplifygen3.types.subnet_id_list
+
+        out["subnet_ids"] = capo_amplifygen3.types.subnet_id_list.deserialize_json(
+            data["SubnetIds"]
+        )
+    if data.get("SecurityGroupIds") is not None:
+        import capo_amplifygen3.types.security_group_id_list
+
+        out["security_group_ids"] = (
+            capo_amplifygen3.types.security_group_id_list.deserialize_json(
+                data["SecurityGroupIds"]
+            )
+        )
+    if data.get("NetworkConnectorRoleArn") is not None:
+        out["network_connector_role_arn"] = data["NetworkConnectorRoleArn"]
+    return out

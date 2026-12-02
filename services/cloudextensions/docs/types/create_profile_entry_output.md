@@ -1,0 +1,8 @@
+---
+title: CreateProfileEntryOutput
+---
+
+::: capo_cloudextensions.types.create_profile_entry_output.CreateProfileEntryOutput
+    options:
+      show_source: true
+      merge_init_into_class: false

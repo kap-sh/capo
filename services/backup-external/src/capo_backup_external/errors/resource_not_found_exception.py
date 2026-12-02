@@ -1,0 +1,55 @@
+"""Generated from Smithy shape ``com.amazonaws.backupexternal#ResourceNotFoundException``."""
+
+import zapros
+from typing_extensions import TypedDict
+
+from capo_backup_external.errors import ServiceError
+
+
+class ResourceNotFoundException_(TypedDict, closed=True):
+    message: "str"
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: ResourceNotFoundException_) -> dict:
+    out: dict = {}
+    out["Message"] = value["message"]
+    return out
+
+
+def deserialize_json(data: dict) -> ResourceNotFoundException_:
+    out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
+    if data.get("Message") is not None:
+        out["message"] = data["Message"]
+    else:
+        out["message"] = ""
+    return out
+
+
+class ResourceNotFoundException(ServiceError):
+    """Modeled error for Smithy shape ``com.amazonaws.backupexternal#ResourceNotFoundException``."""
+
+    code: str | None = "ResourceNotFoundException"
+
+    def __init__(
+        self,
+        data: ResourceNotFoundException_,
+        message: str | None = None,
+        *,
+        response: zapros.Response,
+    ):
+        super().__init__(
+            "client",
+            is_throttling_error=False,
+            is_retryable=False,
+            code="ResourceNotFoundException",
+            message=message,
+            response=response,
+        )
+        self.data = data
+
+    @classmethod
+    def from_json(
+        cls, data: dict, message: str | None = None, *, response: zapros.Response
+    ) -> "ResourceNotFoundException":
+        return cls(deserialize_json(data), message, response=response)

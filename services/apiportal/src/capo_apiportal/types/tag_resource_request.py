@@ -1,0 +1,35 @@
+"""Generated from Smithy shape ``com.amazonaws.apiportal#TagResourceRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import TypedDict
+
+if TYPE_CHECKING:
+    import capo_apiportal.types.resource_arn
+    import capo_apiportal.types.tags
+
+
+class TagResourceRequest(TypedDict, closed=True):
+    resource_arn: "capo_apiportal.types.resource_arn.ResourceArn"
+    """The ARN of the resource."""
+    tags: "capo_apiportal.types.tags.Tags"
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: TagResourceRequest) -> dict:
+    out: dict = {}
+    import capo_apiportal.types.tags
+
+    out["tags"] = capo_apiportal.types.tags.serialize_json(value["tags"])
+    return out
+
+
+def deserialize_json(data: dict) -> TagResourceRequest:
+    out: TagResourceRequest = {}  # type: ignore[typeddict-item]
+    if data.get("tags") is not None:
+        import capo_apiportal.types.tags
+
+        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
+    else:
+        out["tags"] = {}
+    return out

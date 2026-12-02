@@ -1,0 +1,8 @@
+---
+title: PermissionSetAssignment
+---
+
+::: capo_assurance.types.permission_set_assignment.PermissionSetAssignment
+    options:
+      show_source: true
+      merge_init_into_class: false

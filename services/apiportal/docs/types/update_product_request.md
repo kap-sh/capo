@@ -1,0 +1,8 @@
+---
+title: UpdateProductRequest
+---
+
+::: capo_apiportal.types.update_product_request.UpdateProductRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

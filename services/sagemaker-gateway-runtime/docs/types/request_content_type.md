@@ -1,0 +1,8 @@
+---
+title: RequestContentType
+---
+
+::: capo_sagemaker_gateway_runtime.types.request_content_type.RequestContentType
+    options:
+      show_source: true
+      merge_init_into_class: false
