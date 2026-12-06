@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 class ProcurementPortalSupplier(TypedDict, closed=True):
     supplier_identifier: "capo_invoicing.types.supplier_id_string.SupplierIdString"
-    """<p>The unique identifier of the supplier within the procurement portal.</p>"""
+    """<p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>"""
     seller_of_record: NotRequired[
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]

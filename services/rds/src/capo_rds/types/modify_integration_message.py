@@ -8,6 +8,7 @@ from capo_rds._protocol.xml import Element
 
 if TYPE_CHECKING:
     import capo_rds.types.data_filter
+    import capo_rds.types.data_rules
     import capo_rds.types.integration_description
     import capo_rds.types.integration_identifier
     import capo_rds.types.integration_name
@@ -26,6 +27,8 @@ class ModifyIntegrationMessage(TypedDict, closed=True):
         "capo_rds.types.integration_description.IntegrationDescription"
     ]
     """<p>A new description for the integration.</p>"""
+    data_rules: NotRequired["capo_rds.types.data_rules.DataRules"]
+    """<p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -43,6 +46,8 @@ def serialize_query(
         pairs.append((f"{key_prefix}DataFilter", str(value["data_filter"])))
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
+    if "data_rules" in value:
+        pairs.append((f"{key_prefix}DataRules", str(value["data_rules"])))
 
 
 def deserialize_query(el: Element) -> ModifyIntegrationMessage:
@@ -59,4 +64,7 @@ def deserialize_query(el: Element) -> ModifyIntegrationMessage:
     child_description = el.find("Description")
     if child_description is not None:
         out["description"] = str(child_description.text or "")
+    child_data_rules = el.find("DataRules")
+    if child_data_rules is not None:
+        out["data_rules"] = str(child_data_rules.text or "")
     return out

@@ -10,19 +10,19 @@ if TYPE_CHECKING:
 
 class OidcTokenInfo(TypedDict, closed=True):
     code_verifier: NotRequired["capo_wickr.types.generic_string.GenericString"]
-    """<p>The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>"""
     code_challenge: NotRequired["capo_wickr.types.generic_string.GenericString"]
-    """<p>The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>"""
     access_token: NotRequired["capo_wickr.types.generic_string.GenericString"]
-    """<p>The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>"""
     id_token: NotRequired["capo_wickr.types.generic_string.GenericString"]
-    """<p>The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>"""
     refresh_token: NotRequired["capo_wickr.types.generic_string.GenericString"]
-    """<p>The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>"""
     token_type: NotRequired["capo_wickr.types.generic_string.GenericString"]
-    """<p>The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>"""
     expires_in: NotRequired["int"]
-    """<p>The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>"""
+    """<p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>"""
 
 
 # --- restJson1 ser/de ---

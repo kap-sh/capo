@@ -38,7 +38,7 @@ class ProcurementPortalPreferenceSummary(TypedDict, closed=True):
     supplier_identifier: (
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     )
-    """<p>The unique identifier for the supplier in the procurement portal.</p>"""
+    """<p>The supplier identifier in the procurement portal.</p>"""
     selector: NotRequired[
         "capo_invoicing.types.procurement_portal_preference_selector.ProcurementPortalPreferenceSelector"
     ]
@@ -47,7 +47,7 @@ class ProcurementPortalPreferenceSummary(TypedDict, closed=True):
     purchase_order_retrieval_enabled: "bool"
     """<p>Indicates whether purchase order retrieval is enabled for this procurement portal preference.</p>"""
     marketplace_punch_out_enabled: NotRequired["bool"]
-    """<p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>"""
+    """<p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>"""
     einvoice_delivery_preference_status: NotRequired[
         "capo_invoicing.types.procurement_portal_preference_status.ProcurementPortalPreferenceStatus"
     ]

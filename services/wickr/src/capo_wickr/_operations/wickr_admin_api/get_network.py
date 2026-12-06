@@ -22,6 +22,7 @@ import capo_wickr.errors.validation_error
 import capo_wickr.types.access_level
 import capo_wickr.types.get_network_request
 import capo_wickr.types.get_network_response
+import capo_wickr.types.network_tags
 from capo_wickr._protocol.errors import parse_error_metadata_json
 from capo_wickr._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_wickr._services._pipeline import (

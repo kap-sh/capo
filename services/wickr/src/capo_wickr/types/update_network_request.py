@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#UpdateNetworkRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -38,4 +38,11 @@ def deserialize_json(data: dict) -> UpdateNetworkRequest:
         out["network_name"] = ""
     if data.get("encryptionKeyArn") is not None:
         out["encryption_key_arn"] = data["encryptionKeyArn"]
+    return out
+
+
+def redact_sensitive(value: UpdateNetworkRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "client_token" in value:
+        out["client_token"] = "*** Sensitive Data Redacted ***"
     return out

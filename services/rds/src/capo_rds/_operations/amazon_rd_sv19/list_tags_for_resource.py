@@ -12,7 +12,12 @@ import capo_rds._auth._signers
 import capo_rds._auth._sigv4
 import capo_rds._protocol.eventstream
 import capo_rds.errors.blue_green_deployment_not_found_fault
+import capo_rds.errors.branch_not_found_fault
+import capo_rds.errors.data_group_not_found_fault
 import capo_rds.errors.db_capacity_reservation_not_found_fault
+import capo_rds.errors.db_cluster_group_automated_backup_not_found_fault
+import capo_rds.errors.db_cluster_group_not_found_fault
+import capo_rds.errors.db_cluster_group_snapshot_not_found_fault
 import capo_rds.errors.db_cluster_not_found_fault
 import capo_rds.errors.db_instance_not_found_fault
 import capo_rds.errors.db_proxy_endpoint_not_found_fault
@@ -47,8 +52,28 @@ def handle_error(response: zapros.Response) -> Never:
             raise capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault.from_query(
                 error_el, message, response=response
             )
+        case "BranchNotFound":
+            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault.from_query(
+                error_el, message, response=response
+            )
+        case "DataGroupNotFoundFault":
+            raise capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault.from_query(
+                error_el, message, response=response
+            )
         case "DBCapacityReservationNotFound":
             raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault.from_query(
+                error_el, message, response=response
+            )
+        case "DBClusterGroupAutomatedBackupNotFound":
+            raise capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault.from_query(
+                error_el, message, response=response
+            )
+        case "DBClusterGroupNotFound":
+            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault.from_query(
+                error_el, message, response=response
+            )
+        case "DBClusterGroupSnapshotNotFound":
+            raise capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault.from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":

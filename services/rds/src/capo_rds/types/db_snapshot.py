@@ -32,7 +32,7 @@ class DBSnapshot(TypedDict, closed=True):
     allocated_storage: NotRequired["capo_rds.types.integer.Integer"]
     """<p>Specifies the allocated storage size in gibibytes (GiB).</p>"""
     status: NotRequired["capo_rds.types.string.String"]
-    """<p>Specifies the status of this DB snapshot.</p>"""
+    """<p>The status of this DB snapshot. Valid statuses are the following:</p> <ul> <li> <p> <code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p> </li> <li> <p> <code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p> </li> <li> <p> <code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p> </li> <li> <p> <code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p> </li> <li> <p> <code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p> </li> <li> <p> <code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p> </li> <li> <p> <code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p> </li> <li> <p> <code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p> </li> </ul>"""
     port: NotRequired["capo_rds.types.integer.Integer"]
     """<p>Specifies the port that the database engine was listening on at the time of the snapshot.</p>"""
     availability_zone: NotRequired["capo_rds.types.string.String"]

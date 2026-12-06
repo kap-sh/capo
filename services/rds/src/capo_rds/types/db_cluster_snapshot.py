@@ -9,6 +9,7 @@ from capo_rds._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_rds.types.availability_zones
     import capo_rds.types.boolean
+    import capo_rds.types.boolean_optional
     import capo_rds.types.integer
     import capo_rds.types.integer_optional
     import capo_rds.types.storage_encryption_type
@@ -35,7 +36,7 @@ class DBClusterSnapshot(TypedDict, closed=True):
     allocated_storage: NotRequired["capo_rds.types.integer.Integer"]
     """<p>The allocated storage size of the DB cluster snapshot in gibibytes (GiB).</p>"""
     status: NotRequired["capo_rds.types.string.String"]
-    """<p>The status of this DB cluster snapshot. Valid statuses are the following:</p> <ul> <li> <p> <code>available</code> </p> </li> <li> <p> <code>copying</code> </p> </li> <li> <p> <code>creating</code> </p> </li> </ul>"""
+    """<p>The status of this DB cluster snapshot. Valid statuses are the following:</p> <ul> <li> <p> <code>available</code> </p> </li> <li> <p> <code>copying</code> </p> </li> <li> <p> <code>creating</code> </p> </li> <li> <p> <code>deleted</code> </p> </li> <li> <p> <code>failed</code> </p> </li> </ul>"""
     port: NotRequired["capo_rds.types.integer.Integer"]
     """<p>The port that the DB cluster was listening on at the time of the snapshot.</p>"""
     vpc_id: NotRequired["capo_rds.types.string.String"]
@@ -81,6 +82,10 @@ class DBClusterSnapshot(TypedDict, closed=True):
     """<p>The resource ID of the DB cluster that this DB cluster snapshot was created from.</p>"""
     db_system_id: NotRequired["capo_rds.types.string.String"]
     """<p>Reserved for future use.</p>"""
+    custom_data_group_present: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -206,6 +211,13 @@ def serialize_query(
         )
     if "db_system_id" in value:
         pairs.append((f"{key_prefix}DBSystemId", str(value["db_system_id"])))
+    if "custom_data_group_present" in value:
+        pairs.append(
+            (
+                f"{key_prefix}CustomDataGroupPresent",
+                "true" if value["custom_data_group_present"] else "false",
+            )
+        )
 
 
 def deserialize_query(el: Element) -> DBClusterSnapshot:
@@ -327,4 +339,9 @@ def deserialize_query(el: Element) -> DBClusterSnapshot:
     child_db_system_id = el.find("DBSystemId")
     if child_db_system_id is not None:
         out["db_system_id"] = str(child_db_system_id.text or "")
+    child_custom_data_group_present = el.find("CustomDataGroupPresent")
+    if child_custom_data_group_present is not None:
+        out["custom_data_group_present"] = (
+            child_custom_data_group_present.text or ""
+        ).lower() == "true"
     return out

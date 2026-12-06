@@ -127,6 +127,10 @@ class OrderableDBInstanceOption(TypedDict, closed=True):
         "capo_rds.types.available_additional_storage_volumes_option_list.AvailableAdditionalStorageVolumesOptionList"
     ]
     """<p>The available options for additional storage volumes for the DB instance class.</p>"""
+    supports_db_cluster_group: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -400,6 +404,13 @@ def serialize_query(
             pairs,
             f"{key_prefix}AvailableAdditionalStorageVolumesOptions",
         )
+    if "supports_db_cluster_group" in value:
+        pairs.append(
+            (
+                f"{key_prefix}SupportsDBClusterGroup",
+                "true" if value["supports_db_cluster_group"] else "false",
+            )
+        )
 
 
 def deserialize_query(el: Element) -> OrderableDBInstanceOption:
@@ -599,4 +610,9 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
                 child_available_additional_storage_volumes_options
             )
         )
+    child_supports_db_cluster_group = el.find("SupportsDBClusterGroup")
+    if child_supports_db_cluster_group is not None:
+        out["supports_db_cluster_group"] = (
+            child_supports_db_cluster_group.text or ""
+        ).lower() == "true"
     return out

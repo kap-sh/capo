@@ -1403,6 +1403,224 @@ class Capabilities(TypedDict, closed=True):
         "capo_quicksight.types.capability_state.CapabilityState"
     ]
     """<p>The ability to use Gong actions.</p>"""
+    amplitude_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Amplitude connectors.</p>"""
+    create_and_update_amplitude_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Amplitude actions.</p>"""
+    share_amplitude_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Amplitude actions.</p>"""
+    use_amplitude_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Amplitude actions.</p>"""
+    amazon_selling_partner_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Amazon Selling Partner connectors.</p>"""
+    create_and_update_amazon_selling_partner_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Amazon Selling Partner actions.</p>"""
+    share_amazon_selling_partner_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Amazon Selling Partner actions.</p>"""
+    use_amazon_selling_partner_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Amazon Selling Partner actions.</p>"""
+    docusign_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Docusign connectors.</p>"""
+    create_and_update_docusign_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Docusign actions.</p>"""
+    share_docusign_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Docusign actions.</p>"""
+    use_docusign_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Docusign actions.</p>"""
+    epiq_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Epiq AI connectors.</p>"""
+    create_and_update_epiq_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Epiq AI actions.</p>"""
+    share_epiq_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Epiq AI actions.</p>"""
+    use_epiq_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Epiq AI actions.</p>"""
+    informatica_catalog_discovery_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>"""
+    create_and_update_informatica_catalog_discovery_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Informatica Catalog Discovery actions.</p>"""
+    share_informatica_catalog_discovery_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Informatica Catalog Discovery actions.</p>"""
+    use_informatica_catalog_discovery_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Informatica Catalog Discovery actions.</p>"""
+    informatica_data_explorer_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>"""
+    create_and_update_informatica_data_explorer_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Informatica Data Exploration Agent actions.</p>"""
+    share_informatica_data_explorer_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Informatica Data Exploration Agent actions.</p>"""
+    use_informatica_data_explorer_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Informatica Data Exploration Agent actions.</p>"""
+    net_documents_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using NetDocuments connectors.</p>"""
+    create_and_update_net_documents_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update NetDocuments actions.</p>"""
+    share_net_documents_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share NetDocuments actions.</p>"""
+    use_net_documents_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use NetDocuments actions.</p>"""
+    verisk_action: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>"""
+    create_and_update_verisk_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Verisk Underwriting Intelligence actions.</p>"""
+    share_verisk_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Verisk Underwriting Intelligence actions.</p>"""
+    use_verisk_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Verisk Underwriting Intelligence actions.</p>"""
+    harvey_legal_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Harvey Legal AI connectors.</p>"""
+    create_and_update_harvey_legal_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Harvey Legal AI actions.</p>"""
+    share_harvey_legal_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Harvey Legal AI actions.</p>"""
+    use_harvey_legal_ai_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Harvey Legal AI actions.</p>"""
+    aws_events_central_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using AWS Events Central connectors.</p>"""
+    create_and_update_aws_events_central_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update AWS Events Central actions.</p>"""
+    share_aws_events_central_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share AWS Events Central actions.</p>"""
+    use_aws_events_central_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use AWS Events Central actions.</p>"""
+    tableau_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Tableau connectors.</p>"""
+    create_and_update_tableau_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Tableau actions.</p>"""
+    share_tableau_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Tableau actions.</p>"""
+    use_tableau_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Tableau actions.</p>"""
+    clio_action: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to perform actions using Clio connectors.</p>"""
+    create_and_update_clio_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Clio actions.</p>"""
+    share_clio_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Clio actions.</p>"""
+    use_clio_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Clio actions.</p>"""
+    legora_action: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to perform actions using Legora connectors.</p>"""
+    create_and_update_legora_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Legora actions.</p>"""
+    share_legora_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Legora actions.</p>"""
+    use_legora_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Legora actions.</p>"""
+    meta_ads_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to perform actions using Meta Ads connectors.</p>"""
+    create_and_update_meta_ads_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update Meta Ads actions.</p>"""
+    share_meta_ads_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share Meta Ads actions.</p>"""
+    use_meta_ads_action: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use Meta Ads actions.</p>"""
     topic: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
     """<p>The ability to perform Topic-related actions.</p>"""
     edit_visual_with_q: NotRequired[
@@ -2207,6 +2425,90 @@ class Capabilities(TypedDict, closed=True):
         "capo_quicksight.types.capability_state.CapabilityState"
     ]
     """<p>The ability to share Amazon DynamoDB data sources.</p>"""
+    remote_managed_browser_automation: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to automate remote managed browser actions.</p>"""
+    browser_automation: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to automate browser actions.</p>"""
+    engram_builder: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to build and manage engrams.</p>"""
+    knowledge_memory: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and access knowledge memory.</p>"""
+    create_and_update_brand_kit: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to create and update brand kits.</p>"""
+    code_execution: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to execute code locally.</p>"""
+    share_flows: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to share flows.</p>"""
+    share_flows_with_namespace: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share flows with all users in the namespace.</p>"""
+    image_generation: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to generate images.</p>"""
+    task_management: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to manage tasks.</p>"""
+    quick_desktop: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to use desktop features.</p>"""
+    chat_notifications: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to receive chat notifications.</p>"""
+    skill: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to use skills.</p>"""
+    share_skill: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to share skills.</p>"""
+    share_skill_with_namespace: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to share skills with all users in the namespace.</p>"""
+    plugin: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to use plugins.</p>"""
+    share_plugin: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to share plugins.</p>"""
+    use_smart_approvals: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use smart approvals.</p>"""
+    use_voice_mode: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to use voice mode.</p>"""
+    manage_triggers: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to manage triggers.</p>"""
+    briefing: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to use briefings.</p>"""
+    acp_agents: NotRequired["capo_quicksight.types.capability_state.CapabilityState"]
+    """<p>The ability to use coding agents.</p>"""
+    set_skill_default_install: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to publish skills that are installed by default for other users.</p>"""
+    set_skill_default_install_for_namespace: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to publish skills that are installed by default for all users in the namespace.</p>"""
+    set_chat_agent_default_install: NotRequired[
+        "capo_quicksight.types.capability_state.CapabilityState"
+    ]
+    """<p>The ability to publish chat agents that are installed by default for other users.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -4980,6 +5282,424 @@ def serialize_json(value: Capabilities) -> dict:
         out["UseGongAction"] = capo_quicksight.types.capability_state.serialize_json(
             value["use_gong_action"]
         )
+    if "amplitude_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["AmplitudeAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["amplitude_action"]
+        )
+    if "create_and_update_amplitude_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateAmplitudeAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_amplitude_action"]
+            )
+        )
+    if "share_amplitude_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareAmplitudeAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_amplitude_action"]
+            )
+        )
+    if "use_amplitude_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseAmplitudeAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_amplitude_action"]
+            )
+        )
+    if "amazon_selling_partner_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["AmazonSellingPartnerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["amazon_selling_partner_action"]
+            )
+        )
+    if "create_and_update_amazon_selling_partner_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateAmazonSellingPartnerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_amazon_selling_partner_action"]
+            )
+        )
+    if "share_amazon_selling_partner_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareAmazonSellingPartnerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_amazon_selling_partner_action"]
+            )
+        )
+    if "use_amazon_selling_partner_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseAmazonSellingPartnerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_amazon_selling_partner_action"]
+            )
+        )
+    if "docusign_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["DocusignAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["docusign_action"]
+        )
+    if "create_and_update_docusign_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateDocusignAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_docusign_action"]
+            )
+        )
+    if "share_docusign_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareDocusignAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_docusign_action"]
+            )
+        )
+    if "use_docusign_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseDocusignAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_docusign_action"]
+            )
+        )
+    if "epiq_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["EpiqAIAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["epiq_ai_action"]
+        )
+    if "create_and_update_epiq_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateEpiqAIAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_epiq_ai_action"]
+            )
+        )
+    if "share_epiq_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareEpiqAIAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_epiq_ai_action"]
+            )
+        )
+    if "use_epiq_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseEpiqAIAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_epiq_ai_action"]
+        )
+    if "informatica_catalog_discovery_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["InformaticaCatalogDiscoveryAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["informatica_catalog_discovery_action"]
+            )
+        )
+    if "create_and_update_informatica_catalog_discovery_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateInformaticaCatalogDiscoveryAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_informatica_catalog_discovery_action"]
+            )
+        )
+    if "share_informatica_catalog_discovery_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareInformaticaCatalogDiscoveryAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_informatica_catalog_discovery_action"]
+            )
+        )
+    if "use_informatica_catalog_discovery_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseInformaticaCatalogDiscoveryAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_informatica_catalog_discovery_action"]
+            )
+        )
+    if "informatica_data_explorer_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["InformaticaDataExplorerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["informatica_data_explorer_action"]
+            )
+        )
+    if "create_and_update_informatica_data_explorer_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateInformaticaDataExplorerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_informatica_data_explorer_action"]
+            )
+        )
+    if "share_informatica_data_explorer_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareInformaticaDataExplorerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_informatica_data_explorer_action"]
+            )
+        )
+    if "use_informatica_data_explorer_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseInformaticaDataExplorerAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_informatica_data_explorer_action"]
+            )
+        )
+    if "net_documents_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["NetDocumentsAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["net_documents_action"]
+            )
+        )
+    if "create_and_update_net_documents_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateNetDocumentsAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_net_documents_action"]
+            )
+        )
+    if "share_net_documents_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareNetDocumentsAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_net_documents_action"]
+            )
+        )
+    if "use_net_documents_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseNetDocumentsAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_net_documents_action"]
+            )
+        )
+    if "verisk_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["VeriskAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["verisk_action"]
+        )
+    if "create_and_update_verisk_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateVeriskAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_verisk_action"]
+            )
+        )
+    if "share_verisk_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareVeriskAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_verisk_action"]
+            )
+        )
+    if "use_verisk_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseVeriskAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_verisk_action"]
+        )
+    if "harvey_legal_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["HarveyLegalAIAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["harvey_legal_ai_action"]
+            )
+        )
+    if "create_and_update_harvey_legal_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateHarveyLegalAIAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_harvey_legal_ai_action"]
+            )
+        )
+    if "share_harvey_legal_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareHarveyLegalAIAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_harvey_legal_ai_action"]
+            )
+        )
+    if "use_harvey_legal_ai_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseHarveyLegalAIAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_harvey_legal_ai_action"]
+            )
+        )
+    if "aws_events_central_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["AWSEventsCentralAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["aws_events_central_action"]
+            )
+        )
+    if "create_and_update_aws_events_central_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateAWSEventsCentralAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_aws_events_central_action"]
+            )
+        )
+    if "share_aws_events_central_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareAWSEventsCentralAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_aws_events_central_action"]
+            )
+        )
+    if "use_aws_events_central_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseAWSEventsCentralAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_aws_events_central_action"]
+            )
+        )
+    if "tableau_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["TableauAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["tableau_action"]
+        )
+    if "create_and_update_tableau_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateTableauAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_tableau_action"]
+            )
+        )
+    if "share_tableau_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareTableauAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_tableau_action"]
+            )
+        )
+    if "use_tableau_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseTableauAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_tableau_action"]
+        )
+    if "clio_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ClioAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["clio_action"]
+        )
+    if "create_and_update_clio_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateClioAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_clio_action"]
+            )
+        )
+    if "share_clio_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareClioAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["share_clio_action"]
+        )
+    if "use_clio_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseClioAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_clio_action"]
+        )
+    if "legora_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["LegoraAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["legora_action"]
+        )
+    if "create_and_update_legora_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateLegoraAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_legora_action"]
+            )
+        )
+    if "share_legora_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareLegoraAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_legora_action"]
+            )
+        )
+    if "use_legora_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseLegoraAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_legora_action"]
+        )
+    if "meta_ads_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["MetaAdsAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["meta_ads_action"]
+        )
+    if "create_and_update_meta_ads_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateMetaAdsAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_meta_ads_action"]
+            )
+        )
+    if "share_meta_ads_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareMetaAdsAction"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_meta_ads_action"]
+            )
+        )
+    if "use_meta_ads_action" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseMetaAdsAction"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_meta_ads_action"]
+        )
     if "topic" in value:
         import capo_quicksight.types.capability_state
 
@@ -6558,6 +7278,176 @@ def serialize_json(value: Capabilities) -> dict:
         out["ShareDynamoDbDataSource"] = (
             capo_quicksight.types.capability_state.serialize_json(
                 value["share_dynamo_db_data_source"]
+            )
+        )
+    if "remote_managed_browser_automation" in value:
+        import capo_quicksight.types.capability_state
+
+        out["RemoteManagedBrowserAutomation"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["remote_managed_browser_automation"]
+            )
+        )
+    if "browser_automation" in value:
+        import capo_quicksight.types.capability_state
+
+        out["BrowserAutomation"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["browser_automation"]
+            )
+        )
+    if "engram_builder" in value:
+        import capo_quicksight.types.capability_state
+
+        out["EngramBuilder"] = capo_quicksight.types.capability_state.serialize_json(
+            value["engram_builder"]
+        )
+    if "knowledge_memory" in value:
+        import capo_quicksight.types.capability_state
+
+        out["KnowledgeMemory"] = capo_quicksight.types.capability_state.serialize_json(
+            value["knowledge_memory"]
+        )
+    if "create_and_update_brand_kit" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CreateAndUpdateBrandKit"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["create_and_update_brand_kit"]
+            )
+        )
+    if "code_execution" in value:
+        import capo_quicksight.types.capability_state
+
+        out["CodeExecution"] = capo_quicksight.types.capability_state.serialize_json(
+            value["code_execution"]
+        )
+    if "share_flows" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareFlows"] = capo_quicksight.types.capability_state.serialize_json(
+            value["share_flows"]
+        )
+    if "share_flows_with_namespace" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareFlowsWithNamespace"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_flows_with_namespace"]
+            )
+        )
+    if "image_generation" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ImageGeneration"] = capo_quicksight.types.capability_state.serialize_json(
+            value["image_generation"]
+        )
+    if "task_management" in value:
+        import capo_quicksight.types.capability_state
+
+        out["TaskManagement"] = capo_quicksight.types.capability_state.serialize_json(
+            value["task_management"]
+        )
+    if "quick_desktop" in value:
+        import capo_quicksight.types.capability_state
+
+        out["QuickDesktop"] = capo_quicksight.types.capability_state.serialize_json(
+            value["quick_desktop"]
+        )
+    if "chat_notifications" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ChatNotifications"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["chat_notifications"]
+            )
+        )
+    if "skill" in value:
+        import capo_quicksight.types.capability_state
+
+        out["Skill"] = capo_quicksight.types.capability_state.serialize_json(
+            value["skill"]
+        )
+    if "share_skill" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareSkill"] = capo_quicksight.types.capability_state.serialize_json(
+            value["share_skill"]
+        )
+    if "share_skill_with_namespace" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ShareSkillWithNamespace"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["share_skill_with_namespace"]
+            )
+        )
+    if "plugin" in value:
+        import capo_quicksight.types.capability_state
+
+        out["Plugin"] = capo_quicksight.types.capability_state.serialize_json(
+            value["plugin"]
+        )
+    if "share_plugin" in value:
+        import capo_quicksight.types.capability_state
+
+        out["SharePlugin"] = capo_quicksight.types.capability_state.serialize_json(
+            value["share_plugin"]
+        )
+    if "use_smart_approvals" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseSmartApprovals"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["use_smart_approvals"]
+            )
+        )
+    if "use_voice_mode" in value:
+        import capo_quicksight.types.capability_state
+
+        out["UseVoiceMode"] = capo_quicksight.types.capability_state.serialize_json(
+            value["use_voice_mode"]
+        )
+    if "manage_triggers" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ManageTriggers"] = capo_quicksight.types.capability_state.serialize_json(
+            value["manage_triggers"]
+        )
+    if "briefing" in value:
+        import capo_quicksight.types.capability_state
+
+        out["Briefing"] = capo_quicksight.types.capability_state.serialize_json(
+            value["briefing"]
+        )
+    if "acp_agents" in value:
+        import capo_quicksight.types.capability_state
+
+        out["ACPAgents"] = capo_quicksight.types.capability_state.serialize_json(
+            value["acp_agents"]
+        )
+    if "set_skill_default_install" in value:
+        import capo_quicksight.types.capability_state
+
+        out["SetSkillDefaultInstall"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["set_skill_default_install"]
+            )
+        )
+    if "set_skill_default_install_for_namespace" in value:
+        import capo_quicksight.types.capability_state
+
+        out["SetSkillDefaultInstallForNamespace"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["set_skill_default_install_for_namespace"]
+            )
+        )
+    if "set_chat_agent_default_install" in value:
+        import capo_quicksight.types.capability_state
+
+        out["SetChatAgentDefaultInstall"] = (
+            capo_quicksight.types.capability_state.serialize_json(
+                value["set_chat_agent_default_install"]
             )
         )
     return out
@@ -9471,6 +10361,444 @@ def deserialize_json(data: dict) -> Capabilities:
                 data["UseGongAction"]
             )
         )
+    if data.get("AmplitudeAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["amplitude_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["AmplitudeAction"]
+            )
+        )
+    if data.get("CreateAndUpdateAmplitudeAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_amplitude_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateAmplitudeAction"]
+            )
+        )
+    if data.get("ShareAmplitudeAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_amplitude_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareAmplitudeAction"]
+            )
+        )
+    if data.get("UseAmplitudeAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_amplitude_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseAmplitudeAction"]
+            )
+        )
+    if data.get("AmazonSellingPartnerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["amazon_selling_partner_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["AmazonSellingPartnerAction"]
+            )
+        )
+    if data.get("CreateAndUpdateAmazonSellingPartnerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_amazon_selling_partner_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateAmazonSellingPartnerAction"]
+            )
+        )
+    if data.get("ShareAmazonSellingPartnerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_amazon_selling_partner_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareAmazonSellingPartnerAction"]
+            )
+        )
+    if data.get("UseAmazonSellingPartnerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_amazon_selling_partner_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseAmazonSellingPartnerAction"]
+            )
+        )
+    if data.get("DocusignAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["docusign_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["DocusignAction"]
+            )
+        )
+    if data.get("CreateAndUpdateDocusignAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_docusign_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateDocusignAction"]
+            )
+        )
+    if data.get("ShareDocusignAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_docusign_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareDocusignAction"]
+            )
+        )
+    if data.get("UseDocusignAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_docusign_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseDocusignAction"]
+            )
+        )
+    if data.get("EpiqAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["epiq_ai_action"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["EpiqAIAction"]
+        )
+    if data.get("CreateAndUpdateEpiqAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_epiq_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateEpiqAIAction"]
+            )
+        )
+    if data.get("ShareEpiqAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_epiq_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareEpiqAIAction"]
+            )
+        )
+    if data.get("UseEpiqAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_epiq_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseEpiqAIAction"]
+            )
+        )
+    if data.get("InformaticaCatalogDiscoveryAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["informatica_catalog_discovery_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["InformaticaCatalogDiscoveryAction"]
+            )
+        )
+    if data.get("CreateAndUpdateInformaticaCatalogDiscoveryAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_informatica_catalog_discovery_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateInformaticaCatalogDiscoveryAction"]
+            )
+        )
+    if data.get("ShareInformaticaCatalogDiscoveryAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_informatica_catalog_discovery_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareInformaticaCatalogDiscoveryAction"]
+            )
+        )
+    if data.get("UseInformaticaCatalogDiscoveryAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_informatica_catalog_discovery_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseInformaticaCatalogDiscoveryAction"]
+            )
+        )
+    if data.get("InformaticaDataExplorerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["informatica_data_explorer_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["InformaticaDataExplorerAction"]
+            )
+        )
+    if data.get("CreateAndUpdateInformaticaDataExplorerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_informatica_data_explorer_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateInformaticaDataExplorerAction"]
+            )
+        )
+    if data.get("ShareInformaticaDataExplorerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_informatica_data_explorer_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareInformaticaDataExplorerAction"]
+            )
+        )
+    if data.get("UseInformaticaDataExplorerAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_informatica_data_explorer_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseInformaticaDataExplorerAction"]
+            )
+        )
+    if data.get("NetDocumentsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["net_documents_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["NetDocumentsAction"]
+            )
+        )
+    if data.get("CreateAndUpdateNetDocumentsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_net_documents_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateNetDocumentsAction"]
+            )
+        )
+    if data.get("ShareNetDocumentsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_net_documents_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareNetDocumentsAction"]
+            )
+        )
+    if data.get("UseNetDocumentsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_net_documents_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseNetDocumentsAction"]
+            )
+        )
+    if data.get("VeriskAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["verisk_action"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["VeriskAction"]
+        )
+    if data.get("CreateAndUpdateVeriskAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_verisk_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateVeriskAction"]
+            )
+        )
+    if data.get("ShareVeriskAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_verisk_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareVeriskAction"]
+            )
+        )
+    if data.get("UseVeriskAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_verisk_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseVeriskAction"]
+            )
+        )
+    if data.get("HarveyLegalAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["harvey_legal_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["HarveyLegalAIAction"]
+            )
+        )
+    if data.get("CreateAndUpdateHarveyLegalAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_harvey_legal_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateHarveyLegalAIAction"]
+            )
+        )
+    if data.get("ShareHarveyLegalAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_harvey_legal_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareHarveyLegalAIAction"]
+            )
+        )
+    if data.get("UseHarveyLegalAIAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_harvey_legal_ai_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseHarveyLegalAIAction"]
+            )
+        )
+    if data.get("AWSEventsCentralAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["aws_events_central_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["AWSEventsCentralAction"]
+            )
+        )
+    if data.get("CreateAndUpdateAWSEventsCentralAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_aws_events_central_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateAWSEventsCentralAction"]
+            )
+        )
+    if data.get("ShareAWSEventsCentralAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_aws_events_central_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareAWSEventsCentralAction"]
+            )
+        )
+    if data.get("UseAWSEventsCentralAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_aws_events_central_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseAWSEventsCentralAction"]
+            )
+        )
+    if data.get("TableauAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["tableau_action"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["TableauAction"]
+        )
+    if data.get("CreateAndUpdateTableauAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_tableau_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateTableauAction"]
+            )
+        )
+    if data.get("ShareTableauAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_tableau_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareTableauAction"]
+            )
+        )
+    if data.get("UseTableauAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_tableau_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseTableauAction"]
+            )
+        )
+    if data.get("ClioAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["clio_action"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["ClioAction"]
+        )
+    if data.get("CreateAndUpdateClioAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_clio_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateClioAction"]
+            )
+        )
+    if data.get("ShareClioAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_clio_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareClioAction"]
+            )
+        )
+    if data.get("UseClioAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_clio_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseClioAction"]
+            )
+        )
+    if data.get("LegoraAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["legora_action"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["LegoraAction"]
+        )
+    if data.get("CreateAndUpdateLegoraAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_legora_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateLegoraAction"]
+            )
+        )
+    if data.get("ShareLegoraAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_legora_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareLegoraAction"]
+            )
+        )
+    if data.get("UseLegoraAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_legora_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseLegoraAction"]
+            )
+        )
+    if data.get("MetaAdsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["meta_ads_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["MetaAdsAction"]
+            )
+        )
+    if data.get("CreateAndUpdateMetaAdsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_meta_ads_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateMetaAdsAction"]
+            )
+        )
+    if data.get("ShareMetaAdsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_meta_ads_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareMetaAdsAction"]
+            )
+        )
+    if data.get("UseMetaAdsAction") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_meta_ads_action"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseMetaAdsAction"]
+            )
+        )
     if data.get("Topic") is not None:
         import capo_quicksight.types.capability_state
 
@@ -11095,6 +12423,184 @@ def deserialize_json(data: dict) -> Capabilities:
         out["share_dynamo_db_data_source"] = (
             capo_quicksight.types.capability_state.deserialize_json(
                 data["ShareDynamoDbDataSource"]
+            )
+        )
+    if data.get("RemoteManagedBrowserAutomation") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["remote_managed_browser_automation"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["RemoteManagedBrowserAutomation"]
+            )
+        )
+    if data.get("BrowserAutomation") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["browser_automation"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["BrowserAutomation"]
+            )
+        )
+    if data.get("EngramBuilder") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["engram_builder"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["EngramBuilder"]
+        )
+    if data.get("KnowledgeMemory") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["knowledge_memory"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["KnowledgeMemory"]
+            )
+        )
+    if data.get("CreateAndUpdateBrandKit") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["create_and_update_brand_kit"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["CreateAndUpdateBrandKit"]
+            )
+        )
+    if data.get("CodeExecution") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["code_execution"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["CodeExecution"]
+        )
+    if data.get("ShareFlows") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_flows"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["ShareFlows"]
+        )
+    if data.get("ShareFlowsWithNamespace") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_flows_with_namespace"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareFlowsWithNamespace"]
+            )
+        )
+    if data.get("ImageGeneration") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["image_generation"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ImageGeneration"]
+            )
+        )
+    if data.get("TaskManagement") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["task_management"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["TaskManagement"]
+            )
+        )
+    if data.get("QuickDesktop") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["quick_desktop"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["QuickDesktop"]
+        )
+    if data.get("ChatNotifications") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["chat_notifications"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ChatNotifications"]
+            )
+        )
+    if data.get("Skill") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["skill"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["Skill"]
+        )
+    if data.get("ShareSkill") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_skill"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["ShareSkill"]
+        )
+    if data.get("ShareSkillWithNamespace") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_skill_with_namespace"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ShareSkillWithNamespace"]
+            )
+        )
+    if data.get("Plugin") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["plugin"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["Plugin"]
+        )
+    if data.get("SharePlugin") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["share_plugin"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["SharePlugin"]
+        )
+    if data.get("UseSmartApprovals") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_smart_approvals"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["UseSmartApprovals"]
+            )
+        )
+    if data.get("UseVoiceMode") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["use_voice_mode"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["UseVoiceMode"]
+        )
+    if data.get("ManageTriggers") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["manage_triggers"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["ManageTriggers"]
+            )
+        )
+    if data.get("Briefing") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["briefing"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["Briefing"]
+        )
+    if data.get("ACPAgents") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["acp_agents"] = capo_quicksight.types.capability_state.deserialize_json(
+            data["ACPAgents"]
+        )
+    if data.get("SetSkillDefaultInstall") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["set_skill_default_install"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["SetSkillDefaultInstall"]
+            )
+        )
+    if data.get("SetSkillDefaultInstallForNamespace") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["set_skill_default_install_for_namespace"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["SetSkillDefaultInstallForNamespace"]
+            )
+        )
+    if data.get("SetChatAgentDefaultInstall") is not None:
+        import capo_quicksight.types.capability_state
+
+        out["set_chat_agent_default_install"] = (
+            capo_quicksight.types.capability_state.deserialize_json(
+                data["SetChatAgentDefaultInstall"]
             )
         )
     return out

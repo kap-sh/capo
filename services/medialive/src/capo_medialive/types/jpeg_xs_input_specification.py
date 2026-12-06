@@ -12,15 +12,15 @@ if TYPE_CHECKING:
 
 class JpegXsInputSpecification(TypedDict, closed=True):
     codec: NotRequired["capo_medialive.types.input_codec.InputCodec"]
-    """Input codec. Must be JPEGXS."""
+    """The input codec. The only valid value is JPEGXS."""
     maximum_bitrate: NotRequired[
         "capo_medialive.types.jpeg_xs_input_maximum_bitrate.JpegXsInputMaximumBitrate"
     ]
-    """Maximum JPEG XS input bitrate"""
+    """The maximum input bitrate. The only valid value is MAX_500_MBPS."""
     resolution: NotRequired[
         "capo_medialive.types.jpeg_xs_input_resolution.JpegXsInputResolution"
     ]
-    """Maximum JPEG XS input resolution"""
+    """The maximum input resolution. The only valid value is HD."""
 
 
 # --- restJson1 ser/de ---

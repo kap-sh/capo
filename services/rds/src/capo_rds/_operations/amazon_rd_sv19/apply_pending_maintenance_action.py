@@ -11,6 +11,7 @@ from typing_extensions import Never
 import capo_rds._auth._signers
 import capo_rds._auth._sigv4
 import capo_rds._protocol.eventstream
+import capo_rds.errors.invalid_db_cluster_group_state_fault
 import capo_rds.errors.invalid_db_cluster_state_fault
 import capo_rds.errors.invalid_db_instance_state_fault
 import capo_rds.errors.resource_not_found_fault
@@ -33,6 +34,10 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata(root)
     error_el = find_error_element(root)
     match code:
+        case "InvalidDBClusterGroupState":
+            raise capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault.from_query(
+                error_el, message, response=response
+            )
         case "InvalidDBClusterStateFault":
             raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
                 error_el, message, response=response

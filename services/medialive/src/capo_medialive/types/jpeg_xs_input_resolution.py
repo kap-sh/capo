@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Maximum JPEG XS input resolution; HD is 720 to 1080 lines of vertical resolution"""
+"""The maximum resolution of a JPEG XS input. HD is 720 to 1080 lines of vertical resolution."""
 JpegXsInputResolution: TypeAlias = Literal["HD",]
 
 

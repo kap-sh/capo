@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-OfferTargetAgreementIntentString: TypeAlias = Literal["Renew",]
+OfferTargetAgreementIntentString: TypeAlias = Literal[
+    "Renew",
+    "Amend",
+]
 
 
 # --- restJson1 ser/de ---

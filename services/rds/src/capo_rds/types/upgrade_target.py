@@ -50,6 +50,8 @@ class UpgradeTarget(TypedDict, closed=True):
         "capo_rds.types.boolean_optional.BooleanOptional"
     ]
     """<p>Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift.</p>"""
+    supports_data_groups: NotRequired["capo_rds.types.boolean_optional.BooleanOptional"]
+    """<p>Specifies whether the target engine version supports data groups.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -122,6 +124,13 @@ def serialize_query(
                 "true" if value["supports_integrations"] else "false",
             )
         )
+    if "supports_data_groups" in value:
+        pairs.append(
+            (
+                f"{key_prefix}SupportsDataGroups",
+                "true" if value["supports_data_groups"] else "false",
+            )
+        )
 
 
 def deserialize_query(el: Element) -> UpgradeTarget:
@@ -181,5 +190,10 @@ def deserialize_query(el: Element) -> UpgradeTarget:
     if child_supports_integrations is not None:
         out["supports_integrations"] = (
             child_supports_integrations.text or ""
+        ).lower() == "true"
+    child_supports_data_groups = el.find("SupportsDataGroups")
+    if child_supports_data_groups is not None:
+        out["supports_data_groups"] = (
+            child_supports_data_groups.text or ""
         ).lower() == "true"
     return out

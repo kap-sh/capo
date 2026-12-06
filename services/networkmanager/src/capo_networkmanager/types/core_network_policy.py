@@ -11,7 +11,9 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.core_network_policy_alias
     import capo_networkmanager.types.core_network_policy_error_list
     import capo_networkmanager.types.date_time
+    import capo_networkmanager.types.dry_run_state
     import capo_networkmanager.types.integer
+    import capo_networkmanager.types.server_side_string
     import capo_networkmanager.types.synthesized_json_core_network_policy_document
 
 
@@ -44,6 +46,14 @@ class CoreNetworkPolicy(TypedDict, closed=True):
         "capo_networkmanager.types.synthesized_json_core_network_policy_document.SynthesizedJsonCoreNetworkPolicyDocument"
     ]
     """<p>Describes a core network policy.</p>"""
+    dry_run_state: NotRequired["capo_networkmanager.types.dry_run_state.DryRunState"]
+    """<p>The state of the dry run for the policy version.</p> <p>Possible values:</p> <p> <code>PENDING</code> - The dry run is in progress.</p> <p> <code>AVAILABLE</code> - The dry run results are ready.</p> <p> <code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p> <p> <code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>"""
+    dry_run_updated_at: NotRequired["capo_networkmanager.types.date_time.DateTime"]
+    """<p>The timestamp when the dry run state of the policy version was last updated.</p>"""
+    dry_run_failure_reason: NotRequired[
+        "capo_networkmanager.types.server_side_string.ServerSideString"
+    ]
+    """<p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -87,6 +97,20 @@ def serialize_json(value: CoreNetworkPolicy) -> dict:
         )
     if "policy_document" in value:
         out["PolicyDocument"] = value["policy_document"]
+    if "dry_run_state" in value:
+        import capo_networkmanager.types.dry_run_state
+
+        out["DryRunState"] = capo_networkmanager.types.dry_run_state.serialize_json(
+            value["dry_run_state"]
+        )
+    if "dry_run_updated_at" in value:
+        import capo_networkmanager.types.date_time
+
+        out["DryRunUpdatedAt"] = capo_networkmanager.types.date_time.serialize_json(
+            value["dry_run_updated_at"]
+        )
+    if "dry_run_failure_reason" in value:
+        out["DryRunFailureReason"] = value["dry_run_failure_reason"]
     return out
 
 
@@ -130,4 +154,20 @@ def deserialize_json(data: dict) -> CoreNetworkPolicy:
         )
     if data.get("PolicyDocument") is not None:
         out["policy_document"] = data["PolicyDocument"]
+    if data.get("DryRunState") is not None:
+        import capo_networkmanager.types.dry_run_state
+
+        out["dry_run_state"] = capo_networkmanager.types.dry_run_state.deserialize_json(
+            data["DryRunState"]
+        )
+    if data.get("DryRunUpdatedAt") is not None:
+        import capo_networkmanager.types.date_time
+
+        out["dry_run_updated_at"] = (
+            capo_networkmanager.types.date_time.deserialize_json(
+                data["DryRunUpdatedAt"]
+            )
+        )
+    if data.get("DryRunFailureReason") is not None:
+        out["dry_run_failure_reason"] = data["DryRunFailureReason"]
     return out

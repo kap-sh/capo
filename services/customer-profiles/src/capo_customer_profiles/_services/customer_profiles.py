@@ -43,6 +43,7 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.associate_stream_for_segments_response
     import capo_customer_profiles.types.attribute_details
     import capo_customer_profiles.types.attributes
+    import capo_customer_profiles.types.aws_region
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_id_list
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_request
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_response
@@ -65,6 +66,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.create_calculated_attribute_definition_response
     import capo_customer_profiles.types.create_domain_layout_request
     import capo_customer_profiles.types.create_domain_layout_response
+    import capo_customer_profiles.types.create_domain_replica_definition_request
+    import capo_customer_profiles.types.create_domain_replica_definition_response
     import capo_customer_profiles.types.create_domain_request
     import capo_customer_profiles.types.create_domain_response
     import capo_customer_profiles.types.create_event_stream_request
@@ -136,6 +139,7 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.display_name
     import capo_customer_profiles.types.domain_object_type_fields
     import capo_customer_profiles.types.domain_object_types_list_item
+    import capo_customer_profiles.types.domain_replica_definition
     import capo_customer_profiles.types.double0_to1
     import capo_customer_profiles.types.encryption_key
     import capo_customer_profiles.types.engagement_preferences
@@ -160,6 +164,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.get_domain_layout_response
     import capo_customer_profiles.types.get_domain_object_type_request
     import capo_customer_profiles.types.get_domain_object_type_response
+    import capo_customer_profiles.types.get_domain_replica_definition_request
+    import capo_customer_profiles.types.get_domain_replica_definition_response
     import capo_customer_profiles.types.get_domain_request
     import capo_customer_profiles.types.get_domain_response
     import capo_customer_profiles.types.get_event_stream_request
@@ -234,6 +240,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.list_domain_layouts_response
     import capo_customer_profiles.types.list_domain_object_types_request
     import capo_customer_profiles.types.list_domain_object_types_response
+    import capo_customer_profiles.types.list_domain_replica_definitions_request
+    import capo_customer_profiles.types.list_domain_replica_definitions_response
     import capo_customer_profiles.types.list_domains_request
     import capo_customer_profiles.types.list_domains_response
     import capo_customer_profiles.types.list_event_streams_request
@@ -384,6 +392,8 @@ if TYPE_CHECKING:
     import capo_customer_profiles.types.update_calculated_attribute_definition_response
     import capo_customer_profiles.types.update_domain_layout_request
     import capo_customer_profiles.types.update_domain_layout_response
+    import capo_customer_profiles.types.update_domain_replica_definition_request
+    import capo_customer_profiles.types.update_domain_replica_definition_response
     import capo_customer_profiles.types.update_domain_request
     import capo_customer_profiles.types.update_domain_response
     import capo_customer_profiles.types.update_event_trigger_request
@@ -1207,6 +1217,68 @@ class CustomerProfilesClient:
             input_["is_default"] = is_default
         if tags is not None:
             input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_domain_replica_definition(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        region: "capo_customer_profiles.types.aws_region.awsRegion",
+        kms_key: "capo_customer_profiles.types.encryption_key.encryptionKey",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+        dead_letter_queue_url: Optional[
+            "capo_customer_profiles.types.sqs_queue_url.sqsQueueUrl"
+        ] = None,
+    ) -> "capo_customer_profiles.types.create_domain_replica_definition_response.CreateDomainReplicaDefinitionResponse":
+        """<p>Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration to the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p> <p>A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its <code>KmsKey</code>.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p>
+
+        Args:
+            domain_name: <p>The unique name of the domain.</p>
+            region: <p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this must be US West (Oregon), and the other way around.</p>
+            kms_key: <p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt the domain's data in the replica Region. You cannot change this value after the replica definition is created.</p>
+            dead_letter_queue_url: <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.conflict_exception.ConflictException: <p>The request conflicts with the current state of the resource.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.create_domain_replica_definition_request.CreateDomainReplicaDefinitionRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.create_domain_replica_definition_response.CreateDomainReplicaDefinitionResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.create_domain_replica_definition
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.create_domain_replica_definition.create_domain_replica_definition(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateDomainReplicaDefinition")
+        )
+        input_: capo_customer_profiles.types.create_domain_replica_definition_request.CreateDomainReplicaDefinitionRequest = {
+            "domain_name": domain_name,
+            "region": region,
+            "kms_key": kms_key,
+        }
+        if dead_letter_queue_url is not None:
+            input_["dead_letter_queue_url"] = dead_letter_queue_url
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3637,6 +3709,58 @@ class CustomerProfilesClient:
         response.response.close()
         return response.output
 
+    def get_domain_replica_definition(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        region: "capo_customer_profiles.types.aws_region.awsRegion",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+    ) -> "capo_customer_profiles.types.get_domain_replica_definition_response.GetDomainReplicaDefinitionResponse":
+        """<p>Returns the replica definition of a domain for the specified replica Region.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
+
+        Args:
+            domain_name: <p>The unique name of the domain.</p>
+            region: <p>The replica Region of the definition to return.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.get_domain_replica_definition_request.GetDomainReplicaDefinitionRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.get_domain_replica_definition_response.GetDomainReplicaDefinitionResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.get_domain_replica_definition
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.get_domain_replica_definition.get_domain_replica_definition(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetDomainReplicaDefinition")
+        )
+        input_: capo_customer_profiles.types.get_domain_replica_definition_request.GetDomainReplicaDefinitionRequest = {
+            "domain_name": domain_name,
+            "region": region,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_event_stream(
         self,
         domain_name: "capo_customer_profiles.types.name.name",
@@ -5559,6 +5683,90 @@ class CustomerProfilesClient:
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_domain_replica_definitions(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+        max_results: Optional[
+            "capo_customer_profiles.types.max_size100.maxSize100"
+        ] = None,
+        next_token: Optional["capo_customer_profiles.types.token.token"] = None,
+    ) -> "capo_customer_profiles.types.list_domain_replica_definitions_response.ListDomainReplicaDefinitionsResponse":
+        """<p>Returns the replica definitions of a domain.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
+
+        Args:
+            domain_name: <p>The unique name of the domain.</p>
+            max_results: <p>The maximum number of results to return per page.</p>
+            next_token: <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.list_domain_replica_definitions_request.ListDomainReplicaDefinitionsRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.list_domain_replica_definitions_response.ListDomainReplicaDefinitionsResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.list_domain_replica_definitions
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.list_domain_replica_definitions.list_domain_replica_definitions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListDomainReplicaDefinitions")
+        )
+        input_: capo_customer_profiles.types.list_domain_replica_definitions_request.ListDomainReplicaDefinitionsRequest = {
+            "domain_name": domain_name
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_domain_replica_definitions(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+        max_results: Optional[
+            "capo_customer_profiles.types.max_size100.maxSize100"
+        ] = None,
+        next_token: Optional["capo_customer_profiles.types.token.token"] = None,
+    ) -> "Iterator[capo_customer_profiles.types.domain_replica_definition.DomainReplicaDefinition]":
+        _token = next_token
+        while True:
+            _response = self.list_domain_replica_definitions(
+                domain_name,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("domain_replica_definitions",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -8703,6 +8911,61 @@ class CustomerProfilesClient:
             input_["layout_type"] = layout_type
         if layout is not None:
             input_["layout"] = layout
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_domain_replica_definition(
+        self,
+        domain_name: "capo_customer_profiles.types.name.name",
+        region: "capo_customer_profiles.types.aws_region.awsRegion",
+        dead_letter_queue_url: "capo_customer_profiles.types.sqs_queue_url.sqsQueueUrl",
+        *,
+        config_overrides: Optional[CustomerProfilesClientConfig] = None,
+    ) -> "capo_customer_profiles.types.update_domain_replica_definition_response.UpdateDomainReplicaDefinitionResponse":
+        """<p>Updates the replica definition of a domain for the specified replica Region. Only <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code> cannot be changed.</p> <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have permission to call <code>connect:DescribeInstanceAttribute</code> on it.</p> <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global Resiliency, contact AWS Support.</p>
+
+        Args:
+            domain_name: <p>The unique name of the domain.</p>
+            region: <p>The replica Region of the definition to update.</p>
+            dead_letter_queue_url: <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting errors associated with ingesting data from third party applications. To remove the dead letter queue, specify an empty string.</p>
+
+        Raises:
+            capo_customer_profiles.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_customer_profiles.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
+            capo_customer_profiles.errors.internal_server_exception.InternalServerException: <p>An internal service error occurred.</p>
+            capo_customer_profiles.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource does not exist, or access was denied.</p>
+            capo_customer_profiles.errors.throttling_exception.ThrottlingException: <p>You exceeded the maximum number of requests.</p>
+            capo_customer_profiles.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_customer_profiles.types.update_domain_replica_definition_request.UpdateDomainReplicaDefinitionRequest]",
+        ) -> OperationResponse[
+            "capo_customer_profiles.types.update_domain_replica_definition_response.UpdateDomainReplicaDefinitionResponse"
+        ]:
+            import capo_customer_profiles._operations.customer_profiles_20200815.update_domain_replica_definition
+
+            output, http_response = (
+                capo_customer_profiles._operations.customer_profiles_20200815.update_domain_replica_definition.update_domain_replica_definition(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateDomainReplicaDefinition")
+        )
+        input_: capo_customer_profiles.types.update_domain_replica_definition_request.UpdateDomainReplicaDefinitionRequest = {
+            "domain_name": domain_name,
+            "region": region,
+            "dead_letter_queue_url": dead_letter_queue_url,
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

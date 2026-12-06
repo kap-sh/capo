@@ -2,7 +2,10 @@
 
 from typing import Literal, TypeAlias, cast
 
-Protocol: TypeAlias = Literal["CXML",]
+Protocol: TypeAlias = Literal[
+    "CXML",
+    "UBL",
+]
 
 
 # --- awsJson1_0 ser/de ---

@@ -8,6 +8,7 @@ from capo_devops_agent.errors import DeserializationError, SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
+    import capo_devops_agent.types.registered_agent_space_service_details
     import capo_devops_agent.types.registered_azure_dev_ops_service_details
     import capo_devops_agent.types.registered_azure_identity_details
     import capo_devops_agent.types.registered_git_lab_service_details
@@ -85,6 +86,10 @@ class AdditionalServiceDetailsRemoteagentsigv4Member(TypedDict, closed=True):
     remoteagentsigv4: "capo_devops_agent.types.registered_remote_agent_sig_v4_details.RegisteredRemoteAgentSigV4Details"
 
 
+class AdditionalServiceDetailsAgentspaceMember(TypedDict, closed=True):
+    agentspace: "capo_devops_agent.types.registered_agent_space_service_details.RegisteredAgentSpaceServiceDetails"
+
+
 AdditionalServiceDetails: TypeAlias = (
     AdditionalServiceDetailsGithubMember
     | AdditionalServiceDetailsSlackMember
@@ -101,6 +106,7 @@ AdditionalServiceDetails: TypeAlias = (
     | AdditionalServiceDetailsMcpserversigv4Member
     | AdditionalServiceDetailsRemoteagentMember
     | AdditionalServiceDetailsRemoteagentsigv4Member
+    | AdditionalServiceDetailsAgentspaceMember
     | UnknownUnionMember
 )
 
@@ -231,6 +237,14 @@ def serialize_json(value: AdditionalServiceDetails) -> dict:
                 value["remoteagentsigv4"]
             )
         }
+    elif "agentspace" in value:
+        import capo_devops_agent.types.registered_agent_space_service_details
+
+        return {
+            "agentspace": capo_devops_agent.types.registered_agent_space_service_details.serialize_json(
+                value["agentspace"]
+            )
+        }
     else:
         raise SerializationError("AdditionalServiceDetails: no variant present")
 
@@ -354,6 +368,14 @@ def deserialize_json(data: dict) -> AdditionalServiceDetails:
         return {
             "remoteagentsigv4": capo_devops_agent.types.registered_remote_agent_sig_v4_details.deserialize_json(
                 data["remoteagentsigv4"]
+            )
+        }
+    elif data.get("agentspace") is not None:
+        import capo_devops_agent.types.registered_agent_space_service_details
+
+        return {
+            "agentspace": capo_devops_agent.types.registered_agent_space_service_details.deserialize_json(
+                data["agentspace"]
             )
         }
     else:

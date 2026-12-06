@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Maximum JPEG XS input bitrate in megabits per second"""
+"""The maximum bitrate of a JPEG XS input, in megabits per second. MAX_500_MBPS is 500 Mbps."""
 JpegXsInputMaximumBitrate: TypeAlias = Literal["MAX_500_MBPS",]
 
 

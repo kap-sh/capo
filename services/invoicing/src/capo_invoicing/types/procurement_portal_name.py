@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 ProcurementPortalName: TypeAlias = Literal[
     "SAP_BUSINESS_NETWORK",
     "COUPA",
+    "ZIP",
 ]
 
 

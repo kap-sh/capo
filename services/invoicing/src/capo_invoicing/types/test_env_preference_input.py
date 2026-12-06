@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.invoicing#TestEnvPreferenceInput``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_invoicing.types.basic_string_without_space
     import capo_invoicing.types.buyer_domain
+    import capo_invoicing.types.email_string
     import capo_invoicing.types.supplier_domain
 
 
@@ -22,7 +23,7 @@ class TestEnvPreferenceInput(TypedDict, closed=True):
     supplier_identifier: (
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     )
-    """<p>The unique identifier to use for the supplier in the test environment.</p>"""
+    """<p>Specifies the supplier identifier in the test environment. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, use the exact <code>SupplierIdentifier</code> that <code>ListProcurementPortalSuppliers</code> returns for the test environment.</p> </li> </ul>"""
     procurement_portal_shared_secret: NotRequired[
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]
@@ -31,6 +32,10 @@ class TestEnvPreferenceInput(TypedDict, closed=True):
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]
     """<p>The endpoint URL where e-invoices will be delivered in the test environment.</p>"""
+    einvoice_delivery_email: NotRequired[
+        "capo_invoicing.types.email_string.EmailString"
+    ]
+    """<p>The test environment email address that receives customer invoices for Zip.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -54,6 +59,8 @@ def serialize_aws_json_1_0(value: TestEnvPreferenceInput) -> dict:
         out["ProcurementPortalInstanceEndpoint"] = value[
             "procurement_portal_instance_endpoint"
         ]
+    if "einvoice_delivery_email" in value:
+        out["EinvoiceDeliveryEmail"] = value["einvoice_delivery_email"]
     return out
 
 
@@ -101,4 +108,13 @@ def deserialize_aws_json_1_0(data: dict) -> TestEnvPreferenceInput:
         out["procurement_portal_instance_endpoint"] = data[
             "ProcurementPortalInstanceEndpoint"
         ]
+    if data.get("EinvoiceDeliveryEmail") is not None:
+        out["einvoice_delivery_email"] = data["EinvoiceDeliveryEmail"]
+    return out
+
+
+def redact_sensitive(value: TestEnvPreferenceInput) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "einvoice_delivery_email" in value:
+        out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"
     return out

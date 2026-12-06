@@ -21,6 +21,7 @@ import capo_wickr.errors.validation_error
 import capo_wickr.types.access_level
 import capo_wickr.types.create_network_request
 import capo_wickr.types.create_network_response
+import capo_wickr.types.network_tags
 from capo_wickr._protocol.errors import parse_error_metadata_json
 from capo_wickr._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_wickr._services._pipeline import (
@@ -132,6 +133,8 @@ def build_request(
     url = endpoint.url.rstrip("/") + "/networks"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
+    if "client_token" in input_:
+        headers["X-Client-Token"] = input_["client_token"]
     body: bytes | None = json.dumps(
         capo_wickr.types.create_network_request.serialize_json(input_), allow_nan=False
     ).encode()

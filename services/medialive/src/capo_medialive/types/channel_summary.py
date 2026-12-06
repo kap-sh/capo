@@ -100,7 +100,7 @@ class ChannelSummary(TypedDict, closed=True):
     jpeg_xs_input_specification: NotRequired[
         "capo_medialive.types.jpeg_xs_input_specification.JpegXsInputSpecification"
     ]
-    """Specification of JPEG XS inputs for this channel"""
+    """Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a channel uses this specification instead of inputSpecification."""
 
 
 # --- restJson1 ser/de ---

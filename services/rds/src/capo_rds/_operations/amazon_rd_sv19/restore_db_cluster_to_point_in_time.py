@@ -35,6 +35,7 @@ import capo_rds.errors.option_group_not_found_fault
 import capo_rds.errors.storage_quota_exceeded_fault
 import capo_rds.errors.storage_type_not_supported_fault
 import capo_rds.errors.vpc_encryption_control_violation_exception
+import capo_rds.types.data_group_restore_configuration_list
 import capo_rds.types.db_cluster
 import capo_rds.types.db_cluster_associated_roles
 import capo_rds.types.log_type_list

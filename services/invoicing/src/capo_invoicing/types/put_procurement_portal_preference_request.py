@@ -42,11 +42,11 @@ class PutProcurementPortalPreferenceRequest(TypedDict, closed=True):
     purchase_order_retrieval_enabled: "bool"
     """<p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>"""
     marketplace_punch_out_enabled: NotRequired["bool"]
-    """Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided."""
+    """<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>"""
     marketplace_punch_out_preference: NotRequired[
         "capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference"
     ]
-    """Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true."""
+    """<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"""
     contacts: "capo_invoicing.types.contacts.Contacts"
     """<p>Updated list of contact information for portal administrators and technical contacts.</p>"""
     client_token: NotRequired[
@@ -184,6 +184,14 @@ def redact_sensitive(value: PutProcurementPortalPreferenceRequest) -> dict[str, 
     out: dict[str, Any] = dict(value)
     if "procurement_portal_shared_secret" in value:
         out["procurement_portal_shared_secret"] = "*** Sensitive Data Redacted ***"
+    if "test_env_preference" in value:
+        import capo_invoicing.types.test_env_preference_input
+
+        out["test_env_preference"] = (
+            capo_invoicing.types.test_env_preference_input.redact_sensitive(
+                value["test_env_preference"]
+            )
+        )
     if "contacts" in value:
         import capo_invoicing.types.contacts
 

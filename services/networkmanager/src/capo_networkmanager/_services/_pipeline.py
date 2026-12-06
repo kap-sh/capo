@@ -213,8 +213,11 @@ class OperationOptions:
     rate_limiter: RateLimiter
     use_dual_stack: bool | None = None
     use_fips: bool | None = None
-    endpoint: str | None = None
     region: str | None = None
+    endpoint: str | None = None
+    network_agent_regional: bool | None = None
+    operation_type: str | None = None
+    resource_arn: str | None = None
     retry_max_attempts: int | None = None
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None
@@ -228,8 +231,11 @@ class AsyncOperationOptions:
     rate_limiter: RateLimiter
     use_dual_stack: bool | None = None
     use_fips: bool | None = None
-    endpoint: str | None = None
     region: str | None = None
+    endpoint: str | None = None
+    network_agent_regional: bool | None = None
+    operation_type: str | None = None
+    resource_arn: str | None = None
     retry_max_attempts: int | None = None
     retry_mode: str | None = None
     credentials_provider: IdentityProvider[Credentials] | None = None

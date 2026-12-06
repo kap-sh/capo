@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class FirehoseStream(TypedDict, closed=True):
     stream_name: "capo_appfabric.types.string64.String64"
-    """<p>The name of the Amazon Kinesis Data Firehose delivery stream.</p>"""
+    """<p>The name of the Amazon Data Firehose delivery stream.</p>"""
 
 
 # --- restJson1 ser/de ---

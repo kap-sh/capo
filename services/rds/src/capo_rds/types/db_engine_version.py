@@ -124,10 +124,16 @@ class DBEngineVersion(TypedDict, closed=True):
     """<p>Indicates whether the DB engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.</p> <p>Valid for: Aurora DB clusters only</p>"""
     supports_integrations: NotRequired["capo_rds.types.boolean.Boolean"]
     """<p>Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift.</p>"""
+    supports_data_groups: NotRequired["capo_rds.types.boolean_optional.BooleanOptional"]
+    """<p>Specifies whether the DB engine version supports data groups.</p>"""
     serverless_v2_features_support: NotRequired[
         "capo_rds.types.serverless_v2_features_support.ServerlessV2FeaturesSupport"
     ]
     """<p>Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. </p>"""
+    supports_db_cluster_group: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -349,6 +355,13 @@ def serialize_query(
                 "true" if value["supports_integrations"] else "false",
             )
         )
+    if "supports_data_groups" in value:
+        pairs.append(
+            (
+                f"{key_prefix}SupportsDataGroups",
+                "true" if value["supports_data_groups"] else "false",
+            )
+        )
     if "serverless_v2_features_support" in value:
         import capo_rds.types.serverless_v2_features_support
 
@@ -356,6 +369,13 @@ def serialize_query(
             value["serverless_v2_features_support"],
             pairs,
             f"{key_prefix}ServerlessV2FeaturesSupport",
+        )
+    if "supports_db_cluster_group" in value:
+        pairs.append(
+            (
+                f"{key_prefix}SupportsDBClusterGroup",
+                "true" if value["supports_db_cluster_group"] else "false",
+            )
         )
 
 
@@ -571,6 +591,11 @@ def deserialize_query(el: Element) -> DBEngineVersion:
         out["supports_integrations"] = (
             child_supports_integrations.text or ""
         ).lower() == "true"
+    child_supports_data_groups = el.find("SupportsDataGroups")
+    if child_supports_data_groups is not None:
+        out["supports_data_groups"] = (
+            child_supports_data_groups.text or ""
+        ).lower() == "true"
     child_serverless_v2_features_support = el.find("ServerlessV2FeaturesSupport")
     if child_serverless_v2_features_support is not None:
         import capo_rds.types.serverless_v2_features_support
@@ -580,4 +605,9 @@ def deserialize_query(el: Element) -> DBEngineVersion:
                 child_serverless_v2_features_support
             )
         )
+    child_supports_db_cluster_group = el.find("SupportsDBClusterGroup")
+    if child_supports_db_cluster_group is not None:
+        out["supports_db_cluster_group"] = (
+            child_supports_db_cluster_group.text or ""
+        ).lower() == "true"
     return out

@@ -18,9 +18,24 @@ from capo_marketplace_reporting import AsyncMarketplaceReportingClient
 
 async def main():
     async with AsyncMarketplaceReportingClient() as marketplace_reporting:
-        # Example: call the get_buyer_dashboard operation
-        response = await marketplace_reporting.get_buyer_dashboard()
-        print(response["embed_url"])
+        # Example: call the list_tags_for_resource operation
+        response = await marketplace_reporting.list_tags_for_resource()
+        print(response["tags"])
+```
+
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_marketplace_reporting import AsyncMarketplaceReportingClient
+
+
+async def main():
+    async with AsyncMarketplaceReportingClient() as marketplace_reporting:
+        # Example: paginate over list_data_subscriptions
+        async for item in marketplace_reporting.iter_list_data_subscriptions():
+            print(item)
 ```
 
 ## Error Handling
@@ -35,7 +50,7 @@ from capo_marketplace_reporting.error import AccessDeniedException
 async def main():
     async with AsyncMarketplaceReportingClient() as marketplace_reporting:
         try:
-            await marketplace_reporting.get_buyer_dashboard()
+            await marketplace_reporting.list_tags_for_resource()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -56,11 +71,11 @@ from capo_marketplace_reporting import AsyncMarketplaceReportingClient
 async def main():
     async with AsyncMarketplaceReportingClient() as marketplace_reporting:
         # Default: 3 attempts for every operation
-        response = await marketplace_reporting.get_buyer_dashboard()
+        response = await marketplace_reporting.list_tags_for_resource()
 
         # Override per operation
-        response = await marketplace_reporting.get_buyer_dashboard(config_overrides={"retry_max_attempts": 5})
+        response = await marketplace_reporting.list_tags_for_resource(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await marketplace_reporting.get_buyer_dashboard(config_overrides={"retry_max_attempts": 1})
+        response = await marketplace_reporting.list_tags_for_resource(config_overrides={"retry_max_attempts": 1})
 ```

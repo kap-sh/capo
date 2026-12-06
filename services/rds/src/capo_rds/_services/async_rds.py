@@ -37,6 +37,7 @@ from capo_rds._services._pipeline import (
 if TYPE_CHECKING:
     import capo_rds.types.account_attributes_message
     import capo_rds.types.activity_stream_mode
+    import capo_rds.types.add_db_cluster_to_db_cluster_group_message
     import capo_rds.types.add_role_to_db_cluster_message
     import capo_rds.types.add_role_to_db_instance_message
     import capo_rds.types.add_source_identifier_to_subscription_message
@@ -54,11 +55,16 @@ if TYPE_CHECKING:
     import capo_rds.types.availability_zones
     import capo_rds.types.aws_backup_recovery_point_arn
     import capo_rds.types.backtrack_db_cluster_message
+    import capo_rds.types.backup_window
     import capo_rds.types.blue_green_deployment
     import capo_rds.types.blue_green_deployment_identifier
     import capo_rds.types.blue_green_deployment_name
     import capo_rds.types.boolean
     import capo_rds.types.boolean_optional
+    import capo_rds.types.branch
+    import capo_rds.types.branch_name
+    import capo_rds.types.branch_scaling_configuration
+    import capo_rds.types.branch_source_identifier
     import capo_rds.types.bucket_name
     import capo_rds.types.cancel_db_capacity_reservation_request
     import capo_rds.types.cancel_db_capacity_reservation_response
@@ -80,10 +86,18 @@ if TYPE_CHECKING:
     import capo_rds.types.copy_option_group_result
     import capo_rds.types.create_blue_green_deployment_request
     import capo_rds.types.create_blue_green_deployment_response
+    import capo_rds.types.create_branch_message
+    import capo_rds.types.create_branch_result
     import capo_rds.types.create_custom_db_engine_version_message
+    import capo_rds.types.create_data_group_message
+    import capo_rds.types.create_data_group_result
     import capo_rds.types.create_db_capacity_reservation_request
     import capo_rds.types.create_db_capacity_reservation_response
     import capo_rds.types.create_db_cluster_endpoint_message
+    import capo_rds.types.create_db_cluster_group_message
+    import capo_rds.types.create_db_cluster_group_result
+    import capo_rds.types.create_db_cluster_group_snapshot_message
+    import capo_rds.types.create_db_cluster_group_snapshot_result
     import capo_rds.types.create_db_cluster_message
     import capo_rds.types.create_db_cluster_parameter_group_message
     import capo_rds.types.create_db_cluster_parameter_group_result
@@ -121,6 +135,13 @@ if TYPE_CHECKING:
     import capo_rds.types.custom_engine_version
     import capo_rds.types.custom_engine_version_status
     import capo_rds.types.data_filter
+    import capo_rds.types.data_group
+    import capo_rds.types.data_group_endpoint_name
+    import capo_rds.types.data_group_identifier
+    import capo_rds.types.data_group_name
+    import capo_rds.types.data_group_restore_configuration_list
+    import capo_rds.types.data_group_restore_window
+    import capo_rds.types.data_rules
     import capo_rds.types.database_arn
     import capo_rds.types.database_insights_mode
     import capo_rds.types.db_capacity_reservation
@@ -130,18 +151,31 @@ if TYPE_CHECKING:
     import capo_rds.types.db_cluster_associated_roles
     import capo_rds.types.db_cluster_automated_backup
     import capo_rds.types.db_cluster_automated_backup_message
+    import capo_rds.types.db_cluster_automated_backups_arn
     import capo_rds.types.db_cluster_backtrack
     import capo_rds.types.db_cluster_backtrack_message
     import capo_rds.types.db_cluster_capacity_info
     import capo_rds.types.db_cluster_endpoint
     import capo_rds.types.db_cluster_endpoint_message
+    import capo_rds.types.db_cluster_group
+    import capo_rds.types.db_cluster_group_automated_backup
+    import capo_rds.types.db_cluster_group_automated_backup_member
+    import capo_rds.types.db_cluster_group_identifier
+    import capo_rds.types.db_cluster_group_marker
+    import capo_rds.types.db_cluster_group_max_records
+    import capo_rds.types.db_cluster_group_resource_id
+    import capo_rds.types.db_cluster_group_snapshot
+    import capo_rds.types.db_cluster_group_snapshot_identifier
+    import capo_rds.types.db_cluster_group_snapshot_type
     import capo_rds.types.db_cluster_identifier
     import capo_rds.types.db_cluster_message
     import capo_rds.types.db_cluster_parameter_group
     import capo_rds.types.db_cluster_parameter_group_details
     import capo_rds.types.db_cluster_parameter_group_name_message
     import capo_rds.types.db_cluster_parameter_groups_message
+    import capo_rds.types.db_cluster_resource_id
     import capo_rds.types.db_cluster_snapshot
+    import capo_rds.types.db_cluster_snapshot_data_group
     import capo_rds.types.db_cluster_snapshot_message
     import capo_rds.types.db_engine_version
     import capo_rds.types.db_engine_version_message
@@ -180,10 +214,20 @@ if TYPE_CHECKING:
     import capo_rds.types.default_auth_scheme
     import capo_rds.types.delete_blue_green_deployment_request
     import capo_rds.types.delete_blue_green_deployment_response
+    import capo_rds.types.delete_branch_message
+    import capo_rds.types.delete_branch_result
     import capo_rds.types.delete_custom_db_engine_version_message
+    import capo_rds.types.delete_data_group_message
+    import capo_rds.types.delete_data_group_result
     import capo_rds.types.delete_db_cluster_automated_backup_message
     import capo_rds.types.delete_db_cluster_automated_backup_result
     import capo_rds.types.delete_db_cluster_endpoint_message
+    import capo_rds.types.delete_db_cluster_group_automated_backup_message
+    import capo_rds.types.delete_db_cluster_group_automated_backup_result
+    import capo_rds.types.delete_db_cluster_group_message
+    import capo_rds.types.delete_db_cluster_group_result
+    import capo_rds.types.delete_db_cluster_group_snapshot_message
+    import capo_rds.types.delete_db_cluster_group_snapshot_result
     import capo_rds.types.delete_db_cluster_message
     import capo_rds.types.delete_db_cluster_parameter_group_message
     import capo_rds.types.delete_db_cluster_result
@@ -216,16 +260,32 @@ if TYPE_CHECKING:
     import capo_rds.types.describe_account_attributes_message
     import capo_rds.types.describe_blue_green_deployments_request
     import capo_rds.types.describe_blue_green_deployments_response
+    import capo_rds.types.describe_branches_message
+    import capo_rds.types.describe_branches_response
     import capo_rds.types.describe_certificates_message
+    import capo_rds.types.describe_data_group_restore_windows_message
+    import capo_rds.types.describe_data_group_restore_windows_response
+    import capo_rds.types.describe_data_groups_message
+    import capo_rds.types.describe_data_groups_response
     import capo_rds.types.describe_db_capacity_reservations_request
     import capo_rds.types.describe_db_capacity_reservations_response
     import capo_rds.types.describe_db_cluster_automated_backups_message
     import capo_rds.types.describe_db_cluster_backtracks_message
     import capo_rds.types.describe_db_cluster_endpoints_message
+    import capo_rds.types.describe_db_cluster_group_automated_backup_members_message
+    import capo_rds.types.describe_db_cluster_group_automated_backup_members_response
+    import capo_rds.types.describe_db_cluster_group_automated_backups_message
+    import capo_rds.types.describe_db_cluster_group_automated_backups_response
+    import capo_rds.types.describe_db_cluster_group_snapshots_message
+    import capo_rds.types.describe_db_cluster_group_snapshots_response
+    import capo_rds.types.describe_db_cluster_groups_message
+    import capo_rds.types.describe_db_cluster_groups_response
     import capo_rds.types.describe_db_cluster_parameter_groups_message
     import capo_rds.types.describe_db_cluster_parameters_message
     import capo_rds.types.describe_db_cluster_snapshot_attributes_message
     import capo_rds.types.describe_db_cluster_snapshot_attributes_result
+    import capo_rds.types.describe_db_cluster_snapshot_data_groups_message
+    import capo_rds.types.describe_db_cluster_snapshot_data_groups_response
     import capo_rds.types.describe_db_cluster_snapshots_message
     import capo_rds.types.describe_db_clusters_message
     import capo_rds.types.describe_db_engine_versions_message
@@ -320,10 +380,13 @@ if TYPE_CHECKING:
     import capo_rds.types.log_type_list
     import capo_rds.types.long
     import capo_rds.types.long_optional
+    import capo_rds.types.maintenance_window
     import capo_rds.types.major_engine_version
     import capo_rds.types.marker
     import capo_rds.types.master_user_authentication_type
     import capo_rds.types.max_records
+    import capo_rds.types.member_cluster_override_list
+    import capo_rds.types.member_cluster_provisioning_configuration
     import capo_rds.types.modify_activity_stream_request
     import capo_rds.types.modify_activity_stream_response
     import capo_rds.types.modify_additional_storage_volumes_list
@@ -331,9 +394,13 @@ if TYPE_CHECKING:
     import capo_rds.types.modify_certificates_result
     import capo_rds.types.modify_current_db_cluster_capacity_message
     import capo_rds.types.modify_custom_db_engine_version_message
+    import capo_rds.types.modify_data_group_message
+    import capo_rds.types.modify_data_group_result
     import capo_rds.types.modify_db_capacity_reservation_request
     import capo_rds.types.modify_db_capacity_reservation_response
     import capo_rds.types.modify_db_cluster_endpoint_message
+    import capo_rds.types.modify_db_cluster_group_message
+    import capo_rds.types.modify_db_cluster_group_result
     import capo_rds.types.modify_db_cluster_message
     import capo_rds.types.modify_db_cluster_parameter_group_message
     import capo_rds.types.modify_db_cluster_result
@@ -365,6 +432,9 @@ if TYPE_CHECKING:
     import capo_rds.types.modify_option_group_result
     import capo_rds.types.modify_tenant_database_message
     import capo_rds.types.modify_tenant_database_result
+    import capo_rds.types.move_data_group_message
+    import capo_rds.types.move_data_group_operation
+    import capo_rds.types.move_data_group_result
     import capo_rds.types.option_configuration_list
     import capo_rds.types.option_group
     import capo_rds.types.option_group_option
@@ -392,6 +462,7 @@ if TYPE_CHECKING:
     import capo_rds.types.recommended_action_update_list
     import capo_rds.types.register_db_proxy_targets_request
     import capo_rds.types.register_db_proxy_targets_response
+    import capo_rds.types.remove_db_cluster_from_db_cluster_group_message
     import capo_rds.types.remove_from_global_cluster_message
     import capo_rds.types.remove_from_global_cluster_result
     import capo_rds.types.remove_role_from_db_cluster_message
@@ -411,6 +482,10 @@ if TYPE_CHECKING:
     import capo_rds.types.restore_db_cluster_from_s3_result
     import capo_rds.types.restore_db_cluster_from_snapshot_message
     import capo_rds.types.restore_db_cluster_from_snapshot_result
+    import capo_rds.types.restore_db_cluster_group_from_snapshot_message
+    import capo_rds.types.restore_db_cluster_group_from_snapshot_result
+    import capo_rds.types.restore_db_cluster_group_to_point_in_time_message
+    import capo_rds.types.restore_db_cluster_group_to_point_in_time_result
     import capo_rds.types.restore_db_cluster_to_point_in_time_message
     import capo_rds.types.restore_db_cluster_to_point_in_time_result
     import capo_rds.types.restore_db_instance_from_db_snapshot_message
@@ -419,8 +494,10 @@ if TYPE_CHECKING:
     import capo_rds.types.restore_db_instance_from_s3_result
     import capo_rds.types.restore_db_instance_to_point_in_time_message
     import capo_rds.types.restore_db_instance_to_point_in_time_result
+    import capo_rds.types.resync_integration_message
     import capo_rds.types.revoke_db_security_group_ingress_message
     import capo_rds.types.revoke_db_security_group_ingress_result
+    import capo_rds.types.routing_endpoint_configuration
     import capo_rds.types.scaling_configuration
     import capo_rds.types.sensitive_string
     import capo_rds.types.serverless_v2_platform_version_info
@@ -460,6 +537,7 @@ if TYPE_CHECKING:
     import capo_rds.types.switchover_read_replica_result
     import capo_rds.types.switchover_timeout
     import capo_rds.types.t_stamp
+    import capo_rds.types.table_identifier_list
     import capo_rds.types.tag_list
     import capo_rds.types.tag_list_message
     import capo_rds.types.tag_specification_list
@@ -592,6 +670,69 @@ class AsyncRDSClient:
             anonymous=overrides.get("anonymous", self._config.get("anonymous")),
         )
         return interceptors_, options_
+
+    async def add_db_cluster_to_db_cluster_group(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        db_cluster_identifier: "capo_rds.types.string.String",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_upgrade_wave: Optional[
+            "capo_rds.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> None:
+        """<p>Adds an Aurora DB cluster to a DB cluster group.</p> <p>The DB cluster must use the same database engine as the DB cluster group. The DB cluster's maintenance window can't overlap the backup window of the DB cluster group, and its backup retention period must be at least the backup retention period of the DB cluster group.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of the DB cluster group to add the DB cluster to.</p>
+            db_cluster_identifier: <p>The identifier of the DB cluster to add to the DB cluster group.</p>
+            db_cluster_group_upgrade_wave: <p>The upgrade wave to assign to the DB cluster in the DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. To change the wave later, use <code>ModifyDBCluster</code>.</p> <p>Default: <code>1</code> </p> <p>Constraints: Must be a value from 1 to 10.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_member_quota_exceeded_fault.DBClusterGroupMemberQuotaExceededFault: <p>The DB cluster group already has the maximum number of member DB clusters.</p>
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To add a DB cluster to a DB cluster group
+            The following example adds a DB cluster to a DB cluster group and assigns it to upgrade wave 2.
+
+            >>> await client.add_db_cluster_to_db_cluster_group(db_cluster_group_identifier='mydbclustergroup', db_cluster_identifier='mydbcluster3', db_cluster_group_upgrade_wave=2)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.add_db_cluster_to_db_cluster_group_message.AddDBClusterToDBClusterGroupMessage]",
+        ) -> AsyncOperationResponse[None]:
+            import capo_rds._operations.amazon_rd_sv19.add_db_cluster_to_db_cluster_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.add_db_cluster_to_db_cluster_group.async_add_db_cluster_to_db_cluster_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AddDBClusterToDBClusterGroup")
+        )
+        input_: capo_rds.types.add_db_cluster_to_db_cluster_group_message.AddDBClusterToDBClusterGroupMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier,
+            "db_cluster_identifier": db_cluster_identifier,
+        }
+        if db_cluster_group_upgrade_wave is not None:
+            input_["db_cluster_group_upgrade_wave"] = db_cluster_group_upgrade_wave
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
 
     async def add_role_to_db_cluster(
         self,
@@ -787,7 +928,12 @@ class AsyncRDSClient:
 
         Raises:
             capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault: <p> <code>BlueGreenDeploymentIdentifier</code> doesn't refer to an existing blue/green deployment.</p>
+            capo_rds.errors.branch_not_found_fault.BranchNotFoundFault: <p>The specified branch doesn't exist.</p>
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
             capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault: <p> <code>DBCapacityReservationIdentifier</code> doesn't refer to an existing DB capacity reservation.</p>
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault: <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
             capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
             capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault: <p> <code>DBInstanceIdentifier</code> doesn't refer to an existing DB instance.</p>
             capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault: <p>The DB proxy endpoint doesn't exist.</p>
@@ -856,6 +1002,7 @@ class AsyncRDSClient:
             opt_in_type: <p>A value that specifies the type of opt-in request, or undoes an opt-in request. An opt-in request of type <code>immediate</code> can't be undone.</p> <p>Valid Values:</p> <ul> <li> <p> <code>immediate</code> - Apply the maintenance action immediately.</p> </li> <li> <p> <code>next-maintenance</code> - Apply the maintenance action during the next maintenance window for the resource.</p> </li> <li> <p> <code>undo-opt-in</code> - Cancel any existing <code>next-maintenance</code> opt-in requests.</p> </li> </ul>
 
         Raises:
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
             capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
             capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault: <p>The DB instance isn't in a valid state.</p>
             capo_rds.errors.resource_not_found_fault.ResourceNotFoundFault: <p>The specified resource ID was not found.</p>
@@ -1722,6 +1869,89 @@ class AsyncRDSClient:
         await response.response.aclose()
         return response.output
 
+    async def create_branch(
+        self,
+        branch_name: "capo_rds.types.branch_name.BranchName",
+        source_db_cluster_identifier: "capo_rds.types.branch_source_identifier.BranchSourceIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        scaling_configuration: Optional[
+            "capo_rds.types.branch_scaling_configuration.BranchScalingConfiguration"
+        ] = None,
+        source_branch_name: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        tags: Optional["capo_rds.types.tag_list.TagList"] = None,
+        ttl_seconds: Optional["capo_rds.types.long_optional.LongOptional"] = None,
+    ) -> "capo_rds.types.create_branch_result.CreateBranchResult":
+        """<p>Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing.</p> <p>Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch.</p> <p>A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account. Branches that are being deleted count toward this quota. For the quota on branches per account, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html">Quotas for Amazon Aurora</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>CreateBranch returns the branch with the status <code>creating</code>.</p>
+
+        Args:
+            branch_name: <p>The name of the branch. The name must be unique among the branches of the root DB cluster.</p> <p>Branch names aren't case-sensitive. Amazon RDS keeps the name in the case that you specify, but a DB cluster can't have two branches whose names differ only in case.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must contain from 1 to 63 alphanumeric characters or hyphens.</p> </li> <li> <p>First character must be a letter.</p> </li> </ul> <p>Example: <code>my-feature-branch</code> </p>
+            scaling_configuration: <p>The capacity settings of the branch.</p>
+            source_branch_name: <p>The name or Amazon Resource Name (ARN) of the branch to create the branch from. The source branch must belong to the DB cluster that you specify in <code>SourceDBClusterIdentifier</code>.</p> <p>If you don't specify this parameter, Amazon RDS creates the branch from the DB cluster.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> <li> <p>The source branch must be available.</p> </li> <li> <p>The source branch can't itself have been created from a branch.</p> </li> <li> <p>The source branch must expire in at least 3600 seconds (1 hour).</p> </li> <li> <p>Can't be specified with <code>TtlSeconds</code>.</p> </li> </ul>
+            source_db_cluster_identifier: <p>The identifier of the DB cluster to create the branch from. If you specify <code>SourceBranchName</code>, this is the root DB cluster of the source branch.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The name of the DB cluster.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the DB cluster.</p> </li> </ul> <p>You can't specify the DB cluster of a branch.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must match the identifier of an existing DB cluster.</p> </li> <li> <p>The DB cluster and its writer DB instance must be available.</p> </li> <li> <p>A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+            tags: <p>Tags to assign to the branch.</p>
+            ttl_seconds: <p>The number of seconds after the branch is created that Amazon RDS deletes it.</p> <p>Default: 86400 (24 hours)</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must be a value from 3600 (1 hour) to 7776000 (90 days).</p> </li> <li> <p>Can't be specified with <code>SourceBranchName</code>. A branch created from a branch expires when its source branch expires.</p> </li> </ul>
+
+        Raises:
+            capo_rds.errors.branch_already_exists_fault.BranchAlreadyExistsFault: <p>The DB cluster already has a branch with the specified name.</p>
+            capo_rds.errors.branch_not_found_fault.BranchNotFoundFault: <p>The specified branch doesn't exist.</p>
+            capo_rds.errors.branch_quota_exceeded_fault.BranchQuotaExceededFault: <p>You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.insufficient_capacity_fault.InsufficientCapacityFault: <p>There isn't enough capacity to create the branch. Try again later.</p>
+            capo_rds.errors.invalid_branch_source_fault.InvalidBranchSourceFault: <p>You can't create a branch from the specified source because its configuration doesn't support branches.</p>
+            capo_rds.errors.invalid_branch_state_fault.InvalidBranchStateFault: <p>The branch isn't in a valid state for the operation.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault: <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example&ndash;To create a branch of a DB cluster
+            The following AWS CLI example creates a branch named my-branch of the Aurora PostgreSQL DB cluster my-cluster. Amazon RDS deletes the branch after 24 hours (86400 seconds).
+
+            >>> await client.create_branch(branch_name='my-branch', source_db_cluster_identifier='my-cluster', ttl_seconds=86400, tags=[{'Key': 'team', 'Value': 'dev'}])
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.create_branch_message.CreateBranchMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.create_branch_result.CreateBranchResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.create_branch
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.create_branch.async_create_branch(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateBranch")
+        )
+        input_: capo_rds.types.create_branch_message.CreateBranchMessage = {
+            "branch_name": branch_name,
+            "source_db_cluster_identifier": source_db_cluster_identifier,
+        }
+        if scaling_configuration is not None:
+            input_["scaling_configuration"] = scaling_configuration
+        if source_branch_name is not None:
+            input_["source_branch_name"] = source_branch_name
+        if tags is not None:
+            input_["tags"] = tags
+        if ttl_seconds is not None:
+            input_["ttl_seconds"] = ttl_seconds
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def create_custom_db_engine_version(
         self,
         *,
@@ -1824,6 +2054,93 @@ class AsyncRDSClient:
             input_["description"] = description
         if manifest is not None:
             input_["manifest"] = manifest
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_data_group(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
+        ] = None,
+        data_group_name: Optional[
+            "capo_rds.types.data_group_name.DataGroupName"
+        ] = None,
+        kms_key_id: Optional["capo_rds.types.kms_key_id_or_arn.KmsKeyIdOrArn"] = None,
+        additional_encryption_context: Optional[
+            "capo_rds.types.encryption_context_map.EncryptionContextMap"
+        ] = None,
+        enable_endpoint: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        data_group_endpoint_name: Optional[
+            "capo_rds.types.data_group_endpoint_name.DataGroupEndpointName"
+        ] = None,
+        tags: Optional["capo_rds.types.tag_list.TagList"] = None,
+    ) -> "capo_rds.types.create_data_group_result.CreateDataGroupResult":
+        """<p>Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>Creating a data group is asynchronous. The data group has the status <code>creating</code> until it becomes <code>active</code>.</p>
+
+        Args:
+            db_cluster_identifier: <p>The identifier of the DB cluster to create the data group in.</p>
+            data_group_name: <p>The name of the data group. The name must be unique within the DB cluster.</p> <p>Constraints:</p> <ul> <li> <p>For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.</p> </li> <li> <p>First character must be a letter.</p> </li> <li> <p>The name isn't case-sensitive. Amazon RDS stores it in lowercase.</p> </li> </ul>
+            kms_key_id: <p>The Amazon Web Services KMS key identifier for the key to use to encrypt the data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.</p> <p>If you don't specify a KMS key, the data group uses the same encryption as the DB cluster.</p>
+            additional_encryption_context: <p>An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context">Encryption context</a> in the <i>Amazon Web Services Key Management Service Developer Guide</i>.</p> <p>You can only include this parameter if you specify the <code>KmsKeyId</code> parameter.</p>
+            enable_endpoint: <p>Specifies whether to create an endpoint for the data group. The data group endpoint stays the same when the data group moves to another DB cluster.</p> <p>If you enable the endpoint, you must also specify <code>DataGroupEndpointName</code>.</p>
+            data_group_endpoint_name: <p>The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region.</p> <p>Specify this parameter only when <code>EnableEndpoint</code> is <code>true</code>.</p>
+            tags: <p>Tags to assign to the data group.</p>
+
+        Raises:
+            capo_rds.errors.data_group_endpoint_already_exists_fault.DataGroupEndpointAlreadyExistsFault: <p>The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.</p>
+            capo_rds.errors.data_group_endpoint_name_required_fault.DataGroupEndpointNameRequiredFault: <p>You must specify <code>DataGroupEndpointName</code> when you enable the data group endpoint.</p>
+            capo_rds.errors.data_group_endpoint_quota_exceeded_fault.DataGroupEndpointQuotaExceededFault: <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+            capo_rds.errors.data_group_name_in_use_fault.DataGroupNameInUseFault: <p>The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.</p>
+            capo_rds.errors.data_group_quota_exceeded_fault.DataGroupQuotaExceededFault: <p>The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault: <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.create_data_group_message.CreateDataGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.create_data_group_result.CreateDataGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.create_data_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.create_data_group.async_create_data_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateDataGroup")
+        )
+        input_: capo_rds.types.create_data_group_message.CreateDataGroupMessage = {}
+        if db_cluster_identifier is not None:
+            input_["db_cluster_identifier"] = db_cluster_identifier
+        if data_group_name is not None:
+            input_["data_group_name"] = data_group_name
+        if kms_key_id is not None:
+            input_["kms_key_id"] = kms_key_id
+        if additional_encryption_context is not None:
+            input_["additional_encryption_context"] = additional_encryption_context
+        if enable_endpoint is not None:
+            input_["enable_endpoint"] = enable_endpoint
+        if data_group_endpoint_name is not None:
+            input_["data_group_endpoint_name"] = data_group_endpoint_name
         if tags is not None:
             input_["tags"] = tags
 
@@ -2442,6 +2759,194 @@ class AsyncRDSClient:
             input_["static_members"] = static_members
         if excluded_members is not None:
             input_["excluded_members"] = excluded_members
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_db_cluster_group(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        engine: "capo_rds.types.string.String",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        preferred_maintenance_window: Optional["capo_rds.types.string.String"] = None,
+        copy_tags_to_snapshot: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        preferred_backup_window: Optional["capo_rds.types.string.String"] = None,
+        backup_retention_period: Optional[
+            "capo_rds.types.integer_optional.IntegerOptional"
+        ] = None,
+        deletion_protection: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        enable_routing: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        routing_endpoint_configuration: Optional[
+            "capo_rds.types.routing_endpoint_configuration.RoutingEndpointConfiguration"
+        ] = None,
+        tags: Optional["capo_rds.types.tag_list.TagList"] = None,
+        tag_specifications: Optional[
+            "capo_rds.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+        admin_username: Optional["capo_rds.types.string.String"] = None,
+        admin_user_password: Optional[
+            "capo_rds.types.sensitive_string.SensitiveString"
+        ] = None,
+    ) -> "capo_rds.types.create_db_cluster_group_result.CreateDBClusterGroupResult":
+        """<p>Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use <code>AddDBClusterToDBClusterGroup</code> to add DB clusters to it.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier for the new DB cluster group. This parameter is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>First character must be a letter.</p> </li> <li> <p>Can't end with a hyphen or contain two consecutive hyphens.</p> </li> <li> <p>Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.</p> </li> </ul>
+            engine: <p>The database engine to use for the DB cluster group. All member DB clusters must use this engine.</p> <p>Valid Values:</p> <ul> <li> <p> <code>aurora-mysql</code> - Aurora MySQL-Compatible Edition</p> </li> <li> <p> <code>aurora-postgresql</code> - Aurora PostgreSQL-Compatible Edition</p> </li> </ul>
+            preferred_maintenance_window: <p>The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p> <p>Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</p> <p>The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.</p>
+            copy_tags_to_snapshot: <p>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.</p>
+            preferred_backup_window: <p>The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>hh24:mi-hh24:mi</code> </p> <p>Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, which doesn't overlap the preferred maintenance window.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.</p>
+            backup_retention_period: <p>The number of days for which automated backups of the DB cluster group are retained.</p> <p>Default: 1</p> <p>Constraints: Must be a value from 1 to 35.</p>
+            deletion_protection: <p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.</p>
+            enable_routing: <p>Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster.</p> <p>When you enable routing, you must specify <code>VpcSubnetIds</code> in <code>RoutingEndpointConfiguration</code>, and you must specify <code>AdminUsername</code> and <code>AdminUserPassword</code>.</p> <p>Default: <code>false</code> </p>
+            routing_endpoint_configuration: <p>The settings of the routing endpoint. Specify this parameter only when <code>EnableRouting</code> is <code>true</code>, and include <code>VpcSubnetIds</code>.</p>
+            tags: <p>Tags to assign to the DB cluster group.</p>
+            tag_specifications: <p>Tags to assign to resources associated with the DB cluster group.</p>
+            admin_username: <p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUsername</code>, you must also specify <code>AdminUserPassword</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>
+            admin_user_password: <p>The password for the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUserPassword</code>, you must also specify <code>AdminUsername</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_already_exists_fault.DBClusterGroupAlreadyExistsFault: <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+            capo_rds.errors.db_cluster_group_quota_exceeded_fault.DBClusterGroupQuotaExceededFault: <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+            capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault: <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+            capo_rds.errors.invalid_subnet.InvalidSubnet: <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a DB cluster group with routing enabled
+            The following example creates an Aurora MySQL DB cluster group with routing enabled. Amazon RDS creates a routing endpoint in the specified subnets that applications connect to instead of connecting to each member DB cluster.
+
+            >>> await client.create_db_cluster_group(db_cluster_group_identifier='mydbclustergroup', engine='aurora-mysql', enable_routing=True, routing_endpoint_configuration={'VpcSubnetIds': ['subnet-0123456789abcdef0', 'subnet-0123456789abcdef1', 'subnet-0123456789abcdef2'], 'VpcSecurityGroupIds': ['sg-0123456789abcdef0']}, admin_username='admin', admin_user_password='choose-a-strong-password', backup_retention_period=7)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.create_db_cluster_group_message.CreateDBClusterGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.create_db_cluster_group_result.CreateDBClusterGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.create_db_cluster_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.create_db_cluster_group.async_create_db_cluster_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_rds.types.create_db_cluster_group_message.CreateDBClusterGroupMessage",
+        ) -> dict[str, Any]:
+            import capo_rds.types.create_db_cluster_group_message
+
+            return capo_rds.types.create_db_cluster_group_message.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateDBClusterGroup", redact_input=_redact_input),
+        )
+        input_: capo_rds.types.create_db_cluster_group_message.CreateDBClusterGroupMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier,
+            "engine": engine,
+        }
+        if preferred_maintenance_window is not None:
+            input_["preferred_maintenance_window"] = preferred_maintenance_window
+        if copy_tags_to_snapshot is not None:
+            input_["copy_tags_to_snapshot"] = copy_tags_to_snapshot
+        if preferred_backup_window is not None:
+            input_["preferred_backup_window"] = preferred_backup_window
+        if backup_retention_period is not None:
+            input_["backup_retention_period"] = backup_retention_period
+        if deletion_protection is not None:
+            input_["deletion_protection"] = deletion_protection
+        if enable_routing is not None:
+            input_["enable_routing"] = enable_routing
+        if routing_endpoint_configuration is not None:
+            input_["routing_endpoint_configuration"] = routing_endpoint_configuration
+        if tags is not None:
+            input_["tags"] = tags
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+        if admin_username is not None:
+            input_["admin_username"] = admin_username
+        if admin_user_password is not None:
+            input_["admin_user_password"] = admin_user_password
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def create_db_cluster_group_snapshot(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        tags: Optional["capo_rds.types.tag_list.TagList"] = None,
+    ) -> "capo_rds.types.create_db_cluster_group_snapshot_result.CreateDBClusterGroupSnapshotResult":
+        """<p>Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of the DB cluster group to create a snapshot of.</p>
+            db_cluster_group_snapshot_identifier: <p>The identifier of the DB cluster group snapshot. This parameter is stored as a lowercase string.</p>
+            tags: <p>Tags to assign to the DB cluster group snapshot.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_group_snapshot_already_exists_fault.DBClusterGroupSnapshotAlreadyExistsFault: <p>A DB cluster group snapshot with the specified identifier already exists.</p>
+            capo_rds.errors.db_cluster_group_snapshot_quota_exceeded_fault.DBClusterGroupSnapshotQuotaExceededFault: <p>The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you no longer need, or request a quota increase.</p>
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To create a DB cluster group snapshot
+            The following example creates a manual snapshot of a DB cluster group and its member DB clusters. The response doesn't list the member DB cluster snapshots yet. To see them, use DescribeDBClusterGroupSnapshots.
+
+            >>> await client.create_db_cluster_group_snapshot(db_cluster_group_identifier='mydbclustergroup', db_cluster_group_snapshot_identifier='mydbclustergroup-snapshot')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.create_db_cluster_group_snapshot_message.CreateDBClusterGroupSnapshotMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.create_db_cluster_group_snapshot_result.CreateDBClusterGroupSnapshotResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.create_db_cluster_group_snapshot
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.create_db_cluster_group_snapshot.async_create_db_cluster_group_snapshot(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateDBClusterGroupSnapshot")
+        )
+        input_: capo_rds.types.create_db_cluster_group_snapshot_message.CreateDBClusterGroupSnapshotMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier,
+            "db_cluster_group_snapshot_identifier": db_cluster_group_snapshot_identifier,
+        }
         if tags is not None:
             input_["tags"] = tags
 
@@ -4094,6 +4599,7 @@ class AsyncRDSClient:
         description: Optional[
             "capo_rds.types.integration_description.IntegrationDescription"
         ] = None,
+        data_rules: Optional["capo_rds.types.data_rules.DataRules"] = None,
     ) -> "capo_rds.types.integration.Integration":
         """<p>Creates a zero-ETL integration with Amazon Redshift.</p>
 
@@ -4105,6 +4611,7 @@ class AsyncRDSClient:
             additional_encryption_context: <p>An optional set of non-secret key–value pairs that contains additional contextual information about the data. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context">Encryption context</a> in the <i>Amazon Web Services Key Management Service Developer Guide</i>.</p> <p>You can only include this parameter if you specify the <code>KMSKeyId</code> parameter.</p>
             data_filter: <p>Data filtering options for the integration. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.filtering.html">Data filtering for Aurora zero-ETL integrations with Amazon Redshift</a> or <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html">Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift</a>. </p>
             description: <p>A description of the integration.</p>
+            data_rules: <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
 
         Raises:
             capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
@@ -4155,6 +4662,8 @@ class AsyncRDSClient:
             input_["data_filter"] = data_filter
         if description is not None:
             input_["description"] = description
+        if data_rules is not None:
+            input_["data_rules"] = data_rules
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4414,6 +4923,63 @@ class AsyncRDSClient:
         await response.response.aclose()
         return response.output
 
+    async def delete_branch(
+        self,
+        branch_name: "capo_rds.types.branch_source_identifier.BranchSourceIdentifier",
+        db_cluster_identifier: "capo_rds.types.branch_source_identifier.BranchSourceIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+    ) -> "capo_rds.types.delete_branch_result.DeleteBranchResult":
+        """<p>Deletes a branch. Amazon RDS sets the status of the branch to <code>deleting</code> and deletes it asynchronously.</p> <p>You can't delete a branch that other branches were created from. Delete those branches first.</p>
+
+        Args:
+            branch_name: <p>The name or Amazon Resource Name (ARN) of the branch to delete. The branch must belong to the DB cluster that you specify in <code>DBClusterIdentifier</code>.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+            db_cluster_identifier: <p>The name of the root DB cluster of the branch.</p> <p>Constraints: Must match the name of an existing DB cluster.</p>
+
+        Raises:
+            capo_rds.errors.branch_not_found_fault.BranchNotFoundFault: <p>The specified branch doesn't exist.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.invalid_branch_state_fault.InvalidBranchStateFault: <p>The branch isn't in a valid state for the operation.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example&ndash;To delete a branch of a DB cluster
+            The following AWS CLI example deletes the branch my-branch of the DB cluster my-cluster.
+
+            >>> await client.delete_branch(branch_name='my-branch', db_cluster_identifier='my-cluster')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.delete_branch_message.DeleteBranchMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.delete_branch_result.DeleteBranchResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.delete_branch
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.delete_branch.async_delete_branch(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteBranch")
+        )
+        input_: capo_rds.types.delete_branch_message.DeleteBranchMessage = {
+            "branch_name": branch_name,
+            "db_cluster_identifier": db_cluster_identifier,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def delete_custom_db_engine_version(
         self,
         *,
@@ -4456,6 +5022,56 @@ class AsyncRDSClient:
             input_["engine"] = engine
         if engine_version is not None:
             input_["engine_version"] = engine_version
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_data_group(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+    ) -> "capo_rds.types.delete_data_group_result.DeleteDataGroupResult":
+        """<p>Deletes a data group. Before you delete a data group, drop the databases in it.</p> <p>You can delete a data group only when its status is <code>active</code>, <code>create-failed</code>, or <code>inaccessible-encryption-credentials</code>.</p>
+
+        Args:
+            data_group_identifier: <p>The data group to delete. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+
+        Raises:
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+            capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault: <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.delete_data_group_message.DeleteDataGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.delete_data_group_result.DeleteDataGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.delete_data_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.delete_data_group.async_delete_data_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteDataGroup")
+        )
+        input_: capo_rds.types.delete_data_group_message.DeleteDataGroupMessage = {}
+        if data_group_identifier is not None:
+            input_["data_group_identifier"] = data_group_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4648,6 +5264,171 @@ class AsyncRDSClient:
         input_: capo_rds.types.delete_db_cluster_endpoint_message.DeleteDBClusterEndpointMessage = {}
         if db_cluster_endpoint_identifier is not None:
             input_["db_cluster_endpoint_identifier"] = db_cluster_endpoint_identifier
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_db_cluster_group(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        delete_automated_backups: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_rds.types.delete_db_cluster_group_result.DeleteDBClusterGroupResult":
+        """<p>Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled.</p> <p>Remove all DB clusters from the DB cluster group with <code>RemoveDBClusterFromDBClusterGroup</code> before you delete it.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of the DB cluster group to delete.</p>
+            delete_automated_backups: <p>Specifies whether to remove the automated backups of the DB cluster group immediately after you delete the DB cluster group. If you keep them, Amazon RDS retains them and you can restore from them with <code>RestoreDBClusterGroupToPointInTime</code>.</p> <p>The default is to remove the automated backups immediately after the DB cluster group is deleted.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a DB cluster group
+            The following example deletes a DB cluster group that has no member DB clusters and keeps its automated backups.
+
+            >>> await client.delete_db_cluster_group(db_cluster_group_identifier='mydbclustergroup', delete_automated_backups=False)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.delete_db_cluster_group_message.DeleteDBClusterGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.delete_db_cluster_group_result.DeleteDBClusterGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.delete_db_cluster_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.delete_db_cluster_group.async_delete_db_cluster_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteDBClusterGroup")
+        )
+        input_: capo_rds.types.delete_db_cluster_group_message.DeleteDBClusterGroupMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier
+        }
+        if delete_automated_backups is not None:
+            input_["delete_automated_backups"] = delete_automated_backups
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_db_cluster_group_automated_backup(
+        self,
+        db_cluster_group_resource_id: "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+    ) -> "capo_rds.types.delete_db_cluster_group_automated_backup_result.DeleteDBClusterGroupAutomatedBackupResult":
+        """<p>Deletes the automated backups of a DB cluster group.</p>
+
+        Args:
+            db_cluster_group_resource_id: <p>The resource ID of the DB cluster group whose automated backups you want to delete. The resource ID identifies the backups even after the DB cluster group is deleted.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.invalid_db_cluster_group_automated_backup_state_fault.InvalidDBClusterGroupAutomatedBackupStateFault: <p>The automated backup of the DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete the retained automated backups of a deleted DB cluster group
+            The following example deletes the automated backups that Amazon RDS kept after you deleted their DB cluster group.
+
+            >>> await client.delete_db_cluster_group_automated_backup(db_cluster_group_resource_id='clustergroup-0123456789abcdef0123456789abcdef')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.delete_db_cluster_group_automated_backup_message.DeleteDBClusterGroupAutomatedBackupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.delete_db_cluster_group_automated_backup_result.DeleteDBClusterGroupAutomatedBackupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.delete_db_cluster_group_automated_backup
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.delete_db_cluster_group_automated_backup.async_delete_db_cluster_group_automated_backup(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteDBClusterGroupAutomatedBackup")
+        )
+        input_: capo_rds.types.delete_db_cluster_group_automated_backup_message.DeleteDBClusterGroupAutomatedBackupMessage = {
+            "db_cluster_group_resource_id": db_cluster_group_resource_id
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_db_cluster_group_snapshot(
+        self,
+        db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+    ) -> "capo_rds.types.delete_db_cluster_group_snapshot_result.DeleteDBClusterGroupSnapshotResult":
+        """<p>Deletes a DB cluster group snapshot.</p>
+
+        Args:
+            db_cluster_group_snapshot_identifier: <p>The identifier of the DB cluster group snapshot to delete.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault: <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+            capo_rds.errors.invalid_db_cluster_group_snapshot_state_fault.InvalidDBClusterGroupSnapshotStateFault: <p>The DB cluster group snapshot isn't in a valid state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To delete a DB cluster group snapshot
+            The following example deletes a manual DB cluster group snapshot.
+
+            >>> await client.delete_db_cluster_group_snapshot(db_cluster_group_snapshot_identifier='mydbclustergroup-snapshot')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.delete_db_cluster_group_snapshot_message.DeleteDBClusterGroupSnapshotMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.delete_db_cluster_group_snapshot_result.DeleteDBClusterGroupSnapshotResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.delete_db_cluster_group_snapshot
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.delete_db_cluster_group_snapshot.async_delete_db_cluster_group_snapshot(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteDBClusterGroupSnapshot")
+        )
+        input_: capo_rds.types.delete_db_cluster_group_snapshot_message.DeleteDBClusterGroupSnapshotMessage = {
+            "db_cluster_group_snapshot_identifier": db_cluster_group_snapshot_identifier
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -5755,6 +6536,110 @@ class AsyncRDSClient:
             if not _token:
                 break
 
+    async def describe_branches(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        branch_name: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+        max_records: Optional["capo_rds.types.max_records.MaxRecords"] = None,
+    ) -> "capo_rds.types.describe_branches_response.DescribeBranchesResponse":
+        """<p>Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region.</p> <p>Results are paginated. If more results are available, the response includes a <code>Marker</code>. To get the next page, call <code>DescribeBranches</code> again with that <code>Marker</code>.</p>
+
+        Args:
+            branch_name: <p>The branch to describe. If you specify it, the response includes only that branch.</p> <p>Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with <code>DBClusterIdentifier</code>.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+            db_cluster_identifier: <p>The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster.</p> <p>Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.</p>
+            filters: <p>A filter that specifies one or more branches to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>root-db-cluster-identifier</code> – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.</p> </li> <li> <p> <code>source-branch</code> – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.</p> </li> <li> <p> <code>status</code> – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see <code>Status</code> in <code>Branch</code>.</p> </li> </ul> <p>Each filter accepts up to 100 values.</p>
+            marker: <p>An optional pagination token from a previous <code>DescribeBranches</code> response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in <code>MaxRecords</code>.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the <code>MaxRecords</code> value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
+
+        Raises:
+            capo_rds.errors.branch_not_found_fault.BranchNotFoundFault: <p>The specified branch doesn't exist.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example&ndash;To describe a branch of a DB cluster
+            The following AWS CLI example describes the branch my-branch of the DB cluster my-cluster.
+
+            >>> await client.describe_branches(branch_name='my-branch', db_cluster_identifier='my-cluster')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_branches_message.DescribeBranchesMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_branches_response.DescribeBranchesResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_branches
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_branches.async_describe_branches(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeBranches")
+        )
+        input_: capo_rds.types.describe_branches_message.DescribeBranchesMessage = {}
+        if branch_name is not None:
+            input_["branch_name"] = branch_name
+        if db_cluster_identifier is not None:
+            input_["db_cluster_identifier"] = db_cluster_identifier
+        if filters is not None:
+            input_["filters"] = filters
+        if marker is not None:
+            input_["marker"] = marker
+        if max_records is not None:
+            input_["max_records"] = max_records
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_branches(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        branch_name: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.branch_source_identifier.BranchSourceIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+        max_records: Optional["capo_rds.types.max_records.MaxRecords"] = None,
+    ) -> "AsyncIterator[capo_rds.types.branch.Branch]":
+        _token = marker
+        while True:
+            _response = await self.describe_branches(
+                config_overrides=config_overrides,
+                branch_name=branch_name,
+                db_cluster_identifier=db_cluster_identifier,
+                filters=filters,
+                marker=_token,
+                max_records=max_records,
+            )
+            _page = _resolve_path(_response, ("branches",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
     async def describe_certificates(
         self,
         *,
@@ -5838,6 +6723,206 @@ class AsyncRDSClient:
                 marker=_token,
             )
             _page = _resolve_path(_response, ("certificates",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
+    async def describe_data_group_restore_windows(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        db_cluster_automated_backups_arn: Optional[
+            "capo_rds.types.db_cluster_automated_backups_arn.DBClusterAutomatedBackupsArn"
+        ] = None,
+        restore_to_time: Optional["capo_rds.types.t_stamp.TStamp"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse":
+        """<p>Returns the times to which you can restore a data group.</p> <p>Specify <code>DataGroupIdentifier</code> to return the restore windows of a data group. To return only the restore window that contains a specific time, also specify <code>RestoreToTime</code>. Or specify <code>DBClusterAutomatedBackupsArn</code> and <code>RestoreToTime</code> to return the data groups that an automated backup contains at that time.</p>
+
+        Args:
+            data_group_identifier: <p>The data group to return restore windows for. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+            db_cluster_automated_backups_arn: <p>The Amazon Resource Name (ARN) of the automated backup of the DB cluster to return data group restore windows for.</p> <p>If you specify this parameter, you must also specify <code>RestoreToTime</code>.</p>
+            restore_to_time: <p>The time to return restore windows for, in Universal Coordinated Time (UTC).</p> <p>If you specify <code>DataGroupIdentifier</code>, Amazon RDS returns the restore window of the data group that contains this time. If you specify <code>DBClusterAutomatedBackupsArn</code>, Amazon RDS returns the data groups that the automated backup contains at this time.</p> <p>Required if you specify <code>DBClusterAutomatedBackupsArn</code>.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDataGroupRestoreWindows</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+
+        Raises:
+            capo_rds.errors.data_group_restore_window_not_found_fault.DataGroupRestoreWindowNotFoundFault: <p>Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified <code>RestoreToTime</code>, no restore window contains that time.</p>
+            capo_rds.errors.db_cluster_automated_backup_not_found_fault.DBClusterAutomatedBackupNotFoundFault: <p>No automated backup for this DB cluster was found.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_data_group_restore_windows_message.DescribeDataGroupRestoreWindowsMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_data_group_restore_windows_response.DescribeDataGroupRestoreWindowsResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_data_group_restore_windows
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_data_group_restore_windows.async_describe_data_group_restore_windows(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeDataGroupRestoreWindows")
+        )
+        input_: capo_rds.types.describe_data_group_restore_windows_message.DescribeDataGroupRestoreWindowsMessage = {}
+        if data_group_identifier is not None:
+            input_["data_group_identifier"] = data_group_identifier
+        if db_cluster_automated_backups_arn is not None:
+            input_["db_cluster_automated_backups_arn"] = (
+                db_cluster_automated_backups_arn
+            )
+        if restore_to_time is not None:
+            input_["restore_to_time"] = restore_to_time
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_data_group_restore_windows(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        db_cluster_automated_backups_arn: Optional[
+            "capo_rds.types.db_cluster_automated_backups_arn.DBClusterAutomatedBackupsArn"
+        ] = None,
+        restore_to_time: Optional["capo_rds.types.t_stamp.TStamp"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> (
+        "AsyncIterator[capo_rds.types.data_group_restore_window.DataGroupRestoreWindow]"
+    ):
+        _token = marker
+        while True:
+            _response = await self.describe_data_group_restore_windows(
+                config_overrides=config_overrides,
+                data_group_identifier=data_group_identifier,
+                db_cluster_automated_backups_arn=db_cluster_automated_backups_arn,
+                restore_to_time=restore_to_time,
+                max_records=max_records,
+                marker=_token,
+            )
+            _page = _resolve_path(_response, ("data_group_restore_windows",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
+    async def describe_data_groups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "capo_rds.types.describe_data_groups_response.DescribeDataGroupsResponse":
+        """<p>Returns information about data groups.</p>
+
+        Args:
+            data_group_identifier: <p>The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+            db_cluster_identifier: <p>The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.</p>
+            filters: <p>A filter that specifies one or more data groups to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>datagroup-id</code> – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.</p> </li> <li> <p> <code>datagroup-name</code> – Accepts data group names. The results list only includes information about the data groups with these names.</p> </li> <li> <p> <code>db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>target-db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>datagroup-status</code> – Accepts data group statuses. The results list only includes information about the data groups with these statuses.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDataGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+
+        Raises:
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_data_groups_message.DescribeDataGroupsMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_data_groups_response.DescribeDataGroupsResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_data_groups
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_data_groups.async_describe_data_groups(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeDataGroups")
+        )
+        input_: capo_rds.types.describe_data_groups_message.DescribeDataGroupsMessage = {}
+        if data_group_identifier is not None:
+            input_["data_group_identifier"] = data_group_identifier
+        if db_cluster_identifier is not None:
+            input_["db_cluster_identifier"] = db_cluster_identifier
+        if filters is not None:
+            input_["filters"] = filters
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_data_groups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        db_cluster_identifier: Optional[
+            "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "AsyncIterator[capo_rds.types.data_group.DataGroup]":
+        _token = marker
+        while True:
+            _response = await self.describe_data_groups(
+                config_overrides=config_overrides,
+                data_group_identifier=data_group_identifier,
+                db_cluster_identifier=db_cluster_identifier,
+                filters=filters,
+                max_records=max_records,
+                marker=_token,
+            )
+            _page = _resolve_path(_response, ("data_groups",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("marker",))
@@ -6227,6 +7312,451 @@ class AsyncRDSClient:
             if not _token:
                 break
 
+    async def describe_db_cluster_group_automated_backup_members(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        db_cluster_group_resource_id: Optional[
+            "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId"
+        ] = None,
+        db_cluster_resource_id: Optional[
+            "capo_rds.types.db_cluster_resource_id.DBClusterResourceId"
+        ] = None,
+        restore_to_time: Optional["capo_rds.types.t_stamp.TStamp"] = None,
+        max_records: Optional[
+            "capo_rds.types.db_cluster_group_max_records.DBClusterGroupMaxRecords"
+        ] = None,
+        marker: Optional[
+            "capo_rds.types.db_cluster_group_marker.DBClusterGroupMarker"
+        ] = None,
+    ) -> "capo_rds.types.describe_db_cluster_group_automated_backup_members_response.DescribeDBClusterGroupAutomatedBackupMembersResponse":
+        """<p>Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time.</p> <p>You must specify <code>RestoreToTime</code>, and either <code>DBClusterGroupIdentifier</code> or <code>DBClusterGroupResourceId</code>.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of the DB cluster group.</p>
+            db_cluster_group_resource_id: <p>The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.</p>
+            db_cluster_resource_id: <p>The resource ID of a DB cluster. If you specify it, Amazon RDS returns only the backup members for that DB cluster.</p>
+            restore_to_time: <p>The point in time for which to list the member DB clusters, in Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters that were members of the DB cluster group at that time.</p> <p>This parameter is required.</p> <p>Constraints: Must be within the restore window of the automated backups of the DB cluster group.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroupAutomatedBackupMembers</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To list the member DB clusters of a DB cluster group at a point in time
+            The following example lists the DB clusters that were members of a DB cluster group at the specified time, from its automated backups.
+
+            >>> await client.describe_db_cluster_group_automated_backup_members(db_cluster_group_resource_id='clustergroup-0123456789abcdef0123456789abcdef', restore_to_time='2026-12-01T09:00:00.000Z')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_db_cluster_group_automated_backup_members_message.DescribeDBClusterGroupAutomatedBackupMembersMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_db_cluster_group_automated_backup_members_response.DescribeDBClusterGroupAutomatedBackupMembersResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_db_cluster_group_automated_backup_members
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_db_cluster_group_automated_backup_members.async_describe_db_cluster_group_automated_backup_members(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DescribeDBClusterGroupAutomatedBackupMembers"),
+        )
+        input_: capo_rds.types.describe_db_cluster_group_automated_backup_members_message.DescribeDBClusterGroupAutomatedBackupMembersMessage = {}
+        if db_cluster_group_identifier is not None:
+            input_["db_cluster_group_identifier"] = db_cluster_group_identifier
+        if db_cluster_group_resource_id is not None:
+            input_["db_cluster_group_resource_id"] = db_cluster_group_resource_id
+        if db_cluster_resource_id is not None:
+            input_["db_cluster_resource_id"] = db_cluster_resource_id
+        if restore_to_time is not None:
+            input_["restore_to_time"] = restore_to_time
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_db_cluster_group_automated_backup_members(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        db_cluster_group_resource_id: Optional[
+            "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId"
+        ] = None,
+        db_cluster_resource_id: Optional[
+            "capo_rds.types.db_cluster_resource_id.DBClusterResourceId"
+        ] = None,
+        restore_to_time: Optional["capo_rds.types.t_stamp.TStamp"] = None,
+        max_records: Optional[
+            "capo_rds.types.db_cluster_group_max_records.DBClusterGroupMaxRecords"
+        ] = None,
+        marker: Optional[
+            "capo_rds.types.db_cluster_group_marker.DBClusterGroupMarker"
+        ] = None,
+    ) -> "AsyncIterator[capo_rds.types.db_cluster_group_automated_backup_member.DBClusterGroupAutomatedBackupMember]":
+        _token = marker
+        while True:
+            _response = await self.describe_db_cluster_group_automated_backup_members(
+                config_overrides=config_overrides,
+                db_cluster_group_identifier=db_cluster_group_identifier,
+                db_cluster_group_resource_id=db_cluster_group_resource_id,
+                db_cluster_resource_id=db_cluster_resource_id,
+                restore_to_time=restore_to_time,
+                max_records=max_records,
+                marker=_token,
+            )
+            _page = _resolve_path(
+                _response, ("db_cluster_group_automated_backup_members",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
+    async def describe_db_cluster_group_automated_backups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        db_cluster_group_resource_id: Optional[
+            "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional[
+            "capo_rds.types.db_cluster_group_max_records.DBClusterGroupMaxRecords"
+        ] = None,
+        marker: Optional[
+            "capo_rds.types.db_cluster_group_marker.DBClusterGroupMarker"
+        ] = None,
+    ) -> "capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse":
+        """<p>Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The user-supplied identifier of the DB cluster group. If you specify it, Amazon RDS returns the automated backups of DB cluster groups with this identifier, including retained automated backups of deleted DB cluster groups.</p> <p>You can't specify both <code>DBClusterGroupIdentifier</code> and <code>DBClusterGroupResourceId</code>.</p>
+            db_cluster_group_resource_id: <p>The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.</p>
+            filters: <p>A filter that specifies one or more automated backups to describe.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroupAutomatedBackups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the automated backups of a DB cluster group
+            The following example retrieves the automated backups of a DB cluster group, including the time range you can restore to.
+
+            >>> await client.describe_db_cluster_group_automated_backups(db_cluster_group_identifier='mydbclustergroup')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_db_cluster_group_automated_backups_message.DescribeDBClusterGroupAutomatedBackupsMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_db_cluster_group_automated_backups
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_db_cluster_group_automated_backups.async_describe_db_cluster_group_automated_backups(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeDBClusterGroupAutomatedBackups")
+        )
+        input_: capo_rds.types.describe_db_cluster_group_automated_backups_message.DescribeDBClusterGroupAutomatedBackupsMessage = {}
+        if db_cluster_group_identifier is not None:
+            input_["db_cluster_group_identifier"] = db_cluster_group_identifier
+        if db_cluster_group_resource_id is not None:
+            input_["db_cluster_group_resource_id"] = db_cluster_group_resource_id
+        if filters is not None:
+            input_["filters"] = filters
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_db_cluster_group_automated_backups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        db_cluster_group_resource_id: Optional[
+            "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional[
+            "capo_rds.types.db_cluster_group_max_records.DBClusterGroupMaxRecords"
+        ] = None,
+        marker: Optional[
+            "capo_rds.types.db_cluster_group_marker.DBClusterGroupMarker"
+        ] = None,
+    ) -> "AsyncIterator[capo_rds.types.db_cluster_group_automated_backup.DBClusterGroupAutomatedBackup]":
+        _token = marker
+        while True:
+            _response = await self.describe_db_cluster_group_automated_backups(
+                config_overrides=config_overrides,
+                db_cluster_group_identifier=db_cluster_group_identifier,
+                db_cluster_group_resource_id=db_cluster_group_resource_id,
+                filters=filters,
+                max_records=max_records,
+                marker=_token,
+            )
+            _page = _resolve_path(_response, ("db_cluster_group_automated_backups",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
+    async def describe_db_cluster_groups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse":
+        """<p>Returns information about DB cluster groups.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of a DB cluster group. If you specify it, Amazon RDS returns only information about that DB cluster group.</p>
+            filters: <p>A filter that specifies one or more DB cluster groups to describe.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe a DB cluster group
+            The following example retrieves the details of a DB cluster group.
+
+            >>> await client.describe_db_cluster_groups(db_cluster_group_identifier='mydbclustergroup')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_db_cluster_groups_message.DescribeDBClusterGroupsMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_db_cluster_groups_response.DescribeDBClusterGroupsResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_db_cluster_groups
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_db_cluster_groups.async_describe_db_cluster_groups(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeDBClusterGroups")
+        )
+        input_: capo_rds.types.describe_db_cluster_groups_message.DescribeDBClusterGroupsMessage = {}
+        if db_cluster_group_identifier is not None:
+            input_["db_cluster_group_identifier"] = db_cluster_group_identifier
+        if filters is not None:
+            input_["filters"] = filters
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_db_cluster_groups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+    ) -> "AsyncIterator[capo_rds.types.db_cluster_group.DBClusterGroup]":
+        _token = marker
+        while True:
+            _response = await self.describe_db_cluster_groups(
+                config_overrides=config_overrides,
+                db_cluster_group_identifier=db_cluster_group_identifier,
+                filters=filters,
+                max_records=max_records,
+                marker=_token,
+            )
+            _page = _resolve_path(_response, ("db_cluster_groups",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
+    async def describe_db_cluster_group_snapshots(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        db_cluster_group_snapshot_identifier: Optional[
+            "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier"
+        ] = None,
+        snapshot_type: Optional[
+            "capo_rds.types.db_cluster_group_snapshot_type.DBClusterGroupSnapshotType"
+        ] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+    ) -> "capo_rds.types.describe_db_cluster_group_snapshots_response.DescribeDBClusterGroupSnapshotsResponse":
+        """<p>Returns information about DB cluster group snapshots.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of a DB cluster group. If you specify it, Amazon RDS returns only snapshots of that DB cluster group.</p>
+            db_cluster_group_snapshot_identifier: <p>The identifier of a DB cluster group snapshot. If you specify it, Amazon RDS returns only information about that snapshot.</p>
+            snapshot_type: <p>The type of DB cluster group snapshots to return.</p> <p>Valid Values:</p> <ul> <li> <p> <code>manual</code> - Snapshots that you created.</p> </li> <li> <p> <code>automated</code> - Snapshots that Amazon RDS created as automated backups.</p> </li> <li> <p> <code>awsbackup</code> - Snapshots that Amazon Web Services Backup created.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroupSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            filters: <p>A filter that specifies one or more DB cluster group snapshots to describe.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault: <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To describe the manual snapshots of a DB cluster group
+            The following example retrieves the manual snapshots of a DB cluster group.
+
+            >>> await client.describe_db_cluster_group_snapshots(db_cluster_group_identifier='mydbclustergroup', snapshot_type='manual')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_db_cluster_group_snapshots_message.DescribeDBClusterGroupSnapshotsMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_db_cluster_group_snapshots_response.DescribeDBClusterGroupSnapshotsResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_db_cluster_group_snapshots
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_db_cluster_group_snapshots.async_describe_db_cluster_group_snapshots(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeDBClusterGroupSnapshots")
+        )
+        input_: capo_rds.types.describe_db_cluster_group_snapshots_message.DescribeDBClusterGroupSnapshotsMessage = {}
+        if db_cluster_group_identifier is not None:
+            input_["db_cluster_group_identifier"] = db_cluster_group_identifier
+        if db_cluster_group_snapshot_identifier is not None:
+            input_["db_cluster_group_snapshot_identifier"] = (
+                db_cluster_group_snapshot_identifier
+            )
+        if snapshot_type is not None:
+            input_["snapshot_type"] = snapshot_type
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+        if filters is not None:
+            input_["filters"] = filters
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_db_cluster_group_snapshots(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        db_cluster_group_snapshot_identifier: Optional[
+            "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier"
+        ] = None,
+        snapshot_type: Optional[
+            "capo_rds.types.db_cluster_group_snapshot_type.DBClusterGroupSnapshotType"
+        ] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+    ) -> (
+        "AsyncIterator[capo_rds.types.db_cluster_group_snapshot.DBClusterGroupSnapshot]"
+    ):
+        _token = marker
+        while True:
+            _response = await self.describe_db_cluster_group_snapshots(
+                config_overrides=config_overrides,
+                db_cluster_group_identifier=db_cluster_group_identifier,
+                db_cluster_group_snapshot_identifier=db_cluster_group_snapshot_identifier,
+                snapshot_type=snapshot_type,
+                max_records=max_records,
+                marker=_token,
+                filters=filters,
+            )
+            _page = _resolve_path(_response, ("db_cluster_group_snapshots",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
+
     async def describe_db_cluster_parameter_groups(
         self,
         *,
@@ -6577,6 +8107,94 @@ class AsyncRDSClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def describe_db_cluster_snapshot_data_groups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_snapshot_identifier: Optional["capo_rds.types.string.String"] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse":
+        """<p>Returns information about the data groups in DB cluster snapshots.</p>
+
+        Args:
+            db_cluster_snapshot_identifier: <p>The identifier of a DB cluster snapshot. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster snapshot.</p>
+            data_group_identifier: <p>The identifier of a data group. If you specify this parameter, Amazon RDS returns only the DB cluster snapshots that contain that data group.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterSnapshotDataGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_snapshot_data_group_not_found_fault.DBClusterSnapshotDataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group in the DB cluster snapshot.</p>
+            capo_rds.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault: <p> <code>DBClusterSnapshotIdentifier</code> doesn't refer to an existing DB cluster snapshot.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.describe_db_cluster_snapshot_data_groups_message.DescribeDBClusterSnapshotDataGroupsMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.describe_db_cluster_snapshot_data_groups
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.describe_db_cluster_snapshot_data_groups.async_describe_db_cluster_snapshot_data_groups(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DescribeDBClusterSnapshotDataGroups")
+        )
+        input_: capo_rds.types.describe_db_cluster_snapshot_data_groups_message.DescribeDBClusterSnapshotDataGroupsMessage = {}
+        if db_cluster_snapshot_identifier is not None:
+            input_["db_cluster_snapshot_identifier"] = db_cluster_snapshot_identifier
+        if data_group_identifier is not None:
+            input_["data_group_identifier"] = data_group_identifier
+        if max_records is not None:
+            input_["max_records"] = max_records
+        if marker is not None:
+            input_["marker"] = marker
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_describe_db_cluster_snapshot_data_groups(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        db_cluster_snapshot_identifier: Optional["capo_rds.types.string.String"] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.marker.Marker"] = None,
+    ) -> "AsyncIterator[capo_rds.types.db_cluster_snapshot_data_group.DBClusterSnapshotDataGroup]":
+        _token = marker
+        while True:
+            _response = await self.describe_db_cluster_snapshot_data_groups(
+                config_overrides=config_overrides,
+                db_cluster_snapshot_identifier=db_cluster_snapshot_identifier,
+                data_group_identifier=data_group_identifier,
+                max_records=max_records,
+                marker=_token,
+            )
+            _page = _resolve_path(_response, ("db_cluster_snapshot_data_groups",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("marker",))
+            if not _token:
+                break
 
     async def describe_db_cluster_snapshots(
         self,
@@ -10488,7 +12106,12 @@ class AsyncRDSClient:
 
         Raises:
             capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault: <p> <code>BlueGreenDeploymentIdentifier</code> doesn't refer to an existing blue/green deployment.</p>
+            capo_rds.errors.branch_not_found_fault.BranchNotFoundFault: <p>The specified branch doesn't exist.</p>
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
             capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault: <p> <code>DBCapacityReservationIdentifier</code> doesn't refer to an existing DB capacity reservation.</p>
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault: <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
             capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
             capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault: <p> <code>DBInstanceIdentifier</code> doesn't refer to an existing DB instance.</p>
             capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault: <p>The DB proxy endpoint doesn't exist.</p>
@@ -10779,6 +12402,72 @@ class AsyncRDSClient:
         await response.response.aclose()
         return response.output
 
+    async def modify_data_group(
+        self,
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        data_group_identifier: Optional[
+            "capo_rds.types.data_group_identifier.DataGroupIdentifier"
+        ] = None,
+        enable_endpoint: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        data_group_endpoint_name: Optional[
+            "capo_rds.types.data_group_endpoint_name.DataGroupEndpointName"
+        ] = None,
+    ) -> "capo_rds.types.modify_data_group_result.ModifyDataGroupResult":
+        """<p>Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it.</p> <p>You can modify a data group only when its status is <code>active</code>. To move a data group to another DB cluster, use <code>MoveDataGroup</code>.</p>
+
+        Args:
+            data_group_identifier: <p>The data group to modify. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+            enable_endpoint: <p>Specifies whether to enable the data group endpoint. To enable the endpoint, specify <code>true</code> and <code>DataGroupEndpointName</code>. To disable it, specify <code>false</code>.</p>
+            data_group_endpoint_name: <p>The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region.</p> <p>To rename an existing endpoint, specify the new name without <code>EnableEndpoint</code>.</p>
+
+        Raises:
+            capo_rds.errors.data_group_endpoint_already_exists_fault.DataGroupEndpointAlreadyExistsFault: <p>The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.</p>
+            capo_rds.errors.data_group_endpoint_name_required_fault.DataGroupEndpointNameRequiredFault: <p>You must specify <code>DataGroupEndpointName</code> when you enable the data group endpoint.</p>
+            capo_rds.errors.data_group_endpoint_quota_exceeded_fault.DataGroupEndpointQuotaExceededFault: <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault: <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.modify_data_group_message.ModifyDataGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.modify_data_group_result.ModifyDataGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.modify_data_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.modify_data_group.async_modify_data_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ModifyDataGroup")
+        )
+        input_: capo_rds.types.modify_data_group_message.ModifyDataGroupMessage = {}
+        if data_group_identifier is not None:
+            input_["data_group_identifier"] = data_group_identifier
+        if enable_endpoint is not None:
+            input_["enable_endpoint"] = enable_endpoint
+        if data_group_endpoint_name is not None:
+            input_["data_group_endpoint_name"] = data_group_endpoint_name
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def modify_db_capacity_reservation(
         self,
         *,
@@ -10963,6 +12652,9 @@ class AsyncRDSClient:
             "capo_rds.types.boolean_optional.BooleanOptional"
         ] = None,
         db_subnet_group_name: Optional["capo_rds.types.string.String"] = None,
+        db_cluster_group_upgrade_wave: Optional[
+            "capo_rds.types.integer_optional.IntegerOptional"
+        ] = None,
     ) -> "capo_rds.types.modify_db_cluster_result.ModifyDBClusterResult":
         """<p>Modifies the settings of an Amazon Aurora DB cluster or a Multi-AZ DB cluster. You can change one or more settings by specifying these parameters and the new values in the request.</p> <p>To change the VPC networking configuration of an Aurora PostgreSQL DB cluster, see <code>EnableVPCNetworking</code>. To move an Aurora MySQL or Aurora PostgreSQL DB cluster to a different DB subnet group, in the same VPC or a different VPC, see <code>DBSubnetGroupName</code>.</p> <p>For more information on Amazon Aurora DB clusters, see <a href=\"https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html\"> What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>For more information on Multi-AZ DB clusters, see <a href=\"https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html\"> Multi-AZ DB cluster deployments</a> in the <i>Amazon RDS User Guide</i>.</p>
 
@@ -11017,6 +12709,7 @@ class AsyncRDSClient:
             enable_internet_access_gateway: <p>Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC.</p> <p>Set to <code>true</code> together with <code>EnableVPCNetworking</code> set to <code>false</code> to move the DB cluster out of its VPC. Set to <code>false</code> together with <code>EnableVPCNetworking</code> set to <code>true</code> to move the DB cluster into a VPC. A DB cluster can't use VPC networking and an internet access gateway at the same time.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>
             enable_vpc_networking: <p>Specifies whether VPC networking is enabled for the DB cluster. Set to <code>false</code> to disable VPC networking for the DB cluster.</p> <p>A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set <code>EnableInternetAccessGateway</code> and <code>EnableIAMDatabaseAuthentication</code> to <code>true</code>, and set <code>MasterUserAuthenticationType</code> to <code>iam-db-auth</code>.</p> <p>Set to <code>true</code> to re-enable VPC networking for a DB cluster that uses an internet access gateway. You can also specify <code>DBSubnetGroupName</code>, <code>VpcSecurityGroupIds</code>, and <code>NetworkType</code>.</p> <p>The change is applied during the next maintenance window unless <code>ApplyImmediately</code> is enabled.</p> <p>To move a DB cluster that already uses VPC networking to a different DB subnet group, you don't need to set this parameter. Specify <code>DBSubnetGroupName</code> instead.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>
             db_subnet_group_name: <p>The DB subnet group for the DB cluster.</p> <p>Specify this parameter for one of these purposes:</p> <ul> <li> <p>To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC networking to a different DB subnet group. The new DB subnet group can be in the same VPC or in a different VPC.</p> </li> <li> <p>To enable VPC networking for an Aurora PostgreSQL DB cluster that uses an internet access gateway. Set <code>EnableVPCNetworking</code> to <code>true</code> and <code>EnableInternetAccessGateway</code> to <code>false</code>.</p> </li> </ul> <p>When you move a DB cluster to a different DB subnet group, you don't need to set <code>EnableVPCNetworking</code>. If you set it to <code>false</code>, Aurora rejects the request. Security groups in <code>VpcSecurityGroupIds</code> must belong to the VPC of the new DB subnet group. If you don't specify <code>VpcSecurityGroupIds</code>, the DB cluster uses the default security group of that VPC. If you don't specify <code>NetworkType</code>, the DB cluster uses <code>IPV4</code>. Both defaults apply even if the DB cluster stays in the same VPC.</p> <p>An outage occurs during the move. The DB cluster uses VPC networking before, during, and after the move, and the move doesn't turn on an internet access gateway. If you specify the DB subnet group that the DB cluster already uses, the DB cluster isn't moved. The change is applied during the next maintenance window unless <code>ApplyImmediately</code> is enabled.</p> <p>Aurora rejects the move if the DB cluster:</p> <ul> <li> <p>Is a member of an Aurora global database.</p> </li> <li> <p>Uses Aurora Limitless Database.</p> </li> <li> <p>Is a cross-Region or in-Region read replica, or is the source of one. Aurora Replicas in the DB cluster don't block the move.</p> </li> <li> <p>Has enhanced binlog (Aurora MySQL), enhanced logical replication (Aurora PostgreSQL), or Babelfish turned on.</p> </li> <li> <p>Is a target of an RDS Proxy.</p> </li> <li> <p>Is part of a blue/green deployment.</p> </li> <li> <p>Is the source of a zero-ETL integration.</p> </li> <li> <p>Has a database activity stream that isn't stopped.</p> </li> </ul> <p>The move also fails if the DB cluster is switching to a different DB cluster parameter group, or if a change to enhanced binlog, enhanced logical replication, or Babelfish is pending in its DB cluster parameter group. Apply the change, and reboot if required, before you move the DB cluster.</p> <p>If the move fails, Aurora returns the DB cluster to its original DB subnet group and cancels the change. To try again, call <code>ModifyDBCluster</code> again.</p> <p>Aurora can't always return the DB cluster. If the move fails after Aurora starts to update the DB cluster endpoints, or if the rollback fails, the change doesn't complete. If Aurora can't restore the original network configuration, the DB instances in the DB cluster enter the <code>incompatible-network</code> state. In these cases, contact Amazon Web Services Support.</p> <p>Valid for Cluster Type: Aurora DB clusters only</p> <p>Default: If you don't specify this parameter when you enable VPC networking, the DB cluster uses the default DB subnet group for your Amazon Web Services account.</p> <p>Constraints: The DB subnet group must contain a subnet in each Availability Zone that the DB instances in the DB cluster are located in.</p> <p>Example: <code>mydbsubnetgroup</code> </p>
+            db_cluster_group_upgrade_wave: <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p> <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p> <p>Constraints: Must be a value from 1 to 10.</p>
 
         Raises:
             capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault: <p>The user already has a DB cluster with the given identifier.</p>
@@ -11211,6 +12904,8 @@ class AsyncRDSClient:
             input_["enable_vpc_networking"] = enable_vpc_networking
         if db_subnet_group_name is not None:
             input_["db_subnet_group_name"] = db_subnet_group_name
+        if db_cluster_group_upgrade_wave is not None:
+            input_["db_cluster_group_upgrade_wave"] = db_cluster_group_upgrade_wave
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -11279,6 +12974,128 @@ class AsyncRDSClient:
             input_["static_members"] = static_members
         if excluded_members is not None:
             input_["excluded_members"] = excluded_members
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def modify_db_cluster_group(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        preferred_maintenance_window: Optional["capo_rds.types.string.String"] = None,
+        preferred_backup_window: Optional["capo_rds.types.string.String"] = None,
+        backup_retention_period: Optional[
+            "capo_rds.types.integer_optional.IntegerOptional"
+        ] = None,
+        copy_tags_to_snapshot: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        deletion_protection: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        enable_routing: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        routing_endpoint_configuration: Optional[
+            "capo_rds.types.routing_endpoint_configuration.RoutingEndpointConfiguration"
+        ] = None,
+        engine_version: Optional["capo_rds.types.string.String"] = None,
+        apply_immediately: Optional["capo_rds.types.boolean.Boolean"] = None,
+        admin_username: Optional["capo_rds.types.string.String"] = None,
+        admin_user_password: Optional[
+            "capo_rds.types.sensitive_string.SensitiveString"
+        ] = None,
+    ) -> "capo_rds.types.modify_db_cluster_group_result.ModifyDBClusterGroupResult":
+        """<p>Modifies the settings of a DB cluster group.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of the DB cluster group to modify.</p>
+            preferred_maintenance_window: <p>The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</p> <p>The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.</p>
+            preferred_backup_window: <p>The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>hh24:mi-hh24:mi</code> </p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group or the preferred maintenance window of any member DB cluster.</p>
+            backup_retention_period: <p>The number of days for which automated backups of the DB cluster group are retained.</p> <p>Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.</p>
+            copy_tags_to_snapshot: <p>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.</p>
+            deletion_protection: <p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.</p>
+            enable_routing: <p>Specifies whether to enable or disable routing for the DB cluster group.</p> <p>When you enable routing, you must specify <code>VpcSubnetIds</code> in <code>RoutingEndpointConfiguration</code>.</p>
+            routing_endpoint_configuration: <p>The settings of the routing endpoint. Specify this parameter with <code>EnableRouting</code> set to <code>true</code>, including <code>VpcSubnetIds</code>, or to change <code>Parameters</code> while routing is enabled.</p>
+            engine_version: <p>The engine version to upgrade the member DB clusters of the DB cluster group to. Until the upgrade is applied, the version is shown in the <code>PendingModifiedValues</code> of the DB cluster group.</p>
+            apply_immediately: <p>Specifies whether to apply the engine version upgrade as soon as possible, regardless of the <code>PreferredMaintenanceWindow</code> setting for the DB cluster group. If this parameter is disabled, the upgrade is applied during the next maintenance window.</p> <p>Default: <code>false</code> </p>
+            admin_username: <p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUsername</code>, you must also specify <code>AdminUserPassword</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>
+            admin_user_password: <p>The password for the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUserPassword</code>, you must also specify <code>AdminUsername</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_already_exists_fault.DBClusterGroupAlreadyExistsFault: <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault: <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.invalid_subnet.InvalidSubnet: <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To change the backup settings of a DB cluster group
+            The following example changes the backup retention period and the preferred backup window of a DB cluster group.
+
+            >>> await client.modify_db_cluster_group(db_cluster_group_identifier='mydbclustergroup', backup_retention_period=14, preferred_backup_window='04:00-04:30')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.modify_db_cluster_group_message.ModifyDBClusterGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.modify_db_cluster_group_result.ModifyDBClusterGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.modify_db_cluster_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.modify_db_cluster_group.async_modify_db_cluster_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_rds.types.modify_db_cluster_group_message.ModifyDBClusterGroupMessage",
+        ) -> dict[str, Any]:
+            import capo_rds.types.modify_db_cluster_group_message
+
+            return capo_rds.types.modify_db_cluster_group_message.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("ModifyDBClusterGroup", redact_input=_redact_input),
+        )
+        input_: capo_rds.types.modify_db_cluster_group_message.ModifyDBClusterGroupMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier
+        }
+        if preferred_maintenance_window is not None:
+            input_["preferred_maintenance_window"] = preferred_maintenance_window
+        if preferred_backup_window is not None:
+            input_["preferred_backup_window"] = preferred_backup_window
+        if backup_retention_period is not None:
+            input_["backup_retention_period"] = backup_retention_period
+        if copy_tags_to_snapshot is not None:
+            input_["copy_tags_to_snapshot"] = copy_tags_to_snapshot
+        if deletion_protection is not None:
+            input_["deletion_protection"] = deletion_protection
+        if enable_routing is not None:
+            input_["enable_routing"] = enable_routing
+        if routing_endpoint_configuration is not None:
+            input_["routing_endpoint_configuration"] = routing_endpoint_configuration
+        if engine_version is not None:
+            input_["engine_version"] = engine_version
+        if apply_immediately is not None:
+            input_["apply_immediately"] = apply_immediately
+        if admin_username is not None:
+            input_["admin_username"] = admin_username
+        if admin_user_password is not None:
+            input_["admin_user_password"] = admin_user_password
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -12649,6 +14466,7 @@ class AsyncRDSClient:
         description: Optional[
             "capo_rds.types.integration_description.IntegrationDescription"
         ] = None,
+        data_rules: Optional["capo_rds.types.data_rules.DataRules"] = None,
     ) -> "capo_rds.types.integration.Integration":
         """<p>Modifies a zero-ETL integration with Amazon Redshift.</p>
 
@@ -12657,6 +14475,7 @@ class AsyncRDSClient:
             integration_name: <p>A new name for the integration.</p>
             data_filter: <p>A new data filter for the integration. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Zero_ETL_Filtering.html">Data filtering for Aurora zero-ETL integrations with Amazon Redshift</a> or <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html">Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift</a>.</p>
             description: <p>A new description for the integration.</p>
+            data_rules: <p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
 
         Raises:
             capo_rds.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault: <p>A conflicting conditional operation is currently in progress against this resource. Typically occurs when there are multiple requests being made to the same resource at the same time, and these requests conflict with each other.</p>
@@ -12696,6 +14515,8 @@ class AsyncRDSClient:
             input_["data_filter"] = data_filter
         if description is not None:
             input_["description"] = description
+        if data_rules is not None:
+            input_["data_rules"] = data_rules
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -12885,6 +14706,68 @@ class AsyncRDSClient:
             input_["rotate_master_user_password"] = rotate_master_user_password
         if master_user_secret_kms_key_id is not None:
             input_["master_user_secret_kms_key_id"] = master_user_secret_kms_key_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def move_data_group(
+        self,
+        data_group_identifier: "capo_rds.types.data_group_identifier.DataGroupIdentifier",
+        move_operation: "capo_rds.types.move_data_group_operation.MoveDataGroupOperation",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        target_db_cluster_identifier: Optional[
+            "capo_rds.types.db_cluster_identifier.DBClusterIdentifier"
+        ] = None,
+    ) -> "capo_rds.types.move_data_group_result.MoveDataGroupResult":
+        """<p>Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region.</p> <p>A move has two steps. First, run <code>prepare-move</code>. When the data group status is <code>ready-to-move</code>, run <code>execute-move</code> with the same target DB cluster to complete the move. To cancel a move before you execute it, run <code>cancel-move</code>.</p>
+
+        Args:
+            data_group_identifier: <p>The data group to move. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+            move_operation: <p>The move step to run.</p> <p>Valid Values:</p> <ul> <li> <p> <code>prepare-move</code> – Prepares the target DB cluster for the data group. The data group status changes to <code>preparing-for-move</code>, and then to <code>ready-to-move</code>.</p> </li> <li> <p> <code>execute-move</code> – Moves the data group to the target DB cluster. Specify the same <code>TargetDBClusterIdentifier</code> that you specified for <code>prepare-move</code>.</p> </li> <li> <p> <code>cancel-move</code> – Cancels a move before you execute it, when the data group status is <code>preparing-for-move</code> or <code>ready-to-move</code>. The data group returns to <code>active</code> on its current DB cluster. You can't cancel a move after the status is <code>move-in-progress</code>.</p> </li> </ul>
+            target_db_cluster_identifier: <p>The identifier of the DB cluster to move the data group to.</p> <p>Required for <code>prepare-move</code> and <code>execute-move</code>. For <code>execute-move</code>, specify the same DB cluster that you specified for <code>prepare-move</code>.</p>
+
+        Raises:
+            capo_rds.errors.data_group_endpoint_quota_exceeded_fault.DataGroupEndpointQuotaExceededFault: <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+            capo_rds.errors.data_group_name_in_use_fault.DataGroupNameInUseFault: <p>The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.</p>
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+            capo_rds.errors.data_group_quota_exceeded_fault.DataGroupQuotaExceededFault: <p>The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.invalid_data_group_state_fault.InvalidDataGroupStateFault: <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault: <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.move_data_group_message.MoveDataGroupMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.move_data_group_result.MoveDataGroupResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.move_data_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.move_data_group.async_move_data_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("MoveDataGroup")
+        )
+        input_: capo_rds.types.move_data_group_message.MoveDataGroupMessage = {
+            "data_group_identifier": data_group_identifier,
+            "move_operation": move_operation,
+        }
+        if target_db_cluster_identifier is not None:
+            input_["target_db_cluster_identifier"] = target_db_cluster_identifier
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -13346,6 +15229,62 @@ class AsyncRDSClient:
         await response.response.aclose()
         return response.output
 
+    async def remove_db_cluster_from_db_cluster_group(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        db_cluster_identifier: "capo_rds.types.string.String",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+    ) -> None:
+        """<p>Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier of the DB cluster group to remove the DB cluster from.</p>
+            db_cluster_identifier: <p>The identifier of the DB cluster to remove from the DB cluster group.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault: <p>The requested operation can't be performed while the cluster is in this state.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To remove a DB cluster from a DB cluster group
+            The following example removes a DB cluster from a DB cluster group.
+
+            >>> await client.remove_db_cluster_from_db_cluster_group(db_cluster_group_identifier='mydbclustergroup', db_cluster_identifier='mydbcluster3')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.remove_db_cluster_from_db_cluster_group_message.RemoveDBClusterFromDBClusterGroupMessage]",
+        ) -> AsyncOperationResponse[None]:
+            import capo_rds._operations.amazon_rd_sv19.remove_db_cluster_from_db_cluster_group
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.remove_db_cluster_from_db_cluster_group.async_remove_db_cluster_from_db_cluster_group(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RemoveDBClusterFromDBClusterGroup")
+        )
+        input_: capo_rds.types.remove_db_cluster_from_db_cluster_group_message.RemoveDBClusterFromDBClusterGroupMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier,
+            "db_cluster_identifier": db_cluster_identifier,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def remove_from_global_cluster(
         self,
         *,
@@ -13595,7 +15534,12 @@ class AsyncRDSClient:
 
         Raises:
             capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault: <p> <code>BlueGreenDeploymentIdentifier</code> doesn't refer to an existing blue/green deployment.</p>
+            capo_rds.errors.branch_not_found_fault.BranchNotFoundFault: <p>The specified branch doesn't exist.</p>
+            capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault: <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
             capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault: <p> <code>DBCapacityReservationIdentifier</code> doesn't refer to an existing DB capacity reservation.</p>
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault: <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
             capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault: <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
             capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault: <p> <code>DBInstanceIdentifier</code> doesn't refer to an existing DB instance.</p>
             capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault: <p>The DB proxy endpoint doesn't exist.</p>
@@ -14132,6 +16076,9 @@ class AsyncRDSClient:
         associated_roles: Optional[
             "capo_rds.types.db_cluster_associated_roles.DBClusterAssociatedRoles"
         ] = None,
+        data_group_restore_configurations: Optional[
+            "capo_rds.types.data_group_restore_configuration_list.DataGroupRestoreConfigurationList"
+        ] = None,
     ) -> "capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult":
         """<p>Creates a new DB cluster from a DB snapshot or DB cluster snapshot.</p> <p>The target DB cluster is created from the source snapshot with a default configuration. If you don't specify a security group, the new DB cluster is associated with the default security group.</p> <p>You can use the <code>EnableVPCNetworking</code> and <code>EnableInternetAccessGateway</code> parameters together to restore an Aurora PostgreSQL cluster without VPC networking and with internet-based connectivity. These two parameters must always be specified together. Set <code>EnableVPCNetworking</code> to <code>false</code> to disable the VPC network interface (ENI) for the cluster. <code>EnableInternetAccessGateway</code> enables internet-based connectivity through an internet access gateway. IAM database authentication is required and must be enabled using <code>EnableIAMDatabaseAuthentication</code>. Once the cluster is restored, you need to modify the DB cluster to update <code>MasterUserAuthenticationType</code> to <code>iam-db-auth</code>. </p> <p>You can use the <code>AssociatedRoles</code> parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster when you restore it from a snapshot.</p> <note> <p>This operation only restores the DB cluster, not the DB instances for that DB cluster. You must invoke the <code>CreateDBInstance</code> operation to create DB instances for the restored DB cluster, specifying the identifier of the restored DB cluster in <code>DBClusterIdentifier</code>. You can create DB instances only after the <code>RestoreDBClusterFromSnapshot</code> operation has completed and the DB cluster is available.</p> </note> <p>For more information on Amazon Aurora DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"> What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>For more information on Multi-AZ DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"> Multi-AZ DB cluster deployments</a> in the <i>Amazon RDS User Guide.</i> </p>
 
@@ -14176,6 +16123,7 @@ class AsyncRDSClient:
             enable_vpc_networking: <p>Specifies whether to enable VPC networking for the restored DB cluster. Set this parameter to <code>false</code> to create a cluster without the VPC network interface (ENI).</p> <p>This parameter must be used together with <code>EnableInternetAccessGateway</code>. When both parameters are specified, IAM database authentication is required. You must also specify <code>EnableIAMDatabaseAuthentication</code>.</p> <p>Valid for Cluster Type: Aurora PostgreSQL clusters</p>
             enable_internet_access_gateway: <p>Specifies that the restored DB cluster should use internet-based connectivity through an internet access gateway. This allows clients to connect to the cluster over the internet without requiring a VPC.</p> <p>This parameter must be used together with <code>EnableVPCNetworking</code> set to <code>false</code>. When both parameters are specified, IAM database authentication is required. You must also specify <code>EnableIAMDatabaseAuthentication</code>.</p> <p>Valid for Cluster Type: Aurora PostgreSQL clusters</p>
             associated_roles: <p>A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored from a snapshot. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as <code>s3Import</code>, <code>s3Export</code>, or <code>Lambda</code>).</p> <p>Valid for Cluster Type: Aurora DB clusters only</p>
+            data_group_restore_configurations: <p>A list of the data groups to restore, with optional encryption settings for each one.</p> <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
 
         Raises:
             capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault: <p>The user already has a DB cluster with the given identifier.</p>
@@ -14342,6 +16290,340 @@ class AsyncRDSClient:
             input_["enable_internet_access_gateway"] = enable_internet_access_gateway
         if associated_roles is not None:
             input_["associated_roles"] = associated_roles
+        if data_group_restore_configurations is not None:
+            input_["data_group_restore_configurations"] = (
+                data_group_restore_configurations
+            )
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def restore_db_cluster_group_from_snapshot(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        db_cluster_group_snapshot_identifier: "capo_rds.types.db_cluster_group_snapshot_identifier.DBClusterGroupSnapshotIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        member_cluster_provisioning_configuration: Optional[
+            "capo_rds.types.member_cluster_provisioning_configuration.MemberClusterProvisioningConfiguration"
+        ] = None,
+        member_cluster_overrides: Optional[
+            "capo_rds.types.member_cluster_override_list.MemberClusterOverrideList"
+        ] = None,
+        preferred_maintenance_window: Optional[
+            "capo_rds.types.maintenance_window.MaintenanceWindow"
+        ] = None,
+        copy_tags_to_snapshot: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        preferred_backup_window: Optional[
+            "capo_rds.types.backup_window.BackupWindow"
+        ] = None,
+        backup_retention_period: Optional[
+            "capo_rds.types.integer_optional.IntegerOptional"
+        ] = None,
+        deletion_protection: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        enable_routing: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        routing_endpoint_configuration: Optional[
+            "capo_rds.types.routing_endpoint_configuration.RoutingEndpointConfiguration"
+        ] = None,
+        tags: Optional["capo_rds.types.tag_list.TagList"] = None,
+        tag_specifications: Optional[
+            "capo_rds.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+        admin_username: Optional["capo_rds.types.string.String"] = None,
+        admin_user_password: Optional[
+            "capo_rds.types.sensitive_string.SensitiveString"
+        ] = None,
+    ) -> "capo_rds.types.restore_db_cluster_group_from_snapshot_result.RestoreDBClusterGroupFromSnapshotResult":
+        """<p>Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with <code>CreateDBInstance</code>.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier for the new DB cluster group. This parameter is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>First character must be a letter.</p> </li> <li> <p>Can't end with a hyphen or contain two consecutive hyphens.</p> </li> <li> <p>Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.</p> </li> </ul>
+            member_cluster_provisioning_configuration: <p>The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use <code>MemberClusterOverrides</code>.</p>
+            member_cluster_overrides: <p>A list of per-DB cluster settings that override <code>MemberClusterProvisioningConfiguration</code> for specific source DB clusters.</p>
+            preferred_maintenance_window: <p>The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p> <p>Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</p> <p>The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.</p>
+            copy_tags_to_snapshot: <p>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.</p>
+            preferred_backup_window: <p>The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>hh24:mi-hh24:mi</code> </p> <p>Default: The preferred backup window stored in the DB cluster group snapshot.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.</p>
+            backup_retention_period: <p>The number of days for which automated backups of the restored DB cluster group are retained.</p> <p>Default: The backup retention period stored in the DB cluster group snapshot.</p> <p>Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.</p>
+            deletion_protection: <p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.</p>
+            enable_routing: <p>Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster.</p> <p>When you enable routing, you must specify <code>VpcSubnetIds</code> in <code>RoutingEndpointConfiguration</code>, and you must specify <code>AdminUsername</code> and <code>AdminUserPassword</code>.</p> <p>Default: <code>false</code>, even when routing is enabled on the source DB cluster group.</p>
+            routing_endpoint_configuration: <p>The settings of the routing endpoint. Specify this parameter only when <code>EnableRouting</code> is <code>true</code>, and include <code>VpcSubnetIds</code>.</p>
+            tags: <p>Tags to assign to the restored DB cluster group.</p>
+            tag_specifications: <p>Tags to assign to resources associated with the DB cluster group.</p>
+            admin_username: <p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source.</p>
+            admin_user_password: <p>The password for the admin user. If you specify this parameter without <code>AdminUsername</code>, it changes the password of the admin user that the restored DB cluster group inherits from the source.</p>
+            db_cluster_group_snapshot_identifier: <p>The identifier of the DB cluster group snapshot to restore from.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault: <p>The user already has a DB cluster with the given identifier.</p>
+            capo_rds.errors.db_cluster_group_already_exists_fault.DBClusterGroupAlreadyExistsFault: <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+            capo_rds.errors.db_cluster_group_quota_exceeded_fault.DBClusterGroupQuotaExceededFault: <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+            capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault: <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+            capo_rds.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault: <p>The user attempted to create a new DB cluster and the user has already reached the maximum allowed DB cluster quota.</p>
+            capo_rds.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault: <p> <code>DBSubnetGroupName</code> doesn't refer to an existing DB subnet group.</p>
+            capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault: <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+            capo_rds.errors.invalid_db_cluster_group_snapshot_state_fault.InvalidDBClusterGroupSnapshotStateFault: <p>The DB cluster group snapshot isn't in a valid state.</p>
+            capo_rds.errors.invalid_subnet.InvalidSubnet: <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+            capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault: <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
+            capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault: <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To restore a DB cluster group from a snapshot
+            The following example restores a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates one DB cluster for each member DB cluster snapshot.
+
+            >>> await client.restore_db_cluster_group_from_snapshot(db_cluster_group_identifier='mydbclustergroup-restored', db_cluster_group_snapshot_identifier='mydbclustergroup-snapshot', member_cluster_provisioning_configuration={'DBSubnetGroupName': 'mydbsubnetgroup', 'DeletionProtection': True})
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.restore_db_cluster_group_from_snapshot_message.RestoreDBClusterGroupFromSnapshotMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.restore_db_cluster_group_from_snapshot_result.RestoreDBClusterGroupFromSnapshotResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.restore_db_cluster_group_from_snapshot
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.restore_db_cluster_group_from_snapshot.async_restore_db_cluster_group_from_snapshot(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_rds.types.restore_db_cluster_group_from_snapshot_message.RestoreDBClusterGroupFromSnapshotMessage",
+        ) -> dict[str, Any]:
+            import capo_rds.types.restore_db_cluster_group_from_snapshot_message
+
+            return capo_rds.types.restore_db_cluster_group_from_snapshot_message.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "RestoreDBClusterGroupFromSnapshot", redact_input=_redact_input
+            ),
+        )
+        input_: capo_rds.types.restore_db_cluster_group_from_snapshot_message.RestoreDBClusterGroupFromSnapshotMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier,
+            "db_cluster_group_snapshot_identifier": db_cluster_group_snapshot_identifier,
+        }
+        if member_cluster_provisioning_configuration is not None:
+            input_["member_cluster_provisioning_configuration"] = (
+                member_cluster_provisioning_configuration
+            )
+        if member_cluster_overrides is not None:
+            input_["member_cluster_overrides"] = member_cluster_overrides
+        if preferred_maintenance_window is not None:
+            input_["preferred_maintenance_window"] = preferred_maintenance_window
+        if copy_tags_to_snapshot is not None:
+            input_["copy_tags_to_snapshot"] = copy_tags_to_snapshot
+        if preferred_backup_window is not None:
+            input_["preferred_backup_window"] = preferred_backup_window
+        if backup_retention_period is not None:
+            input_["backup_retention_period"] = backup_retention_period
+        if deletion_protection is not None:
+            input_["deletion_protection"] = deletion_protection
+        if enable_routing is not None:
+            input_["enable_routing"] = enable_routing
+        if routing_endpoint_configuration is not None:
+            input_["routing_endpoint_configuration"] = routing_endpoint_configuration
+        if tags is not None:
+            input_["tags"] = tags
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+        if admin_username is not None:
+            input_["admin_username"] = admin_username
+        if admin_user_password is not None:
+            input_["admin_user_password"] = admin_user_password
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def restore_db_cluster_group_to_point_in_time(
+        self,
+        db_cluster_group_identifier: "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        member_cluster_provisioning_configuration: Optional[
+            "capo_rds.types.member_cluster_provisioning_configuration.MemberClusterProvisioningConfiguration"
+        ] = None,
+        member_cluster_overrides: Optional[
+            "capo_rds.types.member_cluster_override_list.MemberClusterOverrideList"
+        ] = None,
+        preferred_maintenance_window: Optional[
+            "capo_rds.types.maintenance_window.MaintenanceWindow"
+        ] = None,
+        copy_tags_to_snapshot: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        preferred_backup_window: Optional[
+            "capo_rds.types.backup_window.BackupWindow"
+        ] = None,
+        backup_retention_period: Optional[
+            "capo_rds.types.integer_optional.IntegerOptional"
+        ] = None,
+        deletion_protection: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        enable_routing: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+        routing_endpoint_configuration: Optional[
+            "capo_rds.types.routing_endpoint_configuration.RoutingEndpointConfiguration"
+        ] = None,
+        tags: Optional["capo_rds.types.tag_list.TagList"] = None,
+        tag_specifications: Optional[
+            "capo_rds.types.tag_specification_list.TagSpecificationList"
+        ] = None,
+        admin_username: Optional["capo_rds.types.string.String"] = None,
+        admin_user_password: Optional[
+            "capo_rds.types.sensitive_string.SensitiveString"
+        ] = None,
+        source_db_cluster_group_identifier: Optional[
+            "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+        ] = None,
+        source_db_cluster_group_resource_id: Optional[
+            "capo_rds.types.db_cluster_group_resource_id.DBClusterGroupResourceId"
+        ] = None,
+        restore_to_time: Optional["capo_rds.types.t_stamp.TStamp"] = None,
+        use_latest_restorable_time: Optional[
+            "capo_rds.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_rds.types.restore_db_cluster_group_to_point_in_time_result.RestoreDBClusterGroupToPointInTimeResult":
+        """<p>Restores a DB cluster group to a specified point in time. Amazon RDS creates a new DB cluster group and a new DB cluster for each DB cluster that was a member of the source DB cluster group at that time. The source DB cluster group is not affected. The restored DB clusters have no DB instances. Add DB instances to them with <code>CreateDBInstance</code>.</p>
+
+        Args:
+            db_cluster_group_identifier: <p>The identifier for the new DB cluster group. This parameter is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>First character must be a letter.</p> </li> <li> <p>Can't end with a hyphen or contain two consecutive hyphens.</p> </li> <li> <p>Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.</p> </li> </ul>
+            member_cluster_provisioning_configuration: <p>The settings to use for every DB cluster that Amazon RDS creates in the restored DB cluster group. To use different settings for specific DB clusters, use <code>MemberClusterOverrides</code>.</p>
+            member_cluster_overrides: <p>A list of per-DB cluster settings that override <code>MemberClusterProvisioningConfiguration</code> for specific source DB clusters.</p>
+            preferred_maintenance_window: <p>The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p> <p>Default: The preferred maintenance window of the source DB cluster group.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</p> <p>The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.</p>
+            copy_tags_to_snapshot: <p>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.</p>
+            preferred_backup_window: <p>The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>hh24:mi-hh24:mi</code> </p> <p>Default: The preferred backup window of the source DB cluster group.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.</p>
+            backup_retention_period: <p>The number of days for which automated backups of the restored DB cluster group are retained.</p> <p>Default: The backup retention period of the source DB cluster group.</p> <p>Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.</p>
+            deletion_protection: <p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.</p>
+            enable_routing: <p>Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster.</p> <p>When you enable routing, you must specify <code>VpcSubnetIds</code> in <code>RoutingEndpointConfiguration</code>, and you must specify <code>AdminUsername</code> and <code>AdminUserPassword</code>.</p> <p>Default: <code>false</code>, even when routing is enabled on the source DB cluster group.</p>
+            routing_endpoint_configuration: <p>The settings of the routing endpoint. Specify this parameter only when <code>EnableRouting</code> is <code>true</code>, and include <code>VpcSubnetIds</code>.</p>
+            tags: <p>Tags to assign to the restored DB cluster group.</p>
+            tag_specifications: <p>Tags to assign to resources associated with the DB cluster group.</p>
+            admin_username: <p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>You can specify this parameter only when the source has no admin user. Otherwise, the restored DB cluster group uses the admin user of the source.</p>
+            admin_user_password: <p>The password for the admin user. If you specify this parameter without <code>AdminUsername</code>, it changes the password of the admin user that the restored DB cluster group inherits from the source.</p>
+            source_db_cluster_group_identifier: <p>The identifier of the source DB cluster group. Specify either <code>SourceDBClusterGroupIdentifier</code> or <code>SourceDBClusterGroupResourceId</code>.</p>
+            source_db_cluster_group_resource_id: <p>The resource ID of the source DB cluster group. Use the resource ID to restore from the retained automated backups of a deleted DB cluster group. Specify either <code>SourceDBClusterGroupIdentifier</code> or <code>SourceDBClusterGroupResourceId</code>.</p>
+            restore_to_time: <p>The date and time to restore the DB cluster group to, in Universal Coordinated Time (UTC).</p> <p>Constraints: Must be within the restore window of the source DB cluster group. Can't be specified if <code>UseLatestRestorableTime</code> is enabled.</p>
+            use_latest_restorable_time: <p>Specifies whether to restore the DB cluster group to the latest restorable backup time. Can't be specified if <code>RestoreToTime</code> is specified.</p>
+
+        Raises:
+            capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault: <p>The user already has a DB cluster with the given identifier.</p>
+            capo_rds.errors.db_cluster_group_already_exists_fault.DBClusterGroupAlreadyExistsFault: <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+            capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault: <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+            capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault: <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+            capo_rds.errors.db_cluster_group_quota_exceeded_fault.DBClusterGroupQuotaExceededFault: <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+            capo_rds.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault: <p>The user attempted to create a new DB cluster and the user has already reached the maximum allowed DB cluster quota.</p>
+            capo_rds.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault: <p> <code>DBSubnetGroupName</code> doesn't refer to an existing DB subnet group.</p>
+            capo_rds.errors.insufficient_available_i_ps_in_subnet_fault.InsufficientAvailableIPsInSubnetFault: <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+            capo_rds.errors.invalid_db_cluster_group_state_fault.InvalidDBClusterGroupStateFault: <p>The DB cluster group isn't in a valid state.</p>
+            capo_rds.errors.invalid_subnet.InvalidSubnet: <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+            capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault: <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
+            capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault: <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To restore a DB cluster group to a point in time
+            The following example restores a new DB cluster group from the automated backups of a source DB cluster group, to the latest restorable time.
+
+            >>> await client.restore_db_cluster_group_to_point_in_time(db_cluster_group_identifier='mydbclustergroup-pitr', source_db_cluster_group_identifier='mydbclustergroup', use_latest_restorable_time=True)
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.restore_db_cluster_group_to_point_in_time_message.RestoreDBClusterGroupToPointInTimeMessage]",
+        ) -> AsyncOperationResponse[
+            "capo_rds.types.restore_db_cluster_group_to_point_in_time_result.RestoreDBClusterGroupToPointInTimeResult"
+        ]:
+            import capo_rds._operations.amazon_rd_sv19.restore_db_cluster_group_to_point_in_time
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.restore_db_cluster_group_to_point_in_time.async_restore_db_cluster_group_to_point_in_time(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_rds.types.restore_db_cluster_group_to_point_in_time_message.RestoreDBClusterGroupToPointInTimeMessage",
+        ) -> dict[str, Any]:
+            import capo_rds.types.restore_db_cluster_group_to_point_in_time_message
+
+            return capo_rds.types.restore_db_cluster_group_to_point_in_time_message.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "RestoreDBClusterGroupToPointInTime", redact_input=_redact_input
+            ),
+        )
+        input_: capo_rds.types.restore_db_cluster_group_to_point_in_time_message.RestoreDBClusterGroupToPointInTimeMessage = {
+            "db_cluster_group_identifier": db_cluster_group_identifier
+        }
+        if member_cluster_provisioning_configuration is not None:
+            input_["member_cluster_provisioning_configuration"] = (
+                member_cluster_provisioning_configuration
+            )
+        if member_cluster_overrides is not None:
+            input_["member_cluster_overrides"] = member_cluster_overrides
+        if preferred_maintenance_window is not None:
+            input_["preferred_maintenance_window"] = preferred_maintenance_window
+        if copy_tags_to_snapshot is not None:
+            input_["copy_tags_to_snapshot"] = copy_tags_to_snapshot
+        if preferred_backup_window is not None:
+            input_["preferred_backup_window"] = preferred_backup_window
+        if backup_retention_period is not None:
+            input_["backup_retention_period"] = backup_retention_period
+        if deletion_protection is not None:
+            input_["deletion_protection"] = deletion_protection
+        if enable_routing is not None:
+            input_["enable_routing"] = enable_routing
+        if routing_endpoint_configuration is not None:
+            input_["routing_endpoint_configuration"] = routing_endpoint_configuration
+        if tags is not None:
+            input_["tags"] = tags
+        if tag_specifications is not None:
+            input_["tag_specifications"] = tag_specifications
+        if admin_username is not None:
+            input_["admin_username"] = admin_username
+        if admin_user_password is not None:
+            input_["admin_user_password"] = admin_user_password
+        if source_db_cluster_group_identifier is not None:
+            input_["source_db_cluster_group_identifier"] = (
+                source_db_cluster_group_identifier
+            )
+        if source_db_cluster_group_resource_id is not None:
+            input_["source_db_cluster_group_resource_id"] = (
+                source_db_cluster_group_resource_id
+            )
+        if restore_to_time is not None:
+            input_["restore_to_time"] = restore_to_time
+        if use_latest_restorable_time is not None:
+            input_["use_latest_restorable_time"] = use_latest_restorable_time
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -14434,6 +16716,9 @@ class AsyncRDSClient:
         associated_roles: Optional[
             "capo_rds.types.db_cluster_associated_roles.DBClusterAssociatedRoles"
         ] = None,
+        data_group_restore_configurations: Optional[
+            "capo_rds.types.data_group_restore_configuration_list.DataGroupRestoreConfigurationList"
+        ] = None,
     ) -> "capo_rds.types.restore_db_cluster_to_point_in_time_result.RestoreDBClusterToPointInTimeResult":
         """<p>Restores a DB cluster to an arbitrary point in time. Users can restore to any point in time before <code>LatestRestorableTime</code> for up to <code>BackupRetentionPeriod</code> days. The target DB cluster is created from the source DB cluster with the same configuration as the original DB cluster, except that the new DB cluster is created with the default DB security group. Unless the <code>RestoreType</code> is set to <code>copy-on-write</code>, the restore may occur in a different Availability Zone (AZ) from the original DB cluster. The AZ where RDS restores the DB cluster depends on the AZs in the specified subnet group.</p> <p>You can use the <code>EnableVPCNetworking</code> and <code>EnableInternetAccessGateway</code> parameters together to restore an Aurora PostgreSQL cluster without VPC networking and with internet-based connectivity. These two parameters must always be specified together. Set <code>EnableVPCNetworking</code> to <code>false</code> to disable the VPC network interface (ENI) for the cluster. <code>EnableInternetAccessGateway</code> enables internet-based connectivity through an internet access gateway. IAM database authentication is required and must be enabled using <code>EnableIAMDatabaseAuthentication</code>. Once the cluster is restored, you need to modify the DB cluster to update <code>MasterUserAuthenticationType</code> to <code>iam-db-auth</code>. </p> <p>You can use the <code>AssociatedRoles</code> parameter to associate one or more Amazon Web Services Identity and Access Management (IAM) roles with an Aurora DB cluster when you restore it to a point in time.</p> <note> <p>For Aurora, this operation only restores the DB cluster, not the DB instances for that DB cluster. You must invoke the <code>CreateDBInstance</code> operation to create DB instances for the restored DB cluster, specifying the identifier of the restored DB cluster in <code>DBClusterIdentifier</code>. You can create DB instances only after the <code>RestoreDBClusterToPointInTime</code> operation has completed and the DB cluster is available.</p> </note> <p>For more information on Amazon Aurora DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"> What is Amazon Aurora?</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>For more information on Multi-AZ DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"> Multi-AZ DB cluster deployments</a> in the <i>Amazon RDS User Guide.</i> </p>
 
@@ -14477,6 +16762,7 @@ class AsyncRDSClient:
             enable_vpc_networking: <p>Specifies whether to enable VPC networking for the restored DB cluster. Set this parameter to <code>false</code> to create a cluster without the VPC network interface (ENI).</p> <p>This parameter must be used together with <code>EnableInternetAccessGateway</code>. When both parameters are specified, IAM database authentication is required. You must also specify <code>EnableIAMDatabaseAuthentication</code>.</p> <p>Valid for Cluster Type: Aurora PostgreSQL clusters</p>
             enable_internet_access_gateway: <p>Specifies that the restored DB cluster should use internet-based connectivity through an internet access gateway. This allows clients to connect to the cluster over the internet without requiring a VPC.</p> <p>This parameter must be used together with <code>EnableVPCNetworking</code> set to <code>false</code>. When both parameters are specified, IAM database authentication is required. You must also specify <code>EnableIAMDatabaseAuthentication</code>.</p> <p>Valid for Cluster Type: Aurora PostgreSQL clusters</p>
             associated_roles: <p>A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored to a point in time. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as <code>s3Import</code>, <code>s3Export</code>, or <code>Lambda</code>).</p> <p>Valid for Cluster Type: Aurora DB clusters only</p>
+            data_group_restore_configurations: <p>A list of the data groups to restore, with optional encryption settings for each one.</p> <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
 
         Raises:
             capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault: <p>The user already has a DB cluster with the given identifier.</p>
@@ -14637,6 +16923,10 @@ class AsyncRDSClient:
             input_["enable_internet_access_gateway"] = enable_internet_access_gateway
         if associated_roles is not None:
             input_["associated_roles"] = associated_roles
+        if data_group_restore_configurations is not None:
+            input_["data_group_restore_configurations"] = (
+                data_group_restore_configurations
+            )
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -15692,6 +17982,68 @@ class AsyncRDSClient:
             input_["manage_master_user_password"] = manage_master_user_password
         if master_user_secret_kms_key_id is not None:
             input_["master_user_secret_kms_key_id"] = master_user_secret_kms_key_id
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def resync_integration(
+        self,
+        integration_identifier: "capo_rds.types.integration_identifier.IntegrationIdentifier",
+        *,
+        config_overrides: Optional[AsyncRDSClientConfig] = None,
+        tables: Optional[
+            "capo_rds.types.table_identifier_list.TableIdentifierList"
+        ] = None,
+        full_resync: Optional["capo_rds.types.boolean_optional.BooleanOptional"] = None,
+    ) -> "capo_rds.types.integration.Integration":
+        """<p>Resynchronizes the data in an integration with an Amazon S3 Tables target. You can resynchronize all tables in the integration, or specify individual tables to resynchronize.</p>
+
+        Args:
+            integration_identifier: <p>The unique identifier of the integration to resynchronize.</p>
+            tables: <p>The tables to resynchronize. Each entry is <code>database.schema.table</code>, <code>database.schema.*</code>, or <code>database.*.*</code>. You can specify up to 99 entries. Specify either <code>Tables</code> or <code>FullResync</code>, but not both.</p>
+            full_resync: <p>Specifies whether to resynchronize all tables in the integration. Specify either <code>FullResync</code> or <code>Tables</code>, but not both.</p>
+
+        Raises:
+            capo_rds.errors.integration_conflict_operation_fault.IntegrationConflictOperationFault: <p>A conflicting conditional operation is currently in progress against this resource. Typically occurs when there are multiple requests being made to the same resource at the same time, and these requests conflict with each other.</p>
+            capo_rds.errors.integration_not_found_fault.IntegrationNotFoundFault: <p>The specified integration could not be found.</p>
+            capo_rds.errors.invalid_integration_state_fault.InvalidIntegrationStateFault: <p>The integration is in an invalid state and can't perform the requested operation.</p>
+            capo_rds.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – To resync tables in an integration
+            The following AWS CLI example resyncs two tables in an integration with Amazon S3 Tables:
+
+            >>> await client.resync_integration(integration_identifier='5b9f3d79-7392-4a3e-EXAMPLE-58eaa1b53231', tables=['mydb.public.orders', 'mydb.public.customers'])
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_rds.types.resync_integration_message.ResyncIntegrationMessage]",
+        ) -> AsyncOperationResponse["capo_rds.types.integration.Integration"]:
+            import capo_rds._operations.amazon_rd_sv19.resync_integration
+
+            (
+                output,
+                http_response,
+            ) = await capo_rds._operations.amazon_rd_sv19.resync_integration.async_resync_integration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ResyncIntegration")
+        )
+        input_: capo_rds.types.resync_integration_message.ResyncIntegrationMessage = {
+            "integration_identifier": integration_identifier
+        }
+        if tables is not None:
+            input_["tables"] = tables
+        if full_resync is not None:
+            input_["full_resync"] = full_resync
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

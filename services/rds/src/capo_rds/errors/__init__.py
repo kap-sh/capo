@@ -39,6 +39,13 @@ from .blue_green_deployment_already_exists_fault import (
 from .blue_green_deployment_not_found_fault import (
     BlueGreenDeploymentNotFoundFault as BlueGreenDeploymentNotFoundFault,
 )
+from .branch_already_exists_fault import (
+    BranchAlreadyExistsFault as BranchAlreadyExistsFault,
+)
+from .branch_not_found_fault import BranchNotFoundFault as BranchNotFoundFault
+from .branch_quota_exceeded_fault import (
+    BranchQuotaExceededFault as BranchQuotaExceededFault,
+)
 from .certificate_not_found_fault import (
     CertificateNotFoundFault as CertificateNotFoundFault,
 )
@@ -56,6 +63,25 @@ from .custom_db_engine_version_not_found_fault import (
 )
 from .custom_db_engine_version_quota_exceeded_fault import (
     CustomDBEngineVersionQuotaExceededFault as CustomDBEngineVersionQuotaExceededFault,
+)
+from .data_group_endpoint_already_exists_fault import (
+    DataGroupEndpointAlreadyExistsFault as DataGroupEndpointAlreadyExistsFault,
+)
+from .data_group_endpoint_name_required_fault import (
+    DataGroupEndpointNameRequiredFault as DataGroupEndpointNameRequiredFault,
+)
+from .data_group_endpoint_quota_exceeded_fault import (
+    DataGroupEndpointQuotaExceededFault as DataGroupEndpointQuotaExceededFault,
+)
+from .data_group_name_in_use_fault import (
+    DataGroupNameInUseFault as DataGroupNameInUseFault,
+)
+from .data_group_not_found_fault import DataGroupNotFoundFault as DataGroupNotFoundFault
+from .data_group_quota_exceeded_fault import (
+    DataGroupQuotaExceededFault as DataGroupQuotaExceededFault,
+)
+from .data_group_restore_window_not_found_fault import (
+    DataGroupRestoreWindowNotFoundFault as DataGroupRestoreWindowNotFoundFault,
 )
 from .db_capacity_reservation_already_exists_fault import (
     DBCapacityReservationAlreadyExistsFault as DBCapacityReservationAlreadyExistsFault,
@@ -87,6 +113,30 @@ from .db_cluster_endpoint_not_found_fault import (
 from .db_cluster_endpoint_quota_exceeded_fault import (
     DBClusterEndpointQuotaExceededFault as DBClusterEndpointQuotaExceededFault,
 )
+from .db_cluster_group_already_exists_fault import (
+    DBClusterGroupAlreadyExistsFault as DBClusterGroupAlreadyExistsFault,
+)
+from .db_cluster_group_automated_backup_not_found_fault import (
+    DBClusterGroupAutomatedBackupNotFoundFault as DBClusterGroupAutomatedBackupNotFoundFault,
+)
+from .db_cluster_group_member_quota_exceeded_fault import (
+    DBClusterGroupMemberQuotaExceededFault as DBClusterGroupMemberQuotaExceededFault,
+)
+from .db_cluster_group_not_found_fault import (
+    DBClusterGroupNotFoundFault as DBClusterGroupNotFoundFault,
+)
+from .db_cluster_group_quota_exceeded_fault import (
+    DBClusterGroupQuotaExceededFault as DBClusterGroupQuotaExceededFault,
+)
+from .db_cluster_group_snapshot_already_exists_fault import (
+    DBClusterGroupSnapshotAlreadyExistsFault as DBClusterGroupSnapshotAlreadyExistsFault,
+)
+from .db_cluster_group_snapshot_not_found_fault import (
+    DBClusterGroupSnapshotNotFoundFault as DBClusterGroupSnapshotNotFoundFault,
+)
+from .db_cluster_group_snapshot_quota_exceeded_fault import (
+    DBClusterGroupSnapshotQuotaExceededFault as DBClusterGroupSnapshotQuotaExceededFault,
+)
 from .db_cluster_not_found_fault import DBClusterNotFoundFault as DBClusterNotFoundFault
 from .db_cluster_parameter_group_not_found_fault import (
     DBClusterParameterGroupNotFoundFault as DBClusterParameterGroupNotFoundFault,
@@ -105,6 +155,9 @@ from .db_cluster_role_quota_exceeded_fault import (
 )
 from .db_cluster_snapshot_already_exists_fault import (
     DBClusterSnapshotAlreadyExistsFault as DBClusterSnapshotAlreadyExistsFault,
+)
+from .db_cluster_snapshot_data_group_not_found_fault import (
+    DBClusterSnapshotDataGroupNotFoundFault as DBClusterSnapshotDataGroupNotFoundFault,
 )
 from .db_cluster_snapshot_not_found_fault import (
     DBClusterSnapshotNotFoundFault as DBClusterSnapshotNotFoundFault,
@@ -250,6 +303,9 @@ from .instance_quota_exceeded_fault import (
 from .insufficient_available_i_ps_in_subnet_fault import (
     InsufficientAvailableIPsInSubnetFault as InsufficientAvailableIPsInSubnetFault,
 )
+from .insufficient_capacity_fault import (
+    InsufficientCapacityFault as InsufficientCapacityFault,
+)
 from .insufficient_db_cluster_capacity_fault import (
     InsufficientDBClusterCapacityFault as InsufficientDBClusterCapacityFault,
 )
@@ -274,8 +330,17 @@ from .integration_quota_exceeded_fault import (
 from .invalid_blue_green_deployment_state_fault import (
     InvalidBlueGreenDeploymentStateFault as InvalidBlueGreenDeploymentStateFault,
 )
+from .invalid_branch_source_fault import (
+    InvalidBranchSourceFault as InvalidBranchSourceFault,
+)
+from .invalid_branch_state_fault import (
+    InvalidBranchStateFault as InvalidBranchStateFault,
+)
 from .invalid_custom_db_engine_version_state_fault import (
     InvalidCustomDBEngineVersionStateFault as InvalidCustomDBEngineVersionStateFault,
+)
+from .invalid_data_group_state_fault import (
+    InvalidDataGroupStateFault as InvalidDataGroupStateFault,
 )
 from .invalid_db_capacity_reservation_state_fault import (
     InvalidDBCapacityReservationStateFault as InvalidDBCapacityReservationStateFault,
@@ -288,6 +353,15 @@ from .invalid_db_cluster_capacity_fault import (
 )
 from .invalid_db_cluster_endpoint_state_fault import (
     InvalidDBClusterEndpointStateFault as InvalidDBClusterEndpointStateFault,
+)
+from .invalid_db_cluster_group_automated_backup_state_fault import (
+    InvalidDBClusterGroupAutomatedBackupStateFault as InvalidDBClusterGroupAutomatedBackupStateFault,
+)
+from .invalid_db_cluster_group_snapshot_state_fault import (
+    InvalidDBClusterGroupSnapshotStateFault as InvalidDBClusterGroupSnapshotStateFault,
+)
+from .invalid_db_cluster_group_state_fault import (
+    InvalidDBClusterGroupStateFault as InvalidDBClusterGroupStateFault,
 )
 from .invalid_db_cluster_snapshot_state_fault import (
     InvalidDBClusterSnapshotStateFault as InvalidDBClusterSnapshotStateFault,

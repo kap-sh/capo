@@ -20,6 +20,7 @@ from capo_wickr._auth._providers import (
 )
 from capo_wickr._auth._zapros_handler import AuthMiddleware
 from capo_wickr._pagination import resolve_path as _resolve_path
+from capo_wickr._resources.wickr_admin_api.network_resource import NetworkResource
 from capo_wickr._services._aws_config import aws_config
 from capo_wickr._services._pipeline import (
     Interceptor,
@@ -95,6 +96,8 @@ if TYPE_CHECKING:
     import capo_wickr.types.get_opentdf_config_response
     import capo_wickr.types.get_security_group_request
     import capo_wickr.types.get_security_group_response
+    import capo_wickr.types.get_serverless_data_retention_resources_request
+    import capo_wickr.types.get_serverless_data_retention_resources_response
     import capo_wickr.types.get_user_request
     import capo_wickr.types.get_user_response
     import capo_wickr.types.get_users_count_request
@@ -114,23 +117,38 @@ if TYPE_CHECKING:
     import capo_wickr.types.list_security_group_users_response
     import capo_wickr.types.list_security_groups_request
     import capo_wickr.types.list_security_groups_response
+    import capo_wickr.types.list_tags_for_resource_request
+    import capo_wickr.types.list_tags_for_resource_response
     import capo_wickr.types.list_users_request
     import capo_wickr.types.list_users_response
     import capo_wickr.types.network
     import capo_wickr.types.network_id
+    import capo_wickr.types.network_resource_arn
     import capo_wickr.types.network_settings
+    import capo_wickr.types.network_tags
+    import capo_wickr.types.put_serverless_data_retention_resources_request
+    import capo_wickr.types.put_serverless_data_retention_resources_response
     import capo_wickr.types.register_oidc_config_request
     import capo_wickr.types.register_oidc_config_response
     import capo_wickr.types.register_oidc_config_test_request
     import capo_wickr.types.register_oidc_config_test_response
     import capo_wickr.types.register_opentdf_config_request
     import capo_wickr.types.register_opentdf_config_response
+    import capo_wickr.types.register_serverless_data_retention_portfolio_request
+    import capo_wickr.types.register_serverless_data_retention_portfolio_response
     import capo_wickr.types.security_group
     import capo_wickr.types.security_group_settings
     import capo_wickr.types.security_group_settings_request
     import capo_wickr.types.sensitive_string
     import capo_wickr.types.sort_direction
+    import capo_wickr.types.start_serverless_data_retention_bot_device_request
+    import capo_wickr.types.start_serverless_data_retention_bot_device_response
+    import capo_wickr.types.stop_data_retention_bot_device_request
+    import capo_wickr.types.stop_data_retention_bot_device_response
+    import capo_wickr.types.tag_key_list
+    import capo_wickr.types.tag_resource_request
     import capo_wickr.types.unames
+    import capo_wickr.types.untag_resource_request
     import capo_wickr.types.update_bot_request
     import capo_wickr.types.update_bot_response
     import capo_wickr.types.update_data_retention_request
@@ -231,6 +249,9 @@ class WickrClient:
                 "anonymous": anonymous,
             }
         )
+
+        # resources
+        self.network_resource = NetworkResource(self)
 
     def operation_options(
         self,
@@ -403,8 +424,16 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_wickr.types.batch_delete_user_request.BatchDeleteUserRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.batch_delete_user_request
+
+            return capo_wickr.types.batch_delete_user_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("BatchDeleteUser")
+            config_overrides,
+            OperationLogging("BatchDeleteUser", redact_input=_redact_input),
         )
         input_: capo_wickr.types.batch_delete_user_request.BatchDeleteUserRequest = {
             "network_id": network_id,
@@ -472,8 +501,18 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_wickr.types.batch_lookup_user_uname_request.BatchLookupUserUnameRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.batch_lookup_user_uname_request
+
+            return capo_wickr.types.batch_lookup_user_uname_request.redact_sensitive(
+                input_
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("BatchLookupUserUname")
+            config_overrides,
+            OperationLogging("BatchLookupUserUname", redact_input=_redact_input),
         )
         input_: capo_wickr.types.batch_lookup_user_uname_request.BatchLookupUserUnameRequest = {
             "network_id": network_id,
@@ -542,8 +581,16 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_wickr.types.batch_reinvite_user_request.BatchReinviteUserRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.batch_reinvite_user_request
+
+            return capo_wickr.types.batch_reinvite_user_request.redact_sensitive(input_)
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("BatchReinviteUser")
+            config_overrides,
+            OperationLogging("BatchReinviteUser", redact_input=_redact_input),
         )
         input_: capo_wickr.types.batch_reinvite_user_request.BatchReinviteUserRequest = {
             "network_id": network_id,
@@ -614,8 +661,20 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_wickr.types.batch_reset_devices_for_user_request.BatchResetDevicesForUserRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.batch_reset_devices_for_user_request
+
+            return (
+                capo_wickr.types.batch_reset_devices_for_user_request.redact_sensitive(
+                    input_
+                )
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("BatchResetDevicesForUser")
+            config_overrides,
+            OperationLogging("BatchResetDevicesForUser", redact_input=_redact_input),
         )
         input_: capo_wickr.types.batch_reset_devices_for_user_request.BatchResetDevicesForUserRequest = {
             "network_id": network_id,
@@ -684,8 +743,20 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_wickr.types.batch_toggle_user_suspend_status_request.BatchToggleUserSuspendStatusRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.batch_toggle_user_suspend_status_request
+
+            return capo_wickr.types.batch_toggle_user_suspend_status_request.redact_sensitive(
+                input_
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("BatchToggleUserSuspendStatus")
+            config_overrides,
+            OperationLogging(
+                "BatchToggleUserSuspendStatus", redact_input=_redact_input
+            ),
         )
         input_: capo_wickr.types.batch_toggle_user_suspend_status_request.BatchToggleUserSuspendStatusRequest = {
             "network_id": network_id,
@@ -913,81 +984,6 @@ class WickrClient:
         response.response.close()
         return response.output
 
-    def create_network(
-        self,
-        network_name: "capo_wickr.types.generic_string.GenericString",
-        access_level: "capo_wickr.types.access_level.AccessLevel",
-        *,
-        config_overrides: Optional[WickrClientConfig] = None,
-        enable_premium_free_trial: Optional[bool] = None,
-        encryption_key_arn: Optional[
-            "capo_wickr.types.generic_string.GenericString"
-        ] = None,
-    ) -> "capo_wickr.types.create_network_response.CreateNetworkResponse":
-        """<p>Creates a new Wickr network with specified access level and configuration. This operation provisions a new communication network for your organization.</p>
-
-        Args:
-            network_name: <p>The name for the new network. Must be between 1 and 20 characters.</p>
-            access_level: <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
-            enable_premium_free_trial: <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
-
-        Raises:
-            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
-            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
-            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
-            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
-            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
-            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
-            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
-            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
-
-        Examples:
-            Create network successfully
-
-            >>> client.create_network(network_name='Production Network', access_level='PREMIUM', enable_premium_free_trial=False)
-            Create network with free trial
-
-            >>> client.create_network(network_name='Trial Network', access_level='PREMIUM', enable_premium_free_trial=True)
-            Create network - invalid name
-
-            >>> client.create_network(network_name='This network name is way too long', access_level='STANDARD')
-        """
-
-        def _handler(
-            req: "OperationRequest[capo_wickr.types.create_network_request.CreateNetworkRequest]",
-        ) -> OperationResponse[
-            "capo_wickr.types.create_network_response.CreateNetworkResponse"
-        ]:
-            import capo_wickr._operations.wickr_admin_api.create_network
-
-            output, http_response = (
-                capo_wickr._operations.wickr_admin_api.create_network.create_network(
-                    req.options, req.input
-                )
-            )
-            return OperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateNetwork")
-        )
-        input_: capo_wickr.types.create_network_request.CreateNetworkRequest = {
-            "network_name": network_name,
-            "access_level": access_level,
-        }
-        if enable_premium_free_trial is not None:
-            input_["enable_premium_free_trial"] = enable_premium_free_trial
-        if encryption_key_arn is not None:
-            input_["encryption_key_arn"] = encryption_key_arn
-
-        response = execute_pipeline(
-            OperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        response.response.close()
-        return response.output
-
     def create_security_group(
         self,
         network_id: "capo_wickr.types.network_id.NetworkId",
@@ -1038,8 +1034,18 @@ class WickrClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_input(
+            input_: "capo_wickr.types.create_security_group_request.CreateSecurityGroupRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.create_security_group_request
+
+            return capo_wickr.types.create_security_group_request.redact_sensitive(
+                input_
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateSecurityGroup")
+            config_overrides,
+            OperationLogging("CreateSecurityGroup", redact_input=_redact_input),
         )
         input_: capo_wickr.types.create_security_group_request.CreateSecurityGroupRequest = {
             "network_id": network_id,
@@ -1167,70 +1173,6 @@ class WickrClient:
         input_: capo_wickr.types.delete_data_retention_bot_request.DeleteDataRetentionBotRequest = {
             "network_id": network_id
         }
-
-        response = execute_pipeline(
-            OperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        response.response.close()
-        return response.output
-
-    def delete_network(
-        self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
-        *,
-        config_overrides: Optional[WickrClientConfig] = None,
-        client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
-    ) -> "capo_wickr.types.delete_network_response.DeleteNetworkResponse":
-        """<p>Deletes a Wickr network and all its associated resources, including users, bots, security groups, and settings. This operation is permanent and cannot be undone.</p>
-
-        Args:
-            network_id: <p>The ID of the Wickr network to delete.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
-
-        Raises:
-            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
-            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
-            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
-            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
-            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
-            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
-            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
-            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
-
-        Examples:
-            Delete network successfully
-
-            >>> client.delete_network(network_id='12345678')
-            Delete network - not found
-
-            >>> client.delete_network(network_id='99999999')
-        """
-
-        def _handler(
-            req: "OperationRequest[capo_wickr.types.delete_network_request.DeleteNetworkRequest]",
-        ) -> OperationResponse[
-            "capo_wickr.types.delete_network_response.DeleteNetworkResponse"
-        ]:
-            import capo_wickr._operations.wickr_admin_api.delete_network
-
-            output, http_response = (
-                capo_wickr._operations.wickr_admin_api.delete_network.delete_network(
-                    req.options, req.input
-                )
-            )
-            return OperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DeleteNetwork")
-        )
-        input_: capo_wickr.types.delete_network_request.DeleteNetworkRequest = {
-            "network_id": network_id
-        }
-        if client_token is None:
-            client_token = str(uuid.uuid4())
-        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1539,65 +1481,6 @@ class WickrClient:
         response.response.close()
         return response.output
 
-    def get_network(
-        self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
-        *,
-        config_overrides: Optional[WickrClientConfig] = None,
-    ) -> "capo_wickr.types.get_network_response.GetNetworkResponse":
-        """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
-
-        Args:
-            network_id: <p>The ID of the Wickr network to retrieve.</p>
-
-        Raises:
-            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
-            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
-            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
-            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
-            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
-            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
-            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
-            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
-
-        Examples:
-            Get network successfully
-
-            >>> client.get_network(network_id='12345678')
-            Get network - not found
-
-            >>> client.get_network(network_id='99999999')
-        """
-
-        def _handler(
-            req: "OperationRequest[capo_wickr.types.get_network_request.GetNetworkRequest]",
-        ) -> OperationResponse[
-            "capo_wickr.types.get_network_response.GetNetworkResponse"
-        ]:
-            import capo_wickr._operations.wickr_admin_api.get_network
-
-            output, http_response = (
-                capo_wickr._operations.wickr_admin_api.get_network.get_network(
-                    req.options, req.input
-                )
-            )
-            return OperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetNetwork")
-        )
-        input_: capo_wickr.types.get_network_request.GetNetworkRequest = {
-            "network_id": network_id
-        }
-
-        response = execute_pipeline(
-            OperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        response.response.close()
-        return response.output
-
     def get_network_settings(
         self,
         network_id: "capo_wickr.types.network_id.NetworkId",
@@ -1676,18 +1559,18 @@ class WickrClient:
         code_verifier: Optional["capo_wickr.types.generic_string.GenericString"] = None,
         certificate: Optional["capo_wickr.types.generic_string.GenericString"] = None,
     ) -> "capo_wickr.types.get_oidc_info_response.GetOidcInfoResponse":
-        """<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.</p>
+        """<p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.</p>
 
         Args:
             network_id: <p>The ID of the Wickr network whose OIDC configuration will be retrieved.</p>
-            client_id: <p>The OAuth client ID for retrieving access tokens (optional).</p>
-            code: <p>The authorization code for retrieving access tokens (optional).</p>
-            grant_type: <p>The OAuth grant type for retrieving access tokens (optional).</p>
-            redirect_uri: <p>The redirect URI for the OAuth flow (optional).</p>
-            url: <p>The URL for the OIDC provider (optional).</p>
-            client_secret: <p>The OAuth client secret for retrieving access tokens (optional).</p>
-            code_verifier: <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
-            certificate: <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+            client_id: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+            code: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+            grant_type: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+            redirect_uri: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+            url: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+            client_secret: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+            code_verifier: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+            certificate: <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
 
         Raises:
             capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
@@ -1889,6 +1772,62 @@ class WickrClient:
         input_: capo_wickr.types.get_security_group_request.GetSecurityGroupRequest = {
             "network_id": network_id,
             "group_id": group_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_serverless_data_retention_resources(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> "capo_wickr.types.get_serverless_data_retention_resources_response.GetServerlessDataRetentionResourcesResponse":
+        """<p>Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network for which to retrieve serverless data retention resources.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get serverless data retention resources successfully
+
+            >>> client.get_serverless_data_retention_resources(network_id='12345678')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.get_serverless_data_retention_resources_request.GetServerlessDataRetentionResourcesRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.get_serverless_data_retention_resources_response.GetServerlessDataRetentionResourcesResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.get_serverless_data_retention_resources
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.get_serverless_data_retention_resources.get_serverless_data_retention_resources(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetServerlessDataRetentionResources")
+        )
+        input_: capo_wickr.types.get_serverless_data_retention_resources_request.GetServerlessDataRetentionResourcesRequest = {
+            "network_id": network_id
         }
 
         response = execute_pipeline(
@@ -2527,105 +2466,6 @@ class WickrClient:
             if not _token:
                 break
 
-    def list_networks(
-        self,
-        *,
-        config_overrides: Optional[WickrClientConfig] = None,
-        max_results: Optional[int] = None,
-        sort_fields: Optional["capo_wickr.types.generic_string.GenericString"] = None,
-        sort_direction: Optional[
-            "capo_wickr.types.sort_direction.SortDirection"
-        ] = None,
-        next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
-    ) -> "capo_wickr.types.list_networks_response.ListNetworksResponse":
-        """<p>Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.</p>
-
-        Args:
-            max_results: <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
-            sort_fields: <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
-            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
-            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
-
-        Raises:
-            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
-            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
-            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
-            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
-            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
-            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
-            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
-
-        Examples:
-            List networks with pagination
-
-            >>> client.list_networks(max_results=10, sort_fields='networkName', sort_direction='ASC')
-            List networks - first page
-
-            >>> client.list_networks(max_results=10)
-        """
-
-        def _handler(
-            req: "OperationRequest[capo_wickr.types.list_networks_request.ListNetworksRequest]",
-        ) -> OperationResponse[
-            "capo_wickr.types.list_networks_response.ListNetworksResponse"
-        ]:
-            import capo_wickr._operations.wickr_admin_api.list_networks
-
-            output, http_response = (
-                capo_wickr._operations.wickr_admin_api.list_networks.list_networks(
-                    req.options, req.input
-                )
-            )
-            return OperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListNetworks")
-        )
-        input_: capo_wickr.types.list_networks_request.ListNetworksRequest = {}
-        if max_results is not None:
-            input_["max_results"] = max_results
-        if sort_fields is not None:
-            input_["sort_fields"] = sort_fields
-        if sort_direction is not None:
-            input_["sort_direction"] = sort_direction
-        if next_token is not None:
-            input_["next_token"] = next_token
-
-        response = execute_pipeline(
-            OperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        response.response.close()
-        return response.output
-
-    def iter_list_networks(
-        self,
-        *,
-        config_overrides: Optional[WickrClientConfig] = None,
-        max_results: Optional[int] = None,
-        sort_fields: Optional["capo_wickr.types.generic_string.GenericString"] = None,
-        sort_direction: Optional[
-            "capo_wickr.types.sort_direction.SortDirection"
-        ] = None,
-        next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
-    ) -> "Iterator[capo_wickr.types.network.Network]":
-        _token = next_token
-        while True:
-            _response = self.list_networks(
-                config_overrides=config_overrides,
-                max_results=max_results,
-                sort_fields=sort_fields,
-                sort_direction=sort_direction,
-                next_token=_token,
-            )
-            _page = _resolve_path(_response, ("networks",))
-            for _item in _page or []:
-                yield _item
-            _token = _resolve_path(_response, ("next_token",))
-            if not _token:
-                break
-
     def list_security_groups(
         self,
         network_id: "capo_wickr.types.network_id.NetworkId",
@@ -2850,6 +2690,57 @@ class WickrClient:
             if not _token:
                 break
 
+    def list_tags_for_resource(
+        self,
+        arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> "capo_wickr.types.list_tags_for_resource_response.ListTagsForResourceResponse":
+        """<p>Lists the tags associated with a specified Wickr network.</p>
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.list_tags_for_resource_request.ListTagsForResourceRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.list_tags_for_resource_response.ListTagsForResourceResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.list_tags_for_resource
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.list_tags_for_resource.list_tags_for_resource(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListTagsForResource")
+        )
+        input_: capo_wickr.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
+            "arn": arn
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def list_users(
         self,
         network_id: "capo_wickr.types.network_id.NetworkId",
@@ -3009,6 +2900,74 @@ class WickrClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def put_serverless_data_retention_resources(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        s3_bucket_name: "capo_wickr.types.generic_string.GenericString",
+        kms_key_arn: "capo_wickr.types.generic_string.GenericString",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+        password_recovery_kms_key_arn: Optional[
+            "capo_wickr.types.generic_string.GenericString"
+        ] = None,
+    ) -> "capo_wickr.types.put_serverless_data_retention_resources_response.PutServerlessDataRetentionResourcesResponse":
+        """<p>Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network for which to configure serverless data retention resources.</p>
+            s3_bucket_name: <p>The name of the Amazon S3 bucket where retained data is stored.</p>
+            kms_key_arn: <p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>
+            password_recovery_kms_key_arn: <p>The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Put serverless resources successfully
+
+            >>> client.put_serverless_data_retention_resources(network_id='12345678', s3_bucket_name='wickr-dr-bucket-123456789012', kms_key_arn='arn:aws:kms:us-west-2:123456789012:key/abcdef01-2345-6789-abcd-ef0123456789', password_recovery_kms_key_arn='arn:aws:kms:us-west-2:123456789012:key/fedcba98-7654-3210-fedc-ba9876543210')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.put_serverless_data_retention_resources_request.PutServerlessDataRetentionResourcesRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.put_serverless_data_retention_resources_response.PutServerlessDataRetentionResourcesResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.put_serverless_data_retention_resources
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.put_serverless_data_retention_resources.put_serverless_data_retention_resources(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutServerlessDataRetentionResources")
+        )
+        input_: capo_wickr.types.put_serverless_data_retention_resources_request.PutServerlessDataRetentionResourcesRequest = {
+            "network_id": network_id,
+            "s3_bucket_name": s3_bucket_name,
+            "kms_key_arn": kms_key_arn,
+        }
+        if password_recovery_kms_key_arn is not None:
+            input_["password_recovery_kms_key_arn"] = password_recovery_kms_key_arn
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
 
     def register_oidc_config(
         self,
@@ -3313,6 +3272,285 @@ class WickrClient:
         response.response.close()
         return response.output
 
+    def register_serverless_data_retention_portfolio(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> "capo_wickr.types.register_serverless_data_retention_portfolio_response.RegisterServerlessDataRetentionPortfolioResponse":
+        """<p>Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network to register for serverless data retention.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Register customer AWS account to Service Catalog portfolio successfully
+
+            >>> client.register_serverless_data_retention_portfolio(network_id='12345678')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.register_serverless_data_retention_portfolio_request.RegisterServerlessDataRetentionPortfolioRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.register_serverless_data_retention_portfolio_response.RegisterServerlessDataRetentionPortfolioResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.register_serverless_data_retention_portfolio
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.register_serverless_data_retention_portfolio.register_serverless_data_retention_portfolio(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("RegisterServerlessDataRetentionPortfolio"),
+        )
+        input_: capo_wickr.types.register_serverless_data_retention_portfolio_request.RegisterServerlessDataRetentionPortfolioRequest = {
+            "network_id": network_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def start_serverless_data_retention_bot_device(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> "capo_wickr.types.start_serverless_data_retention_bot_device_response.StartServerlessDataRetentionBotDeviceResponse":
+        """<p>Starts the serverless data retention bot device for a Wickr network.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network for which to start the serverless data retention bot device.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Start serverless data retention bot device successfully
+
+            >>> client.start_serverless_data_retention_bot_device(network_id='12345678')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.start_serverless_data_retention_bot_device_request.StartServerlessDataRetentionBotDeviceRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.start_serverless_data_retention_bot_device_response.StartServerlessDataRetentionBotDeviceResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.start_serverless_data_retention_bot_device
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.start_serverless_data_retention_bot_device.start_serverless_data_retention_bot_device(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartServerlessDataRetentionBotDevice")
+        )
+        input_: capo_wickr.types.start_serverless_data_retention_bot_device_request.StartServerlessDataRetentionBotDeviceRequest = {
+            "network_id": network_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def stop_data_retention_bot_device(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        data_retention_type: "capo_wickr.types.generic_string.GenericString",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> "capo_wickr.types.stop_data_retention_bot_device_response.StopDataRetentionBotDeviceResponse":
+        """<p>Stops the data retention bot device for a Wickr network.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network for which to stop the data retention bot device.</p>
+            data_retention_type: <p>The type of data retention bot device to stop. Valid values are serverless or dockerimage.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Stop serverless data retention bot device successfully
+
+            >>> client.stop_data_retention_bot_device(network_id='12345678', data_retention_type='serverless')
+            Stop docker data retention bot device successfully
+
+            >>> client.stop_data_retention_bot_device(network_id='12345678', data_retention_type='dockerimage')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.stop_data_retention_bot_device_request.StopDataRetentionBotDeviceRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.stop_data_retention_bot_device_response.StopDataRetentionBotDeviceResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.stop_data_retention_bot_device
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.stop_data_retention_bot_device.stop_data_retention_bot_device(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StopDataRetentionBotDevice")
+        )
+        input_: capo_wickr.types.stop_data_retention_bot_device_request.StopDataRetentionBotDeviceRequest = {
+            "network_id": network_id,
+            "data_retention_type": data_retention_type,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def tag_resource(
+        self,
+        arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
+        tags: "capo_wickr.types.network_tags.NetworkTags",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> None:
+        """<p>Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.</p>
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the network to tag. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+            tags: <p>The tag key-value pairs to add or update.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.tag_resource_request.TagResourceRequest]",
+        ) -> OperationResponse[None]:
+            import capo_wickr._operations.wickr_admin_api.tag_resource
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.tag_resource.tag_resource(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("TagResource")
+        )
+        input_: capo_wickr.types.tag_resource_request.TagResourceRequest = {
+            "arn": arn,
+            "tags": tags,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def untag_resource(
+        self,
+        arn: "capo_wickr.types.network_resource_arn.NetworkResourceArn",
+        tag_keys: "capo_wickr.types.tag_key_list.TagKeyList",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> None:
+        """<p>Removes the specified tag keys from a Wickr network.</p>
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the network from which to remove tags. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+            tag_keys: <p>The tag keys to remove from the network.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.untag_resource_request.UntagResourceRequest]",
+        ) -> OperationResponse[None]:
+            import capo_wickr._operations.wickr_admin_api.untag_resource
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.untag_resource.untag_resource(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UntagResource")
+        )
+        input_: capo_wickr.types.untag_resource_request.UntagResourceRequest = {
+            "arn": arn,
+            "tag_keys": tag_keys,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def update_bot(
         self,
         network_id: "capo_wickr.types.network_id.NetworkId",
@@ -3522,82 +3760,6 @@ class WickrClient:
             "username_hash": username_hash,
             "block": block,
         }
-
-        response = execute_pipeline(
-            OperationRequest(input=input_, options=options_),
-            handler=_handler,
-            interceptors=list(interceptors_),
-        )
-        response.response.close()
-        return response.output
-
-    def update_network(
-        self,
-        network_id: "capo_wickr.types.network_id.NetworkId",
-        network_name: "capo_wickr.types.generic_string.GenericString",
-        *,
-        config_overrides: Optional[WickrClientConfig] = None,
-        client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
-        encryption_key_arn: Optional[
-            "capo_wickr.types.generic_string.GenericString"
-        ] = None,
-    ) -> "capo_wickr.types.update_network_response.UpdateNetworkResponse":
-        """<p>Updates the properties of an existing Wickr network, such as its name or encryption key configuration.</p>
-
-        Args:
-            network_id: <p>The ID of the Wickr network to update.</p>
-            network_name: <p>The new name for the network. Must be between 1 and 20 characters.</p>
-            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
-            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
-
-        Raises:
-            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
-            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
-            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
-            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
-            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
-            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
-            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
-            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
-
-        Examples:
-            Update network name successfully
-
-            >>> client.update_network(network_id='12345678', network_name='Updated Network Name')
-            Update network - invalid name
-
-            >>> client.update_network(network_id='12345678', network_name='This name is way too long for a network')
-            Update network - not found
-
-            >>> client.update_network(network_id='99999999', network_name='New Name')
-        """
-
-        def _handler(
-            req: "OperationRequest[capo_wickr.types.update_network_request.UpdateNetworkRequest]",
-        ) -> OperationResponse[
-            "capo_wickr.types.update_network_response.UpdateNetworkResponse"
-        ]:
-            import capo_wickr._operations.wickr_admin_api.update_network
-
-            output, http_response = (
-                capo_wickr._operations.wickr_admin_api.update_network.update_network(
-                    req.options, req.input
-                )
-            )
-            return OperationResponse(output=output, response=http_response)
-
-        interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateNetwork")
-        )
-        input_: capo_wickr.types.update_network_request.UpdateNetworkRequest = {
-            "network_id": network_id,
-            "network_name": network_name,
-        }
-        if client_token is None:
-            client_token = str(uuid.uuid4())
-        input_["client_token"] = client_token
-        if encryption_key_arn is not None:
-            input_["encryption_key_arn"] = encryption_key_arn
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3843,6 +4005,412 @@ class WickrClient:
         )
         response.response.close()
         return response.output
+
+    def create_network(
+        self,
+        network_name: "capo_wickr.types.generic_string.GenericString",
+        access_level: "capo_wickr.types.access_level.AccessLevel",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+        enable_premium_free_trial: Optional[bool] = None,
+        client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
+        encryption_key_arn: Optional[
+            "capo_wickr.types.generic_string.GenericString"
+        ] = None,
+        tags: Optional["capo_wickr.types.network_tags.NetworkTags"] = None,
+    ) -> "capo_wickr.types.create_network_response.CreateNetworkResponse":
+        """<p>Creates a new Wickr network with specified access level and configuration. This operation provisions a new communication network for your organization.</p>
+
+        Args:
+            network_name: <p>The name for the new network. Must be between 1 and 20 characters.</p>
+            access_level: <p>The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.</p>
+            enable_premium_free_trial: <p>Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period. </p>
+            client_token: A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
+            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+            tags: <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create network successfully
+
+            >>> client.create_network(network_name='Production Network', access_level='PREMIUM', enable_premium_free_trial=False)
+            Create network with free trial
+
+            >>> client.create_network(network_name='Trial Network', access_level='PREMIUM', enable_premium_free_trial=True)
+            Create network - invalid name
+
+            >>> client.create_network(network_name='This network name is way too long', access_level='STANDARD')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.create_network_request.CreateNetworkRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.create_network_response.CreateNetworkResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.create_network
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.create_network.create_network(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_wickr.types.create_network_request.CreateNetworkRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.create_network_request
+
+            return capo_wickr.types.create_network_request.redact_sensitive(input_)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("CreateNetwork", redact_input=_redact_input),
+        )
+        input_: capo_wickr.types.create_network_request.CreateNetworkRequest = {
+            "network_name": network_name,
+            "access_level": access_level,
+        }
+        if enable_premium_free_trial is not None:
+            input_["enable_premium_free_trial"] = enable_premium_free_trial
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if encryption_key_arn is not None:
+            input_["encryption_key_arn"] = encryption_key_arn
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_network(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+    ) -> "capo_wickr.types.get_network_response.GetNetworkResponse":
+        """<p>Retrieves detailed information about a specific Wickr network, including its configuration, access level, and status.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network to retrieve.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Get network successfully
+
+            >>> client.get_network(network_id='12345678')
+            Get network - not found
+
+            >>> client.get_network(network_id='99999999')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.get_network_request.GetNetworkRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.get_network_response.GetNetworkResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.get_network
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.get_network.get_network(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetNetwork")
+        )
+        input_: capo_wickr.types.get_network_request.GetNetworkRequest = {
+            "network_id": network_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_network(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        network_name: "capo_wickr.types.generic_string.GenericString",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+        client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
+        encryption_key_arn: Optional[
+            "capo_wickr.types.generic_string.GenericString"
+        ] = None,
+    ) -> "capo_wickr.types.update_network_response.UpdateNetworkResponse":
+        """<p>Updates the properties of an existing Wickr network, such as its name or encryption key configuration.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network to update.</p>
+            network_name: <p>The new name for the network. Must be between 1 and 20 characters.</p>
+            client_token: <p>A unique identifier for this request to ensure idempotency.</p>
+            encryption_key_arn: <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Update network name successfully
+
+            >>> client.update_network(network_id='12345678', network_name='Updated Network Name')
+            Update network - invalid name
+
+            >>> client.update_network(network_id='12345678', network_name='This name is way too long for a network')
+            Update network - not found
+
+            >>> client.update_network(network_id='99999999', network_name='New Name')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.update_network_request.UpdateNetworkRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.update_network_response.UpdateNetworkResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.update_network
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.update_network.update_network(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_wickr.types.update_network_request.UpdateNetworkRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.update_network_request
+
+            return capo_wickr.types.update_network_request.redact_sensitive(input_)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateNetwork", redact_input=_redact_input),
+        )
+        input_: capo_wickr.types.update_network_request.UpdateNetworkRequest = {
+            "network_id": network_id,
+            "network_name": network_name,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+        if encryption_key_arn is not None:
+            input_["encryption_key_arn"] = encryption_key_arn
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_network(
+        self,
+        network_id: "capo_wickr.types.network_id.NetworkId",
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+        client_token: Optional["capo_wickr.types.client_token.ClientToken"] = None,
+    ) -> "capo_wickr.types.delete_network_response.DeleteNetworkResponse":
+        """<p>Deletes a Wickr network and all its associated resources, including users, bots, security groups, and settings. This operation is permanent and cannot be undone.</p>
+
+        Args:
+            network_id: <p>The ID of the Wickr network to delete.</p>
+            client_token: <p>A unique identifier for this request to ensure idempotency. If you retry a request with the same client token, the service will return the same response without attempting to delete the network again.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.resource_not_found_error.ResourceNotFoundError: <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete network successfully
+
+            >>> client.delete_network(network_id='12345678')
+            Delete network - not found
+
+            >>> client.delete_network(network_id='99999999')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.delete_network_request.DeleteNetworkRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.delete_network_response.DeleteNetworkResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.delete_network
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.delete_network.delete_network(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_wickr.types.delete_network_request.DeleteNetworkRequest",
+        ) -> dict[str, Any]:
+            import capo_wickr.types.delete_network_request
+
+            return capo_wickr.types.delete_network_request.redact_sensitive(input_)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("DeleteNetwork", redact_input=_redact_input),
+        )
+        input_: capo_wickr.types.delete_network_request.DeleteNetworkRequest = {
+            "network_id": network_id
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_networks(
+        self,
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+        max_results: Optional[int] = None,
+        sort_fields: Optional["capo_wickr.types.generic_string.GenericString"] = None,
+        sort_direction: Optional[
+            "capo_wickr.types.sort_direction.SortDirection"
+        ] = None,
+        next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
+    ) -> "capo_wickr.types.list_networks_response.ListNetworksResponse":
+        """<p>Retrieves a paginated list of all Wickr networks associated with your Amazon Web Services account. You can sort the results by network ID or name.</p>
+
+        Args:
+            max_results: <p>The maximum number of networks to return in a single page. Valid range is 1-100. Default is 10.</p>
+            sort_fields: <p>The field to sort networks by. Accepted values are 'networkId' and 'networkName'. Default is 'networkId'.</p>
+            sort_direction: <p>The direction to sort results. Valid values are 'ASC' (ascending) or 'DESC' (descending). Default is 'DESC'.</p>
+            next_token: <p>The token for retrieving the next page of results. This is returned from a previous request when there are more results available.</p>
+
+        Raises:
+            capo_wickr.errors.bad_request_error.BadRequestError: <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+            capo_wickr.errors.forbidden_error.ForbiddenError: <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+            capo_wickr.errors.internal_server_error.InternalServerError: <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+            capo_wickr.errors.rate_limit_error.RateLimitError: <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+            capo_wickr.errors.unauthorized_error.UnauthorizedError: <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+            capo_wickr.errors.validation_error.ValidationError: <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+            capo_wickr.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            List networks with pagination
+
+            >>> client.list_networks(max_results=10, sort_fields='networkName', sort_direction='ASC')
+            List networks - first page
+
+            >>> client.list_networks(max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_wickr.types.list_networks_request.ListNetworksRequest]",
+        ) -> OperationResponse[
+            "capo_wickr.types.list_networks_response.ListNetworksResponse"
+        ]:
+            import capo_wickr._operations.wickr_admin_api.list_networks
+
+            output, http_response = (
+                capo_wickr._operations.wickr_admin_api.list_networks.list_networks(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListNetworks")
+        )
+        input_: capo_wickr.types.list_networks_request.ListNetworksRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if sort_fields is not None:
+            input_["sort_fields"] = sort_fields
+        if sort_direction is not None:
+            input_["sort_direction"] = sort_direction
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_networks(
+        self,
+        *,
+        config_overrides: Optional[WickrClientConfig] = None,
+        max_results: Optional[int] = None,
+        sort_fields: Optional["capo_wickr.types.generic_string.GenericString"] = None,
+        sort_direction: Optional[
+            "capo_wickr.types.sort_direction.SortDirection"
+        ] = None,
+        next_token: Optional["capo_wickr.types.generic_string.GenericString"] = None,
+    ) -> "Iterator[capo_wickr.types.network.Network]":
+        _token = next_token
+        while True:
+            _response = self.list_networks(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                sort_fields=sort_fields,
+                sort_direction=sort_direction,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("networks",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def __enter__(self) -> Self:
         return self

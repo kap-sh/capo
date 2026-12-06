@@ -30,7 +30,7 @@ class GetNetworkRoutesResponse(TypedDict, closed=True):
     ]
     """<p>The route table type.</p>"""
     route_table_timestamp: NotRequired["capo_networkmanager.types.date_time.DateTime"]
-    """<p>The route table creation time.</p>"""
+    """<p>The time when Network Manager last collected the routes in the route table.</p>"""
     network_routes: NotRequired[
         "capo_networkmanager.types.network_route_list.NetworkRouteList"
     ]

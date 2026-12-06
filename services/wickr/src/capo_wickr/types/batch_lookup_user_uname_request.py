@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#BatchLookupUserUnameRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -36,4 +36,11 @@ def deserialize_json(data: dict) -> BatchLookupUserUnameRequest:
         out["unames"] = capo_wickr.types.unames.deserialize_json(data["unames"])
     else:
         out["unames"] = []
+    return out
+
+
+def redact_sensitive(value: BatchLookupUserUnameRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "client_token" in value:
+        out["client_token"] = "*** Sensitive Data Redacted ***"
     return out

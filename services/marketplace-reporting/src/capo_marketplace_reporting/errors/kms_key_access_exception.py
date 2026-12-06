@@ -1,0 +1,54 @@
+"""Generated from Smithy shape ``com.amazonaws.marketplacereporting#KmsKeyAccessException``."""
+
+import zapros
+from typing_extensions import NotRequired, TypedDict
+
+from capo_marketplace_reporting.errors import ServiceError
+
+
+class KmsKeyAccessException_(TypedDict, closed=True):
+    message: NotRequired["str"]
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: KmsKeyAccessException_) -> dict:
+    out: dict = {}
+    if "message" in value:
+        out["message"] = value["message"]
+    return out
+
+
+def deserialize_json(data: dict) -> KmsKeyAccessException_:
+    out: KmsKeyAccessException_ = {}  # type: ignore[typeddict-item]
+    if data.get("message") is not None:
+        out["message"] = data["message"]
+    return out
+
+
+class KmsKeyAccessException(ServiceError):
+    """Modeled error for Smithy shape ``com.amazonaws.marketplacereporting#KmsKeyAccessException``."""
+
+    code: str | None = "KmsKeyAccessException"
+
+    def __init__(
+        self,
+        data: KmsKeyAccessException_,
+        message: str | None = None,
+        *,
+        response: zapros.Response,
+    ):
+        super().__init__(
+            "client",
+            is_throttling_error=False,
+            is_retryable=False,
+            code="KmsKeyAccessException",
+            message=message,
+            response=response,
+        )
+        self.data = data
+
+    @classmethod
+    def from_json(
+        cls, data: dict, message: str | None = None, *, response: zapros.Response
+    ) -> "KmsKeyAccessException":
+        return cls(deserialize_json(data), message, response=response)

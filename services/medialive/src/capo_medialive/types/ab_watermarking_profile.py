@@ -10,6 +10,7 @@ AbWatermarkingProfile: TypeAlias = Literal[
     "HQ",
     "MEZZANINE",
     "ROBUST",
+    "VMASK",
 ]
 
 

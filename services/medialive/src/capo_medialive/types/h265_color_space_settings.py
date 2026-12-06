@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_medialive.types.color_space_passthrough_settings
     import capo_medialive.types.dolby_vision81_settings
+    import capo_medialive.types.dolby_vision84_settings
     import capo_medialive.types.hdr10_settings
     import capo_medialive.types.hlg2020_settings
     import capo_medialive.types.rec601_settings
@@ -25,6 +26,9 @@ class H265ColorSpaceSettings(TypedDict, closed=True):
     rec709_settings: NotRequired["capo_medialive.types.rec709_settings.Rec709Settings"]
     hlg2020_settings: NotRequired[
         "capo_medialive.types.hlg2020_settings.Hlg2020Settings"
+    ]
+    dolby_vision84_settings: NotRequired[
+        "capo_medialive.types.dolby_vision84_settings.DolbyVision84Settings"
     ]
 
 
@@ -71,6 +75,14 @@ def serialize_json(value: H265ColorSpaceSettings) -> dict:
         out["hlg2020Settings"] = capo_medialive.types.hlg2020_settings.serialize_json(
             value["hlg2020_settings"]
         )
+    if "dolby_vision84_settings" in value:
+        import capo_medialive.types.dolby_vision84_settings
+
+        out["dolbyVision84Settings"] = (
+            capo_medialive.types.dolby_vision84_settings.serialize_json(
+                value["dolby_vision84_settings"]
+            )
+        )
     return out
 
 
@@ -116,6 +128,14 @@ def deserialize_json(data: dict) -> H265ColorSpaceSettings:
         out["hlg2020_settings"] = (
             capo_medialive.types.hlg2020_settings.deserialize_json(
                 data["hlg2020Settings"]
+            )
+        )
+    if data.get("dolbyVision84Settings") is not None:
+        import capo_medialive.types.dolby_vision84_settings
+
+        out["dolby_vision84_settings"] = (
+            capo_medialive.types.dolby_vision84_settings.deserialize_json(
+                data["dolbyVision84Settings"]
             )
         )
     return out

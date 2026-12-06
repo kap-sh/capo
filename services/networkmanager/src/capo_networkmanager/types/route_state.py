@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 RouteState: TypeAlias = Literal[
     "ACTIVE",
     "BLACKHOLE",
+    "PENDING_DEPLOYMENT",
 ]
 
 

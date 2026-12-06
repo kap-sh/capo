@@ -8,6 +8,7 @@ from capo_devops_agent.errors import DeserializationError, SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
+    import capo_devops_agent.types.agent_space_service_details
     import capo_devops_agent.types.datadog_service_details
     import capo_devops_agent.types.dynatrace_service_details
     import capo_devops_agent.types.event_channel_details
@@ -91,6 +92,12 @@ class ServiceDetailsRemoteagentsigv4Member(TypedDict, closed=True):
     remoteagentsigv4: "capo_devops_agent.types.remote_agent_sig_v4_service_details.RemoteAgentSigV4ServiceDetails"
 
 
+class ServiceDetailsAgentspaceMember(TypedDict, closed=True):
+    agentspace: (
+        "capo_devops_agent.types.agent_space_service_details.AgentSpaceServiceDetails"
+    )
+
+
 ServiceDetails: TypeAlias = (
     ServiceDetailsDynatraceMember
     | ServiceDetailsServicenowMember
@@ -106,6 +113,7 @@ ServiceDetails: TypeAlias = (
     | ServiceDetailsMcpserversigv4Member
     | ServiceDetailsRemoteagentMember
     | ServiceDetailsRemoteagentsigv4Member
+    | ServiceDetailsAgentspaceMember
     | UnknownUnionMember
 )
 
@@ -228,6 +236,14 @@ def serialize_json(value: ServiceDetails) -> dict:
                 value["remoteagentsigv4"]
             )
         }
+    elif "agentspace" in value:
+        import capo_devops_agent.types.agent_space_service_details
+
+        return {
+            "agentspace": capo_devops_agent.types.agent_space_service_details.serialize_json(
+                value["agentspace"]
+            )
+        }
     else:
         raise SerializationError("ServiceDetails: no variant present")
 
@@ -343,6 +359,14 @@ def deserialize_json(data: dict) -> ServiceDetails:
         return {
             "remoteagentsigv4": capo_devops_agent.types.remote_agent_sig_v4_service_details.deserialize_json(
                 data["remoteagentsigv4"]
+            )
+        }
+    elif data.get("agentspace") is not None:
+        import capo_devops_agent.types.agent_space_service_details
+
+        return {
+            "agentspace": capo_devops_agent.types.agent_space_service_details.deserialize_json(
+                data["agentspace"]
             )
         }
     else:

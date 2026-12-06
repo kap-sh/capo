@@ -16,6 +16,10 @@ SourceType: TypeAlias = Literal[
     "blue-green-deployment",
     "db-shard-group",
     "zero-etl",
+    "db-cluster-group",
+    "integration-s3tables",
+    "db-cluster-group-snapshot",
+    "data-group",
 ]
 
 

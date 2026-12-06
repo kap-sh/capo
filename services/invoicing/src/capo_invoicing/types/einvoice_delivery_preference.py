@@ -22,7 +22,7 @@ class EinvoiceDeliveryPreference(TypedDict, closed=True):
     ]
     """<p>The types of attachments to include with the e-invoice delivery.</p>"""
     protocol: "capo_invoicing.types.protocol.Protocol"
-    """<p>The communication protocol to use for e-invoice delivery.</p>"""
+    """<p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>"""
     purchase_order_data_sources: (
         "capo_invoicing.types.purchase_order_data_sources.PurchaseOrderDataSources"
     )

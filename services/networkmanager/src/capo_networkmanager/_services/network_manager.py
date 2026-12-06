@@ -46,6 +46,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.associate_customer_gateway_response
     import capo_networkmanager.types.associate_link_request
     import capo_networkmanager.types.associate_link_response
+    import capo_networkmanager.types.associate_network_scope_principal_request
+    import capo_networkmanager.types.associate_network_scope_principal_response
     import capo_networkmanager.types.associate_transit_gateway_connect_peer_request
     import capo_networkmanager.types.associate_transit_gateway_connect_peer_response
     import capo_networkmanager.types.attachment
@@ -104,6 +106,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.create_global_network_response
     import capo_networkmanager.types.create_link_request
     import capo_networkmanager.types.create_link_response
+    import capo_networkmanager.types.create_network_scope_request
+    import capo_networkmanager.types.create_network_scope_response
     import capo_networkmanager.types.create_site_request
     import capo_networkmanager.types.create_site_response
     import capo_networkmanager.types.create_site_to_site_vpn_attachment_request
@@ -143,6 +147,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.delete_global_network_response
     import capo_networkmanager.types.delete_link_request
     import capo_networkmanager.types.delete_link_response
+    import capo_networkmanager.types.delete_network_scope_request
+    import capo_networkmanager.types.delete_network_scope_response
     import capo_networkmanager.types.delete_peering_request
     import capo_networkmanager.types.delete_peering_response
     import capo_networkmanager.types.delete_resource_policy_request
@@ -169,8 +175,15 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.disassociate_customer_gateway_response
     import capo_networkmanager.types.disassociate_link_request
     import capo_networkmanager.types.disassociate_link_response
+    import capo_networkmanager.types.disassociate_network_scope_principal_request
+    import capo_networkmanager.types.disassociate_network_scope_principal_response
     import capo_networkmanager.types.disassociate_transit_gateway_connect_peer_request
     import capo_networkmanager.types.disassociate_transit_gateway_connect_peer_response
+    import capo_networkmanager.types.dry_run_filter_map
+    import capo_networkmanager.types.dry_run_route_change_state_list
+    import capo_networkmanager.types.dry_run_route_filter_list
+    import capo_networkmanager.types.dry_run_route_state_list
+    import capo_networkmanager.types.dry_run_route_type_list
     import capo_networkmanager.types.execute_core_network_change_set_request
     import capo_networkmanager.types.execute_core_network_change_set_response
     import capo_networkmanager.types.external_region_code
@@ -216,6 +229,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.get_network_resources_response
     import capo_networkmanager.types.get_network_routes_request
     import capo_networkmanager.types.get_network_routes_response
+    import capo_networkmanager.types.get_network_scope_request
+    import capo_networkmanager.types.get_network_scope_response
     import capo_networkmanager.types.get_network_telemetry_request
     import capo_networkmanager.types.get_network_telemetry_response
     import capo_networkmanager.types.get_resource_policy_request
@@ -269,6 +284,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.list_context_stores_response
     import capo_networkmanager.types.list_contexts_request
     import capo_networkmanager.types.list_contexts_response
+    import capo_networkmanager.types.list_core_network_dry_run_routes_request
+    import capo_networkmanager.types.list_core_network_dry_run_routes_response
     import capo_networkmanager.types.list_core_network_policy_versions_request
     import capo_networkmanager.types.list_core_network_policy_versions_response
     import capo_networkmanager.types.list_core_network_prefix_list_associations_request
@@ -277,6 +294,10 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.list_core_network_routing_information_response
     import capo_networkmanager.types.list_core_networks_request
     import capo_networkmanager.types.list_core_networks_response
+    import capo_networkmanager.types.list_network_scope_principals_request
+    import capo_networkmanager.types.list_network_scope_principals_response
+    import capo_networkmanager.types.list_network_scopes_request
+    import capo_networkmanager.types.list_network_scopes_response
     import capo_networkmanager.types.list_organization_service_access_status_request
     import capo_networkmanager.types.list_organization_service_access_status_response
     import capo_networkmanager.types.list_peerings_request
@@ -297,6 +318,11 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.network_resource_count
     import capo_networkmanager.types.network_resource_metadata_map
     import capo_networkmanager.types.network_route
+    import capo_networkmanager.types.network_scope_access_mode
+    import capo_networkmanager.types.network_scope_id
+    import capo_networkmanager.types.network_scope_principal
+    import capo_networkmanager.types.network_scope_region_list
+    import capo_networkmanager.types.network_scope_summary
     import capo_networkmanager.types.network_telemetry
     import capo_networkmanager.types.next_token
     import capo_networkmanager.types.peering
@@ -305,6 +331,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.peering_type
     import capo_networkmanager.types.prefix_list_arn
     import capo_networkmanager.types.prefix_list_association
+    import capo_networkmanager.types.principal
+    import capo_networkmanager.types.principal_list
     import capo_networkmanager.types.put_attachment_routing_policy_label_request
     import capo_networkmanager.types.put_attachment_routing_policy_label_response
     import capo_networkmanager.types.put_core_network_policy_request
@@ -319,6 +347,7 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.remove_attachment_routing_policy_label_request
     import capo_networkmanager.types.remove_attachment_routing_policy_label_response
     import capo_networkmanager.types.resource_arn
+    import capo_networkmanager.types.resource_name
     import capo_networkmanager.types.restore_core_network_policy_version_request
     import capo_networkmanager.types.restore_core_network_policy_version_response
     import capo_networkmanager.types.route_analysis_endpoint_options_specification
@@ -339,6 +368,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.sse_license_model
     import capo_networkmanager.types.sse_region_name_list
     import capo_networkmanager.types.sse_vendor
+    import capo_networkmanager.types.start_core_network_policy_dry_run_request
+    import capo_networkmanager.types.start_core_network_policy_dry_run_response
     import capo_networkmanager.types.start_organization_service_access_update_request
     import capo_networkmanager.types.start_organization_service_access_update_response
     import capo_networkmanager.types.start_route_analysis_request
@@ -378,6 +409,8 @@ if TYPE_CHECKING:
     import capo_networkmanager.types.update_link_response
     import capo_networkmanager.types.update_network_resource_metadata_request
     import capo_networkmanager.types.update_network_resource_metadata_response
+    import capo_networkmanager.types.update_network_scope_request
+    import capo_networkmanager.types.update_network_scope_response
     import capo_networkmanager.types.update_site_request
     import capo_networkmanager.types.update_site_response
     import capo_networkmanager.types.update_sse_connect_request
@@ -393,10 +426,10 @@ class NetworkManagerClientConfig(TypedDict, total=False, closed=True):
     operation_interceptors: Iterable[Interceptor[Any, Any]]
     retry_max_attempts: int | None
     retry_mode: Literal["standard", "adaptive"] | None
+    region: str | None
     use_dual_stack: bool | None
     use_fips: bool | None
     endpoint: str | None
-    region: str | None
     credentials_provider: IdentityProvider[Credentials] | None
     anonymous: bool | None
 
@@ -409,10 +442,10 @@ class NetworkManagerClient:
         operation_interceptors: Interceptors that wrap every operation call. If not provided, defaults to an empty list.
         retry_max_attempts: Maximum number of times to retry a failed operation. Defaults to 3.
         retry_mode: ``"standard"`` (the default) or ``"adaptive"``, which also slows the whole client down when the service throttles it.
+        region: The value of the ``AWS::Region`` endpoint parameter.
         use_dual_stack: The value of the ``AWS::UseDualStack`` endpoint parameter.
         use_fips: The value of the ``AWS::UseFIPS`` endpoint parameter.
         endpoint: The value of the ``SDK::Endpoint`` endpoint parameter.
-        region: The value of the ``AWS::Region`` endpoint parameter.
         credentials: AWS credentials for request signing.
         credentials_provider: Provider that resolves AWS credentials. Takes precedence over ``credentials``.
         anonymous: Send requests unsigned, without resolving credentials, even for operations that require authentication.
@@ -424,10 +457,10 @@ class NetworkManagerClient:
         operation_interceptors: Iterable[Interceptor[Any, Any]] | None = None,
         retry_max_attempts: int | None = None,
         retry_mode: Literal["standard", "adaptive"] | None = None,
+        region: str | None = None,
         use_dual_stack: bool | None = None,
         use_fips: bool | None = None,
         endpoint: str | None = None,
-        region: str | None = None,
         credentials: Credentials | None = None,
         credentials_provider: CredentialsProvider | None = None,
         anonymous: bool | None = None,
@@ -460,10 +493,10 @@ class NetworkManagerClient:
                 "operation_interceptors": operation_interceptors or [],
                 "retry_max_attempts": retry_max_attempts,
                 "retry_mode": retry_mode,
+                "region": region,
                 "use_dual_stack": use_dual_stack,
                 "use_fips": use_fips,
                 "endpoint": endpoint,
-                "region": region,
                 "credentials_provider": resolved_credentials_provider,
                 "anonymous": anonymous,
             }
@@ -493,12 +526,12 @@ class NetworkManagerClient:
                 "retry_max_attempts", self._config.get("retry_max_attempts")
             ),
             retry_mode=overrides.get("retry_mode", self._config.get("retry_mode")),
+            region=overrides.get("region", self._config.get("region")),
             use_dual_stack=overrides.get(
                 "use_dual_stack", self._config.get("use_dual_stack")
             ),
             use_fips=overrides.get("use_fips", self._config.get("use_fips")),
             endpoint=overrides.get("endpoint", self._config.get("endpoint")),
-            region=overrides.get("region", self._config.get("region")),
             credentials_provider=overrides.get(
                 "credentials_provider", self._config.get("credentials_provider")
             ),
@@ -783,6 +816,65 @@ class NetworkManagerClient:
             "global_network_id": global_network_id,
             "device_id": device_id,
             "link_id": link_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def associate_network_scope_principal(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        principal: "capo_networkmanager.types.principal.Principal",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.associate_network_scope_principal_response.AssociateNetworkScopePrincipalResponse":
+        """<p>Associates an AWS account with a network scope as a principal. The network scope must be in the <code>AVAILABLE</code> state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no longer returns it. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
+
+        Args:
+            network_scope_id: <p>The ID of the network scope to associate the principal with.</p>
+            principal: <p>The 12-digit ID of the AWS account to associate with the network scope.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>A service limit was exceeded.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Associating an account with a network scope
+
+            >>> client.associate_network_scope_principal(network_scope_id='network-scope-0123456789abcdef0', principal='444455556666')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.associate_network_scope_principal_request.AssociateNetworkScopePrincipalRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.associate_network_scope_principal_response.AssociateNetworkScopePrincipalResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.associate_network_scope_principal
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.associate_network_scope_principal.associate_network_scope_principal(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("AssociateNetworkScopePrincipal")
+        )
+        input_: capo_networkmanager.types.associate_network_scope_principal_request.AssociateNetworkScopePrincipalRequest = {
+            "network_scope_id": network_scope_id,
+            "principal": principal,
         }
 
         response = execute_pipeline(
@@ -1647,6 +1739,78 @@ class NetworkManagerClient:
             input_["provider"] = provider
         if tags is not None:
             input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_network_scope(
+        self,
+        name: "capo_networkmanager.types.resource_name.ResourceName",
+        access_mode: "capo_networkmanager.types.network_scope_access_mode.NetworkScopeAccessMode",
+        network_scope_regions: "capo_networkmanager.types.network_scope_region_list.NetworkScopeRegionList",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        tags: Optional["capo_networkmanager.types.tag_list.TagList"] = None,
+        client_token: Optional[
+            "capo_networkmanager.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_networkmanager.types.create_network_scope_response.CreateNetworkScopeResponse":
+        """<p>Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes.</p> <p>The network scope starts in the <code>PENDING</code> state and moves to <code>AVAILABLE</code> when it's ready, or to <code>FAILED</code> if a prerequisite is missing. To associate accounts with it, call <code>AssociateNetworkScopePrincipal</code>.</p>
+
+        Args:
+            name: <p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>
+            access_mode: <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+            network_scope_regions: <p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>
+            tags: <p>The tags to apply to the resource during creation.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>A service limit was exceeded.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Creating a network scope
+
+            >>> client.create_network_scope(name='production-network', access_mode='ACCOUNTS', network_scope_regions=['us-east-1', 'us-west-2'], client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.create_network_scope_request.CreateNetworkScopeRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.create_network_scope_response.CreateNetworkScopeResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.create_network_scope
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.create_network_scope.create_network_scope(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateNetworkScope")
+        )
+        input_: capo_networkmanager.types.create_network_scope_request.CreateNetworkScopeRequest = {
+            "name": name,
+            "access_mode": access_mode,
+            "network_scope_regions": network_scope_regions,
+        }
+        if tags is not None:
+            input_["tags"] = tags
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2820,6 +2984,61 @@ class NetworkManagerClient:
         response.response.close()
         return response.output
 
+    def delete_network_scope(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.delete_network_scope_response.DeleteNetworkScopeResponse":
+        """<p>Deletes a network scope. You can delete a network scope that is in the <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The response returns the network scope in the <code>DELETING</code> state. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already <code>DELETING</code>, or it became <code>DELETED</code> less than 2 hours ago, the operation returns it unchanged. After that, the operation returns <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            network_scope_id: <p>The ID of the network scope to delete.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Deleting a network scope
+
+            >>> client.delete_network_scope(network_scope_id='network-scope-0123456789abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.delete_network_scope_request.DeleteNetworkScopeRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.delete_network_scope_response.DeleteNetworkScopeResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.delete_network_scope
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.delete_network_scope.delete_network_scope(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteNetworkScope")
+        )
+        input_: capo_networkmanager.types.delete_network_scope_request.DeleteNetworkScopeRequest = {
+            "network_scope_id": network_scope_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def delete_peering(
         self,
         peering_id: "capo_networkmanager.types.peering_id.PeeringId",
@@ -3455,6 +3674,64 @@ class NetworkManagerClient:
             "global_network_id": global_network_id,
             "device_id": device_id,
             "link_id": link_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def disassociate_network_scope_principal(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        principal: "capo_networkmanager.types.principal.Principal",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.disassociate_network_scope_principal_response.DisassociateNetworkScopePrincipalResponse":
+        """<p>Disassociates a principal from a network scope. The network scope must be in the <code>AVAILABLE</code> state. This operation is idempotent: if the principal is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return <code>ResourceNotFoundException</code>. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
+
+        Args:
+            network_scope_id: <p>The ID of the network scope to disassociate the principal from.</p>
+            principal: <p>The principal to disassociate.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Disassociating an account from a network scope
+
+            >>> client.disassociate_network_scope_principal(network_scope_id='network-scope-0123456789abcdef0', principal='444455556666')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.disassociate_network_scope_principal_request.DisassociateNetworkScopePrincipalRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.disassociate_network_scope_principal_response.DisassociateNetworkScopePrincipalResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.disassociate_network_scope_principal
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.disassociate_network_scope_principal.disassociate_network_scope_principal(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DisassociateNetworkScopePrincipal")
+        )
+        input_: capo_networkmanager.types.disassociate_network_scope_principal_request.DisassociateNetworkScopePrincipalRequest = {
+            "network_scope_id": network_scope_id,
+            "principal": principal,
         }
 
         response = execute_pipeline(
@@ -5318,6 +5595,60 @@ class NetworkManagerClient:
             if not _token:
                 break
 
+    def get_network_scope(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+    ) -> "capo_networkmanager.types.get_network_scope_response.GetNetworkScopeResponse":
+        """<p>Returns information about a network scope.</p>
+
+        Args:
+            network_scope_id: <p>The ID of the network scope to describe.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Getting a network scope
+
+            >>> client.get_network_scope(network_scope_id='network-scope-0123456789abcdef0')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.get_network_scope_request.GetNetworkScopeRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.get_network_scope_response.GetNetworkScopeResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.get_network_scope
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.get_network_scope.get_network_scope(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetNetworkScope")
+        )
+        input_: capo_networkmanager.types.get_network_scope_request.GetNetworkScopeRequest = {
+            "network_scope_id": network_scope_id
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_network_telemetry(
         self,
         global_network_id: "capo_networkmanager.types.global_network_id.GlobalNetworkId",
@@ -7095,6 +7426,225 @@ class NetworkManagerClient:
             if not _token:
                 break
 
+    def list_core_network_dry_run_routes(
+        self,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
+        edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
+        policy_version_id: "capo_networkmanager.types.integer.Integer",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        segment_name: Optional[
+            "capo_networkmanager.types.constrained_string.ConstrainedString"
+        ] = None,
+        network_function_group_name: Optional[
+            "capo_networkmanager.types.constrained_string.ConstrainedString"
+        ] = None,
+        exact_cidr_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        longest_prefix_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        subnet_of_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        supernet_of_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        prefix_list_ids: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        states: Optional[
+            "capo_networkmanager.types.dry_run_route_state_list.DryRunRouteStateList"
+        ] = None,
+        types: Optional[
+            "capo_networkmanager.types.dry_run_route_type_list.DryRunRouteTypeList"
+        ] = None,
+        destination_filters: Optional[
+            "capo_networkmanager.types.dry_run_filter_map.DryRunFilterMap"
+        ] = None,
+        dry_run_change_states: Optional[
+            "capo_networkmanager.types.dry_run_route_change_state_list.DryRunRouteChangeStateList"
+        ] = None,
+        is_overlapping_route: Optional[
+            "capo_networkmanager.types.boolean.Boolean"
+        ] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "capo_networkmanager.types.list_core_network_dry_run_routes_response.ListCoreNetworkDryRunRoutesResponse":
+        """<p>Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network.</p> <p>Before you call this operation, use <code>StartCoreNetworkPolicyDryRun</code> to start a dry run of the policy version, and wait for the dry run to reach the <code>AVAILABLE</code> state.</p>
+
+        Args:
+            core_network_id: <p>The ID of the core network.</p>
+            edge_location: <p>The edge location to return routes for.</p>
+            segment_name: <p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+            network_function_group_name: <p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+            policy_version_id: <p>The ID of the policy version that the dry run was started for.</p>
+            exact_cidr_matches: <p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>
+            longest_prefix_matches: <p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>
+            subnet_of_matches: <p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>
+            supernet_of_matches: <p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>
+            prefix_list_ids: <p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>
+            states: <p>The states of the routes to return. You can specify up to 10 values.</p>
+            types: <p>The types of the routes to return. You can specify up to 10 values.</p>
+            destination_filters: <p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>
+            dry_run_change_states: <p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>
+            is_overlapping_route: <p>Specifies whether to return only overlapping routes.</p>
+            max_results: <p>The maximum number of results to return.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing the routes that a dry run adds to a segment
+
+            >>> client.list_core_network_dry_run_routes(core_network_id='core-network-0123456789abcdef0', edge_location='aa-example-1', segment_name='prod', policy_version_id=2, dry_run_change_states=['ADDED'], max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.list_core_network_dry_run_routes_request.ListCoreNetworkDryRunRoutesRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.list_core_network_dry_run_routes_response.ListCoreNetworkDryRunRoutesResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.list_core_network_dry_run_routes
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.list_core_network_dry_run_routes.list_core_network_dry_run_routes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListCoreNetworkDryRunRoutes")
+        )
+        input_: capo_networkmanager.types.list_core_network_dry_run_routes_request.ListCoreNetworkDryRunRoutesRequest = {
+            "core_network_id": core_network_id,
+            "edge_location": edge_location,
+            "policy_version_id": policy_version_id,
+        }
+        if segment_name is not None:
+            input_["segment_name"] = segment_name
+        if network_function_group_name is not None:
+            input_["network_function_group_name"] = network_function_group_name
+        if exact_cidr_matches is not None:
+            input_["exact_cidr_matches"] = exact_cidr_matches
+        if longest_prefix_matches is not None:
+            input_["longest_prefix_matches"] = longest_prefix_matches
+        if subnet_of_matches is not None:
+            input_["subnet_of_matches"] = subnet_of_matches
+        if supernet_of_matches is not None:
+            input_["supernet_of_matches"] = supernet_of_matches
+        if prefix_list_ids is not None:
+            input_["prefix_list_ids"] = prefix_list_ids
+        if states is not None:
+            input_["states"] = states
+        if types is not None:
+            input_["types"] = types
+        if destination_filters is not None:
+            input_["destination_filters"] = destination_filters
+        if dry_run_change_states is not None:
+            input_["dry_run_change_states"] = dry_run_change_states
+        if is_overlapping_route is not None:
+            input_["is_overlapping_route"] = is_overlapping_route
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_core_network_dry_run_routes(
+        self,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
+        edge_location: "capo_networkmanager.types.external_region_code.ExternalRegionCode",
+        policy_version_id: "capo_networkmanager.types.integer.Integer",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        segment_name: Optional[
+            "capo_networkmanager.types.constrained_string.ConstrainedString"
+        ] = None,
+        network_function_group_name: Optional[
+            "capo_networkmanager.types.constrained_string.ConstrainedString"
+        ] = None,
+        exact_cidr_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        longest_prefix_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        subnet_of_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        supernet_of_matches: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        prefix_list_ids: Optional[
+            "capo_networkmanager.types.dry_run_route_filter_list.DryRunRouteFilterList"
+        ] = None,
+        states: Optional[
+            "capo_networkmanager.types.dry_run_route_state_list.DryRunRouteStateList"
+        ] = None,
+        types: Optional[
+            "capo_networkmanager.types.dry_run_route_type_list.DryRunRouteTypeList"
+        ] = None,
+        destination_filters: Optional[
+            "capo_networkmanager.types.dry_run_filter_map.DryRunFilterMap"
+        ] = None,
+        dry_run_change_states: Optional[
+            "capo_networkmanager.types.dry_run_route_change_state_list.DryRunRouteChangeStateList"
+        ] = None,
+        is_overlapping_route: Optional[
+            "capo_networkmanager.types.boolean.Boolean"
+        ] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_networkmanager.types.network_route.NetworkRoute]":
+        _token = next_token
+        while True:
+            _response = self.list_core_network_dry_run_routes(
+                core_network_id,
+                edge_location,
+                policy_version_id,
+                config_overrides=config_overrides,
+                segment_name=segment_name,
+                network_function_group_name=network_function_group_name,
+                exact_cidr_matches=exact_cidr_matches,
+                longest_prefix_matches=longest_prefix_matches,
+                subnet_of_matches=subnet_of_matches,
+                supernet_of_matches=supernet_of_matches,
+                prefix_list_ids=prefix_list_ids,
+                states=states,
+                types=types,
+                destination_filters=destination_filters,
+                dry_run_change_states=dry_run_change_states,
+                is_overlapping_route=is_overlapping_route,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("network_routes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_core_network_policy_versions(
         self,
         core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
@@ -7530,6 +8080,189 @@ class NetworkManagerClient:
                 next_token=_token,
             )
             _page = _resolve_path(_response, ("core_networks",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_network_scope_principals(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        principals: Optional[
+            "capo_networkmanager.types.principal_list.PrincipalList"
+        ] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "capo_networkmanager.types.list_network_scope_principals_response.ListNetworkScopePrincipalsResponse":
+        """<p>Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use <code>NextToken</code>.</p>
+
+        Args:
+            network_scope_id: <p>The ID of the network scope.</p>
+            principals: <p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>
+            max_results: <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing the principals of a network scope
+
+            >>> client.list_network_scope_principals(network_scope_id='network-scope-0123456789abcdef0', max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.list_network_scope_principals_request.ListNetworkScopePrincipalsRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.list_network_scope_principals_response.ListNetworkScopePrincipalsResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.list_network_scope_principals
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.list_network_scope_principals.list_network_scope_principals(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListNetworkScopePrincipals")
+        )
+        input_: capo_networkmanager.types.list_network_scope_principals_request.ListNetworkScopePrincipalsRequest = {
+            "network_scope_id": network_scope_id
+        }
+        if principals is not None:
+            input_["principals"] = principals
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_network_scope_principals(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        principals: Optional[
+            "capo_networkmanager.types.principal_list.PrincipalList"
+        ] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_networkmanager.types.network_scope_principal.NetworkScopePrincipal]":
+        _token = next_token
+        while True:
+            _response = self.list_network_scope_principals(
+                network_scope_id,
+                config_overrides=config_overrides,
+                principals=principals,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("network_scope_principals",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
+    def list_network_scopes(
+        self,
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> "capo_networkmanager.types.list_network_scopes_response.ListNetworkScopesResponse":
+        """<p>Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use <code>NextToken</code>.</p>
+
+        Args:
+            max_results: <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Listing network scopes
+
+            >>> client.list_network_scopes(max_results=10)
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.list_network_scopes_request.ListNetworkScopesRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.list_network_scopes_response.ListNetworkScopesResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.list_network_scopes
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.list_network_scopes.list_network_scopes(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListNetworkScopes")
+        )
+        input_: capo_networkmanager.types.list_network_scopes_request.ListNetworkScopesRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_network_scopes(
+        self,
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        max_results: Optional[
+            "capo_networkmanager.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_networkmanager.types.next_token.NextToken"] = None,
+    ) -> (
+        "Iterator[capo_networkmanager.types.network_scope_summary.NetworkScopeSummary]"
+    ):
+        _token = next_token
+        while True:
+            _response = self.list_network_scopes(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("network_scopes",))
             for _item in _page or []:
                 yield _item
             _token = _resolve_path(_response, ("next_token",))
@@ -8417,6 +9150,71 @@ class NetworkManagerClient:
         response.response.close()
         return response.output
 
+    def start_core_network_policy_dry_run(
+        self,
+        core_network_id: "capo_networkmanager.types.core_network_id.CoreNetworkId",
+        policy_version_id: "capo_networkmanager.types.integer.Integer",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        client_token: Optional[
+            "capo_networkmanager.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_networkmanager.types.start_core_network_policy_dry_run_response.StartCoreNetworkPolicyDryRunResponse":
+        """<p>Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use <code>ListCoreNetworkDryRunRoutes</code> to compare these routes to the current routes of your core network.</p> <p>The dry run is in the <code>PENDING</code> state when it starts, and changes to <code>AVAILABLE</code> when its results are ready. To check the state of a dry run, call <code>GetCoreNetworkPolicy</code> and check the <code>DryRunState</code> of the policy version.</p>
+
+        Args:
+            core_network_id: <p>The ID of the core network.</p>
+            policy_version_id: <p>The ID of the policy version for which to start the dry run.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the <code>PENDING</code> state for the policy version, the service returns the current <code>DryRunState</code> of that dry run and doesn't start another dry run.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Starting a dry run of a core network policy version
+
+            >>> client.start_core_network_policy_dry_run(core_network_id='core-network-0123456789abcdef0', policy_version_id=2, client_token='a1b2c3d4-5678-90ab-cdef-EXAMPLE11111')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.start_core_network_policy_dry_run_request.StartCoreNetworkPolicyDryRunRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.start_core_network_policy_dry_run_response.StartCoreNetworkPolicyDryRunResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.start_core_network_policy_dry_run
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.start_core_network_policy_dry_run.start_core_network_policy_dry_run(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("StartCoreNetworkPolicyDryRun")
+        )
+        input_: capo_networkmanager.types.start_core_network_policy_dry_run_request.StartCoreNetworkPolicyDryRunRequest = {
+            "core_network_id": core_network_id,
+            "policy_version_id": policy_version_id,
+        }
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def start_organization_service_access_update(
         self,
         action: "capo_networkmanager.types.action.Action",
@@ -9249,6 +10047,71 @@ class NetworkManagerClient:
             "resource_arn": resource_arn,
             "metadata": metadata,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def update_network_scope(
+        self,
+        network_scope_id: "capo_networkmanager.types.network_scope_id.NetworkScopeId",
+        *,
+        config_overrides: Optional[NetworkManagerClientConfig] = None,
+        name: Optional["capo_networkmanager.types.resource_name.ResourceName"] = None,
+        network_scope_regions: Optional[
+            "capo_networkmanager.types.network_scope_region_list.NetworkScopeRegionList"
+        ] = None,
+    ) -> "capo_networkmanager.types.update_network_scope_response.UpdateNetworkScopeResponse":
+        """<p>Updates the name or the Regions of a network scope. You must specify at least one of <code>Name</code> or <code>NetworkScopeRegions</code>. The network scope must be in the <code>AVAILABLE</code> state. You can't change the access mode of a network scope.</p> <p>A change to the Regions takes effect asynchronously, and the network scope is in the <code>UPDATING</code> state until the change is complete. A change to the name only takes effect immediately.</p>
+
+        Args:
+            network_scope_id: <p>The ID of the network scope to update.</p>
+            name: <p>The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.</p>
+            network_scope_regions: <p>The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.</p>
+
+        Raises:
+            capo_networkmanager.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_networkmanager.errors.conflict_exception.ConflictException: <p>There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.</p>
+            capo_networkmanager.errors.internal_server_exception.InternalServerException: <p>The request has failed due to an internal error.</p>
+            capo_networkmanager.errors.resource_not_found_exception.ResourceNotFoundException: <p>The specified resource could not be found.</p>
+            capo_networkmanager.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_networkmanager.errors.validation_exception.ValidationException: <p>The input fails to satisfy the constraints.</p>
+            capo_networkmanager.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Example – Adding a Region to a network scope
+
+            >>> client.update_network_scope(network_scope_id='network-scope-0123456789abcdef0', network_scope_regions=['us-east-1', 'us-west-2', 'eu-west-1'])
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_networkmanager.types.update_network_scope_request.UpdateNetworkScopeRequest]",
+        ) -> OperationResponse[
+            "capo_networkmanager.types.update_network_scope_response.UpdateNetworkScopeResponse"
+        ]:
+            import capo_networkmanager._operations.network_manager.update_network_scope
+
+            output, http_response = (
+                capo_networkmanager._operations.network_manager.update_network_scope.update_network_scope(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateNetworkScope")
+        )
+        input_: capo_networkmanager.types.update_network_scope_request.UpdateNetworkScopeRequest = {
+            "network_scope_id": network_scope_id
+        }
+        if name is not None:
+            input_["name"] = name
+        if network_scope_regions is not None:
+            input_["network_scope_regions"] = network_scope_regions
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),

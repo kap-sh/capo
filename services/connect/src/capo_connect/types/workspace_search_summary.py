@@ -21,7 +21,7 @@ class WorkspaceSearchSummary(TypedDict, closed=True):
     name: NotRequired["capo_connect.types.workspace_name.WorkspaceName"]
     """<p>The name of the workspace.</p>"""
     visibility: NotRequired["capo_connect.types.visibility.Visibility"]
-    """<p>The visibility setting of the workspace.</p>"""
+    """<p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>"""
     description: NotRequired[
         "capo_connect.types.workspace_description.WorkspaceDescription"
     ]

@@ -15,7 +15,9 @@ if TYPE_CHECKING:
     import capo_rds.types.certificate_details
     import capo_rds.types.cluster_pending_modified_values
     import capo_rds.types.cluster_scalability_type
+    import capo_rds.types.data_group_domain_identifier
     import capo_rds.types.database_insights_mode
+    import capo_rds.types.db_cluster_group_identifier
     import capo_rds.types.db_cluster_member_list
     import capo_rds.types.db_cluster_option_group_memberships
     import capo_rds.types.db_cluster_roles
@@ -285,6 +287,22 @@ class DBCluster(TypedDict, closed=True):
         "capo_rds.types.boolean_optional.BooleanOptional"
     ]
     """<p>Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway.</p> <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>"""
+    db_cluster_group_identifier: NotRequired[
+        "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+    ]
+    """<p>The identifier of the DB cluster group that the DB cluster belongs to.</p> <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>"""
+    db_cluster_group_upgrade_wave: NotRequired[
+        "capo_rds.types.integer_optional.IntegerOptional"
+    ]
+    """<p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p> <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>"""
+    custom_data_group_present: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Specifies whether the DB cluster contains data groups that you created.</p>"""
+    data_group_domain_identifier: NotRequired[
+        "capo_rds.types.data_group_domain_identifier.DataGroupDomainIdentifier"
+    ]
+    """<p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -769,6 +787,34 @@ def serialize_query(
             (
                 f"{key_prefix}InternetAccessGatewayEnabled",
                 "true" if value["internet_access_gateway_enabled"] else "false",
+            )
+        )
+    if "db_cluster_group_identifier" in value:
+        pairs.append(
+            (
+                f"{key_prefix}DBClusterGroupIdentifier",
+                str(value["db_cluster_group_identifier"]),
+            )
+        )
+    if "db_cluster_group_upgrade_wave" in value:
+        pairs.append(
+            (
+                f"{key_prefix}DBClusterGroupUpgradeWave",
+                str(value["db_cluster_group_upgrade_wave"]),
+            )
+        )
+    if "custom_data_group_present" in value:
+        pairs.append(
+            (
+                f"{key_prefix}CustomDataGroupPresent",
+                "true" if value["custom_data_group_present"] else "false",
+            )
+        )
+    if "data_group_domain_identifier" in value:
+        pairs.append(
+            (
+                f"{key_prefix}DataGroupDomainIdentifier",
+                str(value["data_group_domain_identifier"]),
             )
         )
 
@@ -1267,6 +1313,26 @@ def deserialize_query(el: Element) -> DBCluster:
         out["internet_access_gateway_enabled"] = (
             child_internet_access_gateway_enabled.text or ""
         ).lower() == "true"
+    child_db_cluster_group_identifier = el.find("DBClusterGroupIdentifier")
+    if child_db_cluster_group_identifier is not None:
+        out["db_cluster_group_identifier"] = str(
+            child_db_cluster_group_identifier.text or ""
+        )
+    child_db_cluster_group_upgrade_wave = el.find("DBClusterGroupUpgradeWave")
+    if child_db_cluster_group_upgrade_wave is not None:
+        out["db_cluster_group_upgrade_wave"] = int(
+            child_db_cluster_group_upgrade_wave.text or ""
+        )
+    child_custom_data_group_present = el.find("CustomDataGroupPresent")
+    if child_custom_data_group_present is not None:
+        out["custom_data_group_present"] = (
+            child_custom_data_group_present.text or ""
+        ).lower() == "true"
+    child_data_group_domain_identifier = el.find("DataGroupDomainIdentifier")
+    if child_data_group_domain_identifier is not None:
+        out["data_group_domain_identifier"] = str(
+            child_data_group_domain_identifier.text or ""
+        )
     return out
 
 

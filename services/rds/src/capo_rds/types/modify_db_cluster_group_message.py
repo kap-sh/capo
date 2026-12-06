@@ -1,0 +1,195 @@
+"""Generated from Smithy shape ``com.amazonaws.rds#ModifyDBClusterGroupMessage``."""
+
+from typing import TYPE_CHECKING, Any
+
+from typing_extensions import NotRequired, TypedDict
+
+from capo_rds._protocol.xml import Element
+
+if TYPE_CHECKING:
+    import capo_rds.types.boolean
+    import capo_rds.types.boolean_optional
+    import capo_rds.types.db_cluster_group_identifier
+    import capo_rds.types.integer_optional
+    import capo_rds.types.routing_endpoint_configuration
+    import capo_rds.types.sensitive_string
+    import capo_rds.types.string
+
+
+class ModifyDBClusterGroupMessage(TypedDict, closed=True):
+    db_cluster_group_identifier: (
+        "capo_rds.types.db_cluster_group_identifier.DBClusterGroupIdentifier"
+    )
+    """<p>The identifier of the DB cluster group to modify.</p>"""
+    preferred_maintenance_window: NotRequired["capo_rds.types.string.String"]
+    """<p>The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</p> <p>The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.</p>"""
+    preferred_backup_window: NotRequired["capo_rds.types.string.String"]
+    """<p>The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>hh24:mi-hh24:mi</code> </p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group or the preferred maintenance window of any member DB cluster.</p>"""
+    backup_retention_period: NotRequired[
+        "capo_rds.types.integer_optional.IntegerOptional"
+    ]
+    """<p>The number of days for which automated backups of the DB cluster group are retained.</p> <p>Constraints: Must be a value from 1 to 35. Can't be greater than the backup retention period of any member DB cluster.</p>"""
+    copy_tags_to_snapshot: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.</p>"""
+    deletion_protection: NotRequired["capo_rds.types.boolean_optional.BooleanOptional"]
+    """<p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.</p>"""
+    enable_routing: NotRequired["capo_rds.types.boolean_optional.BooleanOptional"]
+    """<p>Specifies whether to enable or disable routing for the DB cluster group.</p> <p>When you enable routing, you must specify <code>VpcSubnetIds</code> in <code>RoutingEndpointConfiguration</code>.</p>"""
+    routing_endpoint_configuration: NotRequired[
+        "capo_rds.types.routing_endpoint_configuration.RoutingEndpointConfiguration"
+    ]
+    """<p>The settings of the routing endpoint. Specify this parameter with <code>EnableRouting</code> set to <code>true</code>, including <code>VpcSubnetIds</code>, or to change <code>Parameters</code> while routing is enabled.</p>"""
+    engine_version: NotRequired["capo_rds.types.string.String"]
+    """<p>The engine version to upgrade the member DB clusters of the DB cluster group to. Until the upgrade is applied, the version is shown in the <code>PendingModifiedValues</code> of the DB cluster group.</p>"""
+    apply_immediately: NotRequired["capo_rds.types.boolean.Boolean"]
+    """<p>Specifies whether to apply the engine version upgrade as soon as possible, regardless of the <code>PreferredMaintenanceWindow</code> setting for the DB cluster group. If this parameter is disabled, the upgrade is applied during the next maintenance window.</p> <p>Default: <code>false</code> </p>"""
+    admin_username: NotRequired["capo_rds.types.string.String"]
+    """<p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUsername</code>, you must also specify <code>AdminUserPassword</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>"""
+    admin_user_password: NotRequired["capo_rds.types.sensitive_string.SensitiveString"]
+    """<p>The password for the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUserPassword</code>, you must also specify <code>AdminUsername</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>"""
+
+
+# --- awsQuery ser/de ---
+def serialize_query(
+    value: ModifyDBClusterGroupMessage, pairs: list[tuple[str, str]], prefix: str
+) -> None:
+    key_prefix = f"{prefix}." if prefix else ""
+    pairs.append(
+        (
+            f"{key_prefix}DBClusterGroupIdentifier",
+            str(value["db_cluster_group_identifier"]),
+        )
+    )
+    if "preferred_maintenance_window" in value:
+        pairs.append(
+            (
+                f"{key_prefix}PreferredMaintenanceWindow",
+                str(value["preferred_maintenance_window"]),
+            )
+        )
+    if "preferred_backup_window" in value:
+        pairs.append(
+            (
+                f"{key_prefix}PreferredBackupWindow",
+                str(value["preferred_backup_window"]),
+            )
+        )
+    if "backup_retention_period" in value:
+        pairs.append(
+            (
+                f"{key_prefix}BackupRetentionPeriod",
+                str(value["backup_retention_period"]),
+            )
+        )
+    if "copy_tags_to_snapshot" in value:
+        pairs.append(
+            (
+                f"{key_prefix}CopyTagsToSnapshot",
+                "true" if value["copy_tags_to_snapshot"] else "false",
+            )
+        )
+    if "deletion_protection" in value:
+        pairs.append(
+            (
+                f"{key_prefix}DeletionProtection",
+                "true" if value["deletion_protection"] else "false",
+            )
+        )
+    if "enable_routing" in value:
+        pairs.append(
+            (
+                f"{key_prefix}EnableRouting",
+                "true" if value["enable_routing"] else "false",
+            )
+        )
+    if "routing_endpoint_configuration" in value:
+        import capo_rds.types.routing_endpoint_configuration
+
+        capo_rds.types.routing_endpoint_configuration.serialize_query(
+            value["routing_endpoint_configuration"],
+            pairs,
+            f"{key_prefix}RoutingEndpointConfiguration",
+        )
+    if "engine_version" in value:
+        pairs.append((f"{key_prefix}EngineVersion", str(value["engine_version"])))
+    if "apply_immediately" in value:
+        pairs.append(
+            (
+                f"{key_prefix}ApplyImmediately",
+                "true" if value["apply_immediately"] else "false",
+            )
+        )
+    if "admin_username" in value:
+        pairs.append((f"{key_prefix}AdminUsername", str(value["admin_username"])))
+    if "admin_user_password" in value:
+        pairs.append(
+            (f"{key_prefix}AdminUserPassword", str(value["admin_user_password"]))
+        )
+
+
+def deserialize_query(el: Element) -> ModifyDBClusterGroupMessage:
+    out: ModifyDBClusterGroupMessage = {}  # type: ignore[typeddict-item]
+    child_db_cluster_group_identifier = el.find("DBClusterGroupIdentifier")
+    if child_db_cluster_group_identifier is not None:
+        out["db_cluster_group_identifier"] = str(
+            child_db_cluster_group_identifier.text or ""
+        )
+    else:
+        out["db_cluster_group_identifier"] = ""
+    child_preferred_maintenance_window = el.find("PreferredMaintenanceWindow")
+    if child_preferred_maintenance_window is not None:
+        out["preferred_maintenance_window"] = str(
+            child_preferred_maintenance_window.text or ""
+        )
+    child_preferred_backup_window = el.find("PreferredBackupWindow")
+    if child_preferred_backup_window is not None:
+        out["preferred_backup_window"] = str(child_preferred_backup_window.text or "")
+    child_backup_retention_period = el.find("BackupRetentionPeriod")
+    if child_backup_retention_period is not None:
+        out["backup_retention_period"] = int(child_backup_retention_period.text or "")
+    child_copy_tags_to_snapshot = el.find("CopyTagsToSnapshot")
+    if child_copy_tags_to_snapshot is not None:
+        out["copy_tags_to_snapshot"] = (
+            child_copy_tags_to_snapshot.text or ""
+        ).lower() == "true"
+    child_deletion_protection = el.find("DeletionProtection")
+    if child_deletion_protection is not None:
+        out["deletion_protection"] = (
+            child_deletion_protection.text or ""
+        ).lower() == "true"
+    child_enable_routing = el.find("EnableRouting")
+    if child_enable_routing is not None:
+        out["enable_routing"] = (child_enable_routing.text or "").lower() == "true"
+    child_routing_endpoint_configuration = el.find("RoutingEndpointConfiguration")
+    if child_routing_endpoint_configuration is not None:
+        import capo_rds.types.routing_endpoint_configuration
+
+        out["routing_endpoint_configuration"] = (
+            capo_rds.types.routing_endpoint_configuration.deserialize_query(
+                child_routing_endpoint_configuration
+            )
+        )
+    child_engine_version = el.find("EngineVersion")
+    if child_engine_version is not None:
+        out["engine_version"] = str(child_engine_version.text or "")
+    child_apply_immediately = el.find("ApplyImmediately")
+    if child_apply_immediately is not None:
+        out["apply_immediately"] = (
+            child_apply_immediately.text or ""
+        ).lower() == "true"
+    child_admin_username = el.find("AdminUsername")
+    if child_admin_username is not None:
+        out["admin_username"] = str(child_admin_username.text or "")
+    child_admin_user_password = el.find("AdminUserPassword")
+    if child_admin_user_password is not None:
+        out["admin_user_password"] = str(child_admin_user_password.text or "")
+    return out
+
+
+def redact_sensitive(value: ModifyDBClusterGroupMessage) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "admin_user_password" in value:
+        out["admin_user_password"] = "*** Sensitive Data Redacted ***"
+    return out

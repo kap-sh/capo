@@ -6,6 +6,8 @@ InvoiceType: TypeAlias = Literal[
     "INVOICE",
     "CREDIT_MEMO",
     "PAYMENT_RECEIPT",
+    "SETTLEMENT_STATEMENT",
+    "SETTLEMENT_STATEMENT_CREDIT",
 ]
 
 

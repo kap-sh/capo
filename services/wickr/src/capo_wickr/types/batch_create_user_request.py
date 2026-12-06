@@ -57,4 +57,6 @@ def redact_sensitive(value: BatchCreateUserRequest) -> dict[str, Any]:
                 value["users"]
             )
         )
+    if "client_token" in value:
+        out["client_token"] = "*** Sensitive Data Redacted ***"
     return out

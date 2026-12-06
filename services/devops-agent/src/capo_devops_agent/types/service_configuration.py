@@ -8,6 +8,7 @@ from capo_devops_agent.errors import DeserializationError, SerializationError
 from capo_devops_agent.types._unknown import UnknownUnionMember
 
 if TYPE_CHECKING:
+    import capo_devops_agent.types.agent_space_configuration
     import capo_devops_agent.types.aws_configuration
     import capo_devops_agent.types.azure_configuration
     import capo_devops_agent.types.azure_dev_ops_configuration
@@ -126,6 +127,12 @@ class ServiceConfigurationMsteamsMember(TypedDict, closed=True):
     msteams: "capo_devops_agent.types.ms_teams_configuration.MSTeamsConfiguration"
 
 
+class ServiceConfigurationAgentspaceMember(TypedDict, closed=True):
+    agentspace: (
+        "capo_devops_agent.types.agent_space_configuration.AgentSpaceConfiguration"
+    )
+
+
 class ServiceConfigurationReleaseManagementMember(TypedDict, closed=True):
     releaseManagement: "capo_devops_agent.types.release_management_configuration.ReleaseManagementConfiguration"
 
@@ -152,6 +159,7 @@ ServiceConfiguration: TypeAlias = (
     | ServiceConfigurationRemoteagentMember
     | ServiceConfigurationRemoteagentsigv4Member
     | ServiceConfigurationMsteamsMember
+    | ServiceConfigurationAgentspaceMember
     | ServiceConfigurationReleaseManagementMember
     | UnknownUnionMember
 )
@@ -329,6 +337,14 @@ def serialize_json(value: ServiceConfiguration) -> dict:
         return {
             "msteams": capo_devops_agent.types.ms_teams_configuration.serialize_json(
                 value["msteams"]
+            )
+        }
+    elif "agentspace" in value:
+        import capo_devops_agent.types.agent_space_configuration
+
+        return {
+            "agentspace": capo_devops_agent.types.agent_space_configuration.serialize_json(
+                value["agentspace"]
             )
         }
     elif "releaseManagement" in value:
@@ -512,6 +528,14 @@ def deserialize_json(data: dict) -> ServiceConfiguration:
                 data["msteams"]
             )
         }
+    elif data.get("agentspace") is not None:
+        import capo_devops_agent.types.agent_space_configuration
+
+        return {
+            "agentspace": capo_devops_agent.types.agent_space_configuration.deserialize_json(
+                data["agentspace"]
+            )
+        }
     elif data.get("releaseManagement") is not None:
         import capo_devops_agent.types.release_management_configuration
 
@@ -545,6 +569,14 @@ def redact_sensitive(value: ServiceConfiguration) -> dict[str, Any]:
         out["pagerduty"] = (
             capo_devops_agent.types.pager_duty_configuration.redact_sensitive(
                 value["pagerduty"]
+            )
+        )
+    if "agentspace" in value:
+        import capo_devops_agent.types.agent_space_configuration
+
+        out["agentspace"] = (
+            capo_devops_agent.types.agent_space_configuration.redact_sensitive(
+                value["agentspace"]
             )
         )
     return out

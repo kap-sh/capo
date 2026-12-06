@@ -17,6 +17,7 @@ import capo_rds.errors.invalid_integration_state_fault
 import capo_rds.types.encryption_context_map
 import capo_rds.types.integration
 import capo_rds.types.integration_error_list
+import capo_rds.types.integration_statistics
 import capo_rds.types.integration_status
 import capo_rds.types.modify_integration_message
 import capo_rds.types.t_stamp

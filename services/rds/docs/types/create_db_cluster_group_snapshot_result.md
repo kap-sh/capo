@@ -1,0 +1,8 @@
+---
+title: CreateDBClusterGroupSnapshotResult
+---
+
+::: capo_rds.types.create_db_cluster_group_snapshot_result.CreateDBClusterGroupSnapshotResult
+    options:
+      show_source: true
+      merge_init_into_class: false

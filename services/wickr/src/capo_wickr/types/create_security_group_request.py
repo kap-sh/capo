@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#CreateSecurityGroupRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -58,4 +58,11 @@ def deserialize_json(data: dict) -> CreateSecurityGroupRequest:
         raise DeserializationError(
             "CreateSecurityGroupRequest.security_group_settings required"
         )
+    return out
+
+
+def redact_sensitive(value: CreateSecurityGroupRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "client_token" in value:
+        out["client_token"] = "*** Sensitive Data Redacted ***"
     return out

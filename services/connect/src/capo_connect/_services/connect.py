@@ -29967,7 +29967,7 @@ class ConnectClient:
         *,
         config_overrides: Optional[ConnectClientConfig] = None,
     ) -> "capo_connect.types.update_workspace_visibility_response.UpdateWorkspaceVisibilityResponse":
-        """<p>Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users only, or none.</p>
+        """<p>Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no one.</p>
 
         Args:
             instance_id: <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>

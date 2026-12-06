@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.wickr#BatchResetDevicesForUserRequest``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -39,4 +39,11 @@ def deserialize_json(data: dict) -> BatchResetDevicesForUserRequest:
         out["app_ids"] = capo_wickr.types.app_ids.deserialize_json(data["appIds"])
     else:
         out["app_ids"] = []
+    return out
+
+
+def redact_sensitive(value: BatchResetDevicesForUserRequest) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "client_token" in value:
+        out["client_token"] = "*** Sensitive Data Redacted ***"
     return out

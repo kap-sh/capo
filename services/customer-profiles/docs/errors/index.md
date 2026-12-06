@@ -2,6 +2,7 @@
 
 - [AccessDeniedException](AccessDeniedException.md)
 - [BadRequestException](BadRequestException.md)
+- [ConflictException](ConflictException.md)
 - [CustomerProfilesError](CustomerProfilesError.md)
 - [DeserializationError](DeserializationError.md)
 - [InternalServerException](InternalServerException.md)

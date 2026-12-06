@@ -23,6 +23,7 @@ Service: TypeAlias = Literal[
     "mcpserversigv4",
     "remoteagent",
     "remoteagentsigv4",
+    "agentspace",
 ]
 
 

@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_medialive.types.ab_watermarker_id_length
     import capo_medialive.types.ab_watermarking_custom_profile
     import capo_medialive.types.ab_watermarking_profile
+    import capo_medialive.types.ab_watermarking_vmask_profile
     import capo_medialive.types.output_location_ref
 
 
@@ -46,6 +47,10 @@ class CmafIngestAbWatermarkerIrdetoSettings(TypedDict, closed=True):
         "capo_medialive.types.ab_watermarker_id_length.AbWatermarkerIdLength"
     ]
     """The number of bits that compose the watermarking identifier to be embedded."""
+    vmask_profile: NotRequired[
+        "capo_medialive.types.ab_watermarking_vmask_profile.AbWatermarkingVmaskProfile"
+    ]
+    """The vendor-provided visibility mask profile values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible."""
 
 
 # --- restJson1 ser/de ---
@@ -95,6 +100,14 @@ def serialize_json(value: CmafIngestAbWatermarkerIrdetoSettings) -> dict:
                 value["watermark_id_length"]
             )
         )
+    if "vmask_profile" in value:
+        import capo_medialive.types.ab_watermarking_vmask_profile
+
+        out["vmaskProfile"] = (
+            capo_medialive.types.ab_watermarking_vmask_profile.serialize_json(
+                value["vmask_profile"]
+            )
+        )
     return out
 
 
@@ -142,6 +155,14 @@ def deserialize_json(data: dict) -> CmafIngestAbWatermarkerIrdetoSettings:
         out["watermark_id_length"] = (
             capo_medialive.types.ab_watermarker_id_length.deserialize_json(
                 data["watermarkIdLength"]
+            )
+        )
+    if data.get("vmaskProfile") is not None:
+        import capo_medialive.types.ab_watermarking_vmask_profile
+
+        out["vmask_profile"] = (
+            capo_medialive.types.ab_watermarking_vmask_profile.deserialize_json(
+                data["vmaskProfile"]
             )
         )
     return out

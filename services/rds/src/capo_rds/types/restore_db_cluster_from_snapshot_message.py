@@ -9,6 +9,7 @@ from capo_rds._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_rds.types.availability_zones
     import capo_rds.types.boolean_optional
+    import capo_rds.types.data_group_restore_configuration_list
     import capo_rds.types.db_cluster_associated_roles
     import capo_rds.types.integer_optional
     import capo_rds.types.log_type_list
@@ -134,6 +135,10 @@ class RestoreDBClusterFromSnapshotMessage(TypedDict, closed=True):
         "capo_rds.types.db_cluster_associated_roles.DBClusterAssociatedRoles"
     ]
     """<p>A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored from a snapshot. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as <code>s3Import</code>, <code>s3Export</code>, or <code>Lambda</code>).</p> <p>Valid for Cluster Type: Aurora DB clusters only</p>"""
+    data_group_restore_configurations: NotRequired[
+        "capo_rds.types.data_group_restore_configuration_list.DataGroupRestoreConfigurationList"
+    ]
+    """<p>A list of the data groups to restore, with optional encryption settings for each one.</p> <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -349,6 +354,14 @@ def serialize_query(
         capo_rds.types.db_cluster_associated_roles.serialize_query(
             value["associated_roles"], pairs, f"{key_prefix}AssociatedRoles"
         )
+    if "data_group_restore_configurations" in value:
+        import capo_rds.types.data_group_restore_configuration_list
+
+        capo_rds.types.data_group_restore_configuration_list.serialize_query(
+            value["data_group_restore_configurations"],
+            pairs,
+            f"{key_prefix}DataGroupRestoreConfigurations",
+        )
 
 
 def deserialize_query(el: Element) -> RestoreDBClusterFromSnapshotMessage:
@@ -550,6 +563,15 @@ def deserialize_query(el: Element) -> RestoreDBClusterFromSnapshotMessage:
         out["associated_roles"] = (
             capo_rds.types.db_cluster_associated_roles.deserialize_query(
                 child_associated_roles
+            )
+        )
+    child_data_group_restore_configurations = el.find("DataGroupRestoreConfigurations")
+    if child_data_group_restore_configurations is not None:
+        import capo_rds.types.data_group_restore_configuration_list
+
+        out["data_group_restore_configurations"] = (
+            capo_rds.types.data_group_restore_configuration_list.deserialize_query(
+                child_data_group_restore_configurations
             )
         )
     return out

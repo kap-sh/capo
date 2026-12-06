@@ -54,6 +54,7 @@ if TYPE_CHECKING:
     import capo_invoicing.types.delete_procurement_portal_preference_response
     import capo_invoicing.types.description_string
     import capo_invoicing.types.einvoice_delivery_preference
+    import capo_invoicing.types.email_string
     import capo_invoicing.types.filters
     import capo_invoicing.types.get_invoice_pdf_request
     import capo_invoicing.types.get_invoice_pdf_response
@@ -387,6 +388,9 @@ class InvoicingClient:
         contacts: "capo_invoicing.types.contacts.Contacts",
         *,
         config_overrides: Optional[InvoicingClientConfig] = None,
+        einvoice_delivery_email: Optional[
+            "capo_invoicing.types.email_string.EmailString"
+        ] = None,
         selector: Optional[
             "capo_invoicing.types.procurement_portal_preference_selector.ProcurementPortalPreferenceSelector"
         ] = None,
@@ -419,16 +423,17 @@ class InvoicingClient:
             procurement_portal_name: <p>The name of the procurement portal.</p>
             buyer_domain: <p>The domain identifier for the buyer in the procurement portal.</p>
             buyer_identifier: <p>The unique identifier for the buyer in the procurement portal. </p>
+            einvoice_delivery_email: <p>The production email address that receives customer invoices for Zip.</p>
             supplier_domain: <p>The domain identifier for the supplier in the procurement portal.</p>
-            supplier_identifier: <p>The unique identifier for the supplier in the procurement portal.</p>
+            supplier_identifier: <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
             procurement_portal_shared_secret: <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.</p>
             procurement_portal_instance_endpoint: <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
             test_env_preference: <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.</p>
             einvoice_delivery_enabled: <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>
             einvoice_delivery_preference: <p>Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
             purchase_order_retrieval_enabled: <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
-            marketplace_punch_out_enabled: Defaults to false if not provided.
-            marketplace_punch_out_preference: Required for Coupa when MarketplacePunchOutEnabled is true.
+            marketplace_punch_out_enabled: <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
+            marketplace_punch_out_preference: <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
             contacts: <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
             resource_tags: <p>The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
@@ -487,6 +492,8 @@ class InvoicingClient:
             "purchase_order_retrieval_enabled": purchase_order_retrieval_enabled,
             "contacts": contacts,
         }
+        if einvoice_delivery_email is not None:
+            input_["einvoice_delivery_email"] = einvoice_delivery_email
         if selector is not None:
             input_["selector"] = selector
         if procurement_portal_shared_secret is not None:
@@ -1235,7 +1242,7 @@ class InvoicingClient:
         ] = None,
         max_results: Optional["capo_invoicing.types.max_results.MaxResults"] = None,
     ) -> "capo_invoicing.types.list_procurement_portal_suppliers_response.ListProcurementPortalSuppliersResponse":
-        """<p>Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.</p>
+        """<p>Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.</p>
 
         Args:
             portal_identifier: <p>The unique identifier of the procurement portal for which to list suppliers. Use the <code>PortalIdentifier</code> value returned by <code>ListProcurementPortals</code>.</p>
@@ -1409,8 +1416,8 @@ class InvoicingClient:
             einvoice_delivery_enabled: <p>Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.</p>
             einvoice_delivery_preference: <p>Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
             purchase_order_retrieval_enabled: <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
-            marketplace_punch_out_enabled: Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
-            marketplace_punch_out_preference: Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+            marketplace_punch_out_enabled: <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
+            marketplace_punch_out_preference: <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
             contacts: <p>Updated list of contact information for portal administrators and technical contacts.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 

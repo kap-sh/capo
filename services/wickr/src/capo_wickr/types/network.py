@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_wickr.types.access_level
     import capo_wickr.types.generic_string
     import capo_wickr.types.network_id
+    import capo_wickr.types.network_tags
 
 
 class Network(TypedDict, closed=True):
@@ -29,6 +30,8 @@ class Network(TypedDict, closed=True):
     """<p>The SSO redirect URI migration state, managed by the SSO redirect migration wizard. Values: 0 (not started), 1 (in progress), or 2 (completed).</p>"""
     encryption_key_arn: NotRequired["capo_wickr.types.generic_string.GenericString"]
     """<p>The ARN of the Amazon Web Services KMS customer managed key used for encrypting sensitive data in the network.</p>"""
+    tags: NotRequired["capo_wickr.types.network_tags.NetworkTags"]
+    """<p>The tag key-value pairs associated with the network.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -51,6 +54,10 @@ def serialize_json(value: Network) -> dict:
         out["migrationState"] = value["migration_state"]
     if "encryption_key_arn" in value:
         out["encryptionKeyArn"] = value["encryption_key_arn"]
+    if "tags" in value:
+        import capo_wickr.types.network_tags
+
+        out["tags"] = capo_wickr.types.network_tags.serialize_json(value["tags"])
     return out
 
 
@@ -92,4 +99,8 @@ def deserialize_json(data: dict) -> Network:
         out["migration_state"] = data["migrationState"]
     if data.get("encryptionKeyArn") is not None:
         out["encryption_key_arn"] = data["encryptionKeyArn"]
+    if data.get("tags") is not None:
+        import capo_wickr.types.network_tags
+
+        out["tags"] = capo_wickr.types.network_tags.deserialize_json(data["tags"])
     return out

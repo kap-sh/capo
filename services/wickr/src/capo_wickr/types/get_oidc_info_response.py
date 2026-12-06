@@ -13,7 +13,7 @@ class GetOidcInfoResponse(TypedDict, closed=True):
     openid_connect_info: NotRequired["capo_wickr.types.oidc_config_info.OidcConfigInfo"]
     """<p>The OpenID Connect configuration information for the network, including issuer, client ID, scopes, and other SSO settings.</p>"""
     token_info: NotRequired["capo_wickr.types.oidc_token_info.OidcTokenInfo"]
-    """<p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>"""
+    """<p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>"""
 
 
 # --- restJson1 ser/de ---

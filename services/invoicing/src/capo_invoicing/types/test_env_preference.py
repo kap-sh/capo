@@ -1,12 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.invoicing#TestEnvPreference``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_invoicing.types.basic_string_without_space
     import capo_invoicing.types.buyer_domain
+    import capo_invoicing.types.email_string
     import capo_invoicing.types.supplier_domain
 
 
@@ -22,7 +23,7 @@ class TestEnvPreference(TypedDict, closed=True):
     supplier_identifier: (
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     )
-    """<p>The unique identifier for the supplier in the test environment of the procurement portal.</p>"""
+    """<p>Specifies the supplier identifier in the test environment of the procurement portal.</p>"""
     procurement_portal_shared_secret: NotRequired[
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]
@@ -35,6 +36,10 @@ class TestEnvPreference(TypedDict, closed=True):
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]
     """<p>The endpoint URL used for retrieving purchase orders in the test environment.</p>"""
+    einvoice_delivery_email: NotRequired[
+        "capo_invoicing.types.email_string.EmailString"
+    ]
+    """<p>The test environment email address that receives customer invoices for Zip.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -62,6 +67,8 @@ def serialize_aws_json_1_0(value: TestEnvPreference) -> dict:
         out["PurchaseOrderRetrievalEndpoint"] = value[
             "purchase_order_retrieval_endpoint"
         ]
+    if "einvoice_delivery_email" in value:
+        out["EinvoiceDeliveryEmail"] = value["einvoice_delivery_email"]
     return out
 
 
@@ -113,4 +120,13 @@ def deserialize_aws_json_1_0(data: dict) -> TestEnvPreference:
         out["purchase_order_retrieval_endpoint"] = data[
             "PurchaseOrderRetrievalEndpoint"
         ]
+    if data.get("EinvoiceDeliveryEmail") is not None:
+        out["einvoice_delivery_email"] = data["EinvoiceDeliveryEmail"]
+    return out
+
+
+def redact_sensitive(value: TestEnvPreference) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "einvoice_delivery_email" in value:
+        out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"
     return out

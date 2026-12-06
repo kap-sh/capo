@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_invoicing.types.buyer_domain
     import capo_invoicing.types.contacts
     import capo_invoicing.types.einvoice_delivery_preference
+    import capo_invoicing.types.email_string
     import capo_invoicing.types.marketplace_punch_out_preference
     import capo_invoicing.types.procurement_portal_name
     import capo_invoicing.types.procurement_portal_preference_selector
@@ -29,12 +30,16 @@ class CreateProcurementPortalPreferenceRequest(TypedDict, closed=True):
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     )
     """<p>The unique identifier for the buyer in the procurement portal. </p>"""
+    einvoice_delivery_email: NotRequired[
+        "capo_invoicing.types.email_string.EmailString"
+    ]
+    """<p>The production email address that receives customer invoices for Zip.</p>"""
     supplier_domain: "capo_invoicing.types.supplier_domain.SupplierDomain"
     """<p>The domain identifier for the supplier in the procurement portal.</p>"""
     supplier_identifier: (
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     )
-    """<p>The unique identifier for the supplier in the procurement portal.</p>"""
+    """<p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>"""
     selector: NotRequired[
         "capo_invoicing.types.procurement_portal_preference_selector.ProcurementPortalPreferenceSelector"
     ]
@@ -59,11 +64,11 @@ class CreateProcurementPortalPreferenceRequest(TypedDict, closed=True):
     purchase_order_retrieval_enabled: "bool"
     """<p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>"""
     marketplace_punch_out_enabled: NotRequired["bool"]
-    """Defaults to false if not provided."""
+    """<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>"""
     marketplace_punch_out_preference: NotRequired[
         "capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference"
     ]
-    """Required for Coupa when MarketplacePunchOutEnabled is true."""
+    """<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"""
     contacts: "capo_invoicing.types.contacts.Contacts"
     """<p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>"""
     resource_tags: NotRequired["capo_invoicing.types.resource_tag_list.ResourceTagList"]
@@ -90,6 +95,8 @@ def serialize_aws_json_1_0(value: CreateProcurementPortalPreferenceRequest) -> d
         value["buyer_domain"]
     )
     out["BuyerIdentifier"] = value["buyer_identifier"]
+    if "einvoice_delivery_email" in value:
+        out["EinvoiceDeliveryEmail"] = value["einvoice_delivery_email"]
     import capo_invoicing.types.supplier_domain
 
     out["SupplierDomain"] = capo_invoicing.types.supplier_domain.serialize_aws_json_1_0(
@@ -190,6 +197,8 @@ def deserialize_aws_json_1_0(data: dict) -> CreateProcurementPortalPreferenceReq
         out["buyer_identifier"] = data["BuyerIdentifier"]
     else:
         out["buyer_identifier"] = ""
+    if data.get("EinvoiceDeliveryEmail") is not None:
+        out["einvoice_delivery_email"] = data["EinvoiceDeliveryEmail"]
     if data.get("SupplierDomain") is not None:
         import capo_invoicing.types.supplier_domain
 
@@ -279,8 +288,18 @@ def deserialize_aws_json_1_0(data: dict) -> CreateProcurementPortalPreferenceReq
 
 def redact_sensitive(value: CreateProcurementPortalPreferenceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
+    if "einvoice_delivery_email" in value:
+        out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"
     if "procurement_portal_shared_secret" in value:
         out["procurement_portal_shared_secret"] = "*** Sensitive Data Redacted ***"
+    if "test_env_preference" in value:
+        import capo_invoicing.types.test_env_preference_input
+
+        out["test_env_preference"] = (
+            capo_invoicing.types.test_env_preference_input.redact_sensitive(
+                value["test_env_preference"]
+            )
+        )
     if "contacts" in value:
         import capo_invoicing.types.contacts
 

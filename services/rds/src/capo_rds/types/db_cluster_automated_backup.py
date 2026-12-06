@@ -9,6 +9,7 @@ from capo_rds._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_rds.types.availability_zones
     import capo_rds.types.boolean
+    import capo_rds.types.boolean_optional
     import capo_rds.types.integer
     import capo_rds.types.integer_optional
     import capo_rds.types.restore_window
@@ -79,6 +80,10 @@ class DBClusterAutomatedBackup(TypedDict, closed=True):
     aws_backup_recovery_point_arn: NotRequired["capo_rds.types.string.String"]
     """<p>The Amazon Resource Name (ARN) of the recovery point in Amazon Web Services Backup.</p>"""
     tag_list: NotRequired["capo_rds.types.tag_list.TagList"]
+    custom_data_group_present: NotRequired[
+        "capo_rds.types.boolean_optional.BooleanOptional"
+    ]
+    """<p>Specifies whether the automated backup contains data groups that you created.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -200,6 +205,13 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tag_list"], pairs, f"{key_prefix}TagList"
         )
+    if "custom_data_group_present" in value:
+        pairs.append(
+            (
+                f"{key_prefix}CustomDataGroupPresent",
+                "true" if value["custom_data_group_present"] else "false",
+            )
+        )
 
 
 def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
@@ -318,4 +330,9 @@ def deserialize_query(el: Element) -> DBClusterAutomatedBackup:
         import capo_rds.types.tag_list
 
         out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+    child_custom_data_group_present = el.find("CustomDataGroupPresent")
+    if child_custom_data_group_present is not None:
+        out["custom_data_group_present"] = (
+            child_custom_data_group_present.text or ""
+        ).lower() == "true"
     return out

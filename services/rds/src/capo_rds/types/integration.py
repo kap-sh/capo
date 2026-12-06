@@ -9,11 +9,13 @@ from capo_rds._protocol.xml import Element
 if TYPE_CHECKING:
     import capo_rds.types.arn
     import capo_rds.types.data_filter
+    import capo_rds.types.data_rules
     import capo_rds.types.encryption_context_map
     import capo_rds.types.integration_arn
     import capo_rds.types.integration_description
     import capo_rds.types.integration_error_list
     import capo_rds.types.integration_name
+    import capo_rds.types.integration_statistics
     import capo_rds.types.integration_status
     import capo_rds.types.source_arn
     import capo_rds.types.string
@@ -39,16 +41,26 @@ class Integration(TypedDict, closed=True):
     status: NotRequired["capo_rds.types.integration_status.IntegrationStatus"]
     """<p>The current status of the integration.</p>"""
     tags: NotRequired["capo_rds.types.tag_list.TagList"]
+    error_message: NotRequired["capo_rds.types.string.String"]
+    """<p>A message describing any error that occurred for the integration.</p>"""
+    integration_create_time: NotRequired["capo_rds.types.t_stamp.TStamp"]
+    """<p>The time when the integration was created, in Universal Coordinated Time (UTC).</p>"""
     data_filter: NotRequired["capo_rds.types.data_filter.DataFilter"]
     """<p>Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. </p>"""
     description: NotRequired[
         "capo_rds.types.integration_description.IntegrationDescription"
     ]
     """<p>A description of the integration.</p>"""
+    data_rules: NotRequired["capo_rds.types.data_rules.DataRules"]
+    """<p>Data rules for the integration, provided as a JSON string.</p>"""
     create_time: NotRequired["capo_rds.types.t_stamp.TStamp"]
     """<p>The time when the integration was created, in Universal Coordinated Time (UTC).</p>"""
     errors: NotRequired["capo_rds.types.integration_error_list.IntegrationErrorList"]
     """<p>Any errors associated with the integration.</p>"""
+    statistics: NotRequired[
+        "capo_rds.types.integration_statistics.IntegrationStatistics"
+    ]
+    """<p>Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -86,10 +98,22 @@ def serialize_query(
         capo_rds.types.tag_list.serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
+    if "error_message" in value:
+        pairs.append((f"{key_prefix}ErrorMessage", str(value["error_message"])))
+    if "integration_create_time" in value:
+        import capo_rds.types.t_stamp
+
+        capo_rds.types.t_stamp.serialize_query(
+            value["integration_create_time"],
+            pairs,
+            f"{key_prefix}IntegrationCreateTime",
+        )
     if "data_filter" in value:
         pairs.append((f"{key_prefix}DataFilter", str(value["data_filter"])))
     if "description" in value:
         pairs.append((f"{key_prefix}Description", str(value["description"])))
+    if "data_rules" in value:
+        pairs.append((f"{key_prefix}DataRules", str(value["data_rules"])))
     if "create_time" in value:
         import capo_rds.types.t_stamp
 
@@ -101,6 +125,12 @@ def serialize_query(
 
         capo_rds.types.integration_error_list.serialize_query(
             value["errors"], pairs, f"{key_prefix}Errors"
+        )
+    if "statistics" in value:
+        import capo_rds.types.integration_statistics
+
+        capo_rds.types.integration_statistics.serialize_query(
+            value["statistics"], pairs, f"{key_prefix}Statistics"
         )
 
 
@@ -142,12 +172,25 @@ def deserialize_query(el: Element) -> Integration:
         import capo_rds.types.tag_list
 
         out["tags"] = capo_rds.types.tag_list.deserialize_query(child_tags)
+    child_error_message = el.find("ErrorMessage")
+    if child_error_message is not None:
+        out["error_message"] = str(child_error_message.text or "")
+    child_integration_create_time = el.find("IntegrationCreateTime")
+    if child_integration_create_time is not None:
+        import capo_rds.types.t_stamp
+
+        out["integration_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+            child_integration_create_time
+        )
     child_data_filter = el.find("DataFilter")
     if child_data_filter is not None:
         out["data_filter"] = str(child_data_filter.text or "")
     child_description = el.find("Description")
     if child_description is not None:
         out["description"] = str(child_description.text or "")
+    child_data_rules = el.find("DataRules")
+    if child_data_rules is not None:
+        out["data_rules"] = str(child_data_rules.text or "")
     child_create_time = el.find("CreateTime")
     if child_create_time is not None:
         import capo_rds.types.t_stamp
@@ -159,5 +202,12 @@ def deserialize_query(el: Element) -> Integration:
 
         out["errors"] = capo_rds.types.integration_error_list.deserialize_query(
             child_errors
+        )
+    child_statistics = el.find("Statistics")
+    if child_statistics is not None:
+        import capo_rds.types.integration_statistics
+
+        out["statistics"] = capo_rds.types.integration_statistics.deserialize_query(
+            child_statistics
         )
     return out
