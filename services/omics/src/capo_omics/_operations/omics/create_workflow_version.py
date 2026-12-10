@@ -28,6 +28,7 @@ import capo_omics.types.tag_map
 import capo_omics.types.workflow_parameter_template
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -134,7 +135,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/workflow/{workflowId}/version"
+    url = add_host_prefix(endpoint.url, "workflows-")
+    url = url.rstrip("/") + "/workflow/{workflowId}/version"
     url = url.replace("{workflowId}", quote(input_["workflow_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

@@ -22,6 +22,7 @@ import capo_iotsitewise.types.describe_asset_property_response
 import capo_iotsitewise.types.property
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -112,7 +113,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/assets/{assetId}/properties/{propertyId}"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/assets/{assetId}/properties/{propertyId}"
     url = url.replace("{assetId}", quote(input_["asset_id"], safe=""))
     url = url.replace("{propertyId}", quote(input_["property_id"], safe=""))
     params: list[tuple[str, str]] = []

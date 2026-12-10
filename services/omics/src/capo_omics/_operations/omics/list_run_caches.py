@@ -24,6 +24,7 @@ import capo_omics.types.list_run_caches_response
 import capo_omics.types.run_cache_list
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -134,7 +135,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/runCache"
+    url = add_host_prefix(endpoint.url, "workflows-")
+    url = url.rstrip("/") + "/runCache"
     params: list[tuple[str, str]] = []
     if "max_results" in input_:
         params.append(("maxResults", str(input_["max_results"])))

@@ -22,6 +22,7 @@ import capo_location.types.get_place_response
 import capo_location.types.place
 from capo_location._protocol.errors import parse_error_metadata_json
 from capo_location._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_location._rule_engine._endpoint_runtime import add_host_prefix
 from capo_location._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -120,7 +121,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/places/v0/indexes/{IndexName}/places/{PlaceId}"
+    url = add_host_prefix(endpoint.url, "places.")
+    url = url.rstrip("/") + "/places/v0/indexes/{IndexName}/places/{PlaceId}"
     url = url.replace("{IndexName}", quote(input_["index_name"], safe=""))
     url = url.replace("{PlaceId}", quote(input_["place_id"], safe=""))
     params: list[tuple[str, str]] = []

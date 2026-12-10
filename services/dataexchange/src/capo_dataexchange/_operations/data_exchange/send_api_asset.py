@@ -21,6 +21,7 @@ import capo_dataexchange.types.send_api_asset_request
 import capo_dataexchange.types.send_api_asset_response
 from capo_dataexchange._protocol.errors import parse_error_metadata_json
 from capo_dataexchange._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_dataexchange._rule_engine._endpoint_runtime import add_host_prefix
 from capo_dataexchange._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -121,7 +122,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/v1"
+    url = add_host_prefix(endpoint.url, "api-fulfill.")
+    url = url.rstrip("/") + "/v1"
     params: list[tuple[str, str]] = []
     if "query_string_parameters" in input_:
         for k, v in input_["query_string_parameters"].items():

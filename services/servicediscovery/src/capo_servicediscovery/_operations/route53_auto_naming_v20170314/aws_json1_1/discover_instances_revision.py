@@ -22,6 +22,7 @@ from capo_servicediscovery._rule_engine._endpoint_rule_set import (
     EndpointParams,
     resolve,
 )
+from capo_servicediscovery._rule_engine._endpoint_runtime import add_host_prefix
 from capo_servicediscovery._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -112,7 +113,8 @@ def build_request(
             Region=options.region,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = add_host_prefix(endpoint.url, "data-")
+    url = url.rstrip("/") + ""
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53AutoNaming_v20170314.DiscoverInstancesRevision"

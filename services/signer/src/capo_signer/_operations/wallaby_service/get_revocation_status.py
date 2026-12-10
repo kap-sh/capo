@@ -22,6 +22,7 @@ import capo_signer.types.revoked_entities
 import capo_signer.types.timestamp
 from capo_signer._protocol.errors import parse_error_metadata_json
 from capo_signer._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_signer._rule_engine._endpoint_runtime import add_host_prefix
 from capo_signer._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -114,7 +115,8 @@ def build_request(
     )  # noqa: F841
     import capo_signer._protocol.serialize
 
-    url = endpoint.url.rstrip("/") + "/revocations"
+    url = add_host_prefix(endpoint.url, "data-")
+    url = url.rstrip("/") + "/revocations"
     params: list[tuple[str, str]] = []
     if "signature_timestamp" in input_:
         params.append(

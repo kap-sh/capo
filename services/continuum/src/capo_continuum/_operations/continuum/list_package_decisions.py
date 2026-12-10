@@ -20,6 +20,7 @@ import capo_continuum.types.list_package_decisions_response
 import capo_continuum.types.package_decision_summary_list
 from capo_continuum._protocol.errors import parse_error_metadata_json
 from capo_continuum._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_continuum._rule_engine._endpoint_runtime import add_host_prefix
 from capo_continuum._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -109,7 +110,8 @@ def build_request(
     )  # noqa: F841
     import capo_continuum._protocol.serialize
 
-    url = endpoint.url.rstrip("/") + "/supplychain/package-decisions"
+    url = add_host_prefix(endpoint.url, "data-")
+    url = url.rstrip("/") + "/supplychain/package-decisions"
     params: list[tuple[str, str]] = []
     if "completed_after" in input_:
         params.append(

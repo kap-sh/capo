@@ -22,6 +22,7 @@ import capo_iotsitewise.types.list_datasets_request
 import capo_iotsitewise.types.list_datasets_response
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -119,7 +120,8 @@ def build_request(
     import capo_iotsitewise.types.dataset_source_type
     import capo_iotsitewise.types.dataset_type_enum
 
-    url = endpoint.url.rstrip("/") + "/datasets"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/datasets"
     params: list[tuple[str, str]] = []
     if "source_type" in input_:
         params.append(

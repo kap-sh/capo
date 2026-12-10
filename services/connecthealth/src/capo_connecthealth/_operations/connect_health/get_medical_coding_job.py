@@ -26,6 +26,7 @@ import capo_connecthealth.types.medical_coding_output
 import capo_connecthealth.types.medical_coding_output_data_config
 from capo_connecthealth._protocol.errors import parse_error_metadata_json
 from capo_connecthealth._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_connecthealth._rule_engine._endpoint_runtime import add_host_prefix
 from capo_connecthealth._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -121,7 +122,8 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/domain/{domainId}/medical-coding-job/{jobId}"
+    url = add_host_prefix(endpoint.url, "runtime.")
+    url = url.rstrip("/") + "/domain/{domainId}/medical-coding-job/{jobId}"
     url = url.replace("{domainId}", quote(input_["domain_id"], safe=""))
     url = url.replace("{jobId}", quote(input_["job_id"], safe=""))
     params: list[tuple[str, str]] = []

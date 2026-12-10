@@ -23,6 +23,7 @@ import capo_omics.types.list_variant_import_jobs_response
 import capo_omics.types.variant_import_job_items
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -117,7 +118,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/import/variants"
+    url = add_host_prefix(endpoint.url, "analytics-")
+    url = url.rstrip("/") + "/import/variants"
     params: list[tuple[str, str]] = []
     if "max_results" in input_:
         params.append(("maxResults", str(input_["max_results"])))

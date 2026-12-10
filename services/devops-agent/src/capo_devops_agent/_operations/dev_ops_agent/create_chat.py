@@ -26,6 +26,7 @@ import capo_devops_agent.types.create_chat_response
 import capo_devops_agent.types.user_type
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -139,7 +140,8 @@ def build_request(
     )  # noqa: F841
     import capo_devops_agent.types.user_type
 
-    url = endpoint.url.rstrip("/") + "/agents/agent-space/{agentSpaceId}/chat/create"
+    url = add_host_prefix(endpoint.url, "dp.")
+    url = url.rstrip("/") + "/agents/agent-space/{agentSpaceId}/chat/create"
     url = url.replace("{agentSpaceId}", quote(input_["agent_space_id"], safe=""))
     params: list[tuple[str, str]] = []
     if "user_id" in input_:

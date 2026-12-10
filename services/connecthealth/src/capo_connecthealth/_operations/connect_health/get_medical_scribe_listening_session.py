@@ -22,6 +22,7 @@ import capo_connecthealth.types.get_medical_scribe_listening_session_output
 import capo_connecthealth.types.medical_scribe_listening_session_details
 from capo_connecthealth._protocol.errors import parse_error_metadata_json
 from capo_connecthealth._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_connecthealth._rule_engine._endpoint_runtime import add_host_prefix
 from capo_connecthealth._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -113,8 +114,9 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "streaming.")
     url = (
-        endpoint.url.rstrip("/")
+        url.rstrip("/")
         + "/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}"
     )
     url = url.replace("{sessionId}", quote(input_["session_id"], safe=""))

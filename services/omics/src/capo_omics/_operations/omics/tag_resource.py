@@ -25,6 +25,7 @@ import capo_omics.types.tag_resource_request
 import capo_omics.types.tag_resource_response
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -127,7 +128,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/tags/{resourceArn}"
+    url = add_host_prefix(endpoint.url, "tags-")
+    url = url.rstrip("/") + "/tags/{resourceArn}"
     url = url.replace("{resourceArn}", quote(input_["resource_arn"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

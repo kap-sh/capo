@@ -24,6 +24,7 @@ import capo_iotsitewise.types.delete_asset_model_request
 import capo_iotsitewise.types.delete_asset_model_response
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -128,7 +129,8 @@ def build_request(
     )  # noqa: F841
     import capo_iotsitewise.types.asset_model_version_type
 
-    url = endpoint.url.rstrip("/") + "/asset-models/{assetModelId}"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/asset-models/{assetModelId}"
     url = url.replace("{assetModelId}", quote(input_["asset_model_id"], safe=""))
     params: list[tuple[str, str]] = []
     if "client_token" in input_:

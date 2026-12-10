@@ -26,6 +26,7 @@ import capo_omics.types.image_details
 import capo_omics.types.task_timestamp
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -136,7 +137,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/run/{id}/task/{taskId}"
+    url = add_host_prefix(endpoint.url, "workflows-")
+    url = url.rstrip("/") + "/run/{id}/task/{taskId}"
     url = url.replace("{id}", quote(input_["id"], safe=""))
     url = url.replace("{taskId}", quote(input_["task_id"], safe=""))
     params: list[tuple[str, str]] = []

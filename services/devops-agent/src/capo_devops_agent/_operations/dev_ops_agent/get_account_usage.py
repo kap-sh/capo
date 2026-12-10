@@ -26,6 +26,7 @@ import capo_devops_agent.types.get_account_usage_output
 import capo_devops_agent.types.usage_metric
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -137,7 +138,8 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/usage/account"
+    url = add_host_prefix(endpoint.url, "dp.")
+    url = url.rstrip("/") + "/usage/account"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""

@@ -26,6 +26,7 @@ import capo_devops_agent.types.untag_resource_request
 import capo_devops_agent.types.untag_resource_response
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -129,7 +130,8 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/tags/{resourceArn}"
+    url = add_host_prefix(endpoint.url, "cp.")
+    url = url.rstrip("/") + "/tags/{resourceArn}"
     url = url.replace("{resourceArn}", quote(input_["resource_arn"], safe=""))
     params: list[tuple[str, str]] = []
     for item in input_["tag_keys"]:

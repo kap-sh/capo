@@ -26,6 +26,7 @@ import capo_devops_agent.types.list_agent_spaces_input
 import capo_devops_agent.types.list_agent_spaces_output
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -139,7 +140,8 @@ def build_request(
     )  # noqa: F841
     import capo_devops_agent.types.included_data
 
-    url = endpoint.url.rstrip("/") + "/v1/agentspaces/list"
+    url = add_host_prefix(endpoint.url, "cp.")
+    url = url.rstrip("/") + "/v1/agentspaces/list"
     params: list[tuple[str, str]] = []
     if "max_results" in input_:
         params.append(("maxResults", str(input_["max_results"])))

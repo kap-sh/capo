@@ -30,6 +30,7 @@ from capo_cloudwatch_logs._protocol.eventstream import (
     read_messages,
 )
 from capo_cloudwatch_logs._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_cloudwatch_logs._rule_engine._endpoint_runtime import add_host_prefix
 from capo_cloudwatch_logs._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -144,7 +145,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + ""
+    url = add_host_prefix(endpoint.url, "stream-")
+    url = url.rstrip("/") + ""
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Logs_20140328.StartLiveTail"

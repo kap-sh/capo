@@ -23,6 +23,7 @@ import capo_omics.types.delete_s3_access_policy_request
 import capo_omics.types.delete_s3_access_policy_response
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -121,7 +122,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/s3accesspolicy/{s3AccessPointArn}"
+    url = add_host_prefix(endpoint.url, "control-storage-")
+    url = url.rstrip("/") + "/s3accesspolicy/{s3AccessPointArn}"
     url = url.replace(
         "{s3AccessPointArn}", quote(input_["s3_access_point_arn"], safe="")
     )

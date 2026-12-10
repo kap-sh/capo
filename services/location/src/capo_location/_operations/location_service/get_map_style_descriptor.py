@@ -21,6 +21,7 @@ import capo_location.types.get_map_style_descriptor_request
 import capo_location.types.get_map_style_descriptor_response
 from capo_location._protocol.errors import parse_error_metadata_json
 from capo_location._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_location._rule_engine._endpoint_runtime import add_host_prefix
 from capo_location._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -127,7 +128,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/maps/v0/maps/{MapName}/style-descriptor"
+    url = add_host_prefix(endpoint.url, "maps.")
+    url = url.rstrip("/") + "/maps/v0/maps/{MapName}/style-descriptor"
     url = url.replace("{MapName}", quote(input_["map_name"], safe=""))
     params: list[tuple[str, str]] = []
     if "key" in input_:

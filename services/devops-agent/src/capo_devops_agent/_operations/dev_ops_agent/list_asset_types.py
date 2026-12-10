@@ -25,6 +25,7 @@ import capo_devops_agent.types.list_asset_types_request
 import capo_devops_agent.types.list_asset_types_response
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -136,7 +137,8 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/asset/types"
+    url = add_host_prefix(endpoint.url, "dp.")
+    url = url.rstrip("/") + "/asset/types"
     params: list[tuple[str, str]] = []
     if "next_token" in input_:
         params.append(("nextToken", input_["next_token"]))

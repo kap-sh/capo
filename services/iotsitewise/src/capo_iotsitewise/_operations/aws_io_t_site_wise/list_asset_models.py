@@ -21,6 +21,7 @@ import capo_iotsitewise.types.list_asset_models_response
 import capo_iotsitewise.types.list_asset_models_type_filter
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -117,7 +118,8 @@ def build_request(
     )  # noqa: F841
     import capo_iotsitewise.types.asset_model_type
 
-    url = endpoint.url.rstrip("/") + "/asset-models"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/asset-models"
     params: list[tuple[str, str]] = []
     if "asset_model_types" in input_:
         for item in input_["asset_model_types"]:

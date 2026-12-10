@@ -21,6 +21,7 @@ import capo_iotsitewise.types.list_dataset_data_segment_relationships_request
 import capo_iotsitewise.types.list_dataset_data_segment_relationships_response
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -111,7 +112,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/datasets/{datasetId}/data-segment-relationships"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/datasets/{datasetId}/data-segment-relationships"
     url = url.replace("{datasetId}", quote(input_["dataset_id"], safe=""))
     params: list[tuple[str, str]] = []
     if "workspace_name" in input_:

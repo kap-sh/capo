@@ -27,6 +27,7 @@ import capo_iottwinmaker.types.tabular_conditions
 import capo_iottwinmaker.types.tabular_property_values
 from capo_iottwinmaker._protocol.errors import parse_error_metadata_json
 from capo_iottwinmaker._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iottwinmaker._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iottwinmaker._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -129,7 +130,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/workspaces/{workspaceId}/entity-properties/value"
+    url = add_host_prefix(endpoint.url, "data.")
+    url = url.rstrip("/") + "/workspaces/{workspaceId}/entity-properties/value"
     url = url.replace("{workspaceId}", quote(input_["workspace_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

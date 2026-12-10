@@ -23,6 +23,7 @@ import capo_deadline.types.list_budgets_request
 import capo_deadline.types.list_budgets_response
 from capo_deadline._protocol.errors import parse_error_metadata_json
 from capo_deadline._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_deadline._rule_engine._endpoint_runtime import add_host_prefix
 from capo_deadline._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -123,7 +124,8 @@ def build_request(
     )  # noqa: F841
     import capo_deadline.types.budget_status
 
-    url = endpoint.url.rstrip("/") + "/2023-10-12/farms/{farmId}/budgets"
+    url = add_host_prefix(endpoint.url, "management.")
+    url = url.rstrip("/") + "/2023-10-12/farms/{farmId}/budgets"
     url = url.replace("{farmId}", quote(input_["farm_id"], safe=""))
     params: list[tuple[str, str]] = []
     if "next_token" in input_:

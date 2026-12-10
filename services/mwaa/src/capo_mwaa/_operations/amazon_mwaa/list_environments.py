@@ -18,6 +18,7 @@ import capo_mwaa.types.list_environments_input
 import capo_mwaa.types.list_environments_output
 from capo_mwaa._protocol.errors import parse_error_metadata_json
 from capo_mwaa._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_mwaa._rule_engine._endpoint_runtime import add_host_prefix
 from capo_mwaa._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -104,7 +105,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/environments"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/environments"
     params: list[tuple[str, str]] = []
     if "next_token" in input_:
         params.append(("NextToken", input_["next_token"]))

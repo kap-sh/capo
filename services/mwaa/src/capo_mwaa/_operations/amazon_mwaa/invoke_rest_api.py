@@ -22,6 +22,7 @@ import capo_mwaa.types.invoke_rest_api_request
 import capo_mwaa.types.invoke_rest_api_response
 from capo_mwaa._protocol.errors import parse_error_metadata_json
 from capo_mwaa._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_mwaa._rule_engine._endpoint_runtime import add_host_prefix
 from capo_mwaa._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -124,7 +125,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/restapi/{Name}"
+    url = add_host_prefix(endpoint.url, "env.")
+    url = url.rstrip("/") + "/restapi/{Name}"
     url = url.replace("{Name}", quote(input_["name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

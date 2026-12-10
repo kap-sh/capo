@@ -34,6 +34,7 @@ from capo_devops_agent._protocol.eventstream import (
     raw_stream_to_events,
 )
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -155,9 +156,8 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
-    url = (
-        endpoint.url.rstrip("/") + "/agents/agent-space/{agentSpaceId}/chat/sendMessage"
-    )
+    url = add_host_prefix(endpoint.url, "dp.")
+    url = url.rstrip("/") + "/agents/agent-space/{agentSpaceId}/chat/sendMessage"
     url = url.replace("{agentSpaceId}", quote(input_["agent_space_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

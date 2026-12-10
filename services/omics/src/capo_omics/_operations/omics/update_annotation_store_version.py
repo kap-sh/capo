@@ -23,6 +23,7 @@ import capo_omics.types.update_annotation_store_version_response
 import capo_omics.types.update_time
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -117,7 +118,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/annotationStore/{name}/version/{versionName}"
+    url = add_host_prefix(endpoint.url, "analytics-")
+    url = url.rstrip("/") + "/annotationStore/{name}/version/{versionName}"
     url = url.replace("{name}", quote(input_["name"], safe=""))
     url = url.replace("{versionName}", quote(input_["version_name"], safe=""))
     params: list[tuple[str, str]] = []

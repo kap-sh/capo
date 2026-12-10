@@ -23,6 +23,7 @@ import capo_location.types.forecast_geofence_events_response
 import capo_location.types.forecasted_events_list
 from capo_location._protocol.errors import parse_error_metadata_json
 from capo_location._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_location._rule_engine._endpoint_runtime import add_host_prefix
 from capo_location._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -121,8 +122,9 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "geofencing.")
     url = (
-        endpoint.url.rstrip("/")
+        url.rstrip("/")
         + "/geofencing/v0/collections/{CollectionName}/forecast-geofence-events"
     )
     url = url.replace("{CollectionName}", quote(input_["collection_name"], safe=""))

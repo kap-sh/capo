@@ -24,6 +24,7 @@ import capo_iottwinmaker.types.sync_job_status
 import capo_iottwinmaker.types.timestamp
 from capo_iottwinmaker._protocol.errors import parse_error_metadata_json
 from capo_iottwinmaker._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iottwinmaker._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iottwinmaker._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -126,7 +127,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/sync-jobs/{syncSource}"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/sync-jobs/{syncSource}"
     url = url.replace("{syncSource}", quote(input_["sync_source"], safe=""))
     params: list[tuple[str, str]] = []
     if "workspace_id" in input_:

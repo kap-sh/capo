@@ -25,6 +25,7 @@ import capo_iotsitewise.types.enrichment_job_configuration
 import capo_iotsitewise.types.enrichment_job_status
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -127,7 +128,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/workspaces/{workspaceName}/enrichment-jobs"
+    url = add_host_prefix(endpoint.url, "data.")
+    url = url.rstrip("/") + "/workspaces/{workspaceName}/enrichment-jobs"
     url = url.replace("{workspaceName}", quote(input_["workspace_name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

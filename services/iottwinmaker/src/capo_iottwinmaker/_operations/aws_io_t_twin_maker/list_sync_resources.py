@@ -23,6 +23,7 @@ import capo_iottwinmaker.types.sync_resource_filters
 import capo_iottwinmaker.types.sync_resource_summaries
 from capo_iottwinmaker._protocol.errors import parse_error_metadata_json
 from capo_iottwinmaker._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iottwinmaker._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iottwinmaker._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -117,8 +118,9 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "api.")
     url = (
-        endpoint.url.rstrip("/")
+        url.rstrip("/")
         + "/workspaces/{workspaceId}/sync-jobs/{syncSource}/resources-list"
     )
     url = url.replace("{workspaceId}", quote(input_["workspace_id"], safe=""))

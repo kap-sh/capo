@@ -23,6 +23,7 @@ import capo_deadline.types.update_step_request
 import capo_deadline.types.update_step_response
 from capo_deadline._protocol.errors import parse_error_metadata_json
 from capo_deadline._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_deadline._rule_engine._endpoint_runtime import add_host_prefix
 from capo_deadline._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -117,8 +118,9 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "management.")
     url = (
-        endpoint.url.rstrip("/")
+        url.rstrip("/")
         + "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}"
     )
     url = url.replace("{farmId}", quote(input_["farm_id"], safe=""))

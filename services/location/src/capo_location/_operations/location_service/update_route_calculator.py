@@ -22,6 +22,7 @@ import capo_location.types.update_route_calculator_request
 import capo_location.types.update_route_calculator_response
 from capo_location._protocol.errors import parse_error_metadata_json
 from capo_location._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_location._rule_engine._endpoint_runtime import add_host_prefix
 from capo_location._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -116,7 +117,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/routes/v0/calculators/{CalculatorName}"
+    url = add_host_prefix(endpoint.url, "cp.routes.")
+    url = url.rstrip("/") + "/routes/v0/calculators/{CalculatorName}"
     url = url.replace("{CalculatorName}", quote(input_["calculator_name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

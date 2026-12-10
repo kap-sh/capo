@@ -22,6 +22,7 @@ import capo_neptune_graph.types.graph_data_summary
 import capo_neptune_graph.types.graph_summary_mode
 from capo_neptune_graph._protocol.errors import parse_error_metadata_json
 from capo_neptune_graph._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_neptune_graph._rule_engine._endpoint_runtime import add_host_prefix
 from capo_neptune_graph._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -123,7 +124,12 @@ def build_request(
     )  # noqa: F841
     import capo_neptune_graph.types.graph_summary_mode
 
-    url = endpoint.url.rstrip("/") + "/summary"
+    url = add_host_prefix(
+        endpoint.url,
+        "{graphIdentifier}.",
+        {"graphIdentifier": input_.get("graph_identifier")},
+    )
+    url = url.rstrip("/") + "/summary"
     params: list[tuple[str, str]] = []
     if "mode" in input_:
         params.append(

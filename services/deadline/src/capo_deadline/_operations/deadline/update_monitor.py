@@ -21,6 +21,7 @@ import capo_deadline.types.update_monitor_request
 import capo_deadline.types.update_monitor_response
 from capo_deadline._protocol.errors import parse_error_metadata_json
 from capo_deadline._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_deadline._rule_engine._endpoint_runtime import add_host_prefix
 from capo_deadline._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -111,7 +112,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/2023-10-12/monitors/{monitorId}"
+    url = add_host_prefix(endpoint.url, "management.")
+    url = url.rstrip("/") + "/2023-10-12/monitors/{monitorId}"
     url = url.replace("{monitorId}", quote(input_["monitor_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

@@ -20,6 +20,7 @@ import capo_iotsitewise.types.describe_logging_options_response
 import capo_iotsitewise.types.logging_options
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -110,7 +111,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/logging"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/logging"
     params: list[tuple[str, str]] = []
     if "workspace_name" in input_:
         params.append(("workspaceName", input_["workspace_name"]))

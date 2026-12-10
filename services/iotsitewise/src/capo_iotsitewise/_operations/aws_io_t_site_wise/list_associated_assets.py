@@ -22,6 +22,7 @@ import capo_iotsitewise.types.list_associated_assets_response
 import capo_iotsitewise.types.traversal_direction
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -118,7 +119,8 @@ def build_request(
     )  # noqa: F841
     import capo_iotsitewise.types.traversal_direction
 
-    url = endpoint.url.rstrip("/") + "/assets/{assetId}/hierarchies"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/assets/{assetId}/hierarchies"
     url = url.replace("{assetId}", quote(input_["asset_id"], safe=""))
     params: list[tuple[str, str]] = []
     if "hierarchy_id" in input_:

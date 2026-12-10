@@ -20,6 +20,7 @@ import capo_iottwinmaker.types.get_pricing_plan_response
 import capo_iottwinmaker.types.pricing_plan
 from capo_iottwinmaker._protocol.errors import parse_error_metadata_json
 from capo_iottwinmaker._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iottwinmaker._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iottwinmaker._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -114,7 +115,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/pricingplan"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/pricingplan"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""

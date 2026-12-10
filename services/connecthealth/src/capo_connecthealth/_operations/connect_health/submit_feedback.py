@@ -22,6 +22,7 @@ import capo_connecthealth.types.submit_feedback_request
 import capo_connecthealth.types.submit_feedback_response
 from capo_connecthealth._protocol.errors import parse_error_metadata_json
 from capo_connecthealth._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_connecthealth._rule_engine._endpoint_runtime import add_host_prefix
 from capo_connecthealth._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -109,7 +110,8 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/domain/{domainId}/feedback"
+    url = add_host_prefix(endpoint.url, "runtime.")
+    url = url.rstrip("/") + "/domain/{domainId}/feedback"
     url = url.replace("{domainId}", quote(input_["domain_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

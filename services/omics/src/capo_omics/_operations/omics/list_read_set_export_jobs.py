@@ -24,6 +24,7 @@ import capo_omics.types.list_read_set_export_jobs_request
 import capo_omics.types.list_read_set_export_jobs_response
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -122,7 +123,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/sequencestore/{sequenceStoreId}/exportjobs"
+    url = add_host_prefix(endpoint.url, "control-storage-")
+    url = url.rstrip("/") + "/sequencestore/{sequenceStoreId}/exportjobs"
     url = url.replace("{sequenceStoreId}", quote(input_["sequence_store_id"], safe=""))
     params: list[tuple[str, str]] = []
     if "max_results" in input_:

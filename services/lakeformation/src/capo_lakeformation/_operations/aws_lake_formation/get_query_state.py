@@ -19,6 +19,7 @@ import capo_lakeformation.types.get_query_state_response
 import capo_lakeformation.types.query_state_string
 from capo_lakeformation._protocol.errors import parse_error_metadata_json
 from capo_lakeformation._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_lakeformation._rule_engine._endpoint_runtime import add_host_prefix
 from capo_lakeformation._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -109,7 +110,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/GetQueryState"
+    url = add_host_prefix(endpoint.url, "query-")
+    url = url.rstrip("/") + "/GetQueryState"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(

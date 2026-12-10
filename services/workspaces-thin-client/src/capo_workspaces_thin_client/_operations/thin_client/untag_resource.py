@@ -26,6 +26,7 @@ from capo_workspaces_thin_client._rule_engine._endpoint_rule_set import (
     EndpointParams,
     resolve,
 )
+from capo_workspaces_thin_client._rule_engine._endpoint_runtime import add_host_prefix
 from capo_workspaces_thin_client._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -122,7 +123,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/tags/{resourceArn}"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/tags/{resourceArn}"
     url = url.replace("{resourceArn}", quote(input_["resource_arn"], safe=""))
     params: list[tuple[str, str]] = []
     for item in input_["tag_keys"]:

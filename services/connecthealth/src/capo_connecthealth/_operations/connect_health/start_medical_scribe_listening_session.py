@@ -32,6 +32,7 @@ from capo_connecthealth._protocol.eventstream import (
     raw_stream_to_events,
 )
 from capo_connecthealth._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_connecthealth._rule_engine._endpoint_runtime import add_host_prefix
 from capo_connecthealth._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -196,7 +197,8 @@ def build_request(
     import capo_connecthealth.types.medical_scribe_language_code
     import capo_connecthealth.types.medical_scribe_media_encoding
 
-    url = endpoint.url.rstrip("/") + "/medical-scribe-stream/"
+    url = add_host_prefix(endpoint.url, "streaming.")
+    url = url.rstrip("/") + "/medical-scribe-stream/"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "session_id" in input_:
@@ -264,7 +266,8 @@ def async_build_request(
     import capo_connecthealth.types.medical_scribe_language_code
     import capo_connecthealth.types.medical_scribe_media_encoding
 
-    url = endpoint.url.rstrip("/") + "/medical-scribe-stream/"
+    url = add_host_prefix(endpoint.url, "streaming.")
+    url = url.rstrip("/") + "/medical-scribe-stream/"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "session_id" in input_:

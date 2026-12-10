@@ -26,6 +26,7 @@ import capo_medical_imaging.types.image_frame_information
 import capo_medical_imaging.types.payload_blob
 from capo_medical_imaging._protocol.errors import parse_error_metadata_json
 from capo_medical_imaging._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_medical_imaging._rule_engine._endpoint_runtime import add_host_prefix
 from capo_medical_imaging._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -138,9 +139,9 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "runtime-")
     url = (
-        endpoint.url.rstrip("/")
-        + "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageFrame"
+        url.rstrip("/") + "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageFrame"
     )
     url = url.replace("{datastoreId}", quote(input_["datastore_id"], safe=""))
     url = url.replace("{imageSetId}", quote(input_["image_set_id"], safe=""))

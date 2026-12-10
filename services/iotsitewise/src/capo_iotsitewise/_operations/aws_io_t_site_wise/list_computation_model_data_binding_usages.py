@@ -20,6 +20,7 @@ import capo_iotsitewise.types.list_computation_model_data_binding_usages_request
 import capo_iotsitewise.types.list_computation_model_data_binding_usages_response
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -106,7 +107,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/computation-models/data-binding-usages"
+    url = add_host_prefix(endpoint.url, "api.")
+    url = url.rstrip("/") + "/computation-models/data-binding-usages"
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(

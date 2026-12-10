@@ -23,6 +23,7 @@ import capo_location.types.batch_delete_geofence_response
 import capo_location.types.id_list
 from capo_location._protocol.errors import parse_error_metadata_json
 from capo_location._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_location._rule_engine._endpoint_runtime import add_host_prefix
 from capo_location._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -117,9 +118,9 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "geofencing.")
     url = (
-        endpoint.url.rstrip("/")
-        + "/geofencing/v0/collections/{CollectionName}/delete-geofences"
+        url.rstrip("/") + "/geofencing/v0/collections/{CollectionName}/delete-geofences"
     )
     url = url.replace("{CollectionName}", quote(input_["collection_name"], safe=""))
     params: list[tuple[str, str]] = []

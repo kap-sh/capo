@@ -22,6 +22,7 @@ import capo_location.types.tag_resource_request
 import capo_location.types.tag_resource_response
 from capo_location._protocol.errors import parse_error_metadata_json
 from capo_location._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_location._rule_engine._endpoint_runtime import add_host_prefix
 from capo_location._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -112,7 +113,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/tags/{ResourceArn}"
+    url = add_host_prefix(endpoint.url, "cp.metadata.")
+    url = url.rstrip("/") + "/tags/{ResourceArn}"
     url = url.replace("{ResourceArn}", quote(input_["resource_arn"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

@@ -27,6 +27,7 @@ import capo_medical_imaging.types.update_image_set_metadata_request
 import capo_medical_imaging.types.update_image_set_metadata_response
 from capo_medical_imaging._protocol.errors import parse_error_metadata_json
 from capo_medical_imaging._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_medical_imaging._rule_engine._endpoint_runtime import add_host_prefix
 from capo_medical_imaging._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -129,8 +130,9 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "runtime-")
     url = (
-        endpoint.url.rstrip("/")
+        url.rstrip("/")
         + "/datastore/{datastoreId}/imageSet/{imageSetId}/updateImageSetMetadata"
     )
     url = url.replace("{datastoreId}", quote(input_["datastore_id"], safe=""))

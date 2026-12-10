@@ -29,6 +29,7 @@ import capo_devops_agent.types.service_details
 import capo_devops_agent.types.tags
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -142,7 +143,8 @@ def build_request(
     )  # noqa: F841
     import capo_devops_agent.types.post_register_service_supported_service
 
-    url = endpoint.url.rstrip("/") + "/v1/register/{service}"
+    url = add_host_prefix(endpoint.url, "cp.")
+    url = url.rstrip("/") + "/v1/register/{service}"
     url = url.replace(
         "{service}",
         quote(

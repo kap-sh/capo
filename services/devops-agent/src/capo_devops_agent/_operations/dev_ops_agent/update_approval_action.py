@@ -28,6 +28,7 @@ import capo_devops_agent.types.update_approval_action_request
 import capo_devops_agent.types.update_approval_action_response
 from capo_devops_agent._protocol.errors import parse_error_metadata_json
 from capo_devops_agent._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_devops_agent._rule_engine._endpoint_runtime import add_host_prefix
 from capo_devops_agent._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -139,8 +140,9 @@ def build_request(
             UseFIPS=options.use_fips, Endpoint=options.endpoint, Region=options.region
         )
     )  # noqa: F841
+    url = add_host_prefix(endpoint.url, "dp.")
     url = (
-        endpoint.url.rstrip("/")
+        url.rstrip("/")
         + "/agents/agent-space/{agentSpaceId}/approvals/{approvalId}/update-action"
     )
     url = url.replace("{agentSpaceId}", quote(input_["agent_space_id"], safe=""))

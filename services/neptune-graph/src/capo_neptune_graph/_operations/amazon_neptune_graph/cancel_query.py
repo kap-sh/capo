@@ -20,6 +20,7 @@ import capo_neptune_graph.errors.validation_exception
 import capo_neptune_graph.types.cancel_query_input
 from capo_neptune_graph._protocol.errors import parse_error_metadata_json
 from capo_neptune_graph._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_neptune_graph._rule_engine._endpoint_runtime import add_host_prefix
 from capo_neptune_graph._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -97,7 +98,12 @@ def build_request(
             ApiType="DataPlane",
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/queries/{queryId}"
+    url = add_host_prefix(
+        endpoint.url,
+        "{graphIdentifier}.",
+        {"graphIdentifier": input_.get("graph_identifier")},
+    )
+    url = url.rstrip("/") + "/queries/{queryId}"
     url = url.replace("{queryId}", quote(input_["query_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

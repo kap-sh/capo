@@ -23,6 +23,7 @@ import capo_iotsitewise.types.query_statistics
 import capo_iotsitewise.types.query_status
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -121,7 +122,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/workspaces/{workspaceName}/queries/{queryId}"
+    url = add_host_prefix(endpoint.url, "data.")
+    url = url.rstrip("/") + "/workspaces/{workspaceName}/queries/{queryId}"
     url = url.replace("{workspaceName}", quote(input_["workspace_name"], safe=""))
     url = url.replace("{queryId}", quote(input_["query_id"], safe=""))
     params: list[tuple[str, str]] = []

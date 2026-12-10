@@ -26,6 +26,7 @@ import capo_omics.types.tag_map
 import capo_omics.types.update_time
 from capo_omics._protocol.errors import parse_error_metadata_json
 from capo_omics._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_omics._rule_engine._endpoint_runtime import add_host_prefix
 from capo_omics._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -124,7 +125,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/variantStore/{name}"
+    url = add_host_prefix(endpoint.url, "analytics-")
+    url = url.rstrip("/") + "/variantStore/{name}"
     url = url.replace("{name}", quote(input_["name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

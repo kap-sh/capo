@@ -26,6 +26,7 @@ import capo_iotsitewise.types.update_portal_request
 import capo_iotsitewise.types.update_portal_response
 from capo_iotsitewise._protocol.errors import parse_error_metadata_json
 from capo_iotsitewise._rule_engine._endpoint_rule_set import EndpointParams, resolve
+from capo_iotsitewise._rule_engine._endpoint_runtime import add_host_prefix
 from capo_iotsitewise._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -124,7 +125,8 @@ def build_request(
             Endpoint=options.endpoint,
         )
     )  # noqa: F841
-    url = endpoint.url.rstrip("/") + "/portals/{portalId}"
+    url = add_host_prefix(endpoint.url, "monitor.")
+    url = url.rstrip("/") + "/portals/{portalId}"
     url = url.replace("{portalId}", quote(input_["portal_id"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
