@@ -26,7 +26,6 @@ from capo_cloudfront_keyvaluestore._rule_engine._endpoint_rule_set import (
     EndpointParams,
     resolve,
 )
-from capo_cloudfront_keyvaluestore._rule_engine._endpoint_runtime import apply_label
 from capo_cloudfront_keyvaluestore._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -151,7 +150,7 @@ def build_request(
     )  # noqa: F841
     url = endpoint.url.rstrip("/") + "/key-value-stores/{KvsARN}/keys/{Key}"
     url = url.replace("{Key}", quote(input_["key"], safe=""))
-    url = apply_label(url, "{KvsARN}", input_["kvs_arn"])
+    url = url.replace("{KvsARN}", quote(input_["kvs_arn"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "if_match" in input_:

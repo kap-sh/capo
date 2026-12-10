@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from typing import Any
+from urllib.parse import quote
 
 import zapros
 from typing_extensions import Never
@@ -21,7 +22,6 @@ import capo_networkmanager.types.list_tags_for_resource_response
 import capo_networkmanager.types.tag_list
 from capo_networkmanager._protocol.errors import parse_error_metadata_json
 from capo_networkmanager._rule_engine._endpoint_rule_set import EndpointParams, resolve
-from capo_networkmanager._rule_engine._endpoint_runtime import apply_label
 from capo_networkmanager._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -120,7 +120,7 @@ def build_request(
         )
     )  # noqa: F841
     url = endpoint.url.rstrip("/") + "/tags/{ResourceArn}"
-    url = apply_label(url, "{ResourceArn}", input_["resource_arn"])
+    url = url.replace("{ResourceArn}", quote(input_["resource_arn"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""

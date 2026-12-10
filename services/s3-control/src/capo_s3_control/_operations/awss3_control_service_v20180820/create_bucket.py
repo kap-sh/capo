@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import quote
 
 import zapros
 from typing_extensions import Never
@@ -19,7 +20,6 @@ import capo_s3_control.types.create_bucket_result
 from capo_s3_control._protocol.errors import find_error_element, parse_error_metadata
 from capo_s3_control._protocol.xml import Element, fromstring, tostring
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
-from capo_s3_control._rule_engine._endpoint_runtime import apply_label
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -125,7 +125,7 @@ def build_request(
     import capo_s3_control.types.bucket_canned_acl
 
     url = endpoint.url.rstrip("/") + "/v20180820/bucket/{Bucket}"
-    url = apply_label(url, "{Bucket}", input_["bucket"])
+    url = url.replace("{Bucket}", quote(input_["bucket"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "acl" in input_:

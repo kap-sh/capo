@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import quote
 
 import zapros
 from typing_extensions import Never
@@ -15,7 +16,6 @@ import capo_s3_control.types.get_access_point_policy_result
 from capo_s3_control._protocol.errors import parse_error_metadata
 from capo_s3_control._protocol.xml import fromstring
 from capo_s3_control._rule_engine._endpoint_rule_set import EndpointParams, resolve
-from capo_s3_control._rule_engine._endpoint_runtime import apply_label
 from capo_s3_control._services._pipeline import (
     AsyncOperationOptions,
     OperationOptions,
@@ -102,7 +102,7 @@ def build_request(
         )
     )  # noqa: F841
     url = endpoint.url.rstrip("/") + "/v20180820/accesspoint/{Name}/policy"
-    url = apply_label(url, "{Name}", input_["name"])
+    url = url.replace("{Name}", quote(input_["name"], safe=""))
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "account_id" in input_:
