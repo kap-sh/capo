@@ -228,6 +228,9 @@ nav = [
       "sync-client/paginators/iter_list_resource_data_sync.md",
       "sync-client/paginators/iter_validate_cloud_connector.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_command_executed.md",
+    ] },
   ] },
   { "AsyncSSMClient" = [
     "async-client/index.md",
@@ -440,6 +443,9 @@ nav = [
       "async-client/paginators/iter_list_resource_compliance_summaries.md",
       "async-client/paginators/iter_list_resource_data_sync.md",
       "async-client/paginators/iter_validate_cloud_connector.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_command_executed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

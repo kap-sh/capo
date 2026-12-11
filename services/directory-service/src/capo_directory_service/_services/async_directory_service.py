@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.directoryservice#DirectoryService_20150416``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_directory_service._auth._signers
 import capo_directory_service._auth._sigv4
+from capo_directory_service._async import anysleep
 from capo_directory_service._auth._identity import Credentials
 from capo_directory_service._auth._providers import (
     CredentialsProvider,
@@ -31,6 +35,12 @@ from capo_directory_service._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_directory_service._waiters import path_matches
+from capo_directory_service.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -3045,6 +3055,77 @@ class AsyncDirectoryServiceClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_hybrid_ad_updated(
+        self,
+        directory_id: "capo_directory_service.types.directory_id.DirectoryId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDirectoryServiceClientConfig] = None,
+        update_type: Optional[
+            "capo_directory_service.types.hybrid_update_type.HybridUpdateType"
+        ] = None,
+        next_token: Optional[
+            "capo_directory_service.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_directory_service.types.describe_hybrid_ad_update_result.DescribeHybridADUpdateResult":
+        """Wait for hybrid_ad_updated.
+
+        Args:
+            directory_id: <p>The identifier of the hybrid directory for which to retrieve update information.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            update_type: <p>The type of update activities to retrieve. Valid values include <code>SelfManagedInstances</code> and <code>HybridAdministratorAccount</code>.</p>
+            next_token: <p>The pagination token from a previous request to <a>DescribeHybridADUpdate</a>. Pass null if this is the first request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_directory_service.types.describe_hybrid_ad_update_result.DescribeHybridADUpdateResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_hybrid_ad_update(  # noqa: F841
+                    directory_id,
+                    config_overrides=config_overrides,
+                    update_type=update_type,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "update_activities.self_managed_instances[].status", op_output
+                ),
+                "allStringEquals",
+                "Updated",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "update_activities.self_managed_instances[].status", op_output
+                ),
+                "anyStringEquals",
+                "UpdateFailed",
+            ):
+                raise WaiterFailedError(
+                    "hybrid_ad_updated",
+                    "output UpdateActivities.SelfManagedInstances[].Status anyStringEquals UpdateFailed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("hybrid_ad_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_ldaps_settings(
         self,

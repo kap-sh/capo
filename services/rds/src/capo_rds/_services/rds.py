@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.rds#AmazonRDSv19``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -33,6 +36,8 @@ from capo_rds._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_rds._waiters import path_matches
+from capo_rds.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_rds.types.account_attributes_message
@@ -7962,6 +7967,213 @@ class RDSClient:
             if not _token:
                 break
 
+    def wait_until_db_cluster_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_cluster_identifier: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        include_shared: Optional["capo_rds.types.boolean.Boolean"] = None,
+    ) -> "capo_rds.types.db_cluster_message.DBClusterMessage":
+        """Wait for db_cluster_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_cluster_identifier: <p>The user-supplied DB cluster identifier or the Amazon Resource Name (ARN) of the DB cluster. If this parameter is specified, information for only the specific DB cluster is returned. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match an existing DB cluster identifier.</p> </li> </ul>
+            filters: <p>A filter that specifies one or more DB clusters to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>clone-group-id</code> - Accepts clone group identifiers. The results list only includes information about the DB clusters associated with these clone groups.</p> </li> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the DB clusters identified by these ARNs.</p> </li> <li> <p> <code>db-cluster-resource-id</code> - Accepts DB cluster resource identifiers. The results list will only include information about the DB clusters identified by these DB cluster resource identifiers.</p> </li> <li> <p> <code>domain</code> - Accepts Active Directory directory IDs. The results list only includes information about the DB clusters associated with these domains.</p> </li> <li> <p> <code>engine</code> - Accepts engine names. The results list only includes information about the DB clusters for these engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusters</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            include_shared: <p>Specifies whether the output includes information about clusters shared from other Amazon Web Services accounts.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_cluster_message.DBClusterMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_cluster_identifier=db_cluster_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    include_shared=include_shared,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_available",
+                    "output DBClusters[].Status anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_available",
+                    "output DBClusters[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_available",
+                    "output DBClusters[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "incompatible-restore",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_available",
+                    "output DBClusters[].Status anyStringEquals incompatible-restore (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "incompatible-parameters",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_available",
+                    "output DBClusters[].Status anyStringEquals incompatible-parameters (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_cluster_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_db_cluster_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_cluster_identifier: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        include_shared: Optional["capo_rds.types.boolean.Boolean"] = None,
+    ) -> "capo_rds.types.db_cluster_message.DBClusterMessage | ServiceError":
+        """Wait for db_cluster_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_cluster_identifier: <p>The user-supplied DB cluster identifier or the Amazon Resource Name (ARN) of the DB cluster. If this parameter is specified, information for only the specific DB cluster is returned. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match an existing DB cluster identifier.</p> </li> </ul>
+            filters: <p>A filter that specifies one or more DB clusters to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>clone-group-id</code> - Accepts clone group identifiers. The results list only includes information about the DB clusters associated with these clone groups.</p> </li> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the DB clusters identified by these ARNs.</p> </li> <li> <p> <code>db-cluster-resource-id</code> - Accepts DB cluster resource identifiers. The results list will only include information about the DB clusters identified by these DB cluster resource identifiers.</p> </li> <li> <p> <code>domain</code> - Accepts Active Directory directory IDs. The results list only includes information about the DB clusters associated with these domains.</p> </li> <li> <p> <code>engine</code> - Accepts engine names. The results list only includes information about the DB clusters for these engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusters</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            include_shared: <p>Specifies whether the output includes information about clusters shared from other Amazon Web Services accounts.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_cluster_message.DBClusterMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_cluster_identifier=db_cluster_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    include_shared=include_shared,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(db_clusters) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "DBClusterNotFoundFault":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_deleted",
+                    "output DBClusters[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_deleted",
+                    "output DBClusters[].Status anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "rebooting",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_deleted",
+                    "output DBClusters[].Status anyStringEquals rebooting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_clusters[].status", op_output),
+                "anyStringEquals",
+                "resetting-master-credentials",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_deleted",
+                    "output DBClusters[].Status anyStringEquals resetting-master-credentials (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_cluster_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_db_cluster_snapshot_attributes(
         self,
         *,
@@ -8217,6 +8429,236 @@ class RDSClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    def wait_until_db_cluster_snapshot_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_cluster_identifier: Optional["capo_rds.types.string.String"] = None,
+        db_cluster_snapshot_identifier: Optional["capo_rds.types.string.String"] = None,
+        snapshot_type: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        include_shared: Optional["capo_rds.types.boolean.Boolean"] = None,
+        include_public: Optional["capo_rds.types.boolean.Boolean"] = None,
+        db_cluster_resource_id: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.db_cluster_snapshot_message.DBClusterSnapshotMessage":
+        """Wait for db_cluster_snapshot_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_cluster_identifier: <p>The ID of the DB cluster to retrieve the list of DB cluster snapshots for. This parameter can't be used in conjunction with the <code>DBClusterSnapshotIdentifier</code> parameter. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBCluster.</p> </li> </ul>
+            db_cluster_snapshot_identifier: <p>A specific DB cluster snapshot identifier to describe. This parameter can't be used in conjunction with the <code>DBClusterIdentifier</code> parameter. This value is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBClusterSnapshot.</p> </li> <li> <p>If this identifier is for an automated snapshot, the <code>SnapshotType</code> parameter must also be specified.</p> </li> </ul>
+            snapshot_type: <p>The type of DB cluster snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all DB cluster snapshots that have been automatically taken by Amazon RDS for my Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all DB cluster snapshots that have been taken by my Amazon Web Services account.</p> </li> <li> <p> <code>shared</code> - Return all manual DB cluster snapshots that have been shared to my Amazon Web Services account.</p> </li> <li> <p> <code>public</code> - Return all DB cluster snapshots that have been marked as public.</p> </li> </ul> <p>If you don't specify a <code>SnapshotType</code> value, then both automated and manual DB cluster snapshots are returned. You can include shared DB cluster snapshots with these results by enabling the <code>IncludeShared</code> parameter. You can include public DB cluster snapshots with these results by enabling the <code>IncludePublic</code> parameter.</p> <p>The <code>IncludeShared</code> and <code>IncludePublic</code> parameters don't apply for <code>SnapshotType</code> values of <code>manual</code> or <code>automated</code>. The <code>IncludePublic</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>shared</code>. The <code>IncludeShared</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>public</code>.</p>
+            filters: <p>A filter that specifies one or more DB cluster snapshots to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs).</p> </li> <li> <p> <code>db-cluster-snapshot-id</code> - Accepts DB cluster snapshot identifiers.</p> </li> <li> <p> <code>snapshot-type</code> - Accepts types of DB cluster snapshots.</p> </li> <li> <p> <code>engine</code> - Accepts names of database engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            include_shared: <p>Specifies whether to include shared manual DB cluster snapshots from other Amazon Web Services accounts that this Amazon Web Services account has been given permission to copy or restore. By default, these snapshots are not included.</p> <p>You can give an Amazon Web Services account permission to restore a manual DB cluster snapshot from another Amazon Web Services account by the <code>ModifyDBClusterSnapshotAttribute</code> API action.</p>
+            include_public: <p>Specifies whether to include manual DB cluster snapshots that are public and can be copied or restored by any Amazon Web Services account. By default, the public snapshots are not included.</p> <p>You can share a manual DB cluster snapshot as public by using the <a>ModifyDBClusterSnapshotAttribute</a> API action.</p>
+            db_cluster_resource_id: <p>A specific DB cluster resource ID to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_cluster_snapshot_message.DBClusterSnapshotMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_cluster_snapshots(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_cluster_identifier=db_cluster_identifier,
+                    db_cluster_snapshot_identifier=db_cluster_snapshot_identifier,
+                    snapshot_type=snapshot_type,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    include_shared=include_shared,
+                    include_public=include_public,
+                    db_cluster_resource_id=db_cluster_resource_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_available",
+                    "output DBClusterSnapshots[].Status anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_available",
+                    "output DBClusterSnapshots[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_available",
+                    "output DBClusterSnapshots[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "incompatible-restore",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_available",
+                    "output DBClusterSnapshots[].Status anyStringEquals incompatible-restore (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "incompatible-parameters",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_available",
+                    "output DBClusterSnapshots[].Status anyStringEquals incompatible-parameters (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_cluster_snapshot_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_db_cluster_snapshot_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_cluster_identifier: Optional["capo_rds.types.string.String"] = None,
+        db_cluster_snapshot_identifier: Optional["capo_rds.types.string.String"] = None,
+        snapshot_type: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        include_shared: Optional["capo_rds.types.boolean.Boolean"] = None,
+        include_public: Optional["capo_rds.types.boolean.Boolean"] = None,
+        db_cluster_resource_id: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.db_cluster_snapshot_message.DBClusterSnapshotMessage | ServiceError":
+        """Wait for db_cluster_snapshot_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_cluster_identifier: <p>The ID of the DB cluster to retrieve the list of DB cluster snapshots for. This parameter can't be used in conjunction with the <code>DBClusterSnapshotIdentifier</code> parameter. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBCluster.</p> </li> </ul>
+            db_cluster_snapshot_identifier: <p>A specific DB cluster snapshot identifier to describe. This parameter can't be used in conjunction with the <code>DBClusterIdentifier</code> parameter. This value is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBClusterSnapshot.</p> </li> <li> <p>If this identifier is for an automated snapshot, the <code>SnapshotType</code> parameter must also be specified.</p> </li> </ul>
+            snapshot_type: <p>The type of DB cluster snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all DB cluster snapshots that have been automatically taken by Amazon RDS for my Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all DB cluster snapshots that have been taken by my Amazon Web Services account.</p> </li> <li> <p> <code>shared</code> - Return all manual DB cluster snapshots that have been shared to my Amazon Web Services account.</p> </li> <li> <p> <code>public</code> - Return all DB cluster snapshots that have been marked as public.</p> </li> </ul> <p>If you don't specify a <code>SnapshotType</code> value, then both automated and manual DB cluster snapshots are returned. You can include shared DB cluster snapshots with these results by enabling the <code>IncludeShared</code> parameter. You can include public DB cluster snapshots with these results by enabling the <code>IncludePublic</code> parameter.</p> <p>The <code>IncludeShared</code> and <code>IncludePublic</code> parameters don't apply for <code>SnapshotType</code> values of <code>manual</code> or <code>automated</code>. The <code>IncludePublic</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>shared</code>. The <code>IncludeShared</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>public</code>.</p>
+            filters: <p>A filter that specifies one or more DB cluster snapshots to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs).</p> </li> <li> <p> <code>db-cluster-snapshot-id</code> - Accepts DB cluster snapshot identifiers.</p> </li> <li> <p> <code>snapshot-type</code> - Accepts types of DB cluster snapshots.</p> </li> <li> <p> <code>engine</code> - Accepts names of database engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBClusterSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            include_shared: <p>Specifies whether to include shared manual DB cluster snapshots from other Amazon Web Services accounts that this Amazon Web Services account has been given permission to copy or restore. By default, these snapshots are not included.</p> <p>You can give an Amazon Web Services account permission to restore a manual DB cluster snapshot from another Amazon Web Services account by the <code>ModifyDBClusterSnapshotAttribute</code> API action.</p>
+            include_public: <p>Specifies whether to include manual DB cluster snapshots that are public and can be copied or restored by any Amazon Web Services account. By default, the public snapshots are not included.</p> <p>You can share a manual DB cluster snapshot as public by using the <a>ModifyDBClusterSnapshotAttribute</a> API action.</p>
+            db_cluster_resource_id: <p>A specific DB cluster resource ID to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_cluster_snapshot_message.DBClusterSnapshotMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_cluster_snapshots(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_cluster_identifier=db_cluster_identifier,
+                    db_cluster_snapshot_identifier=db_cluster_snapshot_identifier,
+                    snapshot_type=snapshot_type,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    include_shared=include_shared,
+                    include_public=include_public,
+                    db_cluster_resource_id=db_cluster_resource_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(db_cluster_snapshots) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif (
+                op_error is not None
+                and op_error.code == "DBClusterSnapshotNotFoundFault"
+            ):
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_deleted",
+                    "output DBClusterSnapshots[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_deleted",
+                    "output DBClusterSnapshots[].Status anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "rebooting",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_deleted",
+                    "output DBClusterSnapshots[].Status anyStringEquals rebooting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_cluster_snapshots[].status", op_output),
+                "anyStringEquals",
+                "resetting-master-credentials",
+            ):
+                raise WaiterFailedError(
+                    "db_cluster_snapshot_deleted",
+                    "output DBClusterSnapshots[].Status anyStringEquals resetting-master-credentials (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_cluster_snapshot_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_db_engine_versions(
         self,
@@ -8548,6 +8990,207 @@ class RDSClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    def wait_until_db_instance_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_instance_identifier: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.db_instance_message.DBInstanceMessage":
+        """Wait for db_instance_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The user-supplied instance identifier or the Amazon Resource Name (ARN) of the DB instance. If this parameter is specified, information from only the specific DB instance is returned. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DB instance.</p> </li> </ul>
+            filters: <p>A filter that specifies one or more DB instances to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the DB instances associated with the DB clusters identified by these ARNs.</p> </li> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance Amazon Resource Names (ARNs). The results list only includes information about the DB instances identified by these ARNs.</p> </li> <li> <p> <code>dbi-resource-id</code> - Accepts DB instance resource identifiers. The results list only includes information about the DB instances identified by these DB instance resource identifiers.</p> </li> <li> <p> <code>domain</code> - Accepts Active Directory directory IDs. The results list only includes information about the DB instances associated with these domains.</p> </li> <li> <p> <code>engine</code> - Accepts engine names. The results list only includes information about the DB instances for these engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBInstances</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_instance_message.DBInstanceMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "incompatible-restore",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals incompatible-restore (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "incompatible-parameters",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals incompatible-parameters (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_instance_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_db_instance_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_instance_identifier: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.db_instance_message.DBInstanceMessage | ServiceError":
+        """Wait for db_instance_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The user-supplied instance identifier or the Amazon Resource Name (ARN) of the DB instance. If this parameter is specified, information from only the specific DB instance is returned. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DB instance.</p> </li> </ul>
+            filters: <p>A filter that specifies one or more DB instances to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the DB instances associated with the DB clusters identified by these ARNs.</p> </li> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance Amazon Resource Names (ARNs). The results list only includes information about the DB instances identified by these ARNs.</p> </li> <li> <p> <code>dbi-resource-id</code> - Accepts DB instance resource identifiers. The results list only includes information about the DB instances identified by these DB instance resource identifiers.</p> </li> <li> <p> <code>domain</code> - Accepts Active Directory directory IDs. The results list only includes information about the DB instances associated with these domains.</p> </li> <li> <p> <code>engine</code> - Accepts engine names. The results list only includes information about the DB instances for these engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBInstances</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_instance_message.DBInstanceMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(db_instances) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "DBInstanceNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "rebooting",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals rebooting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "resetting-master-credentials",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals resetting-master-credentials (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_instance_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_db_log_files(
         self,
@@ -9708,6 +10351,237 @@ class RDSClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    def wait_until_db_snapshot_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_instance_identifier: Optional["capo_rds.types.string.String"] = None,
+        db_snapshot_identifier: Optional["capo_rds.types.string.String"] = None,
+        snapshot_type: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        include_shared: Optional["capo_rds.types.boolean.Boolean"] = None,
+        include_public: Optional["capo_rds.types.boolean.Boolean"] = None,
+        dbi_resource_id: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.db_snapshot_message.DBSnapshotMessage":
+        """Wait for db_snapshot_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The ID of the DB instance to retrieve the list of DB snapshots for. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBInstance.</p> </li> </ul>
+            db_snapshot_identifier: <p>A specific DB snapshot identifier to describe. This value is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBSnapshot.</p> </li> <li> <p>If this identifier is for an automated snapshot, the <code>SnapshotType</code> parameter must also be specified.</p> </li> </ul>
+            snapshot_type: <p>The type of snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all DB snapshots that have been automatically taken by Amazon RDS for my Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all DB snapshots that have been taken by my Amazon Web Services account.</p> </li> <li> <p> <code>shared</code> - Return all manual DB snapshots that have been shared to my Amazon Web Services account.</p> </li> <li> <p> <code>public</code> - Return all DB snapshots that have been marked as public.</p> </li> <li> <p> <code>awsbackup</code> - Return the DB snapshots managed by the Amazon Web Services Backup service.</p> <p>For information about Amazon Web Services Backup, see the <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"> <i>Amazon Web Services Backup Developer Guide.</i> </a> </p> <p>The <code>awsbackup</code> type does not apply to Aurora.</p> </li> </ul> <p>If you don't specify a <code>SnapshotType</code> value, then both automated and manual snapshots are returned. Shared and public DB snapshots are not included in the returned results by default. You can include shared snapshots with these results by enabling the <code>IncludeShared</code> parameter. You can include public snapshots with these results by enabling the <code>IncludePublic</code> parameter.</p> <p>The <code>IncludeShared</code> and <code>IncludePublic</code> parameters don't apply for <code>SnapshotType</code> values of <code>manual</code> or <code>automated</code>. The <code>IncludePublic</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>shared</code>. The <code>IncludeShared</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>public</code>.</p>
+            filters: <p>A filter that specifies one or more DB snapshots to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance Amazon Resource Names (ARNs).</p> </li> <li> <p> <code>db-snapshot-id</code> - Accepts DB snapshot identifiers.</p> </li> <li> <p> <code>dbi-resource-id</code> - Accepts identifiers of source DB instances.</p> </li> <li> <p> <code>snapshot-type</code> - Accepts types of DB snapshots.</p> </li> <li> <p> <code>engine</code> - Accepts names of database engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            include_shared: <p>Specifies whether to include shared manual DB cluster snapshots from other Amazon Web Services accounts that this Amazon Web Services account has been given permission to copy or restore. By default, these snapshots are not included.</p> <p>You can give an Amazon Web Services account permission to restore a manual DB snapshot from another Amazon Web Services account by using the <code>ModifyDBSnapshotAttribute</code> API action.</p> <p>This setting doesn't apply to RDS Custom.</p>
+            include_public: <p>Specifies whether to include manual DB cluster snapshots that are public and can be copied or restored by any Amazon Web Services account. By default, the public snapshots are not included.</p> <p>You can share a manual DB snapshot as public by using the <a>ModifyDBSnapshotAttribute</a> API.</p> <p>This setting doesn't apply to RDS Custom.</p>
+            dbi_resource_id: <p>A specific DB resource ID to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_snapshot_message.DBSnapshotMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_snapshots(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    db_snapshot_identifier=db_snapshot_identifier,
+                    snapshot_type=snapshot_type,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    include_shared=include_shared,
+                    include_public=include_public,
+                    dbi_resource_id=dbi_resource_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_available",
+                    "output DBSnapshots[].Status anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_available",
+                    "output DBSnapshots[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_available",
+                    "output DBSnapshots[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "incompatible-restore",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_available",
+                    "output DBSnapshots[].Status anyStringEquals incompatible-restore (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "incompatible-parameters",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_available",
+                    "output DBSnapshots[].Status anyStringEquals incompatible-parameters (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_snapshot_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_db_snapshot_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_instance_identifier: Optional["capo_rds.types.string.String"] = None,
+        db_snapshot_identifier: Optional["capo_rds.types.string.String"] = None,
+        snapshot_type: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        include_shared: Optional["capo_rds.types.boolean.Boolean"] = None,
+        include_public: Optional["capo_rds.types.boolean.Boolean"] = None,
+        dbi_resource_id: Optional["capo_rds.types.string.String"] = None,
+    ) -> "capo_rds.types.db_snapshot_message.DBSnapshotMessage | ServiceError":
+        """Wait for db_snapshot_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The ID of the DB instance to retrieve the list of DB snapshots for. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBInstance.</p> </li> </ul>
+            db_snapshot_identifier: <p>A specific DB snapshot identifier to describe. This value is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBSnapshot.</p> </li> <li> <p>If this identifier is for an automated snapshot, the <code>SnapshotType</code> parameter must also be specified.</p> </li> </ul>
+            snapshot_type: <p>The type of snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all DB snapshots that have been automatically taken by Amazon RDS for my Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all DB snapshots that have been taken by my Amazon Web Services account.</p> </li> <li> <p> <code>shared</code> - Return all manual DB snapshots that have been shared to my Amazon Web Services account.</p> </li> <li> <p> <code>public</code> - Return all DB snapshots that have been marked as public.</p> </li> <li> <p> <code>awsbackup</code> - Return the DB snapshots managed by the Amazon Web Services Backup service.</p> <p>For information about Amazon Web Services Backup, see the <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"> <i>Amazon Web Services Backup Developer Guide.</i> </a> </p> <p>The <code>awsbackup</code> type does not apply to Aurora.</p> </li> </ul> <p>If you don't specify a <code>SnapshotType</code> value, then both automated and manual snapshots are returned. Shared and public DB snapshots are not included in the returned results by default. You can include shared snapshots with these results by enabling the <code>IncludeShared</code> parameter. You can include public snapshots with these results by enabling the <code>IncludePublic</code> parameter.</p> <p>The <code>IncludeShared</code> and <code>IncludePublic</code> parameters don't apply for <code>SnapshotType</code> values of <code>manual</code> or <code>automated</code>. The <code>IncludePublic</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>shared</code>. The <code>IncludeShared</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>public</code>.</p>
+            filters: <p>A filter that specifies one or more DB snapshots to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance Amazon Resource Names (ARNs).</p> </li> <li> <p> <code>db-snapshot-id</code> - Accepts DB snapshot identifiers.</p> </li> <li> <p> <code>dbi-resource-id</code> - Accepts identifiers of source DB instances.</p> </li> <li> <p> <code>snapshot-type</code> - Accepts types of DB snapshots.</p> </li> <li> <p> <code>engine</code> - Accepts names of database engines.</p> </li> </ul>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeDBSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            include_shared: <p>Specifies whether to include shared manual DB cluster snapshots from other Amazon Web Services accounts that this Amazon Web Services account has been given permission to copy or restore. By default, these snapshots are not included.</p> <p>You can give an Amazon Web Services account permission to restore a manual DB snapshot from another Amazon Web Services account by using the <code>ModifyDBSnapshotAttribute</code> API action.</p> <p>This setting doesn't apply to RDS Custom.</p>
+            include_public: <p>Specifies whether to include manual DB cluster snapshots that are public and can be copied or restored by any Amazon Web Services account. By default, the public snapshots are not included.</p> <p>You can share a manual DB snapshot as public by using the <a>ModifyDBSnapshotAttribute</a> API.</p> <p>This setting doesn't apply to RDS Custom.</p>
+            dbi_resource_id: <p>A specific DB resource ID to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.db_snapshot_message.DBSnapshotMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_snapshots(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    db_snapshot_identifier=db_snapshot_identifier,
+                    snapshot_type=snapshot_type,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    include_shared=include_shared,
+                    include_public=include_public,
+                    dbi_resource_id=dbi_resource_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(db_snapshots) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "DBSnapshotNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_deleted",
+                    "output DBSnapshots[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_deleted",
+                    "output DBSnapshots[].Status anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "rebooting",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_deleted",
+                    "output DBSnapshots[].Status anyStringEquals rebooting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_snapshots[].status", op_output),
+                "anyStringEquals",
+                "resetting-master-credentials",
+            ):
+                raise WaiterFailedError(
+                    "db_snapshot_deleted",
+                    "output DBSnapshots[].Status anyStringEquals resetting-master-credentials (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_snapshot_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_db_snapshot_tenant_databases(
         self,
@@ -11577,6 +12451,157 @@ class RDSClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    def wait_until_tenant_database_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_instance_identifier: Optional["capo_rds.types.string.String"] = None,
+        tenant_db_name: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+    ) -> "capo_rds.types.tenant_databases_message.TenantDatabasesMessage":
+        """Wait for tenant_database_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The user-supplied DB instance identifier, which must match the identifier of an existing instance owned by the Amazon Web Services account. This parameter isn't case-sensitive.</p>
+            tenant_db_name: <p>The user-supplied tenant database name, which must match the name of an existing tenant database on the specified DB instance owned by your Amazon Web Services account. This parameter isn’t case-sensitive.</p>
+            filters: <p>A filter that specifies one or more database tenants to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>tenant-db-name</code> - Tenant database names. The results list only includes information about the tenant databases that match these tenant DB names.</p> </li> <li> <p> <code>tenant-database-resource-id</code> - Tenant database resource identifiers.</p> </li> <li> <p> <code>dbi-resource-id</code> - DB instance resource identifiers. The results list only includes information about the tenants contained within the DB instances identified by these resource identifiers.</p> </li> </ul>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeTenantDatabases</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.tenant_databases_message.TenantDatabasesMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_tenant_databases(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    tenant_db_name=tenant_db_name,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("tenant_databases[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("tenant_databases[].status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "tenant_database_available",
+                    "output TenantDatabases[].Status anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("tenant_databases[].status", op_output),
+                "anyStringEquals",
+                "incompatible-parameters",
+            ):
+                raise WaiterFailedError(
+                    "tenant_database_available",
+                    "output TenantDatabases[].Status anyStringEquals incompatible-parameters (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("tenant_databases[].status", op_output),
+                "anyStringEquals",
+                "incompatible-restore",
+            ):
+                raise WaiterFailedError(
+                    "tenant_database_available",
+                    "output TenantDatabases[].Status anyStringEquals incompatible-restore (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("tenant_database_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_tenant_database_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[RDSClientConfig] = None,
+        db_instance_identifier: Optional["capo_rds.types.string.String"] = None,
+        tenant_db_name: Optional["capo_rds.types.string.String"] = None,
+        filters: Optional["capo_rds.types.filter_list.FilterList"] = None,
+        marker: Optional["capo_rds.types.string.String"] = None,
+        max_records: Optional["capo_rds.types.integer_optional.IntegerOptional"] = None,
+    ) -> (
+        "capo_rds.types.tenant_databases_message.TenantDatabasesMessage | ServiceError"
+    ):
+        """Wait for tenant_database_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The user-supplied DB instance identifier, which must match the identifier of an existing instance owned by the Amazon Web Services account. This parameter isn't case-sensitive.</p>
+            tenant_db_name: <p>The user-supplied tenant database name, which must match the name of an existing tenant database on the specified DB instance owned by your Amazon Web Services account. This parameter isn’t case-sensitive.</p>
+            filters: <p>A filter that specifies one or more database tenants to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>tenant-db-name</code> - Tenant database names. The results list only includes information about the tenant databases that match these tenant DB names.</p> </li> <li> <p> <code>tenant-database-resource-id</code> - Tenant database resource identifiers.</p> </li> <li> <p> <code>dbi-resource-id</code> - DB instance resource identifiers. The results list only includes information about the tenants contained within the DB instances identified by these resource identifiers.</p> </li> </ul>
+            marker: <p>An optional pagination token provided by a previous <code>DescribeTenantDatabases</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rds.types.tenant_databases_message.TenantDatabasesMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_tenant_databases(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    tenant_db_name=tenant_db_name,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(tenant_databases) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "DBInstanceNotFoundFault":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("tenant_database_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_valid_db_instance_modifications(
         self,

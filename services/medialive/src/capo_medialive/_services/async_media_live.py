@@ -1,16 +1,20 @@
 """Generated from Smithy shape ``com.amazonaws.medialive#MediaLive``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_medialive._auth._signers
 import capo_medialive._auth._sigv4
+from capo_medialive._async import anysleep
 from capo_medialive._auth._identity import Credentials
 from capo_medialive._auth._providers import (
     CredentialsProvider,
@@ -34,6 +38,8 @@ from capo_medialive._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_medialive._waiters import path_matches
+from capo_medialive.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_medialive.types.__boolean
@@ -3427,6 +3433,237 @@ class AsyncMediaLiveClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_channel_created(
+        self,
+        channel_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_response.DescribeChannelResponse":
+        """Wait until a channel has been created
+
+        Args:
+            channel_id: channel ID
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_response.DescribeChannelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel(  # noqa: F841
+                    channel_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "IDLE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "channel_created",
+                    "output State stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_channel_deleted(
+        self,
+        channel_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_response.DescribeChannelResponse":
+        """Wait until a channel has been deleted
+
+        Args:
+            channel_id: channel ID
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_response.DescribeChannelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel(  # noqa: F841
+                    channel_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_channel_running(
+        self,
+        channel_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_response.DescribeChannelResponse":
+        """Wait until a channel is running
+
+        Args:
+            channel_id: channel ID
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_response.DescribeChannelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel(  # noqa: F841
+                    channel_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "RUNNING"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_channel_stopped(
+        self,
+        channel_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_response.DescribeChannelResponse":
+        """Wait until a channel is not running
+
+        Args:
+            channel_id: channel ID
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_response.DescribeChannelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel(  # noqa: F841
+                    channel_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "IDLE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "STOPPING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "NotFoundException":
+                raise WaiterFailedError(
+                    "channel_stopped", "errorType=NotFoundException (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_channel_placement_group(
         self,
         channel_placement_group_id: "capo_medialive.types.__string.__string",
@@ -3482,6 +3719,183 @@ class AsyncMediaLiveClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_channel_placement_group_assigned(
+        self,
+        channel_placement_group_id: "capo_medialive.types.__string.__string",
+        cluster_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse":
+        """Wait until the channel placement group has been assigned
+
+        Args:
+            channel_placement_group_id: The ID of the channel placement group.
+            cluster_id: The ID of the cluster.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel_placement_group(  # noqa: F841
+                    channel_placement_group_id,
+                    cluster_id,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ASSIGNED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ASSIGNING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "channel_placement_group_assigned", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_channel_placement_group_deleted(
+        self,
+        channel_placement_group_id: "capo_medialive.types.__string.__string",
+        cluster_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse":
+        """Wait until the channel placement group has been deleted
+
+        Args:
+            channel_placement_group_id: The ID of the channel placement group.
+            cluster_id: The ID of the cluster.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel_placement_group(  # noqa: F841
+                    channel_placement_group_id,
+                    cluster_id,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "channel_placement_group_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_channel_placement_group_unassigned(
+        self,
+        channel_placement_group_id: "capo_medialive.types.__string.__string",
+        cluster_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse":
+        """Wait until the channel placement group has been unassigned
+
+        Args:
+            channel_placement_group_id: The ID of the channel placement group.
+            cluster_id: The ID of the cluster.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_channel_placement_group_response.DescribeChannelPlacementGroupResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel_placement_group(  # noqa: F841
+                    channel_placement_group_id,
+                    cluster_id,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "UNASSIGNED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "UNASSIGNING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "channel_placement_group_unassigned", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_cluster(
         self,
         cluster_id: "capo_medialive.types.__string.__string",
@@ -3534,6 +3948,119 @@ class AsyncMediaLiveClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_cluster_created(
+        self,
+        cluster_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_cluster_response.DescribeClusterResponse":
+        """Wait until a cluster has been created
+
+        Args:
+            cluster_id: The ID of the cluster.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_cluster_response.DescribeClusterResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_cluster(  # noqa: F841
+                    cluster_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "cluster_created",
+                    "output State stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_cluster_deleted(
+        self,
+        cluster_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_cluster_response.DescribeClusterResponse":
+        """Wait until a cluster has been deleted
+
+        Args:
+            cluster_id: The ID of the cluster.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_cluster_response.DescribeClusterResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_cluster(  # noqa: F841
+                    cluster_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_input(
         self,
         input_id: "capo_medialive.types.__string.__string",
@@ -3585,6 +4112,169 @@ class AsyncMediaLiveClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_input_attached(
+        self,
+        input_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_input_response.DescribeInputResponse":
+        """Wait until an input has been attached
+
+        Args:
+            input_id: Unique ID of the input
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_input_response.DescribeInputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_input(  # noqa: F841
+                    input_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ATTACHED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DETACHED"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("input_attached", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_input_deleted(
+        self,
+        input_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_input_response.DescribeInputResponse":
+        """Wait until an input has been deleted
+
+        Args:
+            input_id: Unique ID of the input
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_input_response.DescribeInputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_input(  # noqa: F841
+                    input_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("input_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_input_detached(
+        self,
+        input_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_input_response.DescribeInputResponse":
+        """Wait until an input has been detached
+
+        Args:
+            input_id: Unique ID of the input
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_input_response.DescribeInputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_input(  # noqa: F841
+                    input_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DETACHED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ATTACHED"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("input_detached", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_input_device(
         self,
@@ -3813,6 +4503,225 @@ class AsyncMediaLiveClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_multiplex_created(
+        self,
+        multiplex_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse":
+        """Wait until a multiplex has been created
+
+        Args:
+            multiplex_id: The ID of the multiplex.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_multiplex(  # noqa: F841
+                    multiplex_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "IDLE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "multiplex_created",
+                    "output State stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("multiplex_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_multiplex_deleted(
+        self,
+        multiplex_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse":
+        """Wait until a multiplex has been deleted
+
+        Args:
+            multiplex_id: The ID of the multiplex.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_multiplex(  # noqa: F841
+                    multiplex_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("multiplex_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_multiplex_running(
+        self,
+        multiplex_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse":
+        """Wait until a multiplex is running
+
+        Args:
+            multiplex_id: The ID of the multiplex.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_multiplex(  # noqa: F841
+                    multiplex_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "RUNNING"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("multiplex_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_multiplex_stopped(
+        self,
+        multiplex_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse":
+        """Wait until a multiplex has is stopped
+
+        Args:
+            multiplex_id: The ID of the multiplex.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_multiplex_response.DescribeMultiplexResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_multiplex(  # noqa: F841
+                    multiplex_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "IDLE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "STOPPING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("multiplex_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_multiplex_program(
         self,
         multiplex_id: "capo_medialive.types.__string.__string",
@@ -3974,6 +4883,131 @@ class AsyncMediaLiveClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_node_deregistered(
+        self,
+        cluster_id: "capo_medialive.types.__string.__string",
+        node_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_node_response.DescribeNodeResponse":
+        """Wait until a node has been deregistered
+
+        Args:
+            cluster_id: The ID of the cluster
+            node_id: The ID of the node.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_node_response.DescribeNodeResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_node(  # noqa: F841
+                    cluster_id, node_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DEREGISTERED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DEREGISTERING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DRAINING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("node_deregistered", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_node_registered(
+        self,
+        cluster_id: "capo_medialive.types.__string.__string",
+        node_id: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.describe_node_response.DescribeNodeResponse":
+        """Wait until a node has been registered
+
+        Args:
+            cluster_id: The ID of the cluster
+            node_id: The ID of the node.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.describe_node_response.DescribeNodeResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_node(  # noqa: F841
+                    cluster_id, node_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "REGISTERING"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "NotFoundException":
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "node_registered",
+                    "output State stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("node_registered", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_offering(
         self,
@@ -4524,6 +5558,274 @@ class AsyncMediaLiveClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_signal_map_created(
+        self,
+        identifier: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.get_signal_map_response.GetSignalMapResponse":
+        """Wait until a signal map has been created
+
+        Args:
+            identifier: A signal map's identifier. Can be either be its id or current name.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.get_signal_map_response.GetSignalMapResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_signal_map(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "CREATE_IN_PROGRESS",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "signal_map_created",
+                    "output Status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("signal_map_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_signal_map_monitor_deleted(
+        self,
+        identifier: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.get_signal_map_response.GetSignalMapResponse":
+        """Wait until a signal map's monitor has been deleted
+
+        Args:
+            identifier: A signal map's identifier. Can be either be its id or current name.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.get_signal_map_response.GetSignalMapResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_signal_map(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DELETE_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DELETE_IN_PROGRESS",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "signal_map_monitor_deleted",
+                    "output MonitorDeployment.Status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("signal_map_monitor_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_signal_map_monitor_deployed(
+        self,
+        identifier: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.get_signal_map_response.GetSignalMapResponse":
+        """Wait until a signal map's monitor has been deployed
+
+        Args:
+            identifier: A signal map's identifier. Can be either be its id or current name.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.get_signal_map_response.GetSignalMapResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_signal_map(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DRY_RUN_DEPLOYMENT_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DEPLOYMENT_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DRY_RUN_DEPLOYMENT_IN_PROGRESS",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DEPLOYMENT_IN_PROGRESS",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DRY_RUN_DEPLOYMENT_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "signal_map_monitor_deployed",
+                    "output MonitorDeployment.Status stringEquals DRY_RUN_DEPLOYMENT_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("monitor_deployment.status", op_output),
+                "stringEquals",
+                "DEPLOYMENT_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "signal_map_monitor_deployed",
+                    "output MonitorDeployment.Status stringEquals DEPLOYMENT_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("signal_map_monitor_deployed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_signal_map_updated(
+        self,
+        identifier: "capo_medialive.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaLiveClientConfig] = None,
+    ) -> "capo_medialive.types.get_signal_map_response.GetSignalMapResponse":
+        """Wait until a signal map has been updated
+
+        Args:
+            identifier: A signal map's identifier. Can be either be its id or current name.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_medialive.types.get_signal_map_response.GetSignalMapResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_signal_map(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "UPDATE_IN_PROGRESS",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "signal_map_updated",
+                    "output Status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_REVERTED"
+            ):
+                raise WaiterFailedError(
+                    "signal_map_updated",
+                    "output Status stringEquals UPDATE_REVERTED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("signal_map_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_alerts(
         self,

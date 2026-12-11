@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_ecr_public import AsyncECRPUBLICClient
+
+
+async def main():
+    async with AsyncECRPUBLICClient() as ecrpublic:
+        # Example: wait for image_scan_complete
+        await ecrpublic.wait_until_image_scan_complete(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.schemas#schemas``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_schemas._auth._signers
 import capo_schemas._auth._sigv4
+from capo_schemas._async import anysleep
 from capo_schemas._auth._identity import Credentials
 from capo_schemas._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_schemas._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_schemas._waiters import path_matches
+from capo_schemas.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_schemas.types.__boolean
@@ -742,6 +748,80 @@ class AsyncschemasClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_code_binding_exists(
+        self,
+        language: "capo_schemas.types.__string.__string",
+        registry_name: "capo_schemas.types.__string.__string",
+        schema_name: "capo_schemas.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncschemasClientConfig] = None,
+        schema_version: Optional["capo_schemas.types.__string.__string"] = None,
+    ) -> (
+        "capo_schemas.types.describe_code_binding_response.DescribeCodeBindingResponse"
+    ):
+        """Wait until code binding is generated
+
+        Args:
+            language: <p>The language of the code binding.</p>
+            registry_name: <p>The name of the registry.</p>
+            schema_name: <p>The name of the schema.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            schema_version: <p>Specifying this limits the results to only this schema version.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_schemas.types.describe_code_binding_response.DescribeCodeBindingResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_code_binding(  # noqa: F841
+                    language,
+                    registry_name,
+                    schema_name,
+                    config_overrides=config_overrides,
+                    schema_version=schema_version,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "CREATE_IN_PROGRESS",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "code_binding_exists",
+                    "output Status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "NotFoundException":
+                raise WaiterFailedError(
+                    "code_binding_exists", "errorType=NotFoundException (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("code_binding_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_discoverer(
         self,

@@ -206,6 +206,12 @@ nav = [
       "sync-client/paginators/iter_list_streaming_distributions.md",
       "sync-client/paginators/iter_list_trust_stores.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_distribution_deployed.md",
+      "sync-client/waiters/wait_until_invalidation_completed.md",
+      "sync-client/waiters/wait_until_invalidation_for_distribution_tenant_completed.md",
+      "sync-client/waiters/wait_until_streaming_distribution_deployed.md",
+    ] },
   ] },
   { "AsyncCloudFrontClient" = [
     "async-client/index.md",
@@ -396,6 +402,12 @@ nav = [
       "async-client/paginators/iter_list_public_keys.md",
       "async-client/paginators/iter_list_streaming_distributions.md",
       "async-client/paginators/iter_list_trust_stores.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_distribution_deployed.md",
+      "async-client/waiters/wait_until_invalidation_completed.md",
+      "async-client/waiters/wait_until_invalidation_for_distribution_tenant_completed.md",
+      "async-client/waiters/wait_until_streaming_distribution_deployed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

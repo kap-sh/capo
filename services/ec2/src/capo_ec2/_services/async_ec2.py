@@ -7,6 +7,7 @@ import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
@@ -36,7 +37,8 @@ from capo_ec2._services._pipeline import (
     arate_limit,
     aretry,
 )
-from capo_ec2.errors import ServiceError, WaiterTimeoutError
+from capo_ec2._waiters import path_matches
+from capo_ec2.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_ec2.types.accept_address_transfer_request
@@ -24319,6 +24321,71 @@ class AsyncEC2Client:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_bundle_task_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        bundle_ids: Optional[
+            "capo_ec2.types.bundle_id_string_list.BundleIdStringList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_bundle_tasks_result.DescribeBundleTasksResult":
+        """Wait for bundle_task_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            bundle_ids: <p>The bundle task IDs.</p> <p>Default: Describes all your bundle tasks.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>bundle-id</code> - The ID of the bundle task.</p> </li> <li> <p> <code>error-code</code> - If the task failed, the error code returned.</p> </li> <li> <p> <code>error-message</code> - If the task failed, the error message returned.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance.</p> </li> <li> <p> <code>progress</code> - The level of task completion, as a percentage (for example, 20%).</p> </li> <li> <p> <code>s3-bucket</code> - The Amazon S3 bucket to store the AMI.</p> </li> <li> <p> <code>s3-prefix</code> - The beginning of the AMI name.</p> </li> <li> <p> <code>start-time</code> - The time the task started (for example, 2013-09-15T17:15:20.000Z).</p> </li> <li> <p> <code>state</code> - The state of the task (<code>pending</code> | <code>waiting-for-shutdown</code> | <code>bundling</code> | <code>storing</code> | <code>cancelling</code> | <code>complete</code> | <code>failed</code>).</p> </li> <li> <p> <code>update-time</code> - The time of the most recent update for the task.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_bundle_tasks_result.DescribeBundleTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_bundle_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    bundle_ids=bundle_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bundle_tasks[].state", op_output),
+                "allStringEquals",
+                "complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bundle_tasks[].state", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "bundle_task_complete",
+                    "output BundleTasks[].State anyStringEquals failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bundle_task_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_byoip_cidrs(
         self,
         *,
@@ -26406,6 +26473,189 @@ class AsyncEC2Client:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_conversion_task_cancelled(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        conversion_task_ids: Optional[
+            "capo_ec2.types.conversion_id_string_list.ConversionIdStringList"
+        ] = None,
+    ) -> (
+        "capo_ec2.types.describe_conversion_tasks_result.DescribeConversionTasksResult"
+    ):
+        """Wait for conversion_task_cancelled.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            conversion_task_ids: <p>The conversion task IDs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_conversion_tasks_result.DescribeConversionTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_conversion_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    conversion_task_ids=conversion_task_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("conversion_tasks[].state", op_output),
+                "allStringEquals",
+                "cancelled",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("conversion_task_cancelled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_conversion_task_completed(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        conversion_task_ids: Optional[
+            "capo_ec2.types.conversion_id_string_list.ConversionIdStringList"
+        ] = None,
+    ) -> (
+        "capo_ec2.types.describe_conversion_tasks_result.DescribeConversionTasksResult"
+    ):
+        """Wait for conversion_task_completed.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            conversion_task_ids: <p>The conversion task IDs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_conversion_tasks_result.DescribeConversionTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_conversion_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    conversion_task_ids=conversion_task_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("conversion_tasks[].state", op_output),
+                "allStringEquals",
+                "completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("conversion_tasks[].state", op_output),
+                "anyStringEquals",
+                "cancelled",
+            ):
+                raise WaiterFailedError(
+                    "conversion_task_completed",
+                    "output ConversionTasks[].State anyStringEquals cancelled (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("conversion_tasks[].state", op_output),
+                "anyStringEquals",
+                "cancelling",
+            ):
+                raise WaiterFailedError(
+                    "conversion_task_completed",
+                    "output ConversionTasks[].State anyStringEquals cancelling (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("conversion_task_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_conversion_task_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        conversion_task_ids: Optional[
+            "capo_ec2.types.conversion_id_string_list.ConversionIdStringList"
+        ] = None,
+    ) -> (
+        "capo_ec2.types.describe_conversion_tasks_result.DescribeConversionTasksResult"
+    ):
+        """Wait for conversion_task_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            conversion_task_ids: <p>The conversion task IDs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_conversion_tasks_result.DescribeConversionTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_conversion_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    conversion_task_ids=conversion_task_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("conversion_tasks[].state", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("conversion_task_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_customer_gateways(
         self,
         *,
@@ -26466,6 +26716,80 @@ class AsyncEC2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_customer_gateway_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        customer_gateway_ids: Optional[
+            "capo_ec2.types.customer_gateway_id_string_list.CustomerGatewayIdStringList"
+        ] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_customer_gateways_result.DescribeCustomerGatewaysResult":
+        """Wait for customer_gateway_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            customer_gateway_ids: <p>One or more customer gateway IDs.</p> <p>Default: Describes all your customer gateways.</p>
+            filters: <p>One or more filters.</p> <ul> <li> <p> <code>bgp-asn</code> - The customer gateway's Border Gateway Protocol (BGP) Autonomous System Number (ASN).</p> </li> <li> <p> <code>customer-gateway-id</code> - The ID of the customer gateway.</p> </li> <li> <p> <code>ip-address</code> - The IP address of the customer gateway device's external interface.</p> </li> <li> <p> <code>state</code> - The state of the customer gateway (<code>pending</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p> </li> <li> <p> <code>type</code> - The type of customer gateway. Currently, the only supported type is <code>ipsec.1</code>.</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_customer_gateways_result.DescribeCustomerGatewaysResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_customer_gateways(  # noqa: F841
+                    config_overrides=config_overrides,
+                    customer_gateway_ids=customer_gateway_ids,
+                    filters=filters,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("customer_gateways[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("customer_gateways[].state", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "customer_gateway_available",
+                    "output CustomerGateways[].State anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("customer_gateways[].state", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "customer_gateway_available",
+                    "output CustomerGateways[].State anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("customer_gateway_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_declarative_policies_reports(
         self,
@@ -26937,6 +27261,112 @@ class AsyncEC2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_export_task_cancelled(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        export_task_ids: Optional[
+            "capo_ec2.types.export_task_id_string_list.ExportTaskIdStringList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_export_tasks_result.DescribeExportTasksResult":
+        """Wait for export_task_cancelled.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>the filters for the export tasks.</p>
+            export_task_ids: <p>The export task IDs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_export_tasks_result.DescribeExportTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_export_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    export_task_ids=export_task_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("export_tasks[].state", op_output),
+                "allStringEquals",
+                "cancelled",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("export_task_cancelled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_export_task_completed(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        export_task_ids: Optional[
+            "capo_ec2.types.export_task_id_string_list.ExportTaskIdStringList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_export_tasks_result.DescribeExportTasksResult":
+        """Wait for export_task_completed.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>the filters for the export tasks.</p>
+            export_task_ids: <p>The export task IDs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_export_tasks_result.DescribeExportTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_export_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    export_task_ids=export_task_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("export_tasks[].state", op_output),
+                "allStringEquals",
+                "completed",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("export_task_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_fast_launch_images(
         self,
@@ -28332,6 +28762,169 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_image_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        executable_users: Optional[
+            "capo_ec2.types.executable_by_string_list.ExecutableByStringList"
+        ] = None,
+        image_ids: Optional[
+            "capo_ec2.types.image_id_string_list.ImageIdStringList"
+        ] = None,
+        owners: Optional["capo_ec2.types.owner_string_list.OwnerStringList"] = None,
+        include_deprecated: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        include_disabled: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_images_result.DescribeImagesResult":
+        """Wait for image_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            executable_users: <p>Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, <code>self</code> (the sender of the request), or <code>all</code> (public AMIs).</p> <ul> <li> <p>If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.</p> </li> <li> <p>If you specify <code>self</code> or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned. </p> </li> <li> <p>If you specify <code>all</code>, all public AMIs are returned.</p> </li> </ul>
+            image_ids: <p>The image IDs.</p> <p>Default: Describes all images available to you.</p>
+            owners: <p>Scopes the results to images with the specified owners. You can specify a combination of Amazon Web Services account IDs, <code>self</code>, <code>amazon</code>, <code>aws-backup-vault</code>, and <code>aws-marketplace</code>. If you omit this parameter, the results include all images for which you have launch permissions, regardless of ownership.</p>
+            include_deprecated: <p>Specifies whether to include deprecated AMIs.</p> <p>Default: No deprecated AMIs are included in the response.</p> <note> <p>If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.</p> </note>
+            include_disabled: <p>Specifies whether to include disabled AMIs.</p> <p>Default: No disabled AMIs are included in the response.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>architecture</code> - The image architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> | <code>arm64_mac</code>).</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS volume.</p> </li> <li> <p> <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in GiB.</p> </li> <li> <p> <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>sc1 </code>| <code>st1</code> | <code>standard</code>).</p> </li> <li> <p> <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS volume is encrypted.</p> </li> <li> <p> <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>creation-date</code> - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>description</code> - The description of the image (provided during image creation).</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether enhanced networking with ENA is enabled.</p> </li> <li> <p> <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type (<code>ovm</code> | <code>xen</code>).</p> </li> <li> <p> <code>image-allowed</code> - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.</p> </li> <li> <p> <code>image-id</code> - The ID of the image.</p> </li> <li> <p> <code>image-watermark.source-image-creation-time</code> - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.source-image-id</code> - The ID of the AMI to which the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.source-image-region</code> - The Region where the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.watermark-creation-time</code> - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.watermark-key</code> - The watermark identifier, in <code>accountId:watermarkName</code> format (for example, <code>123456789012:approvedAmi</code>).</p> </li> <li> <p> <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> | <code>ramdisk</code>).</p> </li> <li> <p> <code>instance-type-specification.supported-instance-type</code> – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>instance-type-specification.unsupported-instance-type</code> – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>is-public</code> - A Boolean that indicates whether the image is public.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>manifest-location</code> - The location of the image manifest.</p> </li> <li> <p> <code>name</code> - The name of the AMI (provided during image creation).</p> </li> <li> <p> <code>owner-alias</code> - The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>platform</code> - The platform. The only supported value is <code>windows</code>.</p> </li> <li> <p> <code>product-code</code> - The product code.</p> </li> <li> <p> <code>product-code.type</code> - The type of the product code (<code>marketplace</code>).</p> </li> <li> <p> <code>public-ssm-parameter-name</code> - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under <code>aws/service/</code>. Returns all AMIs that have ever been associated with the parameter, including previous versions.</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>critical</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.</p> </li> <li> <p> <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>high</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.highest-finding-severity-label</code> - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:</p> <ul> <li> <p> <code>informational</code> - CVSS score of 0.</p> </li> <li> <p> <code>low</code> - CVSS score of 0.1 to 3.9.</p> </li> <li> <p> <code>medium</code> - CVSS score of 4.0 to 6.9.</p> </li> <li> <p> <code>high</code> - CVSS score of 7.0 to 8.9.</p> </li> <li> <p> <code>critical</code> - CVSS score of 9.0 to 10.0.</p> </li> </ul> </li> <li> <p> <code>scan-result.informational-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an <code>informational</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>low</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>medium</code> severity finding on the AMI.</p> </li> <li> <p> <code>source-image-id</code> - The ID of the source AMI from which the AMI was created.</p> </li> <li> <p> <code>source-image-region</code> - The Region of the source AMI.</p> </li> <li> <p> <code>source-instance-id</code> - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>.</p> </li> <li> <p> <code>state</code> - The state of the image (<code>available</code> | <code>pending</code> | <code>failed</code>).</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - The message for the state change.</p> </li> <li> <p> <code>sriov-net-support</code> - A value of <code>simple</code> indicates that enhanced networking with the Intel 82599 VF interface is enabled.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> | <code>hvm</code>).</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_images_result.DescribeImagesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_images(  # noqa: F841
+                    config_overrides=config_overrides,
+                    executable_users=executable_users,
+                    image_ids=image_ids,
+                    owners=owners,
+                    include_deprecated=include_deprecated,
+                    include_disabled=include_disabled,
+                    max_results=max_results,
+                    next_token=next_token,
+                    dry_run=dry_run,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("images[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("images[].state", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "image_available",
+                    "output Images[].State anyStringEquals failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_image_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        executable_users: Optional[
+            "capo_ec2.types.executable_by_string_list.ExecutableByStringList"
+        ] = None,
+        image_ids: Optional[
+            "capo_ec2.types.image_id_string_list.ImageIdStringList"
+        ] = None,
+        owners: Optional["capo_ec2.types.owner_string_list.OwnerStringList"] = None,
+        include_deprecated: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        include_disabled: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_images_result.DescribeImagesResult":
+        """Wait for image_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            executable_users: <p>Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, <code>self</code> (the sender of the request), or <code>all</code> (public AMIs).</p> <ul> <li> <p>If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.</p> </li> <li> <p>If you specify <code>self</code> or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that are shared with the organization or OU of which you are member are also returned. </p> </li> <li> <p>If you specify <code>all</code>, all public AMIs are returned.</p> </li> </ul>
+            image_ids: <p>The image IDs.</p> <p>Default: Describes all images available to you.</p>
+            owners: <p>Scopes the results to images with the specified owners. You can specify a combination of Amazon Web Services account IDs, <code>self</code>, <code>amazon</code>, <code>aws-backup-vault</code>, and <code>aws-marketplace</code>. If you omit this parameter, the results include all images for which you have launch permissions, regardless of ownership.</p>
+            include_deprecated: <p>Specifies whether to include deprecated AMIs.</p> <p>Default: No deprecated AMIs are included in the response.</p> <note> <p>If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.</p> </note>
+            include_disabled: <p>Specifies whether to include disabled AMIs.</p> <p>Default: No disabled AMIs are included in the response.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>architecture</code> - The image architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> | <code>arm64_mac</code>).</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS volume.</p> </li> <li> <p> <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in GiB.</p> </li> <li> <p> <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>sc1 </code>| <code>st1</code> | <code>standard</code>).</p> </li> <li> <p> <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS volume is encrypted.</p> </li> <li> <p> <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>creation-date</code> - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>description</code> - The description of the image (provided during image creation).</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether enhanced networking with ENA is enabled.</p> </li> <li> <p> <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type (<code>ovm</code> | <code>xen</code>).</p> </li> <li> <p> <code>image-allowed</code> - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.</p> </li> <li> <p> <code>image-id</code> - The ID of the image.</p> </li> <li> <p> <code>image-watermark.source-image-creation-time</code> - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.source-image-id</code> - The ID of the AMI to which the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.source-image-region</code> - The Region where the watermark was originally attached.</p> </li> <li> <p> <code>image-watermark.watermark-creation-time</code> - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone (<code> <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i> </code>). You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>image-watermark.watermark-key</code> - The watermark identifier, in <code>accountId:watermarkName</code> format (for example, <code>123456789012:approvedAmi</code>).</p> </li> <li> <p> <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> | <code>ramdisk</code>).</p> </li> <li> <p> <code>instance-type-specification.supported-instance-type</code> – The instance types that are compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>instance-type-specification.unsupported-instance-type</code> – The instance types that are not compatible with the AMI, as specified by the AMI owner. Values can be individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that match multiple instance types (for example, <code>t3.*</code>).</p> </li> <li> <p> <code>is-public</code> - A Boolean that indicates whether the image is public.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>manifest-location</code> - The location of the image manifest.</p> </li> <li> <p> <code>name</code> - The name of the AMI (provided during image creation).</p> </li> <li> <p> <code>owner-alias</code> - The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p> </li> <li> <p> <code>platform</code> - The platform. The only supported value is <code>windows</code>.</p> </li> <li> <p> <code>product-code</code> - The product code.</p> </li> <li> <p> <code>product-code.type</code> - The type of the product code (<code>marketplace</code>).</p> </li> <li> <p> <code>public-ssm-parameter-name</code> - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace under <code>aws/service/</code>. Returns all AMIs that have ever been associated with the parameter, including previous versions.</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>critical</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.</p> </li> <li> <p> <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>high</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.highest-finding-severity-label</code> - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values are the following Amazon Inspector severity levels:</p> <ul> <li> <p> <code>informational</code> - CVSS score of 0.</p> </li> <li> <p> <code>low</code> - CVSS score of 0.1 to 3.9.</p> </li> <li> <p> <code>medium</code> - CVSS score of 4.0 to 6.9.</p> </li> <li> <p> <code>high</code> - CVSS score of 7.0 to 8.9.</p> </li> <li> <p> <code>critical</code> - CVSS score of 9.0 to 10.0.</p> </li> </ul> </li> <li> <p> <code>scan-result.informational-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an <code>informational</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>low</code> severity finding on the AMI.</p> </li> <li> <p> <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a <code>medium</code> severity finding on the AMI.</p> </li> <li> <p> <code>source-image-id</code> - The ID of the source AMI from which the AMI was created.</p> </li> <li> <p> <code>source-image-region</code> - The Region of the source AMI.</p> </li> <li> <p> <code>source-instance-id</code> - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is applicable only if the AMI was created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>.</p> </li> <li> <p> <code>state</code> - The state of the image (<code>available</code> | <code>pending</code> | <code>failed</code>).</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - The message for the state change.</p> </li> <li> <p> <code>sriov-net-support</code> - A value of <code>simple</code> indicates that enhanced networking with the Intel 82599 VF interface is enabled.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> | <code>hvm</code>).</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_images_result.DescribeImagesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_images(  # noqa: F841
+                    config_overrides=config_overrides,
+                    executable_users=executable_users,
+                    image_ids=image_ids,
+                    owners=owners,
+                    include_deprecated=include_deprecated,
+                    include_disabled=include_disabled,
+                    max_results=max_results,
+                    next_token=next_token,
+                    dry_run=dry_run,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(images[]) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidAMIID.NotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_image_usage_report_entries(
         self,
         *,
@@ -28544,6 +29137,84 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_image_usage_report_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        image_ids: Optional[
+            "capo_ec2.types.describe_image_usage_reports_image_id_string_list.DescribeImageUsageReportsImageIdStringList"
+        ] = None,
+        report_ids: Optional[
+            "capo_ec2.types.image_usage_report_id_string_list.ImageUsageReportIdStringList"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_image_usage_reports_max_results.DescribeImageUsageReportsMaxResults"
+        ] = None,
+    ) -> "capo_ec2.types.describe_image_usage_reports_result.DescribeImageUsageReportsResult":
+        """Wait for image_usage_report_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_ids: <p>The IDs of the images for filtering the reports. If specified, only reports containing these images are returned.</p>
+            report_ids: <p>The IDs of the image usage reports.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>creation-time</code> - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2025-11-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2025-11-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>state</code> - The state of the report (<code>available</code> | <code>pending</code> | <code>error</code>).</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_image_usage_reports_result.DescribeImageUsageReportsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_image_usage_reports(  # noqa: F841
+                    config_overrides=config_overrides,
+                    image_ids=image_ids,
+                    report_ids=report_ids,
+                    next_token=next_token,
+                    filters=filters,
+                    dry_run=dry_run,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image_usage_reports[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image_usage_reports[].state", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "image_usage_report_available",
+                    "output ImageUsageReports[].State anyStringEquals failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_usage_report_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_import_image_tasks(
         self,
         *,
@@ -28751,6 +29422,81 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_snapshot_imported(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        import_task_ids: Optional[
+            "capo_ec2.types.import_snapshot_task_id_list.ImportSnapshotTaskIdList"
+        ] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_import_snapshot_tasks_result.DescribeImportSnapshotTasksResult":
+        """Wait for snapshot_imported.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p>
+            import_task_ids: <p>A list of import snapshot task IDs.</p>
+            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned <code>NextToken</code> value.</p>
+            next_token: <p>A token that indicates the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_import_snapshot_tasks_result.DescribeImportSnapshotTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_import_snapshot_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    import_task_ids=import_task_ids,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "import_snapshot_tasks[].snapshot_task_detail.status", op_output
+                ),
+                "allStringEquals",
+                "completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "import_snapshot_tasks[].snapshot_task_detail.status", op_output
+                ),
+                "anyStringEquals",
+                "error",
+            ):
+                raise WaiterFailedError(
+                    "snapshot_imported",
+                    "output ImportSnapshotTasks[].SnapshotTaskDetail.Status anyStringEquals error (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("snapshot_imported", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_instance_attribute(
         self,
@@ -29357,6 +30103,333 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_instance_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_ids: Optional[
+            "capo_ec2.types.instance_id_string_list.InstanceIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_instances_result.DescribeInstancesResult":
+        """Wait for instance_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_ids: <p>The instance IDs.</p> <p>Default: Describes all your instances.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>affinity</code> - The affinity setting for an instance running on a Dedicated Host (<code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>architecture</code> - The instance architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone of the instance.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the instance.</p> </li> <li> <p> <code>block-device-mapping.attach-time</code> - The attach time for an EBS volume mapped to the instance, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean that indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.status</code> - The status for the EBS volume (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>block-device-mapping.volume-id</code> - The volume ID of the EBS volume.</p> </li> <li> <p> <code>boot-mode</code> - The boot mode that was specified by the AMI (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>capacity-reservation-id</code> - The ID of the Capacity Reservation into which the instance was launched.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-preference</code> - The instance's Capacity Reservation preference (<code>open</code> | <code>none</code>).</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id</code> - The ID of the targeted Capacity Reservation.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn</code> - The ARN of the targeted Capacity Reservation group.</p> </li> <li> <p> <code>client-token</code> - The idempotency token you provided when you launched the instance.</p> </li> <li> <p> <code>current-instance-boot-mode</code> - The boot mode that is used to launch the instance at launch or start (<code>legacy-bios</code> | <code>uefi</code>).</p> </li> <li> <p> <code>dns-name</code> - The public DNS name of the instance.</p> </li> <li> <p> <code>ebs-optimized</code> - A Boolean that indicates whether the instance is optimized for Amazon EBS I/O.</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether the instance is enabled for enhanced networking with ENA.</p> </li> <li> <p> <code>enclave-options.enabled</code> - A Boolean that indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.</p> </li> <li> <p> <code>hibernation-options.configured</code> - A Boolean that indicates whether the instance is enabled for hibernation. A value of <code>true</code> means that the instance is enabled for hibernation.</p> </li> <li> <p> <code>host-id</code> - The ID of the Dedicated Host on which the instance is running, if applicable.</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type of the instance (<code>ovm</code> | <code>xen</code>). The value <code>xen</code> is used for both Xen and Nitro hypervisors.</p> </li> <li> <p> <code>iam-instance-profile.arn</code> - The instance profile associated with the instance. Specified as an ARN.</p> </li> <li> <p> <code>iam-instance-profile.id</code> - The instance profile associated with the instance. Specified as an ID.</p> </li> <li> <p> <code>image-id</code> - The ID of the image used to launch the instance.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance.</p> </li> <li> <p> <code>instance-lifecycle</code> - Indicates whether this is a Spot Instance, a Scheduled Instance, or a Capacity Block (<code>spot</code> | <code>scheduled</code> | <code>capacity-block</code>).</p> </li> <li> <p> <code>instance-state-code</code> - The state of the instance, as a 16-bit unsigned integer. The high byte is used for internal purposes and should be ignored. The low byte is set based on the state represented. The valid values are: 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).</p> </li> <li> <p> <code>instance-state-name</code> - The state of the instance (<code>pending</code> | <code>running</code> | <code>shutting-down</code> | <code>terminated</code> | <code>stopping</code> | <code>stopped</code>).</p> </li> <li> <p> <code>instance-type</code> - The type of instance (for example, <code>t2.micro</code>).</p> </li> <li> <p> <code>instance.group-id</code> - The ID of the security group for the instance. </p> </li> <li> <p> <code>instance.group-name</code> - The name of the security group for the instance. </p> </li> <li> <p> <code>ip-address</code> - The public IPv4 address of the instance.</p> </li> <li> <p> <code>ipv6-address</code> - The IPv6 address of the instance.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>key-name</code> - The name of the key pair used when the instance was launched.</p> </li> <li> <p> <code>launch-index</code> - When launching multiple instances, this is the index for the instance in the launch group (for example, 0, 1, 2, and so on). </p> </li> <li> <p> <code>launch-time</code> - The time when the instance was launched, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>maintenance-options.auto-recovery</code> - The current automatic recovery behavior of the instance (<code>disabled</code> | <code>default</code>).</p> </li> <li> <p> <code>metadata-options.http-endpoint</code> - The status of access to the HTTP metadata endpoint on your instance (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv4</code> - Indicates whether the IPv4 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv6</code> - Indicates whether the IPv6 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-put-response-hop-limit</code> - The HTTP metadata request put response hop limit (integer, possible values <code>1</code> to <code>64</code>)</p> </li> <li> <p> <code>metadata-options.http-tokens</code> - The metadata request authorization state (<code>optional</code> | <code>required</code>)</p> </li> <li> <p> <code>metadata-options.instance-metadata-tags</code> - The status of access to instance tags from the instance metadata (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.state</code> - The state of the metadata option changes (<code>pending</code> | <code>applied</code>).</p> </li> <li> <p> <code>monitoring-state</code> - Indicates whether detailed monitoring is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>network-interface.addresses.association.allocation-id</code> - The allocation ID.</p> </li> <li> <p> <code>network-interface.addresses.association.association-id</code> - The association ID.</p> </li> <li> <p> <code>network-interface.addresses.association.carrier-ip</code> - The carrier IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.ip-owner-id</code> - The owner ID of the private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.addresses.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.addresses.association.public-ip</code> - The ID of the association of an Elastic IP address (IPv4) with a network interface.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Specifies whether the IPv4 address of the network interface is the primary private IPv4 address.</p> </li> <li> <p> <code>network-interface.addresses.private-dns-name</code> - The private DNS name.</p> </li> <li> <p> <code>network-interface.addresses.private-ip-address</code> - The private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.allocation-id</code> - The allocation ID returned when you allocated the Elastic IP address (IPv4) for your network interface.</p> </li> <li> <p> <code>network-interface.association.association-id</code> - The association ID returned when the network interface was associated with an IPv4 address.</p> </li> <li> <p> <code>network-interface.association.carrier-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.ip-owner-id</code> - The owner of the Elastic IP address (IPv4) associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.association.public-ip</code> - The address of the Elastic IP address (IPv4) bound to the network interface.</p> </li> <li> <p> <code>network-interface.attachment.attach-time</code> - The time that the network interface was attached to an instance.</p> </li> <li> <p> <code>network-interface.attachment.attachment-id</code> - The ID of the interface attachment.</p> </li> <li> <p> <code>network-interface.attachment.delete-on-termination</code> - Specifies whether the attachment is deleted when an instance is terminated.</p> </li> <li> <p> <code>network-interface.attachment.device-index</code> - The device index to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-id</code> - The ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-owner-id</code> - The owner ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.network-card-index</code> - The index of the network card.</p> </li> <li> <p> <code>network-interface.attachment.status</code> - The status of the attachment (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>network-interface.availability-zone</code> - The Availability Zone for the network interface.</p> </li> <li> <p> <code>network-interface.deny-all-igw-traffic</code> - A Boolean that indicates whether a network interface with an IPv6 address is unreachable from the public internet.</p> </li> <li> <p> <code>network-interface.description</code> - The description of the network interface.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.group-name</code> - The name of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv4-prefixes.ipv4-prefix</code> - The IPv4 prefixes that are assigned to the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.is-primary-ipv6</code> - A Boolean that indicates whether this is the primary IPv6 address.</p> </li> <li> <p> <code>network-interface.ipv6-native</code> - A Boolean that indicates whether this is an IPv6 only network interface.</p> </li> <li> <p> <code>network-interface.ipv6-prefixes.ipv6-prefix</code> - The IPv6 prefix assigned to the network interface.</p> </li> <li> <p> <code>network-interface.mac-address</code> - The MAC address of the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.operator.managed</code> - A Boolean that indicates whether the instance has a managed network interface.</p> </li> <li> <p> <code>network-interface.operator.principal</code> - The principal that manages the network interface. Only valid for instances with managed network interfaces, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>network-interface.outpost-arn</code> - The ARN of the Outpost.</p> </li> <li> <p> <code>network-interface.owner-id</code> - The ID of the owner of the network interface.</p> </li> <li> <p> <code>network-interface.private-dns-name</code> - The private DNS name of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The private IPv4 address.</p> </li> <li> <p> <code>network-interface.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.requester-id</code> - The requester ID for the network interface.</p> </li> <li> <p> <code>network-interface.requester-managed</code> - Indicates whether the network interface is being managed by Amazon Web Services.</p> </li> <li> <p> <code>network-interface.status</code> - The status of the network interface (<code>available</code>) | <code>in-use</code>).</p> </li> <li> <p> <code>network-interface.source-dest-check</code> - Whether the network interface performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the network interface to perform network address translation (NAT) in your VPC.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the network interface.</p> </li> <li> <p> <code>network-interface.tag-key</code> - The key of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.tag-value</code> - The value of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.vpc-id</code> - The ID of the VPC for the network interface.</p> </li> <li> <p> <code>network-performance-options.bandwidth-weighting</code> - Where the performance boost is applied, if applicable. Valid values: <code>default</code>, <code>vpc-1</code>, <code>ebs-1</code>.</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed instance.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the instance. Only valid for managed instances, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the instance owner.</p> </li> <li> <p> <code>placement-group-name</code> - The name of the placement group for the instance.</p> </li> <li> <p> <code>placement-partition-number</code> - The partition in which the instance is located.</p> </li> <li> <p> <code>platform</code> - The platform. To list only Windows instances, use <code>windows</code>.</p> </li> <li> <p> <code>platform-details</code> - The platform (<code>Linux/UNIX</code> | <code>Red Hat BYOL Linux</code> | <code> Red Hat Enterprise Linux</code> | <code>Red Hat Enterprise Linux with HA</code> | <code>Red Hat Enterprise Linux with High Availability</code> | <code>Red Hat Enterprise Linux with SQL Server Standard and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Standard</code> | <code>Red Hat Enterprise Linux with SQL Server Web</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise</code> | <code>SQL Server Enterprise</code> | <code>SQL Server Standard</code> | <code>SQL Server Web</code> | <code>SUSE Linux</code> | <code>Ubuntu Pro</code> | <code>Windows</code> | <code>Windows BYOL</code> | <code>Windows with SQL Server Enterprise</code> | <code>Windows with SQL Server Standard</code> | <code>Windows with SQL Server Web</code>).</p> </li> <li> <p> <code>private-dns-name</code> - The private IPv4 DNS name of the instance.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-a-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS A records.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-aaaa-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records.</p> </li> <li> <p> <code>private-dns-name-options.hostname-type</code> - The type of hostname (<code>ip-name</code> | <code>resource-name</code>).</p> </li> <li> <p> <code>private-ip-address</code> - The private IPv4 address of the instance. This can only be used to filter by the primary IP address of the network interface attached to the instance. To filter by additional IP addresses assigned to the network interface, use the filter <code>network-interface.addresses.private-ip-address</code>.</p> </li> <li> <p> <code>product-code</code> - The product code associated with the AMI used to launch the instance.</p> </li> <li> <p> <code>product-code.type</code> - The type of product code (<code>devpay</code> | <code>marketplace</code>).</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>reason</code> - The reason for the current state of the instance (for example, shows "User Initiated [date]" when you stop or terminate the instance). Similar to the state-reason-code filter.</p> </li> <li> <p> <code>requester-id</code> - The ID of the entity that launched the instance on your behalf (for example, Amazon Web Services Management Console, Auto Scaling, and so on).</p> </li> <li> <p> <code>reservation-id</code> - The ID of the instance's reservation. A reservation ID is created any time you launch an instance. A reservation ID has a one-to-one relationship with an instance launch request, but can be associated with more than one instance if you launch multiple instances using the same launch request. For example, if you launch one instance, you get one reservation ID. If you launch ten instances using the same launch request, you also get one reservation ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>source-dest-check</code> - Indicates whether the instance performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the instance to perform network address translation (NAT) in your VPC. </p> </li> <li> <p> <code>spot-instance-request-id</code> - The ID of the Spot Instance request.</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - A message that describes the state change.</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>tenancy</code> - The tenancy of an instance (<code>dedicated</code> | <code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>tpm-support</code> - Indicates if the instance is configured for NitroTPM support (<code>v2.0</code>). </p> </li> <li> <p> <code>usage-operation</code> - The usage operation value for the instance (<code>RunInstances</code> | <code>RunInstances:00g0</code> | <code>RunInstances:0010</code> | <code>RunInstances:1010</code> | <code>RunInstances:1014</code> | <code>RunInstances:1110</code> | <code>RunInstances:0014</code> | <code>RunInstances:0210</code> | <code>RunInstances:0110</code> | <code>RunInstances:0100</code> | <code>RunInstances:0004</code> | <code>RunInstances:0200</code> | <code>RunInstances:000g</code> | <code>RunInstances:0g00</code> | <code>RunInstances:0002</code> | <code>RunInstances:0800</code> | <code>RunInstances:0102</code> | <code>RunInstances:0006</code> | <code>RunInstances:0202</code>).</p> </li> <li> <p> <code>usage-operation-update-time</code> - The time that the usage operation was last updated, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type of the instance (<code>paravirtual</code> | <code>hvm</code>).</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC that the instance is running in.</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_instances_result.DescribeInstancesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_ids=instance_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(reservations[]) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidInstanceID.NotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_instance_running(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_ids: Optional[
+            "capo_ec2.types.instance_id_string_list.InstanceIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_instances_result.DescribeInstancesResult":
+        """Wait for instance_running.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_ids: <p>The instance IDs.</p> <p>Default: Describes all your instances.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>affinity</code> - The affinity setting for an instance running on a Dedicated Host (<code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>architecture</code> - The instance architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone of the instance.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the instance.</p> </li> <li> <p> <code>block-device-mapping.attach-time</code> - The attach time for an EBS volume mapped to the instance, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean that indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.status</code> - The status for the EBS volume (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>block-device-mapping.volume-id</code> - The volume ID of the EBS volume.</p> </li> <li> <p> <code>boot-mode</code> - The boot mode that was specified by the AMI (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>capacity-reservation-id</code> - The ID of the Capacity Reservation into which the instance was launched.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-preference</code> - The instance's Capacity Reservation preference (<code>open</code> | <code>none</code>).</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id</code> - The ID of the targeted Capacity Reservation.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn</code> - The ARN of the targeted Capacity Reservation group.</p> </li> <li> <p> <code>client-token</code> - The idempotency token you provided when you launched the instance.</p> </li> <li> <p> <code>current-instance-boot-mode</code> - The boot mode that is used to launch the instance at launch or start (<code>legacy-bios</code> | <code>uefi</code>).</p> </li> <li> <p> <code>dns-name</code> - The public DNS name of the instance.</p> </li> <li> <p> <code>ebs-optimized</code> - A Boolean that indicates whether the instance is optimized for Amazon EBS I/O.</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether the instance is enabled for enhanced networking with ENA.</p> </li> <li> <p> <code>enclave-options.enabled</code> - A Boolean that indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.</p> </li> <li> <p> <code>hibernation-options.configured</code> - A Boolean that indicates whether the instance is enabled for hibernation. A value of <code>true</code> means that the instance is enabled for hibernation.</p> </li> <li> <p> <code>host-id</code> - The ID of the Dedicated Host on which the instance is running, if applicable.</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type of the instance (<code>ovm</code> | <code>xen</code>). The value <code>xen</code> is used for both Xen and Nitro hypervisors.</p> </li> <li> <p> <code>iam-instance-profile.arn</code> - The instance profile associated with the instance. Specified as an ARN.</p> </li> <li> <p> <code>iam-instance-profile.id</code> - The instance profile associated with the instance. Specified as an ID.</p> </li> <li> <p> <code>image-id</code> - The ID of the image used to launch the instance.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance.</p> </li> <li> <p> <code>instance-lifecycle</code> - Indicates whether this is a Spot Instance, a Scheduled Instance, or a Capacity Block (<code>spot</code> | <code>scheduled</code> | <code>capacity-block</code>).</p> </li> <li> <p> <code>instance-state-code</code> - The state of the instance, as a 16-bit unsigned integer. The high byte is used for internal purposes and should be ignored. The low byte is set based on the state represented. The valid values are: 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).</p> </li> <li> <p> <code>instance-state-name</code> - The state of the instance (<code>pending</code> | <code>running</code> | <code>shutting-down</code> | <code>terminated</code> | <code>stopping</code> | <code>stopped</code>).</p> </li> <li> <p> <code>instance-type</code> - The type of instance (for example, <code>t2.micro</code>).</p> </li> <li> <p> <code>instance.group-id</code> - The ID of the security group for the instance. </p> </li> <li> <p> <code>instance.group-name</code> - The name of the security group for the instance. </p> </li> <li> <p> <code>ip-address</code> - The public IPv4 address of the instance.</p> </li> <li> <p> <code>ipv6-address</code> - The IPv6 address of the instance.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>key-name</code> - The name of the key pair used when the instance was launched.</p> </li> <li> <p> <code>launch-index</code> - When launching multiple instances, this is the index for the instance in the launch group (for example, 0, 1, 2, and so on). </p> </li> <li> <p> <code>launch-time</code> - The time when the instance was launched, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>maintenance-options.auto-recovery</code> - The current automatic recovery behavior of the instance (<code>disabled</code> | <code>default</code>).</p> </li> <li> <p> <code>metadata-options.http-endpoint</code> - The status of access to the HTTP metadata endpoint on your instance (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv4</code> - Indicates whether the IPv4 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv6</code> - Indicates whether the IPv6 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-put-response-hop-limit</code> - The HTTP metadata request put response hop limit (integer, possible values <code>1</code> to <code>64</code>)</p> </li> <li> <p> <code>metadata-options.http-tokens</code> - The metadata request authorization state (<code>optional</code> | <code>required</code>)</p> </li> <li> <p> <code>metadata-options.instance-metadata-tags</code> - The status of access to instance tags from the instance metadata (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.state</code> - The state of the metadata option changes (<code>pending</code> | <code>applied</code>).</p> </li> <li> <p> <code>monitoring-state</code> - Indicates whether detailed monitoring is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>network-interface.addresses.association.allocation-id</code> - The allocation ID.</p> </li> <li> <p> <code>network-interface.addresses.association.association-id</code> - The association ID.</p> </li> <li> <p> <code>network-interface.addresses.association.carrier-ip</code> - The carrier IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.ip-owner-id</code> - The owner ID of the private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.addresses.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.addresses.association.public-ip</code> - The ID of the association of an Elastic IP address (IPv4) with a network interface.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Specifies whether the IPv4 address of the network interface is the primary private IPv4 address.</p> </li> <li> <p> <code>network-interface.addresses.private-dns-name</code> - The private DNS name.</p> </li> <li> <p> <code>network-interface.addresses.private-ip-address</code> - The private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.allocation-id</code> - The allocation ID returned when you allocated the Elastic IP address (IPv4) for your network interface.</p> </li> <li> <p> <code>network-interface.association.association-id</code> - The association ID returned when the network interface was associated with an IPv4 address.</p> </li> <li> <p> <code>network-interface.association.carrier-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.ip-owner-id</code> - The owner of the Elastic IP address (IPv4) associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.association.public-ip</code> - The address of the Elastic IP address (IPv4) bound to the network interface.</p> </li> <li> <p> <code>network-interface.attachment.attach-time</code> - The time that the network interface was attached to an instance.</p> </li> <li> <p> <code>network-interface.attachment.attachment-id</code> - The ID of the interface attachment.</p> </li> <li> <p> <code>network-interface.attachment.delete-on-termination</code> - Specifies whether the attachment is deleted when an instance is terminated.</p> </li> <li> <p> <code>network-interface.attachment.device-index</code> - The device index to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-id</code> - The ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-owner-id</code> - The owner ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.network-card-index</code> - The index of the network card.</p> </li> <li> <p> <code>network-interface.attachment.status</code> - The status of the attachment (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>network-interface.availability-zone</code> - The Availability Zone for the network interface.</p> </li> <li> <p> <code>network-interface.deny-all-igw-traffic</code> - A Boolean that indicates whether a network interface with an IPv6 address is unreachable from the public internet.</p> </li> <li> <p> <code>network-interface.description</code> - The description of the network interface.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.group-name</code> - The name of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv4-prefixes.ipv4-prefix</code> - The IPv4 prefixes that are assigned to the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.is-primary-ipv6</code> - A Boolean that indicates whether this is the primary IPv6 address.</p> </li> <li> <p> <code>network-interface.ipv6-native</code> - A Boolean that indicates whether this is an IPv6 only network interface.</p> </li> <li> <p> <code>network-interface.ipv6-prefixes.ipv6-prefix</code> - The IPv6 prefix assigned to the network interface.</p> </li> <li> <p> <code>network-interface.mac-address</code> - The MAC address of the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.operator.managed</code> - A Boolean that indicates whether the instance has a managed network interface.</p> </li> <li> <p> <code>network-interface.operator.principal</code> - The principal that manages the network interface. Only valid for instances with managed network interfaces, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>network-interface.outpost-arn</code> - The ARN of the Outpost.</p> </li> <li> <p> <code>network-interface.owner-id</code> - The ID of the owner of the network interface.</p> </li> <li> <p> <code>network-interface.private-dns-name</code> - The private DNS name of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The private IPv4 address.</p> </li> <li> <p> <code>network-interface.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.requester-id</code> - The requester ID for the network interface.</p> </li> <li> <p> <code>network-interface.requester-managed</code> - Indicates whether the network interface is being managed by Amazon Web Services.</p> </li> <li> <p> <code>network-interface.status</code> - The status of the network interface (<code>available</code>) | <code>in-use</code>).</p> </li> <li> <p> <code>network-interface.source-dest-check</code> - Whether the network interface performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the network interface to perform network address translation (NAT) in your VPC.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the network interface.</p> </li> <li> <p> <code>network-interface.tag-key</code> - The key of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.tag-value</code> - The value of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.vpc-id</code> - The ID of the VPC for the network interface.</p> </li> <li> <p> <code>network-performance-options.bandwidth-weighting</code> - Where the performance boost is applied, if applicable. Valid values: <code>default</code>, <code>vpc-1</code>, <code>ebs-1</code>.</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed instance.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the instance. Only valid for managed instances, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the instance owner.</p> </li> <li> <p> <code>placement-group-name</code> - The name of the placement group for the instance.</p> </li> <li> <p> <code>placement-partition-number</code> - The partition in which the instance is located.</p> </li> <li> <p> <code>platform</code> - The platform. To list only Windows instances, use <code>windows</code>.</p> </li> <li> <p> <code>platform-details</code> - The platform (<code>Linux/UNIX</code> | <code>Red Hat BYOL Linux</code> | <code> Red Hat Enterprise Linux</code> | <code>Red Hat Enterprise Linux with HA</code> | <code>Red Hat Enterprise Linux with High Availability</code> | <code>Red Hat Enterprise Linux with SQL Server Standard and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Standard</code> | <code>Red Hat Enterprise Linux with SQL Server Web</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise</code> | <code>SQL Server Enterprise</code> | <code>SQL Server Standard</code> | <code>SQL Server Web</code> | <code>SUSE Linux</code> | <code>Ubuntu Pro</code> | <code>Windows</code> | <code>Windows BYOL</code> | <code>Windows with SQL Server Enterprise</code> | <code>Windows with SQL Server Standard</code> | <code>Windows with SQL Server Web</code>).</p> </li> <li> <p> <code>private-dns-name</code> - The private IPv4 DNS name of the instance.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-a-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS A records.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-aaaa-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records.</p> </li> <li> <p> <code>private-dns-name-options.hostname-type</code> - The type of hostname (<code>ip-name</code> | <code>resource-name</code>).</p> </li> <li> <p> <code>private-ip-address</code> - The private IPv4 address of the instance. This can only be used to filter by the primary IP address of the network interface attached to the instance. To filter by additional IP addresses assigned to the network interface, use the filter <code>network-interface.addresses.private-ip-address</code>.</p> </li> <li> <p> <code>product-code</code> - The product code associated with the AMI used to launch the instance.</p> </li> <li> <p> <code>product-code.type</code> - The type of product code (<code>devpay</code> | <code>marketplace</code>).</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>reason</code> - The reason for the current state of the instance (for example, shows "User Initiated [date]" when you stop or terminate the instance). Similar to the state-reason-code filter.</p> </li> <li> <p> <code>requester-id</code> - The ID of the entity that launched the instance on your behalf (for example, Amazon Web Services Management Console, Auto Scaling, and so on).</p> </li> <li> <p> <code>reservation-id</code> - The ID of the instance's reservation. A reservation ID is created any time you launch an instance. A reservation ID has a one-to-one relationship with an instance launch request, but can be associated with more than one instance if you launch multiple instances using the same launch request. For example, if you launch one instance, you get one reservation ID. If you launch ten instances using the same launch request, you also get one reservation ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>source-dest-check</code> - Indicates whether the instance performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the instance to perform network address translation (NAT) in your VPC. </p> </li> <li> <p> <code>spot-instance-request-id</code> - The ID of the Spot Instance request.</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - A message that describes the state change.</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>tenancy</code> - The tenancy of an instance (<code>dedicated</code> | <code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>tpm-support</code> - Indicates if the instance is configured for NitroTPM support (<code>v2.0</code>). </p> </li> <li> <p> <code>usage-operation</code> - The usage operation value for the instance (<code>RunInstances</code> | <code>RunInstances:00g0</code> | <code>RunInstances:0010</code> | <code>RunInstances:1010</code> | <code>RunInstances:1014</code> | <code>RunInstances:1110</code> | <code>RunInstances:0014</code> | <code>RunInstances:0210</code> | <code>RunInstances:0110</code> | <code>RunInstances:0100</code> | <code>RunInstances:0004</code> | <code>RunInstances:0200</code> | <code>RunInstances:000g</code> | <code>RunInstances:0g00</code> | <code>RunInstances:0002</code> | <code>RunInstances:0800</code> | <code>RunInstances:0102</code> | <code>RunInstances:0006</code> | <code>RunInstances:0202</code>).</p> </li> <li> <p> <code>usage-operation-update-time</code> - The time that the usage operation was last updated, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type of the instance (<code>paravirtual</code> | <code>hvm</code>).</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC that the instance is running in.</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_instances_result.DescribeInstancesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_ids=instance_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "allStringEquals",
+                "running",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "shutting-down",
+            ):
+                raise WaiterFailedError(
+                    "instance_running",
+                    "output Reservations[].Instances[].State.Name anyStringEquals shutting-down (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "terminated",
+            ):
+                raise WaiterFailedError(
+                    "instance_running",
+                    "output Reservations[].Instances[].State.Name anyStringEquals terminated (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "stopping",
+            ):
+                raise WaiterFailedError(
+                    "instance_running",
+                    "output Reservations[].Instances[].State.Name anyStringEquals stopping (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "InvalidInstanceID.NotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_instance_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_ids: Optional[
+            "capo_ec2.types.instance_id_string_list.InstanceIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_instances_result.DescribeInstancesResult":
+        """Wait for instance_stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_ids: <p>The instance IDs.</p> <p>Default: Describes all your instances.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>affinity</code> - The affinity setting for an instance running on a Dedicated Host (<code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>architecture</code> - The instance architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone of the instance.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the instance.</p> </li> <li> <p> <code>block-device-mapping.attach-time</code> - The attach time for an EBS volume mapped to the instance, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean that indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.status</code> - The status for the EBS volume (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>block-device-mapping.volume-id</code> - The volume ID of the EBS volume.</p> </li> <li> <p> <code>boot-mode</code> - The boot mode that was specified by the AMI (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>capacity-reservation-id</code> - The ID of the Capacity Reservation into which the instance was launched.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-preference</code> - The instance's Capacity Reservation preference (<code>open</code> | <code>none</code>).</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id</code> - The ID of the targeted Capacity Reservation.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn</code> - The ARN of the targeted Capacity Reservation group.</p> </li> <li> <p> <code>client-token</code> - The idempotency token you provided when you launched the instance.</p> </li> <li> <p> <code>current-instance-boot-mode</code> - The boot mode that is used to launch the instance at launch or start (<code>legacy-bios</code> | <code>uefi</code>).</p> </li> <li> <p> <code>dns-name</code> - The public DNS name of the instance.</p> </li> <li> <p> <code>ebs-optimized</code> - A Boolean that indicates whether the instance is optimized for Amazon EBS I/O.</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether the instance is enabled for enhanced networking with ENA.</p> </li> <li> <p> <code>enclave-options.enabled</code> - A Boolean that indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.</p> </li> <li> <p> <code>hibernation-options.configured</code> - A Boolean that indicates whether the instance is enabled for hibernation. A value of <code>true</code> means that the instance is enabled for hibernation.</p> </li> <li> <p> <code>host-id</code> - The ID of the Dedicated Host on which the instance is running, if applicable.</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type of the instance (<code>ovm</code> | <code>xen</code>). The value <code>xen</code> is used for both Xen and Nitro hypervisors.</p> </li> <li> <p> <code>iam-instance-profile.arn</code> - The instance profile associated with the instance. Specified as an ARN.</p> </li> <li> <p> <code>iam-instance-profile.id</code> - The instance profile associated with the instance. Specified as an ID.</p> </li> <li> <p> <code>image-id</code> - The ID of the image used to launch the instance.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance.</p> </li> <li> <p> <code>instance-lifecycle</code> - Indicates whether this is a Spot Instance, a Scheduled Instance, or a Capacity Block (<code>spot</code> | <code>scheduled</code> | <code>capacity-block</code>).</p> </li> <li> <p> <code>instance-state-code</code> - The state of the instance, as a 16-bit unsigned integer. The high byte is used for internal purposes and should be ignored. The low byte is set based on the state represented. The valid values are: 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).</p> </li> <li> <p> <code>instance-state-name</code> - The state of the instance (<code>pending</code> | <code>running</code> | <code>shutting-down</code> | <code>terminated</code> | <code>stopping</code> | <code>stopped</code>).</p> </li> <li> <p> <code>instance-type</code> - The type of instance (for example, <code>t2.micro</code>).</p> </li> <li> <p> <code>instance.group-id</code> - The ID of the security group for the instance. </p> </li> <li> <p> <code>instance.group-name</code> - The name of the security group for the instance. </p> </li> <li> <p> <code>ip-address</code> - The public IPv4 address of the instance.</p> </li> <li> <p> <code>ipv6-address</code> - The IPv6 address of the instance.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>key-name</code> - The name of the key pair used when the instance was launched.</p> </li> <li> <p> <code>launch-index</code> - When launching multiple instances, this is the index for the instance in the launch group (for example, 0, 1, 2, and so on). </p> </li> <li> <p> <code>launch-time</code> - The time when the instance was launched, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>maintenance-options.auto-recovery</code> - The current automatic recovery behavior of the instance (<code>disabled</code> | <code>default</code>).</p> </li> <li> <p> <code>metadata-options.http-endpoint</code> - The status of access to the HTTP metadata endpoint on your instance (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv4</code> - Indicates whether the IPv4 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv6</code> - Indicates whether the IPv6 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-put-response-hop-limit</code> - The HTTP metadata request put response hop limit (integer, possible values <code>1</code> to <code>64</code>)</p> </li> <li> <p> <code>metadata-options.http-tokens</code> - The metadata request authorization state (<code>optional</code> | <code>required</code>)</p> </li> <li> <p> <code>metadata-options.instance-metadata-tags</code> - The status of access to instance tags from the instance metadata (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.state</code> - The state of the metadata option changes (<code>pending</code> | <code>applied</code>).</p> </li> <li> <p> <code>monitoring-state</code> - Indicates whether detailed monitoring is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>network-interface.addresses.association.allocation-id</code> - The allocation ID.</p> </li> <li> <p> <code>network-interface.addresses.association.association-id</code> - The association ID.</p> </li> <li> <p> <code>network-interface.addresses.association.carrier-ip</code> - The carrier IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.ip-owner-id</code> - The owner ID of the private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.addresses.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.addresses.association.public-ip</code> - The ID of the association of an Elastic IP address (IPv4) with a network interface.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Specifies whether the IPv4 address of the network interface is the primary private IPv4 address.</p> </li> <li> <p> <code>network-interface.addresses.private-dns-name</code> - The private DNS name.</p> </li> <li> <p> <code>network-interface.addresses.private-ip-address</code> - The private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.allocation-id</code> - The allocation ID returned when you allocated the Elastic IP address (IPv4) for your network interface.</p> </li> <li> <p> <code>network-interface.association.association-id</code> - The association ID returned when the network interface was associated with an IPv4 address.</p> </li> <li> <p> <code>network-interface.association.carrier-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.ip-owner-id</code> - The owner of the Elastic IP address (IPv4) associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.association.public-ip</code> - The address of the Elastic IP address (IPv4) bound to the network interface.</p> </li> <li> <p> <code>network-interface.attachment.attach-time</code> - The time that the network interface was attached to an instance.</p> </li> <li> <p> <code>network-interface.attachment.attachment-id</code> - The ID of the interface attachment.</p> </li> <li> <p> <code>network-interface.attachment.delete-on-termination</code> - Specifies whether the attachment is deleted when an instance is terminated.</p> </li> <li> <p> <code>network-interface.attachment.device-index</code> - The device index to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-id</code> - The ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-owner-id</code> - The owner ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.network-card-index</code> - The index of the network card.</p> </li> <li> <p> <code>network-interface.attachment.status</code> - The status of the attachment (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>network-interface.availability-zone</code> - The Availability Zone for the network interface.</p> </li> <li> <p> <code>network-interface.deny-all-igw-traffic</code> - A Boolean that indicates whether a network interface with an IPv6 address is unreachable from the public internet.</p> </li> <li> <p> <code>network-interface.description</code> - The description of the network interface.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.group-name</code> - The name of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv4-prefixes.ipv4-prefix</code> - The IPv4 prefixes that are assigned to the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.is-primary-ipv6</code> - A Boolean that indicates whether this is the primary IPv6 address.</p> </li> <li> <p> <code>network-interface.ipv6-native</code> - A Boolean that indicates whether this is an IPv6 only network interface.</p> </li> <li> <p> <code>network-interface.ipv6-prefixes.ipv6-prefix</code> - The IPv6 prefix assigned to the network interface.</p> </li> <li> <p> <code>network-interface.mac-address</code> - The MAC address of the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.operator.managed</code> - A Boolean that indicates whether the instance has a managed network interface.</p> </li> <li> <p> <code>network-interface.operator.principal</code> - The principal that manages the network interface. Only valid for instances with managed network interfaces, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>network-interface.outpost-arn</code> - The ARN of the Outpost.</p> </li> <li> <p> <code>network-interface.owner-id</code> - The ID of the owner of the network interface.</p> </li> <li> <p> <code>network-interface.private-dns-name</code> - The private DNS name of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The private IPv4 address.</p> </li> <li> <p> <code>network-interface.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.requester-id</code> - The requester ID for the network interface.</p> </li> <li> <p> <code>network-interface.requester-managed</code> - Indicates whether the network interface is being managed by Amazon Web Services.</p> </li> <li> <p> <code>network-interface.status</code> - The status of the network interface (<code>available</code>) | <code>in-use</code>).</p> </li> <li> <p> <code>network-interface.source-dest-check</code> - Whether the network interface performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the network interface to perform network address translation (NAT) in your VPC.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the network interface.</p> </li> <li> <p> <code>network-interface.tag-key</code> - The key of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.tag-value</code> - The value of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.vpc-id</code> - The ID of the VPC for the network interface.</p> </li> <li> <p> <code>network-performance-options.bandwidth-weighting</code> - Where the performance boost is applied, if applicable. Valid values: <code>default</code>, <code>vpc-1</code>, <code>ebs-1</code>.</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed instance.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the instance. Only valid for managed instances, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the instance owner.</p> </li> <li> <p> <code>placement-group-name</code> - The name of the placement group for the instance.</p> </li> <li> <p> <code>placement-partition-number</code> - The partition in which the instance is located.</p> </li> <li> <p> <code>platform</code> - The platform. To list only Windows instances, use <code>windows</code>.</p> </li> <li> <p> <code>platform-details</code> - The platform (<code>Linux/UNIX</code> | <code>Red Hat BYOL Linux</code> | <code> Red Hat Enterprise Linux</code> | <code>Red Hat Enterprise Linux with HA</code> | <code>Red Hat Enterprise Linux with High Availability</code> | <code>Red Hat Enterprise Linux with SQL Server Standard and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Standard</code> | <code>Red Hat Enterprise Linux with SQL Server Web</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise</code> | <code>SQL Server Enterprise</code> | <code>SQL Server Standard</code> | <code>SQL Server Web</code> | <code>SUSE Linux</code> | <code>Ubuntu Pro</code> | <code>Windows</code> | <code>Windows BYOL</code> | <code>Windows with SQL Server Enterprise</code> | <code>Windows with SQL Server Standard</code> | <code>Windows with SQL Server Web</code>).</p> </li> <li> <p> <code>private-dns-name</code> - The private IPv4 DNS name of the instance.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-a-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS A records.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-aaaa-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records.</p> </li> <li> <p> <code>private-dns-name-options.hostname-type</code> - The type of hostname (<code>ip-name</code> | <code>resource-name</code>).</p> </li> <li> <p> <code>private-ip-address</code> - The private IPv4 address of the instance. This can only be used to filter by the primary IP address of the network interface attached to the instance. To filter by additional IP addresses assigned to the network interface, use the filter <code>network-interface.addresses.private-ip-address</code>.</p> </li> <li> <p> <code>product-code</code> - The product code associated with the AMI used to launch the instance.</p> </li> <li> <p> <code>product-code.type</code> - The type of product code (<code>devpay</code> | <code>marketplace</code>).</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>reason</code> - The reason for the current state of the instance (for example, shows "User Initiated [date]" when you stop or terminate the instance). Similar to the state-reason-code filter.</p> </li> <li> <p> <code>requester-id</code> - The ID of the entity that launched the instance on your behalf (for example, Amazon Web Services Management Console, Auto Scaling, and so on).</p> </li> <li> <p> <code>reservation-id</code> - The ID of the instance's reservation. A reservation ID is created any time you launch an instance. A reservation ID has a one-to-one relationship with an instance launch request, but can be associated with more than one instance if you launch multiple instances using the same launch request. For example, if you launch one instance, you get one reservation ID. If you launch ten instances using the same launch request, you also get one reservation ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>source-dest-check</code> - Indicates whether the instance performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the instance to perform network address translation (NAT) in your VPC. </p> </li> <li> <p> <code>spot-instance-request-id</code> - The ID of the Spot Instance request.</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - A message that describes the state change.</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>tenancy</code> - The tenancy of an instance (<code>dedicated</code> | <code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>tpm-support</code> - Indicates if the instance is configured for NitroTPM support (<code>v2.0</code>). </p> </li> <li> <p> <code>usage-operation</code> - The usage operation value for the instance (<code>RunInstances</code> | <code>RunInstances:00g0</code> | <code>RunInstances:0010</code> | <code>RunInstances:1010</code> | <code>RunInstances:1014</code> | <code>RunInstances:1110</code> | <code>RunInstances:0014</code> | <code>RunInstances:0210</code> | <code>RunInstances:0110</code> | <code>RunInstances:0100</code> | <code>RunInstances:0004</code> | <code>RunInstances:0200</code> | <code>RunInstances:000g</code> | <code>RunInstances:0g00</code> | <code>RunInstances:0002</code> | <code>RunInstances:0800</code> | <code>RunInstances:0102</code> | <code>RunInstances:0006</code> | <code>RunInstances:0202</code>).</p> </li> <li> <p> <code>usage-operation-update-time</code> - The time that the usage operation was last updated, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type of the instance (<code>paravirtual</code> | <code>hvm</code>).</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC that the instance is running in.</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_instances_result.DescribeInstancesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_ids=instance_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "allStringEquals",
+                "stopped",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "pending",
+            ):
+                raise WaiterFailedError(
+                    "instance_stopped",
+                    "output Reservations[].Instances[].State.Name anyStringEquals pending (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "terminated",
+            ):
+                raise WaiterFailedError(
+                    "instance_stopped",
+                    "output Reservations[].Instances[].State.Name anyStringEquals terminated (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_instance_terminated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_ids: Optional[
+            "capo_ec2.types.instance_id_string_list.InstanceIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_instances_result.DescribeInstancesResult":
+        """Wait for instance_terminated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_ids: <p>The instance IDs.</p> <p>Default: Describes all your instances.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>affinity</code> - The affinity setting for an instance running on a Dedicated Host (<code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>architecture</code> - The instance architecture (<code>i386</code> | <code>x86_64</code> | <code>arm64</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone of the instance.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the instance.</p> </li> <li> <p> <code>block-device-mapping.attach-time</code> - The attach time for an EBS volume mapped to the instance, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>block-device-mapping.delete-on-termination</code> - A Boolean that indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>block-device-mapping.device-name</code> - The device name specified in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>block-device-mapping.status</code> - The status for the EBS volume (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>block-device-mapping.volume-id</code> - The volume ID of the EBS volume.</p> </li> <li> <p> <code>boot-mode</code> - The boot mode that was specified by the AMI (<code>legacy-bios</code> | <code>uefi</code> | <code>uefi-preferred</code>).</p> </li> <li> <p> <code>capacity-reservation-id</code> - The ID of the Capacity Reservation into which the instance was launched.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-preference</code> - The instance's Capacity Reservation preference (<code>open</code> | <code>none</code>).</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id</code> - The ID of the targeted Capacity Reservation.</p> </li> <li> <p> <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn</code> - The ARN of the targeted Capacity Reservation group.</p> </li> <li> <p> <code>client-token</code> - The idempotency token you provided when you launched the instance.</p> </li> <li> <p> <code>current-instance-boot-mode</code> - The boot mode that is used to launch the instance at launch or start (<code>legacy-bios</code> | <code>uefi</code>).</p> </li> <li> <p> <code>dns-name</code> - The public DNS name of the instance.</p> </li> <li> <p> <code>ebs-optimized</code> - A Boolean that indicates whether the instance is optimized for Amazon EBS I/O.</p> </li> <li> <p> <code>ena-support</code> - A Boolean that indicates whether the instance is enabled for enhanced networking with ENA.</p> </li> <li> <p> <code>enclave-options.enabled</code> - A Boolean that indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.</p> </li> <li> <p> <code>hibernation-options.configured</code> - A Boolean that indicates whether the instance is enabled for hibernation. A value of <code>true</code> means that the instance is enabled for hibernation.</p> </li> <li> <p> <code>host-id</code> - The ID of the Dedicated Host on which the instance is running, if applicable.</p> </li> <li> <p> <code>hypervisor</code> - The hypervisor type of the instance (<code>ovm</code> | <code>xen</code>). The value <code>xen</code> is used for both Xen and Nitro hypervisors.</p> </li> <li> <p> <code>iam-instance-profile.arn</code> - The instance profile associated with the instance. Specified as an ARN.</p> </li> <li> <p> <code>iam-instance-profile.id</code> - The instance profile associated with the instance. Specified as an ID.</p> </li> <li> <p> <code>image-id</code> - The ID of the image used to launch the instance.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance.</p> </li> <li> <p> <code>instance-lifecycle</code> - Indicates whether this is a Spot Instance, a Scheduled Instance, or a Capacity Block (<code>spot</code> | <code>scheduled</code> | <code>capacity-block</code>).</p> </li> <li> <p> <code>instance-state-code</code> - The state of the instance, as a 16-bit unsigned integer. The high byte is used for internal purposes and should be ignored. The low byte is set based on the state represented. The valid values are: 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).</p> </li> <li> <p> <code>instance-state-name</code> - The state of the instance (<code>pending</code> | <code>running</code> | <code>shutting-down</code> | <code>terminated</code> | <code>stopping</code> | <code>stopped</code>).</p> </li> <li> <p> <code>instance-type</code> - The type of instance (for example, <code>t2.micro</code>).</p> </li> <li> <p> <code>instance.group-id</code> - The ID of the security group for the instance. </p> </li> <li> <p> <code>instance.group-name</code> - The name of the security group for the instance. </p> </li> <li> <p> <code>ip-address</code> - The public IPv4 address of the instance.</p> </li> <li> <p> <code>ipv6-address</code> - The IPv6 address of the instance.</p> </li> <li> <p> <code>kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>key-name</code> - The name of the key pair used when the instance was launched.</p> </li> <li> <p> <code>launch-index</code> - When launching multiple instances, this is the index for the instance in the launch group (for example, 0, 1, 2, and so on). </p> </li> <li> <p> <code>launch-time</code> - The time when the instance was launched, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an entire day.</p> </li> <li> <p> <code>maintenance-options.auto-recovery</code> - The current automatic recovery behavior of the instance (<code>disabled</code> | <code>default</code>).</p> </li> <li> <p> <code>metadata-options.http-endpoint</code> - The status of access to the HTTP metadata endpoint on your instance (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv4</code> - Indicates whether the IPv4 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-protocol-ipv6</code> - Indicates whether the IPv6 endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>metadata-options.http-put-response-hop-limit</code> - The HTTP metadata request put response hop limit (integer, possible values <code>1</code> to <code>64</code>)</p> </li> <li> <p> <code>metadata-options.http-tokens</code> - The metadata request authorization state (<code>optional</code> | <code>required</code>)</p> </li> <li> <p> <code>metadata-options.instance-metadata-tags</code> - The status of access to instance tags from the instance metadata (<code>enabled</code> | <code>disabled</code>)</p> </li> <li> <p> <code>metadata-options.state</code> - The state of the metadata option changes (<code>pending</code> | <code>applied</code>).</p> </li> <li> <p> <code>monitoring-state</code> - Indicates whether detailed monitoring is enabled (<code>disabled</code> | <code>enabled</code>).</p> </li> <li> <p> <code>network-interface.addresses.association.allocation-id</code> - The allocation ID.</p> </li> <li> <p> <code>network-interface.addresses.association.association-id</code> - The association ID.</p> </li> <li> <p> <code>network-interface.addresses.association.carrier-ip</code> - The carrier IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.addresses.association.ip-owner-id</code> - The owner ID of the private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.addresses.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.addresses.association.public-ip</code> - The ID of the association of an Elastic IP address (IPv4) with a network interface.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Specifies whether the IPv4 address of the network interface is the primary private IPv4 address.</p> </li> <li> <p> <code>network-interface.addresses.private-dns-name</code> - The private DNS name.</p> </li> <li> <p> <code>network-interface.addresses.private-ip-address</code> - The private IPv4 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.allocation-id</code> - The allocation ID returned when you allocated the Elastic IP address (IPv4) for your network interface.</p> </li> <li> <p> <code>network-interface.association.association-id</code> - The association ID returned when the network interface was associated with an IPv4 address.</p> </li> <li> <p> <code>network-interface.association.carrier-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.customer-owned-ip</code> - The customer-owned IP address.</p> </li> <li> <p> <code>network-interface.association.ip-owner-id</code> - The owner of the Elastic IP address (IPv4) associated with the network interface.</p> </li> <li> <p> <code>network-interface.association.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.association.public-ip</code> - The address of the Elastic IP address (IPv4) bound to the network interface.</p> </li> <li> <p> <code>network-interface.attachment.attach-time</code> - The time that the network interface was attached to an instance.</p> </li> <li> <p> <code>network-interface.attachment.attachment-id</code> - The ID of the interface attachment.</p> </li> <li> <p> <code>network-interface.attachment.delete-on-termination</code> - Specifies whether the attachment is deleted when an instance is terminated.</p> </li> <li> <p> <code>network-interface.attachment.device-index</code> - The device index to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-id</code> - The ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.instance-owner-id</code> - The owner ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>network-interface.attachment.network-card-index</code> - The index of the network card.</p> </li> <li> <p> <code>network-interface.attachment.status</code> - The status of the attachment (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>network-interface.availability-zone</code> - The Availability Zone for the network interface.</p> </li> <li> <p> <code>network-interface.deny-all-igw-traffic</code> - A Boolean that indicates whether a network interface with an IPv6 address is unreachable from the public internet.</p> </li> <li> <p> <code>network-interface.description</code> - The description of the network interface.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.group-name</code> - The name of a security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv4-prefixes.ipv4-prefix</code> - The IPv4 prefixes that are assigned to the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.ipv6-address</code> - The IPv6 address associated with the network interface.</p> </li> <li> <p> <code>network-interface.ipv6-addresses.is-primary-ipv6</code> - A Boolean that indicates whether this is the primary IPv6 address.</p> </li> <li> <p> <code>network-interface.ipv6-native</code> - A Boolean that indicates whether this is an IPv6 only network interface.</p> </li> <li> <p> <code>network-interface.ipv6-prefixes.ipv6-prefix</code> - The IPv6 prefix assigned to the network interface.</p> </li> <li> <p> <code>network-interface.mac-address</code> - The MAC address of the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.operator.managed</code> - A Boolean that indicates whether the instance has a managed network interface.</p> </li> <li> <p> <code>network-interface.operator.principal</code> - The principal that manages the network interface. Only valid for instances with managed network interfaces, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>network-interface.outpost-arn</code> - The ARN of the Outpost.</p> </li> <li> <p> <code>network-interface.owner-id</code> - The ID of the owner of the network interface.</p> </li> <li> <p> <code>network-interface.private-dns-name</code> - The private DNS name of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The private IPv4 address.</p> </li> <li> <p> <code>network-interface.public-dns-name</code> - The public DNS name.</p> </li> <li> <p> <code>network-interface.requester-id</code> - The requester ID for the network interface.</p> </li> <li> <p> <code>network-interface.requester-managed</code> - Indicates whether the network interface is being managed by Amazon Web Services.</p> </li> <li> <p> <code>network-interface.status</code> - The status of the network interface (<code>available</code>) | <code>in-use</code>).</p> </li> <li> <p> <code>network-interface.source-dest-check</code> - Whether the network interface performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the network interface to perform network address translation (NAT) in your VPC.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the network interface.</p> </li> <li> <p> <code>network-interface.tag-key</code> - The key of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.tag-value</code> - The value of a tag assigned to the network interface.</p> </li> <li> <p> <code>network-interface.vpc-id</code> - The ID of the VPC for the network interface.</p> </li> <li> <p> <code>network-performance-options.bandwidth-weighting</code> - Where the performance boost is applied, if applicable. Valid values: <code>default</code>, <code>vpc-1</code>, <code>ebs-1</code>.</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed instance.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the instance. Only valid for managed instances, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the instance owner.</p> </li> <li> <p> <code>placement-group-name</code> - The name of the placement group for the instance.</p> </li> <li> <p> <code>placement-partition-number</code> - The partition in which the instance is located.</p> </li> <li> <p> <code>platform</code> - The platform. To list only Windows instances, use <code>windows</code>.</p> </li> <li> <p> <code>platform-details</code> - The platform (<code>Linux/UNIX</code> | <code>Red Hat BYOL Linux</code> | <code> Red Hat Enterprise Linux</code> | <code>Red Hat Enterprise Linux with HA</code> | <code>Red Hat Enterprise Linux with High Availability</code> | <code>Red Hat Enterprise Linux with SQL Server Standard and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise and HA</code> | <code>Red Hat Enterprise Linux with SQL Server Standard</code> | <code>Red Hat Enterprise Linux with SQL Server Web</code> | <code>Red Hat Enterprise Linux with SQL Server Enterprise</code> | <code>SQL Server Enterprise</code> | <code>SQL Server Standard</code> | <code>SQL Server Web</code> | <code>SUSE Linux</code> | <code>Ubuntu Pro</code> | <code>Windows</code> | <code>Windows BYOL</code> | <code>Windows with SQL Server Enterprise</code> | <code>Windows with SQL Server Standard</code> | <code>Windows with SQL Server Web</code>).</p> </li> <li> <p> <code>private-dns-name</code> - The private IPv4 DNS name of the instance.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-a-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS A records.</p> </li> <li> <p> <code>private-dns-name-options.enable-resource-name-dns-aaaa-record</code> - A Boolean that indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records.</p> </li> <li> <p> <code>private-dns-name-options.hostname-type</code> - The type of hostname (<code>ip-name</code> | <code>resource-name</code>).</p> </li> <li> <p> <code>private-ip-address</code> - The private IPv4 address of the instance. This can only be used to filter by the primary IP address of the network interface attached to the instance. To filter by additional IP addresses assigned to the network interface, use the filter <code>network-interface.addresses.private-ip-address</code>.</p> </li> <li> <p> <code>product-code</code> - The product code associated with the AMI used to launch the instance.</p> </li> <li> <p> <code>product-code.type</code> - The type of product code (<code>devpay</code> | <code>marketplace</code>).</p> </li> <li> <p> <code>ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>reason</code> - The reason for the current state of the instance (for example, shows "User Initiated [date]" when you stop or terminate the instance). Similar to the state-reason-code filter.</p> </li> <li> <p> <code>requester-id</code> - The ID of the entity that launched the instance on your behalf (for example, Amazon Web Services Management Console, Auto Scaling, and so on).</p> </li> <li> <p> <code>reservation-id</code> - The ID of the instance's reservation. A reservation ID is created any time you launch an instance. A reservation ID has a one-to-one relationship with an instance launch request, but can be associated with more than one instance if you launch multiple instances using the same launch request. For example, if you launch one instance, you get one reservation ID. If you launch ten instances using the same launch request, you also get one reservation ID.</p> </li> <li> <p> <code>root-device-name</code> - The device name of the root device volume (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> | <code>instance-store</code>).</p> </li> <li> <p> <code>source-dest-check</code> - Indicates whether the instance performs source/destination checking. A value of <code>true</code> means that checking is enabled, and <code>false</code> means that checking is disabled. The value must be <code>false</code> for the instance to perform network address translation (NAT) in your VPC. </p> </li> <li> <p> <code>spot-instance-request-id</code> - The ID of the Spot Instance request.</p> </li> <li> <p> <code>state-reason-code</code> - The reason code for the state change.</p> </li> <li> <p> <code>state-reason-message</code> - A message that describes the state change.</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>tenancy</code> - The tenancy of an instance (<code>dedicated</code> | <code>default</code> | <code>host</code>).</p> </li> <li> <p> <code>tpm-support</code> - Indicates if the instance is configured for NitroTPM support (<code>v2.0</code>). </p> </li> <li> <p> <code>usage-operation</code> - The usage operation value for the instance (<code>RunInstances</code> | <code>RunInstances:00g0</code> | <code>RunInstances:0010</code> | <code>RunInstances:1010</code> | <code>RunInstances:1014</code> | <code>RunInstances:1110</code> | <code>RunInstances:0014</code> | <code>RunInstances:0210</code> | <code>RunInstances:0110</code> | <code>RunInstances:0100</code> | <code>RunInstances:0004</code> | <code>RunInstances:0200</code> | <code>RunInstances:000g</code> | <code>RunInstances:0g00</code> | <code>RunInstances:0002</code> | <code>RunInstances:0800</code> | <code>RunInstances:0102</code> | <code>RunInstances:0006</code> | <code>RunInstances:0202</code>).</p> </li> <li> <p> <code>usage-operation-update-time</code> - The time that the usage operation was last updated, for example, <code>2022-09-15T17:15:20.000Z</code>.</p> </li> <li> <p> <code>virtualization-type</code> - The virtualization type of the instance (<code>paravirtual</code> | <code>hvm</code>).</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC that the instance is running in.</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_instances_result.DescribeInstancesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_ids=instance_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "allStringEquals",
+                "terminated",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "pending",
+            ):
+                raise WaiterFailedError(
+                    "instance_terminated",
+                    "output Reservations[].Instances[].State.Name anyStringEquals pending (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("reservations[].instances[].state.name", op_output),
+                "anyStringEquals",
+                "stopping",
+            ):
+                raise WaiterFailedError(
+                    "instance_terminated",
+                    "output Reservations[].Instances[].State.Name anyStringEquals stopping (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_terminated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_instance_sql_ha_history_states(
         self,
         *,
@@ -29608,6 +30681,146 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_instance_status_ok(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_ids: Optional[
+            "capo_ec2.types.instance_id_string_list.InstanceIdStringList"
+        ] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        include_all_instances: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_instance_status_result.DescribeInstanceStatusResult":
+        """Wait for instance_status_ok.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_ids: <p>The instance IDs.</p> <p>Default: Describes all your instances.</p> <p>Constraints: Maximum 100 explicitly specified instance IDs.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>availability-zone</code> - The Availability Zone of the instance.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the instance.</p> </li> <li> <p> <code>event.code</code> - The code for the scheduled event (<code>instance-reboot</code> | <code>system-reboot</code> | <code>system-maintenance</code> | <code>instance-retirement</code> | <code>instance-stop</code>).</p> </li> <li> <p> <code>event.description</code> - A description of the event.</p> </li> <li> <p> <code>event.instance-event-id</code> - The ID of the event whose date and time you are modifying.</p> </li> <li> <p> <code>event.not-after</code> - The latest end time for the scheduled event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p> <code>event.not-before</code> - The earliest start time for the scheduled event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p> <code>event.not-before-deadline</code> - The deadline for starting the event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p> <code>instance-state-code</code> - The code for the instance state, as a 16-bit unsigned integer. The high byte is used for internal purposes and should be ignored. The low byte is set based on the state represented. The valid values are 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).</p> </li> <li> <p> <code>instance-state-name</code> - The state of the instance (<code>pending</code> | <code>running</code> | <code>shutting-down</code> | <code>terminated</code> | <code>stopping</code> | <code>stopped</code>).</p> </li> <li> <p> <code>instance-status.reachability</code> - Filters on instance status where the name is <code>reachability</code> (<code>passed</code> | <code>failed</code> | <code>initializing</code> | <code>insufficient-data</code>).</p> </li> <li> <p> <code>instance-status.status</code> - The status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed instance.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the instance. Only valid for managed instances, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>system-status.reachability</code> - Filters on system status where the name is <code>reachability</code> (<code>passed</code> | <code>failed</code> | <code>initializing</code> | <code>insufficient-data</code>).</p> </li> <li> <p> <code>system-status.status</code> - The system status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li> <p> <code>attached-ebs-status.status</code> - The status of the attached EBS volume for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li> <p> <code>application-status.status</code> - The application status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> </ul>
+            include_all_instances: <p>When <code>true</code>, includes the health status for all instances. When <code>false</code>, includes the health status for running instances only.</p> <p>Default: <code>false</code> </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_instance_status_result.DescribeInstanceStatusResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_instance_status(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_ids=instance_ids,
+                    max_results=max_results,
+                    next_token=next_token,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    include_all_instances=include_all_instances,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "instance_statuses[].instance_status.status", op_output
+                ),
+                "allStringEquals",
+                "ok",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidInstanceID.NotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_status_ok", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_system_status_ok(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_ids: Optional[
+            "capo_ec2.types.instance_id_string_list.InstanceIdStringList"
+        ] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        include_all_instances: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_instance_status_result.DescribeInstanceStatusResult":
+        """Wait for system_status_ok.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_ids: <p>The instance IDs.</p> <p>Default: Describes all your instances.</p> <p>Constraints: Maximum 100 explicitly specified instance IDs.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>availability-zone</code> - The Availability Zone of the instance.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the instance.</p> </li> <li> <p> <code>event.code</code> - The code for the scheduled event (<code>instance-reboot</code> | <code>system-reboot</code> | <code>system-maintenance</code> | <code>instance-retirement</code> | <code>instance-stop</code>).</p> </li> <li> <p> <code>event.description</code> - A description of the event.</p> </li> <li> <p> <code>event.instance-event-id</code> - The ID of the event whose date and time you are modifying.</p> </li> <li> <p> <code>event.not-after</code> - The latest end time for the scheduled event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p> <code>event.not-before</code> - The earliest start time for the scheduled event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p> <code>event.not-before-deadline</code> - The deadline for starting the event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p> </li> <li> <p> <code>instance-state-code</code> - The code for the instance state, as a 16-bit unsigned integer. The high byte is used for internal purposes and should be ignored. The low byte is set based on the state represented. The valid values are 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).</p> </li> <li> <p> <code>instance-state-name</code> - The state of the instance (<code>pending</code> | <code>running</code> | <code>shutting-down</code> | <code>terminated</code> | <code>stopping</code> | <code>stopped</code>).</p> </li> <li> <p> <code>instance-status.reachability</code> - Filters on instance status where the name is <code>reachability</code> (<code>passed</code> | <code>failed</code> | <code>initializing</code> | <code>insufficient-data</code>).</p> </li> <li> <p> <code>instance-status.status</code> - The status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed instance.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the instance. Only valid for managed instances, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>system-status.reachability</code> - Filters on system status where the name is <code>reachability</code> (<code>passed</code> | <code>failed</code> | <code>initializing</code> | <code>insufficient-data</code>).</p> </li> <li> <p> <code>system-status.status</code> - The system status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li> <p> <code>attached-ebs-status.status</code> - The status of the attached EBS volume for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> <li> <p> <code>application-status.status</code> - The application status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p> </li> </ul>
+            include_all_instances: <p>When <code>true</code>, includes the health status for all instances. When <code>false</code>, includes the health status for running instances only.</p> <p>Default: <code>false</code> </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_instance_status_result.DescribeInstanceStatusResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_instance_status(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_ids=instance_ids,
+                    max_results=max_results,
+                    next_token=next_token,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    include_all_instances=include_all_instances,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("instance_statuses[].system_status.status", op_output),
+                "allStringEquals",
+                "ok",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("system_status_ok", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_instance_topology(
         self,
@@ -30006,6 +31219,77 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_internet_gateway_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_internet_gateways_max_results.DescribeInternetGatewaysMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        internet_gateway_ids: Optional[
+            "capo_ec2.types.internet_gateway_id_list.InternetGatewayIdList"
+        ] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_internet_gateways_result.DescribeInternetGatewaysResult":
+        """Wait for internet_gateway_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            internet_gateway_ids: <p>The IDs of the internet gateways.</p> <p>Default: Describes all your internet gateways.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.state</code> - The current state of the attachment between the gateway and the VPC (<code>available</code>). Present only if a VPC is attached.</p> </li> <li> <p> <code>attachment.vpc-id</code> - The ID of an attached VPC.</p> </li> <li> <p> <code>internet-gateway-id</code> - The ID of the Internet gateway.</p> </li> <li> <p> <code>owner-id</code> - The ID of the Amazon Web Services account that owns the internet gateway.</p> </li> <li> <p> <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_internet_gateways_result.DescribeInternetGatewaysResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_internet_gateways(  # noqa: F841
+                    config_overrides=config_overrides,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                    internet_gateway_ids=internet_gateway_ids,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "length(internet_gateways[].internet_gateway_id) > `0`", op_output
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidInternetGateway.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("internet_gateway_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_ipam_byoasn(
         self,
@@ -31172,6 +32456,72 @@ class AsyncEC2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_key_pair_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        key_names: Optional[
+            "capo_ec2.types.key_name_string_list.KeyNameStringList"
+        ] = None,
+        key_pair_ids: Optional[
+            "capo_ec2.types.key_pair_id_string_list.KeyPairIdStringList"
+        ] = None,
+        include_public_key: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_key_pairs_result.DescribeKeyPairsResult":
+        """Wait for key_pair_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            key_names: <p>The key pair names.</p> <p>Default: Describes all of your key pairs.</p>
+            key_pair_ids: <p>The IDs of the key pairs.</p>
+            include_public_key: <p>If <code>true</code>, the public key material is included in the response.</p> <p>Default: <code>false</code> </p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>key-pair-id</code> - The ID of the key pair.</p> </li> <li> <p> <code>fingerprint</code> - The fingerprint of the key pair.</p> </li> <li> <p> <code>key-name</code> - The name of the key pair.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_key_pairs_result.DescribeKeyPairsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_key_pairs(  # noqa: F841
+                    config_overrides=config_overrides,
+                    key_names=key_names,
+                    key_pair_ids=key_pair_ids,
+                    include_public_key=include_public_key,
+                    dry_run=dry_run,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(key_pairs[].key_name) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidKeyPair.NotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("key_pair_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_launch_templates(
         self,
@@ -32695,6 +34045,165 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_nat_gateway_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filter: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_nat_gateways_max_results.DescribeNatGatewaysMaxResults"
+        ] = None,
+        nat_gateway_ids: Optional[
+            "capo_ec2.types.nat_gateway_id_string_list.NatGatewayIdStringList"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_nat_gateways_result.DescribeNatGatewaysResult":
+        """Wait for nat_gateway_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filter: <p>The filters.</p> <ul> <li> <p> <code>nat-gateway-id</code> - The ID of the NAT gateway.</p> </li> <li> <p> <code>state</code> - The state of the NAT gateway (<code>pending</code> | <code>failed</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet in which the NAT gateway resides.</p> </li> <li> <p> <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC in which the NAT gateway resides.</p> </li> </ul>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            nat_gateway_ids: <p>The IDs of the NAT gateways.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_nat_gateways_result.DescribeNatGatewaysResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_nat_gateways(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filter=filter,
+                    max_results=max_results,
+                    nat_gateway_ids=nat_gateway_ids,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("nat_gateways[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("nat_gateways[].state", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "nat_gateway_available",
+                    "output NatGateways[].State anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("nat_gateways[].state", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "nat_gateway_available",
+                    "output NatGateways[].State anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("nat_gateways[].state", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "nat_gateway_available",
+                    "output NatGateways[].State anyStringEquals deleted (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "NatGatewayNotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("nat_gateway_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_nat_gateway_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filter: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_nat_gateways_max_results.DescribeNatGatewaysMaxResults"
+        ] = None,
+        nat_gateway_ids: Optional[
+            "capo_ec2.types.nat_gateway_id_string_list.NatGatewayIdStringList"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_nat_gateways_result.DescribeNatGatewaysResult | ServiceError":
+        """Wait for nat_gateway_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filter: <p>The filters.</p> <ul> <li> <p> <code>nat-gateway-id</code> - The ID of the NAT gateway.</p> </li> <li> <p> <code>state</code> - The state of the NAT gateway (<code>pending</code> | <code>failed</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet in which the NAT gateway resides.</p> </li> <li> <p> <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC in which the NAT gateway resides.</p> </li> </ul>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            nat_gateway_ids: <p>The IDs of the NAT gateways.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_nat_gateways_result.DescribeNatGatewaysResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_nat_gateways(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filter=filter,
+                    max_results=max_results,
+                    nat_gateway_ids=nat_gateway_ids,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("nat_gateways[].state", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "NatGatewayNotFound":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("nat_gateway_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_network_acls(
         self,
         *,
@@ -33719,6 +35228,81 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_network_interface_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_network_interfaces_max_results.DescribeNetworkInterfacesMaxResults"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        network_interface_ids: Optional[
+            "capo_ec2.types.network_interface_id_list.NetworkInterfaceIdList"
+        ] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_network_interfaces_result.DescribeNetworkInterfacesResult":
+        """Wait for network_interface_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. You cannot specify this parameter and the network interface IDs parameter in the same request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            network_interface_ids: <p>The network interface IDs.</p> <p>Default: Describes all your network interfaces.</p>
+            filters: <p>One or more filters.</p> <ul> <li> <p> <code>association.allocation-id</code> - The allocation ID returned when you allocated the Elastic IP address (IPv4) for your network interface.</p> </li> <li> <p> <code>association.association-id</code> - The association ID returned when the network interface was associated with an IPv4 address.</p> </li> <li> <p> <code>addresses.association.owner-id</code> - The owner ID of the addresses associated with the network interface.</p> </li> <li> <p> <code>addresses.association.public-ip</code> - The association ID returned when the network interface was associated with the Elastic IP address (IPv4).</p> </li> <li> <p> <code>addresses.primary</code> - Whether the private IPv4 address is the primary IP address associated with the network interface. </p> </li> <li> <p> <code>addresses.private-ip-address</code> - The private IPv4 addresses associated with the network interface.</p> </li> <li> <p> <code>association.ip-owner-id</code> - The owner of the Elastic IP address (IPv4) associated with the network interface.</p> </li> <li> <p> <code>association.public-ip</code> - The address of the Elastic IP address (IPv4) bound to the network interface.</p> </li> <li> <p> <code>association.public-dns-name</code> - The public DNS name for the network interface (IPv4).</p> </li> <li> <p> <code>attachment.attach-time</code> - The time that the network interface was attached to an instance.</p> </li> <li> <p> <code>attachment.attachment-id</code> - The ID of the interface attachment.</p> </li> <li> <p> <code>attachment.delete-on-termination</code> - Indicates whether the attachment is deleted when an instance is terminated.</p> </li> <li> <p> <code>attachment.device-index</code> - The device index to which the network interface is attached.</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>attachment.instance-owner-id</code> - The owner ID of the instance to which the network interface is attached.</p> </li> <li> <p> <code>attachment.status</code> - The status of the attachment (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone of the network interface.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone of the network interface.</p> </li> <li> <p> <code>description</code> - The description of the network interface.</p> </li> <li> <p> <code>group-id</code> - The ID of a security group associated with the network interface.</p> </li> <li> <p> <code>ipv6-addresses.ipv6-address</code> - An IPv6 address associated with the network interface.</p> </li> <li> <p> <code>interface-type</code> - The type of network interface (<code>api_gateway_managed</code> | <code>aws_codestar_connections_managed</code> | <code>branch</code> | <code>ec2_instance_connect_endpoint</code> | <code>efa</code> | <code>efa-only</code> | <code>efs</code> | <code>evs</code> | <code>gateway_load_balancer</code> | <code>gateway_load_balancer_endpoint</code> | <code>global_accelerator_managed</code> | <code>interface</code> | <code>iot_rules_managed</code> | <code>lambda</code> | <code>load_balancer</code> | <code>nat_gateway</code> | <code>network_load_balancer</code> | <code>quicksight</code> | <code>transit_gateway</code> | <code>trunk</code> | <code>vpc_endpoint</code>).</p> </li> <li> <p> <code>mac-address</code> - The MAC address of the network interface.</p> </li> <li> <p> <code>network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed network interface.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the network interface. Only valid for managed network interfaces, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the network interface owner.</p> </li> <li> <p> <code>private-dns-name</code> - The private DNS name of the network interface (IPv4).</p> </li> <li> <p> <code>private-ip-address</code> - The private IPv4 address or addresses of the network interface.</p> </li> <li> <p> <code>requester-id</code> - The alias or Amazon Web Services account ID of the principal or service that created the network interface.</p> </li> <li> <p> <code>requester-managed</code> - Indicates whether the network interface is being managed by an Amazon Web Services service (for example, Amazon Web Services Management Console, Auto Scaling, and so on).</p> </li> <li> <p> <code>source-dest-check</code> - Indicates whether the network interface performs source/destination checking. A value of <code>true</code> means checking is enabled, and <code>false</code> means checking is disabled. The value must be <code>false</code> for the network interface to perform network address translation (NAT) in your VPC. </p> </li> <li> <p> <code>status</code> - The status of the network interface. If the network interface is not attached to an instance, the status is <code>available</code>; if a network interface is attached to an instance the status is <code>in-use</code>.</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet for the network interface.</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC for the network interface.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_network_interfaces_result.DescribeNetworkInterfacesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_network_interfaces(  # noqa: F841
+                    config_overrides=config_overrides,
+                    next_token=next_token,
+                    max_results=max_results,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    network_interface_ids=network_interface_ids,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("network_interfaces[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidNetworkInterfaceID.NotFound"
+            ):
+                raise WaiterFailedError(
+                    "network_interface_available",
+                    "errorType=InvalidNetworkInterfaceID.NotFound (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("network_interface_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_outpost_lags(
         self,
@@ -35476,6 +37060,169 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_secondary_network_acl_association_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acl_associations_max_results.DescribeSecondaryNetworkAclAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_association_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_association_id_list.SecondaryNetworkAclAssociationIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acl_associations_result.DescribeSecondaryNetworkAclAssociationsResult":
+        """Wait for secondary_network_acl_association_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the association.</p> </li> <li> <p> <code>secondary-network-acl-association-arn</code> – The ARN of the association.</p> </li> <li> <p> <code>secondary-network-acl-association-id</code> – The ID of the association.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the association (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_acl_association_ids: <p>The IDs of the secondary network ACL associations.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_network_acl_associations_result.DescribeSecondaryNetworkAclAssociationsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_network_acl_associations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_network_acl_association_ids=secondary_network_acl_association_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "secondary_network_acl_associations[].state", op_output
+                ),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "secondary_network_acl_associations[].state", op_output
+                ),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_network_acl_association_create_complete",
+                    "output SecondaryNetworkAclAssociations[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidSecondaryNetworkAclAssociationId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_network_acl_association_create_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_secondary_network_acl_association_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acl_associations_max_results.DescribeSecondaryNetworkAclAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_association_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_association_id_list.SecondaryNetworkAclAssociationIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acl_associations_result.DescribeSecondaryNetworkAclAssociationsResult":
+        """Wait for secondary_network_acl_association_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the association.</p> </li> <li> <p> <code>secondary-network-acl-association-arn</code> – The ARN of the association.</p> </li> <li> <p> <code>secondary-network-acl-association-id</code> – The ID of the association.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the association (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_acl_association_ids: <p>The IDs of the secondary network ACL associations.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_network_acl_associations_result.DescribeSecondaryNetworkAclAssociationsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_network_acl_associations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_network_acl_association_ids=secondary_network_acl_association_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "secondary_network_acl_associations[].state", op_output
+                ),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "secondary_network_acl_associations[].state", op_output
+                ),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_network_acl_association_delete_complete",
+                    "output SecondaryNetworkAclAssociations[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_network_acl_association_delete_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_secondary_network_acl_entries(
         self,
         *,
@@ -35670,6 +37417,161 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_secondary_network_acl_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acls_max_results.DescribeSecondaryNetworkAclsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_id_list.SecondaryNetworkAclIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acls_result.DescribeSecondaryNetworkAclsResult":
+        """Wait for secondary_network_acl_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>address-type</code> – The address family of the secondary network ACL (<code>ipv4</code> | <code>ipv6</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-acl-arn</code> – The ARN of the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the secondary network ACL (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_acl_ids: <p>The IDs of the secondary network ACLs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_network_acls_result.DescribeSecondaryNetworkAclsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_network_acls(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_network_acl_ids=secondary_network_acl_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("secondary_network_acls[].state", op_output),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_network_acls[].state", op_output),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_network_acl_create_complete",
+                    "output SecondaryNetworkAcls[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidSecondaryNetworkAclId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_network_acl_create_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_secondary_network_acl_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_network_acls_max_results.DescribeSecondaryNetworkAclsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_acl_ids: Optional[
+            "capo_ec2.types.secondary_network_acl_id_list.SecondaryNetworkAclIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_network_acls_result.DescribeSecondaryNetworkAclsResult":
+        """Wait for secondary_network_acl_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>address-type</code> – The address family of the secondary network ACL (<code>ipv4</code> | <code>ipv6</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-acl-arn</code> – The ARN of the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-acl-id</code> – The ID of the secondary network ACL.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the secondary network ACL (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_acl_ids: <p>The IDs of the secondary network ACLs.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_network_acls_result.DescribeSecondaryNetworkAclsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_network_acls(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_network_acl_ids=secondary_network_acl_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("secondary_network_acls[].state", op_output),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_network_acls[].state", op_output),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_network_acl_delete_complete",
+                    "output SecondaryNetworkAcls[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_network_acl_delete_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_secondary_networks(
         self,
         *,
@@ -35776,6 +37678,161 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_secondary_network_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_networks_max_results.DescribeSecondaryNetworksMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_ids: Optional[
+            "capo_ec2.types.secondary_network_id_list.SecondaryNetworkIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_networks_result.DescribeSecondaryNetworksResult":
+        """Wait for secondary_network_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>availability-zone</code> – The Availability Zone of the secondary network.</p> </li> <li> <p> <code>availability-zone-id</code> – The ID of the Availability Zone of the secondary network.</p> </li> <li> <p> <code>default-native-vlan</code> – The default native VLAN ID of the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-arn</code> – The ARN of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the secondary network (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>vlan-mode</code> – The VLAN mode of the secondary network (<code>access</code>).</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_ids: <p>The IDs of the secondary networks.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_networks_result.DescribeSecondaryNetworksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_networks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_network_ids=secondary_network_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("secondary_networks[].state", op_output),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_networks[].state", op_output),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_network_create_complete",
+                    "output SecondaryNetworks[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidSecondaryNetworkId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_network_create_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_secondary_network_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_networks_max_results.DescribeSecondaryNetworksMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_network_ids: Optional[
+            "capo_ec2.types.secondary_network_id_list.SecondaryNetworkIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_networks_result.DescribeSecondaryNetworksResult":
+        """Wait for secondary_network_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>availability-zone</code> – The Availability Zone of the secondary network.</p> </li> <li> <p> <code>availability-zone-id</code> – The ID of the Availability Zone of the secondary network.</p> </li> <li> <p> <code>default-native-vlan</code> – The default native VLAN ID of the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary network.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary network.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-arn</code> – The ARN of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the secondary network (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>vlan-mode</code> – The VLAN mode of the secondary network (<code>access</code>).</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_network_ids: <p>The IDs of the secondary networks.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_networks_result.DescribeSecondaryNetworksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_networks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_network_ids=secondary_network_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("secondary_networks[].state", op_output),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_networks[].state", op_output),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_network_delete_complete",
+                    "output SecondaryNetworks[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_network_delete_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_secondary_subnets(
         self,
         *,
@@ -35877,6 +37934,170 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_secondary_subnet_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_subnets_max_results.DescribeSecondarySubnetsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_subnet_ids: Optional[
+            "capo_ec2.types.secondary_subnet_id_list.SecondarySubnetIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_subnets_result.DescribeSecondarySubnetsResult":
+        """Wait for secondary_subnet_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.association-id</code> – The association ID for an IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.ipv6-cidr-block</code> – An IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.state</code> – The state of an IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary subnet.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>secondary-subnet-arn</code> – The ARN of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_subnet_ids: <p>The IDs of the secondary subnets.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_subnets_result.DescribeSecondarySubnetsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_subnets(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_subnet_ids=secondary_subnet_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("secondary_subnets[].state", op_output),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_subnets[].state", op_output),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_subnet_create_complete",
+                    "output SecondarySubnets[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_subnets[].state", op_output),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_subnet_create_complete",
+                    "output SecondarySubnets[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidSecondarySubnetId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_subnet_create_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_secondary_subnet_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_secondary_subnets_max_results.DescribeSecondarySubnetsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        secondary_subnet_ids: Optional[
+            "capo_ec2.types.secondary_subnet_id_list.SecondarySubnetIdList"
+        ] = None,
+    ) -> "capo_ec2.types.describe_secondary_subnets_result.DescribeSecondarySubnetsResult":
+        """Wait for secondary_subnet_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.association-id</code> – The association ID for an IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.ipv6-cidr-block</code> – An IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.state</code> – The state of an IPv6 CIDR block associated with the secondary subnet.</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary subnet.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>secondary-subnet-arn</code> – The ARN of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+            secondary_subnet_ids: <p>The IDs of the secondary subnets.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_secondary_subnets_result.DescribeSecondarySubnetsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_secondary_subnets(  # noqa: F841
+                    config_overrides=config_overrides,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                    secondary_subnet_ids=secondary_subnet_ids,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("secondary_subnets[].state", op_output),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("secondary_subnets[].state", op_output),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "secondary_subnet_delete_complete",
+                    "output SecondarySubnets[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "secondary_subnet_delete_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_security_group_references(
         self,
@@ -36145,6 +38366,77 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_security_group_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        group_ids: Optional[
+            "capo_ec2.types.group_id_string_list.GroupIdStringList"
+        ] = None,
+        group_names: Optional[
+            "capo_ec2.types.group_name_string_list.GroupNameStringList"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_security_groups_max_results.DescribeSecurityGroupsMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_security_groups_result.DescribeSecurityGroupsResult":
+        """Wait for security_group_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            group_ids: <p>The IDs of the security groups. Required for security groups in a nondefault VPC.</p> <p>Default: Describes all of your security groups.</p>
+            group_names: <p>[Default VPC] The names of the security groups. You can specify either the security group name or the security group ID.</p> <p>Default: Describes all of your security groups.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. This value can be between 5 and 1000. If this parameter is not specified, then all items are returned. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. If using multiple filters for rules, the results include security groups for which any combination of rules - not necessarily a single rule - match all filters.</p> <ul> <li> <p> <code>description</code> - The description of the security group.</p> </li> <li> <p> <code>egress.ip-permission.cidr</code> - An IPv4 CIDR block for an outbound security group rule.</p> </li> <li> <p> <code>egress.ip-permission.from-port</code> - For an outbound rule, the start of port range for the TCP and UDP protocols, or an ICMP type number.</p> </li> <li> <p> <code>egress.ip-permission.group-id</code> - The ID of a security group that has been referenced in an outbound security group rule.</p> </li> <li> <p> <code>egress.ip-permission.group-name</code> - The name of a security group that is referenced in an outbound security group rule.</p> </li> <li> <p> <code>egress.ip-permission.ipv6-cidr</code> - An IPv6 CIDR block for an outbound security group rule.</p> </li> <li> <p> <code>egress.ip-permission.prefix-list-id</code> - The ID of a prefix list to which a security group rule allows outbound access.</p> </li> <li> <p> <code>egress.ip-permission.protocol</code> - The IP protocol for an outbound security group rule (<code>tcp</code> | <code>udp</code> | <code>icmp</code>, a protocol number, or -1 for all protocols).</p> </li> <li> <p> <code>egress.ip-permission.to-port</code> - For an outbound rule, the end of port range for the TCP and UDP protocols, or an ICMP code.</p> </li> <li> <p> <code>egress.ip-permission.user-id</code> - The ID of an Amazon Web Services account that has been referenced in an outbound security group rule.</p> </li> <li> <p> <code>group-id</code> - The ID of the security group. </p> </li> <li> <p> <code>group-name</code> - The name of the security group.</p> </li> <li> <p> <code>ip-permission.cidr</code> - An IPv4 CIDR block for an inbound security group rule.</p> </li> <li> <p> <code>ip-permission.from-port</code> - For an inbound rule, the start of port range for the TCP and UDP protocols, or an ICMP type number.</p> </li> <li> <p> <code>ip-permission.group-id</code> - The ID of a security group that has been referenced in an inbound security group rule.</p> </li> <li> <p> <code>ip-permission.group-name</code> - The name of a security group that is referenced in an inbound security group rule.</p> </li> <li> <p> <code>ip-permission.ipv6-cidr</code> - An IPv6 CIDR block for an inbound security group rule.</p> </li> <li> <p> <code>ip-permission.prefix-list-id</code> - The ID of a prefix list from which a security group rule allows inbound access.</p> </li> <li> <p> <code>ip-permission.protocol</code> - The IP protocol for an inbound security group rule (<code>tcp</code> | <code>udp</code> | <code>icmp</code>, a protocol number, or -1 for all protocols).</p> </li> <li> <p> <code>ip-permission.to-port</code> - For an inbound rule, the end of port range for the TCP and UDP protocols, or an ICMP code.</p> </li> <li> <p> <code>ip-permission.user-id</code> - The ID of an Amazon Web Services account that has been referenced in an inbound security group rule.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the owner of the security group.</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC specified when the security group was created.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_security_groups_result.DescribeSecurityGroupsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_security_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    group_ids=group_ids,
+                    group_names=group_names,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(security_groups[].group_id) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidGroup.NotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("security_group_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_security_group_vpc_associations(
         self,
         *,
@@ -36230,6 +38522,166 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_security_group_vpc_association_associated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_security_group_vpc_associations_max_results.DescribeSecurityGroupVpcAssociationsMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_security_group_vpc_associations_result.DescribeSecurityGroupVpcAssociationsResult":
+        """Wait for security_group_vpc_association_associated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Security group VPC association filters.</p> <ul> <li> <p> <code>group-id</code>: The security group ID.</p> </li> <li> <p> <code>group-owner-id</code>: The group owner ID.</p> </li> <li> <p> <code>state</code>: The state of the association.</p> </li> <li> <p> <code>vpc-id</code>: The ID of the associated VPC.</p> </li> <li> <p> <code>vpc-owner-id</code>: The account ID of the VPC owner.</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_security_group_vpc_associations_result.DescribeSecurityGroupVpcAssociationsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_security_group_vpc_associations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("security_group_vpc_associations[].state", op_output),
+                "allStringEquals",
+                "associated",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("security_group_vpc_associations[].state", op_output),
+                "anyStringEquals",
+                "associating",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("security_group_vpc_associations[].state", op_output),
+                "anyStringEquals",
+                "association-failed",
+            ):
+                raise WaiterFailedError(
+                    "security_group_vpc_association_associated",
+                    "output SecurityGroupVpcAssociations[].State anyStringEquals association-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "security_group_vpc_association_associated", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_security_group_vpc_association_disassociated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_security_group_vpc_associations_max_results.DescribeSecurityGroupVpcAssociationsMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_security_group_vpc_associations_result.DescribeSecurityGroupVpcAssociationsResult":
+        """Wait for security_group_vpc_association_disassociated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Security group VPC association filters.</p> <ul> <li> <p> <code>group-id</code>: The security group ID.</p> </li> <li> <p> <code>group-owner-id</code>: The group owner ID.</p> </li> <li> <p> <code>state</code>: The state of the association.</p> </li> <li> <p> <code>vpc-id</code>: The ID of the associated VPC.</p> </li> <li> <p> <code>vpc-owner-id</code>: The account ID of the VPC owner.</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_security_group_vpc_associations_result.DescribeSecurityGroupVpcAssociationsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_security_group_vpc_associations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("security_group_vpc_associations[].state", op_output),
+                "allStringEquals",
+                "disassociated",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("security_group_vpc_associations[].state", op_output),
+                "anyStringEquals",
+                "disassociating",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("security_group_vpc_associations[].state", op_output),
+                "anyStringEquals",
+                "disassociation-failed",
+            ):
+                raise WaiterFailedError(
+                    "security_group_vpc_association_disassociated",
+                    "output SecurityGroupVpcAssociations[].State anyStringEquals disassociation-failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "length(security_group_vpc_associations[]) == `0`", op_output
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "security_group_vpc_association_disassociated", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_service_link_virtual_interfaces(
         self,
@@ -36476,6 +38928,85 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_snapshot_completed(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        owner_ids: Optional["capo_ec2.types.owner_string_list.OwnerStringList"] = None,
+        restorable_by_user_ids: Optional[
+            "capo_ec2.types.restorable_by_string_list.RestorableByStringList"
+        ] = None,
+        snapshot_ids: Optional[
+            "capo_ec2.types.snapshot_id_string_list.SnapshotIdStringList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_snapshots_result.DescribeSnapshotsResult":
+        """Wait for snapshot_completed.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            owner_ids: <p>Scopes the results to snapshots with the specified owners. You can specify a combination of Amazon Web Services account IDs, <code>self</code>, and <code>amazon</code>.</p>
+            restorable_by_user_ids: <p>The IDs of the Amazon Web Services accounts that can create volumes from the snapshot.</p>
+            snapshot_ids: <p>The snapshot IDs.</p> <p>Default: Describes the snapshots for which you have create volume permissions.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>description</code> - A description of the snapshot.</p> </li> <li> <p> <code>encrypted</code> - Indicates whether the snapshot is encrypted (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>owner-alias</code> - The owner alias, from an Amazon-maintained list (<code>amazon</code>). This is not the user-configured Amazon Web Services account alias set using the IAM console. We recommend that you use the related parameter instead of this filter.</p> </li> <li> <p> <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the related parameter instead of this filter.</p> </li> <li> <p> <code>progress</code> - The progress of the snapshot, as a percentage (for example, 80%).</p> </li> <li> <p> <code>snapshot-id</code> - The snapshot ID.</p> </li> <li> <p> <code>start-time</code> - The time stamp when the snapshot was initiated.</p> </li> <li> <p> <code>status</code> - The status of the snapshot (<code>pending</code> | <code>completed</code> | <code>error</code>).</p> </li> <li> <p> <code>storage-tier</code> - The storage tier of the snapshot (<code>archive</code> | <code>standard</code>).</p> </li> <li> <p> <code>transfer-type</code> - The type of operation used to create the snapshot (<code>time-based</code> | <code>standard</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>volume-id</code> - The ID of the volume the snapshot is for.</p> </li> <li> <p> <code>volume-size</code> - The size of the volume, in GiB.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_snapshots_result.DescribeSnapshotsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_snapshots(  # noqa: F841
+                    config_overrides=config_overrides,
+                    max_results=max_results,
+                    next_token=next_token,
+                    owner_ids=owner_ids,
+                    restorable_by_user_ids=restorable_by_user_ids,
+                    snapshot_ids=snapshot_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("snapshots[].state", op_output),
+                "allStringEquals",
+                "completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("snapshots[].state", op_output),
+                "anyStringEquals",
+                "error",
+            ):
+                raise WaiterFailedError(
+                    "snapshot_completed",
+                    "output Snapshots[].State anyStringEquals error (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("snapshot_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_snapshot_tier_status(
         self,
@@ -36974,6 +39505,117 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_spot_instance_request_fulfilled(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        spot_instance_request_ids: Optional[
+            "capo_ec2.types.spot_instance_request_id_list.SpotInstanceRequestIdList"
+        ] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_spot_instance_requests_result.DescribeSpotInstanceRequestsResult":
+        """Wait for spot_instance_request_fulfilled.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            spot_instance_request_ids: <p>The IDs of the Spot Instance requests.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>availability-zone-group</code> - The Availability Zone group.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the Spot Instance request was created.</p> </li> <li> <p> <code>fault-code</code> - The fault code related to the request.</p> </li> <li> <p> <code>fault-message</code> - The fault message related to the request.</p> </li> <li> <p> <code>instance-id</code> - The ID of the instance that fulfilled the request.</p> </li> <li> <p> <code>launch-group</code> - The Spot Instance launch group.</p> </li> <li> <p> <code>launch.block-device-mapping.delete-on-termination</code> - Indicates whether the EBS volume is deleted on instance termination.</p> </li> <li> <p> <code>launch.block-device-mapping.device-name</code> - The device name for the volume in the block device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p> </li> <li> <p> <code>launch.block-device-mapping.snapshot-id</code> - The ID of the snapshot for the EBS volume.</p> </li> <li> <p> <code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p> </li> <li> <p> <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p> </li> <li> <p> <code>launch.group-id</code> - The ID of the security group for the instance.</p> </li> <li> <p> <code>launch.group-name</code> - The name of the security group for the instance.</p> </li> <li> <p> <code>launch.image-id</code> - The ID of the AMI.</p> </li> <li> <p> <code>launch.instance-type</code> - The type of instance (for example, <code>m3.medium</code>).</p> </li> <li> <p> <code>launch.kernel-id</code> - The kernel ID.</p> </li> <li> <p> <code>launch.key-name</code> - The name of the key pair the instance launched with.</p> </li> <li> <p> <code>launch.monitoring-enabled</code> - Whether detailed monitoring is enabled for the Spot Instance.</p> </li> <li> <p> <code>launch.ramdisk-id</code> - The RAM disk ID.</p> </li> <li> <p> <code>launched-availability-zone</code> - The Availability Zone in which the request is launched.</p> </li> <li> <p> <code>launched-availability-zone-id</code> - The ID of the Availability Zone in which the request is launched.</p> </li> <li> <p> <code>network-interface.addresses.primary</code> - Indicates whether the IP address is the primary private IP address.</p> </li> <li> <p> <code>network-interface.delete-on-termination</code> - Indicates whether the network interface is deleted when the instance is terminated.</p> </li> <li> <p> <code>network-interface.description</code> - A description of the network interface.</p> </li> <li> <p> <code>network-interface.device-index</code> - The index of the device for the network interface attachment on the instance.</p> </li> <li> <p> <code>network-interface.group-id</code> - The ID of the security group associated with the network interface.</p> </li> <li> <p> <code>network-interface.network-interface-id</code> - The ID of the network interface.</p> </li> <li> <p> <code>network-interface.private-ip-address</code> - The primary private IP address of the network interface.</p> </li> <li> <p> <code>network-interface.subnet-id</code> - The ID of the subnet for the instance.</p> </li> <li> <p> <code>product-description</code> - The product description associated with the instance (<code>Linux/UNIX</code> | <code>Windows</code>).</p> </li> <li> <p> <code>spot-instance-request-id</code> - The Spot Instance request ID.</p> </li> <li> <p> <code>spot-price</code> - The maximum hourly price for any Spot Instance launched to fulfill the request.</p> </li> <li> <p> <code>state</code> - The state of the Spot Instance request (<code>open</code> | <code>active</code> | <code>closed</code> | <code>cancelled</code> | <code>failed</code>). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html">Spot request status</a> in the <i>Amazon EC2 User Guide</i>.</p> </li> <li> <p> <code>status-code</code> - The short code describing the most recent evaluation of your Spot Instance request.</p> </li> <li> <p> <code>status-message</code> - The message explaining the status of the Spot Instance request.</p> </li> <li> <p> <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> - The type of Spot Instance request (<code>one-time</code> | <code>persistent</code>).</p> </li> <li> <p> <code>valid-from</code> - The start date of the request.</p> </li> <li> <p> <code>valid-until</code> - The end date of the request.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_spot_instance_requests_result.DescribeSpotInstanceRequestsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_spot_instance_requests(  # noqa: F841
+                    config_overrides=config_overrides,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                    spot_instance_request_ids=spot_instance_request_ids,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("spot_instance_requests[].status.code", op_output),
+                "allStringEquals",
+                "fulfilled",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("spot_instance_requests[].status.code", op_output),
+                "allStringEquals",
+                "request-canceled-and-instance-running",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("spot_instance_requests[].status.code", op_output),
+                "anyStringEquals",
+                "schedule-expired",
+            ):
+                raise WaiterFailedError(
+                    "spot_instance_request_fulfilled",
+                    "output SpotInstanceRequests[].Status.Code anyStringEquals schedule-expired (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("spot_instance_requests[].status.code", op_output),
+                "anyStringEquals",
+                "canceled-before-fulfillment",
+            ):
+                raise WaiterFailedError(
+                    "spot_instance_request_fulfilled",
+                    "output SpotInstanceRequests[].Status.Code anyStringEquals canceled-before-fulfillment (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("spot_instance_requests[].status.code", op_output),
+                "anyStringEquals",
+                "bad-parameters",
+            ):
+                raise WaiterFailedError(
+                    "spot_instance_request_fulfilled",
+                    "output SpotInstanceRequests[].Status.Code anyStringEquals bad-parameters (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("spot_instance_requests[].status.code", op_output),
+                "anyStringEquals",
+                "system-error",
+            ):
+                raise WaiterFailedError(
+                    "spot_instance_request_fulfilled",
+                    "output SpotInstanceRequests[].Status.Code anyStringEquals system-error (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidSpotInstanceRequestID.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "spot_instance_request_fulfilled", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_spot_price_history(
         self,
         *,
@@ -37294,6 +39936,91 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_store_image_task_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        image_ids: Optional["capo_ec2.types.image_id_list.ImageIdList"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_store_image_tasks_request_max_results.DescribeStoreImageTasksRequestMaxResults"
+        ] = None,
+    ) -> (
+        "capo_ec2.types.describe_store_image_tasks_result.DescribeStoreImageTasksResult"
+    ):
+        """Wait for store_image_task_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_ids: <p>The AMI IDs for which to show progress. Up to 20 AMI IDs can be included in a request.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>task-state</code> - Returns tasks in a certain state (<code>InProgress</code> | <code>Completed</code> | <code>Failed</code>)</p> </li> <li> <p> <code>bucket</code> - Returns task information for tasks that targeted a specific bucket. For the filter value, specify the bucket name.</p> </li> </ul> <note> <p>When you specify the <code>ImageIds</code> parameter, any filters that you specify are ignored. To use the filters, you must remove the <code>ImageIds</code> parameter.</p> </note>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p> <p>You cannot specify this parameter and the <code>ImageIds</code> parameter in the same call.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_store_image_tasks_result.DescribeStoreImageTasksResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_store_image_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    image_ids=image_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "store_image_task_results[].store_task_state", op_output
+                ),
+                "allStringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "store_image_task_results[].store_task_state", op_output
+                ),
+                "anyStringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "store_image_task_complete",
+                    "output StoreImageTaskResults[].StoreTaskState anyStringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "store_image_task_results[].store_task_state", op_output
+                ),
+                "anyStringEquals",
+                "InProgress",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("store_image_task_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_subnets(
         self,
         *,
@@ -37395,6 +40122,70 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_subnet_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        subnet_ids: Optional[
+            "capo_ec2.types.subnet_id_string_list.SubnetIdStringList"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_subnets_max_results.DescribeSubnetsMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_subnets_result.DescribeSubnetsResult":
+        """Wait for subnet_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters.</p> <ul> <li> <p> <code>availability-zone</code> - The Availability Zone for the subnet. You can also use <code>availabilityZone</code> as the filter name.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone for the subnet. You can also use <code>availabilityZoneId</code> as the filter name.</p> </li> <li> <p> <code>available-ip-address-count</code> - The number of IPv4 addresses in the subnet that are available.</p> </li> <li> <p> <code>cidr-block</code> - The IPv4 CIDR block of the subnet. The CIDR block you specify must exactly match the subnet's CIDR block for information to be returned for the subnet. You can also use <code>cidr</code> or <code>cidrBlock</code> as the filter names.</p> </li> <li> <p> <code>customer-owned-ipv4-pool</code> - The customer-owned IPv4 address pool associated with the subnet.</p> </li> <li> <p> <code>default-for-az</code> - Indicates whether this is the default subnet for the Availability Zone (<code>true</code> | <code>false</code>). You can also use <code>defaultForAz</code> as the filter name.</p> </li> <li> <p> <code>enable-dns64</code> - Indicates whether DNS queries made to the Amazon-provided DNS Resolver in this subnet should return synthetic IPv6 addresses for IPv4-only destinations.</p> </li> <li> <p> <code>enable-lni-at-device-index</code> - Indicates the device position for local network interfaces in this subnet. For example, <code>1</code> indicates local network interfaces in this subnet are the secondary network interface (eth1). </p> </li> <li> <p> <code>ipv6-cidr-block-association.ipv6-cidr-block</code> - An IPv6 CIDR block associated with the subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.association-id</code> - An association ID for an IPv6 CIDR block associated with the subnet.</p> </li> <li> <p> <code>ipv6-cidr-block-association.state</code> - The state of an IPv6 CIDR block associated with the subnet.</p> </li> <li> <p> <code>ipv6-native</code> - Indicates whether this is an IPv6 only subnet (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>map-customer-owned-ip-on-launch</code> - Indicates whether a network interface created in this subnet (including a network interface created by <a>RunInstances</a>) receives a customer-owned IPv4 address.</p> </li> <li> <p> <code>map-public-ip-on-launch</code> - Indicates whether instances launched in this subnet receive a public IPv4 address.</p> </li> <li> <p> <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p> </li> <li> <p> <code>owner-id</code> - The ID of the Amazon Web Services account that owns the subnet.</p> </li> <li> <p> <code>private-dns-name-options-on-launch.hostname-type</code> - The type of hostname to assign to instances in the subnet at launch. For IPv4-only and dual-stack (IPv4 and IPv6) subnets, an instance DNS name can be based on the instance IPv4 address (ip-name) or the instance ID (resource-name). For IPv6 only subnets, an instance DNS name must be based on the instance ID (resource-name).</p> </li> <li> <p> <code>private-dns-name-options-on-launch.enable-resource-name-dns-a-record</code> - Indicates whether to respond to DNS queries for instance hostnames with DNS A records.</p> </li> <li> <p> <code>private-dns-name-options-on-launch.enable-resource-name-dns-aaaa-record</code> - Indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records.</p> </li> <li> <p> <code>state</code> - The state of the subnet (<code>pending</code> | <code>available</code>).</p> </li> <li> <p> <code>subnet-arn</code> - The Amazon Resource Name (ARN) of the subnet.</p> </li> <li> <p> <code>subnet-id</code> - The ID of the subnet.</p> </li> <li> <p> <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC for the subnet.</p> </li> </ul>
+            subnet_ids: <p>The IDs of the subnets.</p> <p>Default: Describes all your subnets.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_subnets_result.DescribeSubnetsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_subnets(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    subnet_ids=subnet_ids,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("subnets[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("subnet_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_tags(
         self,
@@ -39874,6 +42665,176 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_virtual_edge_network_gateway_route_table_association_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_association_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_association_id_list.VirtualEdgeNetworkGatewayRouteTableAssociationIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult":
+        """Wait for virtual_edge_network_gateway_route_table_association_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_gateway_route_table_association_ids: <p>The IDs of the virtual edge network gateway route table associations.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>bgp-options.route-filter.max-prefix-length</code> – The maximum prefix length in the route filter of the association.</p> </li> <li> <p> <code>bgp-options.route-propagation-enabled</code> – Indicates whether route propagation is enabled for the association (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the association.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the association (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-association-arn</code> – The ARN of the association.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-association-id</code> – The ID of the association.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the virtual edge network gateway route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_gateway_route_table_associations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_gateway_route_table_association_ids=virtual_edge_network_gateway_route_table_association_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_table_associations[].state",
+                    op_output,
+                ),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_table_associations[].state",
+                    op_output,
+                ),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_gateway_route_table_association_create_complete",
+                    "output VirtualEdgeNetworkGatewayRouteTableAssociations[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code
+                == "InvalidVirtualEdgeNetworkGatewayRouteTableAssociationId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_gateway_route_table_association_create_complete",
+                    max_wait_time,
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_virtual_edge_network_gateway_route_table_association_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_association_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_association_id_list.VirtualEdgeNetworkGatewayRouteTableAssociationIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_max_results.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult":
+        """Wait for virtual_edge_network_gateway_route_table_association_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_gateway_route_table_association_ids: <p>The IDs of the virtual edge network gateway route table associations.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>bgp-options.route-filter.max-prefix-length</code> – The maximum prefix length in the route filter of the association.</p> </li> <li> <p> <code>bgp-options.route-propagation-enabled</code> – Indicates whether route propagation is enabled for the association (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the association.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the association (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-association-arn</code> – The ARN of the association.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-association-id</code> – The ID of the association.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the virtual edge network gateway route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_gateway_route_table_associations_result.DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_gateway_route_table_associations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_gateway_route_table_association_ids=virtual_edge_network_gateway_route_table_association_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_table_associations[].state",
+                    op_output,
+                ),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_table_associations[].state",
+                    op_output,
+                ),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_gateway_route_table_association_delete_complete",
+                    "output VirtualEdgeNetworkGatewayRouteTableAssociations[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_gateway_route_table_association_delete_complete",
+                    max_wait_time,
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_virtual_edge_network_gateway_route_table_fib(
         self,
         *,
@@ -40191,6 +43152,172 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_virtual_edge_network_gateway_route_table_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id_list.VirtualEdgeNetworkGatewayRouteTableIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_max_results.DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result.DescribeVirtualEdgeNetworkGatewayRouteTablesResult":
+        """Wait for virtual_edge_network_gateway_route_table_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_gateway_route_table_ids: <p>The IDs of the virtual edge network gateway route tables.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route table.</p> </li> <li> <p> <code>state</code> – The state of the route table (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-arn</code> – The ARN of the route table.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result.DescribeVirtualEdgeNetworkGatewayRouteTablesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_gateway_route_tables(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_gateway_route_table_ids=virtual_edge_network_gateway_route_table_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_tables[].state", op_output
+                ),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_tables[].state", op_output
+                ),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_gateway_route_table_create_complete",
+                    "output VirtualEdgeNetworkGatewayRouteTables[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code
+                == "InvalidVirtualEdgeNetworkGatewayRouteTableId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_gateway_route_table_create_complete",
+                    max_wait_time,
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_virtual_edge_network_gateway_route_table_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_gateway_route_table_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_route_table_id_list.VirtualEdgeNetworkGatewayRouteTableIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_max_results.DescribeVirtualEdgeNetworkGatewayRouteTablesMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result.DescribeVirtualEdgeNetworkGatewayRouteTablesResult":
+        """Wait for virtual_edge_network_gateway_route_table_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_gateway_route_table_ids: <p>The IDs of the virtual edge network gateway route tables.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route table.</p> </li> <li> <p> <code>state</code> – The state of the route table (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-arn</code> – The ARN of the route table.</p> </li> <li> <p> <code>virtual-edge-network-gateway-route-table-id</code> – The ID of the route table.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_gateway_route_tables_result.DescribeVirtualEdgeNetworkGatewayRouteTablesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_gateway_route_tables(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_gateway_route_table_ids=virtual_edge_network_gateway_route_table_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_tables[].state", op_output
+                ),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_gateway_route_tables[].state", op_output
+                ),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_gateway_route_table_delete_complete",
+                    "output VirtualEdgeNetworkGatewayRouteTables[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_gateway_route_table_delete_complete",
+                    max_wait_time,
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_virtual_edge_network_gateways(
         self,
         *,
@@ -40294,6 +43421,161 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_virtual_edge_network_gateway_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_gateway_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id_list.VirtualEdgeNetworkGatewayIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateways_max_results.DescribeVirtualEdgeNetworkGatewaysMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateways_result.DescribeVirtualEdgeNetworkGatewaysResult":
+        """Wait for virtual_edge_network_gateway_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_gateway_ids: <p>The IDs of the virtual edge network gateways.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the virtual edge network gateway.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the virtual edge network gateway (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-arn</code> – The ARN of the virtual edge network gateway.</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_gateways_result.DescribeVirtualEdgeNetworkGatewaysResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_gateways(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_gateway_ids=virtual_edge_network_gateway_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("virtual_edge_network_gateways[].state", op_output),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("virtual_edge_network_gateways[].state", op_output),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_gateway_create_complete",
+                    "output VirtualEdgeNetworkGateways[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidVirtualEdgeNetworkGatewayId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_gateway_create_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_virtual_edge_network_gateway_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_gateway_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_gateway_id_list.VirtualEdgeNetworkGatewayIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_gateways_max_results.DescribeVirtualEdgeNetworkGatewaysMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_gateways_result.DescribeVirtualEdgeNetworkGatewaysResult":
+        """Wait for virtual_edge_network_gateway_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_gateway_ids: <p>The IDs of the virtual edge network gateways.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the virtual edge network gateway.</p> </li> <li> <p> <code>secondary-network-id</code> – The ID of the secondary network.</p> </li> <li> <p> <code>state</code> – The state of the virtual edge network gateway (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>update-in-progress</code> | <code>update-complete</code> | <code>update-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-gateway-arn</code> – The ARN of the virtual edge network gateway.</p> </li> <li> <p> <code>virtual-edge-network-gateway-id</code> – The ID of the virtual edge network gateway.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_gateways_result.DescribeVirtualEdgeNetworkGatewaysResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_gateways(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_gateway_ids=virtual_edge_network_gateway_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("virtual_edge_network_gateways[].state", op_output),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("virtual_edge_network_gateways[].state", op_output),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_gateway_delete_complete",
+                    "output VirtualEdgeNetworkGateways[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_gateway_delete_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_virtual_edge_network_route_server_peers(
         self,
@@ -40401,6 +43683,172 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_virtual_edge_network_route_server_peer_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_route_server_peer_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_id_list.VirtualEdgeNetworkRouteServerPeerIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_route_server_peers_max_results.DescribeVirtualEdgeNetworkRouteServerPeersMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_route_server_peers_result.DescribeVirtualEdgeNetworkRouteServerPeersResult":
+        """Wait for virtual_edge_network_route_server_peer_create_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_route_server_peer_ids: <p>The IDs of the route server peers.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>amazon-side-asn</code> – The ASN for the Amazon side of the BGP session.</p> </li> <li> <p> <code>bgp-options.bfd-configuration.duration</code> – The BFD duration, in milliseconds.</p> </li> <li> <p> <code>bgp-options.bfd-configuration.multiplier</code> – The BFD multiplier.</p> </li> <li> <p> <code>bgp-options.peer-asn</code> – The ASN of the peer.</p> </li> <li> <p> <code>bgp-options.peer-liveness-detection</code> – The liveness detection method for the peer (<code>bgp-keepalive</code> | <code>bfd</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route server peer.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the route server peer (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-route-server-peer-arn</code> – The ARN of the route server peer.</p> </li> <li> <p> <code>virtual-edge-network-route-server-peer-id</code> – The ID of the route server peer.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_route_server_peers_result.DescribeVirtualEdgeNetworkRouteServerPeersResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_route_server_peers(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_route_server_peer_ids=virtual_edge_network_route_server_peer_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_route_server_peers[].state", op_output
+                ),
+                "allStringEquals",
+                "create-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_route_server_peers[].state", op_output
+                ),
+                "anyStringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_route_server_peer_create_complete",
+                    "output VirtualEdgeNetworkRouteServerPeers[].State anyStringEquals create-failed (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code
+                == "InvalidVirtualEdgeNetworkRouteServerPeerId.NotFound"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_route_server_peer_create_complete",
+                    max_wait_time,
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_virtual_edge_network_route_server_peer_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        virtual_edge_network_route_server_peer_ids: Optional[
+            "capo_ec2.types.virtual_edge_network_route_server_peer_id_list.VirtualEdgeNetworkRouteServerPeerIdList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_virtual_edge_network_route_server_peers_max_results.DescribeVirtualEdgeNetworkRouteServerPeersMaxResults"
+        ] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+    ) -> "capo_ec2.types.describe_virtual_edge_network_route_server_peers_result.DescribeVirtualEdgeNetworkRouteServerPeersResult":
+        """Wait for virtual_edge_network_route_server_peer_delete_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            virtual_edge_network_route_server_peer_ids: <p>The IDs of the route server peers.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters. The following are the possible values:</p> <ul> <li> <p> <code>amazon-side-asn</code> – The ASN for the Amazon side of the BGP session.</p> </li> <li> <p> <code>bgp-options.bfd-configuration.duration</code> – The BFD duration, in milliseconds.</p> </li> <li> <p> <code>bgp-options.bfd-configuration.multiplier</code> – The BFD multiplier.</p> </li> <li> <p> <code>bgp-options.peer-asn</code> – The ASN of the peer.</p> </li> <li> <p> <code>bgp-options.peer-liveness-detection</code> – The liveness detection method for the peer (<code>bgp-keepalive</code> | <code>bfd</code>).</p> </li> <li> <p> <code>owner-id</code> – The ID of the Amazon Web Services account that owns the route server peer.</p> </li> <li> <p> <code>secondary-subnet-id</code> – The ID of the secondary subnet.</p> </li> <li> <p> <code>state</code> – The state of the route server peer (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>virtual-edge-network-route-server-peer-arn</code> – The ARN of the route server peer.</p> </li> <li> <p> <code>virtual-edge-network-route-server-peer-id</code> – The ID of the route server peer.</p> </li> </ul>
+            max_results: <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+            next_token: <p>The token for the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_virtual_edge_network_route_server_peers_result.DescribeVirtualEdgeNetworkRouteServerPeersResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_virtual_edge_network_route_server_peers(  # noqa: F841
+                    config_overrides=config_overrides,
+                    virtual_edge_network_route_server_peer_ids=virtual_edge_network_route_server_peer_ids,
+                    dry_run=dry_run,
+                    filters=filters,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_route_server_peers[].state", op_output
+                ),
+                "allStringEquals",
+                "delete-complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "virtual_edge_network_route_server_peers[].state", op_output
+                ),
+                "anyStringEquals",
+                "delete-failed",
+            ):
+                raise WaiterFailedError(
+                    "virtual_edge_network_route_server_peer_delete_complete",
+                    "output VirtualEdgeNetworkRouteServerPeers[].State anyStringEquals delete-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "virtual_edge_network_route_server_peer_delete_complete",
+                    max_wait_time,
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_volume_attribute(
         self,
@@ -40580,6 +44028,221 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_volume_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        volume_ids: Optional[
+            "capo_ec2.types.volume_id_string_list.VolumeIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_volumes_result.DescribeVolumesResult":
+        """Wait for volume_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            volume_ids: <p>The volume IDs. If not specified, then all volumes are included in the response.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.attach-time</code> - The time stamp when the attachment initiated.</p> </li> <li> <p> <code>attachment.delete-on-termination</code> - Whether the volume is deleted on instance termination.</p> </li> <li> <p> <code>attachment.device</code> - The device name specified in the block device mapping (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance the volume is attached to.</p> </li> <li> <p> <code>attachment.status</code> - The attachment state (<code>attaching</code> | <code>attached</code> | <code>detaching</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone in which the volume was created.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone in which the volume was created.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the volume was created.</p> </li> <li> <p> <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>fast-restored</code> - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed volume.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the volume. Only valid for managed volumes, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>size</code> - The size of the volume, in GiB.</p> </li> <li> <p> <code>snapshot-id</code> - The snapshot from which the volume was created.</p> </li> <li> <p> <code>status</code> - The state of the volume (<code>creating</code> | <code>available</code> | <code>in-use</code> | <code>deleting</code> | <code>deleted</code> | <code>error</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>volume-id</code> - The volume ID.</p> </li> <li> <p> <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_volumes_result.DescribeVolumesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_volumes(  # noqa: F841
+                    config_overrides=config_overrides,
+                    volume_ids=volume_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("volumes[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("volumes[].state", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "volume_available",
+                    "output Volumes[].State anyStringEquals deleted (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("volume_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_volume_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        volume_ids: Optional[
+            "capo_ec2.types.volume_id_string_list.VolumeIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_volumes_result.DescribeVolumesResult | ServiceError":
+        """Wait for volume_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            volume_ids: <p>The volume IDs. If not specified, then all volumes are included in the response.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.attach-time</code> - The time stamp when the attachment initiated.</p> </li> <li> <p> <code>attachment.delete-on-termination</code> - Whether the volume is deleted on instance termination.</p> </li> <li> <p> <code>attachment.device</code> - The device name specified in the block device mapping (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance the volume is attached to.</p> </li> <li> <p> <code>attachment.status</code> - The attachment state (<code>attaching</code> | <code>attached</code> | <code>detaching</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone in which the volume was created.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone in which the volume was created.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the volume was created.</p> </li> <li> <p> <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>fast-restored</code> - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed volume.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the volume. Only valid for managed volumes, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>size</code> - The size of the volume, in GiB.</p> </li> <li> <p> <code>snapshot-id</code> - The snapshot from which the volume was created.</p> </li> <li> <p> <code>status</code> - The state of the volume (<code>creating</code> | <code>available</code> | <code>in-use</code> | <code>deleting</code> | <code>deleted</code> | <code>error</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>volume-id</code> - The volume ID.</p> </li> <li> <p> <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_volumes_result.DescribeVolumesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_volumes(  # noqa: F841
+                    config_overrides=config_overrides,
+                    volume_ids=volume_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("volumes[].state", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidVolume.NotFound":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("volume_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_volume_in_use(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        volume_ids: Optional[
+            "capo_ec2.types.volume_id_string_list.VolumeIdStringList"
+        ] = None,
+        include_managed_resources: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional["capo_ec2.types.integer.Integer"] = None,
+    ) -> "capo_ec2.types.describe_volumes_result.DescribeVolumesResult":
+        """Wait for volume_in_use.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            volume_ids: <p>The volume IDs. If not specified, then all volumes are included in the response.</p>
+            include_managed_resources: <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>attachment.attach-time</code> - The time stamp when the attachment initiated.</p> </li> <li> <p> <code>attachment.delete-on-termination</code> - Whether the volume is deleted on instance termination.</p> </li> <li> <p> <code>attachment.device</code> - The device name specified in the block device mapping (for example, <code>/dev/sda1</code>).</p> </li> <li> <p> <code>attachment.instance-id</code> - The ID of the instance the volume is attached to.</p> </li> <li> <p> <code>attachment.status</code> - The attachment state (<code>attaching</code> | <code>attached</code> | <code>detaching</code>).</p> </li> <li> <p> <code>availability-zone</code> - The Availability Zone in which the volume was created.</p> </li> <li> <p> <code>availability-zone-id</code> - The ID of the Availability Zone in which the volume was created.</p> </li> <li> <p> <code>create-time</code> - The time stamp when the volume was created.</p> </li> <li> <p> <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>fast-restored</code> - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (<code>true</code> | <code>false</code>).</p> </li> <li> <p> <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code> | <code>false</code>)</p> </li> <li> <p> <code>operator.managed</code> - A Boolean that indicates whether this is a managed volume.</p> </li> <li> <p> <code>operator.principal</code> - The principal that manages the volume. Only valid for managed volumes, where <code>managed</code> is <code>true</code>.</p> </li> <li> <p> <code>size</code> - The size of the volume, in GiB.</p> </li> <li> <p> <code>snapshot-id</code> - The snapshot from which the volume was created.</p> </li> <li> <p> <code>status</code> - The state of the volume (<code>creating</code> | <code>available</code> | <code>in-use</code> | <code>deleting</code> | <code>deleted</code> | <code>error</code>).</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>volume-id</code> - The volume ID.</p> </li> <li> <p> <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p> </li> </ul>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_volumes_result.DescribeVolumesResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_volumes(  # noqa: F841
+                    config_overrides=config_overrides,
+                    volume_ids=volume_ids,
+                    include_managed_resources=include_managed_resources,
+                    dry_run=dry_run,
+                    filters=filters,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("volumes[].state", op_output),
+                "allStringEquals",
+                "in-use",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("volumes[].state", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "volume_in_use",
+                    "output Volumes[].State anyStringEquals deleted (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("volume_in_use", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_volumes_modifications(
         self,
@@ -41872,6 +45535,77 @@ class AsyncEC2Client:
             if not _token:
                 break
 
+    async def wait_until_vpc_peering_connection_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_vpc_peering_connections_max_results.DescribeVpcPeeringConnectionsMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+        vpc_peering_connection_ids: Optional[
+            "capo_ec2.types.vpc_peering_connection_id_list.VpcPeeringConnectionIdList"
+        ] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+    ) -> "capo_ec2.types.describe_vpc_peering_connections_result.DescribeVpcPeeringConnectionsResult | ServiceError":
+        """Wait for vpc_peering_connection_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+            vpc_peering_connection_ids: <p>The IDs of the VPC peering connections.</p> <p>Default: Describes all your VPC peering connections.</p>
+            filters: <p>The filters.</p> <ul> <li> <p> <code>accepter-vpc-info.cidr-block</code> - The IPv4 CIDR block of the accepter VPC.</p> </li> <li> <p> <code>accepter-vpc-info.owner-id</code> - The ID of the Amazon Web Services account that owns the accepter VPC.</p> </li> <li> <p> <code>accepter-vpc-info.vpc-id</code> - The ID of the accepter VPC.</p> </li> <li> <p> <code>expiration-time</code> - The expiration date and time for the VPC peering connection.</p> </li> <li> <p> <code>requester-vpc-info.cidr-block</code> - The IPv4 CIDR block of the requester's VPC.</p> </li> <li> <p> <code>requester-vpc-info.owner-id</code> - The ID of the Amazon Web Services account that owns the requester VPC.</p> </li> <li> <p> <code>requester-vpc-info.vpc-id</code> - The ID of the requester VPC.</p> </li> <li> <p> <code>status-code</code> - The status of the VPC peering connection (<code>pending-acceptance</code> | <code>failed</code> | <code>expired</code> | <code>provisioning</code> | <code>active</code> | <code>deleting</code> | <code>deleted</code> | <code>rejected</code>).</p> </li> <li> <p> <code>status-message</code> - A message that provides more information about the status of the VPC peering connection, if applicable.</p> </li> <li> <p> <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-peering-connection-id</code> - The ID of the VPC peering connection.</p> </li> </ul>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_vpc_peering_connections_result.DescribeVpcPeeringConnectionsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_vpc_peering_connections(  # noqa: F841
+                    config_overrides=config_overrides,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                    vpc_peering_connection_ids=vpc_peering_connection_ids,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("vpc_peering_connections[].status.code", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif (
+                op_error is not None
+                and op_error.code == "InvalidVpcPeeringConnectionID.NotFound"
+            ):
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "vpc_peering_connection_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def wait_until_vpc_peering_connection_exists(
         self,
         *,
@@ -42034,6 +45768,68 @@ class AsyncEC2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_vpc_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        vpc_ids: Optional["capo_ec2.types.vpc_id_string_list.VpcIdStringList"] = None,
+        next_token: Optional["capo_ec2.types.string.String"] = None,
+        max_results: Optional[
+            "capo_ec2.types.describe_vpcs_max_results.DescribeVpcsMaxResults"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_vpcs_result.DescribeVpcsResult":
+        """Wait for vpc_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters.</p> <ul> <li> <p> <code>cidr</code> - The primary IPv4 CIDR block of the VPC. The CIDR block you specify must exactly match the VPC's CIDR block for information to be returned for the VPC. Must contain the slash followed by one or two digits (for example, <code>/28</code>).</p> </li> <li> <p> <code>cidr-block-association.cidr-block</code> - An IPv4 CIDR block associated with the VPC.</p> </li> <li> <p> <code>cidr-block-association.association-id</code> - The association ID for an IPv4 CIDR block associated with the VPC.</p> </li> <li> <p> <code>cidr-block-association.state</code> - The state of an IPv4 CIDR block associated with the VPC.</p> </li> <li> <p> <code>dhcp-options-id</code> - The ID of a set of DHCP options.</p> </li> <li> <p> <code>ipv6-cidr-block-association.ipv6-cidr-block</code> - An IPv6 CIDR block associated with the VPC.</p> </li> <li> <p> <code>ipv6-cidr-block-association.ipv6-pool</code> - The ID of the IPv6 address pool from which the IPv6 CIDR block is allocated.</p> </li> <li> <p> <code>ipv6-cidr-block-association.association-id</code> - The association ID for an IPv6 CIDR block associated with the VPC.</p> </li> <li> <p> <code>ipv6-cidr-block-association.state</code> - The state of an IPv6 CIDR block associated with the VPC.</p> </li> <li> <p> <code>is-default</code> - Indicates whether the VPC is the default VPC.</p> </li> <li> <p> <code>owner-id</code> - The ID of the Amazon Web Services account that owns the VPC.</p> </li> <li> <p> <code>state</code> - The state of the VPC (<code>pending</code> | <code>available</code>).</p> </li> <li> <p> <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>vpc-id</code> - The ID of the VPC.</p> </li> </ul>
+            vpc_ids: <p>The IDs of the VPCs.</p>
+            next_token: <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+            max_results: <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_vpcs_result.DescribeVpcsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_vpcs(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    vpc_ids=vpc_ids,
+                    next_token=next_token,
+                    max_results=max_results,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("vpcs[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("vpc_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def wait_until_vpc_exists(
         self,
@@ -42251,6 +46047,145 @@ class AsyncEC2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_vpn_connection_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        vpn_connection_ids: Optional[
+            "capo_ec2.types.vpn_connection_id_string_list.VpnConnectionIdStringList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_vpn_connections_result.DescribeVpnConnectionsResult":
+        """Wait for vpn_connection_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>One or more filters.</p> <ul> <li> <p> <code>customer-gateway-configuration</code> - The configuration information for the customer gateway.</p> </li> <li> <p> <code>customer-gateway-id</code> - The ID of a customer gateway associated with the VPN connection.</p> </li> <li> <p> <code>state</code> - The state of the VPN connection (<code>pending</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p> </li> <li> <p> <code>option.static-routes-only</code> - Indicates whether the connection has static routes only. Used for devices that do not support Border Gateway Protocol (BGP).</p> </li> <li> <p> <code>route.destination-cidr-block</code> - The destination CIDR block. This corresponds to the subnet used in a customer data center.</p> </li> <li> <p> <code>bgp-asn</code> - The BGP Autonomous System Number (ASN) associated with a BGP device.</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> - The type of VPN connection. Currently the only supported type is <code>ipsec.1</code>.</p> </li> <li> <p> <code>vpn-connection-id</code> - The ID of the VPN connection.</p> </li> <li> <p> <code>vpn-gateway-id</code> - The ID of a virtual private gateway associated with the VPN connection.</p> </li> <li> <p> <code>transit-gateway-id</code> - The ID of a transit gateway associated with the VPN connection.</p> </li> </ul>
+            vpn_connection_ids: <p>One or more VPN connection IDs.</p> <p>Default: Describes your VPN connections.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_vpn_connections_result.DescribeVpnConnectionsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_vpn_connections(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    vpn_connection_ids=vpn_connection_ids,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("vpn_connections[].state", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("vpn_connections[].state", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "vpn_connection_available",
+                    "output VpnConnections[].State anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("vpn_connections[].state", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "vpn_connection_available",
+                    "output VpnConnections[].State anyStringEquals deleted (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("vpn_connection_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_vpn_connection_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        filters: Optional["capo_ec2.types.filter_list.FilterList"] = None,
+        vpn_connection_ids: Optional[
+            "capo_ec2.types.vpn_connection_id_string_list.VpnConnectionIdStringList"
+        ] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.describe_vpn_connections_result.DescribeVpnConnectionsResult":
+        """Wait for vpn_connection_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>One or more filters.</p> <ul> <li> <p> <code>customer-gateway-configuration</code> - The configuration information for the customer gateway.</p> </li> <li> <p> <code>customer-gateway-id</code> - The ID of a customer gateway associated with the VPN connection.</p> </li> <li> <p> <code>state</code> - The state of the VPN connection (<code>pending</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p> </li> <li> <p> <code>option.static-routes-only</code> - Indicates whether the connection has static routes only. Used for devices that do not support Border Gateway Protocol (BGP).</p> </li> <li> <p> <code>route.destination-cidr-block</code> - The destination CIDR block. This corresponds to the subnet used in a customer data center.</p> </li> <li> <p> <code>bgp-asn</code> - The BGP Autonomous System Number (ASN) associated with a BGP device.</p> </li> <li> <p> <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p> </li> <li> <p> <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p> </li> <li> <p> <code>type</code> - The type of VPN connection. Currently the only supported type is <code>ipsec.1</code>.</p> </li> <li> <p> <code>vpn-connection-id</code> - The ID of the VPN connection.</p> </li> <li> <p> <code>vpn-gateway-id</code> - The ID of a virtual private gateway associated with the VPN connection.</p> </li> <li> <p> <code>transit-gateway-id</code> - The ID of a transit gateway associated with the VPN connection.</p> </li> </ul>
+            vpn_connection_ids: <p>One or more VPN connection IDs.</p> <p>Default: Describes your VPN connections.</p>
+            dry_run: <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.describe_vpn_connections_result.DescribeVpnConnectionsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_vpn_connections(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    vpn_connection_ids=vpn_connection_ids,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("vpn_connections[].state", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("vpn_connections[].state", op_output),
+                "anyStringEquals",
+                "pending",
+            ):
+                raise WaiterFailedError(
+                    "vpn_connection_deleted",
+                    "output VpnConnections[].State anyStringEquals pending (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("vpn_connection_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_vpn_gateways(
         self,
@@ -50920,6 +54855,57 @@ class AsyncEC2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_password_data_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEC2ClientConfig] = None,
+        instance_id: Optional["capo_ec2.types.instance_id.InstanceId"] = None,
+        dry_run: Optional["capo_ec2.types.boolean.Boolean"] = None,
+    ) -> "capo_ec2.types.get_password_data_result.GetPasswordDataResult":
+        """Wait for password_data_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instance_id: <p>The ID of the Windows instance.</p>
+            dry_run: <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ec2.types.get_password_data_result.GetPasswordDataResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_password_data(  # noqa: F841
+                    config_overrides=config_overrides,
+                    instance_id=instance_id,
+                    dry_run=dry_run,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(password_data) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("password_data_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_reserved_instances_exchange_quote(
         self,

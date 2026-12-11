@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.elasticloadbalancing#ElasticLoadBalancing_v7``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -31,6 +34,11 @@ from capo_elastic_load_balancing._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_elastic_load_balancing._waiters import path_matches
+from capo_elastic_load_balancing.errors import (
+    ServiceError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -1149,6 +1157,169 @@ class ElasticLoadBalancingClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_any_instance_in_service(
+        self,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticLoadBalancingClientConfig] = None,
+        instances: Optional[
+            "capo_elastic_load_balancing.types.instances.Instances"
+        ] = None,
+    ) -> "capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput":
+        """Wait for any_instance_in_service.
+
+        Args:
+            load_balancer_name: <p>The name of the load balancer.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instances: <p>The IDs of the instances.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_instance_health(  # noqa: F841
+                    load_balancer_name,
+                    config_overrides=config_overrides,
+                    instances=instances,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("instance_states[].state", op_output),
+                "anyStringEquals",
+                "InService",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("any_instance_in_service", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_instance_deregistered(
+        self,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticLoadBalancingClientConfig] = None,
+        instances: Optional[
+            "capo_elastic_load_balancing.types.instances.Instances"
+        ] = None,
+    ) -> "capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput | ServiceError":
+        """Wait for instance_deregistered.
+
+        Args:
+            load_balancer_name: <p>The name of the load balancer.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instances: <p>The IDs of the instances.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_instance_health(  # noqa: F841
+                    load_balancer_name,
+                    config_overrides=config_overrides,
+                    instances=instances,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("instance_states[].state", op_output),
+                "allStringEquals",
+                "OutOfService",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidInstance":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_deregistered", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_instance_in_service(
+        self,
+        load_balancer_name: "capo_elastic_load_balancing.types.access_point_name.AccessPointName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticLoadBalancingClientConfig] = None,
+        instances: Optional[
+            "capo_elastic_load_balancing.types.instances.Instances"
+        ] = None,
+    ) -> "capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput":
+        """Wait for instance_in_service.
+
+        Args:
+            load_balancer_name: <p>The name of the load balancer.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            instances: <p>The IDs of the instances.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing.types.describe_end_point_state_output.DescribeEndPointStateOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_instance_health(  # noqa: F841
+                    load_balancer_name,
+                    config_overrides=config_overrides,
+                    instances=instances,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("instance_states[].state", op_output),
+                "allStringEquals",
+                "InService",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidInstance":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("instance_in_service", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_load_balancer_attributes(
         self,

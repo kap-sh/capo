@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.ecs#AmazonEC2ContainerServiceV20141113``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_ecs._auth._signers
 import capo_ecs._auth._sigv4
+from capo_ecs._async import anysleep
 from capo_ecs._auth._identity import Credentials
 from capo_ecs._auth._providers import (
     CredentialsProvider,
@@ -78,6 +82,8 @@ from capo_ecs._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_ecs._waiters import path_matches
+from capo_ecs.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_ecs.types.associate_gateway_with_cluster_request
@@ -3369,6 +3375,145 @@ class AsyncECSClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_daemon_deployment_successful(
+        self,
+        daemon_deployment_arns: "capo_ecs.types.string_list.StringList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+    ) -> "capo_ecs.types.describe_daemon_deployments_response.DescribeDaemonDeploymentsResponse":
+        """Wait for daemon_deployment_successful.
+
+        Args:
+            daemon_deployment_arns: <p>The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_daemon_deployments_response.DescribeDaemonDeploymentsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_daemon_deployments(  # noqa: F841
+                    daemon_deployment_arns, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("daemon_deployments[].status", op_output),
+                "allStringEquals",
+                "SUCCESSFUL",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("daemon_deployments[].status", op_output),
+                "anyStringEquals",
+                "STOPPED",
+            ):
+                raise WaiterFailedError(
+                    "daemon_deployment_successful",
+                    "output daemonDeployments[].status anyStringEquals STOPPED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("daemon_deployments[].status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "daemon_deployment_successful",
+                    "output daemonDeployments[].status anyStringEquals ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("daemon_deployments[].status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_SUCCESSFUL",
+            ):
+                raise WaiterFailedError(
+                    "daemon_deployment_successful",
+                    "output daemonDeployments[].status anyStringEquals ROLLBACK_SUCCESSFUL (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("failures[].reason", op_output),
+                "anyStringEquals",
+                "MISSING",
+            ):
+                raise WaiterFailedError(
+                    "daemon_deployment_successful",
+                    "output failures[].reason anyStringEquals MISSING (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("daemon_deployment_successful", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_daemon_deployment_stopped(
+        self,
+        daemon_deployment_arns: "capo_ecs.types.string_list.StringList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+    ) -> "capo_ecs.types.describe_daemon_deployments_response.DescribeDaemonDeploymentsResponse":
+        """Wait for daemon_deployment_stopped.
+
+        Args:
+            daemon_deployment_arns: <p>The ARN of the daemon deployments to describe. You can specify up to 20 ARNs.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_daemon_deployments_response.DescribeDaemonDeploymentsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_daemon_deployments(  # noqa: F841
+                    daemon_deployment_arns, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("daemon_deployments[].status", op_output),
+                "allStringEquals",
+                "STOPPED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("failures[].reason", op_output),
+                "anyStringEquals",
+                "MISSING",
+            ):
+                raise WaiterFailedError(
+                    "daemon_deployment_stopped",
+                    "output failures[].reason anyStringEquals MISSING (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("daemon_deployment_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def create_daemon(
         self,
         daemon_name: "capo_ecs.types.string.String",
@@ -3585,6 +3730,60 @@ class AsyncECSClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_daemon_active(
+        self,
+        daemon_arn: "capo_ecs.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+    ) -> "capo_ecs.types.describe_daemon_response.DescribeDaemonResponse":
+        """Wait for daemon_active.
+
+        Args:
+            daemon_arn: <p>The Amazon Resource Name (ARN) of the daemon to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_daemon_response.DescribeDaemonResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_daemon(  # noqa: F841
+                    daemon_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("daemon.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("daemon.status", op_output),
+                "stringEquals",
+                "DELETE_IN_PROGRESS",
+            ):
+                raise WaiterFailedError(
+                    "daemon_active",
+                    "output daemon.status stringEquals DELETE_IN_PROGRESS (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("daemon_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_daemon_deployments(
         self,
@@ -4002,6 +4201,120 @@ class AsyncECSClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_daemon_task_definition_active(
+        self,
+        daemon_task_definition: "capo_ecs.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+    ) -> "capo_ecs.types.describe_daemon_task_definition_response.DescribeDaemonTaskDefinitionResponse":
+        """Wait for daemon_task_definition_active.
+
+        Args:
+            daemon_task_definition: <p>The <code>family</code> for the latest <code>ACTIVE</code> revision, <code>family</code> and <code>revision</code> (<code>family:revision</code>) for a specific revision in the family, or full Amazon Resource Name (ARN) of the daemon task definition to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_daemon_task_definition_response.DescribeDaemonTaskDefinitionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_daemon_task_definition(  # noqa: F841
+                    daemon_task_definition, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("daemon_task_definition.status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("daemon_task_definition.status", op_output),
+                "stringEquals",
+                "DELETE_IN_PROGRESS",
+            ):
+                raise WaiterFailedError(
+                    "daemon_task_definition_active",
+                    "output daemonTaskDefinition.status stringEquals DELETE_IN_PROGRESS (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("daemon_task_definition.status", op_output),
+                "stringEquals",
+                "DELETED",
+            ):
+                raise WaiterFailedError(
+                    "daemon_task_definition_active",
+                    "output daemonTaskDefinition.status stringEquals DELETED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("daemon_task_definition_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_daemon_task_definition_deleted(
+        self,
+        daemon_task_definition: "capo_ecs.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+    ) -> "capo_ecs.types.describe_daemon_task_definition_response.DescribeDaemonTaskDefinitionResponse":
+        """Wait for daemon_task_definition_deleted.
+
+        Args:
+            daemon_task_definition: <p>The <code>family</code> for the latest <code>ACTIVE</code> revision, <code>family</code> and <code>revision</code> (<code>family:revision</code>) for a specific revision in the family, or full Amazon Resource Name (ARN) of the daemon task definition to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_daemon_task_definition_response.DescribeDaemonTaskDefinitionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_daemon_task_definition(  # noqa: F841
+                    daemon_task_definition, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("daemon_task_definition.status", op_output),
+                "stringEquals",
+                "DELETED",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "daemon_task_definition_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_daemon_task_definitions(
         self,
@@ -5774,6 +6087,153 @@ class AsyncECSClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_services_inactive(
+        self,
+        services: "capo_ecs.types.string_list.StringList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+        cluster: Optional["capo_ecs.types.string.String"] = None,
+        include: Optional["capo_ecs.types.service_field_list.ServiceFieldList"] = None,
+    ) -> "capo_ecs.types.describe_services_response.DescribeServicesResponse":
+        """Wait for services_inactive.
+
+        Args:
+            services: <p>A list of services to describe. You may specify up to 10 services to describe in a single operation.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster: <p>The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to describe. If you do not specify a cluster, the default cluster is assumed. This parameter is required if the service or services you are describing were launched in any cluster other than the default cluster.</p>
+            include: <p>Determines whether you want to see the resource tags for the service. If <code>TAGS</code> is specified, the tags are included in the response. If this field is omitted, tags aren't included in the response.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_services_response.DescribeServicesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_services(  # noqa: F841
+                    services,
+                    config_overrides=config_overrides,
+                    cluster=cluster,
+                    include=include,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("failures[].reason", op_output),
+                "anyStringEquals",
+                "MISSING",
+            ):
+                raise WaiterFailedError(
+                    "services_inactive",
+                    "output failures[].reason anyStringEquals MISSING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("services[].status", op_output),
+                "anyStringEquals",
+                "INACTIVE",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("services_inactive", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_services_stable(
+        self,
+        services: "capo_ecs.types.string_list.StringList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+        cluster: Optional["capo_ecs.types.string.String"] = None,
+        include: Optional["capo_ecs.types.service_field_list.ServiceFieldList"] = None,
+    ) -> "capo_ecs.types.describe_services_response.DescribeServicesResponse":
+        """Wait for services_stable.
+
+        Args:
+            services: <p>A list of services to describe. You may specify up to 10 services to describe in a single operation.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster: <p>The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to describe. If you do not specify a cluster, the default cluster is assumed. This parameter is required if the service or services you are describing were launched in any cluster other than the default cluster.</p>
+            include: <p>Determines whether you want to see the resource tags for the service. If <code>TAGS</code> is specified, the tags are included in the response. If this field is omitted, tags aren't included in the response.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_services_response.DescribeServicesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_services(  # noqa: F841
+                    services,
+                    config_overrides=config_overrides,
+                    cluster=cluster,
+                    include=include,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("failures[].reason", op_output),
+                "anyStringEquals",
+                "MISSING",
+            ):
+                raise WaiterFailedError(
+                    "services_stable",
+                    "output failures[].reason anyStringEquals MISSING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("services[].status", op_output),
+                "anyStringEquals",
+                "DRAINING",
+            ):
+                raise WaiterFailedError(
+                    "services_stable",
+                    "output services[].status anyStringEquals DRAINING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("services[].status", op_output),
+                "anyStringEquals",
+                "INACTIVE",
+            ):
+                raise WaiterFailedError(
+                    "services_stable",
+                    "output services[].status anyStringEquals INACTIVE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "length(services[?!(length(deployments) == `1` && running_count == desired_count)]) == `0`",
+                    op_output,
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("services_stable", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def list_service_deployments(
         self,
         service: "capo_ecs.types.string.String",
@@ -6832,6 +7292,132 @@ class AsyncECSClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_tasks_running(
+        self,
+        tasks: "capo_ecs.types.string_list.StringList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 6,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+        cluster: Optional["capo_ecs.types.string.String"] = None,
+        include: Optional["capo_ecs.types.task_field_list.TaskFieldList"] = None,
+    ) -> "capo_ecs.types.describe_tasks_response.DescribeTasksResponse":
+        """Wait for tasks_running.
+
+        Args:
+            tasks: <p>A list of up to 100 task IDs or full ARN entries.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster: <p>The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or tasks to describe. If you do not specify a cluster, the default cluster is assumed.</p>
+            include: <p>Specifies whether you want to see the resource tags for the task. If <code>TAGS</code> is specified, the tags are included in the response. If this field is omitted, tags aren't included in the response.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_tasks_response.DescribeTasksResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_tasks(  # noqa: F841
+                    tasks,
+                    config_overrides=config_overrides,
+                    cluster=cluster,
+                    include=include,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("tasks[].last_status", op_output),
+                "anyStringEquals",
+                "STOPPED",
+            ):
+                raise WaiterFailedError(
+                    "tasks_running",
+                    "output tasks[].lastStatus anyStringEquals STOPPED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("failures[].reason", op_output),
+                "anyStringEquals",
+                "MISSING",
+            ):
+                raise WaiterFailedError(
+                    "tasks_running",
+                    "output failures[].reason anyStringEquals MISSING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("tasks[].last_status", op_output),
+                "allStringEquals",
+                "RUNNING",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("tasks_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_tasks_stopped(
+        self,
+        tasks: "capo_ecs.types.string_list.StringList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 6,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncECSClientConfig] = None,
+        cluster: Optional["capo_ecs.types.string.String"] = None,
+        include: Optional["capo_ecs.types.task_field_list.TaskFieldList"] = None,
+    ) -> "capo_ecs.types.describe_tasks_response.DescribeTasksResponse":
+        """Wait for tasks_stopped.
+
+        Args:
+            tasks: <p>A list of up to 100 task IDs or full ARN entries.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster: <p>The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or tasks to describe. If you do not specify a cluster, the default cluster is assumed.</p>
+            include: <p>Specifies whether you want to see the resource tags for the task. If <code>TAGS</code> is specified, the tags are included in the response. If this field is omitted, tags aren't included in the response.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecs.types.describe_tasks_response.DescribeTasksResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_tasks(  # noqa: F841
+                    tasks,
+                    config_overrides=config_overrides,
+                    cluster=cluster,
+                    include=include,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("tasks[].last_status", op_output),
+                "allStringEquals",
+                "STOPPED",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("tasks_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_task_protection(
         self,

@@ -86,6 +86,9 @@ nav = [
       "sync-client/paginators/iter_list_supply_chain_policies.md",
       "sync-client/paginators/iter_list_supply_chain_policy_exceptions.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_code_scan_succeeded.md",
+    ] },
   ] },
   { "AsyncContinuumClient" = [
     "async-client/index.md",
@@ -156,6 +159,9 @@ nav = [
       "async-client/paginators/iter_list_package_decisions.md",
       "async-client/paginators/iter_list_supply_chain_policies.md",
       "async-client/paginators/iter_list_supply_chain_policy_exceptions.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_code_scan_succeeded.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

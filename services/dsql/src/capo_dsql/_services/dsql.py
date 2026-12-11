@@ -7,6 +7,7 @@ import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -38,6 +39,7 @@ from capo_dsql._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_dsql._waiters import path_matches
 from capo_dsql.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
@@ -517,6 +519,53 @@ class DSQLClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_cluster_active(
+        self,
+        identifier: "capo_dsql.types.cluster_id.ClusterId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[DSQLClientConfig] = None,
+    ) -> "capo_dsql.types.get_cluster_output.GetClusterOutput":
+        """Wait until a Cluster is ACTIVE
+
+        Args:
+            identifier: <p>The ID of the cluster to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dsql.types.get_cluster_output.GetClusterOutput | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_cluster(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def wait_until_cluster_not_exists(
         self,
@@ -1134,6 +1183,55 @@ class DSQLClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_stream_active(
+        self,
+        cluster_identifier: "capo_dsql.types.cluster_id.ClusterId",
+        stream_identifier: "capo_dsql.types.stream_id.StreamId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[DSQLClientConfig] = None,
+    ) -> "capo_dsql.types.get_stream_output.GetStreamOutput":
+        """Wait until a Stream is ACTIVE
+
+        Args:
+            cluster_identifier: <p>The ID of the cluster containing the stream to retrieve.</p>
+            stream_identifier: <p>The ID of the stream to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dsql.types.get_stream_output.GetStreamOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_stream(  # noqa: F841
+                    cluster_identifier,
+                    stream_identifier,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stream_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def wait_until_stream_not_exists(
         self,

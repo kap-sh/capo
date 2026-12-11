@@ -88,6 +88,13 @@ nav = [
       "sync-client/paginators/iter_search_certificates.md",
       "sync-client/paginators/iter_search_inventory.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_acme_domain_validation_deleted.md",
+      "sync-client/waiters/wait_until_acme_domain_validation_validated.md",
+      "sync-client/waiters/wait_until_acme_endpoint_active.md",
+      "sync-client/waiters/wait_until_acme_endpoint_deleted.md",
+      "sync-client/waiters/wait_until_certificate_validated.md",
+    ] },
   ] },
   { "AsyncACMClient" = [
     "async-client/index.md",
@@ -160,6 +167,13 @@ nav = [
       "async-client/paginators/iter_list_inventory_usages.md",
       "async-client/paginators/iter_search_certificates.md",
       "async-client/paginators/iter_search_inventory.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_acme_domain_validation_deleted.md",
+      "async-client/waiters/wait_until_acme_domain_validation_validated.md",
+      "async-client/waiters/wait_until_acme_endpoint_active.md",
+      "async-client/waiters/wait_until_acme_endpoint_deleted.md",
+      "async-client/waiters/wait_until_certificate_validated.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

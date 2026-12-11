@@ -56,6 +56,9 @@ nav = [
       "sync-client/paginators/iter_list_harvest_jobs.md",
       "sync-client/paginators/iter_list_origin_endpoints.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_harvest_job_finished.md",
+    ] },
   ] },
   { "AsyncMediaPackageV2Client" = [
     "async-client/index.md",
@@ -96,6 +99,9 @@ nav = [
       "async-client/paginators/iter_list_channels.md",
       "async-client/paginators/iter_list_harvest_jobs.md",
       "async-client/paginators/iter_list_origin_endpoints.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_harvest_job_finished.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

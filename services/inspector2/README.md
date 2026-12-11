@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_inspector2 import AsyncInspector2Client
+
+
+async def main():
+    async with AsyncInspector2Client() as inspector2:
+        # Example: wait for connector_enabled
+        await inspector2.wait_until_connector_enabled(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

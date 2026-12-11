@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_ssm_incidents import AsyncSSMIncidentsClient
+
+
+async def main():
+    async with AsyncSSMIncidentsClient() as ssm_incidents:
+        # Example: wait for wait_for_replication_set_active
+        await ssm_incidents.wait_until_wait_for_replication_set_active(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

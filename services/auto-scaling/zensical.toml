@@ -103,6 +103,11 @@ nav = [
       "sync-client/paginators/iter_describe_traffic_sources.md",
       "sync-client/paginators/iter_describe_warm_pool.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_group_exists.md",
+      "sync-client/waiters/wait_until_group_in_service.md",
+      "sync-client/waiters/wait_until_group_not_exists.md",
+    ] },
   ] },
   { "AsyncAutoScalingClient" = [
     "async-client/index.md",
@@ -190,6 +195,11 @@ nav = [
       "async-client/paginators/iter_describe_tags.md",
       "async-client/paginators/iter_describe_traffic_sources.md",
       "async-client/paginators/iter_describe_warm_pool.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_group_exists.md",
+      "async-client/waiters/wait_until_group_in_service.md",
+      "async-client/waiters/wait_until_group_not_exists.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

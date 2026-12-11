@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_appconfig import AsyncAppConfigClient
+
+
+async def main():
+    async with AsyncAppConfigClient() as app_config:
+        # Example: wait for deployment_complete
+        await app_config.wait_until_deployment_complete(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

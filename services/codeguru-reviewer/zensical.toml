@@ -40,6 +40,10 @@ nav = [
       "sync-client/paginators/iter_list_recommendations.md",
       "sync-client/paginators/iter_list_repository_associations.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_code_review_completed.md",
+      "sync-client/waiters/wait_until_repository_association_succeeded.md",
+    ] },
   ] },
   { "AsyncCodeGuruReviewerClient" = [
     "async-client/index.md",
@@ -64,6 +68,10 @@ nav = [
       "async-client/paginators/iter_list_recommendation_feedback.md",
       "async-client/paginators/iter_list_recommendations.md",
       "async-client/paginators/iter_list_repository_associations.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_code_review_completed.md",
+      "async-client/waiters/wait_until_repository_association_succeeded.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

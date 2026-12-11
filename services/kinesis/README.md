@@ -48,8 +48,8 @@ from capo_kinesis import AsyncKinesisClient
 
 async def main():
     async with AsyncKinesisClient() as kinesis:
-        # Example: wait for stream_not_exists
-        await kinesis.wait_until_stream_not_exists(max_wait_time=300)
+        # Example: wait for channel_active
+        await kinesis.wait_until_channel_active(max_wait_time=300)
 ```
 
 ## Error Handling

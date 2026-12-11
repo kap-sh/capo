@@ -45,7 +45,9 @@ nav = [
       "sync-client/paginators/iter_list_proxy_versions.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_proxy_active.md",
       "sync-client/waiters/wait_until_proxy_deleted.md",
+      "sync-client/waiters/wait_until_proxy_update_complete.md",
     ] },
   ] },
   { "AsyncELBProxyClient" = [
@@ -77,7 +79,9 @@ nav = [
       "async-client/paginators/iter_list_proxy_versions.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_proxy_active.md",
       "async-client/waiters/wait_until_proxy_deleted.md",
+      "async-client/waiters/wait_until_proxy_update_complete.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.rekognition#RekognitionService``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -33,6 +36,8 @@ from capo_rekognition._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_rekognition._waiters import path_matches
+from capo_rekognition.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_rekognition.types.associate_faces_request
@@ -1934,6 +1939,152 @@ class RekognitionClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def wait_until_project_version_running(
+        self,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RekognitionClientConfig] = None,
+        version_names: Optional[
+            "capo_rekognition.types.version_names.VersionNames"
+        ] = None,
+        next_token: Optional[
+            "capo_rekognition.types.extended_pagination_token.ExtendedPaginationToken"
+        ] = None,
+        max_results: Optional[
+            "capo_rekognition.types.project_versions_page_size.ProjectVersionsPageSize"
+        ] = None,
+    ) -> "capo_rekognition.types.describe_project_versions_response.DescribeProjectVersionsResponse":
+        """Wait until the ProjectVersion is running.
+
+        Args:
+            project_arn: <p>The Amazon Resource Name (ARN) of the project that contains the model/adapter you want to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            version_names: <p>A list of model or project version names that you want to describe. You can add up to 10 model or project version names to the list. If you don't specify a value, all project version descriptions are returned. A version name is part of a project version ARN. For example, <code>my-model.2020-01-21T09.10.15</code> is the version name in the following ARN. <code>arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/<i>my-model.2020-01-21T09.10.15</i>/1234567890123</code>.</p>
+            next_token: <p>If the previous response was incomplete (because there is more results to retrieve), Amazon Rekognition returns a pagination token in the response. You can use this pagination token to retrieve the next set of results. </p>
+            max_results: <p>The maximum number of results to return per paginated call. The largest value you can specify is 100. If you specify a value greater than 100, a ValidationException error occurs. The default value is 100. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rekognition.types.describe_project_versions_response.DescribeProjectVersionsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_project_versions(  # noqa: F841
+                    project_arn,
+                    config_overrides=config_overrides,
+                    version_names=version_names,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("project_version_descriptions[].status", op_output),
+                "allStringEquals",
+                "RUNNING",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("project_version_descriptions[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "project_version_running",
+                    "output ProjectVersionDescriptions[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("project_version_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_project_version_training_completed(
+        self,
+        project_arn: "capo_rekognition.types.project_arn.ProjectArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 120,
+        config_overrides: Optional[RekognitionClientConfig] = None,
+        version_names: Optional[
+            "capo_rekognition.types.version_names.VersionNames"
+        ] = None,
+        next_token: Optional[
+            "capo_rekognition.types.extended_pagination_token.ExtendedPaginationToken"
+        ] = None,
+        max_results: Optional[
+            "capo_rekognition.types.project_versions_page_size.ProjectVersionsPageSize"
+        ] = None,
+    ) -> "capo_rekognition.types.describe_project_versions_response.DescribeProjectVersionsResponse":
+        """Wait until the ProjectVersion training completes.
+
+        Args:
+            project_arn: <p>The Amazon Resource Name (ARN) of the project that contains the model/adapter you want to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            version_names: <p>A list of model or project version names that you want to describe. You can add up to 10 model or project version names to the list. If you don't specify a value, all project version descriptions are returned. A version name is part of a project version ARN. For example, <code>my-model.2020-01-21T09.10.15</code> is the version name in the following ARN. <code>arn:aws:rekognition:us-east-1:123456789012:project/getting-started/version/<i>my-model.2020-01-21T09.10.15</i>/1234567890123</code>.</p>
+            next_token: <p>If the previous response was incomplete (because there is more results to retrieve), Amazon Rekognition returns a pagination token in the response. You can use this pagination token to retrieve the next set of results. </p>
+            max_results: <p>The maximum number of results to return per paginated call. The largest value you can specify is 100. If you specify a value greater than 100, a ValidationException error occurs. The default value is 100. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rekognition.types.describe_project_versions_response.DescribeProjectVersionsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_project_versions(  # noqa: F841
+                    project_arn,
+                    config_overrides=config_overrides,
+                    version_names=version_names,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("project_version_descriptions[].status", op_output),
+                "allStringEquals",
+                "TRAINING_COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("project_version_descriptions[].status", op_output),
+                "anyStringEquals",
+                "TRAINING_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "project_version_training_completed",
+                    "output ProjectVersionDescriptions[].Status anyStringEquals TRAINING_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "project_version_training_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_stream_processor(
         self,

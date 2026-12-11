@@ -23,6 +23,20 @@ async def main():
         print(response["brand_profile_id"])
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_endusermessaging import AsyncEndUserMessagingClient
+
+
+async def main():
+    async with AsyncEndUserMessagingClient() as end_user_messaging:
+        # Example: wait for brand_profile_active
+        await end_user_messaging.wait_until_brand_profile_active(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

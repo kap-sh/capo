@@ -43,7 +43,9 @@ nav = [
       "sync-client/paginators/iter_list_streams.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_cluster_active.md",
       "sync-client/waiters/wait_until_cluster_not_exists.md",
+      "sync-client/waiters/wait_until_stream_active.md",
       "sync-client/waiters/wait_until_stream_not_exists.md",
     ] },
   ] },
@@ -74,7 +76,9 @@ nav = [
       "async-client/paginators/iter_list_streams.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_cluster_active.md",
       "async-client/waiters/wait_until_cluster_not_exists.md",
+      "async-client/waiters/wait_until_stream_active.md",
       "async-client/waiters/wait_until_stream_not_exists.md",
     ] },
   ] },

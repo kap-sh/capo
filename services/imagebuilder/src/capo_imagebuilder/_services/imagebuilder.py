@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.imagebuilder#imagebuilder``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_imagebuilder._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_imagebuilder._waiters import path_matches
+from capo_imagebuilder.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_imagebuilder.types.additional_instance_configuration
@@ -2571,6 +2576,71 @@ class imagebuilderClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_image_available(
+        self,
+        image_build_version_arn: "capo_imagebuilder.types.image_version_arn_or_build_version_arn.ImageVersionArnOrBuildVersionArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[imagebuilderClientConfig] = None,
+    ) -> "capo_imagebuilder.types.get_image_response.GetImageResponse":
+        """Wait until an image build version reaches the AVAILABLE state, meaning the build completed, including distribution and integration of output resources. The waiter fails if the image reaches the FAILED or CANCELLED state. Specify the full image build version ARN; wildcard version ARNs only resolve to images that are already available.
+
+        Args:
+            image_build_version_arn: <p>The Amazon Resource Name (ARN) of the image that you want to get. You can specify a full build version ARN, or a version ARN with or without wildcards (<code>x.x.x</code>, <code>1.x.x</code>, or <code>1.0.x</code>). A version or wildcard ARN resolves to the latest matching build version that has reached <code>AVAILABLE</code> status. Builds that were later deprecated, disabled, or deleted don't resolve. To get an image in any other state, such as a failed or in-progress build, specify the full build version ARN.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_imagebuilder.types.get_image_response.GetImageResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_image(  # noqa: F841
+                    image_build_version_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image.state.status", op_output),
+                "stringEquals",
+                "AVAILABLE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image.state.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_available",
+                    "output image.state.status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("image.state.status", op_output),
+                "stringEquals",
+                "CANCELLED",
+            ):
+                raise WaiterFailedError(
+                    "image_available",
+                    "output image.state.status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_image_pipeline(
         self,

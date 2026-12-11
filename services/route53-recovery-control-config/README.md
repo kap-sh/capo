@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_route53_recovery_control_config import AsyncRoute53RecoveryControlConfigClient
+
+
+async def main():
+    async with AsyncRoute53RecoveryControlConfigClient() as route53_recovery_control_config:
+        # Example: wait for cluster_created
+        await route53_recovery_control_config.wait_until_cluster_created(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

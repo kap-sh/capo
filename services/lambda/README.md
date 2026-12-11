@@ -77,8 +77,8 @@ from capo_lambda import AsyncLambdaClient
 
 async def main():
     async with AsyncLambdaClient() as lambda_:
-        # Example: wait for function_exists
-        await lambda_.wait_until_function_exists(max_wait_time=300)
+        # Example: wait for function_active_v2
+        await lambda_.wait_until_function_active_v2(max_wait_time=300)
 ```
 
 ## Error Handling

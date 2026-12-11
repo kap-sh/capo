@@ -7,6 +7,7 @@ import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -35,7 +36,8 @@ from capo_dynamodb._services._pipeline import (
     rate_limit,
     retry,
 )
-from capo_dynamodb.errors import ServiceError, WaiterTimeoutError
+from capo_dynamodb._waiters import path_matches
+from capo_dynamodb.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_dynamodb.types.attribute_definitions
@@ -1263,6 +1265,87 @@ class DynamoDBClient:
         response.response.close()
         return response.output
 
+    def wait_until_bulk_operation_completed(
+        self,
+        bulk_operation_arn: "capo_dynamodb.types.bulk_operation_arn.BulkOperationArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[DynamoDBClientConfig] = None,
+    ) -> (
+        "capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput"
+    ):
+        """Wait until a bulk operation is completed.
+
+        Args:
+            bulk_operation_arn: <p>The Amazon Resource Name (ARN) of the bulk operation to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dynamodb.types.describe_bulk_operation_output.DescribeBulkOperationOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bulk_operation(  # noqa: F841
+                    bulk_operation_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "bulk_operation_description.bulk_operation_status", op_output
+                ),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "bulk_operation_description.bulk_operation_status", op_output
+                ),
+                "stringEquals",
+                "COMPLETED_WITH_ERRORS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "bulk_operation_description.bulk_operation_status", op_output
+                ),
+                "stringEquals",
+                "CANCELLED",
+            ):
+                raise WaiterFailedError(
+                    "bulk_operation_completed",
+                    "output BulkOperationDescription.BulkOperationStatus stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "bulk_operation_description.bulk_operation_status", op_output
+                ),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "bulk_operation_completed",
+                    "output BulkOperationDescription.BulkOperationStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bulk_operation_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_continuous_backups(
         self,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
@@ -1360,6 +1443,64 @@ class DynamoDBClient:
         response.response.close()
         return response.output
 
+    def wait_until_contributor_insights_enabled(
+        self,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[DynamoDBClientConfig] = None,
+        index_name: Optional["capo_dynamodb.types.index_name.IndexName"] = None,
+    ) -> "capo_dynamodb.types.describe_contributor_insights_output.DescribeContributorInsightsOutput":
+        """Wait for contributor_insights_enabled.
+
+        Args:
+            table_name: <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            index_name: <p>The name of the global secondary index to describe, if applicable.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dynamodb.types.describe_contributor_insights_output.DescribeContributorInsightsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_contributor_insights(  # noqa: F841
+                    table_name, config_overrides=config_overrides, index_name=index_name
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("contributor_insights_status", op_output),
+                "stringEquals",
+                "ENABLED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("contributor_insights_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "contributor_insights_enabled",
+                    "output ContributorInsightsStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("contributor_insights_enabled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_endpoints(
         self, *, config_overrides: Optional[DynamoDBClientConfig] = None
     ) -> "capo_dynamodb.types.describe_endpoints_response.DescribeEndpointsResponse":
@@ -1442,6 +1583,62 @@ class DynamoDBClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_export_completed(
+        self,
+        export_arn: "capo_dynamodb.types.export_arn.ExportArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[DynamoDBClientConfig] = None,
+    ) -> "capo_dynamodb.types.describe_export_output.DescribeExportOutput":
+        """Wait for export_completed.
+
+        Args:
+            export_arn: <p>The Amazon Resource Name (ARN) associated with the export.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dynamodb.types.describe_export_output.DescribeExportOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_export(  # noqa: F841
+                    export_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("export_description.export_status", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("export_description.export_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "export_completed",
+                    "output ExportDescription.ExportStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("export_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_global_table(
         self,
@@ -1582,6 +1779,71 @@ class DynamoDBClient:
         response.response.close()
         return response.output
 
+    def wait_until_import_completed(
+        self,
+        import_arn: "capo_dynamodb.types.import_arn.ImportArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[DynamoDBClientConfig] = None,
+    ) -> "capo_dynamodb.types.describe_import_output.DescribeImportOutput":
+        """Wait for import_completed.
+
+        Args:
+            import_arn: <p> The Amazon Resource Name (ARN) associated with the table you're importing to. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dynamodb.types.describe_import_output.DescribeImportOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_import(  # noqa: F841
+                    import_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("import_table_description.import_status", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("import_table_description.import_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "import_completed",
+                    "output ImportTableDescription.ImportStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("import_table_description.import_status", op_output),
+                "stringEquals",
+                "CANCELLED",
+            ):
+                raise WaiterFailedError(
+                    "import_completed",
+                    "output ImportTableDescription.ImportStatus stringEquals CANCELLED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("import_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_kinesis_streaming_destination(
         self,
         table_name: "capo_dynamodb.types.table_arn.TableArn",
@@ -1628,6 +1890,69 @@ class DynamoDBClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_kinesis_streaming_destination_active(
+        self,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[DynamoDBClientConfig] = None,
+    ) -> "capo_dynamodb.types.describe_kinesis_streaming_destination_output.DescribeKinesisStreamingDestinationOutput":
+        """Wait for kinesis_streaming_destination_active.
+
+        Args:
+            table_name: <p>The name of the table being described. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dynamodb.types.describe_kinesis_streaming_destination_output.DescribeKinesisStreamingDestinationOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_kinesis_streaming_destination(  # noqa: F841
+                    table_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "kinesis_data_stream_destinations[].destination_status", op_output
+                ),
+                "anyStringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "length(kinesis_data_stream_destinations) > `0`  && length(kinesis_data_stream_destinations[?destination_status == 'DISABLED' || destination_status == 'ENABLE_FAILED']) ==  length(kinesis_data_stream_destinations)",
+                    op_output,
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "kinesis_streaming_destination_active",
+                    "output length(KinesisDataStreamDestinations) > `0`  && length(KinesisDataStreamDestinations[?DestinationStatus == 'DISABLED' || DestinationStatus == 'ENABLE_FAILED']) ==  length(KinesisDataStreamDestinations) booleanEquals true (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "kinesis_streaming_destination_active", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_limits(
         self, *, config_overrides: Optional[DynamoDBClientConfig] = None
@@ -1719,6 +2044,55 @@ class DynamoDBClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_table_exists(
+        self,
+        table_name: "capo_dynamodb.types.table_arn.TableArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[DynamoDBClientConfig] = None,
+    ) -> "capo_dynamodb.types.describe_table_output.DescribeTableOutput":
+        """Wait for table_exists.
+
+        Args:
+            table_name: <p>The name of the table to describe. You can also provide the Amazon Resource Name (ARN) of the table in this parameter.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_dynamodb.types.describe_table_output.DescribeTableOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_table(  # noqa: F841
+                    table_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("table.table_status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("table_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def wait_until_table_not_exists(
         self,

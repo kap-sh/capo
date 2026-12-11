@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.wellarchitected#WellArchitectedApiServiceLambda``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,12 @@ from capo_wellarchitected._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_wellarchitected._waiters import path_matches
+from capo_wellarchitected.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -2854,6 +2863,67 @@ class WellArchitectedClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_agent_organizational_report_completed(
+        self,
+        report_id: "capo_wellarchitected.types.uuid.UUID",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 600,
+        config_overrides: Optional[WellArchitectedClientConfig] = None,
+    ) -> "capo_wellarchitected.types.get_agent_organizational_report_response.GetAgentOrganizationalReportResponse":
+        """Wait for agent_organizational_report_completed.
+
+        Args:
+            report_id: <p>Identifier of the report to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_wellarchitected.types.get_agent_organizational_report_response.GetAgentOrganizationalReportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_agent_organizational_report(  # noqa: F841
+                    report_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "agent_organizational_report_completed",
+                    "output state stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "agent_organizational_report_completed",
+                    "output state stringEquals DELETING (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "agent_organizational_report_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_agent_organizational_report_data(
         self,

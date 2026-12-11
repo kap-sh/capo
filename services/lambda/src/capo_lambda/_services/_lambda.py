@@ -8,6 +8,7 @@ from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -62,7 +63,8 @@ from capo_lambda._services._pipeline import (
     retry,
     watch_event_stream,
 )
-from capo_lambda.errors import ServiceError, WaiterTimeoutError
+from capo_lambda._waiters import path_matches
+from capo_lambda.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_lambda.types.accelerator_config
@@ -4491,6 +4493,74 @@ class LambdaClient:
         response.response.close()
         return response.output
 
+    def wait_until_function_active_v2(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+    ) -> "capo_lambda.types.get_function_response.GetFunctionResponse":
+        """Waits for the function's State to be Active. This waiter uses GetFunction API. This should be used after new function creation.
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            qualifier: <p>Specify a version or alias to get details about a published version of the function.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.get_function_response.GetFunctionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_function(  # noqa: F841
+                    function_name,
+                    config_overrides=config_overrides,
+                    qualifier=qualifier,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("configuration.state", op_output),
+                "stringEquals",
+                "Active",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("configuration.state", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "function_active_v2",
+                    "output Configuration.State stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("configuration.state", op_output),
+                "stringEquals",
+                "Pending",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("function_active_v2", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def wait_until_function_exists(
         self,
         function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
@@ -4536,6 +4606,74 @@ class LambdaClient:
             remaining = max_wait_time - elapsed
             if remaining <= 0:
                 raise WaiterTimeoutError("function_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_function_updated_v2(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+    ) -> "capo_lambda.types.get_function_response.GetFunctionResponse":
+        """Waits for the function's LastUpdateStatus to be Successful. This waiter uses GetFunction API. This should be used after function updates.
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            qualifier: <p>Specify a version or alias to get details about a published version of the function.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.get_function_response.GetFunctionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_function(  # noqa: F841
+                    function_name,
+                    config_overrides=config_overrides,
+                    qualifier=qualifier,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("configuration.last_update_status", op_output),
+                "stringEquals",
+                "Successful",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("configuration.last_update_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "function_updated_v2",
+                    "output Configuration.LastUpdateStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("configuration.last_update_status", op_output),
+                "stringEquals",
+                "InProgress",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("function_updated_v2", max_wait_time)
             delay = min(max_delay, min_delay * (2**attempt))
             delay = random.uniform(min_delay, delay)
             delay = min(delay, remaining)
@@ -4658,6 +4796,198 @@ class LambdaClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_function_active(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 300,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+    ) -> "capo_lambda.types.function_configuration.FunctionConfiguration":
+        """Waits for the function's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new function creation.
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            qualifier: <p>Specify a version or alias to get details about a published version of the function.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.function_configuration.FunctionConfiguration | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_function_configuration(  # noqa: F841
+                    function_name,
+                    config_overrides=config_overrides,
+                    qualifier=qualifier,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "function_active",
+                    "output State stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("function_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_function_updated(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 300,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+    ) -> "capo_lambda.types.function_configuration.FunctionConfiguration":
+        """Waits for the function's LastUpdateStatus to be Successful. This waiter uses GetFunctionConfiguration API. This should be used after function updates.
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            qualifier: <p>Specify a version or alias to get details about a published version of the function.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.function_configuration.FunctionConfiguration | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_function_configuration(  # noqa: F841
+                    function_name,
+                    config_overrides=config_overrides,
+                    qualifier=qualifier,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("last_update_status", op_output),
+                "stringEquals",
+                "Successful",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("last_update_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "function_updated",
+                    "output LastUpdateStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("last_update_status", op_output),
+                "stringEquals",
+                "InProgress",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("function_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_published_version_active(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 1560,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        qualifier: Optional[
+            "capo_lambda.types.numeric_latest_published_or_alias_qualifier.NumericLatestPublishedOrAliasQualifier"
+        ] = None,
+    ) -> "capo_lambda.types.function_configuration.FunctionConfiguration":
+        """Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.
+
+        Args:
+            function_name: <p>The name or ARN of the Lambda function, version, or alias.</p> <p class="title"> <b>Name formats</b> </p> <ul> <li> <p> <b>Function name</b> – <code>my-function</code> (name-only), <code>my-function:v1</code> (with alias).</p> </li> <li> <p> <b>Function ARN</b> – <code>arn:aws:lambda:us-west-2:123456789012:function:my-function</code>.</p> </li> <li> <p> <b>Partial ARN</b> – <code>123456789012:function:my-function</code>.</p> </li> </ul> <p>You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            qualifier: <p>Specify a version or alias to get details about a published version of the function.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.function_configuration.FunctionConfiguration | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_function_configuration(  # noqa: F841
+                    function_name,
+                    config_overrides=config_overrides,
+                    qualifier=qualifier,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "published_version_active",
+                    "output State stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("published_version_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_function_recursion_config(
         self,

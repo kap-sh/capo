@@ -6,6 +6,7 @@ import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
@@ -35,6 +36,7 @@ from capo_elastic_load_balancing_v2._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_elastic_load_balancing_v2._waiters import path_matches
 from capo_elastic_load_balancing_v2.errors import (
     ServiceError,
     WaiterTimeoutError,
@@ -2015,6 +2017,77 @@ class AsyncElasticLoadBalancingv2Client:
             if not _token:
                 break
 
+    async def wait_until_load_balancer_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncElasticLoadBalancingv2ClientConfig] = None,
+        load_balancer_arns: Optional[
+            "capo_elastic_load_balancing_v2.types.load_balancer_arns.LoadBalancerArns"
+        ] = None,
+        names: Optional[
+            "capo_elastic_load_balancing_v2.types.load_balancer_names.LoadBalancerNames"
+        ] = None,
+        marker: Optional["capo_elastic_load_balancing_v2.types.marker.Marker"] = None,
+        page_size: Optional[
+            "capo_elastic_load_balancing_v2.types.page_size.PageSize"
+        ] = None,
+    ) -> "capo_elastic_load_balancing_v2.types.describe_load_balancers_output.DescribeLoadBalancersOutput":
+        """Wait for load_balancer_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            load_balancer_arns: <p>The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.</p>
+            names: <p>The names of the load balancers.</p>
+            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            page_size: <p>The maximum number of results to return with this call.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing_v2.types.describe_load_balancers_output.DescribeLoadBalancersOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_load_balancers(  # noqa: F841
+                    config_overrides=config_overrides,
+                    load_balancer_arns=load_balancer_arns,
+                    names=names,
+                    marker=marker,
+                    page_size=page_size,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("load_balancers[].state.code", op_output),
+                "allStringEquals",
+                "active",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("load_balancers[].state.code", op_output),
+                "anyStringEquals",
+                "provisioning",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "LoadBalancerNotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("load_balancer_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def wait_until_load_balancer_exists(
         self,
         *,
@@ -2070,6 +2143,71 @@ class AsyncElasticLoadBalancingv2Client:
             remaining = max_wait_time - elapsed
             if remaining <= 0:
                 raise WaiterTimeoutError("load_balancer_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_load_balancers_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncElasticLoadBalancingv2ClientConfig] = None,
+        load_balancer_arns: Optional[
+            "capo_elastic_load_balancing_v2.types.load_balancer_arns.LoadBalancerArns"
+        ] = None,
+        names: Optional[
+            "capo_elastic_load_balancing_v2.types.load_balancer_names.LoadBalancerNames"
+        ] = None,
+        marker: Optional["capo_elastic_load_balancing_v2.types.marker.Marker"] = None,
+        page_size: Optional[
+            "capo_elastic_load_balancing_v2.types.page_size.PageSize"
+        ] = None,
+    ) -> ServiceError:
+        """Wait for load_balancers_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            load_balancer_arns: <p>The Amazon Resource Names (ARN) of the load balancers. You can specify up to 20 load balancers in a single call.</p>
+            names: <p>The names of the load balancers.</p>
+            marker: <p>The marker for the next set of results. (You received this marker from a previous call.)</p>
+            page_size: <p>The maximum number of results to return with this call.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing_v2.types.describe_load_balancers_output.DescribeLoadBalancersOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_load_balancers(  # noqa: F841
+                    config_overrides=config_overrides,
+                    load_balancer_arns=load_balancer_arns,
+                    names=names,
+                    marker=marker,
+                    page_size=page_size,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("load_balancers[].state.code", op_output),
+                "allStringEquals",
+                "active",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "LoadBalancerNotFound":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("load_balancers_deleted", max_wait_time)
             delay = min(max_delay, min_delay * (2**attempt))
             delay = random.uniform(min_delay, delay)
             delay = min(delay, remaining)
@@ -2550,6 +2688,134 @@ class AsyncElasticLoadBalancingv2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_target_deregistered(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncElasticLoadBalancingv2ClientConfig] = None,
+        target_group_arn: Optional[
+            "capo_elastic_load_balancing_v2.types.target_group_arn.TargetGroupArn"
+        ] = None,
+        targets: Optional[
+            "capo_elastic_load_balancing_v2.types.target_descriptions.TargetDescriptions"
+        ] = None,
+        include: Optional[
+            "capo_elastic_load_balancing_v2.types.list_of_describe_target_health_include_options.ListOfDescribeTargetHealthIncludeOptions"
+        ] = None,
+    ) -> "capo_elastic_load_balancing_v2.types.describe_target_health_output.DescribeTargetHealthOutput | ServiceError":
+        """Wait for target_deregistered.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            target_group_arn: <p>The Amazon Resource Name (ARN) of the target group.</p>
+            targets: <p>The targets.</p>
+            include: <p>Used to include anomaly detection information.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing_v2.types.describe_target_health_output.DescribeTargetHealthOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_target_health(  # noqa: F841
+                    config_overrides=config_overrides,
+                    target_group_arn=target_group_arn,
+                    targets=targets,
+                    include=include,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "InvalidTarget":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "target_health_descriptions[].target_health.state", op_output
+                ),
+                "allStringEquals",
+                "unused",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("target_deregistered", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_target_in_service(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncElasticLoadBalancingv2ClientConfig] = None,
+        target_group_arn: Optional[
+            "capo_elastic_load_balancing_v2.types.target_group_arn.TargetGroupArn"
+        ] = None,
+        targets: Optional[
+            "capo_elastic_load_balancing_v2.types.target_descriptions.TargetDescriptions"
+        ] = None,
+        include: Optional[
+            "capo_elastic_load_balancing_v2.types.list_of_describe_target_health_include_options.ListOfDescribeTargetHealthIncludeOptions"
+        ] = None,
+    ) -> "capo_elastic_load_balancing_v2.types.describe_target_health_output.DescribeTargetHealthOutput":
+        """Wait for target_in_service.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            target_group_arn: <p>The Amazon Resource Name (ARN) of the target group.</p>
+            targets: <p>The targets.</p>
+            include: <p>Used to include anomaly detection information.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_load_balancing_v2.types.describe_target_health_output.DescribeTargetHealthOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_target_health(  # noqa: F841
+                    config_overrides=config_overrides,
+                    target_group_arn=target_group_arn,
+                    targets=targets,
+                    include=include,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "target_health_descriptions[].target_health.state", op_output
+                ),
+                "allStringEquals",
+                "healthy",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "InvalidInstance":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("target_in_service", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_trust_store_associations(
         self,

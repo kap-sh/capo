@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.arcregionswitch#ArcRegionSwitch``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -35,6 +38,12 @@ from capo_arc_region_switch._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_arc_region_switch._waiters import path_matches
+from capo_arc_region_switch.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -475,6 +484,77 @@ class ARCRegionswitchClient:
             if not _token:
                 break
 
+    def wait_until_plan_evaluation_status_passed(
+        self,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[ARCRegionswitchClientConfig] = None,
+        max_results: Optional[
+            "capo_arc_region_switch.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_arc_region_switch.types.next_token.NextToken"
+        ] = None,
+    ) -> "capo_arc_region_switch.types.get_plan_evaluation_status_response.GetPlanEvaluationStatusResponse":
+        """Wait for plan_evaluation_status_passed.
+
+        Args:
+            plan_arn: <p>The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_results: <p>The number of objects that you want to return with this call.</p>
+            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_arc_region_switch.types.get_plan_evaluation_status_response.GetPlanEvaluationStatusResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_plan_evaluation_status(  # noqa: F841
+                    plan_arn,
+                    config_overrides=config_overrides,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("evaluation_state", op_output), "stringEquals", "passed"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("evaluation_state", op_output),
+                "stringEquals",
+                "actionRequired",
+            ):
+                raise WaiterFailedError(
+                    "plan_evaluation_status_passed",
+                    "output evaluationState stringEquals actionRequired (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("evaluation_state", op_output),
+                "stringEquals",
+                "pendingEvaluation",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("plan_evaluation_status_passed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_plan_execution(
         self,
         plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
@@ -581,6 +661,96 @@ class ARCRegionswitchClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def wait_until_plan_execution_completed(
+        self,
+        plan_arn: "capo_arc_region_switch.types.plan_arn.PlanArn",
+        execution_id: "capo_arc_region_switch.types.execution_id.ExecutionId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[ARCRegionswitchClientConfig] = None,
+        max_results: Optional[
+            "capo_arc_region_switch.types.get_plan_execution_step_states_max_results.GetPlanExecutionStepStatesMaxResults"
+        ] = None,
+        next_token: Optional[str] = None,
+    ) -> "capo_arc_region_switch.types.get_plan_execution_response.GetPlanExecutionResponse":
+        """Wait for plan_execution_completed.
+
+        Args:
+            plan_arn: <p>The Amazon Resource Name (ARN) of the plan with the execution to retrieve.</p>
+            execution_id: <p>The execution identifier of a plan execution.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_results: <p>The number of objects that you want to return with this call.</p>
+            next_token: <p>Specifies that you want to receive the next page of results. Valid only if you received a <code>nextToken</code> response in the previous request. If you did, it indicates that more output is available. Set this parameter to the value provided by the previous call's <code>nextToken</code> response to request the next page of results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_arc_region_switch.types.get_plan_execution_response.GetPlanExecutionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_plan_execution(  # noqa: F841
+                    plan_arn,
+                    execution_id,
+                    config_overrides=config_overrides,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("execution_state", op_output),
+                "stringEquals",
+                "completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("execution_state", op_output),
+                "stringEquals",
+                "completedWithExceptions",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("execution_state", op_output), "stringEquals", "failed"
+            ):
+                raise WaiterFailedError(
+                    "plan_execution_completed",
+                    "output executionState stringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("execution_state", op_output),
+                "stringEquals",
+                "canceled",
+            ):
+                raise WaiterFailedError(
+                    "plan_execution_completed",
+                    "output executionState stringEquals canceled (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("execution_state", op_output),
+                "stringEquals",
+                "planExecutionTimedOut",
+            ):
+                raise WaiterFailedError(
+                    "plan_execution_completed",
+                    "output executionState stringEquals planExecutionTimedOut (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("plan_execution_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_plan_in_region(
         self,

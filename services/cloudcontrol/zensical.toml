@@ -32,6 +32,9 @@ nav = [
       "sync-client/paginators/iter_list_resource_requests.md",
       "sync-client/paginators/iter_list_resources.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_resource_request_success.md",
+    ] },
   ] },
   { "AsyncCloudControlClient" = [
     "async-client/index.md",
@@ -48,6 +51,9 @@ nav = [
     { "Paginators" = [
       "async-client/paginators/iter_list_resource_requests.md",
       "async-client/paginators/iter_list_resources.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_resource_request_success.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

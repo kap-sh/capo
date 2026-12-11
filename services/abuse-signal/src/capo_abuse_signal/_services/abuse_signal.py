@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.abusesignal#AbuseReportApi``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_abuse_signal._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_abuse_signal._waiters import path_matches
+from capo_abuse_signal.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_abuse_signal.types.client_token
@@ -297,6 +302,64 @@ class AbuseSignalClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_report_processing(
+        self,
+        report_id: "capo_abuse_signal.types.report_id.ReportId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 5,
+        config_overrides: Optional[AbuseSignalClientConfig] = None,
+    ) -> "capo_abuse_signal.types.get_abuse_report_status_response.GetAbuseReportStatusResponse":
+        """Wait until an abuse report has at least reached PROCESSING.
+
+        A report advances QUEUED -> PROCESSING -> COMPLETED. A report can
+        go from QUEUED all the way to COMPLETED in well under a second,
+        so a poller that only accepts PROCESSING can miss the transient
+        PROCESSING window entirely and then poll forever. COMPLETED
+        therefore also satisfies this waiter: it implies the report already
+        passed through PROCESSING.
+
+                Args:
+                    report_id: <p>The unique identifier of the abuse report to retrieve status for. This is the <code>reportId</code> that is returned by <a>CreateAbuseReport</a>.</p>
+                    max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+                    min_delay: Minimum seconds between operation attempts (spec default 2).
+                    max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_abuse_signal.types.get_abuse_report_status_response.GetAbuseReportStatusResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_abuse_report_status(  # noqa: F841
+                    report_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "PROCESSING"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("report_processing", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_abuse_report_statuses(
         self,

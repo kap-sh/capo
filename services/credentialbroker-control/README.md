@@ -48,8 +48,8 @@ from capo_credentialbroker_control import AsyncCredentialBrokerControlClient
 
 async def main():
     async with AsyncCredentialBrokerControlClient() as credential_broker_control:
-        # Example: wait for credential_provider_pool_deleted
-        await credential_broker_control.wait_until_credential_provider_pool_deleted(max_wait_time=300)
+        # Example: wait for credential_provider_pool_ready
+        await credential_broker_control.wait_until_credential_provider_pool_ready(max_wait_time=300)
 ```
 
 ## Error Handling

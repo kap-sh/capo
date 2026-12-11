@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.repostspace#RepostSpace``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_repostspace._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_repostspace._waiters import path_matches
+from capo_repostspace.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_repostspace.types.accessor_id_list
@@ -779,6 +784,128 @@ class repostspaceClient:
         response.response.close()
         return response.output
 
+    def wait_until_channel_created(
+        self,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
+        channel_id: "capo_repostspace.types.channel_id.ChannelId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[repostspaceClientConfig] = None,
+    ) -> "capo_repostspace.types.get_channel_output.GetChannelOutput":
+        """Wait for channel_created.
+
+        Args:
+            space_id: <p>The unique ID of the private re:Post.</p>
+            channel_id: <p>The unique ID of the private re:Post channel.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_repostspace.types.get_channel_output.GetChannelOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_channel(  # noqa: F841
+                    space_id, channel_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("channel_status", op_output), "stringEquals", "CREATED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "channel_created",
+                    "output channelStatus stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_channel_deleted(
+        self,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
+        channel_id: "capo_repostspace.types.channel_id.ChannelId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[repostspaceClientConfig] = None,
+    ) -> "capo_repostspace.types.get_channel_output.GetChannelOutput | ServiceError":
+        """Wait for channel_deleted.
+
+        Args:
+            space_id: <p>The unique ID of the private re:Post.</p>
+            channel_id: <p>The unique ID of the private re:Post channel.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_repostspace.types.get_channel_output.GetChannelOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_channel(  # noqa: F841
+                    space_id, channel_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "channel_deleted",
+                    "output channelStatus stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_space(
         self,
         space_id: "capo_repostspace.types.space_id.SpaceId",
@@ -834,6 +961,120 @@ class repostspaceClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_space_created(
+        self,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 300,
+        max_delay: float = 7200,
+        config_overrides: Optional[repostspaceClientConfig] = None,
+    ) -> "capo_repostspace.types.get_space_output.GetSpaceOutput":
+        """Wait for space_created.
+
+        Args:
+            space_id: <p>The ID of the private re:Post.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_repostspace.types.get_space_output.GetSpaceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_space(  # noqa: F841
+                    space_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "space_created",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("space_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_space_deleted(
+        self,
+        space_id: "capo_repostspace.types.space_id.SpaceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 300,
+        max_delay: float = 7200,
+        config_overrides: Optional[repostspaceClientConfig] = None,
+    ) -> "capo_repostspace.types.get_space_output.GetSpaceOutput | ServiceError":
+        """Wait for space_deleted.
+
+        Args:
+            space_id: <p>The ID of the private re:Post.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_repostspace.types.get_space_output.GetSpaceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_space(  # noqa: F841
+                    space_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "space_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("space_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_channels(
         self,

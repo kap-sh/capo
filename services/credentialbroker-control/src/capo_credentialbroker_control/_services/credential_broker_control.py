@@ -7,6 +7,7 @@ import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -38,8 +39,10 @@ from capo_credentialbroker_control._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_credentialbroker_control._waiters import path_matches
 from capo_credentialbroker_control.errors import (
     ServiceError,
+    WaiterFailedError,
     WaiterTimeoutError,
 )
 
@@ -479,6 +482,61 @@ class CredentialBrokerControlClient:
         response.response.close()
         return response.output
 
+    def wait_until_credential_provider_pool_ready(
+        self,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
+    ) -> "capo_credentialbroker_control.types.get_credential_provider_pool_response.GetCredentialProviderPoolResponse":
+        """Poll until an async create or update reaches a terminal lifecycle state.
+
+        Args:
+            credential_provider_pool_identifier: <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_credentialbroker_control.types.get_credential_provider_pool_response.GetCredentialProviderPoolResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_credential_provider_pool(  # noqa: F841
+                    credential_provider_pool_identifier,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "credential_provider_pool_ready",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "credential_provider_pool_ready", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def wait_until_credential_provider_pool_deleted(
         self,
         credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
@@ -858,6 +916,62 @@ class CredentialBrokerControlClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_credential_provider_ready(
+        self,
+        credential_provider_pool_identifier: "capo_credentialbroker_control.types.credential_provider_pool_identifier.CredentialProviderPoolIdentifier",
+        credential_provider_identifier: "capo_credentialbroker_control.types.credential_provider_identifier.CredentialProviderIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[CredentialBrokerControlClientConfig] = None,
+    ) -> "capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse":
+        """Poll until an async create or update reaches a terminal lifecycle state.
+
+        Args:
+            credential_provider_pool_identifier: <p>Identifies a credential provider pool. Accepts either the pool's ARN or its service-generated ID; both refer to the same pool.</p>
+            credential_provider_identifier: <p>Identifies a credential provider. Accepts either the provider's ARN or its service-generated ID; both refer to the same provider.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_credentialbroker_control.types.get_credential_provider_response.GetCredentialProviderResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_credential_provider(  # noqa: F841
+                    credential_provider_pool_identifier,
+                    credential_provider_identifier,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "credential_provider_ready",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("credential_provider_ready", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def wait_until_credential_provider_deleted(
         self,

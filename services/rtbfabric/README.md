@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_rtbfabric import AsyncRTBFabricClient
+
+
+async def main():
+    async with AsyncRTBFabricClient() as rtb_fabric:
+        # Example: wait for link_accepted
+        await rtb_fabric.wait_until_link_accepted(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

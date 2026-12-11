@@ -120,6 +120,9 @@ nav = [
       "sync-client/paginators/iter_list_workflow_step_executions.md",
       "sync-client/paginators/iter_list_workflows.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_image_available.md",
+    ] },
   ] },
   { "AsyncimagebuilderClient" = [
     "async-client/index.md",
@@ -224,6 +227,9 @@ nav = [
       "async-client/paginators/iter_list_workflow_executions.md",
       "async-client/paginators/iter_list_workflow_step_executions.md",
       "async-client/paginators/iter_list_workflows.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_image_available.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -48,8 +48,8 @@ from capo_ec2 import AsyncEC2Client
 
 async def main():
     async with AsyncEC2Client() as ec2:
-        # Example: wait for vpc_peering_connection_exists
-        await ec2.wait_until_vpc_peering_connection_exists(max_wait_time=300)
+        # Example: wait for bundle_task_complete
+        await ec2.wait_until_bundle_task_complete(max_wait_time=300)
 ```
 
 ## Retrying

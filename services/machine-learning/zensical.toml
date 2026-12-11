@@ -54,6 +54,12 @@ nav = [
       "sync-client/paginators/iter_describe_evaluations.md",
       "sync-client/paginators/iter_describe_ml_models.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_batch_prediction_available.md",
+      "sync-client/waiters/wait_until_data_source_available.md",
+      "sync-client/waiters/wait_until_evaluation_available.md",
+      "sync-client/waiters/wait_until_ml_model_available.md",
+    ] },
   ] },
   { "AsyncMachineLearningClient" = [
     "async-client/index.md",
@@ -92,6 +98,12 @@ nav = [
       "async-client/paginators/iter_describe_data_sources.md",
       "async-client/paginators/iter_describe_evaluations.md",
       "async-client/paginators/iter_describe_ml_models.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_batch_prediction_available.md",
+      "async-client/waiters/wait_until_data_source_available.md",
+      "async-client/waiters/wait_until_evaluation_available.md",
+      "async-client/waiters/wait_until_ml_model_available.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

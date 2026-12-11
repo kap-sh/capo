@@ -1,0 +1,7 @@
+---
+title: wait_until_bot_export_completed
+---
+
+::: capo_lex_models_v2._services.lex_models_v2.LexModelsV2Client.wait_until_bot_export_completed
+    options:
+      show_source: true

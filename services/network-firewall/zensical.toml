@@ -108,6 +108,9 @@ nav = [
       "sync-client/paginators/iter_list_tls_inspection_configurations.md",
       "sync-client/paginators/iter_list_vpc_endpoint_associations.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_firewall_policy_active.md",
+    ] },
   ] },
   { "AsyncNetworkFirewallClient" = [
     "async-client/index.md",
@@ -200,6 +203,9 @@ nav = [
       "async-client/paginators/iter_list_tags_for_resource.md",
       "async-client/paginators/iter_list_tls_inspection_configurations.md",
       "async-client/paginators/iter_list_vpc_endpoint_associations.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_firewall_policy_active.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

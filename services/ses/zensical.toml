@@ -95,6 +95,9 @@ nav = [
       "sync-client/paginators/iter_list_custom_verification_email_templates.md",
       "sync-client/paginators/iter_list_identities.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_identity_exists.md",
+    ] },
   ] },
   { "AsyncSESClient" = [
     "async-client/index.md",
@@ -174,6 +177,9 @@ nav = [
     { "Paginators" = [
       "async-client/paginators/iter_list_custom_verification_email_templates.md",
       "async-client/paginators/iter_list_identities.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_identity_exists.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

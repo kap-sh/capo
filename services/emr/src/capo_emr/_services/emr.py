@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.emr#ElasticMapReduce``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_emr._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_emr._waiters import path_matches
+from capo_emr.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_emr.types.add_instance_fleet_input
@@ -1134,6 +1139,142 @@ class EMRClient:
         response.response.close()
         return response.output
 
+    def wait_until_cluster_running(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[EMRClientConfig] = None,
+        cluster_id: Optional["capo_emr.types.cluster_id.ClusterId"] = None,
+    ) -> "capo_emr.types.describe_cluster_output.DescribeClusterOutput":
+        """Wait for cluster_running.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id: <p>The identifier of the cluster to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_emr.types.describe_cluster_output.DescribeClusterOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_cluster(  # noqa: F841
+                    config_overrides=config_overrides, cluster_id=cluster_id
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "RUNNING",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "WAITING",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "TERMINATING",
+            ):
+                raise WaiterFailedError(
+                    "cluster_running",
+                    "output Cluster.Status.State stringEquals TERMINATING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "TERMINATED",
+            ):
+                raise WaiterFailedError(
+                    "cluster_running",
+                    "output Cluster.Status.State stringEquals TERMINATED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "TERMINATED_WITH_ERRORS",
+            ):
+                raise WaiterFailedError(
+                    "cluster_running",
+                    "output Cluster.Status.State stringEquals TERMINATED_WITH_ERRORS (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_cluster_terminated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[EMRClientConfig] = None,
+        cluster_id: Optional["capo_emr.types.cluster_id.ClusterId"] = None,
+    ) -> "capo_emr.types.describe_cluster_output.DescribeClusterOutput":
+        """Wait for cluster_terminated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id: <p>The identifier of the cluster to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_emr.types.describe_cluster_output.DescribeClusterOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_cluster(  # noqa: F841
+                    config_overrides=config_overrides, cluster_id=cluster_id
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "TERMINATED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status.state", op_output),
+                "stringEquals",
+                "TERMINATED_WITH_ERRORS",
+            ):
+                raise WaiterFailedError(
+                    "cluster_terminated",
+                    "output Cluster.Status.State stringEquals TERMINATED_WITH_ERRORS (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_terminated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_job_flows(
         self,
         *,
@@ -1442,6 +1583,75 @@ class EMRClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_step_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[EMRClientConfig] = None,
+        cluster_id: Optional["capo_emr.types.cluster_id.ClusterId"] = None,
+        step_id: Optional["capo_emr.types.step_id.StepId"] = None,
+    ) -> "capo_emr.types.describe_step_output.DescribeStepOutput":
+        """Wait for step_complete.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_id: <p>The identifier of the cluster with steps to describe.</p>
+            step_id: <p>The identifier of the step to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_emr.types.describe_step_output.DescribeStepOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_step(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cluster_id=cluster_id,
+                    step_id=step_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("step.status.state", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("step.status.state", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "step_complete",
+                    "output Step.Status.State stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("step.status.state", op_output),
+                "stringEquals",
+                "CANCELLED",
+            ):
+                raise WaiterFailedError(
+                    "step_complete",
+                    "output Step.Status.State stringEquals CANCELLED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("step_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_studio(
         self,

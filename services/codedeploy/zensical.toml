@@ -75,6 +75,9 @@ nav = [
       "sync-client/paginators/iter_list_deployment_instances.md",
       "sync-client/paginators/iter_list_deployments.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_deployment_successful.md",
+    ] },
   ] },
   { "AsyncCodeDeployClient" = [
     "async-client/index.md",
@@ -134,6 +137,9 @@ nav = [
       "async-client/paginators/iter_list_deployment_groups.md",
       "async-client/paginators/iter_list_deployment_instances.md",
       "async-client/paginators/iter_list_deployments.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_deployment_successful.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

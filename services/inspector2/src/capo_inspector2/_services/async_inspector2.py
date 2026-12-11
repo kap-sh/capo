@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.inspector2#Inspector2``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_inspector2._auth._signers
 import capo_inspector2._auth._sigv4
+from capo_inspector2._async import anysleep
 from capo_inspector2._auth._identity import Credentials
 from capo_inspector2._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_inspector2._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_inspector2._waiters import path_matches
+from capo_inspector2.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_inspector2.types.account_id
@@ -3768,6 +3774,225 @@ class AsyncInspector2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_connector_enabled(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncInspector2ClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_inspector2.types.connector_next_token.ConnectorNextToken"
+        ] = None,
+        filter_criteria: Optional[
+            "capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria"
+        ] = None,
+    ) -> "capo_inspector2.types.list_connectors_response.ListConnectorsResponse":
+        """Wait until a connector reaches the ENABLED state, whether after CreateConnector or UpdateConnector. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have enablementStatus == ENABLED. Failure when any item is in FAILED_TO_ENABLE or FAILED_TO_UPDATE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_inspector2.types.list_connectors_response.ListConnectorsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.list_connectors(  # noqa: F841
+                    config_overrides=config_overrides,
+                    max_results=max_results,
+                    next_token=next_token,
+                    filter_criteria=filter_criteria,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("items[].enablement_status", op_output),
+                "allStringEquals",
+                "ENABLED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("items[].enablement_status", op_output),
+                "anyStringEquals",
+                "FAILED_TO_ENABLE",
+            ):
+                raise WaiterFailedError(
+                    "connector_enabled",
+                    "output items[].enablementStatus anyStringEquals FAILED_TO_ENABLE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("items[].enablement_status", op_output),
+                "anyStringEquals",
+                "FAILED_TO_UPDATE",
+            ):
+                raise WaiterFailedError(
+                    "connector_enabled",
+                    "output items[].enablementStatus anyStringEquals FAILED_TO_UPDATE (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("connector_enabled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_connector_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncInspector2ClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_inspector2.types.connector_next_token.ConnectorNextToken"
+        ] = None,
+        filter_criteria: Optional[
+            "capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria"
+        ] = None,
+    ) -> "capo_inspector2.types.list_connectors_response.ListConnectorsResponse":
+        """Wait until a connector is no longer returned by ListConnectors. Caller MUST filter ListConnectors by the specific connector ARN; success is reached when the filtered result returns zero items. Failure when the deletion terminally fails (FAILED_TO_DELETE).
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_inspector2.types.list_connectors_response.ListConnectorsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.list_connectors(  # noqa: F841
+                    config_overrides=config_overrides,
+                    max_results=max_results,
+                    next_token=next_token,
+                    filter_criteria=filter_criteria,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(items) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("items[].enablement_status", op_output),
+                "anyStringEquals",
+                "FAILED_TO_DELETE",
+            ):
+                raise WaiterFailedError(
+                    "connector_deleted",
+                    "output items[].enablementStatus anyStringEquals FAILED_TO_DELETE (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("connector_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_connector_connected(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncInspector2ClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional[
+            "capo_inspector2.types.connector_next_token.ConnectorNextToken"
+        ] = None,
+        filter_criteria: Optional[
+            "capo_inspector2.types.connector_filter_criteria.ConnectorFilterCriteria"
+        ] = None,
+    ) -> "capo_inspector2.types.list_connectors_response.ListConnectorsResponse":
+        """Wait until a connector reaches the CONNECTED health status, typically after CreateConnector or UpdateConnector + ConnectorEnabled. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have health.connectorStatus == CONNECTED. Failure when any item is in health.connectorStatus == FAILED_TO_CONNECT or enablementStatus == FAILED_TO_ENABLE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            max_results: <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another request with the <code>nextToken</code> value returned from this request.</p>
+            next_token: <p>A token to use for paginating results. Set this value to null for the first request. For subsequent calls, use the <code>nextToken</code> value returned from the previous request.</p>
+            filter_criteria: <p>The filter criteria to apply to the list of connectors.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_inspector2.types.list_connectors_response.ListConnectorsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.list_connectors(  # noqa: F841
+                    config_overrides=config_overrides,
+                    max_results=max_results,
+                    next_token=next_token,
+                    filter_criteria=filter_criteria,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("items[].health.connector_status", op_output),
+                "allStringEquals",
+                "CONNECTED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("items[].health.connector_status", op_output),
+                "anyStringEquals",
+                "FAILED_TO_CONNECT",
+            ):
+                raise WaiterFailedError(
+                    "connector_connected",
+                    "output items[].health.connectorStatus anyStringEquals FAILED_TO_CONNECT (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("items[].enablement_status", op_output),
+                "anyStringEquals",
+                "FAILED_TO_ENABLE",
+            ):
+                raise WaiterFailedError(
+                    "connector_connected",
+                    "output items[].enablementStatus anyStringEquals FAILED_TO_ENABLE (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("connector_connected", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_connector_scan_configurations(
         self,

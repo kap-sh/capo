@@ -48,8 +48,8 @@ from capo_gameliftstreams import AsyncGameLiftStreamsClient
 
 async def main():
     async with AsyncGameLiftStreamsClient() as game_lift_streams:
-        # Example: wait for application_deleted
-        await game_lift_streams.wait_until_application_deleted(max_wait_time=300)
+        # Example: wait for stream_session_active
+        await game_lift_streams.wait_until_stream_session_active(max_wait_time=300)
 ```
 
 ## Error Handling

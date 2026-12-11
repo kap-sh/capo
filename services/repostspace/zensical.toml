@@ -43,6 +43,12 @@ nav = [
       "sync-client/paginators/iter_list_channels.md",
       "sync-client/paginators/iter_list_spaces.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_channel_created.md",
+      "sync-client/waiters/wait_until_channel_deleted.md",
+      "sync-client/waiters/wait_until_space_created.md",
+      "sync-client/waiters/wait_until_space_deleted.md",
+    ] },
   ] },
   { "AsyncrepostspaceClient" = [
     "async-client/index.md",
@@ -70,6 +76,12 @@ nav = [
     { "Paginators" = [
       "async-client/paginators/iter_list_channels.md",
       "async-client/paginators/iter_list_spaces.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_channel_created.md",
+      "async-client/waiters/wait_until_channel_deleted.md",
+      "async-client/waiters/wait_until_space_created.md",
+      "async-client/waiters/wait_until_space_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

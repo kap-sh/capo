@@ -110,6 +110,10 @@ nav = [
       "sync-client/paginators/iter_describe_pending_maintenance_actions.md",
       "sync-client/paginators/iter_describe_serverless_v2_platform_versions.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_db_instance_available.md",
+      "sync-client/waiters/wait_until_db_instance_deleted.md",
+    ] },
   ] },
   { "AsyncNeptuneClient" = [
     "async-client/index.md",
@@ -204,6 +208,10 @@ nav = [
       "async-client/paginators/iter_describe_orderable_db_instance_options.md",
       "async-client/paginators/iter_describe_pending_maintenance_actions.md",
       "async-client/paginators/iter_describe_serverless_v2_platform_versions.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_db_instance_available.md",
+      "async-client/waiters/wait_until_db_instance_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

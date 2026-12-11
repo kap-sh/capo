@@ -57,6 +57,7 @@ nav = [
       "sync-client/paginators/iter_list_tags.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_audit_report_created.md",
       "sync-client/waiters/wait_until_certificate_authority_csr_created.md",
       "sync-client/waiters/wait_until_certificate_issued.md",
     ] },
@@ -102,6 +103,7 @@ nav = [
       "async-client/paginators/iter_list_tags.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_audit_report_created.md",
       "async-client/waiters/wait_until_certificate_authority_csr_created.md",
       "async-client/waiters/wait_until_certificate_issued.md",
     ] },

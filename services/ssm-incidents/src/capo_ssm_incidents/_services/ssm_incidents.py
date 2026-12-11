@@ -1,11 +1,14 @@
 """Generated from Smithy shape ``com.amazonaws.ssmincidents#SSMIncidents``."""
 
 import datetime
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -33,6 +36,12 @@ from capo_ssm_incidents._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_ssm_incidents._waiters import path_matches
+from capo_ssm_incidents.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -884,6 +893,136 @@ class SSMIncidentsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_wait_for_replication_set_active(
+        self,
+        arn: "capo_ssm_incidents.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 30,
+        config_overrides: Optional[SSMIncidentsClientConfig] = None,
+    ) -> "capo_ssm_incidents.types.get_replication_set_output.GetReplicationSetOutput":
+        """Wait for a replication set to become ACTIVE
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ssm_incidents.types.get_replication_set_output.GetReplicationSetOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_replication_set(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_set.status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_set.status", op_output),
+                "stringEquals",
+                "CREATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_set.status", op_output),
+                "stringEquals",
+                "UPDATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_set.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "wait_for_replication_set_active",
+                    "output replicationSet.status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "wait_for_replication_set_active", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_wait_for_replication_set_deleted(
+        self,
+        arn: "capo_ssm_incidents.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 30,
+        config_overrides: Optional[SSMIncidentsClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for a replication set to be deleted
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the replication set you want to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ssm_incidents.types.get_replication_set_output.GetReplicationSetOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_replication_set(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_set.status", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_set.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "wait_for_replication_set_deleted",
+                    "output replicationSet.status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "wait_for_replication_set_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_resource_policies(
         self,

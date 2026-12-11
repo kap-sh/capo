@@ -1,16 +1,20 @@
 """Generated from Smithy shape ``com.amazonaws.resiliencehubv2#NGRHServiceCore``."""
 
 import datetime
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_resiliencehubv2._auth._signers
 import capo_resiliencehubv2._auth._sigv4
+from capo_resiliencehubv2._async import anysleep
 from capo_resiliencehubv2._auth._identity import Credentials
 from capo_resiliencehubv2._auth._providers import (
     CredentialsProvider,
@@ -48,6 +52,12 @@ from capo_resiliencehubv2._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_resiliencehubv2._waiters import path_matches
+from capo_resiliencehubv2.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -1907,6 +1917,124 @@ class Asyncresiliencehubv2Client:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_service_assessment_completed(
+        self,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+    ) -> "capo_resiliencehubv2.types.get_service_response.GetServiceResponse":
+        """Wait until a service assessment completes successfully
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_resiliencehubv2.types.get_service_response.GetServiceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_service(  # noqa: F841
+                    service_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service.assessment_status", op_output),
+                "stringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service.assessment_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_assessment_completed",
+                    "output service.assessmentStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("service_assessment_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_service_resource_discovery_completed(
+        self,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+    ) -> "capo_resiliencehubv2.types.get_service_response.GetServiceResponse":
+        """Wait until service resource discovery completes
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_resiliencehubv2.types.get_service_response.GetServiceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_service(  # noqa: F841
+                    service_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service.resource_discovery.status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service.resource_discovery.status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_FAILURES",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service.resource_discovery.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_resource_discovery_completed",
+                    "output service.resourceDiscovery.status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "service_resource_discovery_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def get_system(
         self,
         system_arn: "capo_resiliencehubv2.types.arn.Arn",
@@ -2690,6 +2818,95 @@ class Asyncresiliencehubv2Client:
             if not _token:
                 break
 
+    async def wait_until_failure_mode_assessment_success(
+        self,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+        assessment_statuses: Optional[
+            "capo_resiliencehubv2.types.assessment_status_list.AssessmentStatusList"
+        ] = None,
+        started_after: Optional[datetime.datetime] = None,
+        ended_before: Optional[datetime.datetime] = None,
+        sort_by: Optional[
+            "capo_resiliencehubv2.types.assessment_sort_field.AssessmentSortField"
+        ] = None,
+        sort_order: Optional["capo_resiliencehubv2.types.sort_order.SortOrder"] = None,
+        max_results: Optional[
+            "capo_resiliencehubv2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
+    ) -> "capo_resiliencehubv2.types.list_failure_mode_assessments_response.ListFailureModeAssessmentsResponse":
+        """Wait until a failure mode assessment completes successfully
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            assessment_statuses: <p>Specifies the assessment statuses to include in the results.</p>
+            started_after: <p>Specifies that only assessments that started at or after this timestamp appear in the results.</p>
+            ended_before: <p>Specifies that only assessments that ended at or before this timestamp appear in the results.</p>
+            sort_by: <p>The field to use for sorting failure mode assessments.</p>
+            sort_order: <p>The sort order for results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_resiliencehubv2.types.list_failure_mode_assessments_response.ListFailureModeAssessmentsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.list_failure_mode_assessments(  # noqa: F841
+                    service_arn,
+                    config_overrides=config_overrides,
+                    assessment_statuses=assessment_statuses,
+                    started_after=started_after,
+                    ended_before=ended_before,
+                    sort_by=sort_by,
+                    sort_order=sort_order,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(assessment_summaries[]) == `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("assessment_summaries[].assessment_status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("assessment_summaries[].assessment_status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "failure_mode_assessment_success",
+                    "output assessmentSummaries[].assessmentStatus anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "failure_mode_assessment_success", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def list_failure_mode_findings(
         self,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
@@ -3189,6 +3406,86 @@ class Asyncresiliencehubv2Client:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_report_succeeded(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+        service_arn: Optional["capo_resiliencehubv2.types.arn.Arn"] = None,
+        report_type: Optional[
+            "capo_resiliencehubv2.types.report_type.ReportType"
+        ] = None,
+        test_run_id: Optional[
+            "capo_resiliencehubv2.types.test_run_id.TestRunId"
+        ] = None,
+        max_results: Optional[
+            "capo_resiliencehubv2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
+    ) -> "capo_resiliencehubv2.types.list_reports_response.ListReportsResponse":
+        """Wait until report generation succeeds
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            service_arn: <p>Optional. If not provided, lists all reports owned by the account.</p>
+            report_type: <p>Filter reports by type.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_resiliencehubv2.types.list_reports_response.ListReportsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.list_reports(  # noqa: F841
+                    config_overrides=config_overrides,
+                    service_arn=service_arn,
+                    report_type=report_type,
+                    test_run_id=test_run_id,
+                    max_results=max_results,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "length(report_generation_results[]) == `0`", op_output
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("report_generation_results[].status", op_output),
+                "allStringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("report_generation_results[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "report_succeeded",
+                    "output reportGenerationResults[].status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("report_succeeded", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_resolved_test_run_target_resources(
         self,

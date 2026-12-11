@@ -54,6 +54,13 @@ nav = [
       "sync-client/paginators/iter_list_fhir_export_jobs.md",
       "sync-client/paginators/iter_list_fhir_import_jobs.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_data_transformation_job_completed.md",
+      "sync-client/waiters/wait_until_fhir_datastore_active.md",
+      "sync-client/waiters/wait_until_fhir_datastore_deleted.md",
+      "sync-client/waiters/wait_until_fhir_export_job_completed.md",
+      "sync-client/waiters/wait_until_fhir_import_job_completed.md",
+    ] },
   ] },
   { "AsyncHealthLakeClient" = [
     "async-client/index.md",
@@ -92,6 +99,13 @@ nav = [
       "async-client/paginators/iter_list_fhir_datastores.md",
       "async-client/paginators/iter_list_fhir_export_jobs.md",
       "async-client/paginators/iter_list_fhir_import_jobs.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_data_transformation_job_completed.md",
+      "async-client/waiters/wait_until_fhir_datastore_active.md",
+      "async-client/waiters/wait_until_fhir_datastore_deleted.md",
+      "async-client/waiters/wait_until_fhir_export_job_completed.md",
+      "async-client/waiters/wait_until_fhir_import_job_completed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

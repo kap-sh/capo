@@ -52,6 +52,10 @@ nav = [
       "sync-client/paginators/iter_list_registries.md",
       "sync-client/paginators/iter_list_registry_records.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_registry_ready.md",
+      "sync-client/waiters/wait_until_registry_record_approved.md",
+    ] },
   ] },
   { "AsyncAgentRegistryControlClient" = [
     "async-client/index.md",
@@ -88,6 +92,10 @@ nav = [
       "async-client/paginators/iter_list_publishers.md",
       "async-client/paginators/iter_list_registries.md",
       "async-client/paginators/iter_list_registry_records.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_registry_ready.md",
+      "async-client/waiters/wait_until_registry_record_approved.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

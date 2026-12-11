@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.rtbfabric#RTBFabric``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -36,6 +39,8 @@ from capo_rtbfabric._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_rtbfabric._waiters import path_matches
+from capo_rtbfabric.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_rtbfabric.types.accept_link_request
@@ -1065,6 +1070,219 @@ class RTBFabricClient:
         response.response.close()
         return response.output
 
+    def wait_until_link_accepted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_link_response.GetLinkResponse":
+        """Wait for link_accepted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_link_response.GetLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_accepted",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACCEPTED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "link_accepted",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_accepted", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "link_accepted",
+                    "output status stringEquals DELETED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("link_accepted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_link_active(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_link_response.GetLinkResponse":
+        """Wait for link_active.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_link_response.GetLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "link_active", "output status stringEquals REJECTED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_active", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "link_active", "output status stringEquals DELETED (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("link_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_link_deleted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_link_response.GetLinkResponse":
+        """Wait for link_deleted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_link_response.GetLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_deleted", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "link_deleted",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("link_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def delete_link(
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
@@ -1699,6 +1917,143 @@ class RTBFabricClient:
         response.response.close()
         return response.output
 
+    def wait_until_link_routing_rule_active(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        rule_id: "capo_rtbfabric.types.rule_id.RuleId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> (
+        "capo_rtbfabric.types.get_link_routing_rule_response.GetLinkRoutingRuleResponse"
+    ):
+        """Wait for link_routing_rule_active.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            rule_id: <p>The unique identifier of the routing rule.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_link_routing_rule_response.GetLinkRoutingRuleResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_link_routing_rule(  # noqa: F841
+                    gateway_id, link_id, rule_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_routing_rule_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_routing_rule_active",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "link_routing_rule_active",
+                    "output status stringEquals DELETED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("link_routing_rule_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_link_routing_rule_deleted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        rule_id: "capo_rtbfabric.types.rule_id.RuleId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_link_routing_rule_response.GetLinkRoutingRuleResponse | ServiceError":
+        """Wait for link_routing_rule_deleted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            rule_id: <p>The unique identifier of the routing rule.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_link_routing_rule_response.GetLinkRoutingRuleResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_link_routing_rule(  # noqa: F841
+                    gateway_id, link_id, rule_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_routing_rule_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "link_routing_rule_deleted",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("link_routing_rule_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_link_routing_rule(
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
@@ -2229,6 +2584,133 @@ class RTBFabricClient:
         response.response.close()
         return response.output
 
+    def wait_until_requester_gateway_active(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse":
+        """Wait for requester_gateway_active.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_requester_gateway(  # noqa: F841
+                    gateway_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "requester_gateway_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "requester_gateway_active",
+                    "output status stringEquals DELETED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "requester_gateway_active",
+                    "output status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("requester_gateway_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_requester_gateway_deleted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse | ServiceError":
+        """Wait for requester_gateway_deleted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_requester_gateway_response.GetRequesterGatewayResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_requester_gateway(  # noqa: F841
+                    gateway_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "requester_gateway_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "requester_gateway_deleted",
+                    "output status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("requester_gateway_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def delete_requester_gateway(
         self,
         gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
@@ -2541,6 +3023,158 @@ class RTBFabricClient:
         response.response.close()
         return response.output
 
+    def wait_until_outbound_external_link_active(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_outbound_external_link_response.GetOutboundExternalLinkResponse":
+        """Wait for outbound_external_link_active.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_outbound_external_link_response.GetOutboundExternalLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_outbound_external_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_active",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_active",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_active",
+                    "output status stringEquals DELETED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ISOLATED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_active",
+                    "output status stringEquals ISOLATED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("outbound_external_link_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_outbound_external_link_deleted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_outbound_external_link_response.GetOutboundExternalLinkResponse":
+        """Wait for outbound_external_link_deleted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_outbound_external_link_response.GetOutboundExternalLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_outbound_external_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_deleted",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "outbound_external_link_deleted",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "outbound_external_link_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def create_responder_gateway(
         self,
         vpc_id: "capo_rtbfabric.types.vpc_id.VpcId",
@@ -2727,6 +3361,133 @@ class RTBFabricClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_responder_gateway_active(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse":
+        """Wait for responder_gateway_active.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_responder_gateway(  # noqa: F841
+                    gateway_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "responder_gateway_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "responder_gateway_active",
+                    "output status stringEquals DELETED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "responder_gateway_active",
+                    "output status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("responder_gateway_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_responder_gateway_deleted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse | ServiceError":
+        """Wait for responder_gateway_deleted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_responder_gateway_response.GetResponderGatewayResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_responder_gateway(  # noqa: F841
+                    gateway_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "responder_gateway_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "responder_gateway_deleted",
+                    "output status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("responder_gateway_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def delete_responder_gateway(
         self,
@@ -2964,6 +3725,146 @@ class RTBFabricClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_certificate_associated(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse":
+        """Wait for certificate_associated.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_certificate_association(  # noqa: F841
+                    gateway_id, acm_certificate_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ASSOCIATED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                raise WaiterFailedError(
+                    "certificate_associated",
+                    "errorType=ResourceNotFoundException (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "certificate_associated",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DISASSOCIATED"
+            ):
+                raise WaiterFailedError(
+                    "certificate_associated",
+                    "output status stringEquals DISASSOCIATED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "PENDING_DISASSOCIATION",
+            ):
+                raise WaiterFailedError(
+                    "certificate_associated",
+                    "output status stringEquals PENDING_DISASSOCIATION (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("certificate_associated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_certificate_disassociated(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        acm_certificate_arn: "capo_rtbfabric.types.acm_certificate_arn.AcmCertificateArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse | ServiceError":
+        """Wait for certificate_disassociated.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            acm_certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_certificate_association_response.GetCertificateAssociationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_certificate_association(  # noqa: F841
+                    gateway_id, acm_certificate_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DISASSOCIATED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "certificate_disassociated",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "PENDING_ASSOCIATION",
+            ):
+                raise WaiterFailedError(
+                    "certificate_disassociated",
+                    "output status stringEquals PENDING_ASSOCIATION (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("certificate_disassociated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_certificate_associations(
         self,
@@ -3349,6 +4250,156 @@ class RTBFabricClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_inbound_external_link_active(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_inbound_external_link_response.GetInboundExternalLinkResponse":
+        """Wait for inbound_external_link_active.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_inbound_external_link_response.GetInboundExternalLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_inbound_external_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_active",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_active",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_active",
+                    "output status stringEquals DELETED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ISOLATED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_active",
+                    "output status stringEquals ISOLATED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("inbound_external_link_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_inbound_external_link_deleted(
+        self,
+        gateway_id: "capo_rtbfabric.types.gateway_id.GatewayId",
+        link_id: "capo_rtbfabric.types.link_id.LinkId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[RTBFabricClientConfig] = None,
+    ) -> "capo_rtbfabric.types.get_inbound_external_link_response.GetInboundExternalLinkResponse":
+        """Wait for inbound_external_link_deleted.
+
+        Args:
+            gateway_id: <p>The unique identifier of the gateway.</p>
+            link_id: <p>The unique identifier of the link.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_rtbfabric.types.get_inbound_external_link_response.GetInboundExternalLinkResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_inbound_external_link(  # noqa: F841
+                    gateway_id, link_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_deleted",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "inbound_external_link_deleted",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("inbound_external_link_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def __enter__(self) -> Self:
         return self

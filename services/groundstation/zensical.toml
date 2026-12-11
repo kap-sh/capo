@@ -72,6 +72,10 @@ nav = [
       "sync-client/paginators/iter_list_mission_profiles.md",
       "sync-client/paginators/iter_list_satellites.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_contact_scheduled.md",
+      "sync-client/waiters/wait_until_contact_updated.md",
+    ] },
   ] },
   { "AsyncGroundStationClient" = [
     "async-client/index.md",
@@ -128,6 +132,10 @@ nav = [
       "async-client/paginators/iter_list_ground_stations.md",
       "async-client/paginators/iter_list_mission_profiles.md",
       "async-client/paginators/iter_list_satellites.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_contact_scheduled.md",
+      "async-client/waiters/wait_until_contact_updated.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.mediaconnect#MediaConnect``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_mediaconnect._auth._signers
 import capo_mediaconnect._auth._sigv4
+from capo_mediaconnect._async import anysleep
 from capo_mediaconnect._auth._identity import Credentials
 from capo_mediaconnect._auth._providers import (
     CredentialsProvider,
@@ -79,6 +83,8 @@ from capo_mediaconnect._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_mediaconnect._waiters import path_matches
+from capo_mediaconnect.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_mediaconnect.types.__list_of_add_bridge_output_request
@@ -1753,6 +1759,283 @@ class AsyncMediaConnectClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_destination_endpoint_connected(
+        self,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse":
+        """Wait until the Destination Endpoint is CONNECTED
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_destination_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.connection_state", op_output),
+                "stringEquals",
+                "CONNECTED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.connection_state", op_output),
+                "stringEquals",
+                "DISCONNECTED",
+            ):
+                raise WaiterFailedError(
+                    "destination_endpoint_connected",
+                    "output DestinationEndpoint.ConnectionState stringEquals DISCONNECTED (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "destination_endpoint_connected", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_destination_endpoint_disconnected(
+        self,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse":
+        """Wait until the Destination Endpoint is DISCONNECTED
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_destination_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.connection_state", op_output),
+                "stringEquals",
+                "DISCONNECTED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.connection_state", op_output),
+                "stringEquals",
+                "CONNECTED",
+            ):
+                raise WaiterFailedError(
+                    "destination_endpoint_disconnected",
+                    "output DestinationEndpoint.ConnectionState stringEquals CONNECTED (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "destination_endpoint_disconnected", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_destination_endpoint_deregistered(
+        self,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until the Destination Endpoint is deregistered
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_destination_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "NotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.registration_state", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "destination_endpoint_deregistered",
+                    "output DestinationEndpoint.RegistrationState stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "destination_endpoint_deregistered", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_destination_endpoint_registered(
+        self,
+        arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse":
+        """Wait until the Destination Endpoint is registered
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_destination_endpoint_response.GetDestinationEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_destination_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.registration_state", op_output),
+                "stringEquals",
+                "REGISTERED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.registration_state", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "destination_endpoint_registered",
+                    "output DestinationEndpoint.RegistrationState stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("destination_endpoint.registration_state", op_output),
+                "stringEquals",
+                "DEREGISTERING",
+            ):
+                raise WaiterFailedError(
+                    "destination_endpoint_registered",
+                    "output DestinationEndpoint.RegistrationState stringEquals DEREGISTERING (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "destination_endpoint_registered", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def update_destination_endpoint(
         self,
         arn: "capo_mediaconnect.types.destination_endpoint_arn.DestinationEndpointArn",
@@ -2290,6 +2573,207 @@ class AsyncMediaConnectClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_flow_active(
+        self,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse":
+        """Wait until a flow is active
+
+        Args:
+            flow_arn: <p> The ARN of the flow that you want to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_flow(  # noqa: F841
+                    flow_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "STANDBY"
+            ):
+                raise WaiterFailedError(
+                    "flow_active",
+                    "output Flow.Status stringEquals STANDBY (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "flow_active",
+                    "output Flow.Status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("flow_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_flow_standby(
+        self,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse":
+        """Wait until a flow is in standby mode
+
+        Args:
+            flow_arn: <p> The ARN of the flow that you want to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_flow(  # noqa: F841
+                    flow_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "STANDBY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "STOPPING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "flow_standby",
+                    "output Flow.Status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("flow_standby", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_flow_deleted(
+        self,
+        flow_arn: "capo_mediaconnect.types.flow_arn.FlowArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a flow is deleted
+
+        Args:
+            flow_arn: <p> The ARN of the flow that you want to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.describe_flow_response.DescribeFlowResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_flow(  # noqa: F841
+                    flow_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "NotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("flow.status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "flow_deleted",
+                    "output Flow.Status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("flow_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def update_flow(
         self,
@@ -4696,6 +5180,224 @@ class AsyncMediaConnectClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_input_active(
+        self,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse":
+        """Wait until the Input is ACTIVE
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_input(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "STARTING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "UPDATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "MIGRATING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "input_active",
+                    "output RouterInput.State stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("input_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_input_standby(
+        self,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse":
+        """Wait until the Input is STANDBY
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_input(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "STANDBY",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "STOPPING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "input_standby",
+                    "output RouterInput.State stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("input_standby", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_input_deleted(
+        self,
+        arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until the Input is deleted
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_input_response.GetRouterInputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_input(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_input.state", op_output),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "input_deleted",
+                    "output RouterInput.State stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "NotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("input_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def update_router_input(
         self,
         arn: "capo_mediaconnect.types.router_input_arn.RouterInputArn",
@@ -5766,6 +6468,346 @@ class AsyncMediaConnectClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_output_active(
+        self,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
+        """Wait until the Output is ACTIVE
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_output(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "STARTING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "UPDATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "MIGRATING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "output_active",
+                    "output RouterOutput.State stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("output_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_output_deleted(
+        self,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until the Output is deleted
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_output(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "output_deleted",
+                    "output RouterOutput.State stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "NotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("output_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_output_routed(
+        self,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
+        """Wait until the Output is ROUTED
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_output(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_output.routed_state", op_output),
+                "stringEquals",
+                "ROUTED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.routed_state", op_output),
+                "stringEquals",
+                "ROUTING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("output_routed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_output_standby(
+        self,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
+        """Wait until the Output is STANDBY
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_output(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "STANDBY",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "STOPPING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.state", op_output),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "output_standby",
+                    "output RouterOutput.State stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("output_standby", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_output_unrouted(
+        self,
+        arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse":
+        """Wait until the Output is UNROUTED
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_router_output_response.GetRouterOutputResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_router_output(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("router_output.routed_state", op_output),
+                "stringEquals",
+                "UNROUTED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("router_output.routed_state", op_output),
+                "stringEquals",
+                "ROUTING",
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("output_unrouted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def update_router_output(
         self,
         arn: "capo_mediaconnect.types.router_output_arn.RouterOutputArn",
@@ -6392,6 +7434,393 @@ class AsyncMediaConnectClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_source_endpoint_connected(
+        self,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> (
+        "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
+    ):
+        """Wait until the Source Endpoint is CONNECTED
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_source_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("source_endpoint.connection_state", op_output),
+                "stringEquals",
+                "CONNECTED",
+            ):
+                return op_output
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("source_endpoint_connected", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_source_endpoint_disconnected(
+        self,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> (
+        "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
+    ):
+        """Wait until the Source Endpoint is DISCONNECTED
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_source_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("source_endpoint.connection_state", op_output),
+                "stringEquals",
+                "DISCONNECTED",
+            ):
+                return op_output
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("source_endpoint_disconnected", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_source_endpoint_connecting(
+        self,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> (
+        "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
+    ):
+        """Wait until the Source Endpoint has begun connecting
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_source_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("source_endpoint.connection_state", op_output),
+                "stringEquals",
+                "CONNECTING",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("source_endpoint.connection_state", op_output),
+                "stringEquals",
+                "CONNECTED",
+            ):
+                return op_output
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("source_endpoint_connecting", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_source_endpoint_registered(
+        self,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> (
+        "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
+    ):
+        """Wait until the Source Endpoint is registered
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_source_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("source_endpoint.registration_state", op_output),
+                "stringEquals",
+                "REGISTERED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("source_endpoint.registration_state", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "source_endpoint_registered",
+                    "output SourceEndpoint.RegistrationState stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("source_endpoint.registration_state", op_output),
+                "stringEquals",
+                "DEREGISTERING",
+            ):
+                raise WaiterFailedError(
+                    "source_endpoint_registered",
+                    "output SourceEndpoint.RegistrationState stringEquals DEREGISTERING (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("source_endpoint_registered", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_source_endpoint_disconnecting(
+        self,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> (
+        "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse"
+    ):
+        """Wait until the Source Endpoint has begun disconnecting
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_source_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("source_endpoint.connection_state", op_output),
+                "stringEquals",
+                "DISCONNECTING",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("source_endpoint.connection_state", op_output),
+                "stringEquals",
+                "DISCONNECTED",
+            ):
+                return op_output
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("source_endpoint_disconnecting", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_source_endpoint_deregistered(
+        self,
+        arn: "capo_mediaconnect.types.source_endpoint_arn.SourceEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaConnectClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until the Source Endpoint is deregistered
+
+        Args:
+            arn: <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediaconnect.types.get_source_endpoint_response.GetSourceEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_source_endpoint(  # noqa: F841
+                    arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "NotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("source_endpoint.registration_state", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "source_endpoint_deregistered",
+                    "output SourceEndpoint.RegistrationState stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif (
+                op_error is not None and op_error.code == "InternalServerErrorException"
+            ):
+                pass
+            elif (
+                op_error is not None and op_error.code == "ServiceUnavailableException"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "TooManyRequestsException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("source_endpoint_deregistered", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def update_source_endpoint(
         self,

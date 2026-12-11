@@ -102,6 +102,11 @@ nav = [
       "sync-client/paginators/iter_list_studios.md",
       "sync-client/paginators/iter_list_supported_instance_types.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_cluster_running.md",
+      "sync-client/waiters/wait_until_cluster_terminated.md",
+      "sync-client/waiters/wait_until_step_complete.md",
+    ] },
   ] },
   { "AsyncEMRClient" = [
     "async-client/index.md",
@@ -188,6 +193,11 @@ nav = [
       "async-client/paginators/iter_list_studio_session_mappings.md",
       "async-client/paginators/iter_list_studios.md",
       "async-client/paginators/iter_list_supported_instance_types.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_cluster_running.md",
+      "async-client/waiters/wait_until_cluster_terminated.md",
+      "async-client/waiters/wait_until_step_complete.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

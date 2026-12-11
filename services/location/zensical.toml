@@ -98,6 +98,9 @@ nav = [
       "sync-client/paginators/iter_list_tracker_consumers.md",
       "sync-client/paginators/iter_list_trackers.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_job_completed.md",
+    ] },
   ] },
   { "AsyncLocationClient" = [
     "async-client/index.md",
@@ -180,6 +183,9 @@ nav = [
       "async-client/paginators/iter_list_route_calculators.md",
       "async-client/paginators/iter_list_tracker_consumers.md",
       "async-client/paginators/iter_list_trackers.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_job_completed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.opensearchmemory#OpenSearchMemory``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_opensearchmemory._auth._signers
 import capo_opensearchmemory._auth._sigv4
+from capo_opensearchmemory._async import anysleep
 from capo_opensearchmemory._auth._identity import Credentials
 from capo_opensearchmemory._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,12 @@ from capo_opensearchmemory._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_opensearchmemory._waiters import path_matches
+from capo_opensearchmemory.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -545,6 +555,139 @@ class AsyncOpenSearchMemoryClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_space_active(
+        self,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
+    ) -> "capo_opensearchmemory.types.get_space_response.GetSpaceResponse":
+        """Waits until the space is `ACTIVE`.
+
+        Args:
+            space_id: <p>The ID of the space.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_opensearchmemory.types.get_space_response.GetSpaceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_space(  # noqa: F841
+                    space_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "space_active", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "space_active",
+                    "output status stringEquals DELETING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                raise WaiterFailedError(
+                    "space_active", "output status stringEquals DELETED (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("space_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_space_deleted(
+        self,
+        space_id: "capo_opensearchmemory.types.space_id.SpaceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncOpenSearchMemoryClientConfig] = None,
+    ) -> (
+        "capo_opensearchmemory.types.get_space_response.GetSpaceResponse | ServiceError"
+    ):
+        """Waits until the space is deleted.
+
+        Args:
+            space_id: <p>The ID of the space.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_opensearchmemory.types.get_space_response.GetSpaceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_space(  # noqa: F841
+                    space_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "space_deleted", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("space_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def update_space(
         self,

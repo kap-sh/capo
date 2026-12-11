@@ -93,6 +93,10 @@ nav = [
       "sync-client/paginators/iter_list_images.md",
       "sync-client/paginators/iter_list_replication_backfills.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_image_scan_complete.md",
+      "sync-client/waiters/wait_until_lifecycle_policy_preview_complete.md",
+    ] },
   ] },
   { "AsyncECRClient" = [
     "async-client/index.md",
@@ -170,6 +174,10 @@ nav = [
       "async-client/paginators/iter_get_lifecycle_policy_preview.md",
       "async-client/paginators/iter_list_images.md",
       "async-client/paginators/iter_list_replication_backfills.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_image_scan_complete.md",
+      "async-client/waiters/wait_until_lifecycle_policy_preview_complete.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

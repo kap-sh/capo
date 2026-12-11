@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_route_53 import AsyncRoute53Client
+
+
+async def main():
+    async with AsyncRoute53Client() as route53:
+        # Example: wait for resource_record_sets_changed
+        await route53.wait_until_resource_record_sets_changed(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

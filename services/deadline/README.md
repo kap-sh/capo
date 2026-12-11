@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_deadline import AsyncdeadlineClient
+
+
+async def main():
+    async with AsyncdeadlineClient() as deadline:
+        # Example: wait for queue_fleet_association_stopped
+        await deadline.wait_until_queue_fleet_association_stopped(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.mediapackagev2#mediapackagev2``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_mediapackagev2._auth._signers
 import capo_mediapackagev2._auth._sigv4
+from capo_mediapackagev2._async import anysleep
 from capo_mediapackagev2._auth._identity import Credentials
 from capo_mediapackagev2._auth._providers import (
     CredentialsProvider,
@@ -35,6 +39,12 @@ from capo_mediapackagev2._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_mediapackagev2._waiters import path_matches
+from capo_mediapackagev2.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -2292,6 +2302,80 @@ class AsyncMediaPackageV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_harvest_job_finished(
+        self,
+        channel_group_name: "capo_mediapackagev2.types.resource_name.ResourceName",
+        channel_name: "capo_mediapackagev2.types.resource_name.ResourceName",
+        origin_endpoint_name: "capo_mediapackagev2.types.resource_name.ResourceName",
+        harvest_job_name: "capo_mediapackagev2.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMediaPackageV2ClientConfig] = None,
+    ) -> "capo_mediapackagev2.types.get_harvest_job_response.GetHarvestJobResponse":
+        """Wait for harvest_job_finished.
+
+        Args:
+            channel_group_name: <p>The name of the channel group containing the channel associated with the harvest job.</p>
+            channel_name: <p>The name of the channel associated with the harvest job.</p>
+            origin_endpoint_name: <p>The name of the origin endpoint associated with the harvest job.</p>
+            harvest_job_name: <p>The name of the harvest job to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_mediapackagev2.types.get_harvest_job_response.GetHarvestJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_harvest_job(  # noqa: F841
+                    channel_group_name,
+                    channel_name,
+                    origin_endpoint_name,
+                    harvest_job_name,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "harvest_job_finished",
+                    "output Status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "QUEUED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("harvest_job_finished", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def cancel_harvest_job(
         self,

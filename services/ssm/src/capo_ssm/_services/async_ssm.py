@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.ssm#AmazonSSM``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_ssm._auth._signers
 import capo_ssm._auth._sigv4
+from capo_ssm._async import anysleep
 from capo_ssm._auth._identity import Credentials
 from capo_ssm._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_ssm._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_ssm._waiters import path_matches
+from capo_ssm.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_ssm.types.access_request_id
@@ -6210,6 +6216,102 @@ class AsyncSSMClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_command_executed(
+        self,
+        command_id: "capo_ssm.types.command_id.CommandId",
+        instance_id: "capo_ssm.types.instance_id.InstanceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncSSMClientConfig] = None,
+        plugin_name: Optional[
+            "capo_ssm.types.command_plugin_name.CommandPluginName"
+        ] = None,
+    ) -> "capo_ssm.types.get_command_invocation_result.GetCommandInvocationResult":
+        """Wait for command_executed.
+
+        Args:
+            command_id: <p>(Required) The parent command ID of the invocation plugin.</p>
+            instance_id: <p>(Required) The ID of the managed node targeted by the command. A <i>managed node</i> can be an Amazon Elastic Compute Cloud (Amazon EC2) instance, edge device, and on-premises server or VM in your hybrid environment that is configured for Amazon Web Services Systems Manager.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            plugin_name: <p>The name of the step for which you want detailed results. If the document contains only one step, you can omit the name and details for that step. If the document contains more than one step, you must specify the name of the step for which you want to view details. Be sure to specify the name of the step, not the name of a plugin like <code>aws:RunShellScript</code>.</p> <p>To find the <code>PluginName</code>, check the document content and find the name of the step you want details for. Alternatively, use <a>ListCommandInvocations</a> with the <code>CommandId</code> and <code>Details</code> parameters. The <code>PluginName</code> is the <code>Name</code> attribute of the <code>CommandPlugin</code> object in the <code>CommandPlugins</code> list.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ssm.types.get_command_invocation_result.GetCommandInvocationResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_command_invocation(  # noqa: F841
+                    command_id,
+                    instance_id,
+                    config_overrides=config_overrides,
+                    plugin_name=plugin_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "InProgress"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Delayed"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Success"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Cancelled"
+            ):
+                raise WaiterFailedError(
+                    "command_executed",
+                    "output Status stringEquals Cancelled (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "TimedOut"
+            ):
+                raise WaiterFailedError(
+                    "command_executed",
+                    "output Status stringEquals TimedOut (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "command_executed",
+                    "output Status stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Cancelling"
+            ):
+                raise WaiterFailedError(
+                    "command_executed",
+                    "output Status stringEquals Cancelling (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "InvocationDoesNotExist":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("command_executed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_connection_status(
         self,

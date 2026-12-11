@@ -53,6 +53,10 @@ nav = [
       "sync-client/paginators/iter_list_route53_health_checks_in_region.md",
       "sync-client/paginators/iter_list_service_quota_warnings.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_plan_evaluation_status_passed.md",
+      "sync-client/waiters/wait_until_plan_execution_completed.md",
+    ] },
   ] },
   { "AsyncARCRegionswitchClient" = [
     "async-client/index.md",
@@ -90,6 +94,10 @@ nav = [
       "async-client/paginators/iter_list_route53_health_checks.md",
       "async-client/paginators/iter_list_route53_health_checks_in_region.md",
       "async-client/paginators/iter_list_service_quota_warnings.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_plan_evaluation_status_passed.md",
+      "async-client/waiters/wait_until_plan_execution_completed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

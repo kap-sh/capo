@@ -38,6 +38,10 @@ nav = [
       "sync-client/paginators/iter_list_connections.md",
       "sync-client/paginators/iter_list_environments.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_connection_available.md",
+      "sync-client/waiters/wait_until_connection_deleted.md",
+    ] },
   ] },
   { "AsyncInterconnectClient" = [
     "async-client/index.md",
@@ -60,6 +64,10 @@ nav = [
       "async-client/paginators/iter_list_attach_points.md",
       "async-client/paginators/iter_list_connections.md",
       "async-client/paginators/iter_list_environments.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_connection_available.md",
+      "async-client/waiters/wait_until_connection_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

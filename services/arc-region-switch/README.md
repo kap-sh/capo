@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_arc_region_switch import AsyncARCRegionswitchClient
+
+
+async def main():
+    async with AsyncARCRegionswitchClient() as arc_regionswitch:
+        # Example: wait for plan_evaluation_status_passed
+        await arc_regionswitch.wait_until_plan_evaluation_status_passed(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

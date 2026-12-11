@@ -48,8 +48,8 @@ from capo_cloudwatch import AsyncCloudWatchClient
 
 async def main():
     async with AsyncCloudWatchClient() as cloud_watch:
-        # Example: wait for alarm_mute_rule_exists
-        await cloud_watch.wait_until_alarm_mute_rule_exists(max_wait_time=300)
+        # Example: wait for alarm_exists
+        await cloud_watch.wait_until_alarm_exists(max_wait_time=300)
 ```
 
 ## Error Handling

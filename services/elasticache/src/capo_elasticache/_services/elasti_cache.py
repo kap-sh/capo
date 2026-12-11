@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.elasticache#AmazonElastiCacheV9``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_elasticache._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_elasticache._waiters import path_matches
+from capo_elasticache.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_elasticache.types.access_string
@@ -2917,6 +2922,230 @@ class ElastiCacheClient:
             if not _token:
                 break
 
+    def wait_until_cache_cluster_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElastiCacheClientConfig] = None,
+        cache_cluster_id: Optional["capo_elasticache.types.string.String"] = None,
+        max_records: Optional[
+            "capo_elasticache.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_elasticache.types.string.String"] = None,
+        show_cache_node_info: Optional[
+            "capo_elasticache.types.boolean_optional.BooleanOptional"
+        ] = None,
+        show_cache_clusters_not_in_replication_groups: Optional[
+            "capo_elasticache.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_elasticache.types.cache_cluster_message.CacheClusterMessage":
+        """Wait until ElastiCache cluster is available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cache_cluster_id: <p>The user-supplied cluster identifier. If this parameter is specified, only information about that specific cluster is returned. This parameter isn't case sensitive.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a marker is included in the response so that the remaining results can be retrieved.</p> <p>Default: 100</p> <p>Constraints: minimum 20; maximum 100.</p>
+            marker: <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            show_cache_node_info: <p>An optional flag that can be included in the <code>DescribeCacheCluster</code> request to retrieve information about the individual cache nodes.</p>
+            show_cache_clusters_not_in_replication_groups: <p>An optional flag that can be included in the <code>DescribeCacheCluster</code> request to show only nodes (API/CLI: clusters) that are not members of a replication group. In practice, this means Memcached and single node Valkey or Redis OSS clusters.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elasticache.types.cache_cluster_message.CacheClusterMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_cache_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cache_cluster_id=cache_cluster_id,
+                    max_records=max_records,
+                    marker=marker,
+                    show_cache_node_info=show_cache_node_info,
+                    show_cache_clusters_not_in_replication_groups=show_cache_clusters_not_in_replication_groups,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_available",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_available",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "incompatible-network",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_available",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals incompatible-network (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "restore-failed",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_available",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals restore-failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cache_cluster_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_cache_cluster_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElastiCacheClientConfig] = None,
+        cache_cluster_id: Optional["capo_elasticache.types.string.String"] = None,
+        max_records: Optional[
+            "capo_elasticache.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_elasticache.types.string.String"] = None,
+        show_cache_node_info: Optional[
+            "capo_elasticache.types.boolean_optional.BooleanOptional"
+        ] = None,
+        show_cache_clusters_not_in_replication_groups: Optional[
+            "capo_elasticache.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_elasticache.types.cache_cluster_message.CacheClusterMessage | ServiceError":
+        """Wait until ElastiCache cluster is deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cache_cluster_id: <p>The user-supplied cluster identifier. If this parameter is specified, only information about that specific cluster is returned. This parameter isn't case sensitive.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a marker is included in the response so that the remaining results can be retrieved.</p> <p>Default: 100</p> <p>Constraints: minimum 20; maximum 100.</p>
+            marker: <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+            show_cache_node_info: <p>An optional flag that can be included in the <code>DescribeCacheCluster</code> request to retrieve information about the individual cache nodes.</p>
+            show_cache_clusters_not_in_replication_groups: <p>An optional flag that can be included in the <code>DescribeCacheCluster</code> request to show only nodes (API/CLI: clusters) that are not members of a replication group. In practice, this means Memcached and single node Valkey or Redis OSS clusters.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elasticache.types.cache_cluster_message.CacheClusterMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_cache_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cache_cluster_id=cache_cluster_id,
+                    max_records=max_records,
+                    marker=marker,
+                    show_cache_node_info=show_cache_node_info,
+                    show_cache_clusters_not_in_replication_groups=show_cache_clusters_not_in_replication_groups,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "CacheClusterNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "available",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_deleted",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals available (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_deleted",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "incompatible-network",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_deleted",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals incompatible-network (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_deleted",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "restore-failed",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_deleted",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals restore-failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cache_clusters[].cache_cluster_status", op_output),
+                "anyStringEquals",
+                "snapshotting",
+            ):
+                raise WaiterFailedError(
+                    "cache_cluster_deleted",
+                    "output CacheClusters[].CacheClusterStatus anyStringEquals snapshotting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cache_cluster_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_cache_engine_versions(
         self,
         *,
@@ -3795,6 +4024,141 @@ class ElastiCacheClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    def wait_until_replication_group_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElastiCacheClientConfig] = None,
+        replication_group_id: Optional["capo_elasticache.types.string.String"] = None,
+        max_records: Optional[
+            "capo_elasticache.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_elasticache.types.string.String"] = None,
+    ) -> "capo_elasticache.types.replication_group_message.ReplicationGroupMessage":
+        """Wait until ElastiCache replication group is available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            replication_group_id: <p>The identifier for the replication group to be described. This parameter is not case sensitive.</p> <p>If you do not specify this parameter, information about all replication groups is returned.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a marker is included in the response so that the remaining results can be retrieved.</p> <p>Default: 100</p> <p>Constraints: minimum 20; maximum 100.</p>
+            marker: <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elasticache.types.replication_group_message.ReplicationGroupMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_replication_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    replication_group_id=replication_group_id,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_groups[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_groups[].status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "replication_group_available",
+                    "output ReplicationGroups[].Status anyStringEquals deleted (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_group_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_replication_group_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[ElastiCacheClientConfig] = None,
+        replication_group_id: Optional["capo_elasticache.types.string.String"] = None,
+        max_records: Optional[
+            "capo_elasticache.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_elasticache.types.string.String"] = None,
+    ) -> "capo_elasticache.types.replication_group_message.ReplicationGroupMessage | ServiceError":
+        """Wait until ElastiCache replication group is deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            replication_group_id: <p>The identifier for the replication group to be described. This parameter is not case sensitive.</p> <p>If you do not specify this parameter, information about all replication groups is returned.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a marker is included in the response so that the remaining results can be retrieved.</p> <p>Default: 100</p> <p>Constraints: minimum 20; maximum 100.</p>
+            marker: <p>An optional marker returned from a prior request. Use this marker for pagination of results from this operation. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elasticache.types.replication_group_message.ReplicationGroupMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_replication_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    replication_group_id=replication_group_id,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_groups[].status", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_groups[].status", op_output),
+                "anyStringEquals",
+                "available",
+            ):
+                raise WaiterFailedError(
+                    "replication_group_deleted",
+                    "output ReplicationGroups[].Status anyStringEquals available (state=failure)",
+                )
+            elif (
+                op_error is not None
+                and op_error.code == "ReplicationGroupNotFoundFault"
+            ):
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_group_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_reserved_cache_nodes(
         self,

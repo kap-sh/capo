@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.databasemigrationservice#AmazonDMSv20160101``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_database_migration_service._auth._signers
 import capo_database_migration_service._auth._sigv4
+from capo_database_migration_service._async import anysleep
 from capo_database_migration_service._auth._identity import Credentials
 from capo_database_migration_service._auth._providers import (
     CredentialsProvider,
@@ -31,6 +35,12 @@ from capo_database_migration_service._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_database_migration_service._waiters import path_matches
+from capo_database_migration_service.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -3176,6 +3186,73 @@ class AsyncDatabaseMigrationServiceClient:
             if not _token:
                 break
 
+    async def wait_until_test_connection_succeeds(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+    ) -> "capo_database_migration_service.types.describe_connections_response.DescribeConnectionsResponse":
+        """Wait until testing connection succeeds.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters applied to the connection.</p> <p>Valid filter names: endpoint-arn | replication-instance-arn</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_connections_response.DescribeConnectionsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_connections(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("connections[].status", op_output),
+                "allStringEquals",
+                "successful",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("connections[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "test_connection_succeeds",
+                    "output Connections[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("test_connection_succeeds", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_conversion_configuration(
         self,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
@@ -3534,6 +3611,78 @@ class AsyncDatabaseMigrationServiceClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_endpoint_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+    ) -> ServiceError:
+        """Wait until testing endpoint is deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to the endpoints.</p> <p>Valid filter names: endpoint-arn | endpoint-type | endpoint-id | engine-name</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_endpoints_response.DescribeEndpointsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_endpoints(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundFault":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("endpoints[].status", op_output),
+                "anyStringEquals",
+                "active",
+            ):
+                raise WaiterFailedError(
+                    "endpoint_deleted",
+                    "output Endpoints[].Status anyStringEquals active (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("endpoints[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "endpoint_deleted",
+                    "output Endpoints[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("endpoint_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_endpoint_settings(
         self,
@@ -4154,6 +4303,76 @@ class AsyncDatabaseMigrationServiceClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_extension_pack_associated(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_extension_pack_associations_response.DescribeExtensionPackAssociationsResponse":
+        """Wait until DMS extension pack is associated.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the extension pack installation requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_extension_pack_associations_response.DescribeExtensionPackAssociationsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_extension_pack_associations(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "extension_pack_associated",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("extension_pack_associated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_fleet_advisor_collectors(
         self,
@@ -4826,6 +5045,76 @@ class AsyncDatabaseMigrationServiceClient:
             if not _token:
                 break
 
+    async def wait_until_metadata_model_assessed(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_assessments_response.DescribeMetadataModelAssessmentsResponse":
+        """Wait until DMS metadata model is assessed.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model assessment requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_assessments_response.DescribeMetadataModelAssessmentsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_assessments(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_assessed",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("metadata_model_assessed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_metadata_model_children(
         self,
         selection_rules: "capo_database_migration_service.types.string.String",
@@ -5019,6 +5308,148 @@ class AsyncDatabaseMigrationServiceClient:
             if not _token:
                 break
 
+    async def wait_until_metadata_model_conversion_cancelled(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_conversions_response.DescribeMetadataModelConversionsResponse":
+        """Wait until DMS metadata model conversion is cancelled.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model conversion requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_conversions_response.DescribeMetadataModelConversionsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_conversions(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "CANCELED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_conversion_cancelled",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "metadata_model_conversion_cancelled", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_metadata_model_converted(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_conversions_response.DescribeMetadataModelConversionsResponse":
+        """Wait until DMS metadata model is converted.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model conversion requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_conversions_response.DescribeMetadataModelConversionsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_conversions(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_converted",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("metadata_model_converted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_metadata_model_creations(
         self,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
@@ -5117,6 +5548,148 @@ class AsyncDatabaseMigrationServiceClient:
             if not _token:
                 break
 
+    async def wait_until_metadata_model_created(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_creations_response.DescribeMetadataModelCreationsResponse":
+        """Wait until DMS metadata model is created.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model creation requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_creations_response.DescribeMetadataModelCreationsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_creations(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_created",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("metadata_model_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_metadata_model_creation_cancelled(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_creations_response.DescribeMetadataModelCreationsResponse":
+        """Wait until DMS metadata model creation is cancelled.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model creation requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>CANCELING</code>, <code>CANCELED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_creations_response.DescribeMetadataModelCreationsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_creations(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "CANCELED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_creation_cancelled",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "metadata_model_creation_cancelled", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_metadata_model_exports_as_script(
         self,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
@@ -5211,6 +5784,78 @@ class AsyncDatabaseMigrationServiceClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_metadata_model_exported_as_script(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_exports_as_script_response.DescribeMetadataModelExportsAsScriptResponse":
+        """Wait until DMS metadata model is exported as script.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model export requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_exports_as_script_response.DescribeMetadataModelExportsAsScriptResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_exports_as_script(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_exported_as_script",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "metadata_model_exported_as_script", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_metadata_model_exports_to_target(
         self,
@@ -5307,6 +5952,78 @@ class AsyncDatabaseMigrationServiceClient:
             if not _token:
                 break
 
+    async def wait_until_metadata_model_exported_to_target(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_exports_to_target_response.DescribeMetadataModelExportsToTargetResponse":
+        """Wait until DMS metadata model is exported to target.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model export requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_exports_to_target_response.DescribeMetadataModelExportsToTargetResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_exports_to_target(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_exported_to_target",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "metadata_model_exported_to_target", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_metadata_model_imports(
         self,
         migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
@@ -5401,6 +6118,76 @@ class AsyncDatabaseMigrationServiceClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_metadata_model_imported(
+        self,
+        migration_project_identifier: "capo_database_migration_service.types.migration_project_identifier.MigrationProjectIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_metadata_model_imports_response.DescribeMetadataModelImportsResponse":
+        """Wait until DMS metadata model is imported.
+
+        Args:
+            migration_project_identifier: <p>The migration project name or Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>The filters to apply to the metadata model import requests.</p> <p>The following filter names are supported:</p> <ul> <li> <p> <code>request-id</code> – The request identifier.</p> </li> <li> <p> <code>status</code> – The request status. Valid values: <code>RECEIVED</code>, <code>IN_PROGRESS</code>, <code>SUCCESS</code>, <code>FAILED</code>.</p> </li> </ul>
+            marker: <p>Specifies the unique pagination token that makes it possible to display the next page of results. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p> <p>If <code>Marker</code> is returned by a previous response, there are more results available. The value of <code>Marker</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token and keeping all other arguments unchanged.</p>
+            max_records: <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, DMS includes a pagination token in the response so that you can retrieve the remaining results.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_metadata_model_imports_response.DescribeMetadataModelImportsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_metadata_model_imports(  # noqa: F841
+                    migration_project_identifier,
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    marker=marker,
+                    max_records=max_records,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("requests[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "metadata_model_imported",
+                    "output Requests[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("metadata_model_imported", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_migration_projects(
         self,
@@ -6064,6 +6851,177 @@ class AsyncDatabaseMigrationServiceClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_replication_instance_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+    ) -> "capo_database_migration_service.types.describe_replication_instances_response.DescribeReplicationInstancesResponse":
+        """Wait until DMS replication instance is available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to replication instances.</p> <p>Valid filter names: replication-instance-arn | replication-instance-id | replication-instance-class | engine-version</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_replication_instances_response.DescribeReplicationInstancesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_replication_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "replication_instances[].replication_instance_status", op_output
+                ),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "replication_instances[].replication_instance_status", op_output
+                ),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "replication_instance_available",
+                    "output ReplicationInstances[].ReplicationInstanceStatus anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "replication_instances[].replication_instance_status", op_output
+                ),
+                "anyStringEquals",
+                "incompatible-credentials",
+            ):
+                raise WaiterFailedError(
+                    "replication_instance_available",
+                    "output ReplicationInstances[].ReplicationInstanceStatus anyStringEquals incompatible-credentials (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "replication_instances[].replication_instance_status", op_output
+                ),
+                "anyStringEquals",
+                "incompatible-network",
+            ):
+                raise WaiterFailedError(
+                    "replication_instance_available",
+                    "output ReplicationInstances[].ReplicationInstanceStatus anyStringEquals incompatible-network (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "replication_instances[].replication_instance_status", op_output
+                ),
+                "anyStringEquals",
+                "inaccessible-encryption-credentials",
+            ):
+                raise WaiterFailedError(
+                    "replication_instance_available",
+                    "output ReplicationInstances[].ReplicationInstanceStatus anyStringEquals inaccessible-encryption-credentials (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "replication_instance_available", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_replication_instance_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+    ) -> ServiceError:
+        """Wait until DMS replication instance is deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to replication instances.</p> <p>Valid filter names: replication-instance-arn | replication-instance-id | replication-instance-class | engine-version</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_replication_instances_response.DescribeReplicationInstancesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_replication_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "replication_instances[].replication_instance_status", op_output
+                ),
+                "anyStringEquals",
+                "available",
+            ):
+                raise WaiterFailedError(
+                    "replication_instance_deleted",
+                    "output ReplicationInstances[].ReplicationInstanceStatus anyStringEquals available (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundFault":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_instance_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_replication_instance_task_logs(
         self,
@@ -6767,6 +7725,506 @@ class AsyncDatabaseMigrationServiceClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_replication_task_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        without_settings: Optional[
+            "capo_database_migration_service.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> ServiceError:
+        """Wait until DMS replication task is deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to replication tasks.</p> <p>Valid filter names: replication-task-arn | replication-task-id | migration-type | endpoint-arn | replication-instance-arn</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+            without_settings: <p>An option to set to avoid returning information about settings. Use this to reduce overhead when setting information is too large. To use this option, choose <code>true</code>; otherwise, choose <code>false</code> (the default).</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_replication_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    without_settings=without_settings,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "ready",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_deleted",
+                    "output ReplicationTasks[].Status anyStringEquals ready (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_deleted",
+                    "output ReplicationTasks[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "stopped",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_deleted",
+                    "output ReplicationTasks[].Status anyStringEquals stopped (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "running",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_deleted",
+                    "output ReplicationTasks[].Status anyStringEquals running (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_deleted",
+                    "output ReplicationTasks[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundFault":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_task_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_replication_task_ready(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        without_settings: Optional[
+            "capo_database_migration_service.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse":
+        """Wait until DMS replication task is ready.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to replication tasks.</p> <p>Valid filter names: replication-task-arn | replication-task-id | migration-type | endpoint-arn | replication-instance-arn</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+            without_settings: <p>An option to set to avoid returning information about settings. Use this to reduce overhead when setting information is too large. To use this option, choose <code>true</code>; otherwise, choose <code>false</code> (the default).</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_replication_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    without_settings=without_settings,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "allStringEquals",
+                "ready",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "starting",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals starting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "running",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals running (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "stopping",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals stopping (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "stopped",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals stopped (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "testing",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals testing (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_ready",
+                    "output ReplicationTasks[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_task_ready", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_replication_task_running(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        without_settings: Optional[
+            "capo_database_migration_service.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse":
+        """Wait until DMS replication task is running.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to replication tasks.</p> <p>Valid filter names: replication-task-arn | replication-task-id | migration-type | endpoint-arn | replication-instance-arn</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+            without_settings: <p>An option to set to avoid returning information about settings. Use this to reduce overhead when setting information is too large. To use this option, choose <code>true</code>; otherwise, choose <code>false</code> (the default).</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_replication_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    without_settings=without_settings,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "allStringEquals",
+                "running",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "ready",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals ready (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "stopping",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals stopping (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "stopped",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals stopped (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "testing",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals testing (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_running",
+                    "output ReplicationTasks[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_task_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_replication_task_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncDatabaseMigrationServiceClientConfig] = None,
+        filters: Optional[
+            "capo_database_migration_service.types.filter_list.FilterList"
+        ] = None,
+        max_records: Optional[
+            "capo_database_migration_service.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_database_migration_service.types.string.String"] = None,
+        without_settings: Optional[
+            "capo_database_migration_service.types.boolean_optional.BooleanOptional"
+        ] = None,
+    ) -> "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse":
+        """Wait until DMS replication task is stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filters: <p>Filters applied to replication tasks.</p> <p>Valid filter names: replication-task-arn | replication-task-id | migration-type | endpoint-arn | replication-instance-arn</p>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that the remaining results can be retrieved. </p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p> An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
+            without_settings: <p>An option to set to avoid returning information about settings. Use this to reduce overhead when setting information is too large. To use this option, choose <code>true</code>; otherwise, choose <code>false</code> (the default).</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_database_migration_service.types.describe_replication_tasks_response.DescribeReplicationTasksResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_replication_tasks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                    without_settings=without_settings,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "allStringEquals",
+                "stopped",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "ready",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals ready (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "starting",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals starting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "testing",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals testing (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("replication_tasks[].status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "replication_task_stopped",
+                    "output ReplicationTasks[].Status anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("replication_task_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_schemas(
         self,

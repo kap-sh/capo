@@ -1,11 +1,14 @@
 """Generated from Smithy shape ``com.amazonaws.omics#Omics``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -51,6 +54,8 @@ from capo_omics._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_omics._waiters import path_matches
+from capo_omics.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_omics.types.abort_multipart_read_set_upload_request
@@ -849,6 +854,70 @@ class OmicsClient:
         response.response.close()
         return response.output
 
+    def wait_until_annotation_import_job_created(
+        self,
+        job_id: "capo_omics.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_annotation_import_response.GetAnnotationImportResponse":
+        """Wait until an annotation import is completed
+
+        Args:
+            job_id: <p>The job's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_annotation_import_response.GetAnnotationImportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_annotation_import_job(  # noqa: F841
+                    job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUBMITTED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "annotation_import_job_created",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("annotation_import_job_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def cancel_annotation_import_job(
         self,
         job_id: "capo_omics.types.resource_id.ResourceId",
@@ -1114,6 +1183,117 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_annotation_store_created(
+        self,
+        name: str,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse":
+        """Wait until an annotation store is created
+
+        Args:
+            name: <p>The store's name.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_annotation_store(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "annotation_store_created",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("annotation_store_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_annotation_store_deleted(
+        self,
+        name: str,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse | ServiceError":
+        """Wait until an annotation store is deleted.
+
+        Args:
+            name: <p>The store's name.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_annotation_store_response.GetAnnotationStoreResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_annotation_store(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("annotation_store_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_annotation_store(
         self,
@@ -1433,6 +1613,125 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_annotation_store_version_created(
+        self,
+        name: str,
+        version_name: str,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse":
+        """Wait until an annotation store version is created
+
+        Args:
+            name: <p> The name given to an annotation store version to distinguish it from others. </p>
+            version_name: <p> The name given to an annotation store version to distinguish it from others. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_annotation_store_version(  # noqa: F841
+                    name, version_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "annotation_store_version_created",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "annotation_store_version_created", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_annotation_store_version_deleted(
+        self,
+        name: str,
+        version_name: str,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse | ServiceError":
+        """Wait until an annotation store version is deleted.
+
+        Args:
+            name: <p> The name given to an annotation store version to distinguish it from others. </p>
+            version_name: <p> The name given to an annotation store version to distinguish it from others. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_annotation_store_version_response.GetAnnotationStoreVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_annotation_store_version(  # noqa: F841
+                    name, version_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "annotation_store_version_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_annotation_store_version(
         self,
@@ -2197,6 +2496,90 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_reference_import_job_completed(
+        self,
+        id: "capo_omics.types.import_job_id.ImportJobId",
+        reference_store_id: "capo_omics.types.reference_store_id.ReferenceStoreId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_reference_import_job_response.GetReferenceImportJobResponse":
+        """Wait until a job is completed.
+
+        Args:
+            id: <p>The job's ID.</p>
+            reference_store_id: <p>The job's reference store ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_reference_import_job_response.GetReferenceImportJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_reference_import_job(  # noqa: F841
+                    id, reference_store_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUBMITTED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "reference_import_job_completed",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "reference_import_job_completed",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_FAILURES",
+            ):
+                raise WaiterFailedError(
+                    "reference_import_job_completed",
+                    "output status stringEquals COMPLETED_WITH_FAILURES (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "reference_import_job_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_reference_import_jobs(
         self,
@@ -3962,6 +4345,143 @@ class OmicsClient:
         response.response.close()
         return response.output
 
+    def wait_until_run_running(
+        self,
+        id: "capo_omics.types.run_id.RunId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+        export: Optional["capo_omics.types.run_export_list.RunExportList"] = None,
+    ) -> "capo_omics.types.get_run_response.GetRunResponse":
+        """Wait until a run is running.
+
+        Args:
+            id: <p>The run's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            export: <p>The run's export format.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_run_response.GetRunResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_run(  # noqa: F841
+                    id, config_overrides=config_overrides, export=export
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "RUNNING"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "PENDING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "run_running", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "run_running",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("run_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_run_completed(
+        self,
+        id: "capo_omics.types.run_id.RunId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+        export: Optional["capo_omics.types.run_export_list.RunExportList"] = None,
+    ) -> "capo_omics.types.get_run_response.GetRunResponse":
+        """Wait until a run is completed.
+
+        Args:
+            id: <p>The run's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            export: <p>The run's export format.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_run_response.GetRunResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_run(  # noqa: F841
+                    id, config_overrides=config_overrides, export=export
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "PENDING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "RUNNING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STOPPING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "run_completed", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("run_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def delete_run(
         self,
         id: "capo_omics.types.run_id.RunId",
@@ -4205,6 +4725,144 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_task_running(
+        self,
+        id: "capo_omics.types.run_id.RunId",
+        task_id: "capo_omics.types.task_id.TaskId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_run_task_response.GetRunTaskResponse":
+        """Wait until a task is running.
+
+        Args:
+            id: <p>The workflow run ID.</p>
+            task_id: <p>The task's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_run_task_response.GetRunTaskResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_run_task(  # noqa: F841
+                    id, task_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "RUNNING"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "PENDING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "task_running", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "task_running",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("task_running", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_task_completed(
+        self,
+        id: "capo_omics.types.run_id.RunId",
+        task_id: "capo_omics.types.task_id.TaskId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_run_task_response.GetRunTaskResponse":
+        """Wait until a task is completed.
+
+        Args:
+            id: <p>The workflow run ID.</p>
+            task_id: <p>The task's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_run_task_response.GetRunTaskResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_run_task(  # noqa: F841
+                    id, task_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "PENDING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STARTING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "RUNNING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STOPPING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "task_completed",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("task_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_run_tasks(
         self,
@@ -4913,6 +5571,90 @@ class OmicsClient:
         response.response.close()
         return response.output
 
+    def wait_until_read_set_activation_job_completed(
+        self,
+        id: "capo_omics.types.activation_job_id.ActivationJobId",
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_read_set_activation_job_response.GetReadSetActivationJobResponse":
+        """Wait until a job is completed.
+
+        Args:
+            id: <p>The job's ID.</p>
+            sequence_store_id: <p>The job's sequence store ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_read_set_activation_job_response.GetReadSetActivationJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_read_set_activation_job(  # noqa: F841
+                    id, sequence_store_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUBMITTED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "read_set_activation_job_completed",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "read_set_activation_job_completed",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_FAILURES",
+            ):
+                raise WaiterFailedError(
+                    "read_set_activation_job_completed",
+                    "output status stringEquals COMPLETED_WITH_FAILURES (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "read_set_activation_job_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_read_set_export_job(
         self,
         sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
@@ -4968,6 +5710,90 @@ class OmicsClient:
         response.response.close()
         return response.output
 
+    def wait_until_read_set_export_job_completed(
+        self,
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
+        id: "capo_omics.types.export_job_id.ExportJobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> (
+        "capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse"
+    ):
+        """Wait until a job is completed.
+
+        Args:
+            sequence_store_id: <p>The job's sequence store ID.</p>
+            id: <p>The job's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_read_set_export_job_response.GetReadSetExportJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_read_set_export_job(  # noqa: F841
+                    sequence_store_id, id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUBMITTED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "read_set_export_job_completed",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "read_set_export_job_completed",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_FAILURES",
+            ):
+                raise WaiterFailedError(
+                    "read_set_export_job_completed",
+                    "output status stringEquals COMPLETED_WITH_FAILURES (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("read_set_export_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_read_set_import_job(
         self,
         id: "capo_omics.types.import_job_id.ImportJobId",
@@ -5022,6 +5848,90 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_read_set_import_job_completed(
+        self,
+        id: "capo_omics.types.import_job_id.ImportJobId",
+        sequence_store_id: "capo_omics.types.sequence_store_id.SequenceStoreId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> (
+        "capo_omics.types.get_read_set_import_job_response.GetReadSetImportJobResponse"
+    ):
+        """Wait until a job is completed.
+
+        Args:
+            id: <p>The job's ID.</p>
+            sequence_store_id: <p>The job's sequence store ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_read_set_import_job_response.GetReadSetImportJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_read_set_import_job(  # noqa: F841
+                    id, sequence_store_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUBMITTED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "read_set_import_job_completed",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "read_set_import_job_completed",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_FAILURES",
+            ):
+                raise WaiterFailedError(
+                    "read_set_import_job_completed",
+                    "output status stringEquals COMPLETED_WITH_FAILURES (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("read_set_import_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_multipart_read_set_uploads(
         self,
@@ -6571,6 +7481,70 @@ class OmicsClient:
         response.response.close()
         return response.output
 
+    def wait_until_variant_import_job_created(
+        self,
+        job_id: "capo_omics.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_variant_import_response.GetVariantImportResponse":
+        """Wait until variant import is completed
+
+        Args:
+            job_id: <p>The job's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_variant_import_response.GetVariantImportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_variant_import_job(  # noqa: F841
+                    job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUBMITTED"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "IN_PROGRESS"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "variant_import_job_created",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("variant_import_job_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def cancel_variant_import_job(
         self,
         job_id: "capo_omics.types.resource_id.ResourceId",
@@ -6822,6 +7796,117 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_variant_store_created(
+        self,
+        name: str,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_variant_store_response.GetVariantStoreResponse":
+        """Wait until a variant store is created
+
+        Args:
+            name: <p>The store's name.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_variant_store_response.GetVariantStoreResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_variant_store(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "variant_store_created",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("variant_store_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_variant_store_deleted(
+        self,
+        name: str,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 600,
+        config_overrides: Optional[OmicsClientConfig] = None,
+    ) -> "capo_omics.types.get_variant_store_response.GetVariantStoreResponse | ServiceError":
+        """Wait until a variant store is deleted.
+
+        Args:
+            name: <p>The store's name.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_variant_store_response.GetVariantStoreResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_variant_store(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETED"
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("variant_store_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_variant_store(
         self,
@@ -7231,6 +8316,80 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_workflow_active(
+        self,
+        id: "capo_omics.types.workflow_id.WorkflowId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 30,
+        config_overrides: Optional[OmicsClientConfig] = None,
+        type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
+        export: Optional[
+            "capo_omics.types.workflow_export_list.WorkflowExportList"
+        ] = None,
+        workflow_owner_id: Optional[
+            "capo_omics.types.workflow_owner_id.WorkflowOwnerId"
+        ] = None,
+    ) -> "capo_omics.types.get_workflow_response.GetWorkflowResponse":
+        """Wait until a workflow is active.
+
+        Args:
+            id: <p>The workflow's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            type: <p>The workflow's type.</p>
+            export: <p>The export format for the workflow.</p>
+            workflow_owner_id: <p>The ID of the workflow owner.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_workflow_response.GetWorkflowResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_workflow(  # noqa: F841
+                    id,
+                    config_overrides=config_overrides,
+                    type=type,
+                    export=export,
+                    workflow_owner_id=workflow_owner_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "workflow_active",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("workflow_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_workflow(
         self,
@@ -7667,6 +8826,83 @@ class OmicsClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_workflow_version_active(
+        self,
+        workflow_id: "capo_omics.types.workflow_id.WorkflowId",
+        version_name: "capo_omics.types.workflow_version_name.WorkflowVersionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 30,
+        config_overrides: Optional[OmicsClientConfig] = None,
+        type: Optional["capo_omics.types.workflow_type.WorkflowType"] = None,
+        export: Optional[
+            "capo_omics.types.workflow_export_list.WorkflowExportList"
+        ] = None,
+        workflow_owner_id: Optional[
+            "capo_omics.types.workflow_owner_id.WorkflowOwnerId"
+        ] = None,
+    ) -> "capo_omics.types.get_workflow_version_response.GetWorkflowVersionResponse":
+        """Wait until a workflow version is active.
+
+        Args:
+            workflow_id: <p>The workflow's ID. The <code>workflowId</code> is not the UUID.</p>
+            version_name: <p>The workflow version name.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            type: <p>The workflow's type. </p>
+            export: <p>The export format for the workflow.</p>
+            workflow_owner_id: <p>The 12-digit account ID of the workflow owner. The workflow owner ID can be retrieved using the <code>GetShare</code> API operation. If you are the workflow owner, you do not need to include this ID.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_omics.types.get_workflow_version_response.GetWorkflowVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_workflow_version(  # noqa: F841
+                    workflow_id,
+                    version_name,
+                    config_overrides=config_overrides,
+                    type=type,
+                    export=export,
+                    workflow_owner_id=workflow_owner_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "workflow_version_active",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("workflow_version_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_workflow_version(
         self,

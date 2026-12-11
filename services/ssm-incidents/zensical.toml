@@ -60,6 +60,10 @@ nav = [
       "sync-client/paginators/iter_list_response_plans.md",
       "sync-client/paginators/iter_list_timeline_events.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_wait_for_replication_set_active.md",
+      "sync-client/waiters/wait_until_wait_for_replication_set_deleted.md",
+    ] },
   ] },
   { "AsyncSSMIncidentsClient" = [
     "async-client/index.md",
@@ -104,6 +108,10 @@ nav = [
       "async-client/paginators/iter_list_replication_sets.md",
       "async-client/paginators/iter_list_response_plans.md",
       "async-client/paginators/iter_list_timeline_events.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_wait_for_replication_set_active.md",
+      "async-client/waiters/wait_until_wait_for_replication_set_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

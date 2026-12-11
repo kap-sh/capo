@@ -83,6 +83,20 @@ async def main():
                 print(chunk)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_polly import AsyncPollyClient
+
+
+async def main():
+    async with AsyncPollyClient() as polly:
+        # Example: wait for voice_active
+        await polly.wait_until_voice_active(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

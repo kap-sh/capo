@@ -160,6 +160,9 @@ nav = [
       "sync-client/paginators/iter_list_workload_shares.md",
       "sync-client/paginators/iter_list_workloads.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_agent_organizational_report_completed.md",
+    ] },
   ] },
   { "AsyncWellArchitectedClient" = [
     "async-client/index.md",
@@ -304,6 +307,9 @@ nav = [
       "async-client/paginators/iter_list_template_shares.md",
       "async-client/paginators/iter_list_workload_shares.md",
       "async-client/paginators/iter_list_workloads.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_agent_organizational_report_completed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_interconnect import AsyncInterconnectClient
+
+
+async def main():
+    async with AsyncInterconnectClient() as interconnect:
+        # Example: wait for connection_available
+        await interconnect.wait_until_connection_available(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

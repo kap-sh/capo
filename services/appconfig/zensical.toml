@@ -89,6 +89,10 @@ nav = [
       "sync-client/paginators/iter_list_extensions.md",
       "sync-client/paginators/iter_list_hosted_configuration_versions.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_deployment_complete.md",
+      "sync-client/waiters/wait_until_environment_ready_for_deployment.md",
+    ] },
   ] },
   { "AsyncAppConfigClient" = [
     "async-client/index.md",
@@ -162,6 +166,10 @@ nav = [
       "async-client/paginators/iter_list_extension_associations.md",
       "async-client/paginators/iter_list_extensions.md",
       "async-client/paginators/iter_list_hosted_configuration_versions.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_deployment_complete.md",
+      "async-client/waiters/wait_until_environment_ready_for_deployment.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -125,6 +125,11 @@ nav = [
       "sync-client/paginators/iter_list_usage_totals.md",
       "sync-client/paginators/iter_search_vulnerabilities.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_connector_connected.md",
+      "sync-client/waiters/wait_until_connector_deleted.md",
+      "sync-client/waiters/wait_until_connector_enabled.md",
+    ] },
   ] },
   { "AsyncInspector2Client" = [
     "async-client/index.md",
@@ -234,6 +239,11 @@ nav = [
       "async-client/paginators/iter_list_on_demand_scans.md",
       "async-client/paginators/iter_list_usage_totals.md",
       "async-client/paginators/iter_search_vulnerabilities.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_connector_connected.md",
+      "async-client/waiters/wait_until_connector_deleted.md",
+      "async-client/waiters/wait_until_connector_enabled.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

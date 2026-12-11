@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.ecrpublic#SpencerFrontendService``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_ecr_public._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_ecr_public._waiters import path_matches
+from capo_ecr_public.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_ecr_public.types.arn
@@ -1403,6 +1408,117 @@ class ECRPUBLICClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def wait_until_image_scan_complete(
+        self,
+        repository_name: "capo_ecr_public.types.repository_name.RepositoryName",
+        image_id: "capo_ecr_public.types.image_identifier.ImageIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[ECRPUBLICClientConfig] = None,
+        registry_id: Optional["capo_ecr_public.types.registry_id.RegistryId"] = None,
+        repository_type: Optional[
+            "capo_ecr_public.types.repository_type.RepositoryType"
+        ] = None,
+        next_token: Optional["capo_ecr_public.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_ecr_public.types.hundred_max_results.HundredMaxResults"
+        ] = None,
+    ) -> "capo_ecr_public.types.describe_image_scan_findings_response.DescribeImageScanFindingsResponse":
+        """Wait until an image scan is complete and findings can be accessed
+
+        Args:
+            repository_name: <p>The repository that contains the image to describe scan findings for.</p>
+            image_id: <p>The image ID of the image to describe scan findings for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            registry_id: <p>The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.</p>
+            repository_type: <p>The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify <code>PREMIUM</code>. If you don't specify a type, Amazon ECR uses <code>FREE</code>, and the request fails with <code>ValidationException</code>.</p>
+            next_token: <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageScanFindings</code> request where you used <code>maxResults</code> and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>.</p> <note> <p>This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.</p> </note>
+            max_results: <p>The maximum number of results that <code>DescribeImageScanFindings</code> returns in paginated output. When you use this parameter, <code>DescribeImageScanFindings</code> returns only <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. To see the remaining results, send another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. You can specify a value between 1 and 100. If you don't use this parameter, <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecr_public.types.describe_image_scan_findings_response.DescribeImageScanFindingsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_image_scan_findings(  # noqa: F841
+                    repository_name,
+                    image_id,
+                    config_overrides=config_overrides,
+                    registry_id=registry_id,
+                    repository_type=repository_type,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ScanNotFoundException":
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_scan_complete",
+                    "output imageScanStatus.status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "UNSUPPORTED_IMAGE",
+            ):
+                raise WaiterFailedError(
+                    "image_scan_complete",
+                    "output imageScanStatus.status stringEquals UNSUPPORTED_IMAGE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "SCAN_ELIGIBILITY_EXPIRED",
+            ):
+                raise WaiterFailedError(
+                    "image_scan_complete",
+                    "output imageScanStatus.status stringEquals SCAN_ELIGIBILITY_EXPIRED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "FINDINGS_UNAVAILABLE",
+            ):
+                raise WaiterFailedError(
+                    "image_scan_complete",
+                    "output imageScanStatus.status stringEquals FINDINGS_UNAVAILABLE (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_scan_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_image_tags(
         self,

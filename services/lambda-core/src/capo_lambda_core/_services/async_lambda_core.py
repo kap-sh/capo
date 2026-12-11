@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.lambdacore#LambdaCoreApiService``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_lambda_core._auth._signers
 import capo_lambda_core._auth._sigv4
+from capo_lambda_core._async import anysleep
 from capo_lambda_core._auth._identity import Credentials
 from capo_lambda_core._auth._providers import (
     CredentialsProvider,
@@ -39,6 +43,8 @@ from capo_lambda_core._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_lambda_core._waiters import path_matches
+from capo_lambda_core.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_lambda_core.types.aws_gir_api_string
@@ -782,6 +788,53 @@ class AsyncLambdaCoreClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_runtime_alias_active(
+        self,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
+        name: "capo_lambda_core.types.runtime_alias_name.RuntimeAliasName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
+    ) -> "capo_lambda_core.types.get_runtime_alias_response.GetRuntimeAliasResponse":
+        """Wait until a runtime alias has finished provisioning/updating and reached the ACTIVE state.
+
+        Args:
+            runtime_name: The name or ARN of the runtime.
+            name: The name of the runtime alias to retrieve.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_core.types.get_runtime_alias_response.GetRuntimeAliasResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_runtime_alias(  # noqa: F841
+                    runtime_name, name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("runtime_alias_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def update_runtime_alias(
         self,
         runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
@@ -1135,6 +1188,62 @@ class AsyncLambdaCoreClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_runtime_version_active(
+        self,
+        runtime_name: "capo_lambda_core.types.runtime_identifier.RuntimeIdentifier",
+        name: "capo_lambda_core.types.runtime_version_name.RuntimeVersionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncLambdaCoreClientConfig] = None,
+    ) -> (
+        "capo_lambda_core.types.get_runtime_version_response.GetRuntimeVersionResponse"
+    ):
+        """Wait until a runtime version has finished provisioning and reached the ACTIVE state.
+
+        Args:
+            runtime_name: The name or ARN of the runtime.
+            name: The name of the runtime version to retrieve.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_core.types.get_runtime_version_response.GetRuntimeVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_runtime_version(  # noqa: F841
+                    runtime_name, name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "runtime_version_active",
+                    "output State stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("runtime_version_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def update_runtime_version(
         self,

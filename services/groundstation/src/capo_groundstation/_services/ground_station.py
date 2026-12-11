@@ -1,11 +1,14 @@
 """Generated from Smithy shape ``com.amazonaws.groundstation#GroundStation``."""
 
 import datetime
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -48,6 +51,12 @@ from capo_groundstation._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_groundstation._waiters import path_matches
+from capo_groundstation.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -1117,6 +1126,62 @@ class GroundStationClient:
         response.response.close()
         return response.output
 
+    def wait_until_contact_scheduled(
+        self,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 900,
+        config_overrides: Optional[GroundStationClientConfig] = None,
+    ) -> "capo_groundstation.types.describe_contact_response.DescribeContactResponse":
+        """Waits until a contact has been scheduled
+
+        Args:
+            contact_id: <p>UUID of a contact.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_groundstation.types.describe_contact_response.DescribeContactResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_contact(  # noqa: F841
+                    contact_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("contact_status", op_output),
+                "stringEquals",
+                "FAILED_TO_SCHEDULE",
+            ):
+                raise WaiterFailedError(
+                    "contact_scheduled",
+                    "output contactStatus stringEquals FAILED_TO_SCHEDULE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("contact_status", op_output),
+                "stringEquals",
+                "SCHEDULED",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("contact_scheduled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_contact(
         self,
         contact_id: "capo_groundstation.types.uuid.Uuid",
@@ -1415,6 +1480,62 @@ class GroundStationClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_contact_updated(
+        self,
+        contact_id: "capo_groundstation.types.uuid.Uuid",
+        version_id: "capo_groundstation.types.version_id.VersionId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 900,
+        config_overrides: Optional[GroundStationClientConfig] = None,
+    ) -> "capo_groundstation.types.describe_contact_version_response.DescribeContactVersionResponse":
+        """Waits until a contact has been updated
+
+        Args:
+            contact_id: <p>UUID of a contact.</p>
+            version_id: <p>Version ID of a contact.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_groundstation.types.describe_contact_version_response.DescribeContactVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_contact_version(  # noqa: F841
+                    contact_id, version_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("version.status", op_output),
+                "stringEquals",
+                "FAILED_TO_UPDATE",
+            ):
+                raise WaiterFailedError(
+                    "contact_updated",
+                    "output version.status stringEquals FAILED_TO_UPDATE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("version.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("contact_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_contact_versions(
         self,

@@ -26,6 +26,9 @@ nav = [
     { "Paginators" = [
       "sync-client/paginators/iter_list_exports.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_export_succeeded.md",
+    ] },
   ] },
   { "AsyncSimpleDBv2Client" = [
     "async-client/index.md",
@@ -36,6 +39,9 @@ nav = [
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_list_exports.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_export_succeeded.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

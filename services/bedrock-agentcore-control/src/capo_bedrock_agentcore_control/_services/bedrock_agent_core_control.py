@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.bedrockagentcorecontrol#AmazonBedrockAgentCoreControl``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -122,6 +125,12 @@ from capo_bedrock_agentcore_control._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_bedrock_agentcore_control._waiters import path_matches
+from capo_bedrock_agentcore_control.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -9486,6 +9495,66 @@ class BedrockAgentCoreControlClient:
         response.response.close()
         return response.output
 
+    def wait_until_memory_created(
+        self,
+        memory_id: "capo_bedrock_agentcore_control.types.memory_id.MemoryId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
+        view: Optional[
+            "capo_bedrock_agentcore_control.types.memory_view.MemoryView"
+        ] = None,
+    ) -> "capo_bedrock_agentcore_control.types.get_memory_output.GetMemoryOutput":
+        """Wait for memory_created.
+
+        Args:
+            memory_id: <p>The unique identifier of the memory to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            view: <p>The level of detail to return for the memory.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_bedrock_agentcore_control.types.get_memory_output.GetMemoryOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_memory(  # noqa: F841
+                    memory_id, config_overrides=config_overrides, view=view
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("memory.status", op_output), "stringEquals", "CREATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("memory.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("memory.status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "memory_created",
+                    "output memory.status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("memory_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_memory(
         self,
         memory_id: "capo_bedrock_agentcore_control.types.memory_id.MemoryId",
@@ -11801,6 +11870,126 @@ class BedrockAgentCoreControlClient:
         response.response.close()
         return response.output
 
+    def wait_until_policy_engine_active(
+        self,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
+    ) -> "capo_bedrock_agentcore_control.types.get_policy_engine_response.GetPolicyEngineResponse":
+        """Wait until a PolicyEngine is active
+
+        Args:
+            policy_engine_id: <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_bedrock_agentcore_control.types.get_policy_engine_response.GetPolicyEngineResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_policy_engine(  # noqa: F841
+                    policy_engine_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_engine_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_engine_active",
+                    "output status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_engine_active",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("policy_engine_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_policy_engine_deleted(
+        self,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a PolicyEngine is deleted
+
+        Args:
+            policy_engine_id: <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_bedrock_agentcore_control.types.get_policy_engine_response.GetPolicyEngineResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_policy_engine(  # noqa: F841
+                    policy_engine_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_engine_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("policy_engine_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_policy_engine(
         self,
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
@@ -12289,6 +12478,73 @@ class BedrockAgentCoreControlClient:
         response.response.close()
         return response.output
 
+    def wait_until_policy_generation_completed(
+        self,
+        policy_generation_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
+    ) -> "capo_bedrock_agentcore_control.types.get_policy_generation_response.GetPolicyGenerationResponse":
+        """Wait until policy generation is completed
+
+        Args:
+            policy_generation_id: <p>The unique identifier of the policy generation request to be retrieved. This must be a valid generation ID from a previous <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_StartPolicyGeneration.html">StartPolicyGeneration</a> call.</p>
+            policy_engine_id: <p>The identifier of the policy engine associated with the policy generation request. This provides the context for the generation operation and schema validation.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_bedrock_agentcore_control.types.get_policy_generation_response.GetPolicyGenerationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_policy_generation(  # noqa: F841
+                    policy_generation_id,
+                    policy_engine_id,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "GENERATED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "GENERATING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "GENERATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_generation_completed",
+                    "output status stringEquals GENERATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_generation_completed",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("policy_generation_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def list_policy_generations(
         self,
         policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
@@ -12774,6 +13030,130 @@ class BedrockAgentCoreControlClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_policy_active(
+        self,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        policy_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
+    ) -> "capo_bedrock_agentcore_control.types.get_policy_response.GetPolicyResponse":
+        """Wait until a Policy is active
+
+        Args:
+            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
+            policy_id: <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_bedrock_agentcore_control.types.get_policy_response.GetPolicyResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_policy(  # noqa: F841
+                    policy_engine_id, policy_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_active",
+                    "output status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_active",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("policy_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_policy_deleted(
+        self,
+        policy_engine_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        policy_id: "capo_bedrock_agentcore_control.types.resource_id.ResourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[BedrockAgentCoreControlClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a Policy is deleted
+
+        Args:
+            policy_engine_id: <p>The identifier of the policy engine that manages the policy to be retrieved.</p>
+            policy_id: <p>The unique identifier of the policy to be retrieved. This must be a valid policy ID that exists within the specified policy engine.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_bedrock_agentcore_control.types.get_policy_response.GetPolicyResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_policy(  # noqa: F841
+                    policy_engine_id, policy_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "policy_deleted",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("policy_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_policy(
         self,

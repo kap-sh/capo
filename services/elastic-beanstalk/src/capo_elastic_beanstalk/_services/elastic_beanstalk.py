@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.elasticbeanstalk#AWSElasticBeanstalkService``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -31,6 +34,11 @@ from capo_elastic_beanstalk._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_elastic_beanstalk._waiters import path_matches
+from capo_elastic_beanstalk.errors import (
+    ServiceError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -1997,6 +2005,273 @@ class ElasticBeanstalkClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_environment_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
+        application_name: Optional[
+            "capo_elastic_beanstalk.types.application_name.ApplicationName"
+        ] = None,
+        version_label: Optional[
+            "capo_elastic_beanstalk.types.version_label.VersionLabel"
+        ] = None,
+        environment_ids: Optional[
+            "capo_elastic_beanstalk.types.environment_id_list.EnvironmentIdList"
+        ] = None,
+        environment_names: Optional[
+            "capo_elastic_beanstalk.types.environment_names_list.EnvironmentNamesList"
+        ] = None,
+        include_deleted: Optional[
+            "capo_elastic_beanstalk.types.include_deleted.IncludeDeleted"
+        ] = None,
+        included_deleted_back_to: Optional[
+            "capo_elastic_beanstalk.types.include_deleted_back_to.IncludeDeletedBackTo"
+        ] = None,
+        max_records: Optional[
+            "capo_elastic_beanstalk.types.max_records.MaxRecords"
+        ] = None,
+        next_token: Optional["capo_elastic_beanstalk.types.token.Token"] = None,
+    ) -> "capo_elastic_beanstalk.types.environment_descriptions_message.EnvironmentDescriptionsMessage":
+        """Wait for environment_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            application_name: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.</p>
+            version_label: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.</p>
+            environment_ids: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.</p>
+            environment_names: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.</p>
+            include_deleted: <p>Indicates whether to include deleted environments:</p> <p> <code>true</code>: Environments that have been deleted after <code>IncludedDeletedBackTo</code> are displayed.</p> <p> <code>false</code>: Do not include deleted environments.</p>
+            included_deleted_back_to: <p> If specified when <code>IncludeDeleted</code> is set to <code>true</code>, then environments deleted after this date are displayed. </p>
+            max_records: <p>For a paginated request. Specify a maximum number of environments to include in each response.</p> <p>If no <code>MaxRecords</code> is specified, all available environments are retrieved in a single response.</p>
+            next_token: <p>For a paginated request. Specify a token from a previous response page to retrieve the next response page. All other parameter values must be identical to the ones specified in the initial request.</p> <p>If no <code>NextToken</code> is specified, the first page is retrieved.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_beanstalk.types.environment_descriptions_message.EnvironmentDescriptionsMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_environments(  # noqa: F841
+                    config_overrides=config_overrides,
+                    application_name=application_name,
+                    version_label=version_label,
+                    environment_ids=environment_ids,
+                    environment_names=environment_names,
+                    include_deleted=include_deleted,
+                    included_deleted_back_to=included_deleted_back_to,
+                    max_records=max_records,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("environments[].status", op_output),
+                "allStringEquals",
+                "Ready",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("environments[].status", op_output),
+                "allStringEquals",
+                "Launching",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("environment_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_environment_terminated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
+        application_name: Optional[
+            "capo_elastic_beanstalk.types.application_name.ApplicationName"
+        ] = None,
+        version_label: Optional[
+            "capo_elastic_beanstalk.types.version_label.VersionLabel"
+        ] = None,
+        environment_ids: Optional[
+            "capo_elastic_beanstalk.types.environment_id_list.EnvironmentIdList"
+        ] = None,
+        environment_names: Optional[
+            "capo_elastic_beanstalk.types.environment_names_list.EnvironmentNamesList"
+        ] = None,
+        include_deleted: Optional[
+            "capo_elastic_beanstalk.types.include_deleted.IncludeDeleted"
+        ] = None,
+        included_deleted_back_to: Optional[
+            "capo_elastic_beanstalk.types.include_deleted_back_to.IncludeDeletedBackTo"
+        ] = None,
+        max_records: Optional[
+            "capo_elastic_beanstalk.types.max_records.MaxRecords"
+        ] = None,
+        next_token: Optional["capo_elastic_beanstalk.types.token.Token"] = None,
+    ) -> "capo_elastic_beanstalk.types.environment_descriptions_message.EnvironmentDescriptionsMessage":
+        """Wait for environment_terminated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            application_name: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.</p>
+            version_label: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.</p>
+            environment_ids: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.</p>
+            environment_names: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.</p>
+            include_deleted: <p>Indicates whether to include deleted environments:</p> <p> <code>true</code>: Environments that have been deleted after <code>IncludedDeletedBackTo</code> are displayed.</p> <p> <code>false</code>: Do not include deleted environments.</p>
+            included_deleted_back_to: <p> If specified when <code>IncludeDeleted</code> is set to <code>true</code>, then environments deleted after this date are displayed. </p>
+            max_records: <p>For a paginated request. Specify a maximum number of environments to include in each response.</p> <p>If no <code>MaxRecords</code> is specified, all available environments are retrieved in a single response.</p>
+            next_token: <p>For a paginated request. Specify a token from a previous response page to retrieve the next response page. All other parameter values must be identical to the ones specified in the initial request.</p> <p>If no <code>NextToken</code> is specified, the first page is retrieved.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_beanstalk.types.environment_descriptions_message.EnvironmentDescriptionsMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_environments(  # noqa: F841
+                    config_overrides=config_overrides,
+                    application_name=application_name,
+                    version_label=version_label,
+                    environment_ids=environment_ids,
+                    environment_names=environment_names,
+                    include_deleted=include_deleted,
+                    included_deleted_back_to=included_deleted_back_to,
+                    max_records=max_records,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("environments[].status", op_output),
+                "allStringEquals",
+                "Terminated",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("environments[].status", op_output),
+                "allStringEquals",
+                "Terminating",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("environment_terminated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_environment_updated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticBeanstalkClientConfig] = None,
+        application_name: Optional[
+            "capo_elastic_beanstalk.types.application_name.ApplicationName"
+        ] = None,
+        version_label: Optional[
+            "capo_elastic_beanstalk.types.version_label.VersionLabel"
+        ] = None,
+        environment_ids: Optional[
+            "capo_elastic_beanstalk.types.environment_id_list.EnvironmentIdList"
+        ] = None,
+        environment_names: Optional[
+            "capo_elastic_beanstalk.types.environment_names_list.EnvironmentNamesList"
+        ] = None,
+        include_deleted: Optional[
+            "capo_elastic_beanstalk.types.include_deleted.IncludeDeleted"
+        ] = None,
+        included_deleted_back_to: Optional[
+            "capo_elastic_beanstalk.types.include_deleted_back_to.IncludeDeletedBackTo"
+        ] = None,
+        max_records: Optional[
+            "capo_elastic_beanstalk.types.max_records.MaxRecords"
+        ] = None,
+        next_token: Optional["capo_elastic_beanstalk.types.token.Token"] = None,
+    ) -> "capo_elastic_beanstalk.types.environment_descriptions_message.EnvironmentDescriptionsMessage":
+        """Wait for environment_updated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            application_name: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application.</p>
+            version_label: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that are associated with this application version.</p>
+            environment_ids: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified IDs.</p>
+            environment_names: <p>If specified, Elastic Beanstalk restricts the returned descriptions to include only those that have the specified names.</p>
+            include_deleted: <p>Indicates whether to include deleted environments:</p> <p> <code>true</code>: Environments that have been deleted after <code>IncludedDeletedBackTo</code> are displayed.</p> <p> <code>false</code>: Do not include deleted environments.</p>
+            included_deleted_back_to: <p> If specified when <code>IncludeDeleted</code> is set to <code>true</code>, then environments deleted after this date are displayed. </p>
+            max_records: <p>For a paginated request. Specify a maximum number of environments to include in each response.</p> <p>If no <code>MaxRecords</code> is specified, all available environments are retrieved in a single response.</p>
+            next_token: <p>For a paginated request. Specify a token from a previous response page to retrieve the next response page. All other parameter values must be identical to the ones specified in the initial request.</p> <p>If no <code>NextToken</code> is specified, the first page is retrieved.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_beanstalk.types.environment_descriptions_message.EnvironmentDescriptionsMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_environments(  # noqa: F841
+                    config_overrides=config_overrides,
+                    application_name=application_name,
+                    version_label=version_label,
+                    environment_ids=environment_ids,
+                    environment_names=environment_names,
+                    include_deleted=include_deleted,
+                    included_deleted_back_to=included_deleted_back_to,
+                    max_records=max_records,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("environments[].status", op_output),
+                "allStringEquals",
+                "Ready",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("environments[].status", op_output),
+                "allStringEquals",
+                "Updating",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("environment_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_events(
         self,

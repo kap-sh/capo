@@ -44,6 +44,9 @@ nav = [
       "sync-client/paginators/iter_list_signing_platforms.md",
       "sync-client/paginators/iter_list_signing_profiles.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_successful_signing_job.md",
+    ] },
   ] },
   { "AsyncsignerClient" = [
     "async-client/index.md",
@@ -72,6 +75,9 @@ nav = [
       "async-client/paginators/iter_list_signing_jobs.md",
       "async-client/paginators/iter_list_signing_platforms.md",
       "async-client/paginators/iter_list_signing_profiles.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_successful_signing_job.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

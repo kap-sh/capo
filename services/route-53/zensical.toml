@@ -116,6 +116,11 @@ nav = [
       "sync-client/paginators/iter_list_resource_record_set_changes.md",
       "sync-client/paginators/iter_list_resource_record_set_protections.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_health_check_source_created.md",
+      "sync-client/waiters/wait_until_health_check_source_deleted.md",
+      "sync-client/waiters/wait_until_resource_record_sets_changed.md",
+    ] },
   ] },
   { "AsyncRoute53Client" = [
     "async-client/index.md",
@@ -216,6 +221,11 @@ nav = [
       "async-client/paginators/iter_list_query_logging_configs.md",
       "async-client/paginators/iter_list_resource_record_set_changes.md",
       "async-client/paginators/iter_list_resource_record_set_protections.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_health_check_source_created.md",
+      "async-client/waiters/wait_until_health_check_source_deleted.md",
+      "async-client/waiters/wait_until_resource_record_sets_changed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

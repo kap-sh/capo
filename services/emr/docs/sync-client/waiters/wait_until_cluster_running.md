@@ -1,0 +1,7 @@
+---
+title: wait_until_cluster_running
+---
+
+::: capo_emr._services.emr.EMRClient.wait_until_cluster_running
+    options:
+      show_source: true

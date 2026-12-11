@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.eks#AWSWesleyFrontend``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_eks._auth._signers
 import capo_eks._auth._sigv4
+from capo_eks._async import anysleep
 from capo_eks._auth._identity import Credentials
 from capo_eks._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_eks._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_eks._waiters import path_matches
+from capo_eks.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_eks.types.access_policy
@@ -2171,6 +2177,123 @@ class AsyncEKSClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_addon_active(
+        self,
+        cluster_name: "capo_eks.types.cluster_name.ClusterName",
+        addon_name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> "capo_eks.types.describe_addon_response.DescribeAddonResponse":
+        """Wait for addon_active.
+
+        Args:
+            cluster_name: <p>The name of your cluster.</p>
+            addon_name: <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_addon_response.DescribeAddonResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_addon(  # noqa: F841
+                    cluster_name, addon_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("addon.status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "addon_active",
+                    "output addon.status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("addon.status", op_output), "stringEquals", "DEGRADED"
+            ):
+                raise WaiterFailedError(
+                    "addon_active",
+                    "output addon.status stringEquals DEGRADED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("addon.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("addon_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_addon_deleted(
+        self,
+        cluster_name: "capo_eks.types.cluster_name.ClusterName",
+        addon_name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for addon_deleted.
+
+        Args:
+            cluster_name: <p>The name of your cluster.</p>
+            addon_name: <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_addon_response.DescribeAddonResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_addon(  # noqa: F841
+                    cluster_name, addon_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("addon.status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "addon_deleted",
+                    "output addon.status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("addon_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_addon_configuration(
         self,
         addon_name: "capo_eks.types.string.String",
@@ -2489,6 +2612,129 @@ class AsyncEKSClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_cluster_active(
+        self,
+        name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> "capo_eks.types.describe_cluster_response.DescribeClusterResponse":
+        """Wait for cluster_active.
+
+        Args:
+            name: <p>The name of your cluster.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_cluster_response.DescribeClusterResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_cluster(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "cluster_active",
+                    "output cluster.status stringEquals DELETING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "cluster_active",
+                    "output cluster.status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_cluster_deleted(
+        self,
+        name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for cluster_deleted.
+
+        Args:
+            name: <p>The name of your cluster.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_cluster_response.DescribeClusterResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_cluster(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                raise WaiterFailedError(
+                    "cluster_deleted",
+                    "output cluster.status stringEquals ACTIVE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "CREATING"
+            ):
+                raise WaiterFailedError(
+                    "cluster_deleted",
+                    "output cluster.status stringEquals CREATING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "PENDING"
+            ):
+                raise WaiterFailedError(
+                    "cluster_deleted",
+                    "output cluster.status stringEquals PENDING (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_cluster_versions(
         self,
         *,
@@ -2707,6 +2953,122 @@ class AsyncEKSClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_fargate_profile_active(
+        self,
+        cluster_name: "capo_eks.types.string.String",
+        fargate_profile_name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> "capo_eks.types.describe_fargate_profile_response.DescribeFargateProfileResponse":
+        """Wait for fargate_profile_active.
+
+        Args:
+            cluster_name: <p>The name of your cluster.</p>
+            fargate_profile_name: <p>The name of the Fargate profile to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_fargate_profile_response.DescribeFargateProfileResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_fargate_profile(  # noqa: F841
+                    cluster_name,
+                    fargate_profile_name,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("fargate_profile.status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "fargate_profile_active",
+                    "output fargateProfile.status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("fargate_profile.status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fargate_profile_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_fargate_profile_deleted(
+        self,
+        cluster_name: "capo_eks.types.string.String",
+        fargate_profile_name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for fargate_profile_deleted.
+
+        Args:
+            cluster_name: <p>The name of your cluster.</p>
+            fargate_profile_name: <p>The name of the Fargate profile to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_fargate_profile_response.DescribeFargateProfileResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_fargate_profile(  # noqa: F841
+                    cluster_name,
+                    fargate_profile_name,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("fargate_profile.status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "fargate_profile_deleted",
+                    "output fargateProfile.status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fargate_profile_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_identity_provider_config(
         self,
         cluster_name: "capo_eks.types.string.String",
@@ -2914,6 +3276,116 @@ class AsyncEKSClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_nodegroup_active(
+        self,
+        cluster_name: "capo_eks.types.string.String",
+        nodegroup_name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> "capo_eks.types.describe_nodegroup_response.DescribeNodegroupResponse":
+        """Wait for nodegroup_active.
+
+        Args:
+            cluster_name: <p>The name of your cluster.</p>
+            nodegroup_name: <p>The name of the node group to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_nodegroup_response.DescribeNodegroupResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_nodegroup(  # noqa: F841
+                    cluster_name, nodegroup_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("nodegroup.status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "nodegroup_active",
+                    "output nodegroup.status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("nodegroup.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("nodegroup_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_nodegroup_deleted(
+        self,
+        cluster_name: "capo_eks.types.string.String",
+        nodegroup_name: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for nodegroup_deleted.
+
+        Args:
+            cluster_name: <p>The name of your cluster.</p>
+            nodegroup_name: <p>The name of the node group to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_nodegroup_response.DescribeNodegroupResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_nodegroup(  # noqa: F841
+                    cluster_name, nodegroup_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("nodegroup.status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "nodegroup_deleted",
+                    "output nodegroup.status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("nodegroup_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_pod_identity_association(
         self,
         cluster_name: "capo_eks.types.string.String",
@@ -3029,6 +3501,82 @@ class AsyncEKSClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_certificate_authority_update_complete(
+        self,
+        name: "capo_eks.types.string.String",
+        update_id: "capo_eks.types.string.String",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEKSClientConfig] = None,
+        nodegroup_name: Optional["capo_eks.types.string.String"] = None,
+        addon_name: Optional["capo_eks.types.string.String"] = None,
+        capability_name: Optional["capo_eks.types.string.String"] = None,
+    ) -> "capo_eks.types.describe_update_response.DescribeUpdateResponse":
+        """Wait for certificate_authority_update_complete.
+
+        Args:
+            name: <p>The name of the Amazon EKS cluster associated with the update.</p>
+            update_id: <p>The ID of the update to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            nodegroup_name: <p>The name of the Amazon EKS node group associated with the update. This parameter is required if the update is a node group update.</p>
+            addon_name: <p>The name of the add-on. The name must match one of the names returned by <a href="https://docs.aws.amazon.com/eks/latest/APIReference/API_ListAddons.html"> <code>ListAddons</code> </a>. This parameter is required if the update is an add-on update.</p>
+            capability_name: <p>The name of the capability for which you want to describe updates.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eks.types.describe_update_response.DescribeUpdateResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_update(  # noqa: F841
+                    name,
+                    update_id,
+                    config_overrides=config_overrides,
+                    nodegroup_name=nodegroup_name,
+                    addon_name=addon_name,
+                    capability_name=capability_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("update.status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "certificate_authority_update_complete",
+                    "output update.status stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("update.status", op_output), "stringEquals", "Cancelled"
+            ):
+                raise WaiterFailedError(
+                    "certificate_authority_update_complete",
+                    "output update.status stringEquals Cancelled (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("update.status", op_output),
+                "stringEquals",
+                "Successful",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "certificate_authority_update_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def disassociate_access_policy(
         self,

@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.ecr#AmazonEC2ContainerRegistry_V20150921``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_ecr._auth._signers
 import capo_ecr._auth._sigv4
+from capo_ecr._async import anysleep
 from capo_ecr._auth._identity import Credentials
 from capo_ecr._auth._providers import (
     CredentialsProvider,
@@ -32,6 +36,8 @@ from capo_ecr._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_ecr._waiters import path_matches
+from capo_ecr.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_ecr.types.account_setting_name
@@ -1596,6 +1602,74 @@ class AsyncECRClient:
             if not _token:
                 break
 
+    async def wait_until_image_scan_complete(
+        self,
+        repository_name: "capo_ecr.types.repository_name.RepositoryName",
+        image_id: "capo_ecr.types.image_identifier.ImageIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECRClientConfig] = None,
+        registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
+        next_token: Optional["capo_ecr.types.next_token.NextToken"] = None,
+        max_results: Optional["capo_ecr.types.max_results.MaxResults"] = None,
+    ) -> "capo_ecr.types.describe_image_scan_findings_response.DescribeImageScanFindingsResponse":
+        """Wait until an image scan is complete and findings can be accessed
+
+        Args:
+            repository_name: <p>The repository for the image for which to describe the scan findings.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            registry_id: <p>The Amazon Web Services account ID associated with the registry that contains the repository in which to describe the image scan findings for. If you do not specify a registry, the default registry is assumed.</p>
+            next_token: <p>The <code>nextToken</code> value returned from a previous paginated <code>DescribeImageScanFindings</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. This value is null when there are no more results to return.</p>
+            max_results: <p>The maximum number of image scan results returned by <code>DescribeImageScanFindings</code> in paginated output. When this parameter is used, <code>DescribeImageScanFindings</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. The remaining results of the initial request can be seen by sending another <code>DescribeImageScanFindings</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 1000. If this parameter is not used, then <code>DescribeImageScanFindings</code> returns up to 100 results and a <code>nextToken</code> value, if applicable.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecr.types.describe_image_scan_findings_response.DescribeImageScanFindingsResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_image_scan_findings(  # noqa: F841
+                    repository_name,
+                    image_id,
+                    config_overrides=config_overrides,
+                    registry_id=registry_id,
+                    next_token=next_token,
+                    max_results=max_results,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image_scan_status.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_scan_complete",
+                    "output imageScanStatus.status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_scan_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_image_signing_status(
         self,
         repository_name: "capo_ecr.types.repository_name.RepositoryName",
@@ -2374,6 +2448,82 @@ class AsyncECRClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_lifecycle_policy_preview_complete(
+        self,
+        repository_name: "capo_ecr.types.repository_name.RepositoryName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncECRClientConfig] = None,
+        registry_id: Optional["capo_ecr.types.registry_id.RegistryId"] = None,
+        image_ids: Optional[
+            "capo_ecr.types.image_identifier_list.ImageIdentifierList"
+        ] = None,
+        next_token: Optional["capo_ecr.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_ecr.types.lifecycle_preview_max_results.LifecyclePreviewMaxResults"
+        ] = None,
+        filter: Optional[
+            "capo_ecr.types.lifecycle_policy_preview_filter.LifecyclePolicyPreviewFilter"
+        ] = None,
+    ) -> "capo_ecr.types.get_lifecycle_policy_preview_response.GetLifecyclePolicyPreviewResponse":
+        """Wait until a lifecycle policy preview request is complete and results can be accessed
+
+        Args:
+            repository_name: <p>The name of the repository.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            registry_id: <p>The Amazon Web Services account ID associated with the registry that contains the repository. If you do not specify a registry, the default registry is assumed.</p>
+            image_ids: <p>The list of imageIDs to be included.</p>
+            next_token: <p>The <code>nextToken</code> value returned from a previous paginated <code>GetLifecyclePolicyPreviewRequest</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. This value is <code>null</code> when there are no more results to return. This option cannot be used when you specify images with <code>imageIds</code>.</p>
+            max_results: <p>The maximum number of repository results returned by <code>GetLifecyclePolicyPreviewRequest</code> in paginated output. When this parameter is used, <code>GetLifecyclePolicyPreviewRequest</code> only returns <code>maxResults</code> results in a single page along with a <code>nextToken</code> response element. The remaining results of the initial request can be seen by sending another <code>GetLifecyclePolicyPreviewRequest</code> request with the returned <code>nextToken</code> value. This value can be between 1 and 100. If this parameter is not used, then <code>GetLifecyclePolicyPreviewRequest</code> returns up to 100 results and a <code>nextToken</code> value, if applicable. This option cannot be used when you specify images with <code>imageIds</code>.</p>
+            filter: <p>An optional parameter that filters results based on image tag status and all tags, if tagged.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ecr.types.get_lifecycle_policy_preview_response.GetLifecyclePolicyPreviewResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_lifecycle_policy_preview(  # noqa: F841
+                    repository_name,
+                    config_overrides=config_overrides,
+                    registry_id=registry_id,
+                    image_ids=image_ids,
+                    next_token=next_token,
+                    max_results=max_results,
+                    filter=filter,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "lifecycle_policy_preview_complete",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "lifecycle_policy_preview_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_registry_policy(
         self, *, config_overrides: Optional[AsyncECRClientConfig] = None

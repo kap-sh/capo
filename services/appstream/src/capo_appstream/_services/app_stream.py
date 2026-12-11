@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.appstream#PhotonAdminProxyService``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_appstream._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_appstream._waiters import path_matches
+from capo_appstream.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_appstream.types.access_endpoint_list
@@ -4156,6 +4161,144 @@ class AppStreamClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_fleet_started(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AppStreamClientConfig] = None,
+        names: Optional["capo_appstream.types.string_list.StringList"] = None,
+        next_token: Optional["capo_appstream.types.string.String"] = None,
+    ) -> "capo_appstream.types.describe_fleets_result.DescribeFleetsResult":
+        """Wait for fleet_started.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            names: <p>The names of the fleets to describe.</p>
+            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_appstream.types.describe_fleets_result.DescribeFleetsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_fleets(  # noqa: F841
+                    config_overrides=config_overrides,
+                    names=names,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("fleets[].state", op_output),
+                "allStringEquals",
+                "RUNNING",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("fleets[].state", op_output),
+                "anyStringEquals",
+                "STOPPING",
+            ):
+                raise WaiterFailedError(
+                    "fleet_started",
+                    "output Fleets[].State anyStringEquals STOPPING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("fleets[].state", op_output),
+                "anyStringEquals",
+                "STOPPED",
+            ):
+                raise WaiterFailedError(
+                    "fleet_started",
+                    "output Fleets[].State anyStringEquals STOPPED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fleet_started", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_fleet_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AppStreamClientConfig] = None,
+        names: Optional["capo_appstream.types.string_list.StringList"] = None,
+        next_token: Optional["capo_appstream.types.string.String"] = None,
+    ) -> "capo_appstream.types.describe_fleets_result.DescribeFleetsResult":
+        """Wait for fleet_stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            names: <p>The names of the fleets to describe.</p>
+            next_token: <p>The pagination token to use to retrieve the next page of results for this operation. If this value is null, it retrieves the first page.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_appstream.types.describe_fleets_result.DescribeFleetsResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_fleets(  # noqa: F841
+                    config_overrides=config_overrides,
+                    names=names,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("fleets[].state", op_output),
+                "allStringEquals",
+                "STOPPED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("fleets[].state", op_output),
+                "anyStringEquals",
+                "STARTING",
+            ):
+                raise WaiterFailedError(
+                    "fleet_stopped",
+                    "output Fleets[].State anyStringEquals STARTING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("fleets[].state", op_output),
+                "anyStringEquals",
+                "RUNNING",
+            ):
+                raise WaiterFailedError(
+                    "fleet_stopped",
+                    "output Fleets[].State anyStringEquals RUNNING (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fleet_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_image_builders(
         self,

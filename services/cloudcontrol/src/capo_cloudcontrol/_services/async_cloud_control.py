@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.cloudcontrol#CloudApiService``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_cloudcontrol._auth._signers
 import capo_cloudcontrol._auth._sigv4
+from capo_cloudcontrol._async import anysleep
 from capo_cloudcontrol._auth._identity import Credentials
 from capo_cloudcontrol._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_cloudcontrol._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_cloudcontrol._waiters import path_matches
+from capo_cloudcontrol.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_cloudcontrol.types.cancel_resource_request_input
@@ -582,6 +588,71 @@ class AsyncCloudControlClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_resource_request_success(
+        self,
+        request_token: "capo_cloudcontrol.types.request_token.RequestToken",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudControlClientConfig] = None,
+    ) -> "capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput":
+        """Wait until resource operation request is successful
+
+        Args:
+            request_token: <p>A unique token used to track the progress of the resource operation request.</p> <p>Request tokens are included in the <code>ProgressEvent</code> type returned by a resource operation request.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudcontrol.types.get_resource_request_status_output.GetResourceRequestStatusOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_resource_request_status(  # noqa: F841
+                    request_token, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("progress_event.operation_status", op_output),
+                "stringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("progress_event.operation_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "resource_request_success",
+                    "output ProgressEvent.OperationStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("progress_event.operation_status", op_output),
+                "stringEquals",
+                "CANCEL_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "resource_request_success",
+                    "output ProgressEvent.OperationStatus stringEquals CANCEL_COMPLETE (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("resource_request_success", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_resource_requests(
         self,

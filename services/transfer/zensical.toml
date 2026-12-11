@@ -106,6 +106,10 @@ nav = [
       "sync-client/paginators/iter_list_web_apps.md",
       "sync-client/paginators/iter_list_workflows.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_server_offline.md",
+      "sync-client/waiters/wait_until_server_online.md",
+    ] },
   ] },
   { "AsyncTransferClient" = [
     "async-client/index.md",
@@ -196,6 +200,10 @@ nav = [
       "async-client/paginators/iter_list_users.md",
       "async-client/paginators/iter_list_web_apps.md",
       "async-client/paginators/iter_list_workflows.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_server_offline.md",
+      "async-client/waiters/wait_until_server_online.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

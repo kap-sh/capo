@@ -6,6 +6,7 @@ import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -34,6 +35,7 @@ from capo_cloudwatch._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_cloudwatch._waiters import path_matches
 from capo_cloudwatch.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
@@ -1436,6 +1438,246 @@ class CloudWatchClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def wait_until_alarm_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[CloudWatchClientConfig] = None,
+        alarm_names: Optional["capo_cloudwatch.types.alarm_names.AlarmNames"] = None,
+        alarm_name_prefix: Optional[
+            "capo_cloudwatch.types.alarm_name_prefix.AlarmNamePrefix"
+        ] = None,
+        alarm_types: Optional["capo_cloudwatch.types.alarm_types.AlarmTypes"] = None,
+        children_of_alarm_name: Optional[
+            "capo_cloudwatch.types.alarm_name.AlarmName"
+        ] = None,
+        parents_of_alarm_name: Optional[
+            "capo_cloudwatch.types.alarm_name.AlarmName"
+        ] = None,
+        state_value: Optional["capo_cloudwatch.types.state_value.StateValue"] = None,
+        action_prefix: Optional[
+            "capo_cloudwatch.types.action_prefix.ActionPrefix"
+        ] = None,
+        max_records: Optional["capo_cloudwatch.types.max_records.MaxRecords"] = None,
+        next_token: Optional["capo_cloudwatch.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudwatch.types.describe_alarms_output.DescribeAlarmsOutput":
+        """Wait for alarm_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            alarm_names: <p>The names of the alarms to retrieve information about.</p>
+            alarm_name_prefix: <p>An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.</p> <p>If this parameter is specified, you cannot specify <code>AlarmNames</code>.</p>
+            alarm_types: <p>Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.</p> <p>For example, if you omit this parameter or specify <code>MetricAlarms</code>, the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.</p> <p>If you specify <code>CompositeAlarms</code>, the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.</p> <p>If you specify <code>LogAlarms</code>, the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.</p>
+            children_of_alarm_name: <p>If you use this parameter and specify the name of a composite alarm, the operation returns information about the "children" alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the <code>AlarmRule</code> field of the composite alarm that you specify in <code>ChildrenOfAlarmName</code>. Information about the composite alarm that you name in <code>ChildrenOfAlarmName</code> is not returned.</p> <p>If you specify <code>ChildrenOfAlarmName</code>, you cannot specify any other parameters in the request except for <code>MaxRecords</code> and <code>NextToken</code>. If you do so, you receive a validation error.</p> <note> <p>Only the <code>Alarm Name</code>, <code>ARN</code>, <code>StateValue</code> (OK/ALARM/INSUFFICIENT_DATA), and <code>StateUpdatedTimestamp</code> information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another <code>DescribeAlarms</code> operation and specify the parent alarm names in the <code>AlarmNames</code> parameter.</p> </note>
+            parents_of_alarm_name: <p>If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the "parent" alarms of the alarm you specify. These are the composite alarms that have <code>AlarmRule</code> parameters that reference the alarm named in <code>ParentsOfAlarmName</code>. Information about the alarm that you specify in <code>ParentsOfAlarmName</code> is not returned.</p> <p>If you specify <code>ParentsOfAlarmName</code>, you cannot specify any other parameters in the request except for <code>MaxRecords</code> and <code>NextToken</code>. If you do so, you receive a validation error.</p> <note> <p>Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another <code>DescribeAlarms</code> operation and specify the parent alarm names in the <code>AlarmNames</code> parameter.</p> </note>
+            state_value: <p>Specify this parameter to receive information only about alarms that are currently in the state that you specify.</p>
+            action_prefix: <p>Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.</p>
+            max_records: <p>The maximum number of alarm descriptions to retrieve.</p>
+            next_token: <p>The token returned by a previous call to indicate that there is more data available.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudwatch.types.describe_alarms_output.DescribeAlarmsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_alarms(  # noqa: F841
+                    config_overrides=config_overrides,
+                    alarm_names=alarm_names,
+                    alarm_name_prefix=alarm_name_prefix,
+                    alarm_types=alarm_types,
+                    children_of_alarm_name=children_of_alarm_name,
+                    parents_of_alarm_name=parents_of_alarm_name,
+                    state_value=state_value,
+                    action_prefix=action_prefix,
+                    max_records=max_records,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(metric_alarms[]) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("alarm_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_composite_alarm_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[CloudWatchClientConfig] = None,
+        alarm_names: Optional["capo_cloudwatch.types.alarm_names.AlarmNames"] = None,
+        alarm_name_prefix: Optional[
+            "capo_cloudwatch.types.alarm_name_prefix.AlarmNamePrefix"
+        ] = None,
+        alarm_types: Optional["capo_cloudwatch.types.alarm_types.AlarmTypes"] = None,
+        children_of_alarm_name: Optional[
+            "capo_cloudwatch.types.alarm_name.AlarmName"
+        ] = None,
+        parents_of_alarm_name: Optional[
+            "capo_cloudwatch.types.alarm_name.AlarmName"
+        ] = None,
+        state_value: Optional["capo_cloudwatch.types.state_value.StateValue"] = None,
+        action_prefix: Optional[
+            "capo_cloudwatch.types.action_prefix.ActionPrefix"
+        ] = None,
+        max_records: Optional["capo_cloudwatch.types.max_records.MaxRecords"] = None,
+        next_token: Optional["capo_cloudwatch.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudwatch.types.describe_alarms_output.DescribeAlarmsOutput":
+        """Wait for composite_alarm_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            alarm_names: <p>The names of the alarms to retrieve information about.</p>
+            alarm_name_prefix: <p>An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.</p> <p>If this parameter is specified, you cannot specify <code>AlarmNames</code>.</p>
+            alarm_types: <p>Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.</p> <p>For example, if you omit this parameter or specify <code>MetricAlarms</code>, the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.</p> <p>If you specify <code>CompositeAlarms</code>, the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.</p> <p>If you specify <code>LogAlarms</code>, the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.</p>
+            children_of_alarm_name: <p>If you use this parameter and specify the name of a composite alarm, the operation returns information about the "children" alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the <code>AlarmRule</code> field of the composite alarm that you specify in <code>ChildrenOfAlarmName</code>. Information about the composite alarm that you name in <code>ChildrenOfAlarmName</code> is not returned.</p> <p>If you specify <code>ChildrenOfAlarmName</code>, you cannot specify any other parameters in the request except for <code>MaxRecords</code> and <code>NextToken</code>. If you do so, you receive a validation error.</p> <note> <p>Only the <code>Alarm Name</code>, <code>ARN</code>, <code>StateValue</code> (OK/ALARM/INSUFFICIENT_DATA), and <code>StateUpdatedTimestamp</code> information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another <code>DescribeAlarms</code> operation and specify the parent alarm names in the <code>AlarmNames</code> parameter.</p> </note>
+            parents_of_alarm_name: <p>If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the "parent" alarms of the alarm you specify. These are the composite alarms that have <code>AlarmRule</code> parameters that reference the alarm named in <code>ParentsOfAlarmName</code>. Information about the alarm that you specify in <code>ParentsOfAlarmName</code> is not returned.</p> <p>If you specify <code>ParentsOfAlarmName</code>, you cannot specify any other parameters in the request except for <code>MaxRecords</code> and <code>NextToken</code>. If you do so, you receive a validation error.</p> <note> <p>Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another <code>DescribeAlarms</code> operation and specify the parent alarm names in the <code>AlarmNames</code> parameter.</p> </note>
+            state_value: <p>Specify this parameter to receive information only about alarms that are currently in the state that you specify.</p>
+            action_prefix: <p>Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.</p>
+            max_records: <p>The maximum number of alarm descriptions to retrieve.</p>
+            next_token: <p>The token returned by a previous call to indicate that there is more data available.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudwatch.types.describe_alarms_output.DescribeAlarmsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_alarms(  # noqa: F841
+                    config_overrides=config_overrides,
+                    alarm_names=alarm_names,
+                    alarm_name_prefix=alarm_name_prefix,
+                    alarm_types=alarm_types,
+                    children_of_alarm_name=children_of_alarm_name,
+                    parents_of_alarm_name=parents_of_alarm_name,
+                    state_value=state_value,
+                    action_prefix=action_prefix,
+                    max_records=max_records,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(composite_alarms[]) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("composite_alarm_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_log_alarm_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[CloudWatchClientConfig] = None,
+        alarm_names: Optional["capo_cloudwatch.types.alarm_names.AlarmNames"] = None,
+        alarm_name_prefix: Optional[
+            "capo_cloudwatch.types.alarm_name_prefix.AlarmNamePrefix"
+        ] = None,
+        alarm_types: Optional["capo_cloudwatch.types.alarm_types.AlarmTypes"] = None,
+        children_of_alarm_name: Optional[
+            "capo_cloudwatch.types.alarm_name.AlarmName"
+        ] = None,
+        parents_of_alarm_name: Optional[
+            "capo_cloudwatch.types.alarm_name.AlarmName"
+        ] = None,
+        state_value: Optional["capo_cloudwatch.types.state_value.StateValue"] = None,
+        action_prefix: Optional[
+            "capo_cloudwatch.types.action_prefix.ActionPrefix"
+        ] = None,
+        max_records: Optional["capo_cloudwatch.types.max_records.MaxRecords"] = None,
+        next_token: Optional["capo_cloudwatch.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudwatch.types.describe_alarms_output.DescribeAlarmsOutput":
+        """Wait for log_alarm_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            alarm_names: <p>The names of the alarms to retrieve information about.</p>
+            alarm_name_prefix: <p>An alarm name prefix. If you specify this parameter, you receive information about all alarms that have names that start with this prefix.</p> <p>If this parameter is specified, you cannot specify <code>AlarmNames</code>.</p>
+            alarm_types: <p>Use this parameter to specify whether you want the operation to return metric alarms, composite alarms, or log alarms. If you omit this parameter, only metric alarms are returned, even if composite alarms or log alarms exist in the account.</p> <p>For example, if you omit this parameter or specify <code>MetricAlarms</code>, the operation returns only a list of metric alarms. It does not return any composite alarms or log alarms, even if they exist in the account.</p> <p>If you specify <code>CompositeAlarms</code>, the operation returns only a list of composite alarms, and does not return any metric alarms or log alarms.</p> <p>If you specify <code>LogAlarms</code>, the operation returns only a list of log alarms, and does not return any metric alarms or composite alarms.</p>
+            children_of_alarm_name: <p>If you use this parameter and specify the name of a composite alarm, the operation returns information about the "children" alarms of the alarm you specify. These are the metric alarms and composite alarms referenced in the <code>AlarmRule</code> field of the composite alarm that you specify in <code>ChildrenOfAlarmName</code>. Information about the composite alarm that you name in <code>ChildrenOfAlarmName</code> is not returned.</p> <p>If you specify <code>ChildrenOfAlarmName</code>, you cannot specify any other parameters in the request except for <code>MaxRecords</code> and <code>NextToken</code>. If you do so, you receive a validation error.</p> <note> <p>Only the <code>Alarm Name</code>, <code>ARN</code>, <code>StateValue</code> (OK/ALARM/INSUFFICIENT_DATA), and <code>StateUpdatedTimestamp</code> information are returned by this operation when you use this parameter. To get complete information about these alarms, perform another <code>DescribeAlarms</code> operation and specify the parent alarm names in the <code>AlarmNames</code> parameter.</p> </note>
+            parents_of_alarm_name: <p>If you use this parameter and specify the name of a metric or composite alarm, the operation returns information about the "parent" alarms of the alarm you specify. These are the composite alarms that have <code>AlarmRule</code> parameters that reference the alarm named in <code>ParentsOfAlarmName</code>. Information about the alarm that you specify in <code>ParentsOfAlarmName</code> is not returned.</p> <p>If you specify <code>ParentsOfAlarmName</code>, you cannot specify any other parameters in the request except for <code>MaxRecords</code> and <code>NextToken</code>. If you do so, you receive a validation error.</p> <note> <p>Only the Alarm Name and ARN are returned by this operation when you use this parameter. To get complete information about these alarms, perform another <code>DescribeAlarms</code> operation and specify the parent alarm names in the <code>AlarmNames</code> parameter.</p> </note>
+            state_value: <p>Specify this parameter to receive information only about alarms that are currently in the state that you specify.</p>
+            action_prefix: <p>Use this parameter to filter the results of the operation to only those alarms that use a certain alarm action. For example, you could specify the ARN of an SNS topic to find all alarms that send notifications to that topic.</p>
+            max_records: <p>The maximum number of alarm descriptions to retrieve.</p>
+            next_token: <p>The token returned by a previous call to indicate that there is more data available.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudwatch.types.describe_alarms_output.DescribeAlarmsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_alarms(  # noqa: F841
+                    config_overrides=config_overrides,
+                    alarm_names=alarm_names,
+                    alarm_name_prefix=alarm_name_prefix,
+                    alarm_types=alarm_types,
+                    children_of_alarm_name=children_of_alarm_name,
+                    parents_of_alarm_name=parents_of_alarm_name,
+                    state_value=state_value,
+                    action_prefix=action_prefix,
+                    max_records=max_records,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(log_alarms[]) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("log_alarm_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_alarms_for_metric(
         self,

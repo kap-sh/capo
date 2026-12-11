@@ -48,8 +48,8 @@ from capo_cloudformation import AsyncCloudFormationClient
 
 async def main():
     async with AsyncCloudFormationClient() as cloud_formation:
-        # Example: wait for stack_exists
-        await cloud_formation.wait_until_stack_exists(max_wait_time=300)
+        # Example: wait for change_set_create_complete
+        await cloud_formation.wait_until_change_set_create_complete(max_wait_time=300)
 ```
 
 ## Error Handling

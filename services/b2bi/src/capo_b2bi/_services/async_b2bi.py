@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.b2bi#B2BI``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_b2bi._auth._signers
 import capo_b2bi._auth._sigv4
+from capo_b2bi._async import anysleep
 from capo_b2bi._auth._identity import Credentials
 from capo_b2bi._auth._providers import (
     CredentialsProvider,
@@ -37,6 +41,8 @@ from capo_b2bi._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_b2bi._waiters import path_matches
+from capo_b2bi.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_b2bi.types.advanced_options
@@ -443,6 +449,62 @@ class Asyncb2biClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_transformer_job_succeeded(
+        self,
+        transformer_job_id: "capo_b2bi.types.transformer_job_id.TransformerJobId",
+        transformer_id: "capo_b2bi.types.transformer_id.TransformerId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[Asyncb2biClientConfig] = None,
+    ) -> "capo_b2bi.types.get_transformer_job_response.GetTransformerJobResponse":
+        """Wait for transformer_job_succeeded.
+
+        Args:
+            transformer_job_id: <p>Specifies the unique, system-generated identifier for a transformer run.</p>
+            transformer_id: <p>Specifies the system-assigned unique identifier for the transformer.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_b2bi.types.get_transformer_job_response.GetTransformerJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_transformer_job(  # noqa: F841
+                    transformer_job_id,
+                    transformer_id,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "succeeded"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "failed"
+            ):
+                raise WaiterFailedError(
+                    "transformer_job_succeeded",
+                    "output status stringEquals failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("transformer_job_succeeded", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_tags_for_resource(
         self,

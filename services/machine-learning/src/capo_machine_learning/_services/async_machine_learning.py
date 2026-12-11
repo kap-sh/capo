@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.machinelearning#AmazonML_20141212``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_machine_learning._auth._signers
 import capo_machine_learning._auth._sigv4
+from capo_machine_learning._async import anysleep
 from capo_machine_learning._auth._identity import Credentials
 from capo_machine_learning._auth._providers import (
     CredentialsProvider,
@@ -31,6 +35,12 @@ from capo_machine_learning._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_machine_learning._waiters import path_matches
+from capo_machine_learning.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -1214,6 +1224,111 @@ class AsyncMachineLearningClient:
             if not _token:
                 break
 
+    async def wait_until_batch_prediction_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMachineLearningClientConfig] = None,
+        filter_variable: Optional[
+            "capo_machine_learning.types.batch_prediction_filter_variable.BatchPredictionFilterVariable"
+        ] = None,
+        eq: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        gt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        lt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ge: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        le: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ne: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        prefix: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        sort_order: Optional["capo_machine_learning.types.sort_order.SortOrder"] = None,
+        next_token: Optional[
+            "capo_machine_learning.types.string_type.StringType"
+        ] = None,
+        limit: Optional["capo_machine_learning.types.page_limit.PageLimit"] = None,
+    ) -> "capo_machine_learning.types.describe_batch_predictions_output.DescribeBatchPredictionsOutput":
+        """Wait for batch_prediction_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filter_variable: <p>Use one of the following variables to filter a list of <code>BatchPrediction</code>:</p> <ul> <li> <p> <code>CreatedAt</code> - Sets the search criteria to the <code>BatchPrediction</code> creation date.</p> </li> <li> <p> <code>Status</code> - Sets the search criteria to the <code>BatchPrediction</code> status.</p> </li> <li> <p> <code>Name</code> - Sets the search criteria to the contents of the <code>BatchPrediction</code> <b> </b> <code>Name</code>.</p> </li> <li> <p> <code>IAMUser</code> - Sets the search criteria to the user account that invoked the <code>BatchPrediction</code> creation.</p> </li> <li> <p> <code>MLModelId</code> - Sets the search criteria to the <code>MLModel</code> used in the <code>BatchPrediction</code>.</p> </li> <li> <p> <code>DataSourceId</code> - Sets the search criteria to the <code>DataSource</code> used in the <code>BatchPrediction</code>.</p> </li> <li> <p> <code>DataURI</code> - Sets the search criteria to the data file(s) used in the <code>BatchPrediction</code>. The URL can identify either a file or an Amazon Simple Storage Solution (Amazon S3) bucket or directory.</p> </li> </ul>
+            eq: <p>The equal to operator. The <code>BatchPrediction</code> results will have <code>FilterVariable</code> values that exactly match the value specified with <code>EQ</code>.</p>
+            gt: <p>The greater than operator. The <code>BatchPrediction</code> results will have <code>FilterVariable</code> values that are greater than the value specified with <code>GT</code>.</p>
+            lt: <p>The less than operator. The <code>BatchPrediction</code> results will have <code>FilterVariable</code> values that are less than the value specified with <code>LT</code>.</p>
+            ge: <p>The greater than or equal to operator. The <code>BatchPrediction</code> results will have <code>FilterVariable</code> values that are greater than or equal to the value specified with <code>GE</code>. </p>
+            le: <p>The less than or equal to operator. The <code>BatchPrediction</code> results will have <code>FilterVariable</code> values that are less than or equal to the value specified with <code>LE</code>.</p>
+            ne: <p>The not equal to operator. The <code>BatchPrediction</code> results will have <code>FilterVariable</code> values not equal to the value specified with <code>NE</code>.</p>
+            prefix: <p>A string that is found at the beginning of a variable, such as <code>Name</code> or <code>Id</code>.</p> <p>For example, a <code>Batch Prediction</code> operation could have the <code>Name</code> <code>2014-09-09-HolidayGiftMailer</code>. To search for this <code>BatchPrediction</code>, select <code>Name</code> for the <code>FilterVariable</code> and any of the following strings for the <code>Prefix</code>: </p> <ul> <li> <p>2014-09</p> </li> <li> <p>2014-09-09</p> </li> <li> <p>2014-09-09-Holiday</p> </li> </ul>
+            sort_order: <p>A two-value parameter that determines the sequence of the resulting list of <code>MLModel</code>s.</p> <ul> <li> <p> <code>asc</code> - Arranges the list in ascending order (A-Z, 0-9).</p> </li> <li> <p> <code>dsc</code> - Arranges the list in descending order (Z-A, 9-0).</p> </li> </ul> <p>Results are sorted by <code>FilterVariable</code>.</p>
+            next_token: <p>An ID of the page in the paginated results.</p>
+            limit: <p>The number of pages of information to include in the result. The range of acceptable values is <code>1</code> through <code>100</code>. The default value is <code>100</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_machine_learning.types.describe_batch_predictions_output.DescribeBatchPredictionsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_batch_predictions(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filter_variable=filter_variable,
+                    eq=eq,
+                    gt=gt,
+                    lt=lt,
+                    ge=ge,
+                    le=le,
+                    ne=ne,
+                    prefix=prefix,
+                    sort_order=sort_order,
+                    next_token=next_token,
+                    limit=limit,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "allStringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "batch_prediction_available",
+                    "output Results[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("batch_prediction_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_data_sources(
         self,
         *,
@@ -1375,6 +1490,111 @@ class AsyncMachineLearningClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_data_source_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMachineLearningClientConfig] = None,
+        filter_variable: Optional[
+            "capo_machine_learning.types.data_source_filter_variable.DataSourceFilterVariable"
+        ] = None,
+        eq: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        gt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        lt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ge: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        le: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ne: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        prefix: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        sort_order: Optional["capo_machine_learning.types.sort_order.SortOrder"] = None,
+        next_token: Optional[
+            "capo_machine_learning.types.string_type.StringType"
+        ] = None,
+        limit: Optional["capo_machine_learning.types.page_limit.PageLimit"] = None,
+    ) -> "capo_machine_learning.types.describe_data_sources_output.DescribeDataSourcesOutput":
+        """Wait for data_source_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filter_variable: <p>Use one of the following variables to filter a list of <code>DataSource</code>:</p> <ul> <li> <p> <code>CreatedAt</code> - Sets the search criteria to <code>DataSource</code> creation dates.</p> </li> <li> <p> <code>Status</code> - Sets the search criteria to <code>DataSource</code> statuses.</p> </li> <li> <p> <code>Name</code> - Sets the search criteria to the contents of <code>DataSource</code> <code>Name</code>.</p> </li> <li> <p> <code>DataUri</code> - Sets the search criteria to the URI of data files used to create the <code>DataSource</code>. The URI can identify either a file or an Amazon Simple Storage Service (Amazon S3) bucket or directory.</p> </li> <li> <p> <code>IAMUser</code> - Sets the search criteria to the user account that invoked the <code>DataSource</code> creation.</p> </li> </ul>
+            eq: <p>The equal to operator. The <code>DataSource</code> results will have <code>FilterVariable</code> values that exactly match the value specified with <code>EQ</code>.</p>
+            gt: <p>The greater than operator. The <code>DataSource</code> results will have <code>FilterVariable</code> values that are greater than the value specified with <code>GT</code>.</p>
+            lt: <p>The less than operator. The <code>DataSource</code> results will have <code>FilterVariable</code> values that are less than the value specified with <code>LT</code>.</p>
+            ge: <p>The greater than or equal to operator. The <code>DataSource</code> results will have <code>FilterVariable</code> values that are greater than or equal to the value specified with <code>GE</code>. </p>
+            le: <p>The less than or equal to operator. The <code>DataSource</code> results will have <code>FilterVariable</code> values that are less than or equal to the value specified with <code>LE</code>.</p>
+            ne: <p>The not equal to operator. The <code>DataSource</code> results will have <code>FilterVariable</code> values not equal to the value specified with <code>NE</code>.</p>
+            prefix: <p>A string that is found at the beginning of a variable, such as <code>Name</code> or <code>Id</code>.</p> <p>For example, a <code>DataSource</code> could have the <code>Name</code> <code>2014-09-09-HolidayGiftMailer</code>. To search for this <code>DataSource</code>, select <code>Name</code> for the <code>FilterVariable</code> and any of the following strings for the <code>Prefix</code>: </p> <ul> <li> <p>2014-09</p> </li> <li> <p>2014-09-09</p> </li> <li> <p>2014-09-09-Holiday</p> </li> </ul>
+            sort_order: <p>A two-value parameter that determines the sequence of the resulting list of <code>DataSource</code>.</p> <ul> <li> <p> <code>asc</code> - Arranges the list in ascending order (A-Z, 0-9).</p> </li> <li> <p> <code>dsc</code> - Arranges the list in descending order (Z-A, 9-0).</p> </li> </ul> <p>Results are sorted by <code>FilterVariable</code>.</p>
+            next_token: <p>The ID of the page in the paginated results.</p>
+            limit: <p> The maximum number of <code>DataSource</code> to include in the result.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_machine_learning.types.describe_data_sources_output.DescribeDataSourcesOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_data_sources(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filter_variable=filter_variable,
+                    eq=eq,
+                    gt=gt,
+                    lt=lt,
+                    ge=ge,
+                    le=le,
+                    ne=ne,
+                    prefix=prefix,
+                    sort_order=sort_order,
+                    next_token=next_token,
+                    limit=limit,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "allStringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "data_source_available",
+                    "output Results[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("data_source_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_evaluations(
         self,
@@ -1538,6 +1758,111 @@ class AsyncMachineLearningClient:
             if not _token:
                 break
 
+    async def wait_until_evaluation_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMachineLearningClientConfig] = None,
+        filter_variable: Optional[
+            "capo_machine_learning.types.evaluation_filter_variable.EvaluationFilterVariable"
+        ] = None,
+        eq: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        gt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        lt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ge: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        le: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ne: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        prefix: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        sort_order: Optional["capo_machine_learning.types.sort_order.SortOrder"] = None,
+        next_token: Optional[
+            "capo_machine_learning.types.string_type.StringType"
+        ] = None,
+        limit: Optional["capo_machine_learning.types.page_limit.PageLimit"] = None,
+    ) -> "capo_machine_learning.types.describe_evaluations_output.DescribeEvaluationsOutput":
+        """Wait for evaluation_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filter_variable: <p>Use one of the following variable to filter a list of <code>Evaluation</code> objects:</p> <ul> <li> <p> <code>CreatedAt</code> - Sets the search criteria to the <code>Evaluation</code> creation date.</p> </li> <li> <p> <code>Status</code> - Sets the search criteria to the <code>Evaluation</code> status.</p> </li> <li> <p> <code>Name</code> - Sets the search criteria to the contents of <code>Evaluation</code> <b> </b> <code>Name</code>.</p> </li> <li> <p> <code>IAMUser</code> - Sets the search criteria to the user account that invoked an <code>Evaluation</code>.</p> </li> <li> <p> <code>MLModelId</code> - Sets the search criteria to the <code>MLModel</code> that was evaluated.</p> </li> <li> <p> <code>DataSourceId</code> - Sets the search criteria to the <code>DataSource</code> used in <code>Evaluation</code>.</p> </li> <li> <p> <code>DataUri</code> - Sets the search criteria to the data file(s) used in <code>Evaluation</code>. The URL can identify either a file or an Amazon Simple Storage Solution (Amazon S3) bucket or directory.</p> </li> </ul>
+            eq: <p>The equal to operator. The <code>Evaluation</code> results will have <code>FilterVariable</code> values that exactly match the value specified with <code>EQ</code>.</p>
+            gt: <p>The greater than operator. The <code>Evaluation</code> results will have <code>FilterVariable</code> values that are greater than the value specified with <code>GT</code>.</p>
+            lt: <p>The less than operator. The <code>Evaluation</code> results will have <code>FilterVariable</code> values that are less than the value specified with <code>LT</code>.</p>
+            ge: <p>The greater than or equal to operator. The <code>Evaluation</code> results will have <code>FilterVariable</code> values that are greater than or equal to the value specified with <code>GE</code>. </p>
+            le: <p>The less than or equal to operator. The <code>Evaluation</code> results will have <code>FilterVariable</code> values that are less than or equal to the value specified with <code>LE</code>.</p>
+            ne: <p>The not equal to operator. The <code>Evaluation</code> results will have <code>FilterVariable</code> values not equal to the value specified with <code>NE</code>.</p>
+            prefix: <p>A string that is found at the beginning of a variable, such as <code>Name</code> or <code>Id</code>.</p> <p>For example, an <code>Evaluation</code> could have the <code>Name</code> <code>2014-09-09-HolidayGiftMailer</code>. To search for this <code>Evaluation</code>, select <code>Name</code> for the <code>FilterVariable</code> and any of the following strings for the <code>Prefix</code>: </p> <ul> <li> <p>2014-09</p> </li> <li> <p>2014-09-09</p> </li> <li> <p>2014-09-09-Holiday</p> </li> </ul>
+            sort_order: <p>A two-value parameter that determines the sequence of the resulting list of <code>Evaluation</code>.</p> <ul> <li> <p> <code>asc</code> - Arranges the list in ascending order (A-Z, 0-9).</p> </li> <li> <p> <code>dsc</code> - Arranges the list in descending order (Z-A, 9-0).</p> </li> </ul> <p>Results are sorted by <code>FilterVariable</code>.</p>
+            next_token: <p>The ID of the page in the paginated results.</p>
+            limit: <p> The maximum number of <code>Evaluation</code> to include in the result.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_machine_learning.types.describe_evaluations_output.DescribeEvaluationsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_evaluations(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filter_variable=filter_variable,
+                    eq=eq,
+                    gt=gt,
+                    lt=lt,
+                    ge=ge,
+                    le=le,
+                    ne=ne,
+                    prefix=prefix,
+                    sort_order=sort_order,
+                    next_token=next_token,
+                    limit=limit,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "allStringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "evaluation_available",
+                    "output Results[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("evaluation_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_ml_models(
         self,
         *,
@@ -1699,6 +2024,111 @@ class AsyncMachineLearningClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    async def wait_until_ml_model_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMachineLearningClientConfig] = None,
+        filter_variable: Optional[
+            "capo_machine_learning.types.ml_model_filter_variable.MLModelFilterVariable"
+        ] = None,
+        eq: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        gt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        lt: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ge: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        le: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        ne: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        prefix: Optional[
+            "capo_machine_learning.types.comparator_value.ComparatorValue"
+        ] = None,
+        sort_order: Optional["capo_machine_learning.types.sort_order.SortOrder"] = None,
+        next_token: Optional[
+            "capo_machine_learning.types.string_type.StringType"
+        ] = None,
+        limit: Optional["capo_machine_learning.types.page_limit.PageLimit"] = None,
+    ) -> "capo_machine_learning.types.describe_ml_models_output.DescribeMLModelsOutput":
+        """Wait for ml_model_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            filter_variable: <p>Use one of the following variables to filter a list of <code>MLModel</code>:</p> <ul> <li> <p> <code>CreatedAt</code> - Sets the search criteria to <code>MLModel</code> creation date.</p> </li> <li> <p> <code>Status</code> - Sets the search criteria to <code>MLModel</code> status.</p> </li> <li> <p> <code>Name</code> - Sets the search criteria to the contents of <code>MLModel</code> <b> </b> <code>Name</code>.</p> </li> <li> <p> <code>IAMUser</code> - Sets the search criteria to the user account that invoked the <code>MLModel</code> creation.</p> </li> <li> <p> <code>TrainingDataSourceId</code> - Sets the search criteria to the <code>DataSource</code> used to train one or more <code>MLModel</code>.</p> </li> <li> <p> <code>RealtimeEndpointStatus</code> - Sets the search criteria to the <code>MLModel</code> real-time endpoint status.</p> </li> <li> <p> <code>MLModelType</code> - Sets the search criteria to <code>MLModel</code> type: binary, regression, or multi-class.</p> </li> <li> <p> <code>Algorithm</code> - Sets the search criteria to the algorithm that the <code>MLModel</code> uses.</p> </li> <li> <p> <code>TrainingDataURI</code> - Sets the search criteria to the data file(s) used in training a <code>MLModel</code>. The URL can identify either a file or an Amazon Simple Storage Service (Amazon S3) bucket or directory.</p> </li> </ul>
+            eq: <p>The equal to operator. The <code>MLModel</code> results will have <code>FilterVariable</code> values that exactly match the value specified with <code>EQ</code>.</p>
+            gt: <p>The greater than operator. The <code>MLModel</code> results will have <code>FilterVariable</code> values that are greater than the value specified with <code>GT</code>.</p>
+            lt: <p>The less than operator. The <code>MLModel</code> results will have <code>FilterVariable</code> values that are less than the value specified with <code>LT</code>.</p>
+            ge: <p>The greater than or equal to operator. The <code>MLModel</code> results will have <code>FilterVariable</code> values that are greater than or equal to the value specified with <code>GE</code>. </p>
+            le: <p>The less than or equal to operator. The <code>MLModel</code> results will have <code>FilterVariable</code> values that are less than or equal to the value specified with <code>LE</code>.</p>
+            ne: <p>The not equal to operator. The <code>MLModel</code> results will have <code>FilterVariable</code> values not equal to the value specified with <code>NE</code>.</p>
+            prefix: <p>A string that is found at the beginning of a variable, such as <code>Name</code> or <code>Id</code>.</p> <p>For example, an <code>MLModel</code> could have the <code>Name</code> <code>2014-09-09-HolidayGiftMailer</code>. To search for this <code>MLModel</code>, select <code>Name</code> for the <code>FilterVariable</code> and any of the following strings for the <code>Prefix</code>: </p> <ul> <li> <p>2014-09</p> </li> <li> <p>2014-09-09</p> </li> <li> <p>2014-09-09-Holiday</p> </li> </ul>
+            sort_order: <p>A two-value parameter that determines the sequence of the resulting list of <code>MLModel</code>.</p> <ul> <li> <p> <code>asc</code> - Arranges the list in ascending order (A-Z, 0-9).</p> </li> <li> <p> <code>dsc</code> - Arranges the list in descending order (Z-A, 9-0).</p> </li> </ul> <p>Results are sorted by <code>FilterVariable</code>.</p>
+            next_token: <p>The ID of the page in the paginated results.</p>
+            limit: <p>The number of pages of information to include in the result. The range of acceptable values is <code>1</code> through <code>100</code>. The default value is <code>100</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_machine_learning.types.describe_ml_models_output.DescribeMLModelsOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_ml_models(  # noqa: F841
+                    config_overrides=config_overrides,
+                    filter_variable=filter_variable,
+                    eq=eq,
+                    gt=gt,
+                    lt=lt,
+                    ge=ge,
+                    le=le,
+                    ne=ne,
+                    prefix=prefix,
+                    sort_order=sort_order,
+                    next_token=next_token,
+                    limit=limit,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "allStringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("results[].status", op_output),
+                "anyStringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "ml_model_available",
+                    "output Results[].Status anyStringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("ml_model_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_tags(
         self,

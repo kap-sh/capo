@@ -1,16 +1,20 @@
 """Generated from Smithy shape ``com.amazonaws.polly#Parrot_v1``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncGenerator, AsyncIterator
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_polly._auth._signers
 import capo_polly._auth._sigv4
+from capo_polly._async import anysleep
 from capo_polly._auth._identity import Credentials
 from capo_polly._auth._providers import (
     CredentialsProvider,
@@ -36,6 +40,8 @@ from capo_polly._services._pipeline import (
     aretry,
     awatch_event_stream,
 )
+from capo_polly._waiters import path_matches
+from capo_polly.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_polly.types.amazon_resource_name
@@ -646,6 +652,58 @@ class AsyncPollyClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_voice_active(
+        self,
+        voice_id: "capo_polly.types.custom_voice_id.CustomVoiceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncPollyClientConfig] = None,
+    ) -> "capo_polly.types.get_voice_output.GetVoiceOutput":
+        """Wait until a custom voice is active and can be used for speech synthesis.
+
+        Args:
+            voice_id: <p>The ID of the custom voice that <code>CreateVoice</code> returned, for example, <code>vc-9a8fa85dd3</code>. You can't specify the ARN of the voice.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_polly.types.get_voice_output.GetVoiceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_voice(  # noqa: F841
+                    voice_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("voice.status", op_output), "stringEquals", "active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("voice.status", op_output), "stringEquals", "failed"
+            ):
+                raise WaiterFailedError(
+                    "voice_active",
+                    "output Voice.Status stringEquals failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("voice_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_lexicons(
         self,

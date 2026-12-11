@@ -73,6 +73,11 @@ nav = [
       "sync-client/paginators/iter_list_platform_branches.md",
       "sync-client/paginators/iter_list_platform_versions.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_environment_exists.md",
+      "sync-client/waiters/wait_until_environment_terminated.md",
+      "sync-client/waiters/wait_until_environment_updated.md",
+    ] },
   ] },
   { "AsyncElasticBeanstalkClient" = [
     "async-client/index.md",
@@ -130,6 +135,11 @@ nav = [
       "async-client/paginators/iter_describe_events.md",
       "async-client/paginators/iter_list_platform_branches.md",
       "async-client/paginators/iter_list_platform_versions.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_environment_exists.md",
+      "async-client/waiters/wait_until_environment_terminated.md",
+      "async-client/waiters/wait_until_environment_updated.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

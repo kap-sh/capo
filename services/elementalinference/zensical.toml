@@ -66,6 +66,9 @@ nav = [
       "sync-client/paginators/iter_list_schedule_actions.md",
       "sync-client/paginators/iter_search_fixtures.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_feed_deleted.md",
+    ] },
   ] },
   { "AsyncElementalInferenceClient" = [
     "async-client/index.md",
@@ -116,6 +119,9 @@ nav = [
       "async-client/paginators/iter_list_question_sets.md",
       "async-client/paginators/iter_list_schedule_actions.md",
       "async-client/paginators/iter_search_fixtures.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_feed_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

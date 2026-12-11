@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.transcribe#Transcribe``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_transcribe._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_transcribe._waiters import path_matches
+from capo_transcribe.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_transcribe.types.base_model_name
@@ -1264,6 +1269,62 @@ class TranscribeClient:
         response.response.close()
         return response.output
 
+    def wait_until_language_model_completed(
+        self,
+        model_name: "capo_transcribe.types.model_name.ModelName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.describe_language_model_response.DescribeLanguageModelResponse":
+        """Wait for language_model_completed.
+
+        Args:
+            model_name: <p>The name of the custom language model you want information about. Model names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.describe_language_model_response.DescribeLanguageModelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_language_model(  # noqa: F841
+                    model_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("language_model.model_status", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("language_model.model_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "language_model_completed",
+                    "output LanguageModel.ModelStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("language_model_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_call_analytics_category(
         self,
         category_name: "capo_transcribe.types.category_name.CategoryName",
@@ -1382,6 +1443,66 @@ class TranscribeClient:
         response.response.close()
         return response.output
 
+    def wait_until_call_analytics_job_completed(
+        self,
+        call_analytics_job_name: "capo_transcribe.types.call_analytics_job_name.CallAnalyticsJobName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.get_call_analytics_job_response.GetCallAnalyticsJobResponse":
+        """Wait for call_analytics_job_completed.
+
+        Args:
+            call_analytics_job_name: <p>The name of the Call Analytics job you want information about. Job names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.get_call_analytics_job_response.GetCallAnalyticsJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_call_analytics_job(  # noqa: F841
+                    call_analytics_job_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "call_analytics_job.call_analytics_job_status", op_output
+                ),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "call_analytics_job.call_analytics_job_status", op_output
+                ),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "call_analytics_job_completed",
+                    "output CallAnalyticsJob.CallAnalyticsJobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("call_analytics_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_medical_scribe_job(
         self,
         medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
@@ -1440,6 +1561,66 @@ class TranscribeClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_medical_scribe_job_completed(
+        self,
+        medical_scribe_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.get_medical_scribe_job_response.GetMedicalScribeJobResponse":
+        """Wait for medical_scribe_job_completed.
+
+        Args:
+            medical_scribe_job_name: <p>The name of the Medical Scribe job you want information about. Job names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.get_medical_scribe_job_response.GetMedicalScribeJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_medical_scribe_job(  # noqa: F841
+                    medical_scribe_job_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "medical_scribe_job.medical_scribe_job_status", op_output
+                ),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "medical_scribe_job.medical_scribe_job_status", op_output
+                ),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "medical_scribe_job_completed",
+                    "output MedicalScribeJob.MedicalScribeJobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("medical_scribe_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_medical_transcription_job(
         self,
@@ -1500,6 +1681,68 @@ class TranscribeClient:
         response.response.close()
         return response.output
 
+    def wait_until_medical_transcription_job_completed(
+        self,
+        medical_transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.get_medical_transcription_job_response.GetMedicalTranscriptionJobResponse":
+        """Wait for medical_transcription_job_completed.
+
+        Args:
+            medical_transcription_job_name: <p>The name of the medical transcription job you want information about. Job names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.get_medical_transcription_job_response.GetMedicalTranscriptionJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_medical_transcription_job(  # noqa: F841
+                    medical_transcription_job_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "medical_transcription_job.transcription_job_status", op_output
+                ),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "medical_transcription_job.transcription_job_status", op_output
+                ),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "medical_transcription_job_completed",
+                    "output MedicalTranscriptionJob.TranscriptionJobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "medical_transcription_job_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_medical_vocabulary(
         self,
         vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
@@ -1558,6 +1801,58 @@ class TranscribeClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_medical_vocabulary_ready(
+        self,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.get_medical_vocabulary_response.GetMedicalVocabularyResponse":
+        """Wait for medical_vocabulary_ready.
+
+        Args:
+            vocabulary_name: <p>The name of the custom medical vocabulary you want information about. Custom medical vocabulary names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.get_medical_vocabulary_response.GetMedicalVocabularyResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_medical_vocabulary(  # noqa: F841
+                    vocabulary_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("vocabulary_state", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("vocabulary_state", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "medical_vocabulary_ready",
+                    "output VocabularyState stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("medical_vocabulary_ready", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_transcription_job(
         self,
@@ -1618,6 +1913,66 @@ class TranscribeClient:
         response.response.close()
         return response.output
 
+    def wait_until_transcription_job_completed(
+        self,
+        transcription_job_name: "capo_transcribe.types.transcription_job_name.TranscriptionJobName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.get_transcription_job_response.GetTranscriptionJobResponse":
+        """Wait for transcription_job_completed.
+
+        Args:
+            transcription_job_name: <p>The name of the transcription job you want information about. Job names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.get_transcription_job_response.GetTranscriptionJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_transcription_job(  # noqa: F841
+                    transcription_job_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "transcription_job.transcription_job_status", op_output
+                ),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "transcription_job.transcription_job_status", op_output
+                ),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "transcription_job_completed",
+                    "output TranscriptionJob.TranscriptionJobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("transcription_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_vocabulary(
         self,
         vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
@@ -1676,6 +2031,58 @@ class TranscribeClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_vocabulary_ready(
+        self,
+        vocabulary_name: "capo_transcribe.types.vocabulary_name.VocabularyName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[TranscribeClientConfig] = None,
+    ) -> "capo_transcribe.types.get_vocabulary_response.GetVocabularyResponse":
+        """Wait for vocabulary_ready.
+
+        Args:
+            vocabulary_name: <p>The name of the custom vocabulary you want information about. Custom vocabulary names are case sensitive.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transcribe.types.get_vocabulary_response.GetVocabularyResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_vocabulary(  # noqa: F841
+                    vocabulary_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("vocabulary_state", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("vocabulary_state", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "vocabulary_ready",
+                    "output VocabularyState stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("vocabulary_ready", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_vocabulary_filter(
         self,

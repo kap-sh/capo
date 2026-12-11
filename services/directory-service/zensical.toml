@@ -117,6 +117,9 @@ nav = [
       "sync-client/paginators/iter_list_schema_extensions.md",
       "sync-client/paginators/iter_list_tags_for_resource.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_hybrid_ad_updated.md",
+    ] },
   ] },
   { "AsyncDirectoryServiceClient" = [
     "async-client/index.md",
@@ -218,6 +221,9 @@ nav = [
       "async-client/paginators/iter_list_log_subscriptions.md",
       "async-client/paginators/iter_list_schema_extensions.md",
       "async-client/paginators/iter_list_tags_for_resource.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_hybrid_ad_updated.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

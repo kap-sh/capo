@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.networkfirewall#NetworkFirewall_20201112``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -31,6 +34,12 @@ from capo_network_firewall._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_network_firewall._waiters import path_matches
+from capo_network_firewall.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -2340,6 +2349,74 @@ class NetworkFirewallClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_firewall_policy_active(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[NetworkFirewallClientConfig] = None,
+        firewall_policy_name: Optional[
+            "capo_network_firewall.types.resource_name.ResourceName"
+        ] = None,
+        firewall_policy_arn: Optional[
+            "capo_network_firewall.types.resource_arn.ResourceArn"
+        ] = None,
+    ) -> "capo_network_firewall.types.describe_firewall_policy_response.DescribeFirewallPolicyResponse":
+        """Wait for firewall_policy_active.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            firewall_policy_name: <p>The descriptive name of the firewall policy. You can't change the name of a firewall policy after you create it.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
+            firewall_policy_arn: <p>The Amazon Resource Name (ARN) of the firewall policy.</p> <p>You must specify the ARN or the name, and you can specify both. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_network_firewall.types.describe_firewall_policy_response.DescribeFirewallPolicyResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_firewall_policy(  # noqa: F841
+                    config_overrides=config_overrides,
+                    firewall_policy_name=firewall_policy_name,
+                    firewall_policy_arn=firewall_policy_arn,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "firewall_policy_response.firewall_policy_status", op_output
+                ),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "firewall_policy_response.firewall_policy_status", op_output
+                ),
+                "stringEquals",
+                "ERROR",
+            ):
+                raise WaiterFailedError(
+                    "firewall_policy_active",
+                    "output FirewallPolicyResponse.FirewallPolicyStatus stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("firewall_policy_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_firewall_policy_v2(
         self,

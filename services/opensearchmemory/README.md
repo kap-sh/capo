@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_opensearchmemory import AsyncOpenSearchMemoryClient
+
+
+async def main():
+    async with AsyncOpenSearchMemoryClient() as open_search_memory:
+        # Example: wait for space_active
+        await open_search_memory.wait_until_space_active(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

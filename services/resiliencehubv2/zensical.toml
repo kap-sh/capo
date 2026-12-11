@@ -120,6 +120,12 @@ nav = [
       "sync-client/paginators/iter_list_tests.md",
       "sync-client/paginators/iter_list_user_journeys.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_failure_mode_assessment_success.md",
+      "sync-client/waiters/wait_until_report_succeeded.md",
+      "sync-client/waiters/wait_until_service_assessment_completed.md",
+      "sync-client/waiters/wait_until_service_resource_discovery_completed.md",
+    ] },
   ] },
   { "Asyncresiliencehubv2Client" = [
     "async-client/index.md",
@@ -224,6 +230,12 @@ nav = [
       "async-client/paginators/iter_list_test_templates.md",
       "async-client/paginators/iter_list_tests.md",
       "async-client/paginators/iter_list_user_journeys.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_failure_mode_assessment_success.md",
+      "async-client/waiters/wait_until_report_succeeded.md",
+      "async-client/waiters/wait_until_service_assessment_completed.md",
+      "async-client/waiters/wait_until_service_resource_discovery_completed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

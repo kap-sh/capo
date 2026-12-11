@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.proton#AwsProton20200720``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -103,6 +106,8 @@ from capo_proton._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_proton._waiters import path_matches
+from capo_proton.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_proton.types.accept_environment_account_connection_input
@@ -1764,6 +1769,114 @@ class ProtonClient:
         response.response.close()
         return response.output
 
+    def wait_until_component_deployed(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_component_output.GetComponentOutput":
+        """Wait until a Component is deployed. Use this after invoking CreateComponent or UpdateComponent
+
+        Args:
+            name: <p>The name of the component that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_component_output.GetComponentOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_component(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("component.deployment_status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("component.deployment_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "component_deployed",
+                    "output component.deploymentStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("component_deployed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_component_deleted(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a Component is deleted. Use this after invoking DeleteComponent
+
+        Args:
+            name: <p>The name of the component that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_component_output.GetComponentOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_component(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("component.deployment_status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "component_deleted",
+                    "output component.deploymentStatus stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("component_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_component(
         self,
         name: "capo_proton.types.resource_name.ResourceName",
@@ -3067,6 +3180,62 @@ class ProtonClient:
         response.response.close()
         return response.output
 
+    def wait_until_environment_deployed(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_environment_output.GetEnvironmentOutput":
+        """Wait until an Environment is deployed. Use this after invoking CreateEnvironment or UpdateEnvironment
+
+        Args:
+            name: <p>The name of the environment that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_environment_output.GetEnvironmentOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_environment(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("environment.deployment_status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("environment.deployment_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "environment_deployed",
+                    "output environment.deploymentStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("environment_deployed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_environment(
         self,
         name: "capo_proton.types.resource_name.ResourceName",
@@ -3889,6 +4058,77 @@ class ProtonClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_environment_template_version_registered(
+        self,
+        template_name: "capo_proton.types.resource_name.ResourceName",
+        major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
+        minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 300,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_environment_template_version_output.GetEnvironmentTemplateVersionOutput":
+        """Wait until an EnvironmentTemplateVersion is registered. Use this after invoking CreateEnvironmentTemplateVersion
+
+        Args:
+            template_name: <p>The name of the environment template a version of which you want to get detailed data for.</p>
+            major_version: <p>To get environment template major version detail data, include <code>major Version</code>.</p>
+            minor_version: <p>To get environment template minor version detail data, include <code>minorVersion</code>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_environment_template_version_output.GetEnvironmentTemplateVersionOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_environment_template_version(  # noqa: F841
+                    template_name,
+                    major_version,
+                    minor_version,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("environment_template_version.status", op_output),
+                "stringEquals",
+                "DRAFT",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("environment_template_version.status", op_output),
+                "stringEquals",
+                "PUBLISHED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("environment_template_version.status", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "environment_template_version_registered",
+                    "output environmentTemplateVersion.status stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "environment_template_version_registered", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_environment_template_version(
         self,
@@ -4749,6 +4989,64 @@ class ProtonClient:
         response.response.close()
         return response.output
 
+    def wait_until_service_instance_deployed(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        service_name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_service_instance_output.GetServiceInstanceOutput":
+        """Wait until a ServiceInstance is deployed. Use this after invoking CreateService or UpdateServiceInstance
+
+        Args:
+            name: <p>The name of a service instance that you want to get the detailed data for.</p>
+            service_name: <p>The name of the service that you want the service instance input for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_service_instance_output.GetServiceInstanceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_service_instance(  # noqa: F841
+                    name, service_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service_instance.deployment_status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service_instance.deployment_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_instance_deployed",
+                    "output serviceInstance.deploymentStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("service_instance_deployed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_service_instance(
         self,
         name: "capo_proton.types.resource_name.ResourceName",
@@ -5394,6 +5692,267 @@ class ProtonClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_service_created(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_service_output.GetServiceOutput":
+        """Wait until an Service has deployed its instances and possibly pipeline. Use this after invoking CreateService
+
+        Args:
+            name: <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_service_output.GetServiceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_service(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "CREATE_FAILED_CLEANUP_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "service_created",
+                    "output service.status stringEquals CREATE_FAILED_CLEANUP_COMPLETE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "CREATE_FAILED_CLEANUP_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_created",
+                    "output service.status stringEquals CREATE_FAILED_CLEANUP_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_created",
+                    "output service.status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("service_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_service_updated(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_service_output.GetServiceOutput":
+        """Wait until a Service, its instances, and possibly pipeline have been deployed after UpdateService is invoked
+
+        Args:
+            name: <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_service_output.GetServiceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_service(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service.status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "UPDATE_FAILED_CLEANUP_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "service_updated",
+                    "output service.status stringEquals UPDATE_FAILED_CLEANUP_COMPLETE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "UPDATE_FAILED_CLEANUP_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_updated",
+                    "output service.status stringEquals UPDATE_FAILED_CLEANUP_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "UPDATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_updated",
+                    "output service.status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "UPDATE_COMPLETE_CLEANUP_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_updated",
+                    "output service.status stringEquals UPDATE_COMPLETE_CLEANUP_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("service_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_service_deleted(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 4999,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a Service, its instances, and possibly pipeline have been deleted after DeleteService is invoked
+
+        Args:
+            name: <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_service_output.GetServiceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_service(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("service.status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_deleted",
+                    "output service.status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("service_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_service_pipeline_deployed(
+        self,
+        name: "capo_proton.types.resource_name.ResourceName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 3600,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_service_output.GetServiceOutput":
+        """Wait until an ServicePipeline is deployed. Use this after invoking CreateService or UpdateServicePipeline
+
+        Args:
+            name: <p>The name of the service that you want to get the detailed data for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_service_output.GetServiceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_service(  # noqa: F841
+                    name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service.pipeline.deployment_status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service.pipeline.deployment_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_pipeline_deployed",
+                    "output service.pipeline.deploymentStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("service_pipeline_deployed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_service(
         self,
@@ -6500,6 +7059,77 @@ class ProtonClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_service_template_version_registered(
+        self,
+        template_name: "capo_proton.types.resource_name.ResourceName",
+        major_version: "capo_proton.types.template_version_part.TemplateVersionPart",
+        minor_version: "capo_proton.types.template_version_part.TemplateVersionPart",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 300,
+        config_overrides: Optional[ProtonClientConfig] = None,
+    ) -> "capo_proton.types.get_service_template_version_output.GetServiceTemplateVersionOutput":
+        """Wait until a ServiceTemplateVersion is registered. Use this after invoking CreateServiceTemplateVersion
+
+        Args:
+            template_name: <p>The name of the service template a version of which you want to get detailed data for.</p>
+            major_version: <p>To get service template major version detail data, include <code>major Version</code>.</p>
+            minor_version: <p>To get service template minor version detail data, include <code>minorVersion</code>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_proton.types.get_service_template_version_output.GetServiceTemplateVersionOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_service_template_version(  # noqa: F841
+                    template_name,
+                    major_version,
+                    minor_version,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("service_template_version.status", op_output),
+                "stringEquals",
+                "DRAFT",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service_template_version.status", op_output),
+                "stringEquals",
+                "PUBLISHED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("service_template_version.status", op_output),
+                "stringEquals",
+                "REGISTRATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "service_template_version_registered",
+                    "output serviceTemplateVersion.status stringEquals REGISTRATION_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "service_template_version_registered", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_service_template_version(
         self,

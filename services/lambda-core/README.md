@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_lambda_core import AsyncLambdaCoreClient
+
+
+async def main():
+    async with AsyncLambdaCoreClient() as lambda_core:
+        # Example: wait for runtime_alias_active
+        await lambda_core.wait_until_runtime_alias_active(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

@@ -118,6 +118,12 @@ nav = [
       "sync-client/paginators/iter_describe_user_groups.md",
       "sync-client/paginators/iter_describe_users.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_cache_cluster_available.md",
+      "sync-client/waiters/wait_until_cache_cluster_deleted.md",
+      "sync-client/waiters/wait_until_replication_group_available.md",
+      "sync-client/waiters/wait_until_replication_group_deleted.md",
+    ] },
   ] },
   { "AsyncElastiCacheClient" = [
     "async-client/index.md",
@@ -220,6 +226,12 @@ nav = [
       "async-client/paginators/iter_describe_update_actions.md",
       "async-client/paginators/iter_describe_user_groups.md",
       "async-client/paginators/iter_describe_users.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_cache_cluster_available.md",
+      "async-client/waiters/wait_until_cache_cluster_deleted.md",
+      "async-client/waiters/wait_until_replication_group_available.md",
+      "async-client/waiters/wait_until_replication_group_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

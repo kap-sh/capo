@@ -48,8 +48,8 @@ from capo_acm_pca import AsyncACMPCAClient
 
 async def main():
     async with AsyncACMPCAClient() as acmpca:
-        # Example: wait for certificate_issued
-        await acmpca.wait_until_certificate_issued(max_wait_time=300)
+        # Example: wait for audit_report_created
+        await acmpca.wait_until_audit_report_created(max_wait_time=300)
 ```
 
 ## Error Handling

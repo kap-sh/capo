@@ -59,7 +59,10 @@ nav = [
     ] },
     { "Waiters" = [
       "sync-client/waiters/wait_until_application_deleted.md",
+      "sync-client/waiters/wait_until_application_ready.md",
+      "sync-client/waiters/wait_until_stream_group_active.md",
       "sync-client/waiters/wait_until_stream_group_deleted.md",
+      "sync-client/waiters/wait_until_stream_session_active.md",
     ] },
   ] },
   { "AsyncGameLiftStreamsClient" = [
@@ -105,7 +108,10 @@ nav = [
     ] },
     { "Waiters" = [
       "async-client/waiters/wait_until_application_deleted.md",
+      "async-client/waiters/wait_until_application_ready.md",
+      "async-client/waiters/wait_until_stream_group_active.md",
       "async-client/waiters/wait_until_stream_group_deleted.md",
+      "async-client/waiters/wait_until_stream_session_active.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

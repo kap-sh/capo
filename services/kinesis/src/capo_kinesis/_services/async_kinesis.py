@@ -6,6 +6,7 @@ import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
@@ -36,7 +37,8 @@ from capo_kinesis._services._pipeline import (
     aretry,
     awatch_event_stream,
 )
-from capo_kinesis.errors import ServiceError, WaiterTimeoutError
+from capo_kinesis._waiters import path_matches
+from capo_kinesis.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_kinesis.types.acknowledge_dead_letter_queue_records_input
@@ -1156,6 +1158,83 @@ class AsyncKinesisClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_channel_active(
+        self,
+        channel_arn: "capo_kinesis.types.channel_arn.ChannelARN",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncKinesisClientConfig] = None,
+    ) -> "capo_kinesis.types.describe_channel_output.DescribeChannelOutput":
+        """Wait for channel_active.
+
+        Args:
+            channel_arn: <p>The Amazon Resource Name (ARN) of the channel to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_kinesis.types.describe_channel_output.DescribeChannelOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_channel(  # noqa: F841
+                    channel_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("channel_description.channel_status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_description.channel_status", op_output),
+                "stringEquals",
+                "CREATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_description.channel_status", op_output),
+                "stringEquals",
+                "UPDATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_description.channel_status", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                raise WaiterFailedError(
+                    "channel_active",
+                    "output ChannelDescription.ChannelStatus stringEquals DELETING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("channel_description.channel_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "channel_active",
+                    "output ChannelDescription.ChannelStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("channel_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_limits(
         self, *, config_overrides: Optional[AsyncKinesisClientConfig] = None
     ) -> "capo_kinesis.types.describe_limits_output.DescribeLimitsOutput":
@@ -1313,6 +1392,70 @@ class AsyncKinesisClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_stream_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncKinesisClientConfig] = None,
+        stream_name: Optional["capo_kinesis.types.stream_name.StreamName"] = None,
+        limit: Optional[
+            "capo_kinesis.types.describe_stream_input_limit.DescribeStreamInputLimit"
+        ] = None,
+        exclusive_start_shard_id: Optional[
+            "capo_kinesis.types.shard_id.ShardId"
+        ] = None,
+        stream_arn: Optional["capo_kinesis.types.stream_arn.StreamARN"] = None,
+        stream_id: Optional["capo_kinesis.types.stream_id.StreamId"] = None,
+    ) -> "capo_kinesis.types.describe_stream_output.DescribeStreamOutput":
+        """Wait for stream_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stream_name: <p>The name of the stream to describe.</p>
+            limit: <p>The maximum number of shards to return in a single call. The default value is 100. If you specify a value greater than 100, at most 100 results are returned.</p>
+            exclusive_start_shard_id: <p>The shard ID of the shard to start with.</p> <p>Specify this parameter to indicate that you want to describe the stream starting with the shard whose ID immediately follows <code>ExclusiveStartShardId</code>.</p> <p>If you don't specify this parameter, the default behavior for <code>DescribeStream</code> is to describe the stream starting with the first shard in the stream.</p>
+            stream_arn: <p>The ARN of the stream.</p>
+            stream_id: <p>Not Implemented. Reserved for future use.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_kinesis.types.describe_stream_output.DescribeStreamOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stream(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stream_name=stream_name,
+                    limit=limit,
+                    exclusive_start_shard_id=exclusive_start_shard_id,
+                    stream_arn=stream_arn,
+                    stream_id=stream_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("stream_description.stream_status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stream_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def wait_until_stream_not_exists(
         self,

@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.autoscaling#AutoScaling_2011_01_01``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -33,6 +36,8 @@ from capo_auto_scaling._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_auto_scaling._waiters import path_matches
+from capo_auto_scaling.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_auto_scaling.types.activities_type
@@ -2065,6 +2070,237 @@ class AutoScalingClient:
             _token = _resolve_path(_response, ("next_token",))
             if not _token:
                 break
+
+    def wait_until_group_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AutoScalingClientConfig] = None,
+        auto_scaling_group_names: Optional[
+            "capo_auto_scaling.types.auto_scaling_group_names.AutoScalingGroupNames"
+        ] = None,
+        include_instances: Optional[
+            "capo_auto_scaling.types.include_instances.IncludeInstances"
+        ] = None,
+        include_managed_resources: Optional[
+            "capo_auto_scaling.types.include_managed_resources.IncludeManagedResources"
+        ] = None,
+        next_token: Optional["capo_auto_scaling.types.xml_string.XmlString"] = None,
+        max_records: Optional["capo_auto_scaling.types.max_records.MaxRecords"] = None,
+        filters: Optional["capo_auto_scaling.types.filters.Filters"] = None,
+    ) -> "capo_auto_scaling.types.auto_scaling_groups_type.AutoScalingGroupsType":
+        """Wait for group_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            auto_scaling_group_names: <p>The names of the Auto Scaling groups. By default, you can only specify up to 50 names. You can optionally increase this limit using the <code>MaxRecords</code> property.</p> <p>If you omit this property, all Auto Scaling groups are described.</p>
+            include_instances: <p> Specifies whether to include information about Amazon EC2 instances in the response. When set to <code>true</code> (default), the response includes instance details. </p>
+            include_managed_resources: <p> Specifies whether to include managed Auto Scaling groups in the response. When set to <code>true</code> (default), the response includes managed Auto Scaling groups. </p>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_records: <p>The maximum number of items to return with this call. The default value is <code>50</code> and the maximum value is <code>100</code>.</p> <p>A response can contain fewer items than the value specified by <code>MaxRecords</code>, even when more items are available. To retrieve the additional items, use the <code>NextToken</code> value in a subsequent call rather than relying on the number of items in the response.</p>
+            filters: <p>One or more filters to limit the results based on specific tags. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_auto_scaling.types.auto_scaling_groups_type.AutoScalingGroupsType | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_auto_scaling_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    auto_scaling_group_names=auto_scaling_group_names,
+                    include_instances=include_instances,
+                    include_managed_resources=include_managed_resources,
+                    next_token=next_token,
+                    max_records=max_records,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(auto_scaling_groups) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("length(auto_scaling_groups) > `0`", op_output),
+                "booleanEquals",
+                "false",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("group_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_group_in_service(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AutoScalingClientConfig] = None,
+        auto_scaling_group_names: Optional[
+            "capo_auto_scaling.types.auto_scaling_group_names.AutoScalingGroupNames"
+        ] = None,
+        include_instances: Optional[
+            "capo_auto_scaling.types.include_instances.IncludeInstances"
+        ] = None,
+        include_managed_resources: Optional[
+            "capo_auto_scaling.types.include_managed_resources.IncludeManagedResources"
+        ] = None,
+        next_token: Optional["capo_auto_scaling.types.xml_string.XmlString"] = None,
+        max_records: Optional["capo_auto_scaling.types.max_records.MaxRecords"] = None,
+        filters: Optional["capo_auto_scaling.types.filters.Filters"] = None,
+    ) -> "capo_auto_scaling.types.auto_scaling_groups_type.AutoScalingGroupsType":
+        """Wait for group_in_service.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            auto_scaling_group_names: <p>The names of the Auto Scaling groups. By default, you can only specify up to 50 names. You can optionally increase this limit using the <code>MaxRecords</code> property.</p> <p>If you omit this property, all Auto Scaling groups are described.</p>
+            include_instances: <p> Specifies whether to include information about Amazon EC2 instances in the response. When set to <code>true</code> (default), the response includes instance details. </p>
+            include_managed_resources: <p> Specifies whether to include managed Auto Scaling groups in the response. When set to <code>true</code> (default), the response includes managed Auto Scaling groups. </p>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_records: <p>The maximum number of items to return with this call. The default value is <code>50</code> and the maximum value is <code>100</code>.</p> <p>A response can contain fewer items than the value specified by <code>MaxRecords</code>, even when more items are available. To retrieve the additional items, use the <code>NextToken</code> value in a subsequent call rather than relying on the number of items in the response.</p>
+            filters: <p>One or more filters to limit the results based on specific tags. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_auto_scaling.types.auto_scaling_groups_type.AutoScalingGroupsType | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_auto_scaling_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    auto_scaling_group_names=auto_scaling_group_names,
+                    include_instances=include_instances,
+                    include_managed_resources=include_managed_resources,
+                    next_token=next_token,
+                    max_records=max_records,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "contains(auto_scaling_groups[].[length(instances[?lifecycle_state=='InService']) >= min_size][], `false`)",
+                    op_output,
+                ),
+                "booleanEquals",
+                "false",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "contains(auto_scaling_groups[].[length(instances[?lifecycle_state=='InService']) >= min_size][], `false`)",
+                    op_output,
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("group_in_service", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_group_not_exists(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AutoScalingClientConfig] = None,
+        auto_scaling_group_names: Optional[
+            "capo_auto_scaling.types.auto_scaling_group_names.AutoScalingGroupNames"
+        ] = None,
+        include_instances: Optional[
+            "capo_auto_scaling.types.include_instances.IncludeInstances"
+        ] = None,
+        include_managed_resources: Optional[
+            "capo_auto_scaling.types.include_managed_resources.IncludeManagedResources"
+        ] = None,
+        next_token: Optional["capo_auto_scaling.types.xml_string.XmlString"] = None,
+        max_records: Optional["capo_auto_scaling.types.max_records.MaxRecords"] = None,
+        filters: Optional["capo_auto_scaling.types.filters.Filters"] = None,
+    ) -> "capo_auto_scaling.types.auto_scaling_groups_type.AutoScalingGroupsType":
+        """Wait for group_not_exists.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            auto_scaling_group_names: <p>The names of the Auto Scaling groups. By default, you can only specify up to 50 names. You can optionally increase this limit using the <code>MaxRecords</code> property.</p> <p>If you omit this property, all Auto Scaling groups are described.</p>
+            include_instances: <p> Specifies whether to include information about Amazon EC2 instances in the response. When set to <code>true</code> (default), the response includes instance details. </p>
+            include_managed_resources: <p> Specifies whether to include managed Auto Scaling groups in the response. When set to <code>true</code> (default), the response includes managed Auto Scaling groups. </p>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            max_records: <p>The maximum number of items to return with this call. The default value is <code>50</code> and the maximum value is <code>100</code>.</p> <p>A response can contain fewer items than the value specified by <code>MaxRecords</code>, even when more items are available. To retrieve the additional items, use the <code>NextToken</code> value in a subsequent call rather than relying on the number of items in the response.</p>
+            filters: <p>One or more filters to limit the results based on specific tags. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_auto_scaling.types.auto_scaling_groups_type.AutoScalingGroupsType | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_auto_scaling_groups(  # noqa: F841
+                    config_overrides=config_overrides,
+                    auto_scaling_group_names=auto_scaling_group_names,
+                    include_instances=include_instances,
+                    include_managed_resources=include_managed_resources,
+                    next_token=next_token,
+                    max_records=max_records,
+                    filters=filters,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("length(auto_scaling_groups) > `0`", op_output),
+                "booleanEquals",
+                "false",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("length(auto_scaling_groups) > `0`", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("group_not_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_auto_scaling_instances(
         self,

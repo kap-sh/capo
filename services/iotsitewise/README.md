@@ -48,8 +48,8 @@ from capo_iotsitewise import AsyncIoTSiteWiseClient
 
 async def main():
     async with AsyncIoTSiteWiseClient() as io_t_site_wise:
-        # Example: wait for asset_not_exists
-        await io_t_site_wise.wait_until_asset_not_exists(max_wait_time=300)
+        # Example: wait for asset_active
+        await io_t_site_wise.wait_until_asset_active(max_wait_time=300)
 ```
 
 ## Error Handling

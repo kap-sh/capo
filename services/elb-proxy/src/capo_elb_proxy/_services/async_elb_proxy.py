@@ -7,6 +7,7 @@ import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
@@ -37,7 +38,8 @@ from capo_elb_proxy._services._pipeline import (
     arate_limit,
     aretry,
 )
-from capo_elb_proxy.errors import ServiceError, WaiterTimeoutError
+from capo_elb_proxy._waiters import path_matches
+from capo_elb_proxy.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_elb_proxy.types.amazon_resource_name
@@ -632,6 +634,69 @@ class AsyncELBProxyClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_proxy_active(
+        self,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncELBProxyClientConfig] = None,
+    ) -> "capo_elb_proxy.types.get_proxy_response.GetProxyResponse":
+        """Wait for proxy_active.
+
+        Args:
+            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elb_proxy.types.get_proxy_response.GetProxyResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_proxy(  # noqa: F841
+                    proxy_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status.code", op_output), "stringEquals", "active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status.code", op_output),
+                "stringEquals",
+                "create-failed",
+            ):
+                raise WaiterFailedError(
+                    "proxy_active",
+                    "output status.code stringEquals create-failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status.code", op_output),
+                "stringEquals",
+                "action-required",
+            ):
+                raise WaiterFailedError(
+                    "proxy_active",
+                    "output status.code stringEquals action-required (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("proxy_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def wait_until_proxy_deleted(
         self,
         proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
@@ -1121,6 +1186,93 @@ class AsyncELBProxyClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_proxy_update_complete(
+        self,
+        proxy_identifier: "capo_elb_proxy.types.proxy_identifier.ProxyIdentifier",
+        update_identifier: "capo_elb_proxy.types.proxy_update_identifier.ProxyUpdateIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncELBProxyClientConfig] = None,
+    ) -> "capo_elb_proxy.types.get_proxy_update_response.GetProxyUpdateResponse":
+        """Wait for proxy_update_complete.
+
+        Args:
+            proxy_identifier: The Amazon Resource Name (ARN) of the proxy.
+            update_identifier: The ID of the update.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elb_proxy.types.get_proxy_update_response.GetProxyUpdateResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_proxy_update(  # noqa: F841
+                    proxy_identifier,
+                    update_identifier,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state.propagation_status", op_output),
+                "stringEquals",
+                "complete",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state.propagation_status", op_output),
+                "stringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "proxy_update_complete",
+                    "output state.propagationStatus stringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state.propagation_status", op_output),
+                "stringEquals",
+                "cancelled",
+            ):
+                raise WaiterFailedError(
+                    "proxy_update_complete",
+                    "output state.propagationStatus stringEquals cancelled (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state.propagation_status", op_output),
+                "stringEquals",
+                "skipped",
+            ):
+                raise WaiterFailedError(
+                    "proxy_update_complete",
+                    "output state.propagationStatus stringEquals skipped (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state.validation_status", op_output),
+                "stringEquals",
+                "invalid",
+            ):
+                raise WaiterFailedError(
+                    "proxy_update_complete",
+                    "output state.validationStatus stringEquals invalid (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("proxy_update_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def list_certificate_associations(
         self,

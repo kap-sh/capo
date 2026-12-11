@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.endusermessaging#EndUserMessaging``."""
 
+import random
+import time
 import uuid
 import warnings
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_endusermessaging._auth._signers
 import capo_endusermessaging._auth._sigv4
+from capo_endusermessaging._async import anysleep
 from capo_endusermessaging._auth._identity import Credentials
 from capo_endusermessaging._auth._providers import (
     CredentialsProvider,
@@ -30,6 +34,12 @@ from capo_endusermessaging._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_endusermessaging._waiters import path_matches
+from capo_endusermessaging.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -936,6 +946,72 @@ class AsyncEndUserMessagingClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_brand_profile_active(
+        self,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
+    ) -> "capo_endusermessaging.types.get_brand_profile_output.GetBrandProfileOutput":
+        """Wait until a brand profile reaches the ACTIVE state.
+
+        Args:
+            brand_profile_id: <p>The unique identifier of the brand profile. You can specify either the bare ID or the full Amazon Resource Name (ARN).</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_endusermessaging.types.get_brand_profile_output.GetBrandProfileOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_brand_profile(  # noqa: F841
+                    brand_profile_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "BLOCKED"
+            ):
+                raise WaiterFailedError(
+                    "brand_profile_active",
+                    "output status stringEquals BLOCKED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "brand_profile_active",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "brand_profile_active",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("brand_profile_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def get_brand_profile_attribute(
         self,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
@@ -1069,6 +1145,57 @@ class AsyncEndUserMessagingClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_job_success(
+        self,
+        job_id: "capo_endusermessaging.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncEndUserMessagingClientConfig] = None,
+    ) -> "capo_endusermessaging.types.job.Job":
+        """Wait until an async job reaches the SUCCESS terminal state.
+
+        Args:
+            job_id: <p>The unique identifier of the asynchronous job. Use the GetJob operation to check the status of the job and to retrieve its results.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_endusermessaging.types.job.Job | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_job(  # noqa: F841
+                    job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUCCESS"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "job_success", "output status stringEquals FAILED (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("job_success", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_notify_code_configuration(
         self,

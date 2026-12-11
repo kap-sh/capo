@@ -7,6 +7,7 @@ import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
@@ -36,8 +37,10 @@ from capo_cloudformation._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_cloudformation._waiters import path_matches
 from capo_cloudformation.errors import (
     ServiceError,
+    WaiterFailedError,
     WaiterTimeoutError,
 )
 
@@ -2140,6 +2143,79 @@ class AsyncCloudFormationClient:
             if not _token:
                 break
 
+    async def wait_until_change_set_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        change_set_name: Optional[
+            "capo_cloudformation.types.change_set_name_or_id.ChangeSetNameOrId"
+        ] = None,
+        stack_name: Optional[
+            "capo_cloudformation.types.stack_name_or_id.StackNameOrId"
+        ] = None,
+        next_token: Optional["capo_cloudformation.types.next_token.NextToken"] = None,
+        include_property_values: Optional[
+            "capo_cloudformation.types.include_property_values.IncludePropertyValues"
+        ] = None,
+    ) -> "capo_cloudformation.types.describe_change_set_output.DescribeChangeSetOutput":
+        """Wait until change set status is CREATE_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            change_set_name: <p>The name or Amazon Resource Name (ARN) of the change set that you want to describe.</p>
+            stack_name: <p>If you specified the name of a change set, specify the stack name or ID (ARN) of the change set you want to describe.</p>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+            include_property_values: <p>If <code>true</code>, the returned changes include detailed changes in the property values.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_change_set_output.DescribeChangeSetOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_change_set(  # noqa: F841
+                    config_overrides=config_overrides,
+                    change_set_name=change_set_name,
+                    stack_name=stack_name,
+                    next_token=next_token,
+                    include_property_values=include_property_values,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "change_set_create_complete",
+                    "output Status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "change_set_create_complete",
+                    "errorType=ValidationError (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("change_set_create_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_change_set_hooks(
         self,
         *,
@@ -2725,6 +2801,143 @@ class AsyncCloudFormationClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_stack_refactor_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_refactor_id: Optional[
+            "capo_cloudformation.types.stack_refactor_id.StackRefactorId"
+        ] = None,
+    ) -> "capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput":
+        """Wait until the stack refactor status is CREATE_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_refactor_id: <p>The ID associated with the stack refactor created from the <a>CreateStackRefactor</a> action.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stack_refactor(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_refactor_id=stack_refactor_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "stack_refactor_create_complete",
+                    "output Status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "stack_refactor_create_complete",
+                    "errorType=ValidationError (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "stack_refactor_create_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_stack_refactor_execute_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_refactor_id: Optional[
+            "capo_cloudformation.types.stack_refactor_id.StackRefactorId"
+        ] = None,
+    ) -> "capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput":
+        """Wait until the stack refactor status is EXECUTE_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_refactor_id: <p>The ID associated with the stack refactor created from the <a>CreateStackRefactor</a> action.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stack_refactor_output.DescribeStackRefactorOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stack_refactor(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_refactor_id=stack_refactor_id,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("execution_status", op_output),
+                "stringEquals",
+                "EXECUTE_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("execution_status", op_output),
+                "stringEquals",
+                "EXECUTE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_refactor_execute_complete",
+                    "output ExecutionStatus stringEquals EXECUTE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("execution_status", op_output),
+                "stringEquals",
+                "ROLLBACK_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_refactor_execute_complete",
+                    "output ExecutionStatus stringEquals ROLLBACK_COMPLETE (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "stack_refactor_execute_complete",
+                    "errorType=ValidationError (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "stack_refactor_execute_complete", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_stack_resource(
         self,
         *,
@@ -2997,6 +3210,270 @@ class AsyncCloudFormationClient:
             if not _token:
                 break
 
+    async def wait_until_stack_create_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_name: Optional["capo_cloudformation.types.stack_name.StackName"] = None,
+        next_token: Optional["capo_cloudformation.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput":
+        """Wait until stack status is CREATE_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_name: <note> <p>If you don't pass a parameter to <code>StackName</code>, the API returns a response that describes all resources in the account, which can impact performance. This requires <code>ListStacks</code> and <code>DescribeStacks</code> permissions.</p> <p>Consider using the <a>ListStacks</a> API if you're not passing a parameter to <code>StackName</code>.</p> <p>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:</p> <p>{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }</p> </note> <p>The name or the unique stack ID that's associated with the stack, which aren't always interchangeable:</p> <ul> <li> <p>Running stacks: You can specify either the stack's name or its unique stack ID.</p> </li> <li> <p>Deleted stacks: You must specify the unique stack ID.</p> </li> </ul>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stacks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_name=stack_name,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "CREATE_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_IN_PROGRESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_COMPLETE_CLEANUP_IN_PROGRESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_FAILED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_ROLLBACK_IN_PROGRESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_ROLLBACK_FAILED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_ROLLBACK_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_create_complete",
+                    "output Stacks[].StackStatus anyStringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "DELETE_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_create_complete",
+                    "output Stacks[].StackStatus anyStringEquals DELETE_COMPLETE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_create_complete",
+                    "output Stacks[].StackStatus anyStringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_create_complete",
+                    "output Stacks[].StackStatus anyStringEquals ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_create_complete",
+                    "output Stacks[].StackStatus anyStringEquals ROLLBACK_COMPLETE (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "stack_create_complete", "errorType=ValidationError (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stack_create_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_stack_delete_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_name: Optional["capo_cloudformation.types.stack_name.StackName"] = None,
+        next_token: Optional["capo_cloudformation.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput | ServiceError":
+        """Wait until stack status is DELETE_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_name: <note> <p>If you don't pass a parameter to <code>StackName</code>, the API returns a response that describes all resources in the account, which can impact performance. This requires <code>ListStacks</code> and <code>DescribeStacks</code> permissions.</p> <p>Consider using the <a>ListStacks</a> API if you're not passing a parameter to <code>StackName</code>.</p> <p>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:</p> <p>{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }</p> </note> <p>The name or the unique stack ID that's associated with the stack, which aren't always interchangeable:</p> <ul> <li> <p>Running stacks: You can specify either the stack's name or its unique stack ID.</p> </li> <li> <p>Deleted stacks: You must specify the unique stack ID.</p> </li> </ul>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stacks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_name=stack_name,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "DELETE_COMPLETE",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "ValidationError":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_ROLLBACK_IN_PROGRESS",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_ROLLBACK_IN_PROGRESS (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_ROLLBACK_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_ROLLBACK_COMPLETE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_delete_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_COMPLETE (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stack_delete_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def wait_until_stack_exists(
         self,
         *,
@@ -3040,6 +3517,271 @@ class AsyncCloudFormationClient:
             remaining = max_wait_time - elapsed
             if remaining <= 0:
                 raise WaiterTimeoutError("stack_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_stack_import_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_name: Optional["capo_cloudformation.types.stack_name.StackName"] = None,
+        next_token: Optional["capo_cloudformation.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput":
+        """Wait until stack status is IMPORT_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_name: <note> <p>If you don't pass a parameter to <code>StackName</code>, the API returns a response that describes all resources in the account, which can impact performance. This requires <code>ListStacks</code> and <code>DescribeStacks</code> permissions.</p> <p>Consider using the <a>ListStacks</a> API if you're not passing a parameter to <code>StackName</code>.</p> <p>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:</p> <p>{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }</p> </note> <p>The name or the unique stack ID that's associated with the stack, which aren't always interchangeable:</p> <ul> <li> <p>Running stacks: You can specify either the stack's name or its unique stack ID.</p> </li> <li> <p>Deleted stacks: You must specify the unique stack ID.</p> </li> </ul>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stacks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_name=stack_name,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "IMPORT_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_import_complete",
+                    "output Stacks[].StackStatus anyStringEquals ROLLBACK_COMPLETE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_import_complete",
+                    "output Stacks[].StackStatus anyStringEquals ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "IMPORT_ROLLBACK_IN_PROGRESS",
+            ):
+                raise WaiterFailedError(
+                    "stack_import_complete",
+                    "output Stacks[].StackStatus anyStringEquals IMPORT_ROLLBACK_IN_PROGRESS (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "IMPORT_ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_import_complete",
+                    "output Stacks[].StackStatus anyStringEquals IMPORT_ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "IMPORT_ROLLBACK_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_import_complete",
+                    "output Stacks[].StackStatus anyStringEquals IMPORT_ROLLBACK_COMPLETE (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "stack_import_complete", "errorType=ValidationError (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stack_import_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_stack_rollback_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_name: Optional["capo_cloudformation.types.stack_name.StackName"] = None,
+        next_token: Optional["capo_cloudformation.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput":
+        """Wait until stack status is UPDATE_ROLLBACK_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_name: <note> <p>If you don't pass a parameter to <code>StackName</code>, the API returns a response that describes all resources in the account, which can impact performance. This requires <code>ListStacks</code> and <code>DescribeStacks</code> permissions.</p> <p>Consider using the <a>ListStacks</a> API if you're not passing a parameter to <code>StackName</code>.</p> <p>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:</p> <p>{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }</p> </note> <p>The name or the unique stack ID that's associated with the stack, which aren't always interchangeable:</p> <ul> <li> <p>Running stacks: You can specify either the stack's name or its unique stack ID.</p> </li> <li> <p>Deleted stacks: You must specify the unique stack ID.</p> </li> </ul>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stacks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_name=stack_name,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_ROLLBACK_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_rollback_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_rollback_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_rollback_complete",
+                    "output Stacks[].StackStatus anyStringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "stack_rollback_complete",
+                    "errorType=ValidationError (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stack_rollback_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_stack_update_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        stack_name: Optional["capo_cloudformation.types.stack_name.StackName"] = None,
+        next_token: Optional["capo_cloudformation.types.next_token.NextToken"] = None,
+    ) -> "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput":
+        """Wait until stack status is UPDATE_COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            stack_name: <note> <p>If you don't pass a parameter to <code>StackName</code>, the API returns a response that describes all resources in the account, which can impact performance. This requires <code>ListStacks</code> and <code>DescribeStacks</code> permissions.</p> <p>Consider using the <a>ListStacks</a> API if you're not passing a parameter to <code>StackName</code>.</p> <p>The IAM policy below can be added to IAM policies when you want to limit resource-level permissions and avoid returning a response when no parameter is sent in the request:</p> <p>{ "Version": "2012-10-17", "Statement": [{ "Effect": "Deny", "Action": "cloudformation:DescribeStacks", "NotResource": "arn:aws:cloudformation:*:*:stack/*/*" }] }</p> </note> <p>The name or the unique stack ID that's associated with the stack, which aren't always interchangeable:</p> <ul> <li> <p>Running stacks: You can specify either the stack's name or its unique stack ID.</p> </li> <li> <p>Deleted stacks: You must specify the unique stack ID.</p> </li> </ul>
+            next_token: <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_stacks_output.DescribeStacksOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_stacks(  # noqa: F841
+                    config_overrides=config_overrides,
+                    stack_name=stack_name,
+                    next_token=next_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "allStringEquals",
+                "UPDATE_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_update_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_ROLLBACK_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "stack_update_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_ROLLBACK_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("stacks[].stack_status", op_output),
+                "anyStringEquals",
+                "UPDATE_ROLLBACK_COMPLETE",
+            ):
+                raise WaiterFailedError(
+                    "stack_update_complete",
+                    "output Stacks[].StackStatus anyStringEquals UPDATE_ROLLBACK_COMPLETE (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationError":
+                raise WaiterFailedError(
+                    "stack_update_complete", "errorType=ValidationError (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stack_update_complete", max_wait_time)
             delay = min(max_delay, min_delay * (2**attempt))
             delay = random.uniform(min_delay, delay)
             delay = min(delay, remaining)
@@ -3277,6 +4019,63 @@ class AsyncCloudFormationClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_type_registration_complete(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        registration_token: Optional[
+            "capo_cloudformation.types.registration_token.RegistrationToken"
+        ] = None,
+    ) -> "capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput":
+        """Wait until type registration is COMPLETE.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            registration_token: <p>The identifier for this registration request.</p> <p>This registration token is generated by CloudFormation when you initiate a registration request using <a>RegisterType</a>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudformation.types.describe_type_registration_output.DescribeTypeRegistrationOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_type_registration(  # noqa: F841
+                    config_overrides=config_overrides,
+                    registration_token=registration_token,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("progress_status", op_output),
+                "stringEquals",
+                "COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("progress_status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "type_registration_complete",
+                    "output ProgressStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("type_registration_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def detect_stack_drift(
         self,

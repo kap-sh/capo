@@ -52,6 +52,11 @@ nav = [
       "sync-client/paginators/iter_list_resource_policies.md",
       "sync-client/paginators/iter_list_subscribers.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_event_bus_active.md",
+      "sync-client/waiters/wait_until_event_bus_deleted.md",
+      "sync-client/waiters/wait_until_msk_subscriber_active.md",
+    ] },
   ] },
   { "AsyncEventBridgeV2Client" = [
     "async-client/index.md",
@@ -88,6 +93,11 @@ nav = [
       "async-client/paginators/iter_list_event_sources.md",
       "async-client/paginators/iter_list_resource_policies.md",
       "async-client/paginators/iter_list_subscribers.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_event_bus_active.md",
+      "async-client/waiters/wait_until_event_bus_deleted.md",
+      "async-client/waiters/wait_until_msk_subscriber_active.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

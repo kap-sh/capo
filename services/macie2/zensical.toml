@@ -120,6 +120,9 @@ nav = [
       "sync-client/paginators/iter_list_sensitivity_inspection_templates.md",
       "sync-client/paginators/iter_search_resources.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_finding_revealed.md",
+    ] },
   ] },
   { "AsyncMacie2Client" = [
     "async-client/index.md",
@@ -224,6 +227,9 @@ nav = [
       "async-client/paginators/iter_list_resource_profile_detections.md",
       "async-client/paginators/iter_list_sensitivity_inspection_templates.md",
       "async-client/paginators/iter_search_resources.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_finding_revealed.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

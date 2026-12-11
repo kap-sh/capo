@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.route53recoverycontrolconfig#Route53RecoveryControlConfig``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -34,6 +37,11 @@ from capo_route53_recovery_control_config._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_route53_recovery_control_config._waiters import path_matches
+from capo_route53_recovery_control_config.errors import (
+    ServiceError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -752,6 +760,108 @@ class Route53RecoveryControlConfigClient:
         response.response.close()
         return response.output
 
+    def wait_until_cluster_created(
+        self,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
+    ) -> "capo_route53_recovery_control_config.types.describe_cluster_response.DescribeClusterResponse":
+        """Wait until a cluster is created
+
+        Args:
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route53_recovery_control_config.types.describe_cluster_response.DescribeClusterResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_cluster(  # noqa: F841
+                    cluster_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "DEPLOYED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output), "stringEquals", "PENDING"
+            ):
+                pass
+            elif op_error is not None and op_error.code == "InternalServerException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_cluster_deleted(
+        self,
+        cluster_arn: "capo_route53_recovery_control_config.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for a cluster to be deleted
+
+        Args:
+            cluster_arn: <p>The Amazon Resource Name (ARN) of the cluster.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route53_recovery_control_config.types.describe_cluster_response.DescribeClusterResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_cluster(  # noqa: F841
+                    cluster_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("cluster.status", op_output),
+                "stringEquals",
+                "PENDING_DELETION",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "InternalServerException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_control_panel(
         self,
         control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
@@ -802,6 +912,112 @@ class Route53RecoveryControlConfigClient:
         response.response.close()
         return response.output
 
+    def wait_until_control_panel_created(
+        self,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
+    ) -> "capo_route53_recovery_control_config.types.describe_control_panel_response.DescribeControlPanelResponse":
+        """Wait until a control panel is created
+
+        Args:
+            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route53_recovery_control_config.types.describe_control_panel_response.DescribeControlPanelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_control_panel(  # noqa: F841
+                    control_panel_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("control_panel.status", op_output),
+                "stringEquals",
+                "DEPLOYED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("control_panel.status", op_output),
+                "stringEquals",
+                "PENDING",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "InternalServerException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("control_panel_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_control_panel_deleted(
+        self,
+        control_panel_arn: "capo_route53_recovery_control_config.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a control panel is deleted
+
+        Args:
+            control_panel_arn: <p>The Amazon Resource Name (ARN) of the control panel.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route53_recovery_control_config.types.describe_control_panel_response.DescribeControlPanelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_control_panel(  # noqa: F841
+                    control_panel_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("control_panel.status", op_output),
+                "stringEquals",
+                "PENDING_DELETION",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "InternalServerException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("control_panel_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_routing_control(
         self,
         routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
@@ -851,6 +1067,112 @@ class Route53RecoveryControlConfigClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_routing_control_created(
+        self,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
+    ) -> "capo_route53_recovery_control_config.types.describe_routing_control_response.DescribeRoutingControlResponse":
+        """Wait until a routing control is created
+
+        Args:
+            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route53_recovery_control_config.types.describe_routing_control_response.DescribeRoutingControlResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_routing_control(  # noqa: F841
+                    routing_control_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("routing_control.status", op_output),
+                "stringEquals",
+                "DEPLOYED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("routing_control.status", op_output),
+                "stringEquals",
+                "PENDING",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "InternalServerException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("routing_control_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_routing_control_deleted(
+        self,
+        routing_control_arn: "capo_route53_recovery_control_config.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[Route53RecoveryControlConfigClientConfig] = None,
+    ) -> ServiceError:
+        """Wait for a routing control to be deleted
+
+        Args:
+            routing_control_arn: <p>The Amazon Resource Name (ARN) of the routing control.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route53_recovery_control_config.types.describe_routing_control_response.DescribeRoutingControlResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_routing_control(  # noqa: F841
+                    routing_control_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("routing_control.status", op_output),
+                "stringEquals",
+                "PENDING_DELETION",
+            ):
+                pass
+            elif op_error is not None and op_error.code == "InternalServerException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("routing_control_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_safety_rule(
         self,

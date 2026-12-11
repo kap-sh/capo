@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_directory_service import AsyncDirectoryServiceClient
+
+
+async def main():
+    async with AsyncDirectoryServiceClient() as directory_service:
+        # Example: wait for hybrid_ad_updated
+        await directory_service.wait_until_hybrid_ad_updated(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

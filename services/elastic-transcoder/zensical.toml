@@ -43,6 +43,9 @@ nav = [
       "sync-client/paginators/iter_list_pipelines.md",
       "sync-client/paginators/iter_list_presets.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_job_complete.md",
+    ] },
   ] },
   { "AsyncElasticTranscoderClient" = [
     "async-client/index.md",
@@ -70,6 +73,9 @@ nav = [
       "async-client/paginators/iter_list_jobs_by_status.md",
       "async-client/paginators/iter_list_pipelines.md",
       "async-client/paginators/iter_list_presets.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_job_complete.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_elasticache import AsyncElastiCacheClient
+
+
+async def main():
+    async with AsyncElastiCacheClient() as elasti_cache:
+        # Example: wait for cache_cluster_available
+        await elasti_cache.wait_until_cache_cluster_available(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

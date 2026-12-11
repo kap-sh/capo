@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.macie2#Macie2``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_macie2._auth._signers
 import capo_macie2._auth._sigv4
+from capo_macie2._async import anysleep
 from capo_macie2._auth._identity import Credentials
 from capo_macie2._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_macie2._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_macie2._waiters import path_matches
+from capo_macie2.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_macie2.types.__boolean
@@ -2828,6 +2834,55 @@ class AsyncMacie2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_finding_revealed(
+        self,
+        finding_id: "capo_macie2.types.__string.__string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncMacie2ClientConfig] = None,
+    ) -> "capo_macie2.types.get_sensitive_data_occurrences_response.GetSensitiveDataOccurrencesResponse":
+        """Wait until the sensitive data occurrences are ready.
+
+        Args:
+            finding_id: <p>The unique identifier for the finding.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_macie2.types.get_sensitive_data_occurrences_response.GetSensitiveDataOccurrencesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_sensitive_data_occurrences(  # noqa: F841
+                    finding_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUCCESS"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("finding_revealed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_sensitive_data_occurrences_availability(
         self,

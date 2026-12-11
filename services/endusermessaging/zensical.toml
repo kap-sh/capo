@@ -47,6 +47,10 @@ nav = [
       "sync-client/operations/update_registrations_from_brand_profile.md",
       "sync-client/operations/validate_notify_code_verification.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_brand_profile_active.md",
+      "sync-client/waiters/wait_until_job_success.md",
+    ] },
   ] },
   { "AsyncEndUserMessagingClient" = [
     "async-client/index.md",
@@ -78,6 +82,10 @@ nav = [
       "async-client/operations/update_notify_code_configuration.md",
       "async-client/operations/update_registrations_from_brand_profile.md",
       "async-client/operations/validate_notify_code_verification.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_brand_profile_active.md",
+      "async-client/waiters/wait_until_job_success.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

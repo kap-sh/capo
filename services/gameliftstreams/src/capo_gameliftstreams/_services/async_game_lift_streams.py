@@ -7,6 +7,7 @@ import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
@@ -42,8 +43,10 @@ from capo_gameliftstreams._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_gameliftstreams._waiters import path_matches
 from capo_gameliftstreams.errors import (
     ServiceError,
+    WaiterFailedError,
     WaiterTimeoutError,
 )
 
@@ -828,6 +831,62 @@ class AsyncGameLiftStreamsClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_stream_session_active(
+        self,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
+        stream_session_identifier: "capo_gameliftstreams.types.identifier.Identifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
+    ) -> "capo_gameliftstreams.types.get_stream_session_output.GetStreamSessionOutput":
+        """Waits until a stream session is active
+
+        Args:
+            identifier: <p>The stream group that runs this stream session.</p> <p>This value is an <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
+            stream_session_identifier: <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream session resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamsession/sg-1AB2C3De4/ABC123def4567</code>. Example ID: <code>ABC123def4567</code>. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_gameliftstreams.types.get_stream_session_output.GetStreamSessionOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_stream_session(  # noqa: F841
+                    identifier,
+                    stream_session_identifier,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "stream_session_active",
+                    "output Status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stream_session_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_stream_url(
         self,
@@ -1876,6 +1935,58 @@ class AsyncGameLiftStreamsClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_application_ready(
+        self,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
+    ) -> "capo_gameliftstreams.types.get_application_output.GetApplicationOutput":
+        """Waits until an application is ready
+
+        Args:
+            identifier: <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the application resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:application/a-9ZY8X7Wv6</code>. Example ID: <code>a-9ZY8X7Wv6</code>. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_gameliftstreams.types.get_application_output.GetApplicationOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_application(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "application_ready",
+                    "output Status stringEquals ERROR (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("application_ready", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def wait_until_application_deleted(
         self,
         identifier: "capo_gameliftstreams.types.identifier.Identifier",
@@ -2243,6 +2354,74 @@ class AsyncGameLiftStreamsClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_stream_group_active(
+        self,
+        identifier: "capo_gameliftstreams.types.identifier.Identifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 3600,
+        config_overrides: Optional[AsyncGameLiftStreamsClientConfig] = None,
+    ) -> "capo_gameliftstreams.types.get_stream_group_output.GetStreamGroupOutput":
+        """Waits until a stream group is active
+
+        Args:
+            identifier: <p>An <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html">Amazon Resource Name (ARN)</a> or ID that uniquely identifies the stream group resource. Example ARN: <code>arn:aws:gameliftstreams:us-west-2:111122223333:streamgroup/sg-1AB2C3De4</code>. Example ID: <code>sg-1AB2C3De4</code>. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_gameliftstreams.types.get_stream_group_output.GetStreamGroupOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_stream_group(  # noqa: F841
+                    identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ERROR"
+            ):
+                raise WaiterFailedError(
+                    "stream_group_active",
+                    "output Status stringEquals ERROR (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "ACTIVE_WITH_ERRORS",
+            ):
+                raise WaiterFailedError(
+                    "stream_group_active",
+                    "output Status stringEquals ACTIVE_WITH_ERRORS (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "stream_group_active",
+                    "output Status stringEquals DELETING (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("stream_group_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def wait_until_stream_group_deleted(
         self,

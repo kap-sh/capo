@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.lexmodelsv2#LexModelBuildingServiceV2``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -31,6 +34,12 @@ from capo_lex_models_v2._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_lex_models_v2._waiters import path_matches
+from capo_lex_models_v2.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -2682,6 +2691,72 @@ class LexModelsV2Client:
         response.response.close()
         return response.output
 
+    def wait_until_bot_available(
+        self,
+        bot_id: "capo_lex_models_v2.types.id.Id",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_bot_response.DescribeBotResponse":
+        """Wait until a bot is available
+
+        Args:
+            bot_id: <p>The unique identifier of the bot to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_bot_response.DescribeBotResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bot(  # noqa: F841
+                    bot_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Available"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Deleting"
+            ):
+                raise WaiterFailedError(
+                    "bot_available",
+                    "output botStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "bot_available",
+                    "output botStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Inactive"
+            ):
+                raise WaiterFailedError(
+                    "bot_available",
+                    "output botStatus stringEquals Inactive (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_bot_alias(
         self,
         bot_alias_id: "capo_lex_models_v2.types.bot_alias_id.BotAliasId",
@@ -2735,6 +2810,73 @@ class LexModelsV2Client:
         )
         response.response.close()
         return response.output
+
+    def wait_until_bot_alias_available(
+        self,
+        bot_alias_id: "capo_lex_models_v2.types.bot_alias_id.BotAliasId",
+        bot_id: "capo_lex_models_v2.types.id.Id",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> (
+        "capo_lex_models_v2.types.describe_bot_alias_response.DescribeBotAliasResponse"
+    ):
+        """Wait until a bot alias is available
+
+        Args:
+            bot_alias_id: <p>The identifier of the bot alias to describe.</p>
+            bot_id: <p>The identifier of the bot associated with the bot alias to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_bot_alias_response.DescribeBotAliasResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bot_alias(  # noqa: F841
+                    bot_alias_id, bot_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bot_alias_status", op_output),
+                "stringEquals",
+                "Available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_alias_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "bot_alias_available",
+                    "output botAliasStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_alias_status", op_output),
+                "stringEquals",
+                "Deleting",
+            ):
+                raise WaiterFailedError(
+                    "bot_alias_available",
+                    "output botAliasStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_alias_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_bot_analyzer_recommendation(
         self,
@@ -2874,6 +3016,245 @@ class LexModelsV2Client:
         )
         response.response.close()
         return response.output
+
+    def wait_until_bot_locale_built(
+        self,
+        bot_id: "capo_lex_models_v2.types.id.Id",
+        bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse":
+        """Wait until a bot locale is built
+
+        Args:
+            bot_id: <p>The identifier of the bot associated with the locale.</p>
+            bot_version: <p>The version of the bot associated with the locale.</p>
+            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bot_locale(  # noqa: F841
+                    bot_id, bot_version, locale_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output), "stringEquals", "Built"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "Deleting",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_built",
+                    "output botLocaleStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_built",
+                    "output botLocaleStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "NotBuilt",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_built",
+                    "output botLocaleStatus stringEquals NotBuilt (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_locale_built", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_bot_locale_created(
+        self,
+        bot_id: "capo_lex_models_v2.types.id.Id",
+        bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse":
+        """Wait unit a bot locale is created
+
+        Args:
+            bot_id: <p>The identifier of the bot associated with the locale.</p>
+            bot_version: <p>The version of the bot associated with the locale.</p>
+            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bot_locale(  # noqa: F841
+                    bot_id, bot_version, locale_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output), "stringEquals", "Built"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "ReadyExpressTesting",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "NotBuilt",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "Deleting",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_created",
+                    "output botLocaleStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_created",
+                    "output botLocaleStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_locale_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_bot_locale_express_testing_available(
+        self,
+        bot_id: "capo_lex_models_v2.types.id.Id",
+        bot_version: "capo_lex_models_v2.types.bot_version.BotVersion",
+        locale_id: "capo_lex_models_v2.types.locale_id.LocaleId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse":
+        """Wait until a bot locale build is ready for express testing
+
+        Args:
+            bot_id: <p>The identifier of the bot associated with the locale.</p>
+            bot_version: <p>The version of the bot associated with the locale.</p>
+            locale_id: <p>The unique identifier of the locale to describe. The string must match one of the supported locales. For more information, see <a href="https://docs.aws.amazon.com/lexv2/latest/dg/how-languages.html">Supported languages</a>. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_bot_locale_response.DescribeBotLocaleResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bot_locale(  # noqa: F841
+                    bot_id, bot_version, locale_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output), "stringEquals", "Built"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "ReadyExpressTesting",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "Deleting",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_express_testing_available",
+                    "output botLocaleStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_express_testing_available",
+                    "output botLocaleStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_locale_status", op_output),
+                "stringEquals",
+                "NotBuilt",
+            ):
+                raise WaiterFailedError(
+                    "bot_locale_express_testing_available",
+                    "output botLocaleStatus stringEquals NotBuilt (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "bot_locale_express_testing_available", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_bot_recommendation(
         self,
@@ -3103,6 +3484,69 @@ class LexModelsV2Client:
         response.response.close()
         return response.output
 
+    def wait_until_bot_version_available(
+        self,
+        bot_id: "capo_lex_models_v2.types.id.Id",
+        bot_version: "capo_lex_models_v2.types.numerical_bot_version.NumericalBotVersion",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_bot_version_response.DescribeBotVersionResponse":
+        """Wait until a bot version is available
+
+        Args:
+            bot_id: <p>The identifier of the bot containing the version to return metadata for.</p>
+            bot_version: <p>The version of the bot to return metadata for.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_bot_version_response.DescribeBotVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_bot_version(  # noqa: F841
+                    bot_id, bot_version, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Available"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Deleting"
+            ):
+                raise WaiterFailedError(
+                    "bot_version_available",
+                    "output botStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("bot_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "bot_version_available",
+                    "output botStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_version_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_custom_vocabulary_metadata(
         self,
         bot_id: "capo_lex_models_v2.types.id.Id",
@@ -3206,6 +3650,65 @@ class LexModelsV2Client:
         response.response.close()
         return response.output
 
+    def wait_until_bot_export_completed(
+        self,
+        export_id: "capo_lex_models_v2.types.id.Id",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_export_response.DescribeExportResponse":
+        """Wait until a bot has been exported
+
+        Args:
+            export_id: <p>The unique identifier of the export to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_export_response.DescribeExportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_export(  # noqa: F841
+                    export_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("export_status", op_output), "stringEquals", "Completed"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("export_status", op_output), "stringEquals", "Deleting"
+            ):
+                raise WaiterFailedError(
+                    "bot_export_completed",
+                    "output exportStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("export_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "bot_export_completed",
+                    "output exportStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_export_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_import(
         self,
         import_id: "capo_lex_models_v2.types.id.Id",
@@ -3253,6 +3756,65 @@ class LexModelsV2Client:
         )
         response.response.close()
         return response.output
+
+    def wait_until_bot_import_completed(
+        self,
+        import_id: "capo_lex_models_v2.types.id.Id",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[LexModelsV2ClientConfig] = None,
+    ) -> "capo_lex_models_v2.types.describe_import_response.DescribeImportResponse":
+        """Wait until a bot has been imported
+
+        Args:
+            import_id: <p>The unique identifier of the import to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lex_models_v2.types.describe_import_response.DescribeImportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_import(  # noqa: F841
+                    import_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("import_status", op_output), "stringEquals", "Completed"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("import_status", op_output), "stringEquals", "Deleting"
+            ):
+                raise WaiterFailedError(
+                    "bot_import_completed",
+                    "output importStatus stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("import_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "bot_import_completed",
+                    "output importStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("bot_import_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_intent(
         self,

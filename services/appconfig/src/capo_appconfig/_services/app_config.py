@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.appconfig#AmazonAppConfig``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_appconfig._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_appconfig._waiters import path_matches
+from capo_appconfig.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_appconfig.types.account_settings
@@ -1649,6 +1654,72 @@ class AppConfigClient:
         response.response.close()
         return response.output
 
+    def wait_until_deployment_complete(
+        self,
+        application_id: "capo_appconfig.types.name.Name",
+        environment_id: "capo_appconfig.types.name.Name",
+        deployment_number: "capo_appconfig.types.integer.Integer",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AppConfigClientConfig] = None,
+    ) -> "capo_appconfig.types.deployment.Deployment":
+        """Wait for deployment_complete.
+
+        Args:
+            application_id: <p>The ID of the application that includes the deployment you want to get. </p>
+            environment_id: <p>The ID of the environment that includes the deployment you want to get. </p>
+            deployment_number: <p>The sequence number of the deployment.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_appconfig.types.deployment.Deployment | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_deployment(  # noqa: F841
+                    application_id,
+                    environment_id,
+                    deployment_number,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "COMPLETE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ROLLED_BACK"
+            ):
+                raise WaiterFailedError(
+                    "deployment_complete",
+                    "output State stringEquals ROLLED_BACK (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "REVERTED"
+            ):
+                raise WaiterFailedError(
+                    "deployment_complete",
+                    "output State stringEquals REVERTED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("deployment_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_deployment_strategy(
         self,
         deployment_strategy_id: "capo_appconfig.types.deployment_strategy_id.DeploymentStrategyId",
@@ -1755,6 +1826,71 @@ class AppConfigClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_environment_ready_for_deployment(
+        self,
+        application_id: "capo_appconfig.types.name.Name",
+        environment_id: "capo_appconfig.types.name.Name",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AppConfigClientConfig] = None,
+    ) -> "capo_appconfig.types.environment.Environment":
+        """Wait for environment_ready_for_deployment.
+
+        Args:
+            application_id: <p>The ID of the application that includes the environment you want to get.</p>
+            environment_id: <p>The ID of the environment that you want to get.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_appconfig.types.environment.Environment | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_environment(  # noqa: F841
+                    application_id, environment_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output),
+                "stringEquals",
+                "ReadyForDeployment",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "RolledBack"
+            ):
+                raise WaiterFailedError(
+                    "environment_ready_for_deployment",
+                    "output State stringEquals RolledBack (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Reverted"
+            ):
+                raise WaiterFailedError(
+                    "environment_ready_for_deployment",
+                    "output State stringEquals Reverted (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "environment_ready_for_deployment", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_experiment_definition(
         self,

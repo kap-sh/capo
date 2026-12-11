@@ -9,6 +9,7 @@ from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -38,7 +39,8 @@ from capo_iotsitewise._services._pipeline import (
     retry,
     watch_event_stream,
 )
-from capo_iotsitewise.errors import ServiceError, WaiterTimeoutError
+from capo_iotsitewise._waiters import path_matches
+from capo_iotsitewise.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_iotsitewise.types.access_policy_summary
@@ -4060,6 +4062,68 @@ class IoTSiteWiseClient:
         response.response.close()
         return response.output
 
+    def wait_until_asset_active(
+        self,
+        asset_id: "capo_iotsitewise.types.custom_id.CustomID",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[IoTSiteWiseClientConfig] = None,
+        exclude_properties: Optional[
+            "capo_iotsitewise.types.exclude_properties.ExcludeProperties"
+        ] = None,
+    ) -> "capo_iotsitewise.types.describe_asset_response.DescribeAssetResponse":
+        """Wait for asset_active.
+
+        Args:
+            asset_id: <p>The ID of the asset. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            exclude_properties: <p> Whether or not to exclude asset properties from the response. </p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_iotsitewise.types.describe_asset_response.DescribeAssetResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_asset(  # noqa: F841
+                    asset_id,
+                    config_overrides=config_overrides,
+                    exclude_properties=exclude_properties,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("asset_status.state", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("asset_status.state", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "asset_active",
+                    "output assetStatus.state stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("asset_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def wait_until_asset_not_exists(
         self,
         asset_id: "capo_iotsitewise.types.custom_id.CustomID",
@@ -4219,6 +4283,73 @@ class IoTSiteWiseClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_asset_model_active(
+        self,
+        asset_model_id: "capo_iotsitewise.types.custom_id.CustomID",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[IoTSiteWiseClientConfig] = None,
+        exclude_properties: Optional[
+            "capo_iotsitewise.types.exclude_properties.ExcludeProperties"
+        ] = None,
+        asset_model_version: Optional[
+            "capo_iotsitewise.types.asset_model_version_filter.AssetModelVersionFilter"
+        ] = None,
+    ) -> "capo_iotsitewise.types.describe_asset_model_response.DescribeAssetModelResponse":
+        """Wait for asset_model_active.
+
+        Args:
+            asset_model_id: <p>The ID of the asset model. This can be either the actual ID in UUID format, or else <code>externalId:</code> followed by the external ID, if it has one. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/object-ids.html#external-id-references">Referencing objects with external IDs</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            exclude_properties: <p> Whether or not to exclude asset model properties from the response. </p>
+            asset_model_version: <p>The version alias that specifies the latest or active version of the asset model. The details are returned in the response. The default value is <code>LATEST</code>. See <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/model-active-version.html"> Asset model versions</a> in the <i>IoT SiteWise User Guide</i>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_iotsitewise.types.describe_asset_model_response.DescribeAssetModelResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_asset_model(  # noqa: F841
+                    asset_model_id,
+                    config_overrides=config_overrides,
+                    exclude_properties=exclude_properties,
+                    asset_model_version=asset_model_version,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("asset_model_status.state", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("asset_model_status.state", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "asset_model_active",
+                    "output assetModelStatus.state stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("asset_model_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def wait_until_asset_model_not_exists(
         self,
@@ -5281,6 +5412,53 @@ class IoTSiteWiseClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_portal_active(
+        self,
+        portal_id: "capo_iotsitewise.types.id.ID",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[IoTSiteWiseClientConfig] = None,
+    ) -> "capo_iotsitewise.types.describe_portal_response.DescribePortalResponse":
+        """Wait for portal_active.
+
+        Args:
+            portal_id: <p>The ID of the portal.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_iotsitewise.types.describe_portal_response.DescribePortalResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_portal(  # noqa: F841
+                    portal_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("portal_status.state", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("portal_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def wait_until_portal_not_exists(
         self,

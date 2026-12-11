@@ -120,7 +120,12 @@ nav = [
       "sync-client/paginators/iter_list_versions_by_function.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_function_active.md",
+      "sync-client/waiters/wait_until_function_active_v2.md",
       "sync-client/waiters/wait_until_function_exists.md",
+      "sync-client/waiters/wait_until_function_updated.md",
+      "sync-client/waiters/wait_until_function_updated_v2.md",
+      "sync-client/waiters/wait_until_published_version_active.md",
     ] },
   ] },
   { "AsyncLambdaClient" = [
@@ -227,7 +232,12 @@ nav = [
       "async-client/paginators/iter_list_versions_by_function.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_function_active.md",
+      "async-client/waiters/wait_until_function_active_v2.md",
       "async-client/waiters/wait_until_function_exists.md",
+      "async-client/waiters/wait_until_function_updated.md",
+      "async-client/waiters/wait_until_function_updated_v2.md",
+      "async-client/waiters/wait_until_published_version_active.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.codedeploy#CodeDeploy_20141006``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_codedeploy._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_codedeploy._waiters import path_matches
+from capo_codedeploy.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_codedeploy.types.add_tags_to_on_premises_instances_input
@@ -1912,6 +1917,71 @@ class CodeDeployClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_deployment_successful(
+        self,
+        deployment_id: "capo_codedeploy.types.deployment_id.DeploymentId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[CodeDeployClientConfig] = None,
+    ) -> "capo_codedeploy.types.get_deployment_output.GetDeploymentOutput":
+        """Wait for deployment_successful.
+
+        Args:
+            deployment_id: <p> The unique ID of a deployment associated with the user or Amazon Web Services account. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_codedeploy.types.get_deployment_output.GetDeploymentOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_deployment(  # noqa: F841
+                    deployment_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("deployment_info.status", op_output),
+                "stringEquals",
+                "Succeeded",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("deployment_info.status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "deployment_successful",
+                    "output deploymentInfo.status stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("deployment_info.status", op_output),
+                "stringEquals",
+                "Stopped",
+            ):
+                raise WaiterFailedError(
+                    "deployment_successful",
+                    "output deploymentInfo.status stringEquals Stopped (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("deployment_successful", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_deployment_config(
         self,

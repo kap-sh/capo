@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.cloudfront#Cloudfront2020_05_31``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_cloudfront._auth._signers
 import capo_cloudfront._auth._sigv4
+from capo_cloudfront._async import anysleep
 from capo_cloudfront._auth._identity import Credentials
 from capo_cloudfront._auth._providers import (
     CredentialsProvider,
@@ -32,6 +36,8 @@ from capo_cloudfront._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_cloudfront._waiters import path_matches
+from capo_cloudfront.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_cloudfront.types.alias_string
@@ -4553,6 +4559,53 @@ class AsyncCloudFrontClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_distribution_deployed(
+        self,
+        id: "capo_cloudfront.types.string.string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 2100,
+        config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
+    ) -> "capo_cloudfront.types.get_distribution_result.GetDistributionResult":
+        """Wait until a distribution is deployed.
+
+        Args:
+            id: <p>The distribution's ID. If the ID is empty, an empty distribution configuration is returned.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudfront.types.get_distribution_result.GetDistributionResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_distribution(  # noqa: F841
+                    id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("distribution.status", op_output),
+                "stringEquals",
+                "Deployed",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("distribution_deployed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def get_distribution_config(
         self,
         id: "capo_cloudfront.types.string.string",
@@ -5004,6 +5057,55 @@ class AsyncCloudFrontClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_invalidation_completed(
+        self,
+        distribution_id: "capo_cloudfront.types.string.string",
+        id: "capo_cloudfront.types.string.string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
+    ) -> "capo_cloudfront.types.get_invalidation_result.GetInvalidationResult":
+        """Wait until an invalidation has completed.
+
+        Args:
+            distribution_id: <p>The distribution's ID.</p>
+            id: <p>The identifier for the invalidation request, for example, <code>IDFDVBD632BHDS5</code>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudfront.types.get_invalidation_result.GetInvalidationResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_invalidation(  # noqa: F841
+                    distribution_id, id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("invalidation.status", op_output),
+                "stringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("invalidation_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def get_invalidation_for_distribution_tenant(
         self,
         distribution_tenant_id: "capo_cloudfront.types.string.string",
@@ -5054,6 +5156,57 @@ class AsyncCloudFrontClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_invalidation_for_distribution_tenant_completed(
+        self,
+        distribution_tenant_id: "capo_cloudfront.types.string.string",
+        id: "capo_cloudfront.types.string.string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 600,
+        config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
+    ) -> "capo_cloudfront.types.get_invalidation_for_distribution_tenant_result.GetInvalidationForDistributionTenantResult":
+        """Wait until an invalidation for distribution tenant has completed.
+
+        Args:
+            distribution_tenant_id: <p>The ID of the distribution tenant.</p>
+            id: <p>The ID of the invalidation to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudfront.types.get_invalidation_for_distribution_tenant_result.GetInvalidationForDistributionTenantResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_invalidation_for_distribution_tenant(  # noqa: F841
+                    distribution_tenant_id, id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("invalidation.status", op_output),
+                "stringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "invalidation_for_distribution_tenant_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_key_group(
         self,
@@ -5766,6 +5919,55 @@ class AsyncCloudFrontClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_streaming_distribution_deployed(
+        self,
+        id: "capo_cloudfront.types.string.string",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 1500,
+        config_overrides: Optional[AsyncCloudFrontClientConfig] = None,
+    ) -> "capo_cloudfront.types.get_streaming_distribution_result.GetStreamingDistributionResult":
+        """Wait until a streaming distribution is deployed.
+
+        Args:
+            id: <p>The streaming distribution's ID.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_cloudfront.types.get_streaming_distribution_result.GetStreamingDistributionResult | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_streaming_distribution(  # noqa: F841
+                    id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("streaming_distribution.status", op_output),
+                "stringEquals",
+                "Deployed",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "streaming_distribution_deployed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_streaming_distribution_config(
         self,

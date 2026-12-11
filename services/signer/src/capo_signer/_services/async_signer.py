@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.signer#WallabyService``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_signer._auth._signers
 import capo_signer._auth._sigv4
+from capo_signer._async import anysleep
 from capo_signer._auth._identity import Credentials
 from capo_signer._auth._providers import (
     CredentialsProvider,
@@ -32,6 +36,8 @@ from capo_signer._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_signer._waiters import path_matches
+from capo_signer.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_signer.types.account_id
@@ -382,6 +388,63 @@ class AsyncsignerClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_successful_signing_job(
+        self,
+        job_id: "capo_signer.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncsignerClientConfig] = None,
+    ) -> "capo_signer.types.describe_signing_job_response.DescribeSigningJobResponse":
+        """Wait for successful_signing_job.
+
+        Args:
+            job_id: <p>The ID of the signing job on input.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_signer.types.describe_signing_job_response.DescribeSigningJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_signing_job(  # noqa: F841
+                    job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Succeeded"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "successful_signing_job",
+                    "output status stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                raise WaiterFailedError(
+                    "successful_signing_job",
+                    "errorType=ResourceNotFoundException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("successful_signing_job", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_revocation_status(
         self,

@@ -48,8 +48,8 @@ from capo_elastic_load_balancing_v2 import AsyncElasticLoadBalancingv2Client
 
 async def main():
     async with AsyncElasticLoadBalancingv2Client() as elastic_load_balancingv2:
-        # Example: wait for load_balancer_exists
-        await elastic_load_balancingv2.wait_until_load_balancer_exists(max_wait_time=300)
+        # Example: wait for load_balancer_available
+        await elastic_load_balancingv2.wait_until_load_balancer_available(max_wait_time=300)
 ```
 
 ## Error Handling

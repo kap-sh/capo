@@ -58,6 +58,9 @@ nav = [
       "sync-client/paginators/iter_list_schemas.md",
       "sync-client/paginators/iter_search_schemas.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_code_binding_exists.md",
+    ] },
   ] },
   { "AsyncschemasClient" = [
     "async-client/index.md",
@@ -100,6 +103,9 @@ nav = [
       "async-client/paginators/iter_list_schema_versions.md",
       "async-client/paginators/iter_list_schemas.md",
       "async-client/paginators/iter_search_schemas.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_code_binding_exists.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

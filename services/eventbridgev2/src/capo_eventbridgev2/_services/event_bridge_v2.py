@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.eventbridgev2#AWSEventsV2``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,12 @@ from capo_eventbridgev2._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_eventbridgev2._waiters import path_matches
+from capo_eventbridgev2.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -858,6 +867,124 @@ class EventBridgeV2Client:
         response.response.close()
         return response.output
 
+    def wait_until_event_bus_active(
+        self,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[EventBridgeV2ClientConfig] = None,
+    ) -> (
+        "capo_eventbridgev2.types.describe_event_bus_response.DescribeEventBusResponse"
+    ):
+        """Waits until the event bus reports ACTIVE. Use after CreateEventBus (bus starts in CREATING) or UpdateEventBus (bus moves to UPDATING) before invoking operations that require an ACTIVE bus. Fails fast on the terminal failure states CREATE_FAILED, UPDATE_FAILED, and DELETE_FAILED, surfacing StateReason. CREATING, UPDATING, and DELETING are intentionally unmodeled intermediate states that fall through to the implicit retry.
+
+        Args:
+            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eventbridgev2.types.describe_event_bus_response.DescribeEventBusResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_event_bus(  # noqa: F841
+                    event_bus_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "event_bus_active",
+                    "output State stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "event_bus_active",
+                    "output State stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "event_bus_active",
+                    "output State stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("event_bus_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_event_bus_deleted(
+        self,
+        event_bus_arn: "capo_eventbridgev2.types.event_bus_arn.EventBusArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[EventBridgeV2ClientConfig] = None,
+    ) -> ServiceError:
+        """Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus. Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
+
+        Args:
+            event_bus_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eventbridgev2.types.describe_event_bus_response.DescribeEventBusResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_event_bus(  # noqa: F841
+                    event_bus_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "event_bus_deleted",
+                    "output State stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("event_bus_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_event_source(
         self,
         event_source_arn: "capo_eventbridgev2.types.event_source_arn.EventSourceArn",
@@ -977,6 +1104,66 @@ class EventBridgeV2Client:
         )
         response.response.close()
         return response.output
+
+    def wait_until_msk_subscriber_active(
+        self,
+        subscriber_arn: "capo_eventbridgev2.types.subscriber_arn.SubscriberArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 300,
+        config_overrides: Optional[EventBridgeV2ClientConfig] = None,
+    ) -> "capo_eventbridgev2.types.describe_subscriber_response.DescribeSubscriberResponse":
+        """Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
+
+        Args:
+            subscriber_arn: <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_eventbridgev2.types.describe_subscriber_response.DescribeSubscriberResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_subscriber(  # noqa: F841
+                    subscriber_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "subscriber_details.msk_details.connectivity_state", op_output
+                ),
+                "stringEquals",
+                "PROVISION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "msk_subscriber_active",
+                    "output SubscriberDetails.MskDetails.ConnectivityState stringEquals PROVISION_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "subscriber_details.msk_details.connectivity_state", op_output
+                ),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("msk_subscriber_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_resource_policy(
         self,

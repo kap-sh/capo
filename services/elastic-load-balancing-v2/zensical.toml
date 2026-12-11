@@ -83,7 +83,11 @@ nav = [
       "sync-client/paginators/iter_describe_trust_stores.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_load_balancer_available.md",
       "sync-client/waiters/wait_until_load_balancer_exists.md",
+      "sync-client/waiters/wait_until_load_balancers_deleted.md",
+      "sync-client/waiters/wait_until_target_deregistered.md",
+      "sync-client/waiters/wait_until_target_in_service.md",
     ] },
   ] },
   { "AsyncElasticLoadBalancingv2Client" = [
@@ -153,7 +157,11 @@ nav = [
       "async-client/paginators/iter_describe_trust_stores.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_load_balancer_available.md",
       "async-client/waiters/wait_until_load_balancer_exists.md",
+      "async-client/waiters/wait_until_load_balancers_deleted.md",
+      "async-client/waiters/wait_until_target_deregistered.md",
+      "async-client/waiters/wait_until_target_in_service.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

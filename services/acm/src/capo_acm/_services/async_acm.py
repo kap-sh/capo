@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.acm#CertificateManager``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_acm._auth._signers
 import capo_acm._auth._sigv4
+from capo_acm._async import anysleep
 from capo_acm._auth._identity import Credentials
 from capo_acm._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_acm._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_acm._waiters import path_matches
+from capo_acm.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_acm.types.account_scope
@@ -1022,6 +1028,121 @@ class AsyncACMClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_acme_domain_validation_validated(
+        self,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.describe_acme_domain_validation_response.DescribeAcmeDomainValidationResponse":
+        """Wait until an ACME domain validation reaches a terminal validation state.
+
+        Args:
+            acme_domain_validation_arn: <p>The Amazon Resource Name (ARN) of the ACME domain validation.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_acm.types.describe_acme_domain_validation_response.DescribeAcmeDomainValidationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_acme_domain_validation(  # noqa: F841
+                    acme_domain_validation_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("acme_domain_validation.status", op_output),
+                "stringEquals",
+                "VALID",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("acme_domain_validation.status", op_output),
+                "stringEquals",
+                "INVALID",
+            ):
+                raise WaiterFailedError(
+                    "acme_domain_validation_validated",
+                    "output AcmeDomainValidation.Status stringEquals INVALID (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("acme_domain_validation.status", op_output),
+                "stringEquals",
+                "VALIDATING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "acme_domain_validation_validated", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_acme_domain_validation_deleted(
+        self,
+        acme_domain_validation_arn: "capo_acm.types.acme_domain_validation_arn.AcmeDomainValidationArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until an ACME domain validation has been deleted.
+
+        Args:
+            acme_domain_validation_arn: <p>The Amazon Resource Name (ARN) of the ACME domain validation.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_acm.types.describe_acme_domain_validation_response.DescribeAcmeDomainValidationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_acme_domain_validation(  # noqa: F841
+                    acme_domain_validation_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("acme_domain_validation.status", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "acme_domain_validation_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_acme_endpoint(
         self,
         acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
@@ -1071,6 +1192,117 @@ class AsyncACMClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_acme_endpoint_active(
+        self,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.describe_acme_endpoint_response.DescribeAcmeEndpointResponse":
+        """Wait until an ACME endpoint has finished provisioning and is ACTIVE.
+
+        Args:
+            acme_endpoint_arn: <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_acm.types.describe_acme_endpoint_response.DescribeAcmeEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_acme_endpoint(  # noqa: F841
+                    acme_endpoint_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("acme_endpoint.status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("acme_endpoint.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "acme_endpoint_active",
+                    "output AcmeEndpoint.Status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("acme_endpoint.status", op_output),
+                "stringEquals",
+                "CREATING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("acme_endpoint_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_acme_endpoint_deleted(
+        self,
+        acme_endpoint_arn: "capo_acm.types.acme_endpoint_arn.AcmeEndpointArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until an ACME endpoint has been deleted.
+
+        Args:
+            acme_endpoint_arn: <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_acm.types.describe_acme_endpoint_response.DescribeAcmeEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_acme_endpoint(  # noqa: F841
+                    acme_endpoint_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("acme_endpoint.status", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("acme_endpoint_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_acme_external_account_binding(
         self,
@@ -1169,6 +1401,79 @@ class AsyncACMClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_certificate_validated(
+        self,
+        certificate_arn: "capo_acm.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncACMClientConfig] = None,
+    ) -> "capo_acm.types.describe_certificate_response.DescribeCertificateResponse":
+        """Wait for certificate_validated.
+
+        Args:
+            certificate_arn: <p>The Amazon Resource Name (ARN) of the ACM certificate. The ARN must have the following form:</p> <p> <code>arn:aws:acm:region:123456789012:certificate/12345678-1234-1234-1234-123456789012</code> </p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_acm.types.describe_certificate_response.DescribeCertificateResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_certificate(  # noqa: F841
+                    certificate_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "certificate.domain_validation_options[].validation_status",
+                    op_output,
+                ),
+                "allStringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "certificate.domain_validation_options[].validation_status",
+                    op_output,
+                ),
+                "anyStringEquals",
+                "PENDING_VALIDATION",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("certificate.status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "certificate_validated",
+                    "output Certificate.Status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                raise WaiterFailedError(
+                    "certificate_validated",
+                    "errorType=ResourceNotFoundException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("certificate_validated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def export_certificate(
         self,

@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.elastictranscoder#EtsCustomerService``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -31,6 +34,12 @@ from capo_elastic_transcoder._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_elastic_transcoder._waiters import path_matches
+from capo_elastic_transcoder.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -968,6 +977,65 @@ class ElasticTranscoderClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_job_complete(
+        self,
+        id: "capo_elastic_transcoder.types.id.Id",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[ElasticTranscoderClientConfig] = None,
+    ) -> "capo_elastic_transcoder.types.read_job_response.ReadJobResponse":
+        """Wait for job_complete.
+
+        Args:
+            id: <p>The identifier of the job for which you want to get detailed information.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_elastic_transcoder.types.read_job_response.ReadJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.read_job(  # noqa: F841
+                    id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("job.status", op_output), "stringEquals", "Complete"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("job.status", op_output), "stringEquals", "Canceled"
+            ):
+                raise WaiterFailedError(
+                    "job_complete",
+                    "output Job.Status stringEquals Canceled (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("job.status", op_output), "stringEquals", "Error"
+            ):
+                raise WaiterFailedError(
+                    "job_complete",
+                    "output Job.Status stringEquals Error (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("job_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def read_pipeline(
         self,

@@ -47,6 +47,10 @@ nav = [
       "sync-client/paginators/iter_search_events.md",
       "sync-client/paginators/iter_search_memories.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_space_active.md",
+      "sync-client/waiters/wait_until_space_deleted.md",
+    ] },
   ] },
   { "AsyncOpenSearchMemoryClient" = [
     "async-client/index.md",
@@ -78,6 +82,10 @@ nav = [
       "async-client/paginators/iter_list_spaces.md",
       "async-client/paginators/iter_search_events.md",
       "async-client/paginators/iter_search_memories.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_space_active.md",
+      "async-client/waiters/wait_until_space_deleted.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

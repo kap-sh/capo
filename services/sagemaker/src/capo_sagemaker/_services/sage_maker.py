@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.sagemaker#SageMaker``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -33,6 +36,8 @@ from capo_sagemaker._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_sagemaker._waiters import path_matches
+from capo_sagemaker.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_sagemaker.types.access_control_configuration
@@ -13816,6 +13821,119 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def wait_until_endpoint_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        endpoint_name: Optional[
+            "capo_sagemaker.types.endpoint_name.EndpointName"
+        ] = None,
+    ) -> ServiceError:
+        """Wait for endpoint_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            endpoint_name: <p>The name of the endpoint.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_endpoint_output.DescribeEndpointOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_endpoint(  # noqa: F841
+                    config_overrides=config_overrides, endpoint_name=endpoint_name
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ValidationException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("endpoint_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "endpoint_deleted",
+                    "output EndpointStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("endpoint_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_endpoint_in_service(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        endpoint_name: Optional[
+            "capo_sagemaker.types.endpoint_name.EndpointName"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_endpoint_output.DescribeEndpointOutput":
+        """Wait for endpoint_in_service.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            endpoint_name: <p>The name of the endpoint.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_endpoint_output.DescribeEndpointOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_endpoint(  # noqa: F841
+                    config_overrides=config_overrides, endpoint_name=endpoint_name
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("endpoint_status", op_output),
+                "stringEquals",
+                "InService",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("endpoint_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "endpoint_in_service",
+                    "output EndpointStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "endpoint_in_service",
+                    "errorType=ValidationException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("endpoint_in_service", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_endpoint_config(
         self,
         *,
@@ -14354,6 +14472,178 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def wait_until_image_created(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        image_name: Optional["capo_sagemaker.types.image_name.ImageName"] = None,
+    ) -> "capo_sagemaker.types.describe_image_response.DescribeImageResponse":
+        """Wait for image_created.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_name: <p>The name of the image to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_image_response.DescribeImageResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_image(  # noqa: F841
+                    config_overrides=config_overrides, image_name=image_name
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image_status", op_output), "stringEquals", "CREATED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image_status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_created",
+                    "output ImageStatus stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "image_created", "errorType=ValidationException (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_image_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        image_name: Optional["capo_sagemaker.types.image_name.ImageName"] = None,
+    ) -> ServiceError:
+        """Wait for image_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_name: <p>The name of the image to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_image_response.DescribeImageResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_image(  # noqa: F841
+                    config_overrides=config_overrides, image_name=image_name
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("image_status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_deleted",
+                    "output ImageStatus stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "image_deleted", "errorType=ValidationException (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_image_updated(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        image_name: Optional["capo_sagemaker.types.image_name.ImageName"] = None,
+    ) -> "capo_sagemaker.types.describe_image_response.DescribeImageResponse":
+        """Wait for image_updated.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_name: <p>The name of the image to describe.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_image_response.DescribeImageResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_image(  # noqa: F841
+                    config_overrides=config_overrides, image_name=image_name
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image_status", op_output), "stringEquals", "CREATED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image_status", op_output),
+                "stringEquals",
+                "UPDATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_updated",
+                    "output ImageStatus stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "image_updated", "errorType=ValidationException (state=failure)"
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_image_version(
         self,
         *,
@@ -14410,6 +14700,146 @@ class SageMakerClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_image_version_created(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        image_name: Optional["capo_sagemaker.types.image_name.ImageName"] = None,
+        version: Optional[
+            "capo_sagemaker.types.image_version_number.ImageVersionNumber"
+        ] = None,
+        alias: Optional[
+            "capo_sagemaker.types.sage_maker_image_version_alias.SageMakerImageVersionAlias"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_image_version_response.DescribeImageVersionResponse":
+        """Wait for image_version_created.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_name: <p>The name of the image.</p>
+            version: <p>The version of the image. If not specified, the latest version is described.</p>
+            alias: <p>The alias of the image version.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_image_version_response.DescribeImageVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_image_version(  # noqa: F841
+                    config_overrides=config_overrides,
+                    image_name=image_name,
+                    version=version,
+                    alias=alias,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("image_version_status", op_output),
+                "stringEquals",
+                "CREATED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("image_version_status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_version_created",
+                    "output ImageVersionStatus stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "image_version_created",
+                    "errorType=ValidationException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_version_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_image_version_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        image_name: Optional["capo_sagemaker.types.image_name.ImageName"] = None,
+        version: Optional[
+            "capo_sagemaker.types.image_version_number.ImageVersionNumber"
+        ] = None,
+        alias: Optional[
+            "capo_sagemaker.types.sage_maker_image_version_alias.SageMakerImageVersionAlias"
+        ] = None,
+    ) -> ServiceError:
+        """Wait for image_version_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            image_name: <p>The name of the image.</p>
+            version: <p>The version of the image. If not specified, the latest version is described.</p>
+            alias: <p>The alias of the image version.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_image_version_response.DescribeImageVersionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_image_version(  # noqa: F841
+                    config_overrides=config_overrides,
+                    image_name=image_name,
+                    version=version,
+                    alias=alias,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("image_version_status", op_output),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "image_version_deleted",
+                    "output ImageVersionStatus stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "image_version_deleted",
+                    "errorType=ValidationException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("image_version_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_inference_component(
         self,
@@ -15387,6 +15817,179 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def wait_until_notebook_instance_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        notebook_instance_name: Optional[
+            "capo_sagemaker.types.notebook_instance_name.NotebookInstanceName"
+        ] = None,
+    ) -> ServiceError:
+        """Wait for notebook_instance_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            notebook_instance_name: <p>The name of the notebook instance that you want information about.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_notebook_instance_output.DescribeNotebookInstanceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_notebook_instance(  # noqa: F841
+                    config_overrides=config_overrides,
+                    notebook_instance_name=notebook_instance_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ValidationException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("notebook_instance_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "notebook_instance_deleted",
+                    "output NotebookInstanceStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("notebook_instance_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_notebook_instance_in_service(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        notebook_instance_name: Optional[
+            "capo_sagemaker.types.notebook_instance_name.NotebookInstanceName"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_notebook_instance_output.DescribeNotebookInstanceOutput":
+        """Wait for notebook_instance_in_service.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            notebook_instance_name: <p>The name of the notebook instance that you want information about.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_notebook_instance_output.DescribeNotebookInstanceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_notebook_instance(  # noqa: F841
+                    config_overrides=config_overrides,
+                    notebook_instance_name=notebook_instance_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("notebook_instance_status", op_output),
+                "stringEquals",
+                "InService",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("notebook_instance_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "notebook_instance_in_service",
+                    "output NotebookInstanceStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("notebook_instance_in_service", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_notebook_instance_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 1800,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        notebook_instance_name: Optional[
+            "capo_sagemaker.types.notebook_instance_name.NotebookInstanceName"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_notebook_instance_output.DescribeNotebookInstanceOutput":
+        """Wait for notebook_instance_stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            notebook_instance_name: <p>The name of the notebook instance that you want information about.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_notebook_instance_output.DescribeNotebookInstanceOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_notebook_instance(  # noqa: F841
+                    config_overrides=config_overrides,
+                    notebook_instance_name=notebook_instance_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("notebook_instance_status", op_output),
+                "stringEquals",
+                "Stopped",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("notebook_instance_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "notebook_instance_stopped",
+                    "output NotebookInstanceStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("notebook_instance_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_notebook_instance_lifecycle_config(
         self,
         *,
@@ -15735,6 +16338,78 @@ class SageMakerClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_processing_job_completed_or_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        processing_job_name: Optional[
+            "capo_sagemaker.types.processing_job_name.ProcessingJobName"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_processing_job_response.DescribeProcessingJobResponse":
+        """Wait for processing_job_completed_or_stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            processing_job_name: <p>The name of the processing job. The name must be unique within an Amazon Web Services Region in the Amazon Web Services account.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_processing_job_response.DescribeProcessingJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_processing_job(  # noqa: F841
+                    config_overrides=config_overrides,
+                    processing_job_name=processing_job_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("processing_job_status", op_output),
+                "stringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("processing_job_status", op_output),
+                "stringEquals",
+                "Stopped",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("processing_job_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "processing_job_completed_or_stopped",
+                    "output ProcessingJobStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "processing_job_completed_or_stopped",
+                    "errorType=ValidationException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "processing_job_completed_or_stopped", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_project(
         self,
@@ -16096,6 +16771,78 @@ class SageMakerClient:
         response.response.close()
         return response.output
 
+    def wait_until_training_job_completed_or_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 21600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        training_job_name: Optional[
+            "capo_sagemaker.types.training_job_name.TrainingJobName"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_training_job_response.DescribeTrainingJobResponse":
+        """Wait for training_job_completed_or_stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            training_job_name: <p>The name of the training job.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_training_job_response.DescribeTrainingJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_training_job(  # noqa: F841
+                    config_overrides=config_overrides,
+                    training_job_name=training_job_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("training_job_status", op_output),
+                "stringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("training_job_status", op_output),
+                "stringEquals",
+                "Stopped",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("training_job_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "training_job_completed_or_stopped",
+                    "output TrainingJobStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "training_job_completed_or_stopped",
+                    "errorType=ValidationException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "training_job_completed_or_stopped", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_training_plan(
         self,
         *,
@@ -16316,6 +17063,78 @@ class SageMakerClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_transform_job_completed_or_stopped(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[SageMakerClientConfig] = None,
+        transform_job_name: Optional[
+            "capo_sagemaker.types.transform_job_name.TransformJobName"
+        ] = None,
+    ) -> "capo_sagemaker.types.describe_transform_job_response.DescribeTransformJobResponse":
+        """Wait for transform_job_completed_or_stopped.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            transform_job_name: <p>The name of the transform job that you want to view details of.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_sagemaker.types.describe_transform_job_response.DescribeTransformJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_transform_job(  # noqa: F841
+                    config_overrides=config_overrides,
+                    transform_job_name=transform_job_name,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("transform_job_status", op_output),
+                "stringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("transform_job_status", op_output),
+                "stringEquals",
+                "Stopped",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("transform_job_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "transform_job_completed_or_stopped",
+                    "output TransformJobStatus stringEquals Failed (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ValidationException":
+                raise WaiterFailedError(
+                    "transform_job_completed_or_stopped",
+                    "errorType=ValidationException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "transform_job_completed_or_stopped", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_trial(
         self,

@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.amp#AmazonPrometheusService``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_amp._auth._signers
 import capo_amp._auth._sigv4
+from capo_amp._async import anysleep
 from capo_amp._auth._identity import Credentials
 from capo_amp._auth._providers import (
     CredentialsProvider,
@@ -35,6 +39,8 @@ from capo_amp._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_amp._waiters import path_matches
+from capo_amp.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_amp.types.alert_manager_definition_data
@@ -619,6 +625,114 @@ class AsyncampClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_scraper_active(
+        self,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncampClientConfig] = None,
+    ) -> "capo_amp.types.describe_scraper_response.DescribeScraperResponse":
+        """Wait until a scraper reaches ACTIVE status
+
+        Args:
+            scraper_id: <p>The ID of the scraper to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_amp.types.describe_scraper_response.DescribeScraperResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_scraper(  # noqa: F841
+                    scraper_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("scraper.status.status_code", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("scraper.status.status_code", op_output),
+                "stringEquals",
+                "CREATION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "scraper_active",
+                    "output scraper.status.statusCode stringEquals CREATION_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("scraper_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_scraper_deleted(
+        self,
+        scraper_id: "capo_amp.types.scraper_id.ScraperId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncampClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a scraper reaches DELETED status
+
+        Args:
+            scraper_id: <p>The ID of the scraper to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_amp.types.describe_scraper_response.DescribeScraperResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_scraper(  # noqa: F841
+                    scraper_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("scraper.status.status_code", op_output),
+                "stringEquals",
+                "DELETION_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "scraper_deleted",
+                    "output scraper.status.statusCode stringEquals DELETION_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("scraper_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def update_scraper(
         self,
         scraper_id: "capo_amp.types.scraper_id.ScraperId",
@@ -1136,6 +1250,114 @@ class AsyncampClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_workspace_active(
+        self,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncampClientConfig] = None,
+    ) -> "capo_amp.types.describe_workspace_response.DescribeWorkspaceResponse":
+        """Wait until a workspace reaches ACTIVE status
+
+        Args:
+            workspace_id: <p>The ID of the workspace to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_amp.types.describe_workspace_response.DescribeWorkspaceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_workspace(  # noqa: F841
+                    workspace_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("workspace.status.status_code", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("workspace.status.status_code", op_output),
+                "stringEquals",
+                "UPDATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("workspace.status.status_code", op_output),
+                "stringEquals",
+                "CREATING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("workspace_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_workspace_deleted(
+        self,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncampClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a workspace reaches DELETED status
+
+        Args:
+            workspace_id: <p>The ID of the workspace to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_amp.types.describe_workspace_response.DescribeWorkspaceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_workspace(  # noqa: F841
+                    workspace_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("workspace.status.status_code", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("workspace_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def update_workspace_alias(
         self,
@@ -1786,6 +2008,118 @@ class AsyncampClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_anomaly_detector_active(
+        self,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
+        anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncampClientConfig] = None,
+    ) -> "capo_amp.types.describe_anomaly_detector_response.DescribeAnomalyDetectorResponse":
+        """Wait until the anomaly detector reaches ACTIVE status
+
+        Args:
+            workspace_id: <p>The identifier of the workspace containing the anomaly detector.</p>
+            anomaly_detector_id: <p>The identifier of the anomaly detector to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_amp.types.describe_anomaly_detector_response.DescribeAnomalyDetectorResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_anomaly_detector(  # noqa: F841
+                    workspace_id, anomaly_detector_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("anomaly_detector.status.status_code", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("anomaly_detector.status.status_code", op_output),
+                "stringEquals",
+                "CREATING",
+            ):
+                pass
+            elif op_output is not None and path_matches(
+                jmespath.search("anomaly_detector.status.status_code", op_output),
+                "stringEquals",
+                "UPDATING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("anomaly_detector_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_anomaly_detector_deleted(
+        self,
+        workspace_id: "capo_amp.types.workspace_id.WorkspaceId",
+        anomaly_detector_id: "capo_amp.types.anomaly_detector_id.AnomalyDetectorId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 2,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncampClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until the anomaly detector reaches DELETED status
+
+        Args:
+            workspace_id: <p>The identifier of the workspace containing the anomaly detector.</p>
+            anomaly_detector_id: <p>The identifier of the anomaly detector to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_amp.types.describe_anomaly_detector_response.DescribeAnomalyDetectorResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_anomaly_detector(  # noqa: F841
+                    workspace_id, anomaly_detector_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("anomaly_detector.status.status_code", op_output),
+                "stringEquals",
+                "DELETING",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("anomaly_detector_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def delete_anomaly_detector(
         self,

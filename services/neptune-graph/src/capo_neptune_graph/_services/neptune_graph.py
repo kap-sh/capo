@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.neptunegraph#AmazonNeptuneGraph``."""
 
+import random
+import time
 import warnings
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -44,6 +47,12 @@ from capo_neptune_graph._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_neptune_graph._waiters import path_matches
+from capo_neptune_graph.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -922,6 +931,171 @@ class NeptuneGraphClient:
         response.response.close()
         return response.output
 
+    def wait_until_graph_available(
+        self,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 28800,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_graph_output.GetGraphOutput":
+        """Wait until Graph is Available
+
+        Args:
+            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_graph_output.GetGraphOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_graph(  # noqa: F841
+                    graph_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "graph_available",
+                    "output status stringEquals DELETING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "graph_available",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "AVAILABLE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("graph_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_graph_deleted(
+        self,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until Graph is Deleted
+
+        Args:
+            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_graph_output.GetGraphOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_graph(  # noqa: F841
+                    graph_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status != 'DELETING'", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "graph_deleted",
+                    "output status != 'DELETING' booleanEquals true (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("graph_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_graph_stopped(
+        self,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 20,
+        max_delay: float = 1800,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_graph_output.GetGraphOutput":
+        """Wait until Graph is Stopped
+
+        Args:
+            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_graph_output.GetGraphOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_graph(  # noqa: F841
+                    graph_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STOPPED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status != 'STOPPING'", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "graph_stopped",
+                    "output status != 'STOPPING' booleanEquals true (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("graph_stopped", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def list_graphs(
         self,
         *,
@@ -1467,6 +1641,125 @@ class NeptuneGraphClient:
         response.response.close()
         return response.output
 
+    def wait_until_private_graph_endpoint_available(
+        self,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
+        vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 1800,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_private_graph_endpoint_output.GetPrivateGraphEndpointOutput":
+        """Wait until PrivateGraphEndpoint is Available
+
+        Args:
+            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_private_graph_endpoint_output.GetPrivateGraphEndpointOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_private_graph_endpoint(  # noqa: F841
+                    graph_identifier, vpc_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "private_graph_endpoint_available",
+                    "output status stringEquals DELETING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "private_graph_endpoint_available",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "AVAILABLE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "private_graph_endpoint_available", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_private_graph_endpoint_deleted(
+        self,
+        graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
+        vpc_id: "capo_neptune_graph.types.vpc_id.VpcId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 1800,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until PrivateGraphEndpoint is Deleted
+
+        Args:
+            graph_identifier: <p>The unique identifier of the Neptune Analytics graph.</p>
+            vpc_id: <p>The ID of the VPC where the private endpoint is located.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_private_graph_endpoint_output.GetPrivateGraphEndpointOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_private_graph_endpoint(  # noqa: F841
+                    graph_identifier, vpc_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status != 'DELETING'", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "private_graph_endpoint_deleted",
+                    "output status != 'DELETING' booleanEquals true (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "private_graph_endpoint_deleted", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def list_private_graph_endpoints(
         self,
         graph_identifier: "capo_neptune_graph.types.graph_identifier.GraphIdentifier",
@@ -1703,6 +1996,117 @@ class NeptuneGraphClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_graph_snapshot_available(
+        self,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 7200,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_graph_snapshot_output.GetGraphSnapshotOutput":
+        """Wait until GraphSnapshot is Available
+
+        Args:
+            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_graph_snapshot_output.GetGraphSnapshotOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_graph_snapshot(  # noqa: F841
+                    snapshot_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETING"
+            ):
+                raise WaiterFailedError(
+                    "graph_snapshot_available",
+                    "output status stringEquals DELETING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "graph_snapshot_available",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "AVAILABLE"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("graph_snapshot_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_graph_snapshot_deleted(
+        self,
+        snapshot_identifier: "capo_neptune_graph.types.snapshot_identifier.SnapshotIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until GraphSnapshot is Deleted
+
+        Args:
+            snapshot_identifier: <p>The ID of the snapshot to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_graph_snapshot_output.GetGraphSnapshotOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_graph_snapshot(  # noqa: F841
+                    snapshot_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status != 'DELETING'", op_output),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "graph_snapshot_deleted",
+                    "output status != 'DELETING' booleanEquals true (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("graph_snapshot_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_graph_snapshots(
         self,
@@ -2064,6 +2468,128 @@ class NeptuneGraphClient:
         response.response.close()
         return response.output
 
+    def wait_until_export_task_successful(
+        self,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 28800,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput":
+        """Wait until Export Task is Successful
+
+        Args:
+            task_identifier: <p>The unique identifier of the export task.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_export_task(  # noqa: F841
+                    task_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLING"
+            ):
+                raise WaiterFailedError(
+                    "export_task_successful",
+                    "output status stringEquals CANCELLING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "export_task_successful",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "export_task_successful",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUCCEEDED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("export_task_successful", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_export_task_cancelled(
+        self,
+        task_identifier: "capo_neptune_graph.types.export_task_id.ExportTaskId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput":
+        """Wait until Export Task is Cancelled
+
+        Args:
+            task_identifier: <p>The unique identifier of the export task.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_export_task_output.GetExportTaskOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_export_task(  # noqa: F841
+                    task_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "status != 'CANCELLING' && status != 'CANCELLED'", op_output
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "export_task_cancelled",
+                    "output status != 'CANCELLING' && status != 'CANCELLED' booleanEquals true (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("export_task_cancelled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_import_task(
         self,
         task_identifier: "capo_neptune_graph.types.task_id.TaskId",
@@ -2111,6 +2637,135 @@ class NeptuneGraphClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_import_task_successful(
+        self,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 28800,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput":
+        """Wait until Import Task is Successful
+
+        Args:
+            task_identifier: <p>The unique identifier of the import task.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_import_task(  # noqa: F841
+                    task_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLING"
+            ):
+                raise WaiterFailedError(
+                    "import_task_successful",
+                    "output status stringEquals CANCELLING (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                raise WaiterFailedError(
+                    "import_task_successful",
+                    "output status stringEquals CANCELLED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ROLLING_BACK"
+            ):
+                raise WaiterFailedError(
+                    "import_task_successful",
+                    "output status stringEquals ROLLING_BACK (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "import_task_successful",
+                    "output status stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SUCCEEDED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("import_task_successful", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_import_task_cancelled(
+        self,
+        task_identifier: "capo_neptune_graph.types.task_id.TaskId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 3600,
+        config_overrides: Optional[NeptuneGraphClientConfig] = None,
+    ) -> "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput":
+        """Wait until Import Task is Cancelled
+
+        Args:
+            task_identifier: <p>The unique identifier of the import task.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_neptune_graph.types.get_import_task_output.GetImportTaskOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_import_task(  # noqa: F841
+                    task_identifier, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "status != 'CANCELLING' && status != 'CANCELLED'", op_output
+                ),
+                "booleanEquals",
+                "true",
+            ):
+                raise WaiterFailedError(
+                    "import_task_cancelled",
+                    "output status != 'CANCELLING' && status != 'CANCELLED' booleanEquals true (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CANCELLED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("import_task_cancelled", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_export_tasks(
         self,

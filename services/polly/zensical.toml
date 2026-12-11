@@ -39,6 +39,9 @@ nav = [
     { "Paginators" = [
       "sync-client/paginators/iter_list_speech_synthesis_tasks.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_voice_active.md",
+    ] },
   ] },
   { "AsyncPollyClient" = [
     "async-client/index.md",
@@ -62,6 +65,9 @@ nav = [
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_list_speech_synthesis_tasks.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_voice_active.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

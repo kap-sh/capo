@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.accountaccess#AWSAccountAccess``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_account_access._auth._signers
 import capo_account_access._auth._sigv4
+from capo_account_access._async import anysleep
 from capo_account_access._auth._identity import Credentials
 from capo_account_access._auth._providers import (
     CredentialsProvider,
@@ -34,6 +38,12 @@ from capo_account_access._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_account_access._waiters import path_matches
+from capo_account_access.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -439,6 +449,65 @@ class AsyncAccountAccessClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_application_active(
+        self,
+        application_arn: "capo_account_access.types.application_arn.ApplicationArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncAccountAccessClientConfig] = None,
+    ) -> "capo_account_access.types.get_application_response.GetApplicationResponse":
+        """Wait for application_active.
+
+        Args:
+            application_arn: <p>Specifies the ARN of the application to retrieve.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_account_access.types.get_application_response.GetApplicationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_application(  # noqa: F841
+                    application_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "application_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "application_active",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("application_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def delete_application(
         self,

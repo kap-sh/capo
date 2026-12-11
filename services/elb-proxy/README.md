@@ -48,8 +48,8 @@ from capo_elb_proxy import AsyncELBProxyClient
 
 async def main():
     async with AsyncELBProxyClient() as elb_proxy:
-        # Example: wait for proxy_deleted
-        await elb_proxy.wait_until_proxy_deleted(max_wait_time=300)
+        # Example: wait for proxy_active
+        await elb_proxy.wait_until_proxy_active(max_wait_time=300)
 ```
 
 ## Error Handling

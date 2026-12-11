@@ -56,6 +56,9 @@ nav = [
       "sync-client/paginators/iter_list_profiles.md",
       "sync-client/paginators/iter_list_transformers.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_transformer_job_succeeded.md",
+    ] },
   ] },
   { "Asyncb2biClient" = [
     "async-client/index.md",
@@ -96,6 +99,9 @@ nav = [
       "async-client/paginators/iter_list_partnerships.md",
       "async-client/paginators/iter_list_profiles.md",
       "async-client/paginators/iter_list_transformers.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_transformer_job_succeeded.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

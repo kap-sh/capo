@@ -116,6 +116,10 @@ nav = [
       "sync-client/paginators/iter_describe_image_permissions.md",
       "sync-client/paginators/iter_describe_images.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_fleet_started.md",
+      "sync-client/waiters/wait_until_fleet_stopped.md",
+    ] },
   ] },
   { "AsyncAppStreamClient" = [
     "async-client/index.md",
@@ -216,6 +220,10 @@ nav = [
       "async-client/paginators/iter_describe_app_block_builders.md",
       "async-client/paginators/iter_describe_image_permissions.md",
       "async-client/paginators/iter_describe_images.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_fleet_started.md",
+      "async-client/waiters/wait_until_fleet_stopped.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

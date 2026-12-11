@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.simpledbv2#SimpleDBv2``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -33,6 +36,8 @@ from capo_simpledbv2._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_simpledbv2._waiters import path_matches
+from capo_simpledbv2.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_simpledbv2.types.aws_account_id
@@ -221,6 +226,58 @@ class SimpleDBv2Client:
         )
         response.response.close()
         return response.output
+
+    def wait_until_export_succeeded(
+        self,
+        export_arn: "capo_simpledbv2.types.export_arn.ExportArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[SimpleDBv2ClientConfig] = None,
+    ) -> "capo_simpledbv2.types.get_export_response.GetExportResponse":
+        """Wait for export_succeeded.
+
+        Args:
+            export_arn: Unique ARN identifier of the export.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_simpledbv2.types.get_export_response.GetExportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_export(  # noqa: F841
+                    export_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("export_status", op_output), "stringEquals", "SUCCEEDED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("export_status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "export_succeeded",
+                    "output exportStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("export_succeeded", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_exports(
         self,

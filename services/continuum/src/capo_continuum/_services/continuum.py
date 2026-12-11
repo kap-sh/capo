@@ -1,11 +1,14 @@
 """Generated from Smithy shape ``com.amazonaws.continuum#Continuum``."""
 
 import datetime
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -37,6 +40,8 @@ from capo_continuum._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_continuum._waiters import path_matches
+from capo_continuum.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_continuum.types.associate_collector_input
@@ -3095,6 +3100,60 @@ class ContinuumClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_code_scan_succeeded(
+        self,
+        environment_id: "capo_continuum.types.environment_id.EnvironmentId",
+        scan_run_id: "capo_continuum.types.scan_run_id.ScanRunId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 28800,
+        config_overrides: Optional[ContinuumClientConfig] = None,
+    ) -> "capo_continuum.types.get_code_scan_output.GetCodeScanOutput":
+        """Waits until the scan reaches SUCCEEDED, at which point the scan has finished and its findings are available from ListCodeFindings (filter on scanRunId). Triage of those findings and creation of issues continue asynchronously after the scan succeeds. Fails if the scan reaches FAILED. Scans run a build followed by analysis and can take from minutes to several hours. SDKs that use exponential backoff wait at least 60 seconds between polls and back off to at most 8 hours between polls, until the caller's maximum wait time elapses. SDKs and the AWS CLI that use a fixed delay poll every 60 seconds for up to 480 attempts (8 hours).
+
+        Args:
+            environment_id: Environment that owns the scan.
+            scan_run_id: Scan to retrieve.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_continuum.types.get_code_scan_output.GetCodeScanOutput | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_code_scan(  # noqa: F841
+                    environment_id, scan_run_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("scan.status", op_output), "stringEquals", "SUCCEEDED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("scan.status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "code_scan_succeeded",
+                    "output scan.status stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("code_scan_succeeded", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def list_code_scans(
         self,

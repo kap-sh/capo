@@ -7,6 +7,7 @@ import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -35,6 +36,7 @@ from capo_acm_pca._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_acm_pca._waiters import path_matches
 from capo_acm_pca.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
@@ -1047,6 +1049,71 @@ class ACMPCAClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_audit_report_created(
+        self,
+        certificate_authority_arn: "capo_acm_pca.types.arn.Arn",
+        audit_report_id: "capo_acm_pca.types.audit_report_id.AuditReportId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 180,
+        config_overrides: Optional[ACMPCAClientConfig] = None,
+    ) -> "capo_acm_pca.types.describe_certificate_authority_audit_report_response.DescribeCertificateAuthorityAuditReportResponse":
+        """Wait until a Audit Report is created
+
+        Args:
+            certificate_authority_arn: <p>The Amazon Resource Name (ARN) of the private CA. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code>. </p>
+            audit_report_id: <p>The report ID returned by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html">CreateCertificateAuthorityAuditReport</a> action.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_acm_pca.types.describe_certificate_authority_audit_report_response.DescribeCertificateAuthorityAuditReportResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_certificate_authority_audit_report(  # noqa: F841
+                    certificate_authority_arn,
+                    audit_report_id,
+                    config_overrides=config_overrides,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("audit_report_status", op_output),
+                "stringEquals",
+                "SUCCESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("audit_report_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "audit_report_created",
+                    "output AuditReportStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "AccessDeniedException":
+                raise WaiterFailedError(
+                    "audit_report_created",
+                    "errorType=AccessDeniedException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("audit_report_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_certificate(
         self,

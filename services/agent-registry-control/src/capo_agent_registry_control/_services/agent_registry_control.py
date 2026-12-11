@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.agentregistrycontrol#AgentRegistryControl``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -44,6 +47,12 @@ from capo_agent_registry_control._services._pipeline import (
     log_operation,
     rate_limit,
     retry,
+)
+from capo_agent_registry_control._waiters import path_matches
+from capo_agent_registry_control.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -1223,6 +1232,74 @@ class AgentRegistryControlClient:
         response.response.close()
         return response.output
 
+    def wait_until_registry_record_approved(
+        self,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
+        record_id: "capo_agent_registry_control.types.record_identifier.RecordIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.get_registry_record_response.GetRegistryRecordResponse":
+        """Wait for registry_record_approved.
+
+        Args:
+            registry_id: <p>The identifier of the registry containing the record (ARN or ID)</p>
+            record_id: <p>The identifier of the registry record to retrieve (ARN or ID)</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_agent_registry_control.types.get_registry_record_response.GetRegistryRecordResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_registry_record(  # noqa: F841
+                    registry_id, record_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "APPROVED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "REJECTED"
+            ):
+                raise WaiterFailedError(
+                    "registry_record_approved",
+                    "output status stringEquals REJECTED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "registry_record_approved",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "registry_record_approved",
+                    "output status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("registry_record_approved", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_registry_record(
         self,
         registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
@@ -1940,6 +2017,72 @@ class AgentRegistryControlClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_registry_ready(
+        self,
+        registry_id: "capo_agent_registry_control.types.registry_identifier.RegistryIdentifier",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AgentRegistryControlClientConfig] = None,
+    ) -> "capo_agent_registry_control.types.get_registry_response.GetRegistryResponse":
+        """Wait for registry_ready.
+
+        Args:
+            registry_id: <p>The identifier of the registry to retrieve (ARN or ID)</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_agent_registry_control.types.get_registry_response.GetRegistryResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_registry(  # noqa: F841
+                    registry_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "registry_ready",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "registry_ready",
+                    "output status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "DELETE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "registry_ready",
+                    "output status stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("registry_ready", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_registry(
         self,

@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.route53#AWSDnsV20130401``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_route_53._auth._signers
 import capo_route_53._auth._sigv4
+from capo_route_53._async import anysleep
 from capo_route_53._auth._identity import Credentials
 from capo_route_53._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_route_53._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_route_53._waiters import path_matches
+from capo_route_53.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_route_53.types.accelerated_recovery_enabled
@@ -2331,6 +2337,53 @@ class AsyncRoute53Client:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_resource_record_sets_changed(
+        self,
+        id: "capo_route_53.types.change_id.ChangeId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+    ) -> "capo_route_53.types.get_change_response.GetChangeResponse":
+        """Wait for resource_record_sets_changed.
+
+        Args:
+            id: <p>The ID of the change batch request. The value that you specify here is the value that <code>ChangeResourceRecordSets</code> returned in the <code>Id</code> element when you submitted the request.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route_53.types.get_change_response.GetChangeResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_change(  # noqa: F841
+                    id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("change_info.status", op_output),
+                "stringEquals",
+                "INSYNC",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("resource_record_sets_changed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def get_checker_ip_ranges(
         self, *, config_overrides: Optional[AsyncRoute53ClientConfig] = None
     ) -> (
@@ -2657,6 +2710,130 @@ class AsyncRoute53Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_health_check_source_created(
+        self,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+    ) -> "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse":
+        """Wait for health_check_source_created.
+
+        Args:
+            health_check_source_id: <p>The ID of the health check source that you want to get information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_health_check_source(  # noqa: F841
+                    health_check_source_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "health_check_source.health_check_source_status", op_output
+                ),
+                "stringEquals",
+                "CREATE_COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "health_check_source.health_check_source_status", op_output
+                ),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "health_check_source_created",
+                    "output HealthCheckSource.HealthCheckSourceStatus stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "NoSuchHealthCheckSource":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("health_check_source_created", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_health_check_source_deleted(
+        self,
+        health_check_source_id: "capo_route_53.types.health_check_source_id.HealthCheckSourceId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRoute53ClientConfig] = None,
+    ) -> "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse | ServiceError":
+        """Wait for health_check_source_deleted.
+
+        Args:
+            health_check_source_id: <p>The ID of the health check source that you want to get information about.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_route_53.types.get_health_check_source_response.GetHealthCheckSourceResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_health_check_source(  # noqa: F841
+                    health_check_source_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "NoSuchHealthCheckSource":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "health_check_source.health_check_source_status", op_output
+                ),
+                "stringEquals",
+                "DELETE_COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search(
+                    "health_check_source.health_check_source_status", op_output
+                ),
+                "stringEquals",
+                "DELETE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "health_check_source_deleted",
+                    "output HealthCheckSource.HealthCheckSourceStatus stringEquals DELETE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("health_check_source_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_health_check_status(
         self,

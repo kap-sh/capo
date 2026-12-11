@@ -1,11 +1,14 @@
 """Generated from Smithy shape ``com.amazonaws.healthlake#HealthLake``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -35,6 +38,8 @@ from capo_healthlake._services._pipeline import (
     retry,
     watch_event_stream,
 )
+from capo_healthlake._waiters import path_matches
+from capo_healthlake.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_healthlake.types.agent_input_message
@@ -605,6 +610,75 @@ class HealthLakeClient:
         response.response.close()
         return response.output
 
+    def wait_until_data_transformation_job_completed(
+        self,
+        job_id: "capo_healthlake.types.data_transformation_job_id.DataTransformationJobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[HealthLakeClientConfig] = None,
+    ) -> "capo_healthlake.types.describe_data_transformation_job_response.DescribeDataTransformationJobResponse":
+        """Wait for data_transformation_job_completed.
+
+        Args:
+            job_id: <p>The unique identifier of the data transformation job to describe.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_healthlake.types.describe_data_transformation_job_response.DescribeDataTransformationJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_data_transformation_job(  # noqa: F841
+                    job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("transformation_job_properties.job_status", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("transformation_job_properties.job_status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_ERRORS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("transformation_job_properties.job_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "data_transformation_job_completed",
+                    "output TransformationJobProperties.JobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ResourceNotFoundException":
+                raise WaiterFailedError(
+                    "data_transformation_job_completed",
+                    "errorType=ResourceNotFoundException (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "data_transformation_job_completed", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_fhir_datastore(
         self,
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
@@ -652,6 +726,118 @@ class HealthLakeClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_fhir_datastore_active(
+        self,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[HealthLakeClientConfig] = None,
+    ) -> "capo_healthlake.types.describe_fhir_datastore_response.DescribeFHIRDatastoreResponse":
+        """Wait for fhir_datastore_active.
+
+        Args:
+            datastore_id: <p>The data store identifier.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_healthlake.types.describe_fhir_datastore_response.DescribeFHIRDatastoreResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_fhir_datastore(  # noqa: F841
+                    datastore_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("datastore_properties.datastore_status", op_output),
+                "stringEquals",
+                "ACTIVE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("datastore_properties.datastore_status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "fhir_datastore_active",
+                    "output DatastoreProperties.DatastoreStatus stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("datastore_properties.datastore_status", op_output),
+                "stringEquals",
+                "DELETED",
+            ):
+                raise WaiterFailedError(
+                    "fhir_datastore_active",
+                    "output DatastoreProperties.DatastoreStatus stringEquals DELETED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fhir_datastore_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_fhir_datastore_deleted(
+        self,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 120,
+        config_overrides: Optional[HealthLakeClientConfig] = None,
+    ) -> "capo_healthlake.types.describe_fhir_datastore_response.DescribeFHIRDatastoreResponse":
+        """Wait for fhir_datastore_deleted.
+
+        Args:
+            datastore_id: <p>The data store identifier.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_healthlake.types.describe_fhir_datastore_response.DescribeFHIRDatastoreResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_fhir_datastore(  # noqa: F841
+                    datastore_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("datastore_properties.datastore_status", op_output),
+                "stringEquals",
+                "DELETED",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fhir_datastore_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_fhir_export_job(
         self,
@@ -704,6 +890,88 @@ class HealthLakeClient:
         response.response.close()
         return response.output
 
+    def wait_until_fhir_export_job_completed(
+        self,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
+        job_id: "capo_healthlake.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 120,
+        config_overrides: Optional[HealthLakeClientConfig] = None,
+    ) -> "capo_healthlake.types.describe_fhir_export_job_response.DescribeFHIRExportJobResponse":
+        """Wait for fhir_export_job_completed.
+
+        Args:
+            datastore_id: <p>The data store identifier from which FHIR data is being exported from.</p>
+            job_id: <p>The export job identifier.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_healthlake.types.describe_fhir_export_job_response.DescribeFHIRExportJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_fhir_export_job(  # noqa: F841
+                    datastore_id, job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("export_job_properties.job_status", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("export_job_properties.job_status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_ERRORS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("export_job_properties.job_status", op_output),
+                "stringEquals",
+                "CANCEL_COMPLETED",
+            ):
+                raise WaiterFailedError(
+                    "fhir_export_job_completed",
+                    "output ExportJobProperties.JobStatus stringEquals CANCEL_COMPLETED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("export_job_properties.job_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "fhir_export_job_completed",
+                    "output ExportJobProperties.JobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("export_job_properties.job_status", op_output),
+                "stringEquals",
+                "CANCEL_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "fhir_export_job_completed",
+                    "output ExportJobProperties.JobStatus stringEquals CANCEL_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fhir_export_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def describe_fhir_import_job(
         self,
         datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
@@ -754,6 +1022,70 @@ class HealthLakeClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_fhir_import_job_completed(
+        self,
+        datastore_id: "capo_healthlake.types.datastore_id.DatastoreId",
+        job_id: "capo_healthlake.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 120,
+        max_delay: float = 120,
+        config_overrides: Optional[HealthLakeClientConfig] = None,
+    ) -> "capo_healthlake.types.describe_fhir_import_job_response.DescribeFHIRImportJobResponse":
+        """Wait for fhir_import_job_completed.
+
+        Args:
+            datastore_id: <p>The data store identifier.</p>
+            job_id: <p>The import job identifier.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_healthlake.types.describe_fhir_import_job_response.DescribeFHIRImportJobResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_fhir_import_job(  # noqa: F841
+                    datastore_id, job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("import_job_properties.job_status", op_output),
+                "stringEquals",
+                "COMPLETED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("import_job_properties.job_status", op_output),
+                "stringEquals",
+                "COMPLETED_WITH_ERRORS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("import_job_properties.job_status", op_output),
+                "stringEquals",
+                "FAILED",
+            ):
+                raise WaiterFailedError(
+                    "fhir_import_job_completed",
+                    "output ImportJobProperties.JobStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fhir_import_job_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_data_transformation_profile(
         self,

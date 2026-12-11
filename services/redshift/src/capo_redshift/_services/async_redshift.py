@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.redshift#RedshiftServiceVersion20121201``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_redshift._auth._signers
 import capo_redshift._auth._sigv4
+from capo_redshift._async import anysleep
 from capo_redshift._auth._identity import Credentials
 from capo_redshift._auth._providers import (
     CredentialsProvider,
@@ -32,6 +36,8 @@ from capo_redshift._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_redshift._waiters import path_matches
+from capo_redshift.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_redshift.types.accept_reserved_node_exchange_input_message
@@ -4390,6 +4396,232 @@ class AsyncRedshiftClient:
             if not _token:
                 break
 
+    async def wait_until_cluster_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRedshiftClientConfig] = None,
+        cluster_identifier: Optional["capo_redshift.types.string.String"] = None,
+        max_records: Optional[
+            "capo_redshift.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_redshift.types.string.String"] = None,
+        tag_keys: Optional["capo_redshift.types.tag_key_list.TagKeyList"] = None,
+        tag_values: Optional["capo_redshift.types.tag_value_list.TagValueList"] = None,
+    ) -> "capo_redshift.types.clusters_message.ClustersMessage":
+        """Wait for cluster_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_identifier: <p>The unique identifier of a cluster whose properties you are requesting. This parameter is case sensitive.</p> <p>The default is that all clusters defined for an account are returned.</p>
+            max_records: <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified <code>MaxRecords</code> value, a value is returned in a <code>marker</code> field of the response. You can retrieve the next set of records by retrying the command with the returned marker value. </p> <p>Default: <code>100</code> </p> <p>Constraints: minimum 20, maximum 100.</p>
+            marker: <p>An optional parameter that specifies the starting point to return a set of response records. When the results of a <a>DescribeClusters</a> request exceed the value specified in <code>MaxRecords</code>, Amazon Web Services returns a value in the <code>Marker</code> field of the response. You can retrieve the next set of response records by providing the returned marker value in the <code>Marker</code> parameter and retrying the request. </p> <p>Constraints: You can specify either the <b>ClusterIdentifier</b> parameter or the <b>Marker</b> parameter, but not both. </p>
+            tag_keys: <p>A tag key or keys for which you want to return all matching clusters that are associated with the specified key or keys. For example, suppose that you have clusters that are tagged with keys called <code>owner</code> and <code>environment</code>. If you specify both of these tag keys in the request, Amazon Redshift returns a response with the clusters that have either or both of these tag keys associated with them.</p>
+            tag_values: <p>A tag value or values for which you want to return all matching clusters that are associated with the specified tag value or values. For example, suppose that you have clusters that are tagged with values called <code>admin</code> and <code>test</code>. If you specify both of these tag values in the request, Amazon Redshift returns a response with the clusters that have either or both of these tag values associated with them.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_redshift.types.clusters_message.ClustersMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cluster_identifier=cluster_identifier,
+                    max_records=max_records,
+                    marker=marker,
+                    tag_keys=tag_keys,
+                    tag_values=tag_values,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("clusters[].cluster_status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("clusters[].cluster_status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "cluster_available",
+                    "output Clusters[].ClusterStatus anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None and op_error.code == "ClusterNotFound":
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_cluster_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRedshiftClientConfig] = None,
+        cluster_identifier: Optional["capo_redshift.types.string.String"] = None,
+        max_records: Optional[
+            "capo_redshift.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_redshift.types.string.String"] = None,
+        tag_keys: Optional["capo_redshift.types.tag_key_list.TagKeyList"] = None,
+        tag_values: Optional["capo_redshift.types.tag_value_list.TagValueList"] = None,
+    ) -> ServiceError:
+        """Wait for cluster_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_identifier: <p>The unique identifier of a cluster whose properties you are requesting. This parameter is case sensitive.</p> <p>The default is that all clusters defined for an account are returned.</p>
+            max_records: <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified <code>MaxRecords</code> value, a value is returned in a <code>marker</code> field of the response. You can retrieve the next set of records by retrying the command with the returned marker value. </p> <p>Default: <code>100</code> </p> <p>Constraints: minimum 20, maximum 100.</p>
+            marker: <p>An optional parameter that specifies the starting point to return a set of response records. When the results of a <a>DescribeClusters</a> request exceed the value specified in <code>MaxRecords</code>, Amazon Web Services returns a value in the <code>Marker</code> field of the response. You can retrieve the next set of response records by providing the returned marker value in the <code>Marker</code> parameter and retrying the request. </p> <p>Constraints: You can specify either the <b>ClusterIdentifier</b> parameter or the <b>Marker</b> parameter, but not both. </p>
+            tag_keys: <p>A tag key or keys for which you want to return all matching clusters that are associated with the specified key or keys. For example, suppose that you have clusters that are tagged with keys called <code>owner</code> and <code>environment</code>. If you specify both of these tag keys in the request, Amazon Redshift returns a response with the clusters that have either or both of these tag keys associated with them.</p>
+            tag_values: <p>A tag value or values for which you want to return all matching clusters that are associated with the specified tag value or values. For example, suppose that you have clusters that are tagged with values called <code>admin</code> and <code>test</code>. If you specify both of these tag values in the request, Amazon Redshift returns a response with the clusters that have either or both of these tag values associated with them.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_redshift.types.clusters_message.ClustersMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cluster_identifier=cluster_identifier,
+                    max_records=max_records,
+                    marker=marker,
+                    tag_keys=tag_keys,
+                    tag_values=tag_values,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ClusterNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("clusters[].cluster_status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "cluster_deleted",
+                    "output Clusters[].ClusterStatus anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("clusters[].cluster_status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "cluster_deleted",
+                    "output Clusters[].ClusterStatus anyStringEquals modifying (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_cluster_restored(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 60,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRedshiftClientConfig] = None,
+        cluster_identifier: Optional["capo_redshift.types.string.String"] = None,
+        max_records: Optional[
+            "capo_redshift.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_redshift.types.string.String"] = None,
+        tag_keys: Optional["capo_redshift.types.tag_key_list.TagKeyList"] = None,
+        tag_values: Optional["capo_redshift.types.tag_value_list.TagValueList"] = None,
+    ) -> "capo_redshift.types.clusters_message.ClustersMessage":
+        """Wait for cluster_restored.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_identifier: <p>The unique identifier of a cluster whose properties you are requesting. This parameter is case sensitive.</p> <p>The default is that all clusters defined for an account are returned.</p>
+            max_records: <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified <code>MaxRecords</code> value, a value is returned in a <code>marker</code> field of the response. You can retrieve the next set of records by retrying the command with the returned marker value. </p> <p>Default: <code>100</code> </p> <p>Constraints: minimum 20, maximum 100.</p>
+            marker: <p>An optional parameter that specifies the starting point to return a set of response records. When the results of a <a>DescribeClusters</a> request exceed the value specified in <code>MaxRecords</code>, Amazon Web Services returns a value in the <code>Marker</code> field of the response. You can retrieve the next set of response records by providing the returned marker value in the <code>Marker</code> parameter and retrying the request. </p> <p>Constraints: You can specify either the <b>ClusterIdentifier</b> parameter or the <b>Marker</b> parameter, but not both. </p>
+            tag_keys: <p>A tag key or keys for which you want to return all matching clusters that are associated with the specified key or keys. For example, suppose that you have clusters that are tagged with keys called <code>owner</code> and <code>environment</code>. If you specify both of these tag keys in the request, Amazon Redshift returns a response with the clusters that have either or both of these tag keys associated with them.</p>
+            tag_values: <p>A tag value or values for which you want to return all matching clusters that are associated with the specified tag value or values. For example, suppose that you have clusters that are tagged with values called <code>admin</code> and <code>test</code>. If you specify both of these tag values in the request, Amazon Redshift returns a response with the clusters that have either or both of these tag values associated with them.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_redshift.types.clusters_message.ClustersMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_clusters(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cluster_identifier=cluster_identifier,
+                    max_records=max_records,
+                    marker=marker,
+                    tag_keys=tag_keys,
+                    tag_values=tag_values,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("clusters[].restore_status.status", op_output),
+                "allStringEquals",
+                "completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("clusters[].cluster_status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "cluster_restored",
+                    "output Clusters[].ClusterStatus anyStringEquals deleting (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("cluster_restored", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_cluster_security_groups(
         self,
         *,
@@ -4643,6 +4875,116 @@ class AsyncRedshiftClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    async def wait_until_snapshot_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncRedshiftClientConfig] = None,
+        cluster_identifier: Optional["capo_redshift.types.string.String"] = None,
+        snapshot_identifier: Optional["capo_redshift.types.string.String"] = None,
+        snapshot_arn: Optional["capo_redshift.types.string.String"] = None,
+        snapshot_type: Optional["capo_redshift.types.string.String"] = None,
+        start_time: Optional["capo_redshift.types.t_stamp.TStamp"] = None,
+        end_time: Optional["capo_redshift.types.t_stamp.TStamp"] = None,
+        max_records: Optional[
+            "capo_redshift.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_redshift.types.string.String"] = None,
+        owner_account: Optional["capo_redshift.types.string.String"] = None,
+        tag_keys: Optional["capo_redshift.types.tag_key_list.TagKeyList"] = None,
+        tag_values: Optional["capo_redshift.types.tag_value_list.TagValueList"] = None,
+        cluster_exists: Optional[
+            "capo_redshift.types.boolean_optional.BooleanOptional"
+        ] = None,
+        sorting_entities: Optional[
+            "capo_redshift.types.snapshot_sorting_entity_list.SnapshotSortingEntityList"
+        ] = None,
+    ) -> "capo_redshift.types.snapshot_message.SnapshotMessage":
+        """Wait for snapshot_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            cluster_identifier: <p>The identifier of the cluster which generated the requested snapshots.</p>
+            snapshot_identifier: <p>The snapshot identifier of the snapshot about which to return information.</p>
+            snapshot_arn: <p>The Amazon Resource Name (ARN) of the snapshot associated with the message to describe cluster snapshots.</p>
+            snapshot_type: <p>The type of snapshots for which you are requesting information. By default, snapshots of all types are returned.</p> <p>Valid Values: <code>automated</code> | <code>manual</code> </p>
+            start_time: <p>A value that requests only snapshots created at or after the specified time. The time value is specified in ISO 8601 format. For more information about ISO 8601, go to the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO8601 Wikipedia page.</a> </p> <p>Example: <code>2012-07-16T18:00:00Z</code> </p>
+            end_time: <p>A time value that requests only snapshots created at or before the specified time. The time value is specified in ISO 8601 format. For more information about ISO 8601, go to the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO8601 Wikipedia page.</a> </p> <p>Example: <code>2012-07-16T18:00:00Z</code> </p>
+            max_records: <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified <code>MaxRecords</code> value, a value is returned in a <code>marker</code> field of the response. You can retrieve the next set of records by retrying the command with the returned marker value. </p> <p>Default: <code>100</code> </p> <p>Constraints: minimum 20, maximum 100.</p>
+            marker: <p>An optional parameter that specifies the starting point to return a set of response records. When the results of a <a>DescribeClusterSnapshots</a> request exceed the value specified in <code>MaxRecords</code>, Amazon Web Services returns a value in the <code>Marker</code> field of the response. You can retrieve the next set of response records by providing the returned marker value in the <code>Marker</code> parameter and retrying the request. </p>
+            owner_account: <p>The Amazon Web Services account used to create or copy the snapshot. Use this field to filter the results to snapshots owned by a particular account. To describe snapshots you own, either specify your Amazon Web Services account, or do not specify the parameter.</p>
+            tag_keys: <p>A tag key or keys for which you want to return all matching cluster snapshots that are associated with the specified key or keys. For example, suppose that you have snapshots that are tagged with keys called <code>owner</code> and <code>environment</code>. If you specify both of these tag keys in the request, Amazon Redshift returns a response with the snapshots that have either or both of these tag keys associated with them.</p>
+            tag_values: <p>A tag value or values for which you want to return all matching cluster snapshots that are associated with the specified tag value or values. For example, suppose that you have snapshots that are tagged with values called <code>admin</code> and <code>test</code>. If you specify both of these tag values in the request, Amazon Redshift returns a response with the snapshots that have either or both of these tag values associated with them.</p>
+            cluster_exists: <p>A value that indicates whether to return snapshots only for an existing cluster. You can perform table-level restore only by using a snapshot of an existing cluster, that is, a cluster that has not been deleted. Values for this parameter work as follows: </p> <ul> <li> <p>If <code>ClusterExists</code> is set to <code>true</code>, <code>ClusterIdentifier</code> is required.</p> </li> <li> <p>If <code>ClusterExists</code> is set to <code>false</code> and <code>ClusterIdentifier</code> isn't specified, all snapshots associated with deleted clusters (orphaned snapshots) are returned. </p> </li> <li> <p>If <code>ClusterExists</code> is set to <code>false</code> and <code>ClusterIdentifier</code> is specified for a deleted cluster, snapshots associated with that cluster are returned.</p> </li> <li> <p>If <code>ClusterExists</code> is set to <code>false</code> and <code>ClusterIdentifier</code> is specified for an existing cluster, no snapshots are returned. </p> </li> </ul>
+            sorting_entities: <p></p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_redshift.types.snapshot_message.SnapshotMessage | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_cluster_snapshots(  # noqa: F841
+                    config_overrides=config_overrides,
+                    cluster_identifier=cluster_identifier,
+                    snapshot_identifier=snapshot_identifier,
+                    snapshot_arn=snapshot_arn,
+                    snapshot_type=snapshot_type,
+                    start_time=start_time,
+                    end_time=end_time,
+                    max_records=max_records,
+                    marker=marker,
+                    owner_account=owner_account,
+                    tag_keys=tag_keys,
+                    tag_values=tag_values,
+                    cluster_exists=cluster_exists,
+                    sorting_entities=sorting_entities,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("snapshots[].status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("snapshots[].status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "snapshot_available",
+                    "output Snapshots[].Status anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("snapshots[].status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "snapshot_available",
+                    "output Snapshots[].Status anyStringEquals deleted (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("snapshot_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def describe_cluster_subnet_groups(
         self,

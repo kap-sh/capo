@@ -1,15 +1,19 @@
 """Generated from Smithy shape ``com.amazonaws.codegurureviewer#AWSGuruFrontendService``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_codeguru_reviewer._auth._signers
 import capo_codeguru_reviewer._auth._sigv4
+from capo_codeguru_reviewer._async import anysleep
 from capo_codeguru_reviewer._auth._identity import Credentials
 from capo_codeguru_reviewer._auth._providers import (
     CredentialsProvider,
@@ -32,6 +36,12 @@ from capo_codeguru_reviewer._services._pipeline import (
     alog_operation,
     arate_limit,
     aretry,
+)
+from capo_codeguru_reviewer._waiters import path_matches
+from capo_codeguru_reviewer.errors import (
+    ServiceError,
+    WaiterFailedError,
+    WaiterTimeoutError,
 )
 
 if TYPE_CHECKING:
@@ -389,6 +399,68 @@ class AsyncCodeGuruReviewerClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_code_review_completed(
+        self,
+        code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCodeGuruReviewerClientConfig] = None,
+    ) -> "capo_codeguru_reviewer.types.describe_code_review_response.DescribeCodeReviewResponse":
+        """Wait until a code review is complete.
+
+        Args:
+            code_review_arn: <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_CodeReview.html">CodeReview</a> object. </p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_codeguru_reviewer.types.describe_code_review_response.DescribeCodeReviewResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_code_review(  # noqa: F841
+                    code_review_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("code_review.state", op_output),
+                "stringEquals",
+                "Completed",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("code_review.state", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "code_review_completed",
+                    "output CodeReview.State stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("code_review.state", op_output),
+                "stringEquals",
+                "Pending",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("code_review_completed", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def describe_recommendation_feedback(
         self,
         code_review_arn: "capo_codeguru_reviewer.types.arn.Arn",
@@ -495,6 +567,70 @@ class AsyncCodeGuruReviewerClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_repository_association_succeeded(
+        self,
+        association_arn: "capo_codeguru_reviewer.types.association_arn.AssociationArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncCodeGuruReviewerClientConfig] = None,
+    ) -> "capo_codeguru_reviewer.types.describe_repository_association_response.DescribeRepositoryAssociationResponse":
+        """Wait until a repository association is complete.
+
+        Args:
+            association_arn: <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_RepositoryAssociation.html">RepositoryAssociation</a> object. You can retrieve this ARN by calling <a href="https://docs.aws.amazon.com/codeguru/latest/reviewer-api/API_ListRepositoryAssociations.html">ListRepositoryAssociations</a>.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_codeguru_reviewer.types.describe_repository_association_response.DescribeRepositoryAssociationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.describe_repository_association(  # noqa: F841
+                    association_arn, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("repository_association.state", op_output),
+                "stringEquals",
+                "Associated",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("repository_association.state", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "repository_association_succeeded",
+                    "output RepositoryAssociation.State stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("repository_association.state", op_output),
+                "stringEquals",
+                "Associating",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "repository_association_succeeded", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def disassociate_repository(
         self,

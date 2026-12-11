@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.transfer#TransferService``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -49,6 +52,8 @@ from capo_transfer._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_transfer._waiters import path_matches
+from capo_transfer.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_transfer.types.agreement_id
@@ -3790,6 +3795,114 @@ class TransferClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_server_offline(
+        self,
+        server_id: "capo_transfer.types.server_id.ServerId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 3600,
+        config_overrides: Optional[TransferClientConfig] = None,
+    ) -> "capo_transfer.types.describe_server_response.DescribeServerResponse":
+        """Wait for server_offline.
+
+        Args:
+            server_id: <p>A system-assigned unique identifier for a server.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transfer.types.describe_server_response.DescribeServerResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_server(  # noqa: F841
+                    server_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("server.state", op_output), "stringEquals", "OFFLINE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("server.state", op_output),
+                "stringEquals",
+                "STOP_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "server_offline",
+                    "output Server.State stringEquals STOP_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("server_offline", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_server_online(
+        self,
+        server_id: "capo_transfer.types.server_id.ServerId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 3600,
+        config_overrides: Optional[TransferClientConfig] = None,
+    ) -> "capo_transfer.types.describe_server_response.DescribeServerResponse":
+        """Wait for server_online.
+
+        Args:
+            server_id: <p>A system-assigned unique identifier for a server.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_transfer.types.describe_server_response.DescribeServerResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_server(  # noqa: F841
+                    server_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("server.state", op_output), "stringEquals", "ONLINE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("server.state", op_output),
+                "stringEquals",
+                "START_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "server_online",
+                    "output Server.State stringEquals START_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("server_online", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_server(
         self,

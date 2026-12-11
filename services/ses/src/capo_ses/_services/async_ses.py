@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.ses#SimpleEmailService``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_ses._auth._signers
 import capo_ses._auth._sigv4
+from capo_ses._async import anysleep
 from capo_ses._auth._identity import Credentials
 from capo_ses._auth._providers import (
     CredentialsProvider,
@@ -32,6 +36,8 @@ from capo_ses._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_ses._waiters import path_matches
+from capo_ses.errors import ServiceError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_ses.types.address
@@ -1914,6 +1920,55 @@ class AsyncSESClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_identity_exists(
+        self,
+        identities: "capo_ses.types.identity_list.IdentityList",
+        *,
+        max_wait_time: float,
+        min_delay: float = 3,
+        max_delay: float = 120,
+        config_overrides: Optional[AsyncSESClientConfig] = None,
+    ) -> "capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse":
+        """Wait for identity_exists.
+
+        Args:
+            identities: <p>A list of identities.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_ses.types.get_identity_verification_attributes_response.GetIdentityVerificationAttributesResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_identity_verification_attributes(  # noqa: F841
+                    identities, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search(
+                    "verification_attributes.*.verification_status", op_output
+                ),
+                "allStringEquals",
+                "Success",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("identity_exists", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def get_send_quota(
         self, *, config_overrides: Optional[AsyncSESClientConfig] = None

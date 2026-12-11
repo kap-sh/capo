@@ -1,10 +1,13 @@
 """Generated from Smithy shape ``com.amazonaws.deadline#Deadline``."""
 
+import random
+import time
 import uuid
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -38,6 +41,8 @@ from capo_deadline._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_deadline._waiters import path_matches
+from capo_deadline.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_deadline.types.aggregation_id
@@ -1310,6 +1315,57 @@ class deadlineClient:
         response.response.close()
         return response.output
 
+    def wait_until_queue_fleet_association_stopped(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        fleet_id: "capo_deadline.types.fleet_id.FleetId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 600,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse":
+        """Wait until a QueueFleetAssociation is stopped. Use this after setting the status to STOP_SCHEDULING_AND_COMPLETE_TASKS or STOP_SCHEDULING_AND_CANCEL_TASKS to wait for a QueueFleetAssociation to reach STOPPED
+
+        Args:
+            farm_id: The farm ID of the farm that contains the queue-fleet association.
+            queue_id: The queue ID for the queue-fleet association.
+            fleet_id: The fleet ID for the queue-fleet association.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_queue_fleet_association_response.GetQueueFleetAssociationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_queue_fleet_association(  # noqa: F841
+                    farm_id, queue_id, fleet_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STOPPED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "queue_fleet_association_stopped", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def get_queue_limit_association(
         self,
         farm_id: "capo_deadline.types.farm_id.FarmId",
@@ -1364,6 +1420,57 @@ class deadlineClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_queue_limit_association_stopped(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        limit_id: "capo_deadline.types.limit_id.LimitId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 600,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_queue_limit_association_response.GetQueueLimitAssociationResponse":
+        """Wait until a QueueLimitAssociation is stopped. Use this after setting the status to STOP_LIMIT_USAGE_AND_COMPLETE_TASKS or STOP_LIMIT_USAGE_AND_CANCEL_TASKS to wait for a QueueLimitAssociation to reach STOPPED
+
+        Args:
+            farm_id: The unique identifier of the farm that contains the associated queue and limit.
+            queue_id: The unique identifier of the queue associated with the limit.
+            limit_id: The unique identifier of the limit associated with the queue.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_queue_limit_association_response.GetQueueLimitAssociationResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_queue_limit_association(  # noqa: F841
+                    farm_id, queue_id, limit_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "STOPPED"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError(
+                    "queue_limit_association_stopped", max_wait_time
+                )
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def get_sessions_statistics_aggregation(
         self,
@@ -4247,6 +4354,67 @@ class deadlineClient:
         response.response.close()
         return response.output
 
+    def wait_until_fleet_active(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        fleet_id: "capo_deadline.types.fleet_id.FleetId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 5,
+        max_delay: float = 900,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_fleet_response.GetFleetResponse":
+        """Wait until a Fleet is activated. Use this after invoking CreateFleet or UpdateFleet.
+
+        Args:
+            farm_id: The farm ID of the farm in the fleet.
+            fleet_id: The fleet ID of the fleet to get.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_fleet_response.GetFleetResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_fleet(  # noqa: F841
+                    farm_id, fleet_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "ACTIVE"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "CREATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "fleet_active",
+                    "output status stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "UPDATE_FAILED"
+            ):
+                raise WaiterFailedError(
+                    "fleet_active",
+                    "output status stringEquals UPDATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("fleet_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_fleet(
         self,
         farm_id: "capo_deadline.types.farm_id.FarmId",
@@ -5861,6 +6029,102 @@ class deadlineClient:
         response.response.close()
         return response.output
 
+    def wait_until_queue_scheduling_blocked(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 300,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_queue_response.GetQueueResponse":
+        """Wait for queue_scheduling_blocked.
+
+        Args:
+            farm_id: The farm ID of the farm in the queue.
+            queue_id: The queue ID for the queue to retrieve.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_queue_response.GetQueueResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_queue(  # noqa: F841
+                    farm_id, queue_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output),
+                "stringEquals",
+                "SCHEDULING_BLOCKED",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("queue_scheduling_blocked", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_queue_scheduling(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 700,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_queue_response.GetQueueResponse":
+        """Wait for queue_scheduling.
+
+        Args:
+            farm_id: The farm ID of the farm in the queue.
+            queue_id: The queue ID for the queue to retrieve.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_queue_response.GetQueueResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_queue(  # noqa: F841
+                    farm_id, queue_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "SCHEDULING"
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("queue_scheduling", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
     def update_queue(
         self,
         farm_id: "capo_deadline.types.farm_id.FarmId",
@@ -7171,6 +7435,272 @@ class deadlineClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_job_create_complete(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        job_id: "capo_deadline.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 120,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_job_response.GetJobResponse":
+        """Wait until a job is created. Use this after invoking CreateJob.
+
+        Args:
+            farm_id: The farm ID of the farm in the job.
+            queue_id: The queue ID associated with the job.
+            job_id: The job ID.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_job_response.GetJobResponse | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_job(  # noqa: F841
+                    farm_id, queue_id, job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "CREATE_COMPLETE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "UPDATE_IN_PROGRESS",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "UPDATE_FAILED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "UPDATE_SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "UPLOAD_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "job_create_complete",
+                    "output lifecycleStatus stringEquals UPLOAD_FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "CREATE_FAILED",
+            ):
+                raise WaiterFailedError(
+                    "job_create_complete",
+                    "output lifecycleStatus stringEquals CREATE_FAILED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("job_create_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_job_complete(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        job_id: "capo_deadline.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 3600,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_job_response.GetJobResponse":
+        """Wait until a job reaches any terminal status. Waits up to 1 hour by default.
+
+        Args:
+            farm_id: The farm ID of the farm in the job.
+            queue_id: The queue ID associated with the job.
+            job_id: The job ID.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_job_response.GetJobResponse | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_job(  # noqa: F841
+                    farm_id, queue_id, job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output), "stringEquals", "FAILED"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "CANCELED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "SUSPENDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "NOT_COMPATIBLE",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "ARCHIVED",
+            ):
+                return op_output
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("job_complete", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_job_succeeded(
+        self,
+        farm_id: "capo_deadline.types.farm_id.FarmId",
+        queue_id: "capo_deadline.types.queue_id.QueueId",
+        job_id: "capo_deadline.types.job_id.JobId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 15,
+        max_delay: float = 3600,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_job_response.GetJobResponse":
+        """Wait until a job has succeeded. Fails if the job reaches a non-successful terminal status. Waits up to 1 hour by default.
+
+        Args:
+            farm_id: The farm ID of the farm in the job.
+            queue_id: The queue ID associated with the job.
+            job_id: The job ID.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_job_response.GetJobResponse | None" = (
+                None
+            )
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_job(  # noqa: F841
+                    farm_id, queue_id, job_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "SUCCEEDED",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output), "stringEquals", "FAILED"
+            ):
+                raise WaiterFailedError(
+                    "job_succeeded",
+                    "output taskRunStatus stringEquals FAILED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "CANCELED",
+            ):
+                raise WaiterFailedError(
+                    "job_succeeded",
+                    "output taskRunStatus stringEquals CANCELED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "SUSPENDED",
+            ):
+                raise WaiterFailedError(
+                    "job_succeeded",
+                    "output taskRunStatus stringEquals SUSPENDED (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("task_run_status", op_output),
+                "stringEquals",
+                "NOT_COMPATIBLE",
+            ):
+                raise WaiterFailedError(
+                    "job_succeeded",
+                    "output taskRunStatus stringEquals NOT_COMPATIBLE (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("lifecycle_status", op_output),
+                "stringEquals",
+                "ARCHIVED",
+            ):
+                raise WaiterFailedError(
+                    "job_succeeded",
+                    "output lifecycleStatus stringEquals ARCHIVED (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("job_succeeded", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def update_job(
         self,
@@ -8906,6 +9436,108 @@ class deadlineClient:
         )
         response.response.close()
         return response.output
+
+    def wait_until_license_endpoint_valid(
+        self,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 1140,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> "capo_deadline.types.get_license_endpoint_response.GetLicenseEndpointResponse":
+        """Wait until a LicenseEndpoint is Ready. Use this after invoking CreateLicenseEndpoint.
+
+        Args:
+            license_endpoint_id: The license endpoint ID.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_license_endpoint_response.GetLicenseEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_license_endpoint(  # noqa: F841
+                    license_endpoint_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "READY"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "NOT_READY"
+            ):
+                raise WaiterFailedError(
+                    "license_endpoint_valid",
+                    "output status stringEquals NOT_READY (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("license_endpoint_valid", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_license_endpoint_deleted(
+        self,
+        license_endpoint_id: "capo_deadline.types.license_endpoint_id.LicenseEndpointId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 10,
+        max_delay: float = 2340,
+        config_overrides: Optional[deadlineClientConfig] = None,
+    ) -> ServiceError:
+        """Wait until a LicenseEndpoint is Deleted. Use this after invoking DeleteLicenseEndpoint.
+
+        Args:
+            license_endpoint_id: The license endpoint ID.
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_deadline.types.get_license_endpoint_response.GetLicenseEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_license_endpoint(  # noqa: F841
+                    license_endpoint_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("status", op_output), "stringEquals", "NOT_READY"
+            ):
+                raise WaiterFailedError(
+                    "license_endpoint_deleted",
+                    "output status stringEquals NOT_READY (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("license_endpoint_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def delete_license_endpoint(
         self,

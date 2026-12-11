@@ -216,8 +216,11 @@ nav = [
       "sync-client/paginators/iter_list_workspaces.md",
     ] },
     { "Waiters" = [
+      "sync-client/waiters/wait_until_asset_active.md",
+      "sync-client/waiters/wait_until_asset_model_active.md",
       "sync-client/waiters/wait_until_asset_model_not_exists.md",
       "sync-client/waiters/wait_until_asset_not_exists.md",
+      "sync-client/waiters/wait_until_portal_active.md",
       "sync-client/waiters/wait_until_portal_not_exists.md",
     ] },
   ] },
@@ -421,8 +424,11 @@ nav = [
       "async-client/paginators/iter_list_workspaces.md",
     ] },
     { "Waiters" = [
+      "async-client/waiters/wait_until_asset_active.md",
+      "async-client/waiters/wait_until_asset_model_active.md",
       "async-client/waiters/wait_until_asset_model_not_exists.md",
       "async-client/waiters/wait_until_asset_not_exists.md",
+      "async-client/waiters/wait_until_portal_active.md",
       "async-client/waiters/wait_until_portal_not_exists.md",
     ] },
   ] },

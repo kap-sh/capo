@@ -38,6 +38,20 @@ async def main():
             print(item)
 ```
 
+## Waiters
+
+Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.
+
+```python
+from capo_healthlake import AsyncHealthLakeClient
+
+
+async def main():
+    async with AsyncHealthLakeClient() as health_lake:
+        # Example: wait for data_transformation_job_completed
+        await health_lake.wait_until_data_transformation_job_completed(max_wait_time=300)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

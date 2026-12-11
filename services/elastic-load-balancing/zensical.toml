@@ -52,6 +52,11 @@ nav = [
     { "Paginators" = [
       "sync-client/paginators/iter_describe_load_balancers.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_any_instance_in_service.md",
+      "sync-client/waiters/wait_until_instance_deregistered.md",
+      "sync-client/waiters/wait_until_instance_in_service.md",
+    ] },
   ] },
   { "AsyncElasticLoadBalancingClient" = [
     "async-client/index.md",
@@ -88,6 +93,11 @@ nav = [
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_describe_load_balancers.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_any_instance_in_service.md",
+      "async-client/waiters/wait_until_instance_deregistered.md",
+      "async-client/waiters/wait_until_instance_in_service.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

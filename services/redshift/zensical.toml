@@ -206,6 +206,12 @@ nav = [
       "sync-client/paginators/iter_get_reserved_node_exchange_offerings.md",
       "sync-client/paginators/iter_list_recommendations.md",
     ] },
+    { "Waiters" = [
+      "sync-client/waiters/wait_until_cluster_available.md",
+      "sync-client/waiters/wait_until_cluster_deleted.md",
+      "sync-client/waiters/wait_until_cluster_restored.md",
+      "sync-client/waiters/wait_until_snapshot_available.md",
+    ] },
   ] },
   { "AsyncRedshiftClient" = [
     "async-client/index.md",
@@ -396,6 +402,12 @@ nav = [
       "async-client/paginators/iter_get_reserved_node_exchange_configuration_options.md",
       "async-client/paginators/iter_get_reserved_node_exchange_offerings.md",
       "async-client/paginators/iter_list_recommendations.md",
+    ] },
+    { "Waiters" = [
+      "async-client/waiters/wait_until_cluster_available.md",
+      "async-client/waiters/wait_until_cluster_deleted.md",
+      "async-client/waiters/wait_until_cluster_restored.md",
+      "async-client/waiters/wait_until_snapshot_available.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

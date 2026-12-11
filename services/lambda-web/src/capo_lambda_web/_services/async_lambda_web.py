@@ -1,14 +1,18 @@
 """Generated from Smithy shape ``com.amazonaws.lambdaweb#LambdaWeb``."""
 
+import random
+import time
 import warnings
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import AsyncBaseHandler, AsyncClient
 
 import capo_lambda_web._auth._signers
 import capo_lambda_web._auth._sigv4
+from capo_lambda_web._async import anysleep
 from capo_lambda_web._auth._identity import Credentials
 from capo_lambda_web._auth._providers import (
     CredentialsProvider,
@@ -33,6 +37,8 @@ from capo_lambda_web._services._pipeline import (
     arate_limit,
     aretry,
 )
+from capo_lambda_web._waiters import path_matches
+from capo_lambda_web.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_lambda_web.types.auth_type
@@ -707,6 +713,116 @@ class AsyncLambdaWebClient:
         await response.response.aclose()
         return response.output
 
+    async def wait_until_web_function_active(
+        self,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
+    ) -> "capo_lambda_web.types.get_web_function_response.GetWebFunctionResponse":
+        """Waits for the web function's state to be Active. This should be used after new function creation.
+
+        Args:
+            function_name: <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_web.types.get_web_function_response.GetWebFunctionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_web_function(  # noqa: F841
+                    function_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "web_function_active",
+                    "output state stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Deleting"
+            ):
+                raise WaiterFailedError(
+                    "web_function_active",
+                    "output state stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("web_function_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_web_function_deleted(
+        self,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
+    ) -> ServiceError:
+        """Waits for the web function to be deleted. This should be used after function deletion.
+
+        Args:
+            function_name: <p>The web function to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_web.types.get_web_function_response.GetWebFunctionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_web_function(  # noqa: F841
+                    function_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Deleting"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("web_function_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
     async def delete_web_function(
         self,
         function_name: "capo_lambda_web.types.function_name.FunctionName",
@@ -981,6 +1097,182 @@ class AsyncLambdaWebClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_web_function_endpoint_active(
+        self,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
+        endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
+    ) -> "capo_lambda_web.types.get_web_function_endpoint_response.GetWebFunctionEndpointResponse":
+        """Waits for the web function endpoint's state to be Active. This should be used after new endpoint creation.
+
+        Args:
+            function_name: <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            endpoint_name: <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_web.types.get_web_function_endpoint_response.GetWebFunctionEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_web_function_endpoint(  # noqa: F841
+                    function_name, endpoint_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "web_function_endpoint_active",
+                    "output state stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Deleting"
+            ):
+                raise WaiterFailedError(
+                    "web_function_endpoint_active",
+                    "output state stringEquals Deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("web_function_endpoint_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_web_function_endpoint_deleted(
+        self,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
+        endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
+    ) -> ServiceError:
+        """Waits for the web function endpoint to be deleted. This should be used after endpoint deletion.
+
+        Args:
+            function_name: <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            endpoint_name: <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_web.types.get_web_function_endpoint_response.GetWebFunctionEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_web_function_endpoint(  # noqa: F841
+                    function_name, endpoint_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_error is not None and op_error.code == "ResourceNotFoundException":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Deleting"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("web_function_endpoint_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
+
+    async def wait_until_web_function_endpoint_updated(
+        self,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
+        endpoint_name: "capo_lambda_web.types.endpoint_name.EndpointName",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
+    ) -> "capo_lambda_web.types.get_web_function_endpoint_response.GetWebFunctionEndpointResponse":
+        """Waits for the web function endpoint's update status to be Successful. This should be used after endpoint updates.
+
+        Args:
+            function_name: <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            endpoint_name: <p>The endpoint to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The endpoint name, for example <code>my-endpoint</code>.</p> </li> <li> <p>The endpoint ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the endpoint name, it is limited to 64 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_web.types.get_web_function_endpoint_response.GetWebFunctionEndpointResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_web_function_endpoint(  # noqa: F841
+                    function_name, endpoint_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("update_status", op_output),
+                "stringEquals",
+                "Successful",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("update_status", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "web_function_endpoint_updated",
+                    "output updateStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("update_status", op_output),
+                "stringEquals",
+                "InProgress",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("web_function_endpoint_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def update_web_function_endpoint(
         self,
@@ -1359,6 +1651,64 @@ class AsyncLambdaWebClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def wait_until_web_function_revision_active(
+        self,
+        function_name: "capo_lambda_web.types.function_name.FunctionName",
+        revision_id: "capo_lambda_web.types.revision_id.RevisionId",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[AsyncLambdaWebClientConfig] = None,
+    ) -> "capo_lambda_web.types.get_web_function_revision_response.GetWebFunctionRevisionResponse":
+        """Waits for the web function revision's state to be Active. This should be used after new revision creation.
+
+        Args:
+            function_name: <p>The web function.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The function name, for example <code>my-function</code>.</p> </li> <li> <p>The function ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.</p>
+            revision_id: <p>The revision to retrieve.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The revision identifier.</p> </li> <li> <p>The revision ARN.</p> </li> </ul> <p>The length constraint applies only to the full ARN.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda_web.types.get_web_function_revision_response.GetWebFunctionRevisionResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = await self.get_web_function_revision(  # noqa: F841
+                    function_name, revision_id, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "web_function_revision_active",
+                    "output state stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("web_function_revision_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            await anysleep(delay)
+            attempt += 1
 
     async def delete_web_function_revision(
         self,

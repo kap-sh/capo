@@ -1,9 +1,12 @@
 """Generated from Smithy shape ``com.amazonaws.docdb#AmazonRDSv19``."""
 
+import random
+import time
 import warnings
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
+import jmespath
 from typing_extensions import Self, TypedDict
 from zapros import BaseHandler, Client
 
@@ -32,6 +35,8 @@ from capo_docdb._services._pipeline import (
     rate_limit,
     retry,
 )
+from capo_docdb._waiters import path_matches
+from capo_docdb.errors import ServiceError, WaiterFailedError, WaiterTimeoutError
 
 if TYPE_CHECKING:
     import capo_docdb.types.add_source_identifier_to_subscription_message
@@ -2306,6 +2311,207 @@ class DocDBClient:
             _token = _resolve_path(_response, ("marker",))
             if not _token:
                 break
+
+    def wait_until_db_instance_available(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[DocDBClientConfig] = None,
+        db_instance_identifier: Optional["capo_docdb.types.string.String"] = None,
+        filters: Optional["capo_docdb.types.filter_list.FilterList"] = None,
+        max_records: Optional[
+            "capo_docdb.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_docdb.types.string.String"] = None,
+    ) -> "capo_docdb.types.db_instance_message.DBInstanceMessage":
+        """Wait for db_instance_available.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The user-provided instance identifier. If this parameter is specified, information from only the specific instance is returned. This parameter isn't case sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If provided, must match the identifier of an existing <code>DBInstance</code>.</p> </li> </ul>
+            filters: <p>A filter that specifies one or more instances to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts cluster identifiers and cluster Amazon Resource Names (ARNs). The results list includes only the information about the instances that are associated with the clusters that are identified by these ARNs.</p> </li> <li> <p> <code>db-instance-id</code> - Accepts instance identifiers and instance ARNs. The results list includes only the information about the instances that are identified by these ARNs.</p> </li> </ul>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token (marker) is included in the response so that the remaining results can be retrieved.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_docdb.types.db_instance_message.DBInstanceMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "allStringEquals",
+                "available",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "deleted",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals deleted (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "deleting",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals deleting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "failed",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "incompatible-restore",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals incompatible-restore (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "incompatible-parameters",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_available",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals incompatible-parameters (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_instance_available", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_db_instance_deleted(
+        self,
+        *,
+        max_wait_time: float,
+        min_delay: float = 30,
+        max_delay: float = 120,
+        config_overrides: Optional[DocDBClientConfig] = None,
+        db_instance_identifier: Optional["capo_docdb.types.string.String"] = None,
+        filters: Optional["capo_docdb.types.filter_list.FilterList"] = None,
+        max_records: Optional[
+            "capo_docdb.types.integer_optional.IntegerOptional"
+        ] = None,
+        marker: Optional["capo_docdb.types.string.String"] = None,
+    ) -> "capo_docdb.types.db_instance_message.DBInstanceMessage | ServiceError":
+        """Wait for db_instance_deleted.
+
+        Args:
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+            db_instance_identifier: <p>The user-provided instance identifier. If this parameter is specified, information from only the specific instance is returned. This parameter isn't case sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If provided, must match the identifier of an existing <code>DBInstance</code>.</p> </li> </ul>
+            filters: <p>A filter that specifies one or more instances to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts cluster identifiers and cluster Amazon Resource Names (ARNs). The results list includes only the information about the instances that are associated with the clusters that are identified by these ARNs.</p> </li> <li> <p> <code>db-instance-id</code> - Accepts instance identifiers and instance ARNs. The results list includes only the information about the instances that are identified by these ARNs.</p> </li> </ul>
+            max_records: <p> The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token (marker) is included in the response so that the remaining results can be retrieved.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+            marker: <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_docdb.types.db_instance_message.DBInstanceMessage | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.describe_db_instances(  # noqa: F841
+                    config_overrides=config_overrides,
+                    db_instance_identifier=db_instance_identifier,
+                    filters=filters,
+                    max_records=max_records,
+                    marker=marker,
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "allStringEquals",
+                "deleted",
+            ):
+                return op_output
+            elif op_error is not None and op_error.code == "DBInstanceNotFound":
+                return op_error
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "creating",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals creating (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "modifying",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals modifying (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "rebooting",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals rebooting (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("db_instances[].db_instance_status", op_output),
+                "anyStringEquals",
+                "resetting-master-credentials",
+            ):
+                raise WaiterFailedError(
+                    "db_instance_deleted",
+                    "output DBInstances[].DBInstanceStatus anyStringEquals resetting-master-credentials (state=failure)",
+                )
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("db_instance_deleted", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
 
     def describe_db_subnet_groups(
         self,
