@@ -115,7 +115,7 @@ def build_request(
             Endpoint=options.endpoint,
             AccountId=options.account_id,
             AccountIdEndpointMode=options.account_id_endpoint_mode,
-            ResourceArn=jmespath.search("TableCreationParameters.TableName", input_),
+            ResourceArn=jmespath.search("table_creation_parameters.table_name", input_),
             ResourceArnList=options.resource_arn_list,
             IsSearchOperation=options.is_search_operation,
         )

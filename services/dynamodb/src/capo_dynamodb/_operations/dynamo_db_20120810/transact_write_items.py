@@ -146,7 +146,7 @@ def build_request(
             AccountIdEndpointMode=options.account_id_endpoint_mode,
             ResourceArn=options.resource_arn,
             ResourceArnList=jmespath.search(
-                "TransactItems[*].[ConditionCheck.TableName, Put.TableName, Delete.TableName, Update.TableName][]",
+                "transact_items[*].[condition_check.table_name, put.table_name, delete.table_name, update.table_name][]",
                 input_,
             ),
             IsSearchOperation=options.is_search_operation,

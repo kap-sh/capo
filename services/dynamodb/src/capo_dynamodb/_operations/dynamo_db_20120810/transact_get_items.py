@@ -134,7 +134,7 @@ def build_request(
             AccountId=options.account_id,
             AccountIdEndpointMode=options.account_id_endpoint_mode,
             ResourceArn=options.resource_arn,
-            ResourceArnList=jmespath.search("TransactItems[*].Get.TableName", input_),
+            ResourceArnList=jmespath.search("transact_items[*].get.table_name", input_),
             IsSearchOperation=options.is_search_operation,
         )
     )  # noqa: F841

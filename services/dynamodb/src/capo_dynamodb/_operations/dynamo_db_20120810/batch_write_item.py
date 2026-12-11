@@ -140,7 +140,7 @@ def build_request(
             AccountId=options.account_id,
             AccountIdEndpointMode=options.account_id_endpoint_mode,
             ResourceArn=options.resource_arn,
-            ResourceArnList=jmespath.search("keys(RequestItems)", input_),
+            ResourceArnList=jmespath.search("keys(request_items)", input_),
             IsSearchOperation=options.is_search_operation,
         )
     )  # noqa: F841
