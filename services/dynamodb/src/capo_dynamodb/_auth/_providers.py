@@ -732,10 +732,13 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
         client: Client | AsyncClient,
         profile: str | None = None,
         _visited: frozenset[str] = frozenset(),
+        *,
+        region: str | None = None,
     ) -> None:
         self._client = client
         self._profile = profile
         self._visited = _visited
+        self._region = region
 
     def resolve_identity(self) -> Credentials:
         if isinstance(self._client, AsyncClient):
@@ -744,9 +747,9 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
             )
         # resolve the config first so a profile without role_arn just skips
         section, _ = _load_profile(self._profile)
-        config = assume_role_config(section)
+        config = assume_role_config(section, self._region)
         require_dependency(capo_sts, "capo-sts")
-        source = self._source_provider(section)
+        source = self._source_provider(section, config.region)
         sts = capo_sts.STSClient(
             http_handler=self._client.handler,
             region=config.region,
@@ -767,9 +770,9 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
             )
         # resolve the config first so a profile without role_arn just skips
         section, _ = _load_profile(self._profile)
-        config = assume_role_config(section)
+        config = assume_role_config(section, self._region)
         require_dependency(capo_sts, "capo-sts")
-        source = self._source_provider(section)
+        source = self._source_provider(section, config.region)
         sts = capo_sts.AsyncSTSClient(
             http_handler=self._client.handler,
             region=config.region,
@@ -784,7 +787,7 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
         return credentials_from_sts(response.get("credentials"))
 
     def _source_provider(
-        self, section: dict[str, str]
+        self, section: dict[str, str], region: str
     ) -> IdentityProvider[Credentials]:
         source_profile = section.get("source_profile")
         credential_source = section.get("credential_source")
@@ -811,7 +814,10 @@ class AssumeRoleCredentialsProvider(CredentialsProvider):
         assert source_profile is not None  # assume_role_config rejects the empty case
         return ChainedProvider(
             AssumeRoleCredentialsProvider(
-                self._client, source_profile, self._visited | {source_profile}
+                self._client,
+                source_profile,
+                self._visited | {source_profile},
+                region=region,
             ),
             SsoCredentialsProvider(self._client, source_profile),
             ProfileCredentialsProvider(profile=source_profile),
@@ -828,10 +834,15 @@ class WebIdentityCredentialsProvider(CredentialsProvider):
     """
 
     def __init__(
-        self, client: Client | AsyncClient, profile: str | None = None
+        self,
+        client: Client | AsyncClient,
+        profile: str | None = None,
+        *,
+        region: str | None = None,
     ) -> None:
         self._client = client
         self._profile = profile
+        self._region = region
 
     def resolve_identity(self) -> Credentials:
         if isinstance(self._client, AsyncClient):
@@ -889,14 +900,14 @@ class WebIdentityCredentialsProvider(CredentialsProvider):
         config = AssumeRoleConfig(
             role_arn=role_arn,
             session_name=session_name or default_session_name(),
-            region=sts_region(section),
+            region=sts_region(section, self._region),
             external_id=None,
             duration_seconds=int_or_none(section.get("duration_seconds")),
         )
         return config, path.read_text().strip()
 
 
-def assume_role_config(section: dict[str, str]) -> AssumeRoleConfig:
+def assume_role_config(section: dict[str, str], region: str | None) -> AssumeRoleConfig:
     role_arn = section.get("role_arn")
     if not role_arn:
         raise IdentityNotFound("profile has no role_arn")
@@ -912,7 +923,7 @@ def assume_role_config(section: dict[str, str]) -> AssumeRoleConfig:
     return AssumeRoleConfig(
         role_arn=role_arn,
         session_name=section.get("role_session_name") or default_session_name(),
-        region=sts_region(section),
+        region=sts_region(section, region),
         external_id=section.get("external_id"),
         duration_seconds=int_or_none(section.get("duration_seconds")),
     )
@@ -922,8 +933,15 @@ def default_session_name() -> str:
     return f"capo-session-{int(time.time())}"
 
 
-def sts_region(section: dict[str, str]) -> str:
-    return os.environ.get("AWS_REGION") or section.get("region") or "us-east-1"
+def sts_region(section: dict[str, str], region: str | None) -> str:
+    # the client's region first, so STS is called where the client runs
+    region = region or os.environ.get("AWS_REGION") or section.get("region")
+    if not region:
+        raise AssumeRoleError(
+            "no region for the STS call: pass region to the client, "
+            "set AWS_REGION or add region to the profile"
+        )
+    return region
 
 
 def int_or_none(value: str | None) -> int | None:
@@ -969,13 +987,13 @@ def _credentials_from_json(
 
 
 def default_aws_credentials_chain(
-    client: Client | AsyncClient,
+    client: Client | AsyncClient, region: str | None = None
 ) -> IdentityProvider[Credentials]:
     return CachedProvider(
         ChainedProvider(
             EnvCredentialsProvider(),
-            AssumeRoleCredentialsProvider(client),
-            WebIdentityCredentialsProvider(client),
+            AssumeRoleCredentialsProvider(client, region=region),
+            WebIdentityCredentialsProvider(client, region=region),
             SsoCredentialsProvider(client),
             ProfileCredentialsProvider(),
             ProcessCredentialsProvider(),

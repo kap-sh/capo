@@ -11,6 +11,7 @@ from capo_pcs._auth._providers import (
     AssumeRoleError,
     IdentityNotFound,
     WebIdentityCredentialsProvider,
+    default_aws_credentials_chain,
 )
 from zapros import AsyncClient, Client, Response
 from zapros.mock import Mock, MockMiddleware, MockRouter, host, path
@@ -59,8 +60,8 @@ def _mock_router(*mocks: Mock) -> MockMiddleware:
     return MockMiddleware(router=router)
 
 
-def _sts_mock(action: str = "AssumeRole") -> Mock:
-    return Mock.given(host("sts.us-east-1.amazonaws.com")).respond(
+def _sts_mock(action: str = "AssumeRole", region: str = "us-east-1") -> Mock:
+    return Mock.given(host(f"sts.{region}.amazonaws.com")).respond(
         Response(200, text=_sts_xml(action))
     )
 
@@ -107,6 +108,7 @@ def test_assume_role_chaining(tmp_path: Path) -> None:
         "[default]\n"
         "role_arn = arn:aws:iam::123456789012:role/Second\n"
         "source_profile = middle\n"
+        "region = us-east-1\n"
         "\n"
         "[profile middle]\n"
         "role_arn = arn:aws:iam::123456789012:role/First\n"
@@ -131,6 +133,7 @@ def test_assume_role_circular_source_profile(tmp_path: Path) -> None:
         "[default]\n"
         "role_arn = arn:aws:iam::123456789012:role/A\n"
         "source_profile = loop\n"
+        "region = us-east-1\n"
         "\n"
         "[profile loop]\n"
         "role_arn = arn:aws:iam::123456789012:role/B\n"
@@ -149,7 +152,8 @@ def test_assume_role_credential_source_environment(
         tmp_path,
         "[default]\n"
         "role_arn = arn:aws:iam::123456789012:role/Target\n"
-        "credential_source = Environment\n",
+        "credential_source = Environment\n"
+        "region = us-east-1\n",
     )
     sts = _sts_mock()
     creds = AssumeRoleCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
@@ -164,6 +168,7 @@ def test_assume_role_source_from_sso_profile(tmp_path: Path) -> None:
         "[default]\n"
         "role_arn = arn:aws:iam::123456789012:role/Target\n"
         "source_profile = sso-base\n"
+        "region = us-east-1\n"
         "\n"
         "[profile sso-base]\n"
         "sso_start_url = https://example.awsapps.com/start\n"
@@ -225,6 +230,87 @@ def test_assume_role_mfa_serial_unsupported(tmp_path: Path) -> None:
         AssumeRoleCredentialsProvider(Client()).resolve_identity()
 
 
+def test_assume_role_uses_client_region(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The region of the client beats AWS_REGION and the region of the profile."""
+    monkeypatch.setenv("AWS_REGION", "us-west-2")
+    _write_config(
+        tmp_path,
+        "[default]\n"
+        "role_arn = arn:aws:iam::123456789012:role/Target\n"
+        "source_profile = base\n"
+        "region = us-east-1\n"
+        "\n"
+        "[profile base]\n"
+        "aws_access_key_id = AKBASE\n"
+        "aws_secret_access_key = basesecret\n",
+    )
+    sts = _sts_mock(region="eu-west-1")
+    provider = AssumeRoleCredentialsProvider(
+        Client(_mock_router(sts)), region="eu-west-1"
+    )
+    assert provider.resolve_identity()["access_key"] == "AKROLE"
+
+
+def test_assume_role_region_from_env_then_profile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _write_config(
+        tmp_path,
+        "[default]\n"
+        "role_arn = arn:aws:iam::123456789012:role/Target\n"
+        "source_profile = base\n"
+        "region = eu-central-1\n"
+        "\n"
+        "[profile base]\n"
+        "aws_access_key_id = AKBASE\n"
+        "aws_secret_access_key = basesecret\n",
+    )
+    sts = _sts_mock(region="eu-central-1")
+    creds = AssumeRoleCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
+    assert creds["access_key"] == "AKROLE"
+
+    monkeypatch.setenv("AWS_REGION", "us-west-2")
+    sts = _sts_mock(region="us-west-2")
+    creds = AssumeRoleCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
+    assert creds["access_key"] == "AKROLE"
+
+
+def test_assume_role_without_region_raises(tmp_path: Path) -> None:
+    """No silent fallback to us-east-1: STS is never called without a region."""
+    _write_config(
+        tmp_path,
+        "[default]\n"
+        "role_arn = arn:aws:iam::123456789012:role/Target\n"
+        "source_profile = base\n"
+        "\n"
+        "[profile base]\n"
+        "aws_access_key_id = AKBASE\n"
+        "aws_secret_access_key = basesecret\n",
+    )
+    sts = _sts_mock()
+    with pytest.raises(AssumeRoleError, match="no region"):
+        AssumeRoleCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
+    assert sts.call_count == 0
+
+
+def test_default_chain_passes_region_to_sts(tmp_path: Path) -> None:
+    _write_config(
+        tmp_path,
+        "[default]\n"
+        "role_arn = arn:aws:iam::123456789012:role/Target\n"
+        "source_profile = base\n"
+        "\n"
+        "[profile base]\n"
+        "aws_access_key_id = AKBASE\n"
+        "aws_secret_access_key = basesecret\n",
+    )
+    sts = _sts_mock(region="eu-west-1")
+    chain = default_aws_credentials_chain(Client(_mock_router(sts)), region="eu-west-1")
+    assert chain.resolve_identity()["access_key"] == "AKROLE"
+
+
 def test_assume_role_no_role_arn(tmp_path: Path) -> None:
     _write_config(tmp_path, "[default]\nregion = us-east-1\n")
     with pytest.raises(IdentityNotFound, match="role_arn"):
@@ -237,6 +323,7 @@ def test_web_identity_from_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setenv("AWS_WEB_IDENTITY_TOKEN_FILE", str(token_file))
     monkeypatch.setenv("AWS_ROLE_ARN", "arn:aws:iam::123456789012:role/Irsa")
     monkeypatch.setenv("AWS_ROLE_SESSION_NAME", "pod-session")
+    monkeypatch.setenv("AWS_REGION", "us-east-1")
     sts = _sts_mock("AssumeRoleWithWebIdentity")
     creds = WebIdentityCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
     assert creds["access_key"] == "AKROLE"
@@ -257,7 +344,8 @@ def test_web_identity_from_profile(tmp_path: Path) -> None:
         tmp_path,
         "[default]\n"
         f"web_identity_token_file = {token_file}\n"
-        "role_arn = arn:aws:iam::123456789012:role/Irsa\n",
+        "role_arn = arn:aws:iam::123456789012:role/Irsa\n"
+        "region = us-east-1\n",
     )
     sts = _sts_mock("AssumeRoleWithWebIdentity")
     creds = WebIdentityCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
@@ -270,6 +358,7 @@ def test_web_identity_async(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     token_file.write_text("oidc-token")
     monkeypatch.setenv("AWS_WEB_IDENTITY_TOKEN_FILE", str(token_file))
     monkeypatch.setenv("AWS_ROLE_ARN", "arn:aws:iam::123456789012:role/Irsa")
+    monkeypatch.setenv("AWS_REGION", "us-east-1")
     sts = _sts_mock("AssumeRoleWithWebIdentity")
 
     async def run():
@@ -278,6 +367,34 @@ def test_web_identity_async(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
         ).aresolve_identity()
 
     assert asyncio.run(run())["access_key"] == "AKROLE"
+
+
+def test_web_identity_uses_client_region(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    token_file = tmp_path / "token"
+    token_file.write_text("oidc-token")
+    monkeypatch.setenv("AWS_WEB_IDENTITY_TOKEN_FILE", str(token_file))
+    monkeypatch.setenv("AWS_ROLE_ARN", "arn:aws:iam::123456789012:role/Irsa")
+    monkeypatch.setenv("AWS_REGION", "us-west-2")
+    sts = _sts_mock("AssumeRoleWithWebIdentity", region="eu-west-1")
+    provider = WebIdentityCredentialsProvider(
+        Client(_mock_router(sts)), region="eu-west-1"
+    )
+    assert provider.resolve_identity()["access_key"] == "AKROLE"
+
+
+def test_web_identity_without_region_raises(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    token_file = tmp_path / "token"
+    token_file.write_text("oidc-token")
+    monkeypatch.setenv("AWS_WEB_IDENTITY_TOKEN_FILE", str(token_file))
+    monkeypatch.setenv("AWS_ROLE_ARN", "arn:aws:iam::123456789012:role/Irsa")
+    sts = _sts_mock("AssumeRoleWithWebIdentity")
+    with pytest.raises(AssumeRoleError, match="no region"):
+        WebIdentityCredentialsProvider(Client(_mock_router(sts))).resolve_identity()
+    assert sts.call_count == 0
 
 
 def test_web_identity_not_configured(tmp_path: Path) -> None:

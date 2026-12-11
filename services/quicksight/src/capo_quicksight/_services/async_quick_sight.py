@@ -1075,7 +1075,7 @@ class AsyncQuickSightClient:
             resolved_credentials_provider = StaticAwsCredentialsProvider(credentials)
         if resolved_credentials_provider is None and credentials is None:
             resolved_credentials_provider = default_aws_credentials_chain(
-                AsyncClient(raw_handler)
+                AsyncClient(raw_handler), region=region
             )
         self._config = AsyncQuickSightClientConfig(
             {

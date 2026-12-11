@@ -322,68 +322,28 @@ def aws_is_virtual_hostable_s3_bucket(value: Any, allow_subdomains: Any) -> bool
     return _S3_BUCKET_LABEL.match(value) is not None
 
 
-def apply_label(url: str, placeholder: str, value: str) -> str:
-    """Substitute ``placeholder`` in ``url`` with ``value`` — except when the
-    rule engine has already embedded ``value`` as a whole host label or path
-    segment. In that case, strip the placeholder and collapse any resulting
-    ``//`` or trailing ``/`` in the path.
+def add_host_prefix(
+    url: str, host_prefix: str, labels: Mapping[str, str | None] | None = None
+) -> str:
+    """Prepend the ``hostPrefix`` of an operation's ``@endpoint`` trait to the
+    host of ``url``.
 
-    "Part" = host label (split on ``.``) or path segment (split on ``/``).
-    Match is case-sensitive, whole-part only. An empty ``value`` always
-    substitutes (never matches).
+    ``labels`` maps the name of each ``{label}`` in ``host_prefix`` to the
+    value of the ``@hostLabel`` input member it is bound to. A value becomes
+    part of the host name, so it must be a single valid host label: a missing,
+    empty or malformed value raises ``EndpointError``.
+
+    Reference:
+        https://smithy.io/2.0/spec/endpoint-traits.html#client-behavior
     """
-    if placeholder not in url:
-        return url
-
-    if not value:
-        return url.replace(placeholder, "")
-
-    try:
-        parsed = urlsplit(url)
-        # urlsplit.hostname lowercases the value, which would break the
-        # case-sensitive membership test below.  Extract from netloc manually
-        # to preserve the original casing.
-        netloc = parsed.netloc or ""
-        host = (
-            netloc.rsplit(":", 1)[0]
-            if ":" in netloc and not netloc.startswith("[")
-            else netloc
-        )
-        path = parsed.path or ""
-    except Exception:
-        # Parse failure -> fall back to substitution (defensive).
-        return url.replace(placeholder, quote(value, safe=""))
-
-    host_labels = host.split(".") if host and not host.startswith("[") else []
-    path_segments = [seg for seg in path.split("/") if seg]
-
-    # Guard: only strip when the placeholder is in the path portion. If the
-    # placeholder appears only in a query string or fragment, a coincidental
-    # host/path match must not trigger the strip branch.
-    scheme_sep = url.find("://")
-    head_end = url.find("/", scheme_sep + 3) if scheme_sep != -1 else -1
-    path_portion = url[head_end:] if head_end != -1 else ""
-    # Strip query and fragment off the path portion for the placeholder check.
-    for sep in ("?", "#"):
-        idx = path_portion.find(sep)
-        if idx != -1:
-            path_portion = path_portion[:idx]
-    if placeholder not in path_portion:
-        return url.replace(placeholder, quote(value, safe=""))
-
-    if value in host_labels or value in path_segments:
-        # Splice the placeholder out, then collapse the one seam slash our
-        # removal may have created. Pre-existing slash duplicates in the
-        # URI template are not our concern — we only fix what we caused.
-        idx = url.find(placeholder)
-        stripped = url[:idx] + url[idx + len(placeholder) :]
-        before = stripped[idx - 1] if idx > 0 else ""
-        after = stripped[idx] if idx < len(stripped) else ""
-        if before == "/" and after == "/":
-            stripped = stripped[:idx] + stripped[idx + 1 :]
-        # Placeholder at the path's tail leaves a stray trailing ``/``.
-        if stripped.endswith("/"):
-            stripped = stripped[:-1]
-        return stripped
-
-    return url.replace(placeholder, quote(value, safe=""))
+    for name, value in (labels or {}).items():
+        if value is None or _HOST_LABEL.fullmatch(value) is None:
+            raise EndpointError(
+                f"{name} is part of the endpoint host, so it must be 1 to 63 "
+                f"letters, digits or hyphens that start and end with a letter "
+                f"or digit, but was {value!r}"
+            )
+        host_prefix = host_prefix.replace("{" + name + "}", value)
+    parts = urlsplit(url)
+    userinfo, at, host = parts.netloc.rpartition("@")
+    return parts._replace(netloc=f"{userinfo}{at}{host_prefix}{host}").geturl()

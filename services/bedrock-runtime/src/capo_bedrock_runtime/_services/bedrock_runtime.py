@@ -194,7 +194,7 @@ class BedrockRuntimeClient:
             and bearer_provider is None
         ):
             resolved_credentials_provider = default_aws_credentials_chain(
-                Client(raw_handler)
+                Client(raw_handler), region=region
             )
         if bearer is not None and bearer_provider is not None:
             warnings.warn(

@@ -42,6 +42,7 @@ _ROLE_PROFILE = (
     "[default]\n"
     "role_arn = arn:aws:iam::123456789012:role/Target\n"
     "source_profile = base\n"
+    "region = us-east-1\n"
     "\n"
     "[profile base]\n"
     "aws_access_key_id = AKBASE\n"
@@ -93,6 +94,7 @@ def test_web_identity_configured_reports_missing_extra(
     token_file.write_text("oidc-token")
     monkeypatch.setenv("AWS_WEB_IDENTITY_TOKEN_FILE", str(token_file))
     monkeypatch.setenv("AWS_ROLE_ARN", "arn:aws:iam::123456789012:role/Irsa")
+    monkeypatch.setenv("AWS_REGION", "us-east-1")
     with pytest.raises(MissingDependencyError, match=r"capo-account\[sso\]"):
         WebIdentityCredentialsProvider(Client()).resolve_identity()
 

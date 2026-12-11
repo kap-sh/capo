@@ -180,7 +180,7 @@ class ResourceExplorer2Client:
             resolved_credentials_provider = StaticAwsCredentialsProvider(credentials)
         if resolved_credentials_provider is None and credentials is None:
             resolved_credentials_provider = default_aws_credentials_chain(
-                Client(raw_handler)
+                Client(raw_handler), region=region
             )
         self._config = ResourceExplorer2ClientConfig(
             {
