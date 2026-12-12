@@ -34,6 +34,9 @@ nav = [
     ] },
     { "Paginators" = [
       "sync-client/paginators/iter_list_search_job_backups.md",
+      "sync-client/paginators/iter_list_search_job_results.md",
+      "sync-client/paginators/iter_list_search_jobs.md",
+      "sync-client/paginators/iter_list_search_result_export_jobs.md",
     ] },
   ] },
   { "AsyncBackupSearchClient" = [
@@ -54,6 +57,9 @@ nav = [
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_list_search_job_backups.md",
+      "async-client/paginators/iter_list_search_job_results.md",
+      "async-client/paginators/iter_list_search_jobs.md",
+      "async-client/paginators/iter_list_search_result_export_jobs.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

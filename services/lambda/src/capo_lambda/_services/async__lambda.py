@@ -101,6 +101,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.checkpoint_durable_execution_response
     import capo_lambda.types.checkpoint_token
     import capo_lambda.types.client_token
+    import capo_lambda.types.code_signing_config
     import capo_lambda.types.code_signing_config_arn
     import capo_lambda.types.code_signing_policies
     import capo_lambda.types.compatible_architectures
@@ -157,6 +158,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.execution_timestamp
     import capo_lambda.types.file_system_config_list
     import capo_lambda.types.filter_criteria
+    import capo_lambda.types.function_arn
     import capo_lambda.types.function_code
     import capo_lambda.types.function_configuration
     import capo_lambda.types.function_event_invoke_config
@@ -165,6 +167,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.function_runtime_config
     import capo_lambda.types.function_scaling_config
     import capo_lambda.types.function_url_auth_type
+    import capo_lambda.types.function_url_config
     import capo_lambda.types.function_url_function_name
     import capo_lambda.types.function_url_qualifier
     import capo_lambda.types.function_version
@@ -234,6 +237,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.layer_version_arn
     import capo_lambda.types.layer_version_content_input
     import capo_lambda.types.layer_version_number
+    import capo_lambda.types.layer_versions_list_item
+    import capo_lambda.types.layers_list_item
     import capo_lambda.types.license_info
     import capo_lambda.types.list_aliases_request
     import capo_lambda.types.list_aliases_response
@@ -296,6 +301,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.principal
     import capo_lambda.types.principal_org_id
     import capo_lambda.types.propagate_tags
+    import capo_lambda.types.provisioned_concurrency_config_list_item
     import capo_lambda.types.provisioned_poller_config
     import capo_lambda.types.publish_layer_version_request
     import capo_lambda.types.publish_layer_version_response
@@ -904,6 +910,31 @@ class AsyncLambdaClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_function_event_invoke_configs(
+        self,
+        function_name: "capo_lambda.types.namespaced_function_name.NamespacedFunctionName",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional[
+            "capo_lambda.types.max_function_event_invoke_config_list_items.MaxFunctionEventInvokeConfigListItems"
+        ] = None,
+    ) -> "AsyncIterator[capo_lambda.types.function_event_invoke_config.FunctionEventInvokeConfig]":
+        _token = marker
+        while True:
+            _response = await self.list_function_event_invoke_configs(
+                function_name,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("function_event_invoke_configs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
 
     async def list_tags(
         self,
@@ -2029,6 +2060,27 @@ class AsyncLambdaClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_code_signing_configs(
+        self,
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
+    ) -> "AsyncIterator[capo_lambda.types.code_signing_config.CodeSigningConfig]":
+        _token = marker
+        while True:
+            _response = await self.list_code_signing_configs(
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("code_signing_configs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
+
     async def delete_code_signing_config(
         self,
         code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
@@ -2181,6 +2233,29 @@ class AsyncLambdaClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_functions_by_code_signing_config(
+        self,
+        code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
+    ) -> "AsyncIterator[capo_lambda.types.function_arn.FunctionArn]":
+        _token = marker
+        while True:
+            _response = await self.list_functions_by_code_signing_config(
+                code_signing_config_arn,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("function_arns",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
 
     async def update_code_signing_config(
         self,
@@ -3458,6 +3533,33 @@ class AsyncLambdaClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_event_source_mappings(
+        self,
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        event_source_arn: Optional["capo_lambda.types.arn.Arn"] = None,
+        function_name: Optional[
+            "capo_lambda.types.namespaced_function_name.NamespacedFunctionName"
+        ] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
+    ) -> "AsyncIterator[capo_lambda.types.event_source_mapping_configuration.EventSourceMappingConfiguration]":
+        _token = marker
+        while True:
+            _response = await self.list_event_source_mappings(
+                config_overrides=config_overrides,
+                event_source_arn=event_source_arn,
+                function_name=function_name,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("event_source_mappings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
+
     async def create_function(
         self,
         function_name: "capo_lambda.types.function_name.FunctionName",
@@ -3754,6 +3856,35 @@ class AsyncLambdaClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_functions(
+        self,
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        master_region: Optional["capo_lambda.types.master_region.MasterRegion"] = None,
+        function_version: Optional[
+            "capo_lambda.types.function_version.FunctionVersion"
+        ] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
+    ) -> (
+        "AsyncIterator[capo_lambda.types.function_configuration.FunctionConfiguration]"
+    ):
+        _token = marker
+        while True:
+            _response = await self.list_functions(
+                config_overrides=config_overrides,
+                master_region=master_region,
+                function_version=function_version,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("functions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
+
     async def delete_function_concurrency(
         self,
         function_name: "capo_lambda.types.function_name.FunctionName",
@@ -3927,6 +4058,31 @@ class AsyncLambdaClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_provisioned_concurrency_configs(
+        self,
+        function_name: "capo_lambda.types.function_name.FunctionName",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional[
+            "capo_lambda.types.max_provisioned_concurrency_config_list_items.MaxProvisionedConcurrencyConfigListItems"
+        ] = None,
+    ) -> "AsyncIterator[capo_lambda.types.provisioned_concurrency_config_list_item.ProvisionedConcurrencyConfigListItem]":
+        _token = marker
+        while True:
+            _response = await self.list_provisioned_concurrency_configs(
+                function_name,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("provisioned_concurrency_configs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
 
     async def put_function_concurrency(
         self,
@@ -5901,6 +6057,29 @@ class AsyncLambdaClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_function_url_configs(
+        self,
+        function_name: "capo_lambda.types.function_url_function_name.FunctionUrlFunctionName",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional["capo_lambda.types.max_items.MaxItems"] = None,
+    ) -> "AsyncIterator[capo_lambda.types.function_url_config.FunctionUrlConfig]":
+        _token = marker
+        while True:
+            _response = await self.list_function_url_configs(
+                function_name,
+                config_overrides=config_overrides,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("function_url_configs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
+
     async def put_function_code_signing_config(
         self,
         code_signing_config_arn: "capo_lambda.types.code_signing_config_arn.CodeSigningConfigArn",
@@ -6539,6 +6718,33 @@ class AsyncLambdaClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_aliases(
+        self,
+        function_name: "capo_lambda.types.function_name.FunctionName",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        function_version: Optional[
+            "capo_lambda.types.version_with_latest_published.VersionWithLatestPublished"
+        ] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional["capo_lambda.types.max_list_items.MaxListItems"] = None,
+    ) -> "AsyncIterator[capo_lambda.types.alias_configuration.AliasConfiguration]":
+        _token = marker
+        while True:
+            _response = await self.list_aliases(
+                function_name,
+                config_overrides=config_overrides,
+                function_version=function_version,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("aliases",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
+
     async def publish_version(
         self,
         function_name: "capo_lambda.types.function_name.FunctionName",
@@ -6794,6 +7000,35 @@ class AsyncLambdaClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_layers(
+        self,
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        compatible_architecture: Optional[
+            "capo_lambda.types.architecture.Architecture"
+        ] = None,
+        compatible_runtime: Optional["capo_lambda.types.runtime.Runtime"] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional[
+            "capo_lambda.types.max_layer_list_items.MaxLayerListItems"
+        ] = None,
+    ) -> "AsyncIterator[capo_lambda.types.layers_list_item.LayersListItem]":
+        _token = marker
+        while True:
+            _response = await self.list_layers(
+                config_overrides=config_overrides,
+                compatible_architecture=compatible_architecture,
+                compatible_runtime=compatible_runtime,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("layers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
+
     async def list_layer_versions(
         self,
         layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
@@ -6868,6 +7103,37 @@ class AsyncLambdaClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_layer_versions(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        config_overrides: Optional[AsyncLambdaClientConfig] = None,
+        compatible_architecture: Optional[
+            "capo_lambda.types.architecture.Architecture"
+        ] = None,
+        compatible_runtime: Optional["capo_lambda.types.runtime.Runtime"] = None,
+        marker: Optional["capo_lambda.types.string.String"] = None,
+        max_items: Optional[
+            "capo_lambda.types.max_layer_list_items.MaxLayerListItems"
+        ] = None,
+    ) -> "AsyncIterator[capo_lambda.types.layer_versions_list_item.LayerVersionsListItem]":
+        _token = marker
+        while True:
+            _response = await self.list_layer_versions(
+                layer_name,
+                config_overrides=config_overrides,
+                compatible_architecture=compatible_architecture,
+                compatible_runtime=compatible_runtime,
+                marker=_token,
+                max_items=max_items,
+            )
+            _page = _resolve_path(_response, ("layer_versions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_marker",))
+            if not _token:
+                break
 
     async def add_layer_version_permission(
         self,

@@ -33,8 +33,8 @@ from capo_cleanrooms import AsyncCleanRoomsClient
 
 async def main():
     async with AsyncCleanRoomsClient() as clean_rooms:
-        # Example: paginate over list_collaboration_change_requests
-        async for item in clean_rooms.iter_list_collaboration_change_requests():
+        # Example: paginate over list_analysis_templates
+        async for item in clean_rooms.iter_list_analysis_templates():
             print(item)
 ```
 

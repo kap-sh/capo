@@ -1,6 +1,7 @@
 """Generated from Smithy shape ``com.amazonaws.accountaccessruntime#AWSAccountAccessRuntime``."""
 
 import warnings
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 from typing_extensions import Self, TypedDict
@@ -13,6 +14,7 @@ from capo_account_access_runtime._auth._providers import (
     StaticBearerTokenProvider,
 )
 from capo_account_access_runtime._auth._zapros_handler import AuthMiddleware
+from capo_account_access_runtime._pagination import resolve_path as _resolve_path
 from capo_account_access_runtime._services._aws_config import aws_config
 from capo_account_access_runtime._services._pipeline import (
     Interceptor,
@@ -29,6 +31,7 @@ from capo_account_access_runtime._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_account_access_runtime.types.access_details
     import capo_account_access_runtime.types.access_type
     import capo_account_access_runtime.types.get_role_credentials_request
     import capo_account_access_runtime.types.get_role_credentials_response
@@ -268,6 +271,29 @@ class AccountAccessRuntimeClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_roles(
+        self,
+        tenant_id: "capo_account_access_runtime.types.tenant_id.TenantId",
+        *,
+        config_overrides: Optional[AccountAccessRuntimeClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_account_access_runtime.types.token.Token"] = None,
+    ) -> "Iterator[capo_account_access_runtime.types.access_details.AccessDetails]":
+        _token = next_token
+        while True:
+            _response = self.list_roles(
+                tenant_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("roles",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def __enter__(self) -> Self:
         return self

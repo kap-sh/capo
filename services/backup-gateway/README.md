@@ -23,6 +23,21 @@ async def main():
         print(response["resource_arn"])
 ```
 
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_backup_gateway import AsyncBackupGatewayClient
+
+
+async def main():
+    async with AsyncBackupGatewayClient() as backup_gateway:
+        # Example: paginate over list_gateways
+        async for item in backup_gateway.iter_list_gateways():
+            print(item)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

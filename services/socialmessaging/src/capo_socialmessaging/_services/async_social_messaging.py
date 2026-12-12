@@ -1,6 +1,7 @@
 """Generated from Smithy shape ``com.amazonaws.socialmessaging#SocialMessaging``."""
 
 import warnings
+from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 from typing_extensions import Self, TypedDict
@@ -16,6 +17,7 @@ from capo_socialmessaging._auth._providers import (
     default_aws_credentials_chain,
 )
 from capo_socialmessaging._auth._zapros_handler import AuthMiddleware
+from capo_socialmessaging._pagination import resolve_path as _resolve_path
 from capo_socialmessaging._resources.social_messaging.linked_whats_app_business_account_resource import (
     AsyncLinkedWhatsAppBusinessAccountResource,
 )
@@ -82,6 +84,7 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.get_whats_app_message_template_output
     import capo_socialmessaging.types.kms_key_arn
     import capo_socialmessaging.types.linked_whats_app_business_account_id
+    import capo_socialmessaging.types.linked_whats_app_business_account_summary
     import capo_socialmessaging.types.list_linked_whats_app_business_accounts_input
     import capo_socialmessaging.types.list_linked_whats_app_business_accounts_output
     import capo_socialmessaging.types.list_tags_for_resource_input
@@ -96,12 +99,15 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.list_whats_app_template_library_output
     import capo_socialmessaging.types.max_results
     import capo_socialmessaging.types.meta_flow_application_id
+    import capo_socialmessaging.types.meta_flow_asset
     import capo_socialmessaging.types.meta_flow_category_list
     import capo_socialmessaging.types.meta_flow_endpoint_uri
     import capo_socialmessaging.types.meta_flow_id
     import capo_socialmessaging.types.meta_flow_json_blob
     import capo_socialmessaging.types.meta_flow_name
+    import capo_socialmessaging.types.meta_flow_summary
     import capo_socialmessaging.types.meta_library_template
+    import capo_socialmessaging.types.meta_library_template_definition
     import capo_socialmessaging.types.meta_parameter_format
     import capo_socialmessaging.types.meta_template_category
     import capo_socialmessaging.types.meta_template_components
@@ -131,6 +137,7 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.tag_list
     import capo_socialmessaging.types.tag_resource_input
     import capo_socialmessaging.types.tag_resource_output
+    import capo_socialmessaging.types.template_summary
     import capo_socialmessaging.types.untag_resource_input
     import capo_socialmessaging.types.untag_resource_output
     import capo_socialmessaging.types.update_linked_whats_app_business_account_phone_number_input
@@ -677,6 +684,29 @@ class AsyncSocialMessagingClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_linked_whats_app_business_accounts(
+        self,
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+        next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_socialmessaging.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_socialmessaging.types.linked_whats_app_business_account_summary.LinkedWhatsAppBusinessAccountSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_linked_whats_app_business_accounts(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("linked_accounts",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def create_whats_app_dataset(
         self,
@@ -1426,6 +1456,33 @@ class AsyncSocialMessagingClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_whats_app_flow_assets(
+        self,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
+        flow_id: "capo_socialmessaging.types.meta_flow_id.MetaFlowId",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+        next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_socialmessaging.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_socialmessaging.types.meta_flow_asset.MetaFlowAsset]":
+        _token = next_token
+        while True:
+            _response = await self.list_whats_app_flow_assets(
+                id,
+                flow_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("flow_assets",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_whats_app_flows(
         self,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
@@ -1491,6 +1548,31 @@ class AsyncSocialMessagingClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_whats_app_flows(
+        self,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+        next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_socialmessaging.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_socialmessaging.types.meta_flow_summary.MetaFlowSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_whats_app_flows(
+                id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("flows",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_whats_app_message_templates(
         self,
         id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
@@ -1553,6 +1635,31 @@ class AsyncSocialMessagingClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_whats_app_message_templates(
+        self,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+        next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_socialmessaging.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_socialmessaging.types.template_summary.TemplateSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_whats_app_message_templates(
+                id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("templates",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def list_whats_app_template_library(
         self,
@@ -1620,6 +1727,33 @@ class AsyncSocialMessagingClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_whats_app_template_library(
+        self,
+        id: "capo_socialmessaging.types.linked_whats_app_business_account_id.LinkedWhatsAppBusinessAccountId",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+        next_token: Optional["capo_socialmessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_socialmessaging.types.max_results.MaxResults"
+        ] = None,
+        filters: Optional["capo_socialmessaging.types.filter.Filter"] = None,
+    ) -> "AsyncIterator[capo_socialmessaging.types.meta_library_template_definition.MetaLibraryTemplateDefinition]":
+        _token = next_token
+        while True:
+            _response = await self.list_whats_app_template_library(
+                id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                filters=filters,
+            )
+            _page = _resolve_path(_response, ("meta_library_templates",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def publish_whats_app_flow(
         self,

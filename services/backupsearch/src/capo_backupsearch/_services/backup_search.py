@@ -40,6 +40,7 @@ from capo_backupsearch._services._pipeline import (
 if TYPE_CHECKING:
     import capo_backupsearch.types.encryption_key_arn
     import capo_backupsearch.types.export_job_status
+    import capo_backupsearch.types.export_job_summary
     import capo_backupsearch.types.export_specification
     import capo_backupsearch.types.generic_id
     import capo_backupsearch.types.get_search_job_input
@@ -58,8 +59,10 @@ if TYPE_CHECKING:
     import capo_backupsearch.types.list_search_result_export_jobs_output
     import capo_backupsearch.types.list_tags_for_resource_request
     import capo_backupsearch.types.list_tags_for_resource_response
+    import capo_backupsearch.types.result_item
     import capo_backupsearch.types.search_job_backups_result
     import capo_backupsearch.types.search_job_state
+    import capo_backupsearch.types.search_job_summary
     import capo_backupsearch.types.search_scope
     import capo_backupsearch.types.start_search_job_input
     import capo_backupsearch.types.start_search_job_output
@@ -337,6 +340,29 @@ class BackupSearchClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_search_job_results(
+        self,
+        search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
+        *,
+        config_overrides: Optional[BackupSearchClientConfig] = None,
+        next_token: Optional[str] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_backupsearch.types.result_item.ResultItem]":
+        _token = next_token
+        while True:
+            _response = self.list_search_job_results(
+                search_job_identifier,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("results",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_tags_for_resource(
         self,
@@ -723,6 +749,31 @@ class BackupSearchClient:
         response.response.close()
         return response.output
 
+    def iter_list_search_jobs(
+        self,
+        *,
+        config_overrides: Optional[BackupSearchClientConfig] = None,
+        by_status: Optional[
+            "capo_backupsearch.types.search_job_state.SearchJobState"
+        ] = None,
+        next_token: Optional[str] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_backupsearch.types.search_job_summary.SearchJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_search_jobs(
+                config_overrides=config_overrides,
+                by_status=by_status,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("search_jobs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def start_search_result_export_job(
         self,
         search_job_identifier: "capo_backupsearch.types.generic_id.GenericId",
@@ -903,6 +954,35 @@ class BackupSearchClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_search_result_export_jobs(
+        self,
+        *,
+        config_overrides: Optional[BackupSearchClientConfig] = None,
+        status: Optional[
+            "capo_backupsearch.types.export_job_status.ExportJobStatus"
+        ] = None,
+        search_job_identifier: Optional[
+            "capo_backupsearch.types.generic_id.GenericId"
+        ] = None,
+        next_token: Optional[str] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_backupsearch.types.export_job_summary.ExportJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_search_result_export_jobs(
+                config_overrides=config_overrides,
+                status=status,
+                search_job_identifier=search_job_identifier,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("export_jobs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def __enter__(self) -> Self:
         return self

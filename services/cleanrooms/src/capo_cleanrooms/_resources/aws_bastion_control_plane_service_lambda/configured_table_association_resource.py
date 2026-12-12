@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.configured_table_association_analysis_rule_policy
     import capo_cleanrooms.types.configured_table_association_analysis_rule_type
     import capo_cleanrooms.types.configured_table_association_identifier
+    import capo_cleanrooms.types.configured_table_association_summary
     import capo_cleanrooms.types.configured_table_identifier
     import capo_cleanrooms.types.create_configured_table_association_analysis_rule_input
     import capo_cleanrooms.types.create_configured_table_association_analysis_rule_output

@@ -18,6 +18,7 @@ from capo_accessanalyzer._services._pipeline import (
 if TYPE_CHECKING:
     import capo_accessanalyzer.types.analyzer_configuration
     import capo_accessanalyzer.types.analyzer_name
+    import capo_accessanalyzer.types.analyzer_summary
     import capo_accessanalyzer.types.create_analyzer_request
     import capo_accessanalyzer.types.create_analyzer_response
     import capo_accessanalyzer.types.delete_analyzer_request

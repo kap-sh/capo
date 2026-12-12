@@ -58,6 +58,13 @@ nav = [
       "sync-client/operations/update_whats_app_flow_assets.md",
       "sync-client/operations/update_whats_app_message_template.md",
     ] },
+    { "Paginators" = [
+      "sync-client/paginators/iter_list_linked_whats_app_business_accounts.md",
+      "sync-client/paginators/iter_list_whats_app_flow_assets.md",
+      "sync-client/paginators/iter_list_whats_app_flows.md",
+      "sync-client/paginators/iter_list_whats_app_message_templates.md",
+      "sync-client/paginators/iter_list_whats_app_template_library.md",
+    ] },
   ] },
   { "AsyncSocialMessagingClient" = [
     "async-client/index.md",
@@ -100,6 +107,13 @@ nav = [
       "async-client/operations/update_whats_app_flow.md",
       "async-client/operations/update_whats_app_flow_assets.md",
       "async-client/operations/update_whats_app_message_template.md",
+    ] },
+    { "Paginators" = [
+      "async-client/paginators/iter_list_linked_whats_app_business_accounts.md",
+      "async-client/paginators/iter_list_whats_app_flow_assets.md",
+      "async-client/paginators/iter_list_whats_app_flows.md",
+      "async-client/paginators/iter_list_whats_app_message_templates.md",
+      "async-client/paginators/iter_list_whats_app_template_library.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

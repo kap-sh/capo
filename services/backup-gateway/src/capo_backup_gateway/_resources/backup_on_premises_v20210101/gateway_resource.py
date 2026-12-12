@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     import capo_backup_gateway.types.delete_gateway_output
     import capo_backup_gateway.types.disassociate_gateway_from_server_input
     import capo_backup_gateway.types.disassociate_gateway_from_server_output
+    import capo_backup_gateway.types.gateway
     import capo_backup_gateway.types.gateway_arn
     import capo_backup_gateway.types.gateway_type
     import capo_backup_gateway.types.get_gateway_input

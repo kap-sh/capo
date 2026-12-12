@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_backup_gateway.types.get_hypervisor_input
     import capo_backup_gateway.types.get_hypervisor_output
     import capo_backup_gateway.types.host
+    import capo_backup_gateway.types.hypervisor
     import capo_backup_gateway.types.import_hypervisor_configuration_input
     import capo_backup_gateway.types.import_hypervisor_configuration_output
     import capo_backup_gateway.types.kms_key_arn

@@ -83,6 +83,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.asset_identifier
     import capo_datazone.types.asset_name
     import capo_datazone.types.asset_permissions
+    import capo_datazone.types.asset_revision
     import capo_datazone.types.asset_target_names
     import capo_datazone.types.asset_type_identifier
     import capo_datazone.types.asset_type_identifiers
@@ -5931,6 +5932,33 @@ class DataZoneClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_asset_revisions(
+        self,
+        domain_identifier: "capo_datazone.types.domain_id.DomainId",
+        identifier: "capo_datazone.types.asset_identifier.AssetIdentifier",
+        *,
+        config_overrides: Optional[DataZoneClientConfig] = None,
+        next_token: Optional[
+            "capo_datazone.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_datazone.types.asset_revision.AssetRevision]":
+        _token = next_token
+        while True:
+            _response = self.list_asset_revisions(
+                domain_identifier,
+                identifier,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_connections(
         self,

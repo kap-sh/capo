@@ -46,6 +46,7 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.get_whats_app_message_template_input
     import capo_socialmessaging.types.get_whats_app_message_template_output
     import capo_socialmessaging.types.linked_whats_app_business_account_id
+    import capo_socialmessaging.types.linked_whats_app_business_account_summary
     import capo_socialmessaging.types.list_linked_whats_app_business_accounts_input
     import capo_socialmessaging.types.list_linked_whats_app_business_accounts_output
     import capo_socialmessaging.types.list_whats_app_flow_assets_input
@@ -58,12 +59,15 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.list_whats_app_template_library_output
     import capo_socialmessaging.types.max_results
     import capo_socialmessaging.types.meta_flow_application_id
+    import capo_socialmessaging.types.meta_flow_asset
     import capo_socialmessaging.types.meta_flow_category_list
     import capo_socialmessaging.types.meta_flow_endpoint_uri
     import capo_socialmessaging.types.meta_flow_id
     import capo_socialmessaging.types.meta_flow_json_blob
     import capo_socialmessaging.types.meta_flow_name
+    import capo_socialmessaging.types.meta_flow_summary
     import capo_socialmessaging.types.meta_library_template
+    import capo_socialmessaging.types.meta_library_template_definition
     import capo_socialmessaging.types.meta_parameter_format
     import capo_socialmessaging.types.meta_template_category
     import capo_socialmessaging.types.meta_template_components
@@ -80,6 +84,7 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.s3_file
     import capo_socialmessaging.types.send_whats_app_conversion_event_input
     import capo_socialmessaging.types.send_whats_app_conversion_event_output
+    import capo_socialmessaging.types.template_summary
     import capo_socialmessaging.types.update_whats_app_flow_assets_input
     import capo_socialmessaging.types.update_whats_app_flow_assets_output
     import capo_socialmessaging.types.update_whats_app_flow_input

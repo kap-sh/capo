@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.analysis_schema
     import capo_cleanrooms.types.analysis_source
     import capo_cleanrooms.types.analysis_template_identifier
+    import capo_cleanrooms.types.analysis_template_summary
     import capo_cleanrooms.types.create_analysis_template_input
     import capo_cleanrooms.types.create_analysis_template_output
     import capo_cleanrooms.types.delete_analysis_template_input

@@ -40,11 +40,16 @@ if TYPE_CHECKING:
     import capo_accessanalyzer.types.access_check_policy_type
     import capo_accessanalyzer.types.access_check_resource_type
     import capo_accessanalyzer.types.access_list
+    import capo_accessanalyzer.types.access_preview_finding
     import capo_accessanalyzer.types.access_preview_id
+    import capo_accessanalyzer.types.access_preview_summary
+    import capo_accessanalyzer.types.analyzed_resource_summary
     import capo_accessanalyzer.types.analyzer_arn
     import capo_accessanalyzer.types.analyzer_configuration
     import capo_accessanalyzer.types.analyzer_name
+    import capo_accessanalyzer.types.analyzer_summary
     import capo_accessanalyzer.types.apply_archive_rule_request
+    import capo_accessanalyzer.types.archive_rule_summary
     import capo_accessanalyzer.types.cancel_policy_generation_request
     import capo_accessanalyzer.types.cancel_policy_generation_response
     import capo_accessanalyzer.types.check_access_not_granted_request
@@ -66,9 +71,12 @@ if TYPE_CHECKING:
     import capo_accessanalyzer.types.delete_archive_rule_request
     import capo_accessanalyzer.types.delete_service_linked_analyzer_request
     import capo_accessanalyzer.types.filter_criteria_map
+    import capo_accessanalyzer.types.finding_details
     import capo_accessanalyzer.types.finding_id
     import capo_accessanalyzer.types.finding_id_list
     import capo_accessanalyzer.types.finding_status_update
+    import capo_accessanalyzer.types.finding_summary
+    import capo_accessanalyzer.types.finding_summary_v2
     import capo_accessanalyzer.types.generate_finding_recommendation_request
     import capo_accessanalyzer.types.get_access_preview_request
     import capo_accessanalyzer.types.get_access_preview_response
@@ -111,6 +119,7 @@ if TYPE_CHECKING:
     import capo_accessanalyzer.types.locale
     import capo_accessanalyzer.types.name
     import capo_accessanalyzer.types.policy_document
+    import capo_accessanalyzer.types.policy_generation
     import capo_accessanalyzer.types.policy_generation_details
     import capo_accessanalyzer.types.policy_type
     import capo_accessanalyzer.types.principal_arn
@@ -133,6 +142,7 @@ if TYPE_CHECKING:
     import capo_accessanalyzer.types.update_analyzer_response
     import capo_accessanalyzer.types.update_archive_rule_request
     import capo_accessanalyzer.types.update_findings_request
+    import capo_accessanalyzer.types.validate_policy_finding
     import capo_accessanalyzer.types.validate_policy_request
     import capo_accessanalyzer.types.validate_policy_resource_type
     import capo_accessanalyzer.types.validate_policy_response
@@ -1126,6 +1136,31 @@ class AccessAnalyzerClient:
         response.response.close()
         return response.output
 
+    def iter_get_finding_v2(
+        self,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
+        id: "capo_accessanalyzer.types.finding_id.FindingId",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.finding_details.FindingDetails]":
+        _token = next_token
+        while True:
+            _response = self.get_finding_v2(
+                analyzer_arn,
+                id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("finding_details",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def get_generated_policy(
         self,
         job_id: "capo_accessanalyzer.types.job_id.JobId",
@@ -1249,6 +1284,35 @@ class AccessAnalyzerClient:
         response.response.close()
         return response.output
 
+    def iter_list_access_preview_findings(
+        self,
+        access_preview_id: "capo_accessanalyzer.types.access_preview_id.AccessPreviewId",
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        filter: Optional[
+            "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
+        ] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.access_preview_finding.AccessPreviewFinding]":
+        _token = next_token
+        while True:
+            _response = self.list_access_preview_findings(
+                access_preview_id,
+                analyzer_arn,
+                config_overrides=config_overrides,
+                filter=filter,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("findings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_access_previews(
         self,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
@@ -1305,6 +1369,29 @@ class AccessAnalyzerClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_access_previews(
+        self,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.access_preview_summary.AccessPreviewSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_access_previews(
+                analyzer_arn,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("access_previews",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_analyzed_resources(
         self,
@@ -1368,6 +1455,33 @@ class AccessAnalyzerClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_analyzed_resources(
+        self,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        resource_type: Optional[
+            "capo_accessanalyzer.types.resource_type.ResourceType"
+        ] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.analyzed_resource_summary.AnalyzedResourceSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_analyzed_resources(
+                analyzer_arn,
+                config_overrides=config_overrides,
+                resource_type=resource_type,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("analyzed_resources",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_findings(
         self,
@@ -1436,6 +1550,35 @@ class AccessAnalyzerClient:
         response.response.close()
         return response.output
 
+    def iter_list_findings(
+        self,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        filter: Optional[
+            "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
+        ] = None,
+        sort: Optional["capo_accessanalyzer.types.sort_criteria.SortCriteria"] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.finding_summary.FindingSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_findings(
+                analyzer_arn,
+                config_overrides=config_overrides,
+                filter=filter,
+                sort=sort,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("findings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_findings_v2(
         self,
         analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
@@ -1502,6 +1645,35 @@ class AccessAnalyzerClient:
         response.response.close()
         return response.output
 
+    def iter_list_findings_v2(
+        self,
+        analyzer_arn: "capo_accessanalyzer.types.analyzer_arn.AnalyzerArn",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        filter: Optional[
+            "capo_accessanalyzer.types.filter_criteria_map.FilterCriteriaMap"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        sort: Optional["capo_accessanalyzer.types.sort_criteria.SortCriteria"] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.finding_summary_v2.FindingSummaryV2]":
+        _token = next_token
+        while True:
+            _response = self.list_findings_v2(
+                analyzer_arn,
+                config_overrides=config_overrides,
+                filter=filter,
+                max_results=max_results,
+                next_token=_token,
+                sort=sort,
+            )
+            _page = _resolve_path(_response, ("findings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_policy_generations(
         self,
         *,
@@ -1559,6 +1731,31 @@ class AccessAnalyzerClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_policy_generations(
+        self,
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        principal_arn: Optional[
+            "capo_accessanalyzer.types.principal_arn.PrincipalArn"
+        ] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.policy_generation.PolicyGeneration]":
+        _token = next_token
+        while True:
+            _response = self.list_policy_generations(
+                config_overrides=config_overrides,
+                principal_arn=principal_arn,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("policy_generations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_tags_for_resource(
         self,
@@ -1962,6 +2159,37 @@ class AccessAnalyzerClient:
         response.response.close()
         return response.output
 
+    def iter_validate_policy(
+        self,
+        policy_document: "capo_accessanalyzer.types.policy_document.PolicyDocument",
+        policy_type: "capo_accessanalyzer.types.policy_type.PolicyType",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        locale: Optional["capo_accessanalyzer.types.locale.Locale"] = None,
+        max_results: Optional[int] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        validate_policy_resource_type: Optional[
+            "capo_accessanalyzer.types.validate_policy_resource_type.ValidatePolicyResourceType"
+        ] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.validate_policy_finding.ValidatePolicyFinding]":
+        _token = next_token
+        while True:
+            _response = self.validate_policy(
+                policy_document,
+                policy_type,
+                config_overrides=config_overrides,
+                locale=locale,
+                max_results=max_results,
+                next_token=_token,
+                validate_policy_resource_type=validate_policy_resource_type,
+            )
+            _page = _resolve_path(_response, ("findings",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def create_analyzer(
         self,
         analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
@@ -2247,6 +2475,29 @@ class AccessAnalyzerClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_analyzers(
+        self,
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        max_results: Optional[int] = None,
+        type: Optional["capo_accessanalyzer.types.type.Type"] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.analyzer_summary.AnalyzerSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_analyzers(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                type=type,
+            )
+            _page = _resolve_path(_response, ("analyzers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def delete_service_linked_analyzer(
         self,
@@ -2583,6 +2834,29 @@ class AccessAnalyzerClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_archive_rules(
+        self,
+        analyzer_name: "capo_accessanalyzer.types.analyzer_name.AnalyzerName",
+        *,
+        config_overrides: Optional[AccessAnalyzerClientConfig] = None,
+        next_token: Optional["capo_accessanalyzer.types.token.Token"] = None,
+        max_results: Optional[int] = None,
+    ) -> "Iterator[capo_accessanalyzer.types.archive_rule_summary.ArchiveRuleSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_archive_rules(
+                analyzer_name,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("archive_rules",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def __enter__(self) -> Self:
         return self

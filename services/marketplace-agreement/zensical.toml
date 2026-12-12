@@ -58,8 +58,10 @@ nav = [
     ] },
     { "Paginators" = [
       "sync-client/paginators/iter_get_agreement_entitlements.md",
+      "sync-client/paginators/iter_get_agreement_request_approval_plans.md",
       "sync-client/paginators/iter_get_agreement_request_terms.md",
       "sync-client/paginators/iter_get_agreement_terms.md",
+      "sync-client/paginators/iter_list_agreement_approvals.md",
       "sync-client/paginators/iter_list_agreement_cancellation_requests.md",
       "sync-client/paginators/iter_list_agreement_charges.md",
       "sync-client/paginators/iter_list_agreement_invoice_line_items.md",
@@ -111,8 +113,10 @@ nav = [
     ] },
     { "Paginators" = [
       "async-client/paginators/iter_get_agreement_entitlements.md",
+      "async-client/paginators/iter_get_agreement_request_approval_plans.md",
       "async-client/paginators/iter_get_agreement_request_terms.md",
       "async-client/paginators/iter_get_agreement_terms.md",
+      "async-client/paginators/iter_list_agreement_approvals.md",
       "async-client/paginators/iter_list_agreement_cancellation_requests.md",
       "async-client/paginators/iter_list_agreement_charges.md",
       "async-client/paginators/iter_list_agreement_invoice_line_items.md",

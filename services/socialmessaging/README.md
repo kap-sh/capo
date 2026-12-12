@@ -23,6 +23,21 @@ async def main():
         print(response["status_code"])
 ```
 
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_socialmessaging import AsyncSocialMessagingClient
+
+
+async def main():
+    async with AsyncSocialMessagingClient() as social_messaging:
+        # Example: paginate over list_linked_whats_app_business_accounts
+        async for item in social_messaging.iter_list_linked_whats_app_business_accounts():
+            print(item)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

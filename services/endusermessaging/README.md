@@ -23,6 +23,21 @@ async def main():
         print(response["brand_profile_id"])
 ```
 
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_endusermessaging import AsyncEndUserMessagingClient
+
+
+async def main():
+    async with AsyncEndUserMessagingClient() as end_user_messaging:
+        # Example: paginate over list_brand_profile_attributes
+        async for item in end_user_messaging.iter_list_brand_profile_attributes():
+            print(item)
+```
+
 ## Waiters
 
 Waiters poll an operation until a resource reaches a desired state. If the operation supports waiters it will have a `wait_until_` prefixed method.

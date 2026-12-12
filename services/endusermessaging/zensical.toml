@@ -47,6 +47,13 @@ nav = [
       "sync-client/operations/update_registrations_from_brand_profile.md",
       "sync-client/operations/validate_notify_code_verification.md",
     ] },
+    { "Paginators" = [
+      "sync-client/paginators/iter_list_brand_profile_attributes.md",
+      "sync-client/paginators/iter_list_brand_profiles.md",
+      "sync-client/paginators/iter_list_jobs.md",
+      "sync-client/paginators/iter_list_notify_code_configurations.md",
+      "sync-client/paginators/iter_list_registrations_from_brand_profile.md",
+    ] },
     { "Waiters" = [
       "sync-client/waiters/wait_until_brand_profile_active.md",
       "sync-client/waiters/wait_until_job_success.md",
@@ -82,6 +89,13 @@ nav = [
       "async-client/operations/update_notify_code_configuration.md",
       "async-client/operations/update_registrations_from_brand_profile.md",
       "async-client/operations/validate_notify_code_verification.md",
+    ] },
+    { "Paginators" = [
+      "async-client/paginators/iter_list_brand_profile_attributes.md",
+      "async-client/paginators/iter_list_brand_profiles.md",
+      "async-client/paginators/iter_list_jobs.md",
+      "async-client/paginators/iter_list_notify_code_configurations.md",
+      "async-client/paginators/iter_list_registrations_from_brand_profile.md",
     ] },
     { "Waiters" = [
       "async-client/waiters/wait_until_brand_profile_active.md",

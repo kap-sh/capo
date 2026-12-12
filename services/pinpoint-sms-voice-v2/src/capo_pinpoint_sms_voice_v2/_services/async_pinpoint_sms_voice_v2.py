@@ -3,6 +3,7 @@
 import datetime
 import uuid
 import warnings
+from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 from typing_extensions import Self, TypedDict
@@ -18,6 +19,7 @@ from capo_pinpoint_sms_voice_v2._auth._providers import (
     default_aws_credentials_chain,
 )
 from capo_pinpoint_sms_voice_v2._auth._zapros_handler import AuthMiddleware
+from capo_pinpoint_sms_voice_v2._pagination import resolve_path as _resolve_path
 from capo_pinpoint_sms_voice_v2._services._aws_config import aaws_config
 from capo_pinpoint_sms_voice_v2._services._pipeline import (
     AsyncInterceptor,
@@ -34,6 +36,8 @@ from capo_pinpoint_sms_voice_v2._services._pipeline import (
 )
 
 if TYPE_CHECKING:
+    import capo_pinpoint_sms_voice_v2.types.account_attribute
+    import capo_pinpoint_sms_voice_v2.types.account_limit
     import capo_pinpoint_sms_voice_v2.types.amazon_resource_name
     import capo_pinpoint_sms_voice_v2.types.associate_origination_identity_request
     import capo_pinpoint_sms_voice_v2.types.associate_origination_identity_result
@@ -47,11 +51,13 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.client_token
     import capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination
     import capo_pinpoint_sms_voice_v2.types.configuration_set_filter_list
+    import capo_pinpoint_sms_voice_v2.types.configuration_set_information
     import capo_pinpoint_sms_voice_v2.types.configuration_set_name
     import capo_pinpoint_sms_voice_v2.types.configuration_set_name_list
     import capo_pinpoint_sms_voice_v2.types.configuration_set_name_or_arn
     import capo_pinpoint_sms_voice_v2.types.context_map
     import capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list
+    import capo_pinpoint_sms_voice_v2.types.country_launch_status_information
     import capo_pinpoint_sms_voice_v2.types.create_configuration_set_request
     import capo_pinpoint_sms_voice_v2.types.create_configuration_set_result
     import capo_pinpoint_sms_voice_v2.types.create_event_destination_request
@@ -191,6 +197,7 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.keyword
     import capo_pinpoint_sms_voice_v2.types.keyword_action
     import capo_pinpoint_sms_voice_v2.types.keyword_filter_list
+    import capo_pinpoint_sms_voice_v2.types.keyword_information
     import capo_pinpoint_sms_voice_v2.types.keyword_list
     import capo_pinpoint_sms_voice_v2.types.keyword_message
     import capo_pinpoint_sms_voice_v2.types.kinesis_firehose_destination
@@ -224,38 +231,48 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.notify_configuration_filter_list
     import capo_pinpoint_sms_voice_v2.types.notify_configuration_id_list
     import capo_pinpoint_sms_voice_v2.types.notify_configuration_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.notify_configuration_information
     import capo_pinpoint_sms_voice_v2.types.notify_configuration_tier
     import capo_pinpoint_sms_voice_v2.types.notify_configuration_use_case
+    import capo_pinpoint_sms_voice_v2.types.notify_country_information
     import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
     import capo_pinpoint_sms_voice_v2.types.notify_pool_id_or_unset
     import capo_pinpoint_sms_voice_v2.types.notify_template_filter_list
     import capo_pinpoint_sms_voice_v2.types.notify_template_id
     import capo_pinpoint_sms_voice_v2.types.notify_template_id_list
+    import capo_pinpoint_sms_voice_v2.types.notify_template_information
     import capo_pinpoint_sms_voice_v2.types.notify_use_case_list
     import capo_pinpoint_sms_voice_v2.types.number_capability
     import capo_pinpoint_sms_voice_v2.types.number_capability_list
     import capo_pinpoint_sms_voice_v2.types.number_preference_list
+    import capo_pinpoint_sms_voice_v2.types.opt_out_list_information
     import capo_pinpoint_sms_voice_v2.types.opt_out_list_name
     import capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list
     import capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn
     import capo_pinpoint_sms_voice_v2.types.opted_out_filter_list
+    import capo_pinpoint_sms_voice_v2.types.opted_out_number_information
     import capo_pinpoint_sms_voice_v2.types.opted_out_number_list
+    import capo_pinpoint_sms_voice_v2.types.origination_identity_metadata
     import capo_pinpoint_sms_voice_v2.types.owner
     import capo_pinpoint_sms_voice_v2.types.phone_number
     import capo_pinpoint_sms_voice_v2.types.phone_number_filter_list
     import capo_pinpoint_sms_voice_v2.types.phone_number_id_list
     import capo_pinpoint_sms_voice_v2.types.phone_number_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.phone_number_information
     import capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn
     import capo_pinpoint_sms_voice_v2.types.phone_or_sender_id_or_arn
     import capo_pinpoint_sms_voice_v2.types.pool_filter_list
     import capo_pinpoint_sms_voice_v2.types.pool_id_list
     import capo_pinpoint_sms_voice_v2.types.pool_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.pool_information
     import capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_country_rule_set
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_filter_list
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_id_list
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.protect_configuration_information
     import capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_override_action
+    import capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override
     import capo_pinpoint_sms_voice_v2.types.put_keyword_request
     import capo_pinpoint_sms_voice_v2.types.put_keyword_result
     import capo_pinpoint_sms_voice_v2.types.put_message_feedback_request
@@ -271,6 +288,7 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.rcs_agent_filter_list
     import capo_pinpoint_sms_voice_v2.types.rcs_agent_id_list
     import capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.rcs_agent_information
     import capo_pinpoint_sms_voice_v2.types.rcs_event_type_list
     import capo_pinpoint_sms_voice_v2.types.rcs_fallback_configuration
     import capo_pinpoint_sms_voice_v2.types.rcs_message_content
@@ -278,16 +296,24 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.rcs_message_traffic_type
     import capo_pinpoint_sms_voice_v2.types.rcs_time_to_live
     import capo_pinpoint_sms_voice_v2.types.registration_association_filter_list
+    import capo_pinpoint_sms_voice_v2.types.registration_association_metadata
     import capo_pinpoint_sms_voice_v2.types.registration_attachment_filter_list
     import capo_pinpoint_sms_voice_v2.types.registration_attachment_id_list
     import capo_pinpoint_sms_voice_v2.types.registration_attachment_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.registration_attachments_information
+    import capo_pinpoint_sms_voice_v2.types.registration_field_definition
+    import capo_pinpoint_sms_voice_v2.types.registration_field_value_information
     import capo_pinpoint_sms_voice_v2.types.registration_filter_list
     import capo_pinpoint_sms_voice_v2.types.registration_id_list
     import capo_pinpoint_sms_voice_v2.types.registration_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.registration_information
+    import capo_pinpoint_sms_voice_v2.types.registration_section_definition
     import capo_pinpoint_sms_voice_v2.types.registration_type
+    import capo_pinpoint_sms_voice_v2.types.registration_type_definition
     import capo_pinpoint_sms_voice_v2.types.registration_type_filter_list
     import capo_pinpoint_sms_voice_v2.types.registration_type_list
     import capo_pinpoint_sms_voice_v2.types.registration_version_filter_list
+    import capo_pinpoint_sms_voice_v2.types.registration_version_information
     import capo_pinpoint_sms_voice_v2.types.registration_version_number
     import capo_pinpoint_sms_voice_v2.types.registration_version_number_list
     import capo_pinpoint_sms_voice_v2.types.release_phone_number_request
@@ -321,6 +347,7 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.send_voice_message_result
     import capo_pinpoint_sms_voice_v2.types.sender_id
     import capo_pinpoint_sms_voice_v2.types.sender_id_filter_list
+    import capo_pinpoint_sms_voice_v2.types.sender_id_information
     import capo_pinpoint_sms_voice_v2.types.sender_id_list
     import capo_pinpoint_sms_voice_v2.types.sender_id_or_arn
     import capo_pinpoint_sms_voice_v2.types.set_account_default_protect_configuration_request
@@ -342,6 +369,7 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.set_voice_message_spend_limit_override_request
     import capo_pinpoint_sms_voice_v2.types.set_voice_message_spend_limit_override_result
     import capo_pinpoint_sms_voice_v2.types.sns_destination
+    import capo_pinpoint_sms_voice_v2.types.spend_limit
     import capo_pinpoint_sms_voice_v2.types.submit_registration_version_request
     import capo_pinpoint_sms_voice_v2.types.submit_registration_version_result
     import capo_pinpoint_sms_voice_v2.types.tag_key_list
@@ -380,6 +408,7 @@ if TYPE_CHECKING:
     import capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list
     import capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list
     import capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_or_arn
+    import capo_pinpoint_sms_voice_v2.types.verified_destination_number_information
     import capo_pinpoint_sms_voice_v2.types.verify_destination_number_request
     import capo_pinpoint_sms_voice_v2.types.verify_destination_number_result
     import capo_pinpoint_sms_voice_v2.types.voice_id
@@ -2704,6 +2733,31 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_account_attributes(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.account_attribute.AccountAttribute]":
+        _token = next_token
+        while True:
+            _response = await self.describe_account_attributes(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("account_attributes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_account_limits(
         self,
         *,
@@ -2760,6 +2814,31 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_account_limits(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.account_limit.AccountLimit]":
+        _token = next_token
+        while True:
+            _response = await self.describe_account_limits(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("account_limits",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_configuration_sets(
         self,
@@ -2830,6 +2909,39 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_configuration_sets(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        configuration_set_names: Optional[
+            "capo_pinpoint_sms_voice_v2.types.configuration_set_name_list.ConfigurationSetNameList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.configuration_set_filter_list.ConfigurationSetFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.configuration_set_information.ConfigurationSetInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_configuration_sets(
+                config_overrides=config_overrides,
+                configuration_set_names=configuration_set_names,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("configuration_sets",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_keywords(
         self,
@@ -2904,6 +3016,41 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_keywords(
+        self,
+        origination_identity: "capo_pinpoint_sms_voice_v2.types.phone_or_pool_id_or_arn.PhoneOrPoolIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        keywords: Optional[
+            "capo_pinpoint_sms_voice_v2.types.keyword_list.KeywordList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.keyword_filter_list.KeywordFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.keyword_information.KeywordInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_keywords(
+                origination_identity,
+                config_overrides=config_overrides,
+                keywords=keywords,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("keywords",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_notify_configurations(
         self,
@@ -2981,6 +3128,39 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_notify_configurations(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        notify_configuration_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_configuration_id_list.NotifyConfigurationIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_configuration_filter_list.NotifyConfigurationFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.notify_configuration_information.NotifyConfigurationInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_notify_configurations(
+                config_overrides=config_overrides,
+                notify_configuration_ids=notify_configuration_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("notify_configurations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_notify_templates(
         self,
         *,
@@ -3057,6 +3237,39 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_notify_templates(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        template_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_template_id_list.NotifyTemplateIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_template_filter_list.NotifyTemplateFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.notify_template_information.NotifyTemplateInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_notify_templates(
+                config_overrides=config_overrides,
+                template_ids=template_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("notify_templates",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_opted_out_numbers(
         self,
         opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
@@ -3131,6 +3344,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_opted_out_numbers(
+        self,
+        opt_out_list_name: "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_or_arn.OptOutListNameOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        opted_out_numbers: Optional[
+            "capo_pinpoint_sms_voice_v2.types.opted_out_number_list.OptedOutNumberList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.opted_out_filter_list.OptedOutFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.opted_out_number_information.OptedOutNumberInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_opted_out_numbers(
+                opt_out_list_name,
+                config_overrides=config_overrides,
+                opted_out_numbers=opted_out_numbers,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("opted_out_numbers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_opt_out_lists(
         self,
         *,
@@ -3198,6 +3446,37 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_opt_out_lists(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        opt_out_list_names: Optional[
+            "capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list.OptOutListNameList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+        owner: Optional["capo_pinpoint_sms_voice_v2.types.owner.Owner"] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.opt_out_list_information.OptOutListInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_opt_out_lists(
+                config_overrides=config_overrides,
+                opt_out_list_names=opt_out_list_names,
+                next_token=_token,
+                max_results=max_results,
+                owner=owner,
+            )
+            _page = _resolve_path(_response, ("opt_out_lists",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_phone_numbers(
         self,
@@ -3273,6 +3552,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_phone_numbers(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        phone_number_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.phone_number_id_list.PhoneNumberIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.phone_number_filter_list.PhoneNumberFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+        owner: Optional["capo_pinpoint_sms_voice_v2.types.owner.Owner"] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.phone_number_information.PhoneNumberInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_phone_numbers(
+                config_overrides=config_overrides,
+                phone_number_ids=phone_number_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+                owner=owner,
+            )
+            _page = _resolve_path(_response, ("phone_numbers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_pools(
         self,
         *,
@@ -3347,6 +3661,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_pools(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        pool_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.pool_id_list.PoolIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.pool_filter_list.PoolFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+        owner: Optional["capo_pinpoint_sms_voice_v2.types.owner.Owner"] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.pool_information.PoolInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_pools(
+                config_overrides=config_overrides,
+                pool_ids=pool_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+                owner=owner,
+            )
+            _page = _resolve_path(_response, ("pools",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_protect_configurations(
         self,
         *,
@@ -3416,6 +3765,39 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_protect_configurations(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        protect_configuration_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_list.ProtectConfigurationIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.protect_configuration_filter_list.ProtectConfigurationFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.protect_configuration_information.ProtectConfigurationInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_protect_configurations(
+                config_overrides=config_overrides,
+                protect_configuration_ids=protect_configuration_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("protect_configurations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_rcs_agent_country_launch_status(
         self,
@@ -3491,6 +3873,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_rcs_agent_country_launch_status(
+        self,
+        rcs_agent_id: "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_or_arn.RcsAgentIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        iso_country_codes: Optional[
+            "capo_pinpoint_sms_voice_v2.types.iso_country_code_list.IsoCountryCodeList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.country_launch_status_filter_list.CountryLaunchStatusFilterList"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.country_launch_status_information.CountryLaunchStatusInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_rcs_agent_country_launch_status(
+                rcs_agent_id,
+                config_overrides=config_overrides,
+                iso_country_codes=iso_country_codes,
+                filters=filters,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("country_launch_status",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_rcs_agents(
         self,
         *,
@@ -3565,6 +3982,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_rcs_agents(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        rcs_agent_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.rcs_agent_id_list.RcsAgentIdList"
+        ] = None,
+        owner: Optional["capo_pinpoint_sms_voice_v2.types.owner.Owner"] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.rcs_agent_filter_list.RcsAgentFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.rcs_agent_information.RcsAgentInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_rcs_agents(
+                config_overrides=config_overrides,
+                rcs_agent_ids=rcs_agent_ids,
+                owner=owner,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("rcs_agents",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_registration_attachments(
         self,
         *,
@@ -3634,6 +4086,39 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_registration_attachments(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        registration_attachment_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_attachment_id_list.RegistrationAttachmentIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_attachment_filter_list.RegistrationAttachmentFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_attachments_information.RegistrationAttachmentsInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registration_attachments(
+                config_overrides=config_overrides,
+                registration_attachment_ids=registration_attachment_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_attachments",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_registration_field_definitions(
         self,
@@ -3707,6 +4192,41 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_registration_field_definitions(
+        self,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        section_path: Optional[
+            "capo_pinpoint_sms_voice_v2.types.section_path.SectionPath"
+        ] = None,
+        field_paths: Optional[
+            "capo_pinpoint_sms_voice_v2.types.field_path_list.FieldPathList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_field_definition.RegistrationFieldDefinition]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registration_field_definitions(
+                registration_type,
+                config_overrides=config_overrides,
+                section_path=section_path,
+                field_paths=field_paths,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_field_definitions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_registration_field_values(
         self,
@@ -3788,6 +4308,45 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_registration_field_values(
+        self,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        version_number: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_version_number.RegistrationVersionNumber"
+        ] = None,
+        section_path: Optional[
+            "capo_pinpoint_sms_voice_v2.types.section_path.SectionPath"
+        ] = None,
+        field_paths: Optional[
+            "capo_pinpoint_sms_voice_v2.types.field_path_list.FieldPathList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_field_value_information.RegistrationFieldValueInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registration_field_values(
+                registration_id,
+                config_overrides=config_overrides,
+                version_number=version_number,
+                section_path=section_path,
+                field_paths=field_paths,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_field_values",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_registrations(
         self,
         *,
@@ -3858,6 +4417,39 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_registrations(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        registration_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_id_list.RegistrationIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_filter_list.RegistrationFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_information.RegistrationInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registrations(
+                config_overrides=config_overrides,
+                registration_ids=registration_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registrations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_registration_section_definitions(
         self,
         registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
@@ -3924,6 +4516,37 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_registration_section_definitions(
+        self,
+        registration_type: "capo_pinpoint_sms_voice_v2.types.registration_type.RegistrationType",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        section_paths: Optional[
+            "capo_pinpoint_sms_voice_v2.types.section_path_list.SectionPathList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_section_definition.RegistrationSectionDefinition]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registration_section_definitions(
+                registration_type,
+                config_overrides=config_overrides,
+                section_paths=section_paths,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_section_definitions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_registration_type_definitions(
         self,
@@ -3993,6 +4616,39 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_registration_type_definitions(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        registration_types: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_type_list.RegistrationTypeList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_type_filter_list.RegistrationTypeFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_type_definition.RegistrationTypeDefinition]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registration_type_definitions(
+                config_overrides=config_overrides,
+                registration_types=registration_types,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_type_definitions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_registration_versions(
         self,
@@ -4068,6 +4724,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_registration_versions(
+        self,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        version_numbers: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_version_number_list.RegistrationVersionNumberList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_version_filter_list.RegistrationVersionFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_version_information.RegistrationVersionInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_registration_versions(
+                registration_id,
+                config_overrides=config_overrides,
+                version_numbers=version_numbers,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_versions",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_sender_ids(
         self,
         *,
@@ -4142,6 +4833,41 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_describe_sender_ids(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        sender_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.sender_id_list.SenderIdList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.sender_id_filter_list.SenderIdFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+        owner: Optional["capo_pinpoint_sms_voice_v2.types.owner.Owner"] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.sender_id_information.SenderIdInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_sender_ids(
+                config_overrides=config_overrides,
+                sender_ids=sender_ids,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+                owner=owner,
+            )
+            _page = _resolve_path(_response, ("sender_ids",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def describe_spend_limits(
         self,
         *,
@@ -4198,6 +4924,31 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_spend_limits(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.spend_limit.SpendLimit]":
+        _token = next_token
+        while True:
+            _response = await self.describe_spend_limits(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("spend_limits",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def describe_verified_destination_numbers(
         self,
@@ -4274,6 +5025,43 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_describe_verified_destination_numbers(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        verified_destination_number_ids: Optional[
+            "capo_pinpoint_sms_voice_v2.types.verified_destination_number_id_list.VerifiedDestinationNumberIdList"
+        ] = None,
+        destination_phone_numbers: Optional[
+            "capo_pinpoint_sms_voice_v2.types.destination_phone_number_list.DestinationPhoneNumberList"
+        ] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.verified_destination_number_filter_list.VerifiedDestinationNumberFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.verified_destination_number_information.VerifiedDestinationNumberInformation]":
+        _token = next_token
+        while True:
+            _response = await self.describe_verified_destination_numbers(
+                config_overrides=config_overrides,
+                verified_destination_number_ids=verified_destination_number_ids,
+                destination_phone_numbers=destination_phone_numbers,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("verified_destination_numbers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def disassociate_origination_identity(
         self,
@@ -4637,6 +5425,45 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_available_phone_numbers(
+        self,
+        iso_country_code: "capo_pinpoint_sms_voice_v2.types.iso_country_code.IsoCountryCode",
+        number_capabilities: "capo_pinpoint_sms_voice_v2.types.number_capability_list.NumberCapabilityList",
+        number_type: "capo_pinpoint_sms_voice_v2.types.searchable_number_type.SearchableNumberType",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        registration_id: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn"
+        ] = None,
+        number_preference: Optional[
+            "capo_pinpoint_sms_voice_v2.types.number_preference_list.NumberPreferenceList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.list_available_phone_numbers_max_results.ListAvailablePhoneNumbersMaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.phone_number.PhoneNumber]":
+        _token = next_token
+        while True:
+            _response = await self.list_available_phone_numbers(
+                iso_country_code,
+                number_capabilities,
+                number_type,
+                config_overrides=config_overrides,
+                registration_id=registration_id,
+                number_preference=number_preference,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("available_phone_numbers",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_notify_countries(
         self,
         *,
@@ -4718,6 +5545,43 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_notify_countries(
+        self,
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        channels: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.NotifyEnabledChannelsList"
+        ] = None,
+        use_cases: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_use_case_list.NotifyUseCaseList"
+        ] = None,
+        tier: Optional[
+            "capo_pinpoint_sms_voice_v2.types.notify_configuration_tier.NotifyConfigurationTier"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.notify_country_information.NotifyCountryInformation]":
+        _token = next_token
+        while True:
+            _response = await self.list_notify_countries(
+                config_overrides=config_overrides,
+                channels=channels,
+                use_cases=use_cases,
+                tier=tier,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("notify_countries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_pool_origination_identities(
         self,
         pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
@@ -4785,6 +5649,37 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_pool_origination_identities(
+        self,
+        pool_id: "capo_pinpoint_sms_voice_v2.types.pool_id_or_arn.PoolIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.pool_origination_identities_filter_list.PoolOriginationIdentitiesFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.origination_identity_metadata.OriginationIdentityMetadata]":
+        _token = next_token
+        while True:
+            _response = await self.list_pool_origination_identities(
+                pool_id,
+                config_overrides=config_overrides,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("origination_identities",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def list_protect_configuration_rule_set_number_overrides(
         self,
@@ -4855,6 +5750,37 @@ class AsyncPinpointSMSVoiceV2Client:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_protect_configuration_rule_set_number_overrides(
+        self,
+        protect_configuration_id: "capo_pinpoint_sms_voice_v2.types.protect_configuration_id_or_arn.ProtectConfigurationIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.list_protect_configuration_rule_set_number_override_filter.ListProtectConfigurationRuleSetNumberOverrideFilter"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.protect_configuration_rule_set_number_override.ProtectConfigurationRuleSetNumberOverride]":
+        _token = next_token
+        while True:
+            _response = await self.list_protect_configuration_rule_set_number_overrides(
+                protect_configuration_id,
+                config_overrides=config_overrides,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("rule_set_number_overrides",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def list_registration_associations(
         self,
         registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
@@ -4922,6 +5848,37 @@ class AsyncPinpointSMSVoiceV2Client:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_registration_associations(
+        self,
+        registration_id: "capo_pinpoint_sms_voice_v2.types.registration_id_or_arn.RegistrationIdOrArn",
+        *,
+        config_overrides: Optional[AsyncPinpointSMSVoiceV2ClientConfig] = None,
+        filters: Optional[
+            "capo_pinpoint_sms_voice_v2.types.registration_association_filter_list.RegistrationAssociationFilterList"
+        ] = None,
+        next_token: Optional[
+            "capo_pinpoint_sms_voice_v2.types.next_token.NextToken"
+        ] = None,
+        max_results: Optional[
+            "capo_pinpoint_sms_voice_v2.types.max_results.MaxResults"
+        ] = None,
+    ) -> "AsyncIterator[capo_pinpoint_sms_voice_v2.types.registration_association_metadata.RegistrationAssociationMetadata]":
+        _token = next_token
+        while True:
+            _response = await self.list_registration_associations(
+                registration_id,
+                config_overrides=config_overrides,
+                filters=filters,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("registration_associations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def list_tags_for_resource(
         self,

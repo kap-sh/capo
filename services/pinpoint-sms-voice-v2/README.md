@@ -23,6 +23,21 @@ async def main():
         print(response["pool_arn"])
 ```
 
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_pinpoint_sms_voice_v2 import AsyncPinpointSMSVoiceV2Client
+
+
+async def main():
+    async with AsyncPinpointSMSVoiceV2Client() as pinpoint_sms_voice_v2:
+        # Example: paginate over describe_account_attributes
+        async for item in pinpoint_sms_voice_v2.iter_describe_account_attributes():
+            print(item)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

@@ -16,6 +16,7 @@ from capo_backupsearch._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_backupsearch.types.export_job_status
+    import capo_backupsearch.types.export_job_summary
     import capo_backupsearch.types.export_specification
     import capo_backupsearch.types.generic_id
     import capo_backupsearch.types.get_search_result_export_job_input

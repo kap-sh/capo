@@ -1,6 +1,7 @@
 """Generated from Smithy shape ``com.amazonaws.backupgateway#BackupOnPremises_v20210101``."""
 
 import warnings
+from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 from typing_extensions import Self, TypedDict
@@ -16,6 +17,7 @@ from capo_backup_gateway._auth._providers import (
     default_aws_credentials_chain,
 )
 from capo_backup_gateway._auth._zapros_handler import AuthMiddleware
+from capo_backup_gateway._pagination import resolve_path as _resolve_path
 from capo_backup_gateway._resources.backup_on_premises_v20210101.gateway_resource import (
     AsyncGatewayResource,
 )
@@ -55,6 +57,7 @@ if TYPE_CHECKING:
     import capo_backup_gateway.types.delete_hypervisor_output
     import capo_backup_gateway.types.disassociate_gateway_from_server_input
     import capo_backup_gateway.types.disassociate_gateway_from_server_output
+    import capo_backup_gateway.types.gateway
     import capo_backup_gateway.types.gateway_arn
     import capo_backup_gateway.types.gateway_type
     import capo_backup_gateway.types.get_bandwidth_rate_limit_schedule_input
@@ -69,6 +72,7 @@ if TYPE_CHECKING:
     import capo_backup_gateway.types.get_virtual_machine_output
     import capo_backup_gateway.types.host
     import capo_backup_gateway.types.hour_of_day
+    import capo_backup_gateway.types.hypervisor
     import capo_backup_gateway.types.iam_role_arn
     import capo_backup_gateway.types.import_hypervisor_configuration_input
     import capo_backup_gateway.types.import_hypervisor_configuration_output
@@ -112,6 +116,7 @@ if TYPE_CHECKING:
     import capo_backup_gateway.types.update_hypervisor_input
     import capo_backup_gateway.types.update_hypervisor_output
     import capo_backup_gateway.types.username
+    import capo_backup_gateway.types.virtual_machine
     import capo_backup_gateway.types.vmware_to_aws_tag_mappings
 
 
@@ -756,6 +761,29 @@ class AsyncBackupGatewayClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_gateways(
+        self,
+        *,
+        config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
+        max_results: Optional[
+            "capo_backup_gateway.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_backup_gateway.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_backup_gateway.types.gateway.Gateway]":
+        _token = next_token
+        while True:
+            _response = await self.list_gateways(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("gateways",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def associate_gateway_to_server(
         self,
@@ -1608,6 +1636,29 @@ class AsyncBackupGatewayClient:
         await response.response.aclose()
         return response.output
 
+    async def iter_list_hypervisors(
+        self,
+        *,
+        config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
+        max_results: Optional[
+            "capo_backup_gateway.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_backup_gateway.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_backup_gateway.types.hypervisor.Hypervisor]":
+        _token = next_token
+        while True:
+            _response = await self.list_hypervisors(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("hypervisors",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     async def start_virtual_machines_metadata_sync(
         self,
         hypervisor_arn: "capo_backup_gateway.types.server_arn.ServerArn",
@@ -1932,6 +1983,33 @@ class AsyncBackupGatewayClient:
         )
         await response.response.aclose()
         return response.output
+
+    async def iter_list_virtual_machines(
+        self,
+        *,
+        config_overrides: Optional[AsyncBackupGatewayClientConfig] = None,
+        hypervisor_arn: Optional[
+            "capo_backup_gateway.types.server_arn.ServerArn"
+        ] = None,
+        max_results: Optional[
+            "capo_backup_gateway.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_backup_gateway.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_backup_gateway.types.virtual_machine.VirtualMachine]":
+        _token = next_token
+        while True:
+            _response = await self.list_virtual_machines(
+                config_overrides=config_overrides,
+                hypervisor_arn=hypervisor_arn,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("virtual_machines",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     async def __aenter__(self) -> Self:
         return self

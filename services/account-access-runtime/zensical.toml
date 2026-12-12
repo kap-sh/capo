@@ -22,12 +22,18 @@ nav = [
       "sync-client/operations/get_role_credentials.md",
       "sync-client/operations/list_roles.md",
     ] },
+    { "Paginators" = [
+      "sync-client/paginators/iter_list_roles.md",
+    ] },
   ] },
   { "AsyncAccountAccessRuntimeClient" = [
     "async-client/index.md",
     { "Operations" = [
       "async-client/operations/get_role_credentials.md",
       "async-client/operations/list_roles.md",
+    ] },
+    { "Paginators" = [
+      "async-client/paginators/iter_list_roles.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

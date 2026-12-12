@@ -16,6 +16,7 @@ from capo_lambda._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_lambda.types.architecture
+    import capo_lambda.types.layers_list_item
     import capo_lambda.types.list_layers_request
     import capo_lambda.types.list_layers_response
     import capo_lambda.types.max_layer_list_items

@@ -57,6 +57,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.membership_protected_query_result_configuration
     import capo_cleanrooms.types.membership_query_log_status
     import capo_cleanrooms.types.membership_status
+    import capo_cleanrooms.types.membership_summary
     import capo_cleanrooms.types.pagination_token
     import capo_cleanrooms.types.preview_privacy_impact_input
     import capo_cleanrooms.types.preview_privacy_impact_output

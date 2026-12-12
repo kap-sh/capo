@@ -23,6 +23,21 @@ async def main():
         print(response["credentials_details"])
 ```
 
+## Pagination
+
+Some operations in this SDK support pagination. If the operation supports pagination it will have an `iter_` prefixed method that returns an async iterator.
+
+```python
+from capo_account_access_runtime import AsyncAccountAccessRuntimeClient
+
+
+async def main():
+    async with AsyncAccountAccessRuntimeClient() as account_access_runtime:
+        # Example: paginate over list_roles
+        async for item in account_access_runtime.iter_list_roles():
+            print(item)
+```
+
 ## Error Handling
 
 The SDK raises exceptions for errors returned by the API. Catch them to handle failures gracefully.

@@ -47,9 +47,11 @@ if TYPE_CHECKING:
     import capo_marketplace_agreement.types.acceptor_contact
     import capo_marketplace_agreement.types.agreement_approval_id
     import capo_marketplace_agreement.types.agreement_approval_party_type
+    import capo_marketplace_agreement.types.agreement_approval_plan
     import capo_marketplace_agreement.types.agreement_approval_plan_inputs
     import capo_marketplace_agreement.types.agreement_approval_purchase_orders
     import capo_marketplace_agreement.types.agreement_approval_status
+    import capo_marketplace_agreement.types.agreement_approval_summary
     import capo_marketplace_agreement.types.agreement_approval_type
     import capo_marketplace_agreement.types.agreement_cancellation_request_cancellation_reason
     import capo_marketplace_agreement.types.agreement_cancellation_request_description
@@ -1708,6 +1710,33 @@ class MarketplaceAgreementClient:
         response.response.close()
         return response.output
 
+    def iter_get_agreement_request_approval_plans(
+        self,
+        agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
+        *,
+        config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
+        max_results: Optional[
+            "capo_marketplace_agreement.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_marketplace_agreement.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_marketplace_agreement.types.agreement_approval_plan.AgreementApprovalPlan]":
+        _token = next_token
+        while True:
+            _response = self.get_agreement_request_approval_plans(
+                agreement_request_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def get_agreement_request_terms(
         self,
         agreement_request_id: "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId",
@@ -2076,6 +2105,47 @@ class MarketplaceAgreementClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_agreement_approvals(
+        self,
+        party_type: "capo_marketplace_agreement.types.agreement_approval_party_type.AgreementApprovalPartyType",
+        *,
+        config_overrides: Optional[MarketplaceAgreementClientConfig] = None,
+        catalog: Optional["capo_marketplace_agreement.types.catalog.Catalog"] = None,
+        agreement_request_id: Optional[
+            "capo_marketplace_agreement.types.agreement_request_id.AgreementRequestId"
+        ] = None,
+        approval_type: Optional[
+            "capo_marketplace_agreement.types.agreement_approval_type.AgreementApprovalType"
+        ] = None,
+        status: Optional[
+            "capo_marketplace_agreement.types.agreement_approval_status.AgreementApprovalStatus"
+        ] = None,
+        max_results: Optional[
+            "capo_marketplace_agreement.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional[
+            "capo_marketplace_agreement.types.next_token.NextToken"
+        ] = None,
+    ) -> "Iterator[capo_marketplace_agreement.types.agreement_approval_summary.AgreementApprovalSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_agreement_approvals(
+                party_type,
+                config_overrides=config_overrides,
+                catalog=catalog,
+                agreement_request_id=agreement_request_id,
+                approval_type=approval_type,
+                status=status,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_agreement_cancellation_requests(
         self,

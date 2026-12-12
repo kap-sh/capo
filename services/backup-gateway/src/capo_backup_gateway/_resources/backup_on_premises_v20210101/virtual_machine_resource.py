@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     import capo_backup_gateway.types.next_token
     import capo_backup_gateway.types.resource_arn
     import capo_backup_gateway.types.server_arn
+    import capo_backup_gateway.types.virtual_machine
     from capo_backup_gateway._services.async_backup_gateway import (
         AsyncBackupGatewayClient,
         AsyncBackupGatewayClientConfig,

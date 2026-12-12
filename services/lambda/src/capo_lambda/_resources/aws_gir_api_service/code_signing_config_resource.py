@@ -16,6 +16,7 @@ from capo_lambda._services._pipeline import (
 
 if TYPE_CHECKING:
     import capo_lambda.types.allowed_publishers
+    import capo_lambda.types.code_signing_config
     import capo_lambda.types.code_signing_config_arn
     import capo_lambda.types.code_signing_policies
     import capo_lambda.types.create_code_signing_config_request
@@ -23,6 +24,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.delete_code_signing_config_request
     import capo_lambda.types.delete_code_signing_config_response
     import capo_lambda.types.description
+    import capo_lambda.types.function_arn
     import capo_lambda.types.get_code_signing_config_request
     import capo_lambda.types.get_code_signing_config_response
     import capo_lambda.types.list_code_signing_configs_request

@@ -80,6 +80,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.analysis_template_arn
     import capo_cleanrooms.types.analysis_template_arn_list
     import capo_cleanrooms.types.analysis_template_identifier
+    import capo_cleanrooms.types.analysis_template_summary
     import capo_cleanrooms.types.analytics_engine
     import capo_cleanrooms.types.auto_approved_change_type_list
     import capo_cleanrooms.types.batch_get_collaboration_analysis_template_input
@@ -93,6 +94,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.change_request_action
     import capo_cleanrooms.types.change_request_status
     import capo_cleanrooms.types.cleanrooms_arn
+    import capo_cleanrooms.types.collaboration_analysis_template_summary
     import capo_cleanrooms.types.collaboration_change_request_identifier
     import capo_cleanrooms.types.collaboration_change_request_summary
     import capo_cleanrooms.types.collaboration_configured_audience_model_association_summary
@@ -104,6 +106,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.collaboration_privacy_budget_summary
     import capo_cleanrooms.types.collaboration_privacy_budget_template_summary
     import capo_cleanrooms.types.collaboration_query_log_status
+    import capo_cleanrooms.types.collaboration_summary
     import capo_cleanrooms.types.compute_configuration
     import capo_cleanrooms.types.configured_audience_model_arn
     import capo_cleanrooms.types.configured_audience_model_association_identifier
@@ -114,7 +117,9 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.configured_table_association_analysis_rule_policy
     import capo_cleanrooms.types.configured_table_association_analysis_rule_type
     import capo_cleanrooms.types.configured_table_association_identifier
+    import capo_cleanrooms.types.configured_table_association_summary
     import capo_cleanrooms.types.configured_table_identifier
+    import capo_cleanrooms.types.configured_table_summary
     import capo_cleanrooms.types.create_analysis_template_input
     import capo_cleanrooms.types.create_analysis_template_output
     import capo_cleanrooms.types.create_collaboration_change_request_input
@@ -291,6 +296,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.max_results
     import capo_cleanrooms.types.member_abilities
     import capo_cleanrooms.types.member_list
+    import capo_cleanrooms.types.member_summary
     import capo_cleanrooms.types.membership_identifier
     import capo_cleanrooms.types.membership_job_log_status
     import capo_cleanrooms.types.membership_payment_configuration
@@ -298,6 +304,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.membership_protected_query_result_configuration
     import capo_cleanrooms.types.membership_query_log_status
     import capo_cleanrooms.types.membership_status
+    import capo_cleanrooms.types.membership_summary
     import capo_cleanrooms.types.ml_member_abilities
     import capo_cleanrooms.types.pagination_token
     import capo_cleanrooms.types.parameter_map
@@ -334,6 +341,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.resource_description
     import capo_cleanrooms.types.role_arn
     import capo_cleanrooms.types.schema_analysis_rule_request_list
+    import capo_cleanrooms.types.schema_summary
     import capo_cleanrooms.types.schema_type
     import capo_cleanrooms.types.selected_analysis_methods
     import capo_cleanrooms.types.start_analysis_log_export_input
@@ -1031,6 +1039,31 @@ class CleanRoomsClient:
         response.response.close()
         return response.output
 
+    def iter_list_analysis_templates(
+        self,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_cleanrooms.types.analysis_template_summary.AnalysisTemplateSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_analysis_templates(
+                membership_identifier,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("analysis_template_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def create_collaboration(
         self,
         members: "capo_cleanrooms.types.member_list.MemberList",
@@ -1371,6 +1404,33 @@ class CleanRoomsClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_collaborations(
+        self,
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+        member_status: Optional[
+            "capo_cleanrooms.types.filterable_member_status.FilterableMemberStatus"
+        ] = None,
+    ) -> "Iterator[capo_cleanrooms.types.collaboration_summary.CollaborationSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_collaborations(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                member_status=member_status,
+            )
+            _page = _resolve_path(_response, ("collaboration_list",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def batch_get_collaboration_analysis_template(
         self,
@@ -2086,6 +2146,33 @@ class CleanRoomsClient:
         response.response.close()
         return response.output
 
+    def iter_list_collaboration_analysis_templates(
+        self,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_cleanrooms.types.collaboration_analysis_template_summary.CollaborationAnalysisTemplateSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_collaboration_analysis_templates(
+                collaboration_identifier,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(
+                _response, ("collaboration_analysis_template_summaries",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_collaboration_change_requests(
         self,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
@@ -2604,6 +2691,31 @@ class CleanRoomsClient:
         response.response.close()
         return response.output
 
+    def iter_list_members(
+        self,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_cleanrooms.types.member_summary.MemberSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_members(
+                collaboration_identifier,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("member_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_schemas(
         self,
         collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
@@ -2666,6 +2778,33 @@ class CleanRoomsClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_schemas(
+        self,
+        collaboration_identifier: "capo_cleanrooms.types.collaboration_identifier.CollaborationIdentifier",
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        schema_type: Optional["capo_cleanrooms.types.schema_type.SchemaType"] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_cleanrooms.types.schema_summary.SchemaSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_schemas(
+                collaboration_identifier,
+                config_overrides=config_overrides,
+                schema_type=schema_type,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("schema_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def update_collaboration_change_request(
         self,
@@ -3348,6 +3487,33 @@ class CleanRoomsClient:
         response.response.close()
         return response.output
 
+    def iter_list_configured_table_associations(
+        self,
+        membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_cleanrooms.types.configured_table_association_summary.ConfiguredTableAssociationSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_configured_table_associations(
+                membership_identifier,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(
+                _response, ("configured_table_association_summaries",)
+            )
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def create_configured_table_association_analysis_rule(
         self,
         membership_identifier: "capo_cleanrooms.types.membership_identifier.MembershipIdentifier",
@@ -3895,6 +4061,29 @@ class CleanRoomsClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_configured_tables(
+        self,
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+    ) -> "Iterator[capo_cleanrooms.types.configured_table_summary.ConfiguredTableSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_configured_tables(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("configured_table_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def create_configured_table_analysis_rule(
         self,
@@ -5941,6 +6130,33 @@ class CleanRoomsClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_memberships(
+        self,
+        *,
+        config_overrides: Optional[CleanRoomsClientConfig] = None,
+        next_token: Optional[
+            "capo_cleanrooms.types.pagination_token.PaginationToken"
+        ] = None,
+        max_results: Optional["capo_cleanrooms.types.max_results.MaxResults"] = None,
+        status: Optional[
+            "capo_cleanrooms.types.membership_status.MembershipStatus"
+        ] = None,
+    ) -> "Iterator[capo_cleanrooms.types.membership_summary.MembershipSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_memberships(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+                status=status,
+            )
+            _page = _resolve_path(_response, ("membership_summaries",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def disallow_intermediate_table(
         self,

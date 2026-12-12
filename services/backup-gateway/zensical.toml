@@ -45,6 +45,11 @@ nav = [
       "sync-client/operations/update_gateway_software_now.md",
       "sync-client/operations/update_hypervisor.md",
     ] },
+    { "Paginators" = [
+      "sync-client/paginators/iter_list_gateways.md",
+      "sync-client/paginators/iter_list_hypervisors.md",
+      "sync-client/paginators/iter_list_virtual_machines.md",
+    ] },
   ] },
   { "AsyncBackupGatewayClient" = [
     "async-client/index.md",
@@ -74,6 +79,11 @@ nav = [
       "async-client/operations/update_gateway_information.md",
       "async-client/operations/update_gateway_software_now.md",
       "async-client/operations/update_hypervisor.md",
+    ] },
+    { "Paginators" = [
+      "async-client/paginators/iter_list_gateways.md",
+      "async-client/paginators/iter_list_hypervisors.md",
+      "async-client/paginators/iter_list_virtual_machines.md",
     ] },
   ] },
   { "Types" = "types/index.md" },

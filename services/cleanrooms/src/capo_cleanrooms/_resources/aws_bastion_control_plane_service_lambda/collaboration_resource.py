@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.change_input_list
     import capo_cleanrooms.types.change_request_action
     import capo_cleanrooms.types.change_request_status
+    import capo_cleanrooms.types.collaboration_analysis_template_summary
     import capo_cleanrooms.types.collaboration_change_request_identifier
     import capo_cleanrooms.types.collaboration_change_request_summary
     import capo_cleanrooms.types.collaboration_configured_audience_model_association_summary
@@ -43,6 +44,7 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.collaboration_privacy_budget_summary
     import capo_cleanrooms.types.collaboration_privacy_budget_template_summary
     import capo_cleanrooms.types.collaboration_query_log_status
+    import capo_cleanrooms.types.collaboration_summary
     import capo_cleanrooms.types.configured_audience_model_association_identifier
     import capo_cleanrooms.types.create_collaboration_change_request_input
     import capo_cleanrooms.types.create_collaboration_change_request_output
@@ -93,12 +95,14 @@ if TYPE_CHECKING:
     import capo_cleanrooms.types.max_results
     import capo_cleanrooms.types.member_abilities
     import capo_cleanrooms.types.member_list
+    import capo_cleanrooms.types.member_summary
     import capo_cleanrooms.types.ml_member_abilities
     import capo_cleanrooms.types.pagination_token
     import capo_cleanrooms.types.payment_configuration
     import capo_cleanrooms.types.privacy_budget_template_identifier
     import capo_cleanrooms.types.privacy_budget_type
     import capo_cleanrooms.types.schema_analysis_rule_request_list
+    import capo_cleanrooms.types.schema_summary
     import capo_cleanrooms.types.schema_type
     import capo_cleanrooms.types.table_alias
     import capo_cleanrooms.types.table_alias_list

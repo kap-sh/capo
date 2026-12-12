@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.layer_version_arn
     import capo_lambda.types.layer_version_content_input
     import capo_lambda.types.layer_version_number
+    import capo_lambda.types.layer_versions_list_item
     import capo_lambda.types.license_info
     import capo_lambda.types.list_layer_versions_request
     import capo_lambda.types.list_layer_versions_response

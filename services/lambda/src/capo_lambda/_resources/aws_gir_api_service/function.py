@@ -52,6 +52,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.function_runtime_config
     import capo_lambda.types.function_scaling_config
     import capo_lambda.types.function_url_auth_type
+    import capo_lambda.types.function_url_config
     import capo_lambda.types.function_url_function_name
     import capo_lambda.types.function_url_qualifier
     import capo_lambda.types.function_version
@@ -104,6 +105,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.namespaced_function_name
     import capo_lambda.types.numeric_latest_published_or_alias_qualifier
     import capo_lambda.types.package_type
+    import capo_lambda.types.provisioned_concurrency_config_list_item
     import capo_lambda.types.published_function_qualifier
     import capo_lambda.types.put_function_code_signing_config_request
     import capo_lambda.types.put_function_code_signing_config_response

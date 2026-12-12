@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_backupsearch.types.list_search_jobs_input
     import capo_backupsearch.types.list_search_jobs_output
     import capo_backupsearch.types.search_job_state
+    import capo_backupsearch.types.search_job_summary
     import capo_backupsearch.types.search_scope
     import capo_backupsearch.types.start_search_job_input
     import capo_backupsearch.types.start_search_job_output

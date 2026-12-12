@@ -33,8 +33,8 @@ from capo_lambda import AsyncLambdaClient
 
 async def main():
     async with AsyncLambdaClient() as lambda_:
-        # Example: paginate over list_capacity_providers
-        async for item in lambda_.iter_list_capacity_providers():
+        # Example: paginate over list_function_event_invoke_configs
+        async for item in lambda_.iter_list_function_event_invoke_configs():
             print(item)
 ```
 

@@ -4,6 +4,7 @@ import random
 import time
 import uuid
 import warnings
+from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any, Iterable, Literal, Optional
 
 import jmespath
@@ -20,6 +21,7 @@ from capo_endusermessaging._auth._providers import (
     default_aws_credentials_chain,
 )
 from capo_endusermessaging._auth._zapros_handler import AuthMiddleware
+from capo_endusermessaging._pagination import resolve_path as _resolve_path
 from capo_endusermessaging._services._aws_config import aws_config
 from capo_endusermessaging._services._pipeline import (
     Interceptor,
@@ -47,8 +49,10 @@ if TYPE_CHECKING:
     import capo_endusermessaging.types.brand_profile_attribute_description
     import capo_endusermessaging.types.brand_profile_attribute_input_list
     import capo_endusermessaging.types.brand_profile_attribute_name
+    import capo_endusermessaging.types.brand_profile_attribute_summary
     import capo_endusermessaging.types.brand_profile_attribute_value
     import capo_endusermessaging.types.brand_profile_id_or_arn
+    import capo_endusermessaging.types.brand_profile_info
     import capo_endusermessaging.types.brand_profile_name
     import capo_endusermessaging.types.channel_parameters
     import capo_endusermessaging.types.client_token
@@ -83,6 +87,7 @@ if TYPE_CHECKING:
     import capo_endusermessaging.types.job_id
     import capo_endusermessaging.types.job_operation_type
     import capo_endusermessaging.types.job_status
+    import capo_endusermessaging.types.job_summary
     import capo_endusermessaging.types.list_brand_profile_attributes_input
     import capo_endusermessaging.types.list_brand_profile_attributes_output
     import capo_endusermessaging.types.list_brand_profiles_input
@@ -98,11 +103,13 @@ if TYPE_CHECKING:
     import capo_endusermessaging.types.max_results
     import capo_endusermessaging.types.next_token
     import capo_endusermessaging.types.notify_channel
+    import capo_endusermessaging.types.notify_code_configuration
     import capo_endusermessaging.types.notify_code_configuration_id_or_arn
     import capo_endusermessaging.types.notify_code_configuration_name
     import capo_endusermessaging.types.on_attribute_conflict
     import capo_endusermessaging.types.origination_identity
     import capo_endusermessaging.types.reference_id
+    import capo_endusermessaging.types.registration_association_summary
     import capo_endusermessaging.types.registration_id_list
     import capo_endusermessaging.types.registration_id_or_arn
     import capo_endusermessaging.types.registration_type_list
@@ -1327,6 +1334,31 @@ class EndUserMessagingClient:
         response.response.close()
         return response.output
 
+    def iter_list_brand_profile_attributes(
+        self,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
+        *,
+        config_overrides: Optional[EndUserMessagingClientConfig] = None,
+        next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_endusermessaging.types.max_results.MaxResults"
+        ] = None,
+    ) -> "Iterator[capo_endusermessaging.types.brand_profile_attribute_summary.BrandProfileAttributeSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_brand_profile_attributes(
+                brand_profile_id,
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("brand_profile_attributes",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_brand_profiles(
         self,
         *,
@@ -1387,6 +1419,29 @@ class EndUserMessagingClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_brand_profiles(
+        self,
+        *,
+        config_overrides: Optional[EndUserMessagingClientConfig] = None,
+        next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
+        max_results: Optional[
+            "capo_endusermessaging.types.max_results.MaxResults"
+        ] = None,
+    ) -> "Iterator[capo_endusermessaging.types.brand_profile_info.BrandProfileInfo]":
+        _token = next_token
+        while True:
+            _response = self.list_brand_profiles(
+                config_overrides=config_overrides,
+                next_token=_token,
+                max_results=max_results,
+            )
+            _page = _resolve_path(_response, ("brand_profiles",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_jobs(
         self,
@@ -1463,6 +1518,39 @@ class EndUserMessagingClient:
         response.response.close()
         return response.output
 
+    def iter_list_jobs(
+        self,
+        *,
+        config_overrides: Optional[EndUserMessagingClientConfig] = None,
+        max_results: Optional[
+            "capo_endusermessaging.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
+        status: Optional["capo_endusermessaging.types.job_status.JobStatus"] = None,
+        brand_profile_id: Optional[
+            "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn"
+        ] = None,
+        operation_type: Optional[
+            "capo_endusermessaging.types.job_operation_type.JobOperationType"
+        ] = None,
+    ) -> "Iterator[capo_endusermessaging.types.job_summary.JobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_jobs(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+                status=status,
+                brand_profile_id=brand_profile_id,
+                operation_type=operation_type,
+            )
+            _page = _resolve_path(_response, ("jobs",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_notify_code_configurations(
         self,
         *,
@@ -1534,6 +1622,29 @@ class EndUserMessagingClient:
         response.response.close()
         return response.output
 
+    def iter_list_notify_code_configurations(
+        self,
+        *,
+        config_overrides: Optional[EndUserMessagingClientConfig] = None,
+        max_results: Optional[
+            "capo_endusermessaging.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_endusermessaging.types.notify_code_configuration.NotifyCodeConfiguration]":
+        _token = next_token
+        while True:
+            _response = self.list_notify_code_configurations(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("notify_code_configurations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
+
     def list_registrations_from_brand_profile(
         self,
         brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
@@ -1597,6 +1708,31 @@ class EndUserMessagingClient:
         )
         response.response.close()
         return response.output
+
+    def iter_list_registrations_from_brand_profile(
+        self,
+        brand_profile_id: "capo_endusermessaging.types.brand_profile_id_or_arn.BrandProfileIdOrArn",
+        *,
+        config_overrides: Optional[EndUserMessagingClientConfig] = None,
+        max_results: Optional[
+            "capo_endusermessaging.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_endusermessaging.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_endusermessaging.types.registration_association_summary.RegistrationAssociationSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_registrations_from_brand_profile(
+                brand_profile_id,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("registration_associations",))
+            for _item in _page or []:
+                yield _item
+            _token = _resolve_path(_response, ("next_token",))
+            if not _token:
+                break
 
     def list_tags_for_resource(
         self,
