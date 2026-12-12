@@ -1,5 +1,62 @@
 # aws-sdk-medical-imaging
 
+## 0.14.0
+
+### Minor Changes
+
+- fc20357: feat: send operations to the host prefix from their model
+
+  Some operations live on their own host: the service model gives a prefix that goes in front of the endpoint host, such as `sync-` for Step Functions `StartSyncExecution` or the graph ID for Neptune Analytics queries. The clients ignored it and sent every operation to the base host. They now add the prefix.
+
+  ```python
+  from capo_sfn import AsyncSFNClient
+
+  async with AsyncSFNClient(region="us-east-1") as sfn:
+      # sent to sync-states.us-east-1.amazonaws.com
+      await sfn.start_sync_execution("arn:aws:states:us-east-1:123456789012:stateMachine:orders")
+
+      # other operations still go to states.us-east-1.amazonaws.com
+      await sfn.list_state_machines()
+  ```
+
+  The base hosts of Deadline Cloud, HealthOmics and Location do not exist, so these operations failed to connect before this change. A value that becomes part of the host, like the Neptune Analytics graph ID or the S3 Object Lambda request route, must be 1 to 63 letters, digits or hyphens; anything else raises an error before a request is sent. The prefix is also added in front of a custom `endpoint`.
+
+- 098e283: fix: assume roles through STS in the client's region
+
+  A profile with `role_arn`, or a web identity token such as an EKS service account, gets its credentials from STS. That call went to `sts.us-east-1.amazonaws.com` whatever region the client was created with, unless `AWS_REGION` or the profile's `region` was set. It now goes to the client's region, so it works from a network that only reaches the regional STS endpoint and in the China and GovCloud partitions.
+
+  ```python
+  # ~/.aws/config
+  # [default]
+  # role_arn = arn:aws:iam::123456789012:role/app
+  # source_profile = base
+
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client(region="eu-west-1") as s3:
+      # the role is assumed through sts.eu-west-1.amazonaws.com
+      await s3.list_buckets()
+  ```
+
+  This applies to every client. The region comes from the client's `region`, then `AWS_REGION`, then the profile's `region`, and every role in a chain of `source_profile` roles is assumed in that one region. When none of them is set, resolving the credentials raises `AssumeRoleError` instead of calling `us-east-1`.
+
+  A provider you create yourself does not see the client's region, so give it one unless `AWS_REGION` or the profile sets it:
+
+  ```python
+  from zapros import AsyncClient
+
+  from capo_s3 import AssumeRoleCredentialsProvider, AsyncS3Client
+
+  provider = AssumeRoleCredentialsProvider(AsyncClient(), profile="dev", region="eu-west-1")
+  AsyncS3Client(region="eu-west-1", credentials_provider=provider)
+  ```
+
+  `WebIdentityCredentialsProvider` takes the same `region` argument.
+
+- f2c91af: fix: stop paginating when the service repeats the token
+
+  Some operations signal the last page by returning the token the request sent instead of leaving it out. An `iter_*` method then repeated that request forever: CloudWatch Logs `iter_get_log_events` never returned once it reached the end of a log stream. Every paginator now stops at a page whose token equals the one it was requested with.
+
 ## 0.13.0
 
 ### Minor Changes

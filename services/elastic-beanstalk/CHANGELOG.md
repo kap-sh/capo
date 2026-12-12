@@ -1,5 +1,59 @@
 # aws-sdk-elastic-beanstalk
 
+## 0.14.0
+
+### Minor Changes
+
+- 098e283: fix: assume roles through STS in the client's region
+
+  A profile with `role_arn`, or a web identity token such as an EKS service account, gets its credentials from STS. That call went to `sts.us-east-1.amazonaws.com` whatever region the client was created with, unless `AWS_REGION` or the profile's `region` was set. It now goes to the client's region, so it works from a network that only reaches the regional STS endpoint and in the China and GovCloud partitions.
+
+  ```python
+  # ~/.aws/config
+  # [default]
+  # role_arn = arn:aws:iam::123456789012:role/app
+  # source_profile = base
+
+  from capo_s3 import AsyncS3Client
+
+  async with AsyncS3Client(region="eu-west-1") as s3:
+      # the role is assumed through sts.eu-west-1.amazonaws.com
+      await s3.list_buckets()
+  ```
+
+  This applies to every client. The region comes from the client's `region`, then `AWS_REGION`, then the profile's `region`, and every role in a chain of `source_profile` roles is assumed in that one region. When none of them is set, resolving the credentials raises `AssumeRoleError` instead of calling `us-east-1`.
+
+  A provider you create yourself does not see the client's region, so give it one unless `AWS_REGION` or the profile sets it:
+
+  ```python
+  from zapros import AsyncClient
+
+  from capo_s3 import AssumeRoleCredentialsProvider, AsyncS3Client
+
+  provider = AssumeRoleCredentialsProvider(AsyncClient(), profile="dev", region="eu-west-1")
+  AsyncS3Client(region="eu-west-1", credentials_provider=provider)
+  ```
+
+  `WebIdentityCredentialsProvider` takes the same `region` argument.
+
+- 20fd084: feat: add the waiters that check the response
+
+  Most waiters decide by a value in the response, such as a table status or an instance state, and those were missing: only 30 of the 438 waiters AWS defines were available. All of them now exist as `wait_until_*` methods, among them DynamoDB `wait_until_table_exists` and EC2 `wait_until_instance_running`.
+
+  ```python
+  from capo_dynamodb import AsyncDynamoDBClient
+
+  async with AsyncDynamoDBClient(region="us-east-1") as dynamodb:
+      response = await dynamodb.wait_until_table_exists("users", max_wait_time=300)
+      response["table"]["table_status"]  # "ACTIVE"
+  ```
+
+  A waiter raises `WaiterFailedError` when the resource reaches a state it cannot recover from, and `WaiterTimeoutError` after `max_wait_time` seconds.
+
+- f2c91af: fix: stop paginating when the service repeats the token
+
+  Some operations signal the last page by returning the token the request sent instead of leaving it out. An `iter_*` method then repeated that request forever: CloudWatch Logs `iter_get_log_events` never returned once it reached the end of a log stream. Every paginator now stops at a page whose token equals the one it was requested with.
+
 ## 0.13.0
 
 ### Minor Changes

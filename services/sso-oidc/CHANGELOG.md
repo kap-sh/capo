@@ -1,5 +1,11 @@
 # aws-sdk-sso-oidc
 
+## 0.22.0
+
+### Minor Changes
+
+- 098e283: chore: regenerate the endpoint runtime
+
 ## 0.21.0
 
 ### Minor Changes
