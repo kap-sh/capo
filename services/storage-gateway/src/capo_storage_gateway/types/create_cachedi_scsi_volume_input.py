@@ -36,7 +36,7 @@ class CreateCachediSCSIVolumeInput(TypedDict, closed=True):
     kms_encrypted: NotRequired["capo_storage_gateway.types.boolean.Boolean"]
     """<p>Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key, or <code>false</code> to use a key managed by Amazon S3. Optional.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>"""
     kms_key: NotRequired["capo_storage_gateway.types.kms_key.KMSKey"]
-    """<p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"""
+    """<p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"""
     tags: NotRequired["capo_storage_gateway.types.tags.Tags"]
     """<p>A list of up to 50 tags that you can assign to a cached volume. Each tag is a key-value pair.</p> <note> <p>Valid characters for key and value are letters, spaces, and numbers that you can represent in UTF-8 format, and the following special characters: + - = . _ : / @. The maximum length of a tag's key is 128 characters, and the maximum length for a tag's value is 256 characters.</p> </note>"""
 

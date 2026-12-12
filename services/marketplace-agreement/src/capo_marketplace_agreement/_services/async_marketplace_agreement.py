@@ -117,6 +117,7 @@ if TYPE_CHECKING:
     import capo_marketplace_agreement.types.get_billing_adjustment_request_output
     import capo_marketplace_agreement.types.intent
     import capo_marketplace_agreement.types.invoice_billing_period
+    import capo_marketplace_agreement.types.invoice_description
     import capo_marketplace_agreement.types.invoice_type
     import capo_marketplace_agreement.types.line_item_group_by
     import capo_marketplace_agreement.types.list_agreement_approvals_input
@@ -1668,7 +1669,7 @@ class AsyncMarketplaceAgreementClient:
             "capo_marketplace_agreement.types.next_token.NextToken"
         ] = None,
     ) -> "capo_marketplace_agreement.types.get_agreement_request_approval_plans_output.GetAgreementRequestApprovalPlansOutput":
-        """<p>Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
+        """<p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
 
         Args:
             agreement_request_id: <p>The unique identifier of the agreement request to retrieve the approval plans for.</p>
@@ -3538,6 +3539,9 @@ class AsyncMarketplaceAgreementClient:
         description: Optional[
             "capo_marketplace_agreement.types.payment_request_description.PaymentRequestDescription"
         ] = None,
+        invoice_description: Optional[
+            "capo_marketplace_agreement.types.invoice_description.InvoiceDescription"
+        ] = None,
     ) -> "capo_marketplace_agreement.types.send_agreement_payment_request_output.SendAgreementPaymentRequestOutput":
         """<p>Allows sellers (proposers) to submit a payment request to buyers (acceptors) for a specific charge amount for an agreement that includes a <code>VariablePaymentTerm</code>. The payment request is created in <code>PENDING_APPROVAL</code> status, at which point the buyer can accept or reject it.</p> <note> <p>The agreement must be active and have a <code>VariablePaymentTerm</code> to support payment requests. The <code>chargeAmount</code> must not exceed the remaining available balance under the <code>VariablePaymentTerm</code> <code>maxTotalChargeAmount</code>.</p> </note>
 
@@ -3548,6 +3552,7 @@ class AsyncMarketplaceAgreementClient:
             name: <p>A descriptive name for the payment request (5-64 characters).</p>
             charge_amount: <p>The amount requested to be charged to the buyer, positive decimal value in the currency of the accepted term.</p> <note> <p>A <code>ValidationException</code> is returned if the <code>chargeAmount</code> exceeds the available balance, if the agreement doesn't have an active <code>VariablePaymentTerm</code>, or if the <code>termId</code> is invalid.</p> </note>
             description: <p>An optional detailed description of the payment request (1-2000 characters).</p>
+            invoice_description: <p>An optional description to include on the invoice generated for the payment request.</p>
 
         Raises:
             capo_marketplace_agreement.errors.access_denied_exception.AccessDeniedException: <p>User does not have sufficient access to perform this action.</p>
@@ -3623,6 +3628,8 @@ class AsyncMarketplaceAgreementClient:
         input_["client_token"] = client_token
         if description is not None:
             input_["description"] = description
+        if invoice_description is not None:
+            input_["invoice_description"] = invoice_description
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

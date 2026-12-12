@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_lambda.types.architecture
+    import capo_lambda.types.layer_state_filters
     import capo_lambda.types.max_layer_list_items
     import capo_lambda.types.runtime
     import capo_lambda.types.string
@@ -20,6 +21,8 @@ class ListLayersRequest(TypedDict, closed=True):
     """<p>A pagination token returned by a previous call.</p>"""
     max_items: NotRequired["capo_lambda.types.max_layer_list_items.MaxLayerListItems"]
     """<p>The maximum number of layers to return.</p>"""
+    states: NotRequired["capo_lambda.types.layer_state_filters.LayerStateFilters"]
+    """<p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>"""
 
 
 # --- restJson1 ser/de ---

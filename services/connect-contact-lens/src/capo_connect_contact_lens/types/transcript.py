@@ -5,6 +5,8 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_connect_contact_lens.types.input_type
+    import capo_connect_contact_lens.types.interaction_stage
     import capo_connect_contact_lens.types.issues_detected
     import capo_connect_contact_lens.types.language_code
     import capo_connect_contact_lens.types.offset_millis
@@ -50,6 +52,12 @@ class Transcript(TypedDict, closed=True):
         "capo_connect_contact_lens.types.language_code.LanguageCode"
     ]
     """<p>The language code detected for this piece of transcript, for example, <code>en-US</code>.</p>"""
+    interaction_stage: NotRequired[
+        "capo_connect_contact_lens.types.interaction_stage.InteractionStage"
+    ]
+    """<p>The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:</p> <ul> <li> <p> <code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.</p> </li> <li> <p> <code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p> </li> </ul>"""
+    input_type: NotRequired["capo_connect_contact_lens.types.input_type.InputType"]
+    """<p>How the customer provided this input. Valid values are <code>VOICE</code> and <code>DTMF</code> (keypad entry).</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -85,6 +93,20 @@ def serialize_json(value: Transcript) -> dict:
         )
     if "language_code" in value:
         out["LanguageCode"] = value["language_code"]
+    if "interaction_stage" in value:
+        import capo_connect_contact_lens.types.interaction_stage
+
+        out["InteractionStage"] = (
+            capo_connect_contact_lens.types.interaction_stage.serialize_json(
+                value["interaction_stage"]
+            )
+        )
+    if "input_type" in value:
+        import capo_connect_contact_lens.types.input_type
+
+        out["InputType"] = capo_connect_contact_lens.types.input_type.serialize_json(
+            value["input_type"]
+        )
     return out
 
 
@@ -120,4 +142,18 @@ def deserialize_json(data: dict) -> Transcript:
         )
     if data.get("LanguageCode") is not None:
         out["language_code"] = data["LanguageCode"]
+    if data.get("InteractionStage") is not None:
+        import capo_connect_contact_lens.types.interaction_stage
+
+        out["interaction_stage"] = (
+            capo_connect_contact_lens.types.interaction_stage.deserialize_json(
+                data["InteractionStage"]
+            )
+        )
+    if data.get("InputType") is not None:
+        import capo_connect_contact_lens.types.input_type
+
+        out["input_type"] = capo_connect_contact_lens.types.input_type.deserialize_json(
+            data["InputType"]
+        )
     return out

@@ -4,6 +4,24 @@ from capo_pca_connector_ad._rule_engine._endpoint_runtime import EndpointError
 import re
 import zapros
 
+def test_for_custom_endpoint_with_region_not_set_():
+    """For custom endpoint with region not set and fips disabled"""
+    params = EndpointParams(Endpoint='https://example.com', UseFIPS=False)
+    result = resolve(params)
+    assert result.url == 'https://example.com'
+
+def test_for_custom_endpoint_with_fips_enabled():
+    """For custom endpoint with fips enabled"""
+    params = EndpointParams(Endpoint='https://example.com', UseFIPS=True)
+    with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS and custom endpoint are not supported')):
+        resolve(params)
+
+def test_for_custom_endpoint_with_fips_disabled_a():
+    """For custom endpoint with fips disabled and dualstack enabled"""
+    params = EndpointParams(Endpoint='https://example.com', UseFIPS=False, UseDualStack=True)
+    with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: Dualstack and custom endpoint are not supported')):
+        resolve(params)
+
 def test_for_region_us_east_1_with_fips_enabled_a():
     """For region us-east-1 with FIPS enabled and DualStack enabled"""
     params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=True)
@@ -28,53 +46,41 @@ def test_for_region_us_east_1_with_fips_disabled_():
     result = resolve(params)
     assert result.url == 'https://pca-connector-ad.us-east-1.amazonaws.com'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
-    """For region cn-north-1 with FIPS enabled and DualStack enabled"""
-    params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=True)
+def test_for_region_cn_northwest_1_with_fips_enab():
+    """For region cn-northwest-1 with FIPS enabled and DualStack enabled"""
+    params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=True)
     result = resolve(params)
-    assert result.url == 'https://pca-connector-ad-fips.cn-north-1.api.amazonwebservices.com.cn'
+    assert result.url == 'https://pca-connector-ad-fips.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_enabled_():
-    """For region cn-north-1 with FIPS enabled and DualStack disabled"""
-    params = EndpointParams(Region='cn-north-1', UseFIPS=True, UseDualStack=False)
+def test_for_region_cn_northwest_1_with_fips_enab():
+    """For region cn-northwest-1 with FIPS enabled and DualStack disabled"""
+    params = EndpointParams(Region='cn-northwest-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
-    assert result.url == 'https://pca-connector-ad-fips.cn-north-1.amazonaws.com.cn'
+    assert result.url == 'https://pca-connector-ad-fips.cn-northwest-1.amazonaws.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
-    """For region cn-north-1 with FIPS disabled and DualStack enabled"""
-    params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=True)
+def test_for_region_cn_northwest_1_with_fips_disa():
+    """For region cn-northwest-1 with FIPS disabled and DualStack enabled"""
+    params = EndpointParams(Region='cn-northwest-1', UseFIPS=False, UseDualStack=True)
     result = resolve(params)
-    assert result.url == 'https://pca-connector-ad.cn-north-1.api.amazonwebservices.com.cn'
+    assert result.url == 'https://pca-connector-ad.cn-northwest-1.api.amazonwebservices.com.cn'
 
-def test_for_region_cn_north_1_with_fips_disabled():
-    """For region cn-north-1 with FIPS disabled and DualStack disabled"""
-    params = EndpointParams(Region='cn-north-1', UseFIPS=False, UseDualStack=False)
+def test_for_region_cn_northwest_1_with_fips_disa():
+    """For region cn-northwest-1 with FIPS disabled and DualStack disabled"""
+    params = EndpointParams(Region='cn-northwest-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
-    assert result.url == 'https://pca-connector-ad.cn-north-1.amazonaws.com.cn'
+    assert result.url == 'https://pca-connector-ad.cn-northwest-1.amazonaws.com.cn'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
-    """For region us-gov-east-1 with FIPS enabled and DualStack enabled"""
-    params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=True)
+def test_for_region_eusc_de_east_1_with_fips_enab():
+    """For region eusc-de-east-1 with FIPS enabled and DualStack disabled"""
+    params = EndpointParams(Region='eusc-de-east-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
-    assert result.url == 'https://pca-connector-ad-fips.us-gov-east-1.api.aws'
+    assert result.url == 'https://pca-connector-ad-fips.eusc-de-east-1.amazonaws.eu'
 
-def test_for_region_us_gov_east_1_with_fips_enabl():
-    """For region us-gov-east-1 with FIPS enabled and DualStack disabled"""
-    params = EndpointParams(Region='us-gov-east-1', UseFIPS=True, UseDualStack=False)
+def test_for_region_eusc_de_east_1_with_fips_disa():
+    """For region eusc-de-east-1 with FIPS disabled and DualStack disabled"""
+    params = EndpointParams(Region='eusc-de-east-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
-    assert result.url == 'https://pca-connector-ad-fips.us-gov-east-1.amazonaws.com'
-
-def test_for_region_us_gov_east_1_with_fips_disab():
-    """For region us-gov-east-1 with FIPS disabled and DualStack enabled"""
-    params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=True)
-    result = resolve(params)
-    assert result.url == 'https://pca-connector-ad.us-gov-east-1.api.aws'
-
-def test_for_region_us_gov_east_1_with_fips_disab():
-    """For region us-gov-east-1 with FIPS disabled and DualStack disabled"""
-    params = EndpointParams(Region='us-gov-east-1', UseFIPS=False, UseDualStack=False)
-    result = resolve(params)
-    assert result.url == 'https://pca-connector-ad.us-gov-east-1.amazonaws.com'
+    assert result.url == 'https://pca-connector-ad.eusc-de-east-1.amazonaws.eu'
 
 def test_for_region_us_iso_east_1_with_fips_enabl():
     """For region us-iso-east-1 with FIPS enabled and DualStack disabled"""
@@ -100,29 +106,53 @@ def test_for_region_us_isob_east_1_with_fips_disa():
     result = resolve(params)
     assert result.url == 'https://pca-connector-ad.us-isob-east-1.sc2s.sgov.gov'
 
-def test_for_custom_endpoint_with_region_set_and_():
-    """For custom endpoint with region set and fips disabled and dualstack disabled"""
-    params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=False, Endpoint='https://example.com')
+def test_for_region_eu_isoe_west_1_with_fips_enab():
+    """For region eu-isoe-west-1 with FIPS enabled and DualStack disabled"""
+    params = EndpointParams(Region='eu-isoe-west-1', UseFIPS=True, UseDualStack=False)
     result = resolve(params)
-    assert result.url == 'https://example.com'
+    assert result.url == 'https://pca-connector-ad-fips.eu-isoe-west-1.cloud.adc-e.uk'
 
-def test_for_custom_endpoint_with_region_not_set_():
-    """For custom endpoint with region not set and fips disabled and dualstack disabled"""
-    params = EndpointParams(UseFIPS=False, UseDualStack=False, Endpoint='https://example.com')
+def test_for_region_eu_isoe_west_1_with_fips_disa():
+    """For region eu-isoe-west-1 with FIPS disabled and DualStack disabled"""
+    params = EndpointParams(Region='eu-isoe-west-1', UseFIPS=False, UseDualStack=False)
     result = resolve(params)
-    assert result.url == 'https://example.com'
+    assert result.url == 'https://pca-connector-ad.eu-isoe-west-1.cloud.adc-e.uk'
 
-def test_for_custom_endpoint_with_fips_enabled_an():
-    """For custom endpoint with fips enabled and dualstack disabled"""
-    params = EndpointParams(Region='us-east-1', UseFIPS=True, UseDualStack=False, Endpoint='https://example.com')
-    with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: FIPS and custom endpoint are not supported')):
-        resolve(params)
+def test_for_region_us_isof_south_1_with_fips_ena():
+    """For region us-isof-south-1 with FIPS enabled and DualStack disabled"""
+    params = EndpointParams(Region='us-isof-south-1', UseFIPS=True, UseDualStack=False)
+    result = resolve(params)
+    assert result.url == 'https://pca-connector-ad-fips.us-isof-south-1.csp.hci.ic.gov'
 
-def test_for_custom_endpoint_with_fips_disabled_a():
-    """For custom endpoint with fips disabled and dualstack enabled"""
-    params = EndpointParams(Region='us-east-1', UseFIPS=False, UseDualStack=True, Endpoint='https://example.com')
-    with pytest.raises(EndpointError, match=re.escape('Invalid Configuration: Dualstack and custom endpoint are not supported')):
-        resolve(params)
+def test_for_region_us_isof_south_1_with_fips_dis():
+    """For region us-isof-south-1 with FIPS disabled and DualStack disabled"""
+    params = EndpointParams(Region='us-isof-south-1', UseFIPS=False, UseDualStack=False)
+    result = resolve(params)
+    assert result.url == 'https://pca-connector-ad.us-isof-south-1.csp.hci.ic.gov'
+
+def test_for_region_us_gov_west_1_with_fips_enabl():
+    """For region us-gov-west-1 with FIPS enabled and DualStack enabled"""
+    params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=True)
+    result = resolve(params)
+    assert result.url == 'https://pca-connector-ad.us-gov-west-1.api.aws'
+
+def test_for_region_us_gov_west_1_with_fips_enabl():
+    """For region us-gov-west-1 with FIPS enabled and DualStack disabled"""
+    params = EndpointParams(Region='us-gov-west-1', UseFIPS=True, UseDualStack=False)
+    result = resolve(params)
+    assert result.url == 'https://pca-connector-ad.us-gov-west-1.amazonaws.com'
+
+def test_for_region_us_gov_west_1_with_fips_disab():
+    """For region us-gov-west-1 with FIPS disabled and DualStack enabled"""
+    params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=True)
+    result = resolve(params)
+    assert result.url == 'https://pca-connector-ad.us-gov-west-1.api.aws'
+
+def test_for_region_us_gov_west_1_with_fips_disab():
+    """For region us-gov-west-1 with FIPS disabled and DualStack disabled"""
+    params = EndpointParams(Region='us-gov-west-1', UseFIPS=False, UseDualStack=False)
+    result = resolve(params)
+    assert result.url == 'https://pca-connector-ad.us-gov-west-1.amazonaws.com'
 
 def test_missing_region():
     """Missing region"""

@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 class AcceptConnectionProposalRequest(TypedDict, closed=True):
     attach_point: "capo_interconnect.types.attach_point.AttachPoint"
-    """<p>The Attach Point to which the connection should be associated.</p>"""
+    """<p>The <a>AttachPoint</a> to which the connection should be associated.</p>"""
     activation_key: "capo_interconnect.types.activation_key.ActivationKey"
     """<p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p> <p>The details of this request can be described using with <a>DescribeConnectionProposal</a>. </p>"""
     description: NotRequired[

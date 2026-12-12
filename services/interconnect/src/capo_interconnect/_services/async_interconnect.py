@@ -29,6 +29,9 @@ from capo_interconnect._resources.interconnect.connection_resource import (
 from capo_interconnect._resources.interconnect.environment_resource import (
     AsyncEnvironmentResource,
 )
+from capo_interconnect._resources.interconnect.partner_availability_search_resource import (
+    AsyncPartnerAvailabilitySearchResource,
+)
 from capo_interconnect._services._aws_config import aaws_config
 from capo_interconnect._services._pipeline import (
     AsyncInterceptor,
@@ -50,6 +53,7 @@ if TYPE_CHECKING:
     import capo_interconnect.types.accept_connection_proposal_request
     import capo_interconnect.types.accept_connection_proposal_response
     import capo_interconnect.types.activation_key
+    import capo_interconnect.types.address
     import capo_interconnect.types.amazon_resource_name
     import capo_interconnect.types.attach_point
     import capo_interconnect.types.attach_point_descriptor
@@ -70,19 +74,27 @@ if TYPE_CHECKING:
     import capo_interconnect.types.get_connection_response
     import capo_interconnect.types.get_environment_request
     import capo_interconnect.types.get_environment_response
+    import capo_interconnect.types.get_partner_availability_search_request
+    import capo_interconnect.types.get_partner_availability_search_response
     import capo_interconnect.types.list_attach_points_request
     import capo_interconnect.types.list_attach_points_response
     import capo_interconnect.types.list_connections_request
     import capo_interconnect.types.list_connections_response
     import capo_interconnect.types.list_environments_request
     import capo_interconnect.types.list_environments_response
+    import capo_interconnect.types.list_partner_availability_searches_request
+    import capo_interconnect.types.list_partner_availability_searches_response
     import capo_interconnect.types.list_tags_for_resource_request
     import capo_interconnect.types.list_tags_for_resource_response
     import capo_interconnect.types.location
     import capo_interconnect.types.max_results
     import capo_interconnect.types.next_token
+    import capo_interconnect.types.partner_availability_search_summary
     import capo_interconnect.types.provider
     import capo_interconnect.types.remote_account_identifier
+    import capo_interconnect.types.search_identifier
+    import capo_interconnect.types.start_partner_availability_search_request
+    import capo_interconnect.types.start_partner_availability_search_response
     import capo_interconnect.types.tag_key_list
     import capo_interconnect.types.tag_map
     import capo_interconnect.types.tag_resource_request
@@ -176,6 +188,9 @@ class AsyncInterconnectClient:
         # resources
         self.connection_resource = AsyncConnectionResource(self)
         self.environment_resource = AsyncEnvironmentResource(self)
+        self.partner_availability_search_resource = (
+            AsyncPartnerAvailabilitySearchResource(self)
+        )
 
     def operation_options(
         self,
@@ -226,10 +241,10 @@ class AsyncInterconnectClient:
         tags: Optional["capo_interconnect.types.tag_map.TagMap"] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.accept_connection_proposal_response.AcceptConnectionProposalResponse":
-        """<p>Accepts a connection proposal which was generated at a supported partner's portal.</p> <p>The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified.</p> <p>Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal.</p>
+        """<p>Accepts a connection proposal which was generated at a supported partner's portal.</p> <p>The proposal contains the <a>Environment</a> and bandwidth that were chosen on the partner's portal and cannot be modified.</p> <p>Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected <a>AttachPoint</a> and the network previously selected network on the partner's portal.</p>
 
         Args:
-            attach_point: <p>The Attach Point to which the connection should be associated.</p>
+            attach_point: <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
             activation_key: <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p> <p>The details of this request can be described using with <a>DescribeConnectionProposal</a>. </p>
             description: <p>A description to distinguish this <a>Connection</a>.</p>
             tags: <p>The tags to associate with the resulting <a>Connection</a>.</p>
@@ -237,6 +252,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -330,13 +346,14 @@ class AsyncInterconnectClient:
         *,
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
     ) -> "capo_interconnect.types.describe_connection_proposal_response.DescribeConnectionProposalResponse":
-        """<p>Describes the details of a connection proposal generated at a partner's portal.</p>
+        """<p>Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key.</p>
 
         Args:
             activation_key: <p>An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -411,7 +428,7 @@ class AsyncInterconnectClient:
         max_results: Optional["capo_interconnect.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_interconnect.types.next_token.NextToken"] = None,
     ) -> "capo_interconnect.types.list_attach_points_response.ListAttachPointsResponse":
-        """<p>Lists all Attach Points the caller has access to that are valid for the specified <a>Environment</a>.</p>
+        """<p>Lists all <a>AttachPoint</a> options the caller has access to that are valid for the specified <a>Environment</a>.</p>
 
         Args:
             environment_id: <p>The identifier of the <a>Environment</a> for which to list valid Attach Points.</p>
@@ -420,6 +437,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -510,13 +528,14 @@ class AsyncInterconnectClient:
         *,
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
     ) -> "capo_interconnect.types.list_tags_for_resource_response.ListTagsForResourceResponse":
-        """<p>List all current tags on the specified resource. Currently this supports <a>Connection</a> resources. </p>
+        """<p>List all current tags on the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
 
         Args:
-            arn: <p>The resource ARN for which to list tags. </p>
+            arn: <p>The resource ARN for which to list tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -573,6 +592,105 @@ class AsyncInterconnectClient:
         await response.response.aclose()
         return response.output
 
+    async def start_partner_availability_search(
+        self,
+        address: "capo_interconnect.types.address.Address",
+        *,
+        config_overrides: Optional[AsyncInterconnectClientConfig] = None,
+        bandwidth: Optional[
+            "capo_interconnect.types.connection_bandwidth.ConnectionBandwidth"
+        ] = None,
+        client_token: Optional[str] = None,
+    ) -> "capo_interconnect.types.start_partner_availability_search_response.StartPartnerAvailabilitySearchResponse":
+        """<p>Starts a search for Last Mile partners that can provide connectivity at the specified address.</p> <p>The search runs in the background. Use <a>GetPartnerAvailabilitySearch</a> with the returned identifier to get the results.</p> <important> <p>By calling <code>StartPartnerAvailabilitySearch</code>, you authorize Amazon Web Services to share the address, Amazon Web Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that you have the authority to share this information. Providing the partner with your information might involve transferring it to another country or region.</p> </important>
+
+        Args:
+            address: <p>The <a>Address</a> to search for partner connectivity.</p>
+            bandwidth: <p>Limit results to partners that offer this bandwidth, for example <code>1Gbps</code>.</p>
+            client_token: <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the result of the original request and does not start a new search.</p>
+
+        Raises:
+            capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
+            capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
+            capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
+            capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
+            capo_interconnect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request specifies a resource that does not exist on the server.</p>
+            capo_interconnect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The requested operation would result in the calling principal exceeding their allotted quota.</p>
+            capo_interconnect.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_interconnect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_interconnect.types.start_partner_availability_search_request.StartPartnerAvailabilitySearchRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_interconnect.types.start_partner_availability_search_response.StartPartnerAvailabilitySearchResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_interconnect._operations.interconnect.aws_json1_0.start_partner_availability_search
+
+                (
+                    output,
+                    http_response,
+                ) = await capo_interconnect._operations.interconnect.aws_json1_0.start_partner_availability_search.async_start_partner_availability_search(
+                    req.options, req.input
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_interconnect._operations.interconnect.rpcv2_cbor.start_partner_availability_search
+
+                (
+                    output,
+                    http_response,
+                ) = await capo_interconnect._operations.interconnect.rpcv2_cbor.start_partner_availability_search.async_start_partner_availability_search(
+                    req.options, req.input
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_interconnect.types.start_partner_availability_search_request.StartPartnerAvailabilitySearchRequest",
+        ) -> dict[str, Any]:
+            import capo_interconnect.types.start_partner_availability_search_request
+
+            return capo_interconnect.types.start_partner_availability_search_request.redact_sensitive(
+                input_
+            )
+
+        def _redact_output(
+            output: "capo_interconnect.types.start_partner_availability_search_response.StartPartnerAvailabilitySearchResponse",
+        ) -> dict[str, Any]:
+            import capo_interconnect.types.start_partner_availability_search_response
+
+            return capo_interconnect.types.start_partner_availability_search_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "StartPartnerAvailabilitySearch",
+                redact_input=_redact_input,
+                redact_output=_redact_output,
+            ),
+        )
+        input_: capo_interconnect.types.start_partner_availability_search_request.StartPartnerAvailabilitySearchRequest = {
+            "address": address
+        }
+        if bandwidth is not None:
+            input_["bandwidth"] = bandwidth
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def tag_resource(
         self,
         arn: "capo_interconnect.types.amazon_resource_name.AmazonResourceName",
@@ -580,14 +698,15 @@ class AsyncInterconnectClient:
         *,
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
     ) -> "capo_interconnect.types.tag_resource_response.TagResourceResponse":
-        """<p>Add new tags to the specified resource.</p>
+        """<p>Add new tags to the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
 
         Args:
-            arn: <p>The ARN of the resource that should receive the new tags.</p>
+            arn: <p>The ARN of the resource that should receive the new tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
             tags: <p>A map of tags to apply to the specified resource.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -652,14 +771,15 @@ class AsyncInterconnectClient:
         *,
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
     ) -> "capo_interconnect.types.untag_resource_response.UntagResourceResponse":
-        """<p>Removes tags from the specified resource.</p>
+        """<p>Removes tags from the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
 
         Args:
-            arn: <p>The ARN of the resource from which the specified tags should be removed.</p>
+            arn: <p>The ARN of the resource from which the specified tags should be removed.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>
             tag_keys: <p>The list of tag keys that should be removed from the resource.</p>
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -733,12 +853,12 @@ class AsyncInterconnectClient:
         tags: Optional["capo_interconnect.types.tag_map.TagMap"] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.create_connection_response.CreateConnectionResponse":
-        """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The Attach Point specifies where within the AWS Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
+        """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
 
         Args:
             description: <p>A description to distinguish this <a>Connection</a>.</p>
             bandwidth: <p>The desired bandwidth of the requested <a>Connection</a> </p>
-            attach_point: <p>The Attach Point to which the connection should be associated."</p>
+            attach_point: <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
             environment_id: <p>The identifier of the <a>Environment</a> across which this <a>Connection</a> should be created.</p> <p>The available <a>Environment</a> objects can be determined using <a>ListEnvironments</a>.</p>
             remote_account: <p>Account and/or principal identifying information that can be verified by the partner of this specific Environment.</p>
             tags: <p>The tag to associate with the resulting <a>Connection</a>.</p>
@@ -746,6 +866,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -836,6 +957,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -1035,6 +1157,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -1118,7 +1241,7 @@ class AsyncInterconnectClient:
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.delete_connection_response.DeleteConnectionResponse":
-        """<p>Deletes an existing Connection with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
+        """<p>Deletes an existing <a>Connection</a> with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
 
         Args:
             identifier: <p>The identifier of the <a>Connection</a> to be deleted. </p>
@@ -1126,6 +1249,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -1224,6 +1348,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -1345,6 +1470,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -1410,7 +1536,7 @@ class AsyncInterconnectClient:
         provider: Optional["capo_interconnect.types.provider.Provider"] = None,
         location: Optional["capo_interconnect.types.location.Location"] = None,
     ) -> "capo_interconnect.types.list_environments_response.ListEnvironmentsResponse":
-        """<p>Lists all of the environments that can produce connections that will land in the called AWS region.</p>
+        """<p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
 
         Args:
             max_results: <p>The max number of list results in a single paginated response.</p>
@@ -1420,6 +1546,7 @@ class AsyncInterconnectClient:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -1501,6 +1628,174 @@ class AsyncInterconnectClient:
                 location=location,
             )
             _page = _resolve_path(_response, ("environments",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    async def get_partner_availability_search(
+        self,
+        search_identifier: "capo_interconnect.types.search_identifier.SearchIdentifier",
+        *,
+        config_overrides: Optional[AsyncInterconnectClientConfig] = None,
+    ) -> "capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse":
+        """<p>Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.</p> <p>Partners add results as they respond. While the search is still running, the response contains the results received so far.</p> <p>The search and its results remain available for 24 hours after the search starts.</p>
+
+        Args:
+            search_identifier: <p>The identifier of the search, as returned by <a>StartPartnerAvailabilitySearch</a>.</p>
+
+        Raises:
+            capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
+            capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
+            capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
+            capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
+            capo_interconnect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request specifies a resource that does not exist on the server.</p>
+            capo_interconnect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The requested operation would result in the calling principal exceeding their allotted quota.</p>
+            capo_interconnect.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_interconnect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_interconnect.types.get_partner_availability_search_request.GetPartnerAvailabilitySearchRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_interconnect._operations.interconnect.aws_json1_0.get_partner_availability_search
+
+                (
+                    output,
+                    http_response,
+                ) = await capo_interconnect._operations.interconnect.aws_json1_0.get_partner_availability_search.async_get_partner_availability_search(
+                    req.options, req.input
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_interconnect._operations.interconnect.rpcv2_cbor.get_partner_availability_search
+
+                (
+                    output,
+                    http_response,
+                ) = await capo_interconnect._operations.interconnect.rpcv2_cbor.get_partner_availability_search.async_get_partner_availability_search(
+                    req.options, req.input
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_interconnect.types.get_partner_availability_search_response.GetPartnerAvailabilitySearchResponse",
+        ) -> dict[str, Any]:
+            import capo_interconnect.types.get_partner_availability_search_response
+
+            return capo_interconnect.types.get_partner_availability_search_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging(
+                "GetPartnerAvailabilitySearch", redact_output=_redact_output
+            ),
+        )
+        input_: capo_interconnect.types.get_partner_availability_search_request.GetPartnerAvailabilitySearchRequest = {
+            "search_identifier": search_identifier
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_partner_availability_searches(
+        self,
+        *,
+        config_overrides: Optional[AsyncInterconnectClientConfig] = None,
+        max_results: Optional["capo_interconnect.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_interconnect.types.next_token.NextToken"] = None,
+    ) -> "capo_interconnect.types.list_partner_availability_searches_response.ListPartnerAvailabilitySearchesResponse":
+        """<p>Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see <a>GetPartnerAvailabilitySearch</a>.</p> <p>We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
+
+        Args:
+            max_results: <p>The max number of list results in a single paginated response. The default is 100.</p>
+            next_token: <p>A pagination token from a previous paginated response indicating you wish to get the next page of results.</p>
+
+        Raises:
+            capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
+            capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
+            capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
+            capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
+            capo_interconnect.errors.resource_not_found_exception.ResourceNotFoundException: <p>The request specifies a resource that does not exist on the server.</p>
+            capo_interconnect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The requested operation would result in the calling principal exceeding their allotted quota.</p>
+            capo_interconnect.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_interconnect.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_interconnect.types.list_partner_availability_searches_request.ListPartnerAvailabilitySearchesRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_interconnect.types.list_partner_availability_searches_response.ListPartnerAvailabilitySearchesResponse"
+        ]:
+            if req.options.protocol == "awsJson1_0":
+                import capo_interconnect._operations.interconnect.aws_json1_0.list_partner_availability_searches
+
+                (
+                    output,
+                    http_response,
+                ) = await capo_interconnect._operations.interconnect.aws_json1_0.list_partner_availability_searches.async_list_partner_availability_searches(
+                    req.options, req.input
+                )
+            elif req.options.protocol == "rpcv2Cbor":
+                import capo_interconnect._operations.interconnect.rpcv2_cbor.list_partner_availability_searches
+
+                (
+                    output,
+                    http_response,
+                ) = await capo_interconnect._operations.interconnect.rpcv2_cbor.list_partner_availability_searches.async_list_partner_availability_searches(
+                    req.options, req.input
+                )
+            else:
+                raise ValueError(f"unknown protocol {req.options.protocol!r}")
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListPartnerAvailabilitySearches")
+        )
+        input_: capo_interconnect.types.list_partner_availability_searches_request.ListPartnerAvailabilitySearchesRequest = {}
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_partner_availability_searches(
+        self,
+        *,
+        config_overrides: Optional[AsyncInterconnectClientConfig] = None,
+        max_results: Optional["capo_interconnect.types.max_results.MaxResults"] = None,
+        next_token: Optional["capo_interconnect.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_interconnect.types.partner_availability_search_summary.PartnerAvailabilitySearchSummary]":
+        _token = next_token
+        while True:
+            _response = await self.list_partner_availability_searches(
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("items",))
             for _item in _page or []:
                 yield _item
             _next_token = _resolve_path(_response, ("next_token",))

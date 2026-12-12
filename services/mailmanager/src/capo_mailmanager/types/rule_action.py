@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_mailmanager.types.invoke_lambda_action
     import capo_mailmanager.types.relay_action
     import capo_mailmanager.types.replace_recipient_action
+    import capo_mailmanager.types.reply_action
     import capo_mailmanager.types.s3_action
     import capo_mailmanager.types.send_action
     import capo_mailmanager.types.sns_action
@@ -76,6 +77,10 @@ class RuleActionInvokeLambdaMember(TypedDict, closed=True):
     InvokeLambda: "capo_mailmanager.types.invoke_lambda_action.InvokeLambdaAction"
 
 
+class RuleActionReplyMember(TypedDict, closed=True):
+    Reply: "capo_mailmanager.types.reply_action.ReplyAction"
+
+
 RuleAction: TypeAlias = (
     RuleActionDropMember
     | RuleActionRelayMember
@@ -89,6 +94,7 @@ RuleAction: TypeAlias = (
     | RuleActionPublishToSnsMember
     | RuleActionBounceMember
     | RuleActionInvokeLambdaMember
+    | RuleActionReplyMember
     | UnknownUnionMember
 )
 
@@ -195,6 +201,14 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
                 value["InvokeLambda"]
             )
         }
+    elif "Reply" in value:
+        import capo_mailmanager.types.reply_action
+
+        return {
+            "Reply": capo_mailmanager.types.reply_action.serialize_aws_json_1_0(
+                value["Reply"]
+            )
+        }
     else:
         raise SerializationError("RuleAction: no variant present")
 
@@ -294,6 +308,14 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         return {
             "InvokeLambda": capo_mailmanager.types.invoke_lambda_action.deserialize_aws_json_1_0(
                 data["InvokeLambda"]
+            )
+        }
+    elif data.get("Reply") is not None:
+        import capo_mailmanager.types.reply_action
+
+        return {
+            "Reply": capo_mailmanager.types.reply_action.deserialize_aws_json_1_0(
+                data["Reply"]
             )
         }
     else:
@@ -401,6 +423,12 @@ def serialize_cbor(value: RuleAction) -> dict:
                 value["InvokeLambda"]
             )
         }
+    elif "Reply" in value:
+        import capo_mailmanager.types.reply_action
+
+        return {
+            "Reply": capo_mailmanager.types.reply_action.serialize_cbor(value["Reply"])
+        }
     else:
         raise SerializationError("RuleAction: no variant present")
 
@@ -496,6 +524,12 @@ def deserialize_cbor(data: dict) -> RuleAction:
                 data["InvokeLambda"]
             )
         }
+    elif data.get("Reply") is not None:
+        import capo_mailmanager.types.reply_action
+
+        return {
+            "Reply": capo_mailmanager.types.reply_action.deserialize_cbor(data["Reply"])
+        }
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None
@@ -520,5 +554,11 @@ def redact_sensitive(value: RuleAction) -> dict[str, Any]:
 
         out["Bounce"] = capo_mailmanager.types.bounce_action.redact_sensitive(
             value["Bounce"]
+        )
+    if "Reply" in value:
+        import capo_mailmanager.types.reply_action
+
+        out["Reply"] = capo_mailmanager.types.reply_action.redact_sensitive(
+            value["Reply"]
         )
     return out

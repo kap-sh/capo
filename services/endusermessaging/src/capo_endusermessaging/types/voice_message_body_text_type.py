@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""The format of the voice message body text."""
+"""<p>The format of the text of a voice message: plain text or Speech Synthesis Markup Language (SSML).</p>"""
 VoiceMessageBodyTextType: TypeAlias = Literal[
     "TEXT",
     "SSML",

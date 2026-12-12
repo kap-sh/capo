@@ -1,8 +1,15 @@
 """Generated from Smithy shape ``com.amazonaws.groundstation#TagsMap``."""
 
-from typing import TypeAlias
+from typing import TYPE_CHECKING, TypeAlias
 
-TagsMap: TypeAlias = dict["str", "str"]
+if TYPE_CHECKING:
+    import capo_groundstation.types.tag_key
+    import capo_groundstation.types.tag_value
+
+TagsMap: TypeAlias = dict[
+    "capo_groundstation.types.tag_key.TagKey",
+    "capo_groundstation.types.tag_value.TagValue",
+]
 
 
 # --- restJson1 ser/de ---

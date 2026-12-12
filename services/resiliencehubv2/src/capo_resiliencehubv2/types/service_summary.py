@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.organization_id
     import capo_resiliencehubv2.types.ou_id
     import capo_resiliencehubv2.types.region_list
+    import capo_resiliencehubv2.types.resilience_score_summary
 
 
 class ServiceSummary(TypedDict, closed=True):
@@ -61,6 +62,10 @@ class ServiceSummary(TypedDict, closed=True):
     """<p>Displayed only if caller has access.</p>"""
     account_id: NotRequired["capo_resiliencehubv2.types.account_id.AccountId"]
     """<p>Displayed only if caller has access.</p>"""
+    resilience_score: NotRequired[
+        "capo_resiliencehubv2.types.resilience_score_summary.ResilienceScoreSummary"
+    ]
+    """<p>The resilience score of the service, without its signals.</p>"""
     created_at: NotRequired["datetime.datetime"]
     """<p>The timestamp when the service was created.</p>"""
     updated_at: NotRequired["datetime.datetime"]
@@ -130,6 +135,14 @@ def serialize_json(value: ServiceSummary) -> dict:
         out["ouId"] = value["ou_id"]
     if "account_id" in value:
         out["accountId"] = value["account_id"]
+    if "resilience_score" in value:
+        import capo_resiliencehubv2.types.resilience_score_summary
+
+        out["resilienceScore"] = (
+            capo_resiliencehubv2.types.resilience_score_summary.serialize_json(
+                value["resilience_score"]
+            )
+        )
     if "created_at" in value:
         import capo_resiliencehubv2.types._prelude.timestamp
 
@@ -215,6 +228,14 @@ def deserialize_json(data: dict) -> ServiceSummary:
         out["ou_id"] = data["ouId"]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
+    if data.get("resilienceScore") is not None:
+        import capo_resiliencehubv2.types.resilience_score_summary
+
+        out["resilience_score"] = (
+            capo_resiliencehubv2.types.resilience_score_summary.deserialize_json(
+                data["resilienceScore"]
+            )
+        )
     if data.get("createdAt") is not None:
         import capo_resiliencehubv2.types._prelude.timestamp
 

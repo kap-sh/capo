@@ -11,6 +11,7 @@ import capo_interconnect._auth._signers
 import capo_interconnect._auth._sigv4
 import capo_interconnect._protocol.eventstream
 import capo_interconnect.errors.access_denied_exception
+import capo_interconnect.errors.conflict_exception
 import capo_interconnect.errors.interconnect_client_exception
 import capo_interconnect.errors.interconnect_server_exception
 import capo_interconnect.errors.interconnect_validation_exception
@@ -36,6 +37,10 @@ def handle_error(response: zapros.Response) -> Never:
     match code:
         case "AccessDeniedException":
             raise capo_interconnect.errors.access_denied_exception.AccessDeniedException.from_cbor(
+                data, message, response=response
+            )
+        case "ConflictException":
+            raise capo_interconnect.errors.conflict_exception.ConflictException.from_cbor(
                 data, message, response=response
             )
         case "InterconnectClientException":

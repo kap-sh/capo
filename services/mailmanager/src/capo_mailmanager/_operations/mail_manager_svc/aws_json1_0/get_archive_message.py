@@ -14,6 +14,7 @@ import capo_mailmanager._protocol.eventstream
 import capo_mailmanager.errors.access_denied_exception
 import capo_mailmanager.errors.throttling_exception
 import capo_mailmanager.errors.validation_exception
+import capo_mailmanager.types.archive_message_thread
 import capo_mailmanager.types.envelope
 import capo_mailmanager.types.get_archive_message_request
 import capo_mailmanager.types.get_archive_message_response

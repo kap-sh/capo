@@ -35,7 +35,7 @@ class CreateTapesInput(TypedDict, closed=True):
     kms_encrypted: NotRequired["capo_storage_gateway.types.boolean.Boolean"]
     """<p>Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key, or <code>false</code> to use a key managed by Amazon S3. Optional.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>"""
     kms_key: NotRequired["capo_storage_gateway.types.kms_key.KMSKey"]
-    """<p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"""
+    """<p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"""
     pool_id: NotRequired["capo_storage_gateway.types.pool_id.PoolId"]
     """<p>The ID of the pool that you want to add your tape to for archiving. The tape in this pool is archived in the S3 storage class that is associated with the pool. When you use your backup application to eject the tape, the tape is archived directly into the storage class (S3 Glacier or S3 Glacier Deep Archive) that corresponds to the pool.</p>"""
     worm: NotRequired["capo_storage_gateway.types.boolean2.Boolean2"]

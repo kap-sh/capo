@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_dsql.types.kms_encryption_key
     import capo_dsql.types.metric_group_request_list
     import capo_dsql.types.multi_region_properties
+    import capo_dsql.types.recovery_period_in_days
 
 
 class UpdateClusterInput(TypedDict, closed=True):
@@ -30,6 +31,10 @@ class UpdateClusterInput(TypedDict, closed=True):
         "capo_dsql.types.multi_region_properties.MultiRegionProperties"
     ]
     """<p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>"""
+    recovery_period_in_days: NotRequired[
+        "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
+    ]
+    """<p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>"""
     metric_groups: NotRequired[
         "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
     ]
@@ -53,6 +58,8 @@ def serialize_json(value: UpdateClusterInput) -> dict:
                 value["multi_region_properties"]
             )
         )
+    if "recovery_period_in_days" in value:
+        out["recoveryPeriodInDays"] = value["recovery_period_in_days"]
     if "metric_groups" in value:
         import capo_dsql.types.metric_group_request_list
 
@@ -78,6 +85,8 @@ def deserialize_json(data: dict) -> UpdateClusterInput:
                 data["multiRegionProperties"]
             )
         )
+    if data.get("recoveryPeriodInDays") is not None:
+        out["recovery_period_in_days"] = data["recoveryPeriodInDays"]
     if data.get("metricGroups") is not None:
         import capo_dsql.types.metric_group_request_list
 

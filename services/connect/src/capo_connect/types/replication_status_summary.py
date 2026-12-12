@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_connect.types.aws_region
     import capo_connect.types.instance_replication_status
     import capo_connect.types.replication_status_reason
+    import capo_connect.types.url
 
 
 class ReplicationStatusSummary(TypedDict, closed=True):
@@ -21,6 +22,8 @@ class ReplicationStatusSummary(TypedDict, closed=True):
         "capo_connect.types.replication_status_reason.ReplicationStatusReason"
     ]
     """<p>A description of the replication status. Use this information to resolve any issues that are preventing the successful replication of your Connect Customer instance to another Region.</p>"""
+    regional_access_url: NotRequired["capo_connect.types.url.Url"]
+    """<p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -38,6 +41,8 @@ def serialize_json(value: ReplicationStatusSummary) -> dict:
         )
     if "replication_status_reason" in value:
         out["ReplicationStatusReason"] = value["replication_status_reason"]
+    if "regional_access_url" in value:
+        out["RegionalAccessUrl"] = value["regional_access_url"]
     return out
 
 
@@ -55,4 +60,6 @@ def deserialize_json(data: dict) -> ReplicationStatusSummary:
         )
     if data.get("ReplicationStatusReason") is not None:
         out["replication_status_reason"] = data["ReplicationStatusReason"]
+    if data.get("RegionalAccessUrl") is not None:
+        out["regional_access_url"] = data["RegionalAccessUrl"]
     return out

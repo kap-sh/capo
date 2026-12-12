@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class ListInvestigationsRequest(TypedDict, closed=True):
     next_token: NotRequired["str"]
-    """<p>Investigation performed by an agent for a security incident request</p>"""
+    """<p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>"""
     max_results: NotRequired["int"]
-    """<p>Investigation performed by an agent for a security incident request, returning max results</p>"""
+    """<p>Optional element for ListInvestigations to limit the number of responses.</p>"""
     case_id: "capo_security_ir.types.case_id.CaseId"
-    """<p>Investigation performed by an agent for a security incident per caseID</p>"""
+    """<p>Required element that specifies the unique identifier of the case for which to list investigations.</p>"""
 
 
 # --- restJson1 ser/de ---

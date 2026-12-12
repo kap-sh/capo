@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Service-generated verification id returned from SendNotifyCodeVerification."""
+"""<p>The unique identifier of a verification, returned by SendNotifyCodeVerification.</p>"""
 VerificationId: TypeAlias = str

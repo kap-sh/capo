@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Maximum number of verification attempts allowed (1-5)."""
+"""<p>The maximum number of attempts to validate a verification code.</p>"""
 MaxVerificationAttempts: TypeAlias = int

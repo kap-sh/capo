@@ -7,6 +7,10 @@ ArchiveStringEmailAttribute: TypeAlias = Literal[
     "FROM",
     "CC",
     "SUBJECT",
+    "MESSAGE_ID",
+    "IN_REPLY_TO",
+    "REFERENCES",
+    "REPLY_TO",
     "ENVELOPE_TO",
     "ENVELOPE_FROM",
 ]

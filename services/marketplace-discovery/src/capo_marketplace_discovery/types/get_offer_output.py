@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.offer_id
     import capo_marketplace_discovery.types.pricing_model
     import capo_marketplace_discovery.types.purchase_option_badge_list
+    import capo_marketplace_discovery.types.seller_compliance_document_map
     import capo_marketplace_discovery.types.seller_information
 
 
@@ -49,10 +50,18 @@ class GetOfferOutput(TypedDict, closed=True):
         "capo_marketplace_discovery.types.agreement_resource_id.AgreementResourceId"
     ]
     """<p>The identifier of the existing agreement that this offer would replace.</p>"""
+    amendment_agreement_id: NotRequired[
+        "capo_marketplace_discovery.types.agreement_resource_id.AgreementResourceId"
+    ]
+    """<p>The identifier of the existing agreement that this offer would amend.</p>"""
     pricing_model: "capo_marketplace_discovery.types.pricing_model.PricingModel"
     """<p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>"""
     badges: "capo_marketplace_discovery.types.purchase_option_badge_list.PurchaseOptionBadgeList"
     """<p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>"""
+    seller_compliance_documents: NotRequired[
+        "capo_marketplace_discovery.types.seller_compliance_document_map.SellerComplianceDocumentMap"
+    ]
+    """<p>Compliance documents provided by the seller.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -97,6 +106,8 @@ def serialize_json(value: GetOfferOutput) -> dict:
     out["agreementProposalId"] = value["agreement_proposal_id"]
     if "replacement_agreement_id" in value:
         out["replacementAgreementId"] = value["replacement_agreement_id"]
+    if "amendment_agreement_id" in value:
+        out["amendmentAgreementId"] = value["amendment_agreement_id"]
     import capo_marketplace_discovery.types.pricing_model
 
     out["pricingModel"] = capo_marketplace_discovery.types.pricing_model.serialize_json(
@@ -109,6 +120,14 @@ def serialize_json(value: GetOfferOutput) -> dict:
             value["badges"]
         )
     )
+    if "seller_compliance_documents" in value:
+        import capo_marketplace_discovery.types.seller_compliance_document_map
+
+        out["sellerComplianceDocuments"] = (
+            capo_marketplace_discovery.types.seller_compliance_document_map.serialize_json(
+                value["seller_compliance_documents"]
+            )
+        )
     return out
 
 
@@ -168,6 +187,8 @@ def deserialize_json(data: dict) -> GetOfferOutput:
         out["agreement_proposal_id"] = ""
     if data.get("replacementAgreementId") is not None:
         out["replacement_agreement_id"] = data["replacementAgreementId"]
+    if data.get("amendmentAgreementId") is not None:
+        out["amendment_agreement_id"] = data["amendmentAgreementId"]
     if data.get("pricingModel") is not None:
         import capo_marketplace_discovery.types.pricing_model
 
@@ -188,4 +209,12 @@ def deserialize_json(data: dict) -> GetOfferOutput:
         )
     else:
         out["badges"] = []
+    if data.get("sellerComplianceDocuments") is not None:
+        import capo_marketplace_discovery.types.seller_compliance_document_map
+
+        out["seller_compliance_documents"] = (
+            capo_marketplace_discovery.types.seller_compliance_document_map.deserialize_json(
+                data["sellerComplianceDocuments"]
+            )
+        )
     return out

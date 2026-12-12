@@ -1,0 +1,8 @@
+---
+title: GetBusinessPlanSubmissionTaskRequest
+---
+
+::: capo_partnercentral_account.types.get_business_plan_submission_task_request.GetBusinessPlanSubmissionTaskRequest
+    options:
+      show_source: true
+      merge_init_into_class: false

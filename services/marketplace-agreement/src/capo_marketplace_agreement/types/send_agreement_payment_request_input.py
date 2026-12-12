@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_marketplace_agreement.types.agreement_id
     import capo_marketplace_agreement.types.client_token
+    import capo_marketplace_agreement.types.invoice_description
     import capo_marketplace_agreement.types.payment_request_description
     import capo_marketplace_agreement.types.payment_request_name
     import capo_marketplace_agreement.types.positive_amount_upto8_decimals
@@ -30,6 +31,10 @@ class SendAgreementPaymentRequestInput(TypedDict, closed=True):
         "capo_marketplace_agreement.types.payment_request_description.PaymentRequestDescription"
     ]
     """<p>An optional detailed description of the payment request (1-2000 characters).</p>"""
+    invoice_description: NotRequired[
+        "capo_marketplace_agreement.types.invoice_description.InvoiceDescription"
+    ]
+    """<p>An optional description to include on the invoice generated for the payment request.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -43,6 +48,8 @@ def serialize_aws_json_1_0(value: SendAgreementPaymentRequestInput) -> dict:
     out["chargeAmount"] = value["charge_amount"]
     if "description" in value:
         out["description"] = value["description"]
+    if "invoice_description" in value:
+        out["invoiceDescription"] = value["invoice_description"]
     return out
 
 
@@ -68,6 +75,8 @@ def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestInput:
         out["charge_amount"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("invoiceDescription") is not None:
+        out["invoice_description"] = data["invoiceDescription"]
     return out
 
 
@@ -82,6 +91,8 @@ def serialize_cbor(value: SendAgreementPaymentRequestInput) -> dict:
     out["chargeAmount"] = value["charge_amount"]
     if "description" in value:
         out["description"] = value["description"]
+    if "invoice_description" in value:
+        out["invoiceDescription"] = value["invoice_description"]
     return out
 
 
@@ -107,6 +118,8 @@ def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestInput:
         out["charge_amount"] = ""
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("invoiceDescription") is not None:
+        out["invoice_description"] = data["invoiceDescription"]
     return out
 
 
@@ -114,4 +127,6 @@ def redact_sensitive(value: SendAgreementPaymentRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
+    if "invoice_description" in value:
+        out["invoice_description"] = "*** Sensitive Data Redacted ***"
     return out

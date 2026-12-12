@@ -144,6 +144,8 @@ def build_request(
         params.append(("owningUserId", input_["owning_user_id"]))
     if "owning_group_id" in input_:
         params.append(("owningGroupId", input_["owning_group_id"]))
+    if "requester_id" in input_:
+        params.append(("requesterId", input_["requester_id"]))
     if "sort_by" in input_:
         params.append(
             ("sortBy", capo_datazone.types.sort_key.serialize_json(input_["sort_by"]))

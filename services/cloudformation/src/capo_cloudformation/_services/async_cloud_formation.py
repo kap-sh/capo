@@ -96,6 +96,8 @@ if TYPE_CHECKING:
     import capo_cloudformation.types.delete_stack_instances_output
     import capo_cloudformation.types.delete_stack_set_input
     import capo_cloudformation.types.delete_stack_set_output
+    import capo_cloudformation.types.delete_type_policy_input
+    import capo_cloudformation.types.delete_type_policy_output
     import capo_cloudformation.types.deletion_mode
     import capo_cloudformation.types.deployment_config
     import capo_cloudformation.types.deployment_mode
@@ -175,6 +177,8 @@ if TYPE_CHECKING:
     import capo_cloudformation.types.get_template_output
     import capo_cloudformation.types.get_template_summary_input
     import capo_cloudformation.types.get_template_summary_output
+    import capo_cloudformation.types.get_type_policy_input
+    import capo_cloudformation.types.get_type_policy_output
     import capo_cloudformation.types.handler_error_code
     import capo_cloudformation.types.hook_category
     import capo_cloudformation.types.hook_invocation_id
@@ -254,6 +258,8 @@ if TYPE_CHECKING:
     import capo_cloudformation.types.publish_type_input
     import capo_cloudformation.types.publish_type_output
     import capo_cloudformation.types.publisher_id
+    import capo_cloudformation.types.put_type_policy_input
+    import capo_cloudformation.types.put_type_policy_output
     import capo_cloudformation.types.record_handler_progress_input
     import capo_cloudformation.types.record_handler_progress_output
     import capo_cloudformation.types.refresh_all_resources
@@ -359,6 +365,7 @@ if TYPE_CHECKING:
     import capo_cloudformation.types.type_configuration_identifiers
     import capo_cloudformation.types.type_filters
     import capo_cloudformation.types.type_name
+    import capo_cloudformation.types.type_policy_document
     import capo_cloudformation.types.type_summary
     import capo_cloudformation.types.type_version_id
     import capo_cloudformation.types.update_generated_template_input
@@ -1912,6 +1919,57 @@ class AsyncCloudFormationClient:
             input_["stack_set_name"] = stack_set_name
         if call_as is not None:
             input_["call_as"] = call_as
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_type_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        type: Optional["capo_cloudformation.types.registry_type.RegistryType"] = None,
+        type_name: Optional["capo_cloudformation.types.type_name.TypeName"] = None,
+    ) -> "capo_cloudformation.types.delete_type_policy_output.DeleteTypePolicyOutput":
+        """<p>Deletes the type policy for a private resource type. The type must be in your current account and Region. After you delete the policy, other accounts can't use the type. Only the management account can call this action. The account must belong to an organization in Organizations.</p> <p>Deleting a type policy doesn't deregister or change the type. The type stays registered in your account. The type might have no type policy. In that case, the call still succeeds and changes nothing.</p> <p>Before you delete a type policy, check your member accounts. They might have stacks that use this type. After you delete the policy, those accounts can't use the type. Stack operations that rely on it might fail.</p> <p>CloudFormation records <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear in the management account. We recommend that you watch them.</p> <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>
+
+        Args:
+            type: <p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>
+            type_name: <p>The name of the private resource type whose type policy you want to delete, for example <code>MyOrg::Storage::Bucket</code>.</p>
+
+        Raises:
+            capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException: <p>An error occurred during a CloudFormation registry operation.</p>
+            capo_cloudformation.errors.type_not_found_exception.TypeNotFoundException: <p>The specified extension doesn't exist in the CloudFormation registry.</p>
+            capo_cloudformation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudformation.types.delete_type_policy_input.DeleteTypePolicyInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudformation.types.delete_type_policy_output.DeleteTypePolicyOutput"
+        ]:
+            import capo_cloudformation._operations.cloud_formation.delete_type_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudformation._operations.cloud_formation.delete_type_policy.async_delete_type_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteTypePolicy")
+        )
+        input_: capo_cloudformation.types.delete_type_policy_input.DeleteTypePolicyInput = {}
+        if type is not None:
+            input_["type"] = type
+        if type_name is not None:
+            input_["type_name"] = type_name
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -4726,6 +4784,58 @@ class AsyncCloudFormationClient:
         await response.response.aclose()
         return response.output
 
+    async def get_type_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        type: Optional["capo_cloudformation.types.registry_type.RegistryType"] = None,
+        type_name: Optional["capo_cloudformation.types.type_name.TypeName"] = None,
+    ) -> "capo_cloudformation.types.get_type_policy_output.GetTypePolicyOutput":
+        """<p>Returns the type policy for a private resource type. The type must be in your current account and Region. A type policy says which accounts can use the type. Those accounts are in your organization. Only the management account can call this action. The account must belong to an organization in Organizations.</p> <p>The type might have no type policy yet. In that case, this action returns a <code>TypePolicyNotFoundException</code> error.</p> <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>
+
+        Args:
+            type: <p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>
+            type_name: <p>The name of the private resource type whose type policy you want to return, for example <code>MyOrg::Storage::Bucket</code>.</p>
+
+        Raises:
+            capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException: <p>An error occurred during a CloudFormation registry operation.</p>
+            capo_cloudformation.errors.type_not_found_exception.TypeNotFoundException: <p>The specified extension doesn't exist in the CloudFormation registry.</p>
+            capo_cloudformation.errors.type_policy_not_found_exception.TypePolicyNotFoundException: <p>The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.</p>
+            capo_cloudformation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudformation.types.get_type_policy_input.GetTypePolicyInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudformation.types.get_type_policy_output.GetTypePolicyOutput"
+        ]:
+            import capo_cloudformation._operations.cloud_formation.get_type_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudformation._operations.cloud_formation.get_type_policy.async_get_type_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetTypePolicy")
+        )
+        input_: capo_cloudformation.types.get_type_policy_input.GetTypePolicyInput = {}
+        if type is not None:
+            input_["type"] = type
+        if type_name is not None:
+            input_["type_name"] = type_name
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
     async def import_stacks_to_stack_set(
         self,
         *,
@@ -6772,6 +6882,64 @@ class AsyncCloudFormationClient:
             input_["type_name"] = type_name
         if public_version_number is not None:
             input_["public_version_number"] = public_version_number
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def put_type_policy(
+        self,
+        *,
+        config_overrides: Optional[AsyncCloudFormationClientConfig] = None,
+        type: Optional["capo_cloudformation.types.registry_type.RegistryType"] = None,
+        type_name: Optional["capo_cloudformation.types.type_name.TypeName"] = None,
+        policy_document: Optional[
+            "capo_cloudformation.types.type_policy_document.TypePolicyDocument"
+        ] = None,
+    ) -> "capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput":
+        """<p>Creates or replaces the type policy for a private resource type. The type must be in your current account and Region. A type policy shares the type with other accounts. Those accounts are in your organization in Organizations. Allowed accounts can use the type in their templates. They refer to it by its type name. They don't need to register or activate it.</p> <p>You must call this action as the organization's management account. That account must own the type. To register the type, use <a>RegisterType</a>. You can share only private resource types (<code>RESOURCE</code>). You can't share modules or Hooks. You can't share a type with accounts outside the organization. A type policy works only in the Region where you create it.</p> <p>Each type has no more than one type policy. If a policy already exists, <code>PutTypePolicy</code> replaces it.</p> <p>A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The document can be up to 8,192 characters. A type policy must meet the following requirements:</p> <ul> <li> <p> <code>Version</code> must be <code>2012-10-17</code>.</p> </li> <li> <p> <code>Effect</code> must be <code>Allow</code> or <code>Deny</code>. An explicit <code>Deny</code> beats any <code>Allow</code>.</p> </li> <li> <p> <code>Action</code> must be exactly <code>cloudformation:DescribeType</code>.</p> </li> <li> <p> <code>Resource</code> must be the unversioned ARN of the type. Use the ARN in the management account and current Region. For example: <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>. Don't add a version ID. Don't add a trailing wildcard such as <code>/*</code>.</p> </li> <li> <p> <code>Principal</code> must be <code>"*"</code> or an <code>AWS</code> principal. An <code>AWS</code> principal lists 1 to 50 account IDs or account root ARNs. A <code>"*"</code> principal must also include a <code>Condition</code>. The condition must use <code>aws:PrincipalOrgID</code> or <code>aws:PrincipalOrgPaths</code>.</p> </li> <li> <p> <code>Condition</code> supports only a few operators and keys. Use <code>StringEquals</code> with <code>aws:PrincipalOrgID</code>. Or use <code>ForAnyValue:StringEquals</code> or <code>ForAnyValue:StringLike</code> with <code>aws:PrincipalOrgPaths</code>. Condition values must stay in your own organization. <code>ForAnyValue:StringEquals</code> matches an account's full path. To cover an organizational unit (OU), use <code>ForAnyValue:StringLike</code>. This also covers its child OUs. Use a path that ends in <code>/*</code>.</p> </li> <li> <p> <code>NotAction</code>, <code>NotResource</code>, and <code>NotPrincipal</code> aren't supported. <code>Sid</code> values must be alphanumeric.</p> </li> </ul> <p>A shared type has these security notes:</p> <ul> <li> <p> <b>Credentials in member accounts</b> – The type's execution role isn't shared. The management account set that role. It did so when it registered the type. In a member account, the type's handlers need Amazon Web Services credentials. They get them from the stack operation's <code>RoleARN</code> parameter. The caller sets this service role. Without a <code>RoleARN</code>, the handlers get no credentials. CloudFormation doesn't pass the caller's credentials to them. The shared type might call Amazon Web Services services. Then the member account must set a <code>RoleARN</code>. That role must grant the permissions the type needs.</p> </li> <li> <p> <b>Handler logs</b> – The management account can set a logging configuration (<code>LoggingConfig</code>). It sets this when it registers the type. If it does, CloudFormation sends handler logs to the management account's log group. These logs come from stack operations in member accounts. They can include resource property values. They can also include error messages.</p> </li> <li> <p> <b>Name precedence</b> – Templates refer to types by name. A member account might have its own private type with the same name. A public or Amazon Web Services type might also share the name. In either case, CloudFormation uses that type instead of the shared type. To prevent this, deny <code>cloudformation:RegisterType</code> for those accounts. Use IAM policies or service control policies (SCPs).</p> </li> <li> <p> <b>Monitoring</b> – CloudFormation records <code>PutTypePolicy</code> and <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear in the management account. Watch them. They track which accounts can use your types.</p> </li> </ul> <p>To view a type policy, use <a>GetTypePolicy</a>. To stop sharing a type, use <a>DeleteTypePolicy</a>.</p> <p>Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web Services China Regions.</p>
+
+        Args:
+            type: <p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>
+            type_name: <p>The name of the private resource type to share, for example <code>MyOrg::Storage::Bucket</code>. The resource type must be registered in the management account in the current Region and must not be deprecated.</p>
+            policy_document: <p>The type policy document, in JSON format, that specifies which accounts in your organization can use the resource type. The document can be up to 8,192 characters.</p> <p>Each statement's <code>Resource</code> must be exactly the unversioned ARN of the resource type, for example <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>, with no version ID and no trailing wildcard. For the full list of policy requirements, see <a>PutTypePolicy</a>.</p>
+
+        Raises:
+            capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException: <p>An error occurred during a CloudFormation registry operation.</p>
+            capo_cloudformation.errors.type_not_found_exception.TypeNotFoundException: <p>The specified extension doesn't exist in the CloudFormation registry.</p>
+            capo_cloudformation.errors.validation_exception.ValidationException: <p>The request isn't valid. For example, the type policy document doesn't meet the requirements for <a>PutTypePolicy</a>.</p>
+            capo_cloudformation.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_cloudformation.types.put_type_policy_input.PutTypePolicyInput]",
+        ) -> AsyncOperationResponse[
+            "capo_cloudformation.types.put_type_policy_output.PutTypePolicyOutput"
+        ]:
+            import capo_cloudformation._operations.cloud_formation.put_type_policy
+
+            (
+                output,
+                http_response,
+            ) = await capo_cloudformation._operations.cloud_formation.put_type_policy.async_put_type_policy(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutTypePolicy")
+        )
+        input_: capo_cloudformation.types.put_type_policy_input.PutTypePolicyInput = {}
+        if type is not None:
+            input_["type"] = type
+        if type_name is not None:
+            input_["type_name"] = type_name
+        if policy_document is not None:
+            input_["policy_document"] = policy_document
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

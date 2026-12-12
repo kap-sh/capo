@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.port
     import capo_elastic_load_balancing_v2.types.protocol_enum
     import capo_elastic_load_balancing_v2.types.protocol_version
+    import capo_elastic_load_balancing_v2.types.quic_cid_encryption
     import capo_elastic_load_balancing_v2.types.target_control_port
     import capo_elastic_load_balancing_v2.types.target_group_arn
     import capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum
@@ -95,6 +96,10 @@ class TargetGroup(TypedDict, closed=True):
         "capo_elastic_load_balancing_v2.types.target_control_port.TargetControlPort"
     ]
     """<p>The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.</p>"""
+    quic_cid_encryption: NotRequired[
+        "capo_elastic_load_balancing_v2.types.quic_cid_encryption.QuicCidEncryption"
+    ]
+    """<p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.</p>"""
 
 
 # --- awsQuery ser/de ---
@@ -190,6 +195,12 @@ def serialize_query(
     if "target_control_port" in value:
         pairs.append(
             (f"{key_prefix}TargetControlPort", str(value["target_control_port"]))
+        )
+    if "quic_cid_encryption" in value:
+        import capo_elastic_load_balancing_v2.types.quic_cid_encryption
+
+        capo_elastic_load_balancing_v2.types.quic_cid_encryption.serialize_query(
+            value["quic_cid_encryption"], pairs, f"{key_prefix}QuicCidEncryption"
         )
 
 
@@ -294,4 +305,13 @@ def deserialize_query(el: Element) -> TargetGroup:
     child_target_control_port = el.find("TargetControlPort")
     if child_target_control_port is not None:
         out["target_control_port"] = int(child_target_control_port.text or "")
+    child_quic_cid_encryption = el.find("QuicCidEncryption")
+    if child_quic_cid_encryption is not None:
+        import capo_elastic_load_balancing_v2.types.quic_cid_encryption
+
+        out["quic_cid_encryption"] = (
+            capo_elastic_load_balancing_v2.types.quic_cid_encryption.deserialize_query(
+                child_quic_cid_encryption
+            )
+        )
     return out

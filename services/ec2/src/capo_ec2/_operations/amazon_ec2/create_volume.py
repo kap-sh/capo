@@ -23,6 +23,8 @@ import capo_ec2.types.tag_specification_list
 import capo_ec2.types.trim_on_attach
 import capo_ec2.types.volume
 import capo_ec2.types.volume_attachment_list
+import capo_ec2.types.volume_placement
+import capo_ec2.types.volume_placement_response
 import capo_ec2.types.volume_state
 import capo_ec2.types.volume_type
 from capo_ec2._protocol.errors import parse_error_metadata

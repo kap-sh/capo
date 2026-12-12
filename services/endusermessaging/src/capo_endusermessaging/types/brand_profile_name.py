@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Customer-provided brand profile name. Alphanumeric, underscore, hyphen, and space only."""
+"""<p>The name of the brand profile. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>"""
 BrandProfileName: TypeAlias = str

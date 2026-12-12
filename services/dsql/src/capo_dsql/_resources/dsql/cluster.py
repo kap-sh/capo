@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     import capo_dsql.types.bypass_policy_lockout_safety_check
     import capo_dsql.types.client_token
     import capo_dsql.types.cluster_id
+    import capo_dsql.types.cluster_source
     import capo_dsql.types.cluster_summary
     import capo_dsql.types.create_cluster_input
     import capo_dsql.types.create_cluster_output
@@ -33,6 +34,7 @@ if TYPE_CHECKING:
     import capo_dsql.types.get_cluster_policy_output
     import capo_dsql.types.get_vpc_endpoint_service_name_input
     import capo_dsql.types.get_vpc_endpoint_service_name_output
+    import capo_dsql.types.include_deleted
     import capo_dsql.types.kms_encryption_key
     import capo_dsql.types.list_clusters_input
     import capo_dsql.types.list_clusters_output
@@ -44,6 +46,7 @@ if TYPE_CHECKING:
     import capo_dsql.types.policy_version
     import capo_dsql.types.put_cluster_policy_input
     import capo_dsql.types.put_cluster_policy_output
+    import capo_dsql.types.recovery_period_in_days
     import capo_dsql.types.tag_map
     import capo_dsql.types.update_cluster_input
     import capo_dsql.types.update_cluster_output
@@ -71,6 +74,10 @@ class Cluster:
             "capo_dsql.types.multi_region_properties.MultiRegionProperties"
         ] = None,
         policy: Optional["capo_dsql.types.policy_document.PolicyDocument"] = None,
+        recovery_period_in_days: Optional[
+            "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
+        ] = None,
+        source: Optional["capo_dsql.types.cluster_source.ClusterSource"] = None,
         metric_groups: Optional[
             "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
         ] = None,
@@ -78,7 +85,7 @@ class Cluster:
             "capo_dsql.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"
         ] = None,
     ) -> "capo_dsql.types.create_cluster_output.CreateClusterOutput":
-        """<p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>
+        """<p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission in the following cases:</p> <ul> <li> <p>You create an empty cluster and specify <code>recoveryPeriodInDays</code>.</p> </li> <li> <p>You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's recovery period.</p> </li> </ul> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> <p>With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify <code>source</code>.</p> <p>Resources: exact ARN of the source cluster</p> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>
 
         Args:
             deletion_protection_enabled: <p>If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.</p>
@@ -87,7 +94,9 @@ class Cluster:
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
             multi_region_properties: <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
             policy: <p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>
-            metric_groups: <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+            recovery_period_in_days: <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+            source: <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p> <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+            metric_groups: <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
             bypass_policy_lockout_safety_check: <p>An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.</p>
 
         Raises:
@@ -96,6 +105,7 @@ class Cluster:
             capo_dsql.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
             capo_dsql.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
             capo_dsql.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
+            capo_dsql.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
             capo_dsql.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The service limit was exceeded.</p>
             capo_dsql.errors.UnknownServiceError: The service returned an error code this client does not model.
 
@@ -136,6 +146,10 @@ class Cluster:
             input_["multi_region_properties"] = multi_region_properties
         if policy is not None:
             input_["policy"] = policy
+        if recovery_period_in_days is not None:
+            input_["recovery_period_in_days"] = recovery_period_in_days
+        if source is not None:
+            input_["source"] = source
         if metric_groups is not None:
             input_["metric_groups"] = metric_groups
         if bypass_policy_lockout_safety_check is not None:
@@ -156,11 +170,15 @@ class Cluster:
         identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
         config_overrides: Optional[DSQLClientConfig] = None,
+        include_deleted: Optional[
+            "capo_dsql.types.include_deleted.IncludeDeleted"
+        ] = None,
     ) -> "capo_dsql.types.get_cluster_output.GetClusterOutput":
         """<p>Retrieves information about a cluster.</p>
 
         Args:
             identifier: <p>The ID of the cluster to retrieve.</p>
+            include_deleted: <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -192,6 +210,8 @@ class Cluster:
         input_: capo_dsql.types.get_cluster_input.GetClusterInput = {
             "identifier": identifier
         }
+        if include_deleted is not None:
+            input_["include_deleted"] = include_deleted
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -216,11 +236,14 @@ class Cluster:
         multi_region_properties: Optional[
             "capo_dsql.types.multi_region_properties.MultiRegionProperties"
         ] = None,
+        recovery_period_in_days: Optional[
+            "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
+        ] = None,
         metric_groups: Optional[
             "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
         ] = None,
     ) -> "capo_dsql.types.update_cluster_output.UpdateClusterOutput":
-        """<p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.</p> <note> <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <p>Permission to retrieve cluster information.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>Permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:RemovePeerCluster</dt> <dd> <p>Permission to remove peer clusters. When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need this permission for each current peer cluster that your list omits.</p> <p>Resources:</p> <ul> <li> <p>Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region</p> </li> </ul> </dd> </dl> <dl> <dt>dsql:PutWitnessRegion</dt> <dd> <p>Permission to set a witness Region.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> <p>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)</p> <p> <b>This permission is checked both in the cluster Region and in the witness Region.</b> </p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> <li> <p>When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need <code>dsql:AddPeerCluster</code> for every peer cluster in your request. You need <code>dsql:RemovePeerCluster</code> only for the peer clusters that the update removes.</p> </li> </ul> </important>
+        """<p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set the witness Region and peer clusters of a multi-Region cluster.</p> <note> <p> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster is in the <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i> rejects any request that includes <i>multiRegionProperties</i>. To use a different witness Region or peer clusters, create a new multi-Region cluster.</p> <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission when you specify <code>recoveryPeriodInDays</code>.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <p>Permission to retrieve cluster information.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>Permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:RemovePeerCluster</dt> <dd> <p>Permission to remove peer clusters. When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need this permission for each current peer cluster that your list omits.</p> <p>Resources:</p> <ul> <li> <p>Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region</p> </li> </ul> </dd> </dl> <dl> <dt>dsql:PutWitnessRegion</dt> <dd> <p>Permission to set a witness Region.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> <p>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)</p> <p> <b>This permission is checked both in the cluster Region and in the witness Region.</b> </p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> <li> <p>When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need <code>dsql:AddPeerCluster</code> for every peer cluster in your request. You need <code>dsql:RemovePeerCluster</code> only for the peer clusters that the update removes.</p> </li> </ul> </important>
 
         Args:
             identifier: <p>The ID of the cluster you want to update.</p>
@@ -228,6 +251,7 @@ class Cluster:
             kms_encryption_key: <p>The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.</p> <p>To switch to the key owned by Amazon Web Services, specify the reserved value <code>AWS_OWNED_KMS_KEY</code>.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
             multi_region_properties: <p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>
+            recovery_period_in_days: <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
             metric_groups: <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>[]</code>). If you omit this parameter, the current setting doesn't change.</p> <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
 
         Raises:
@@ -274,6 +298,8 @@ class Cluster:
         input_["client_token"] = client_token
         if multi_region_properties is not None:
             input_["multi_region_properties"] = multi_region_properties
+        if recovery_period_in_days is not None:
+            input_["recovery_period_in_days"] = recovery_period_in_days
         if metric_groups is not None:
             input_["metric_groups"] = metric_groups
 
@@ -351,12 +377,16 @@ class Cluster:
         config_overrides: Optional[DSQLClientConfig] = None,
         max_results: Optional["capo_dsql.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dsql.types.next_token.NextToken"] = None,
+        include_deleted: Optional[
+            "capo_dsql.types.include_deleted.IncludeDeleted"
+        ] = None,
     ) -> "capo_dsql.types.list_clusters_output.ListClustersOutput":
         """<p>Retrieves information about a list of clusters.</p>
 
         Args:
             max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
             next_token: <p>If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.</p>
+            include_deleted: <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -394,6 +424,8 @@ class Cluster:
             input_["max_results"] = max_results
         if next_token is not None:
             input_["next_token"] = next_token
+        if include_deleted is not None:
+            input_["include_deleted"] = include_deleted
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -656,6 +688,10 @@ class AsyncCluster:
             "capo_dsql.types.multi_region_properties.MultiRegionProperties"
         ] = None,
         policy: Optional["capo_dsql.types.policy_document.PolicyDocument"] = None,
+        recovery_period_in_days: Optional[
+            "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
+        ] = None,
+        source: Optional["capo_dsql.types.cluster_source.ClusterSource"] = None,
         metric_groups: Optional[
             "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
         ] = None,
@@ -663,7 +699,7 @@ class AsyncCluster:
             "capo_dsql.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"
         ] = None,
     ) -> "capo_dsql.types.create_cluster_output.CreateClusterOutput":
-        """<p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>
+        """<p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission in the following cases:</p> <ul> <li> <p>You create an empty cluster and specify <code>recoveryPeriodInDays</code>.</p> </li> <li> <p>You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's recovery period.</p> </li> </ul> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> <p>With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify <code>source</code>.</p> <p>Resources: exact ARN of the source cluster</p> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>
 
         Args:
             deletion_protection_enabled: <p>If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.</p>
@@ -672,7 +708,9 @@ class AsyncCluster:
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
             multi_region_properties: <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
             policy: <p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>
-            metric_groups: <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+            recovery_period_in_days: <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+            source: <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p> <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+            metric_groups: <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
             bypass_policy_lockout_safety_check: <p>An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.</p>
 
         Raises:
@@ -681,6 +719,7 @@ class AsyncCluster:
             capo_dsql.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
             capo_dsql.errors.validation_exception.ValidationException: <p>The input failed to satisfy the constraints specified by an Amazon Web Services service.</p>
             capo_dsql.errors.conflict_exception.ConflictException: <p>The submitted action has conflicts.</p>
+            capo_dsql.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found.</p>
             capo_dsql.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>The service limit was exceeded.</p>
             capo_dsql.errors.UnknownServiceError: The service returned an error code this client does not model.
 
@@ -722,6 +761,10 @@ class AsyncCluster:
             input_["multi_region_properties"] = multi_region_properties
         if policy is not None:
             input_["policy"] = policy
+        if recovery_period_in_days is not None:
+            input_["recovery_period_in_days"] = recovery_period_in_days
+        if source is not None:
+            input_["source"] = source
         if metric_groups is not None:
             input_["metric_groups"] = metric_groups
         if bypass_policy_lockout_safety_check is not None:
@@ -742,11 +785,15 @@ class AsyncCluster:
         identifier: "capo_dsql.types.cluster_id.ClusterId",
         *,
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
+        include_deleted: Optional[
+            "capo_dsql.types.include_deleted.IncludeDeleted"
+        ] = None,
     ) -> "capo_dsql.types.get_cluster_output.GetClusterOutput":
         """<p>Retrieves information about a cluster.</p>
 
         Args:
             identifier: <p>The ID of the cluster to retrieve.</p>
+            include_deleted: <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -783,6 +830,8 @@ class AsyncCluster:
         input_: capo_dsql.types.get_cluster_input.GetClusterInput = {
             "identifier": identifier
         }
+        if include_deleted is not None:
+            input_["include_deleted"] = include_deleted
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -807,11 +856,14 @@ class AsyncCluster:
         multi_region_properties: Optional[
             "capo_dsql.types.multi_region_properties.MultiRegionProperties"
         ] = None,
+        recovery_period_in_days: Optional[
+            "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
+        ] = None,
         metric_groups: Optional[
             "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
         ] = None,
     ) -> "capo_dsql.types.update_cluster_output.UpdateClusterOutput":
-        """<p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.</p> <note> <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <p>Permission to retrieve cluster information.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>Permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:RemovePeerCluster</dt> <dd> <p>Permission to remove peer clusters. When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need this permission for each current peer cluster that your list omits.</p> <p>Resources:</p> <ul> <li> <p>Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region</p> </li> </ul> </dd> </dl> <dl> <dt>dsql:PutWitnessRegion</dt> <dd> <p>Permission to set a witness Region.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> <p>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)</p> <p> <b>This permission is checked both in the cluster Region and in the witness Region.</b> </p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> <li> <p>When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need <code>dsql:AddPeerCluster</code> for every peer cluster in your request. You need <code>dsql:RemovePeerCluster</code> only for the peer clusters that the update removes.</p> </li> </ul> </important>
+        """<p>The <i>UpdateCluster</i> API allows you to modify both single-Region and multi-Region cluster configurations. With the <i>multiRegionProperties</i> parameter, you can set the witness Region and peer clusters of a multi-Region cluster.</p> <note> <p> <i>UpdateCluster</i> accepts <i>multiRegionProperties</i> when a multi-Region cluster is in the <code>PENDING_SETUP</code> state. After peering completes, <i>UpdateCluster</i> rejects any request that includes <i>multiRegionProperties</i>. To use a different witness Region or peer clusters, create a new multi-Region cluster.</p> <p>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:UpdateCluster</dt> <dd> <p>Permission to update a DSQL cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission when you specify <code>recoveryPeriodInDays</code>.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> </dl> <dl> <dt>dsql:GetCluster</dt> <dd> <p>Permission to retrieve cluster information.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>Permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:RemovePeerCluster</dt> <dd> <p>Permission to remove peer clusters. When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need this permission for each current peer cluster that your list omits.</p> <p>Resources:</p> <ul> <li> <p>Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region</p> </li> </ul> </dd> </dl> <dl> <dt>dsql:PutWitnessRegion</dt> <dd> <p>Permission to set a witness Region.</p> <p>Resources: <code>arn:aws:dsql:<i>region</i>:<i>account-id</i>:cluster/<i>cluster-id</i> </code> </p> <p>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)</p> <p> <b>This permission is checked both in the cluster Region and in the witness Region.</b> </p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> <li> <p>When you list peer clusters in <code>multiRegionProperties.clusters</code>, you need <code>dsql:AddPeerCluster</code> for every peer cluster in your request. You need <code>dsql:RemovePeerCluster</code> only for the peer clusters that the update removes.</p> </li> </ul> </important>
 
         Args:
             identifier: <p>The ID of the cluster you want to update.</p>
@@ -819,6 +871,7 @@ class AsyncCluster:
             kms_encryption_key: <p>The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.</p> <p>To switch to the key owned by Amazon Web Services, specify the reserved value <code>AWS_OWNED_KMS_KEY</code>.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
             multi_region_properties: <p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>
+            recovery_period_in_days: <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
             metric_groups: <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>[]</code>). If you omit this parameter, the current setting doesn't change.</p> <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
 
         Raises:
@@ -866,6 +919,8 @@ class AsyncCluster:
         input_["client_token"] = client_token
         if multi_region_properties is not None:
             input_["multi_region_properties"] = multi_region_properties
+        if recovery_period_in_days is not None:
+            input_["recovery_period_in_days"] = recovery_period_in_days
         if metric_groups is not None:
             input_["metric_groups"] = metric_groups
 
@@ -944,12 +999,16 @@ class AsyncCluster:
         config_overrides: Optional[AsyncDSQLClientConfig] = None,
         max_results: Optional["capo_dsql.types.max_results.MaxResults"] = None,
         next_token: Optional["capo_dsql.types.next_token.NextToken"] = None,
+        include_deleted: Optional[
+            "capo_dsql.types.include_deleted.IncludeDeleted"
+        ] = None,
     ) -> "capo_dsql.types.list_clusters_output.ListClustersOutput":
         """<p>Retrieves information about a list of clusters.</p>
 
         Args:
             max_results: <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
             next_token: <p>If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.</p>
+            include_deleted: <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
 
         Raises:
             capo_dsql.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -988,6 +1047,8 @@ class AsyncCluster:
             input_["max_results"] = max_results
         if next_token is not None:
             input_["next_token"] = next_token
+        if include_deleted is not None:
+            input_["include_deleted"] = include_deleted
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

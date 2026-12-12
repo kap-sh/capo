@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#UpdateSubscriptionGrantStatusOutput``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import NotRequired, TypedDict
 
@@ -11,6 +11,8 @@ if TYPE_CHECKING:
     import capo_datazone.types.environment_id
     import capo_datazone.types.granted_entity
     import capo_datazone.types.subscribed_assets
+    import capo_datazone.types.subscribed_location
+    import capo_datazone.types.subscribed_principal
     import capo_datazone.types.subscription_grant_id
     import capo_datazone.types.subscription_grant_overall_status
     import capo_datazone.types.subscription_id
@@ -44,6 +46,14 @@ class UpdateSubscriptionGrantStatusOutput(TypedDict, closed=True):
     """<p>The status to be updated as part of the <code>UpdateSubscriptionGrantStatus</code> action.</p>"""
     assets: NotRequired["capo_datazone.types.subscribed_assets.SubscribedAssets"]
     """<p>The details of the asset for which the subscription grant is created.</p>"""
+    subscribed_principal: NotRequired[
+        "capo_datazone.types.subscribed_principal.SubscribedPrincipal"
+    ]
+    """<p>The principal that has the subscription grant.</p>"""
+    subscribed_location: NotRequired[
+        "capo_datazone.types.subscribed_location.SubscribedLocation"
+    ]
+    """<p>The location in which the subscription grant is fulfilled.</p>"""
     subscription_id: NotRequired["capo_datazone.types.subscription_id.SubscriptionId"]
     """<p>The identifier of the subscription.</p>"""
 
@@ -86,6 +96,22 @@ def serialize_json(value: UpdateSubscriptionGrantStatusOutput) -> dict:
 
         out["assets"] = capo_datazone.types.subscribed_assets.serialize_json(
             value["assets"]
+        )
+    if "subscribed_principal" in value:
+        import capo_datazone.types.subscribed_principal
+
+        out["subscribedPrincipal"] = (
+            capo_datazone.types.subscribed_principal.serialize_json(
+                value["subscribed_principal"]
+            )
+        )
+    if "subscribed_location" in value:
+        import capo_datazone.types.subscribed_location
+
+        out["subscribedLocation"] = (
+            capo_datazone.types.subscribed_location.serialize_json(
+                value["subscribed_location"]
+            )
         )
     if "subscription_id" in value:
         out["subscriptionId"] = value["subscription_id"]
@@ -163,6 +189,35 @@ def deserialize_json(data: dict) -> UpdateSubscriptionGrantStatusOutput:
         out["assets"] = capo_datazone.types.subscribed_assets.deserialize_json(
             data["assets"]
         )
+    if data.get("subscribedPrincipal") is not None:
+        import capo_datazone.types.subscribed_principal
+
+        out["subscribed_principal"] = (
+            capo_datazone.types.subscribed_principal.deserialize_json(
+                data["subscribedPrincipal"]
+            )
+        )
+    if data.get("subscribedLocation") is not None:
+        import capo_datazone.types.subscribed_location
+
+        out["subscribed_location"] = (
+            capo_datazone.types.subscribed_location.deserialize_json(
+                data["subscribedLocation"]
+            )
+        )
     if data.get("subscriptionId") is not None:
         out["subscription_id"] = data["subscriptionId"]
+    return out
+
+
+def redact_sensitive(value: UpdateSubscriptionGrantStatusOutput) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "subscribed_principal" in value:
+        import capo_datazone.types.subscribed_principal
+
+        out["subscribed_principal"] = (
+            capo_datazone.types.subscribed_principal.redact_sensitive(
+                value["subscribed_principal"]
+            )
+        )
     return out

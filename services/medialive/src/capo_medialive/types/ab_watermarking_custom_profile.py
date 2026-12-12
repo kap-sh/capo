@@ -30,7 +30,7 @@ class AbWatermarkingCustomProfile(TypedDict, closed=True):
     initial_offset: NotRequired[
         "capo_medialive.types.__integer_min_negative1.__integerMinNegative1"
     ]
-    """The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this paramter to -1 if there are no particular preferences."""
+    """The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this parameter to -1 if there are no particular preferences."""
 
 
 # --- restJson1 ser/de ---

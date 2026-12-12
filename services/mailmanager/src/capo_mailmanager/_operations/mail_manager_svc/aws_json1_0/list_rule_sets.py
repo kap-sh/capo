@@ -14,6 +14,7 @@ import capo_mailmanager._protocol.eventstream
 import capo_mailmanager.errors.validation_exception
 import capo_mailmanager.types.list_rule_sets_request
 import capo_mailmanager.types.list_rule_sets_response
+import capo_mailmanager.types.rule_set_filter
 import capo_mailmanager.types.rule_sets
 from capo_mailmanager._protocol.errors import parse_error_metadata_json
 from capo_mailmanager._rule_engine._endpoint_rule_set import EndpointParams, resolve

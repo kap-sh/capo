@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Bare registration identifier (output-only). Always a bare ID, never an ARN."""
+"""<p>The unique identifier of a registration. This is the bare ID, not an ARN.</p>"""
 RegistrationId: TypeAlias = str

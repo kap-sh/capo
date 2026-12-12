@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.hidden_instance_types_list
     import capo_sagemaker.types.hidden_ml_tools_list
     import capo_sagemaker.types.hidden_sage_maker_image_version_aliases_list
+    import capo_sagemaker.types.hidden_space_features_list
 
 
 class StudioWebPortalSettings(TypedDict, closed=True):
@@ -33,6 +34,10 @@ class StudioWebPortalSettings(TypedDict, closed=True):
         "capo_sagemaker.types.execution_role_session_name_mode.ExecutionRoleSessionNameMode"
     ]
     """<p>The execution role session name mode. If this value is set to <code>USER_IDENTITY</code>, the session name of the execution role corresponds to the user's identity. For IAM domains, the session name is the IAM session name used to generate the presigned URL. For IAM Identity Center domains, the session name is the username of the associated IAM Identity Center user. If this value is set to <code>STATIC</code> or is not set, the session name defaults to <code>SageMaker</code>.</p>"""
+    hidden_space_features: NotRequired[
+        "capo_sagemaker.types.hidden_space_features_list.HiddenSpaceFeaturesList"
+    ]
+    """<p>The space features that are hidden from the Studio user interface. Valid values:</p> <ul> <li> <p> <code>RemoteAccess</code> - Hides the remote access option for a space.</p> </li> <li> <p> <code>QuickStartTemplates</code> - Hides the space templates.</p> </li> <li> <p> <code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p> </li> </ul> <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -78,6 +83,14 @@ def serialize_aws_json_1_1(value: StudioWebPortalSettings) -> dict:
                 value["execution_role_session_name_mode"]
             )
         )
+    if "hidden_space_features" in value:
+        import capo_sagemaker.types.hidden_space_features_list
+
+        out["HiddenSpaceFeatures"] = (
+            capo_sagemaker.types.hidden_space_features_list.serialize_aws_json_1_1(
+                value["hidden_space_features"]
+            )
+        )
     return out
 
 
@@ -121,6 +134,14 @@ def deserialize_aws_json_1_1(data: dict) -> StudioWebPortalSettings:
         out["execution_role_session_name_mode"] = (
             capo_sagemaker.types.execution_role_session_name_mode.deserialize_aws_json_1_1(
                 data["ExecutionRoleSessionNameMode"]
+            )
+        )
+    if data.get("HiddenSpaceFeatures") is not None:
+        import capo_sagemaker.types.hidden_space_features_list
+
+        out["hidden_space_features"] = (
+            capo_sagemaker.types.hidden_space_features_list.deserialize_aws_json_1_1(
+                data["HiddenSpaceFeatures"]
             )
         )
     return out

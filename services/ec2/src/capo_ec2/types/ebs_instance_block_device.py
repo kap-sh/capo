@@ -37,7 +37,7 @@ class EbsInstanceBlockDevice(TypedDict, closed=True):
     multi_availability_zone_configuration: NotRequired[
         "capo_ec2.types.multi_availability_zone_volume_configuration.MultiAvailabilityZoneVolumeConfiguration"
     ]
-    """<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>"""
+    """<p>Reserved for future use.</p>"""
     trim_state: NotRequired["capo_ec2.types.trim_state.TrimState"]
     """<p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p> <p>Valid values:</p> <ul> <li> <p> <code>enabled</code>: The volume reports TRIM support to the operating system.</p> </li> <li> <p> <code>disabled</code>: The volume does not report TRIM support to the operating system.</p> </li> </ul>"""
 

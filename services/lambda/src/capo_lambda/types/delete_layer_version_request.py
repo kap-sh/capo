@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class DeleteLayerVersionRequest(TypedDict, closed=True):
     layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn"
-    """<p>The name or Amazon Resource Name (ARN) of the layer.</p>"""
+    """<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>"""
     version_number: "capo_lambda.types.layer_version_number.LayerVersionNumber"
     """<p>The version number.</p>"""
 

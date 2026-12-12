@@ -12,6 +12,8 @@ class ServiceAchievabilityUpdatedMetadata(TypedDict, closed=True):
     """<p>The updated achievability status of the multi-AZ RTO and RPO targets.</p>"""
     multi_region_rto_rpo: NotRequired["str"]
     """<p>The updated achievability status of the multi-Region RTO and RPO targets.</p>"""
+    data_recovery_time_between_backups: NotRequired["str"]
+    """<p>Specifies the updated achievability status of the data recovery time between backups.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -25,6 +27,10 @@ def serialize_json(value: ServiceAchievabilityUpdatedMetadata) -> dict:
         out["multiAzRtoRpo"] = value["multi_az_rto_rpo"]
     if "multi_region_rto_rpo" in value:
         out["multiRegionRtoRpo"] = value["multi_region_rto_rpo"]
+    if "data_recovery_time_between_backups" in value:
+        out["dataRecoveryTimeBetweenBackups"] = value[
+            "data_recovery_time_between_backups"
+        ]
     return out
 
 
@@ -38,4 +44,8 @@ def deserialize_json(data: dict) -> ServiceAchievabilityUpdatedMetadata:
         out["multi_az_rto_rpo"] = data["multiAzRtoRpo"]
     if data.get("multiRegionRtoRpo") is not None:
         out["multi_region_rto_rpo"] = data["multiRegionRtoRpo"]
+    if data.get("dataRecoveryTimeBetweenBackups") is not None:
+        out["data_recovery_time_between_backups"] = data[
+            "dataRecoveryTimeBetweenBackups"
+        ]
     return out

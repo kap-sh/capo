@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_medialive.types.__list_of_motion_graphics_overlay
     import capo_medialive.types.motion_graphics_insertion
     import capo_medialive.types.motion_graphics_settings
 
@@ -17,6 +18,10 @@ class MotionGraphicsConfiguration(TypedDict, closed=True):
         "capo_medialive.types.motion_graphics_settings.MotionGraphicsSettings"
     ]
     """Motion Graphics Settings"""
+    motion_graphics_overlays: NotRequired[
+        "capo_medialive.types.__list_of_motion_graphics_overlay.__listOfMotionGraphicsOverlay"
+    ]
+    """Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay."""
 
 
 # --- restJson1 ser/de ---
@@ -38,6 +43,14 @@ def serialize_json(value: MotionGraphicsConfiguration) -> dict:
                 value["motion_graphics_settings"]
             )
         )
+    if "motion_graphics_overlays" in value:
+        import capo_medialive.types.__list_of_motion_graphics_overlay
+
+        out["motionGraphicsOverlays"] = (
+            capo_medialive.types.__list_of_motion_graphics_overlay.serialize_json(
+                value["motion_graphics_overlays"]
+            )
+        )
     return out
 
 
@@ -57,6 +70,14 @@ def deserialize_json(data: dict) -> MotionGraphicsConfiguration:
         out["motion_graphics_settings"] = (
             capo_medialive.types.motion_graphics_settings.deserialize_json(
                 data["motionGraphicsSettings"]
+            )
+        )
+    if data.get("motionGraphicsOverlays") is not None:
+        import capo_medialive.types.__list_of_motion_graphics_overlay
+
+        out["motion_graphics_overlays"] = (
+            capo_medialive.types.__list_of_motion_graphics_overlay.deserialize_json(
+                data["motionGraphicsOverlays"]
             )
         )
     return out

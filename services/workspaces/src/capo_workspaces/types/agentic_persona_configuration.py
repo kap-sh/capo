@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.agent_runtime_id
     import capo_workspaces.types.agentic_connector_id_list
     import capo_workspaces.types.agentic_context_id_list
+    import capo_workspaces.types.agentic_management_mode
     import capo_workspaces.types.agentic_model_id_list
     import capo_workspaces.types.agentic_persona_configuration_description
     import capo_workspaces.types.agentic_persona_configuration_id
@@ -48,6 +49,10 @@ class AgenticPersonaConfiguration(TypedDict, closed=True):
         "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId"
     ]
     """<p>The identifier of the agent-enforced policy.</p>"""
+    agentic_management_mode: NotRequired[
+        "capo_workspaces.types.agentic_management_mode.AgenticManagementMode"
+    ]
+    """<p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -90,6 +95,14 @@ def serialize_aws_json_1_1(value: AgenticPersonaConfiguration) -> dict:
         out["WorkspaceEnforcedPolicyId"] = value["workspace_enforced_policy_id"]
     if "agent_enforced_policy_id" in value:
         out["AgentEnforcedPolicyId"] = value["agent_enforced_policy_id"]
+    if "agentic_management_mode" in value:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["AgenticManagementMode"] = (
+            capo_workspaces.types.agentic_management_mode.serialize_aws_json_1_1(
+                value["agentic_management_mode"]
+            )
+        )
     return out
 
 
@@ -149,6 +162,14 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticPersonaConfiguration:
         out["workspace_enforced_policy_id"] = data["WorkspaceEnforcedPolicyId"]
     if data.get("AgentEnforcedPolicyId") is not None:
         out["agent_enforced_policy_id"] = data["AgentEnforcedPolicyId"]
+    if data.get("AgenticManagementMode") is not None:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["agentic_management_mode"] = (
+            capo_workspaces.types.agentic_management_mode.deserialize_aws_json_1_1(
+                data["AgenticManagementMode"]
+            )
+        )
     return out
 
 
@@ -190,6 +211,14 @@ def serialize_cbor(value: AgenticPersonaConfiguration) -> dict:
         out["WorkspaceEnforcedPolicyId"] = value["workspace_enforced_policy_id"]
     if "agent_enforced_policy_id" in value:
         out["AgentEnforcedPolicyId"] = value["agent_enforced_policy_id"]
+    if "agentic_management_mode" in value:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["AgenticManagementMode"] = (
+            capo_workspaces.types.agentic_management_mode.serialize_cbor(
+                value["agentic_management_mode"]
+            )
+        )
     return out
 
 
@@ -247,4 +276,12 @@ def deserialize_cbor(data: dict) -> AgenticPersonaConfiguration:
         out["workspace_enforced_policy_id"] = data["WorkspaceEnforcedPolicyId"]
     if data.get("AgentEnforcedPolicyId") is not None:
         out["agent_enforced_policy_id"] = data["AgentEnforcedPolicyId"]
+    if data.get("AgenticManagementMode") is not None:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["agentic_management_mode"] = (
+            capo_workspaces.types.agentic_management_mode.deserialize_cbor(
+                data["AgenticManagementMode"]
+            )
+        )
     return out

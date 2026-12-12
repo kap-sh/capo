@@ -1,0 +1,81 @@
+"""Generated from Smithy shape ``com.amazonaws.opensearch#CreateIngestionJobRequest``."""
+
+from typing import TYPE_CHECKING
+
+from typing_extensions import NotRequired, TypedDict
+
+from capo_opensearch.errors import DeserializationError
+
+if TYPE_CHECKING:
+    import capo_opensearch.types.domain_name
+    import capo_opensearch.types.ingestion_index_name
+    import capo_opensearch.types.ingestion_job_name
+    import capo_opensearch.types.ingestion_job_source
+    import capo_opensearch.types.tag_list
+
+
+class CreateIngestionJobRequest(TypedDict, closed=True):
+    domain_name: "capo_opensearch.types.domain_name.DomainName"
+    """<p>The name of the domain to ingest data into.</p>"""
+    ingestion_job_name: "capo_opensearch.types.ingestion_job_name.IngestionJobName"
+    """<p>The name of the ingestion job. The name must be unique within the domain.</p>"""
+    index_name: "capo_opensearch.types.ingestion_index_name.IngestionIndexName"
+    """<p>The name of the index to ingest documents into.</p>"""
+    failure_index_name: NotRequired[
+        "capo_opensearch.types.ingestion_index_name.IngestionIndexName"
+    ]
+    """<p>The name of the index where documents that fail to be ingested are recorded.</p>"""
+    source: "capo_opensearch.types.ingestion_job_source.IngestionJobSource"
+    """<p>The Amazon S3 source to ingest data from.</p>"""
+    tag_list: NotRequired["capo_opensearch.types.tag_list.TagList"]
+    """<p>A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags.</p>"""
+
+
+# --- restJson1 ser/de ---
+def serialize_json(value: CreateIngestionJobRequest) -> dict:
+    out: dict = {}
+    out["IngestionJobName"] = value["ingestion_job_name"]
+    out["IndexName"] = value["index_name"]
+    if "failure_index_name" in value:
+        out["FailureIndexName"] = value["failure_index_name"]
+    import capo_opensearch.types.ingestion_job_source
+
+    out["Source"] = capo_opensearch.types.ingestion_job_source.serialize_json(
+        value["source"]
+    )
+    if "tag_list" in value:
+        import capo_opensearch.types.tag_list
+
+        out["TagList"] = capo_opensearch.types.tag_list.serialize_json(
+            value["tag_list"]
+        )
+    return out
+
+
+def deserialize_json(data: dict) -> CreateIngestionJobRequest:
+    out: CreateIngestionJobRequest = {}  # type: ignore[typeddict-item]
+    if data.get("IngestionJobName") is not None:
+        out["ingestion_job_name"] = data["IngestionJobName"]
+    else:
+        out["ingestion_job_name"] = ""
+    if data.get("IndexName") is not None:
+        out["index_name"] = data["IndexName"]
+    else:
+        out["index_name"] = ""
+    if data.get("FailureIndexName") is not None:
+        out["failure_index_name"] = data["FailureIndexName"]
+    if data.get("Source") is not None:
+        import capo_opensearch.types.ingestion_job_source
+
+        out["source"] = capo_opensearch.types.ingestion_job_source.deserialize_json(
+            data["Source"]
+        )
+    else:
+        raise DeserializationError("CreateIngestionJobRequest.source required")
+    if data.get("TagList") is not None:
+        import capo_opensearch.types.tag_list
+
+        out["tag_list"] = capo_opensearch.types.tag_list.deserialize_json(
+            data["TagList"]
+        )
+    return out

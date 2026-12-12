@@ -166,6 +166,7 @@ if TYPE_CHECKING:
     import capo_elastic_load_balancing_v2.types.port
     import capo_elastic_load_balancing_v2.types.protocol_enum
     import capo_elastic_load_balancing_v2.types.protocol_version
+    import capo_elastic_load_balancing_v2.types.quic_cid_encryption_enabled
     import capo_elastic_load_balancing_v2.types.register_targets_input
     import capo_elastic_load_balancing_v2.types.register_targets_output
     import capo_elastic_load_balancing_v2.types.remove_ipam_pools
@@ -551,7 +552,7 @@ class ElasticLoadBalancingv2Client:
             load_balancer_arn: <p>The Amazon Resource Name (ARN) of the load balancer.</p>
             protocol: <p>The protocol for connections from clients to the load balancer. For Application Load Balancers, the supported protocols are HTTP and HTTPS. For Network Load Balancers, the supported protocols are TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC, or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.</p>
             port: <p>The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer.</p>
-            ssl_policy: <p>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security policies</a> in the <i>Application Load Balancers Guide</i> and <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security policies</a> in the <i>Network Load Balancers Guide</i>.</p>
+            ssl_policy: <p>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.</p> <p>We recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code>, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see <a href="http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/">Migrating to quantum-resistant cryptography</a> on the Amazon Web Services website.</p> <ul> <li> <p>If you need a FIPS security policy, we recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09</code>.</p> </li> <li> <p>[Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend <code>ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07</code>.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security policies</a> in the <i>Application Load Balancers Guide</i> and <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security policies</a> in the <i>Network Load Balancers Guide</i>.</p>
             certificates: <p>[HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set <code>CertificateArn</code> to the certificate ARN but do not set <code>IsDefault</code>.</p>
             default_actions: <p>The actions for the default rule.</p>
             alpn_policy: <p>[TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:</p> <ul> <li> <p> <code>HTTP1Only</code> </p> </li> <li> <p> <code>HTTP2Only</code> </p> </li> <li> <p> <code>HTTP2Optional</code> </p> </li> <li> <p> <code>HTTP2Preferred</code> </p> </li> <li> <p> <code>None</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies">ALPN policies</a> in the <i>Network Load Balancers Guide</i>.</p>
@@ -917,6 +918,9 @@ class ElasticLoadBalancingv2Client:
         target_control_port: Optional[
             "capo_elastic_load_balancing_v2.types.target_control_port.TargetControlPort"
         ] = None,
+        quic_cid_encryption_enabled: Optional[
+            "capo_elastic_load_balancing_v2.types.quic_cid_encryption_enabled.QuicCidEncryptionEnabled"
+        ] = None,
     ) -> "capo_elastic_load_balancing_v2.types.create_target_group_output.CreateTargetGroupOutput":
         """<p>Creates a target group.</p> <p>For more information, see the following:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html">Target groups for your Application Load Balancers</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html">Target groups for your Network Load Balancers</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/target-groups.html">Target groups for your Gateway Load Balancers</a> </p> </li> </ul> <p>This operation is idempotent, which means that it completes at most one time. If you attempt to create multiple target groups with the same settings, each call succeeds.</p>
 
@@ -939,6 +943,7 @@ class ElasticLoadBalancingv2Client:
             tags: <p>The tags to assign to the target group.</p>
             ip_address_type: <p>The IP address type. The default value is <code>ipv4</code>.</p>
             target_control_port: <p>The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.</p>
+            quic_cid_encryption_enabled: <p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>. The default is <code>false</code>.</p> <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt QUIC connection IDs for your Network Load Balancer target groups</a>.</p>
 
         Raises:
             capo_elastic_load_balancing_v2.errors.duplicate_target_group_name_exception.DuplicateTargetGroupNameException: <p>A target group with the specified name already exists.</p>
@@ -1008,6 +1013,8 @@ class ElasticLoadBalancingv2Client:
             input_["ip_address_type"] = ip_address_type
         if target_control_port is not None:
             input_["target_control_port"] = target_control_port
+        if quic_cid_encryption_enabled is not None:
+            input_["quic_cid_encryption_enabled"] = quic_cid_encryption_enabled
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3380,7 +3387,7 @@ class ElasticLoadBalancingv2Client:
             listener_arn: <p>The Amazon Resource Name (ARN) of the listener.</p>
             port: <p>The port for connections from clients to the load balancer. You can't specify a port for a Gateway Load Balancer.</p>
             protocol: <p>The protocol for connections from clients to the load balancer. Application Load Balancers support the HTTP and HTTPS protocols. Network Load Balancers support the TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC protocols. You can’t change the protocol to UDP, TCP_UDP, QUIC, or TCP_QUIC if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer.</p>
-            ssl_policy: <p>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security policies</a> in the <i>Application Load Balancers Guide</i> or <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security policies</a> in the <i>Network Load Balancers Guide</i>.</p>
+            ssl_policy: <p>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.</p> <p>We recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code>, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see <a href="http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/">Migrating to quantum-resistant cryptography</a> on the Amazon Web Services website.</p> <ul> <li> <p>If you need a FIPS security policy, we recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09</code>.</p> </li> <li> <p>[Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend <code>ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07</code>.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security policies</a> in the <i>Application Load Balancers Guide</i> or <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security policies</a> in the <i>Network Load Balancers Guide</i>.</p>
             certificates: <p>[HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set <code>CertificateArn</code> to the certificate ARN but do not set <code>IsDefault</code>.</p>
             default_actions: <p>The actions for the default rule.</p>
             alpn_policy: <p>[TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:</p> <ul> <li> <p> <code>HTTP1Only</code> </p> </li> <li> <p> <code>HTTP2Only</code> </p> </li> <li> <p> <code>HTTP2Optional</code> </p> </li> <li> <p> <code>HTTP2Preferred</code> </p> </li> <li> <p> <code>None</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies">ALPN policies</a> in the <i>Network Load Balancers Guide</i>.</p>

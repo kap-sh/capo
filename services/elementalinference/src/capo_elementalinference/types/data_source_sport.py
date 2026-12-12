@@ -5,6 +5,8 @@ from typing import Literal, TypeAlias, cast
 DataSourceSport: TypeAlias = Literal[
     "basketball",
     "american-football",
+    "ice-hockey",
+    "soccer",
 ]
 
 

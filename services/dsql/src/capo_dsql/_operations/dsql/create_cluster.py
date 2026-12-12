@@ -14,10 +14,13 @@ import capo_dsql._protocol.eventstream
 import capo_dsql.errors.access_denied_exception
 import capo_dsql.errors.conflict_exception
 import capo_dsql.errors.internal_server_exception
+import capo_dsql.errors.resource_not_found_exception
 import capo_dsql.errors.service_quota_exceeded_exception
 import capo_dsql.errors.throttling_exception
 import capo_dsql.errors.validation_exception
 import capo_dsql.types.cluster_creation_time
+import capo_dsql.types.cluster_source
+import capo_dsql.types.cluster_source_details
 import capo_dsql.types.cluster_status
 import capo_dsql.types.create_cluster_input
 import capo_dsql.types.create_cluster_output
@@ -25,6 +28,7 @@ import capo_dsql.types.encryption_details
 import capo_dsql.types.metric_group_request_list
 import capo_dsql.types.metric_group_response_list
 import capo_dsql.types.multi_region_properties
+import capo_dsql.types.recovery_details
 import capo_dsql.types.tag_map
 from capo_dsql._protocol.errors import parse_error_metadata_json
 from capo_dsql._rule_engine._endpoint_rule_set import EndpointParams, resolve
@@ -58,6 +62,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "ConflictException":
             raise capo_dsql.errors.conflict_exception.ConflictException.from_json(
+                data, message, response=response
+            )
+        case "ResourceNotFoundException":
+            raise capo_dsql.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":

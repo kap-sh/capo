@@ -68,7 +68,7 @@ class DatastoreProperties(TypedDict, closed=True):
     backup_status_info: NotRequired[
         "capo_healthlake.types.datastore_backup_status.DatastoreBackupStatus"
     ]
-    """The backup status information for the data store."""
+    """The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts."""
 
 
 # --- awsJson1_0 ser/de ---

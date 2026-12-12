@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""System-generated unique identifier for tracking async operations."""
+"""<p>The unique identifier of an asynchronous job. Check the job status with GetJob.</p>"""
 JobId: TypeAlias = str

@@ -24,7 +24,7 @@ class ListSchemasRequest(TypedDict, closed=True):
     database: "capo_redshift_data.types.string.String"
     """<p>The name of the database that contains the schemas to list. If <code>ConnectedDatabase</code> is not specified, this is also the database to connect to with your authentication credentials.</p>"""
     connected_database: NotRequired["capo_redshift_data.types.string.String"]
-    """<p>A database name. The connected database is specified when you connect with your authentication credentials. </p>"""
+    """<p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>"""
     schema_pattern: NotRequired["capo_redshift_data.types.string.String"]
     """<p>A pattern to filter results by schema name. Within a schema pattern, "%" means match any substring of 0 or more characters and "_" means match any one character. Only schema name entries matching the search pattern are returned. </p>"""
     next_token: NotRequired["capo_redshift_data.types.string.String"]

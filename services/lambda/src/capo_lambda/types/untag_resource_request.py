@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class UntagResourceRequest(TypedDict, closed=True):
     resource: "capo_lambda.types.taggable_resource.TaggableResource"
-    """<p>The resource's Amazon Resource Name (ARN).</p>"""
+    """<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.</p>"""
     tag_keys: "capo_lambda.types.tag_key_list.TagKeyList"
     """<p>A list of tag keys to remove from the resource.</p>"""
 

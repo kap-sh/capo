@@ -7,6 +7,8 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_socialmessaging.types.iso_country_code
     import capo_socialmessaging.types.linked_whats_app_phone_number_arn
+    import capo_socialmessaging.types.meta_whats_app_username_status
+    import capo_socialmessaging.types.meta_whats_app_username_value
     import capo_socialmessaging.types.phone_number
     import capo_socialmessaging.types.whats_app_display_phone_number
     import capo_socialmessaging.types.whats_app_phone_number
@@ -40,6 +42,14 @@ class WhatsAppPhoneNumberDetail(TypedDict, closed=True):
         "capo_socialmessaging.types.iso_country_code.IsoCountryCode"
     ]
     """<p>The geographic region where the WhatsApp phone number's data is stored and processed.</p>"""
+    username: NotRequired[
+        "capo_socialmessaging.types.meta_whats_app_username_value.MetaWhatsAppUsernameValue"
+    ]
+    """<p>The business username of the phone number. Omitted when the phone number has no username.</p>"""
+    username_status: NotRequired[
+        "capo_socialmessaging.types.meta_whats_app_username_status.MetaWhatsAppUsernameStatus"
+    ]
+    """<p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -54,6 +64,10 @@ def serialize_json(value: WhatsAppPhoneNumberDetail) -> dict:
     out["qualityRating"] = value["quality_rating"]
     if "data_localization_region" in value:
         out["dataLocalizationRegion"] = value["data_localization_region"]
+    if "username" in value:
+        out["username"] = value["username"]
+    if "username_status" in value:
+        out["usernameStatus"] = value["username_status"]
     return out
 
 
@@ -89,4 +103,8 @@ def deserialize_json(data: dict) -> WhatsAppPhoneNumberDetail:
         out["quality_rating"] = ""
     if data.get("dataLocalizationRegion") is not None:
         out["data_localization_region"] = data["dataLocalizationRegion"]
+    if data.get("username") is not None:
+        out["username"] = data["username"]
+    if data.get("usernameStatus") is not None:
+        out["username_status"] = data["usernameStatus"]
     return out

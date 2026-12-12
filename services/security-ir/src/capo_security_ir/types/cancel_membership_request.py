@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class CancelMembershipRequest(TypedDict, closed=True):
     membership_id: "capo_security_ir.types.membership_id.MembershipId"
-    """<p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel. </p>"""
+    """<p>The unique identifier of the membership to cancel.</p>"""
 
 
 # --- restJson1 ser/de ---

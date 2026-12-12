@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Loose variant of `WhatsAppTemplateName` used only in `UpdateNotifyCodeConfigurationInput`. Empty (`""`) is the clear sentinel; non-empty values are validated by the service (lowercase letters, numbers, underscores)."""
+"""<p>The name of a WhatsApp authentication template for an update request. Specify an empty string to clear the stored value. The service validates any other value.</p>"""
 UpdateWhatsAppTemplateName: TypeAlias = str

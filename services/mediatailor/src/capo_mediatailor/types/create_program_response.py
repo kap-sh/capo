@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_mediatailor.types.__string
     import capo_mediatailor.types.__timestamp_unix
     import capo_mediatailor.types.clip_range
+    import capo_mediatailor.types.scte35_markers
 
 
 class CreateProgramResponse(TypedDict, closed=True):
@@ -45,6 +46,8 @@ class CreateProgramResponse(TypedDict, closed=True):
         "capo_mediatailor.types.__list_of_audience_media.__listOfAudienceMedia"
     ]
     """<p>The list of AudienceMedia defined in program.</p>"""
+    scte35_markers: NotRequired["capo_mediatailor.types.scte35_markers.Scte35Markers"]
+    """<p>The SCTE-35 marker configuration for the program, if configured.</p>"""
     tags: NotRequired["capo_mediatailor.types.__map_of__string.__mapOf__string"]
     """<p>The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>"""
 
@@ -99,6 +102,12 @@ def serialize_json(value: CreateProgramResponse) -> dict:
             capo_mediatailor.types.__list_of_audience_media.serialize_json(
                 value["audience_media"]
             )
+        )
+    if "scte35_markers" in value:
+        import capo_mediatailor.types.scte35_markers
+
+        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
+            value["scte35_markers"]
         )
     if "tags" in value:
         import capo_mediatailor.types.__map_of__string
@@ -158,6 +167,12 @@ def deserialize_json(data: dict) -> CreateProgramResponse:
             capo_mediatailor.types.__list_of_audience_media.deserialize_json(
                 data["AudienceMedia"]
             )
+        )
+    if data.get("Scte35Markers") is not None:
+        import capo_mediatailor.types.scte35_markers
+
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+            data["Scte35Markers"]
         )
     if data.get("tags") is not None:
         import capo_mediatailor.types.__map_of__string

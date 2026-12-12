@@ -22,6 +22,7 @@ import capo_datazone.errors.validation_exception
 import capo_datazone.types.created_at
 import capo_datazone.types.metadata_forms
 import capo_datazone.types.subscribed_listings
+import capo_datazone.types.subscribed_location
 import capo_datazone.types.subscribed_principals
 import capo_datazone.types.subscription_request_status
 import capo_datazone.types.update_subscription_request_input

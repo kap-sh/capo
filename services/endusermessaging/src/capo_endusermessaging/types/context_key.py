@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Caller-supplied context propagated to delivery events for this verification."""
+"""<p>A key in the context that you supply. The service passes the context through to the delivery events for the verification.</p>"""
 ContextKey: TypeAlias = str

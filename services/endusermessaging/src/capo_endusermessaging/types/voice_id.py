@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Amazon Polly voice id for the Voice channel."""
+"""<p>The Amazon Polly voice ID for the voice channel.</p>"""
 VoiceId: TypeAlias = str

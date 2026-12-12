@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_mailmanager.types.archive_message_thread
     import capo_mailmanager.types.envelope
     import capo_mailmanager.types.metadata
     import capo_mailmanager.types.s3_presigned_url
@@ -19,6 +20,10 @@ class GetArchiveMessageResponse(TypedDict, closed=True):
     """<p>The metadata about the email.</p>"""
     envelope: NotRequired["capo_mailmanager.types.envelope.Envelope"]
     """<p>The SMTP envelope information of the email.</p>"""
+    thread: NotRequired[
+        "capo_mailmanager.types.archive_message_thread.ArchiveMessageThread"
+    ]
+    """<p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -38,6 +43,14 @@ def serialize_aws_json_1_0(value: GetArchiveMessageResponse) -> dict:
         out["Envelope"] = capo_mailmanager.types.envelope.serialize_aws_json_1_0(
             value["envelope"]
         )
+    if "thread" in value:
+        import capo_mailmanager.types.archive_message_thread
+
+        out["Thread"] = (
+            capo_mailmanager.types.archive_message_thread.serialize_aws_json_1_0(
+                value["thread"]
+            )
+        )
     return out
 
 
@@ -56,6 +69,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetArchiveMessageResponse:
 
         out["envelope"] = capo_mailmanager.types.envelope.deserialize_aws_json_1_0(
             data["Envelope"]
+        )
+    if data.get("Thread") is not None:
+        import capo_mailmanager.types.archive_message_thread
+
+        out["thread"] = (
+            capo_mailmanager.types.archive_message_thread.deserialize_aws_json_1_0(
+                data["Thread"]
+            )
         )
     return out
 
@@ -77,6 +98,12 @@ def serialize_cbor(value: GetArchiveMessageResponse) -> dict:
         out["Envelope"] = capo_mailmanager.types.envelope.serialize_cbor(
             value["envelope"]
         )
+    if "thread" in value:
+        import capo_mailmanager.types.archive_message_thread
+
+        out["Thread"] = capo_mailmanager.types.archive_message_thread.serialize_cbor(
+            value["thread"]
+        )
     return out
 
 
@@ -95,6 +122,12 @@ def deserialize_cbor(data: dict) -> GetArchiveMessageResponse:
 
         out["envelope"] = capo_mailmanager.types.envelope.deserialize_cbor(
             data["Envelope"]
+        )
+    if data.get("Thread") is not None:
+        import capo_mailmanager.types.archive_message_thread
+
+        out["thread"] = capo_mailmanager.types.archive_message_thread.deserialize_cbor(
+            data["Thread"]
         )
     return out
 

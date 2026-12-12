@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 PaymentRequestApprovalStrategy: TypeAlias = Literal[
     "AUTO_APPROVE_ON_EXPIRATION",
     "WAIT_FOR_APPROVAL",
+    "AUTO_APPROVE_ON_CREATION",
 ]
 
 

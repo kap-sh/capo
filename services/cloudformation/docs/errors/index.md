@@ -33,6 +33,8 @@
 - [TokenAlreadyExistsException](TokenAlreadyExistsException.md)
 - [TypeConfigurationNotFoundException](TypeConfigurationNotFoundException.md)
 - [TypeNotFoundException](TypeNotFoundException.md)
+- [TypePolicyNotFoundException](TypePolicyNotFoundException.md)
 - [UnknownServiceError](UnknownServiceError.md)
+- [ValidationException](ValidationException.md)
 - [WaiterFailedError](WaiterFailedError.md)
 - [WaiterTimeoutError](WaiterTimeoutError.md)

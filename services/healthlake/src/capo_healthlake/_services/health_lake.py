@@ -402,7 +402,7 @@ class HealthLakeClient:
             analytics_configuration: <p>The analytics configuration for the data store.</p>
             nlp_configuration: <p>The natural language processing (NLP) configuration for the data store.</p>
             profile_configuration: <p>The profile configuration for the data store.</p>
-            backup_configuration: The backup configuration for the data store.
+            backup_configuration: The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>
@@ -1890,7 +1890,7 @@ class HealthLakeClient:
             "capo_healthlake.types.profile_configuration.ProfileConfiguration"
         ] = None,
     ) -> "capo_healthlake.types.restore_fhir_datastore_response.RestoreFHIRDatastoreResponse":
-        """Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
+        """Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
 
         Args:
             source_datastore_id: The identifier of the source data store to restore from.
@@ -2408,7 +2408,7 @@ class HealthLakeClient:
             nlp_configuration: <p>The natural language processing (NLP) configuration for the data store.</p>
             profile_configuration: <p>The profile configuration for the data store.</p>
             identity_provider_configuration: <p>The identity provider configuration for the data store.</p>
-            backup_configuration: The backup configuration for the data store.
+            backup_configuration: The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
 
         Raises:
             capo_healthlake.errors.access_denied_exception.AccessDeniedException: <p>Access is denied. Your account is not authorized to perform this operation.</p>

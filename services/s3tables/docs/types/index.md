@@ -183,6 +183,8 @@
 - [ReplicationDestinationStatuses](replication_destination_statuses.md)
 - [ReplicationDestinations](replication_destinations.md)
 - [ReplicationInformation](replication_information.md)
+- [ReplicationMetrics](replication_metrics.md)
+- [ReplicationMetricsStatus](replication_metrics_status.md)
 - [ReplicationStatus](replication_status.md)
 - [ReportObjectKey](report_object_key.md)
 - [ReportOverview](report_overview.md)

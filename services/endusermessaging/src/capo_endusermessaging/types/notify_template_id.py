@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Pre-approved SMS / Voice notify template identifier."""
+"""<p>The identifier of a pre-approved SMS or voice notify template.</p>"""
 NotifyTemplateId: TypeAlias = str

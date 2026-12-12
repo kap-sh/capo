@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.string
     import capo_ec2.types.tag_specification_list
     import capo_ec2.types.trim_on_attach
+    import capo_ec2.types.volume_placement
     import capo_ec2.types.volume_type
 
 
@@ -54,6 +55,8 @@ class CreateVolumeRequest(TypedDict, closed=True):
     """<p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p> <p>Valid Range: <code>125 - 2000</code> MiB/s</p>"""
     client_token: NotRequired["capo_ec2.types.string.String"]
     """<p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>"""
+    volume_placement: NotRequired["capo_ec2.types.volume_placement.VolumePlacement"]
+    """<p>Reserved for future use.</p>"""
     volume_initialization_rate: NotRequired["capo_ec2.types.integer.Integer"]
     """<p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume initialization</i>. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.</p> <p>This parameter is supported only for volumes created from snapshots. Omit this parameter if:</p> <ul> <li> <p>You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.</p> <note> <p>If you specify a snapshot that is enabled for fast snapshot restore and a volume initialization rate, the volume will be initialized at the specified rate instead of fast snapshot restore.</p> </note> </li> <li> <p>You want to create a volume that is initialized at the default rate.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html"> Initialize Amazon EBS volumes</a> in the <i>Amazon EC2 User Guide</i>.</p> <p>Valid range: 100 - 300 MiB/s</p>"""
     operator: NotRequired["capo_ec2.types.operator_request.OperatorRequest"]
@@ -116,6 +119,12 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Throughput", str(value["throughput"])))
     if "client_token" in value:
         pairs.append((f"{key_prefix}ClientToken", str(value["client_token"])))
+    if "volume_placement" in value:
+        import capo_ec2.types.volume_placement
+
+        capo_ec2.types.volume_placement.serialize_ec2_query(
+            value["volume_placement"], pairs, f"{key_prefix}VolumePlacement"
+        )
     if "volume_initialization_rate" in value:
         pairs.append(
             (
@@ -200,6 +209,13 @@ def deserialize_ec2_query(el: Element) -> CreateVolumeRequest:
     child_client_token = el.find("ClientToken")
     if child_client_token is not None:
         out["client_token"] = str(child_client_token.text or "")
+    child_volume_placement = el.find("VolumePlacement")
+    if child_volume_placement is not None:
+        import capo_ec2.types.volume_placement
+
+        out["volume_placement"] = capo_ec2.types.volume_placement.deserialize_ec2_query(
+            child_volume_placement
+        )
     child_volume_initialization_rate = el.find("VolumeInitializationRate")
     if child_volume_initialization_rate is not None:
         out["volume_initialization_rate"] = int(

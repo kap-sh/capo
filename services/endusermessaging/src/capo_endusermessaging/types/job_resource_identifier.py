@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Resource identifier echoed back in job results. Can be a registration type, registration ID, or other request-specific identifier."""
+"""<p>The identifier from your request that the job is processing. Depending on the operation, it is a registration type, a registration ID, or another identifier from the request.</p>"""
 JobResourceIdentifier: TypeAlias = str

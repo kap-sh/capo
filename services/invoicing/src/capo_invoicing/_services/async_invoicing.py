@@ -53,9 +53,13 @@ if TYPE_CHECKING:
     import capo_invoicing.types.delete_procurement_portal_preference_request
     import capo_invoicing.types.delete_procurement_portal_preference_response
     import capo_invoicing.types.description_string
+    import capo_invoicing.types.document_format
     import capo_invoicing.types.einvoice_delivery_preference
+    import capo_invoicing.types.einvoice_id_string
     import capo_invoicing.types.email_string
     import capo_invoicing.types.filters
+    import capo_invoicing.types.get_einvoice_document_request
+    import capo_invoicing.types.get_einvoice_document_response
     import capo_invoicing.types.get_invoice_pdf_request
     import capo_invoicing.types.get_invoice_pdf_response
     import capo_invoicing.types.get_invoice_unit_request
@@ -387,7 +391,6 @@ class AsyncInvoicingClient:
         supplier_identifier: "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace",
         einvoice_delivery_enabled: bool,
         purchase_order_retrieval_enabled: bool,
-        contacts: "capo_invoicing.types.contacts.Contacts",
         *,
         config_overrides: Optional[AsyncInvoicingClientConfig] = None,
         einvoice_delivery_email: Optional[
@@ -412,6 +415,7 @@ class AsyncInvoicingClient:
         marketplace_punch_out_preference: Optional[
             "capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference"
         ] = None,
+        contacts: Optional["capo_invoicing.types.contacts.Contacts"] = None,
         resource_tags: Optional[
             "capo_invoicing.types.resource_tag_list.ResourceTagList"
         ] = None,
@@ -419,24 +423,24 @@ class AsyncInvoicingClient:
             "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
         ] = None,
     ) -> "capo_invoicing.types.create_procurement_portal_preference_response.CreateProcurementPortalPreferenceResponse":
-        """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.</p>
+        """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.</p> <p>A <code>CUSTOM</code> preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an <code>Einvoice Issued</code> event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A <code>CUSTOM</code> preference supports e-invoice delivery only. Some required members don't apply to <code>CUSTOM</code> and take placeholder values, as described for each member. A <code>CUSTOM</code> preference doesn't support Marketplace PunchOut. If you set <code>MarketplacePunchOutEnabled</code> to <code>true</code> or specify <code>MarketplacePunchOutPreference</code>, the request fails with a <code>ValidationException</code>.</p>
 
         Args:
-            procurement_portal_name: <p>The name of the procurement portal.</p>
-            buyer_domain: <p>The domain identifier for the buyer in the procurement portal.</p>
-            buyer_identifier: <p>The unique identifier for the buyer in the procurement portal. </p>
+            procurement_portal_name: <p>The name of the procurement portal. Valid values:</p> <ul> <li> <p> <code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p> </li> <li> <p> <code>COUPA</code>: Deliver e-invoices to Coupa.</p> </li> <li> <p> <code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p> </li> </ul>
+            buyer_domain: <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
+            buyer_identifier: <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
             einvoice_delivery_email: <p>The production email address that receives customer invoices for Zip.</p>
-            supplier_domain: <p>The domain identifier for the supplier in the procurement portal.</p>
-            supplier_identifier: <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
-            procurement_portal_shared_secret: <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.</p>
-            procurement_portal_instance_endpoint: <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
-            test_env_preference: <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.</p>
-            einvoice_delivery_enabled: <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>
+            supplier_domain: <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
+            supplier_identifier: <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
+            procurement_portal_shared_secret: <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
+            procurement_portal_instance_endpoint: <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
+            test_env_preference: <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
+            einvoice_delivery_enabled: <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
             einvoice_delivery_preference: <p>Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
-            purchase_order_retrieval_enabled: <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
+            purchase_order_retrieval_enabled: <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
             marketplace_punch_out_enabled: <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
             marketplace_punch_out_preference: <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
-            contacts: <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
+            contacts: <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
             resource_tags: <p>The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
@@ -493,7 +497,6 @@ class AsyncInvoicingClient:
             "supplier_identifier": supplier_identifier,
             "einvoice_delivery_enabled": einvoice_delivery_enabled,
             "purchase_order_retrieval_enabled": purchase_order_retrieval_enabled,
-            "contacts": contacts,
         }
         if einvoice_delivery_email is not None:
             input_["einvoice_delivery_email"] = einvoice_delivery_email
@@ -517,6 +520,8 @@ class AsyncInvoicingClient:
             input_["marketplace_punch_out_preference"] = (
                 marketplace_punch_out_preference
             )
+        if contacts is not None:
+            input_["contacts"] = contacts
         if resource_tags is not None:
             input_["resource_tags"] = resource_tags
         if client_token is None:
@@ -648,6 +653,77 @@ class AsyncInvoicingClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_einvoice_document(
+        self,
+        einvoice_id: "capo_invoicing.types.einvoice_id_string.EinvoiceIdString",
+        document_format: "capo_invoicing.types.document_format.DocumentFormat",
+        *,
+        config_overrides: Optional[AsyncInvoicingClientConfig] = None,
+    ) -> "capo_invoicing.types.get_einvoice_document_response.GetEinvoiceDocumentResponse":
+        """<p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry.</p> <p>You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a <code>ResourceNotFoundException</code>. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a <code>ValidationException</code>.</p>
+
+        Args:
+            einvoice_id: <p>The ID of the e-invoice to get the document for.</p>
+            document_format: <p>The standard format to return the e-invoice document in.</p>
+
+        Raises:
+            capo_invoicing.errors.access_denied_exception.AccessDeniedException: <p>You don't have sufficient access to perform this action.</p>
+            capo_invoicing.errors.internal_server_exception.InternalServerException: <p>The processing request failed because of an unknown error, exception, or failure. </p>
+            capo_invoicing.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource could not be found. </p>
+            capo_invoicing.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling.</p>
+            capo_invoicing.errors.validation_exception.ValidationException: <p> The input fails to satisfy the constraints specified by an Amazon Web Services service. </p>
+            capo_invoicing.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            GetEinvoiceDocument in UBL 2.1 format
+
+            >>> await client.get_einvoice_document(einvoice_id='1111111111', document_format='UBL_2_1')
+            GetEinvoiceDocument for an e-invoice that does not belong to the caller
+
+            >>> await client.get_einvoice_document(einvoice_id='2222222222', document_format='UBL_2_1')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_invoicing.types.get_einvoice_document_request.GetEinvoiceDocumentRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_invoicing.types.get_einvoice_document_response.GetEinvoiceDocumentResponse"
+        ]:
+            import capo_invoicing._operations.invoicing.get_einvoice_document
+
+            (
+                output,
+                http_response,
+            ) = await capo_invoicing._operations.invoicing.get_einvoice_document.async_get_einvoice_document(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_output(
+            output: "capo_invoicing.types.get_einvoice_document_response.GetEinvoiceDocumentResponse",
+        ) -> dict[str, Any]:
+            import capo_invoicing.types.get_einvoice_document_response
+
+            return capo_invoicing.types.get_einvoice_document_response.redact_sensitive(
+                output
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("GetEinvoiceDocument", redact_output=_redact_output),
+        )
+        input_: capo_invoicing.types.get_einvoice_document_request.GetEinvoiceDocumentRequest = {
+            "einvoice_id": einvoice_id,
+            "document_format": document_format,
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1399,7 +1475,6 @@ class AsyncInvoicingClient:
         procurement_portal_preference_arn: "capo_invoicing.types.procurement_portal_preference_arn_string.ProcurementPortalPreferenceArnString",
         einvoice_delivery_enabled: bool,
         purchase_order_retrieval_enabled: bool,
-        contacts: "capo_invoicing.types.contacts.Contacts",
         *,
         config_overrides: Optional[AsyncInvoicingClientConfig] = None,
         selector: Optional[
@@ -1421,6 +1496,7 @@ class AsyncInvoicingClient:
         marketplace_punch_out_preference: Optional[
             "capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference"
         ] = None,
+        contacts: Optional["capo_invoicing.types.contacts.Contacts"] = None,
         client_token: Optional[
             "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
         ] = None,
@@ -1429,15 +1505,15 @@ class AsyncInvoicingClient:
 
         Args:
             procurement_portal_preference_arn: <p>The Amazon Resource Name (ARN) of the procurement portal preference to update.</p>
-            procurement_portal_shared_secret: <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.</p>
-            procurement_portal_instance_endpoint: <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
-            test_env_preference: <p>Updated configuration settings for the test environment of the procurement portal.</p>
+            procurement_portal_shared_secret: <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
+            procurement_portal_instance_endpoint: <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
+            test_env_preference: <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
             einvoice_delivery_enabled: <p>Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.</p>
             einvoice_delivery_preference: <p>Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>
-            purchase_order_retrieval_enabled: <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
+            purchase_order_retrieval_enabled: <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
             marketplace_punch_out_enabled: <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
             marketplace_punch_out_preference: <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
-            contacts: <p>Updated list of contact information for portal administrators and technical contacts.</p>
+            contacts: <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>
 
         Raises:
@@ -1490,7 +1566,6 @@ class AsyncInvoicingClient:
             "procurement_portal_preference_arn": procurement_portal_preference_arn,
             "einvoice_delivery_enabled": einvoice_delivery_enabled,
             "purchase_order_retrieval_enabled": purchase_order_retrieval_enabled,
-            "contacts": contacts,
         }
         if selector is not None:
             input_["selector"] = selector
@@ -1512,6 +1587,8 @@ class AsyncInvoicingClient:
             input_["marketplace_punch_out_preference"] = (
                 marketplace_punch_out_preference
             )
+        if contacts is not None:
+            input_["contacts"] = contacts
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token

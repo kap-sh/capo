@@ -82,7 +82,7 @@ class ProcurementPortalPreference(TypedDict, closed=True):
     ]
     """<p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"""
     contacts: NotRequired["capo_invoicing.types.contacts.Contacts"]
-    """<p>List of contact information for portal administrators and technical contacts.</p>"""
+    """<p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>"""
     einvoice_delivery_preference_status: NotRequired[
         "capo_invoicing.types.procurement_portal_preference_status.ProcurementPortalPreferenceStatus"
     ]

@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 class StartCacheReportInput(TypedDict, closed=True):
     file_share_arn: "capo_storage_gateway.types.file_share_arn.FileShareARN"
     role: "capo_storage_gateway.types.role.Role"
-    """<p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>"""
+    """<p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p> <note> <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p> <ul> <li> <p> <code>s3:PutObject</code> </p> </li> <li> <p> <code>s3:AbortMultipartUpload</code> </p> </li> </ul> <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p> </note>"""
     location_arn: "capo_storage_gateway.types.location_arn.LocationARN"
     """<p>The ARN of the Amazon S3 bucket where you want to save the cache report.</p> <note> <p>We do not recommend saving the cache report to the same Amazon S3 bucket for which you are generating the report.</p> <p>This field does not accept access point ARNs.</p> </note>"""
     bucket_region: "capo_storage_gateway.types.region_id.RegionId"
@@ -26,7 +26,7 @@ class StartCacheReportInput(TypedDict, closed=True):
     vpc_endpoint_dns_name: NotRequired[
         "capo_storage_gateway.types.dns_host_name.DNSHostName"
     ]
-    """<p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>"""
+    """<p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p> <note> <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p> </note>"""
     inclusion_filters: NotRequired[
         "capo_storage_gateway.types.cache_report_filter_list.CacheReportFilterList"
     ]

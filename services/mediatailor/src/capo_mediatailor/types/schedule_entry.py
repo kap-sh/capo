@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_mediatailor.types.__timestamp_unix
     import capo_mediatailor.types.audiences
     import capo_mediatailor.types.schedule_entry_type
+    import capo_mediatailor.types.scte35_markers
 
 
 class ScheduleEntry(TypedDict, closed=True):
@@ -42,6 +43,8 @@ class ScheduleEntry(TypedDict, closed=True):
     """<p>The name of the VOD source.</p>"""
     audiences: NotRequired["capo_mediatailor.types.audiences.Audiences"]
     """<p>The list of audiences defined in ScheduleEntry.</p>"""
+    scte35_markers: NotRequired["capo_mediatailor.types.scte35_markers.Scte35Markers"]
+    """<p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -86,6 +89,12 @@ def serialize_json(value: ScheduleEntry) -> dict:
 
         out["Audiences"] = capo_mediatailor.types.audiences.serialize_json(
             value["audiences"]
+        )
+    if "scte35_markers" in value:
+        import capo_mediatailor.types.scte35_markers
+
+        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
+            value["scte35_markers"]
         )
     return out
 
@@ -143,5 +152,11 @@ def deserialize_json(data: dict) -> ScheduleEntry:
 
         out["audiences"] = capo_mediatailor.types.audiences.deserialize_json(
             data["Audiences"]
+        )
+    if data.get("Scte35Markers") is not None:
+        import capo_mediatailor.types.scte35_markers
+
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+            data["Scte35Markers"]
         )
     return out

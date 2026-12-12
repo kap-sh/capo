@@ -71,6 +71,8 @@ if TYPE_CHECKING:
     import capo_opensearch.types.boolean
     import capo_opensearch.types.cancel_domain_config_change_request
     import capo_opensearch.types.cancel_domain_config_change_response
+    import capo_opensearch.types.cancel_ingestion_job_request
+    import capo_opensearch.types.cancel_ingestion_job_response
     import capo_opensearch.types.cancel_service_software_update_request
     import capo_opensearch.types.cancel_service_software_update_response
     import capo_opensearch.types.capability_base_request_config
@@ -92,6 +94,10 @@ if TYPE_CHECKING:
     import capo_opensearch.types.create_domain_response
     import capo_opensearch.types.create_index_request
     import capo_opensearch.types.create_index_response
+    import capo_opensearch.types.create_ingestion_job_request
+    import capo_opensearch.types.create_ingestion_job_response
+    import capo_opensearch.types.create_ingestion_stream_request
+    import capo_opensearch.types.create_ingestion_stream_response
     import capo_opensearch.types.create_outbound_connection_request
     import capo_opensearch.types.create_outbound_connection_response
     import capo_opensearch.types.create_package_request
@@ -115,6 +121,8 @@ if TYPE_CHECKING:
     import capo_opensearch.types.delete_inbound_connection_response
     import capo_opensearch.types.delete_index_request
     import capo_opensearch.types.delete_index_response
+    import capo_opensearch.types.delete_ingestion_stream_request
+    import capo_opensearch.types.delete_ingestion_stream_response
     import capo_opensearch.types.delete_outbound_connection_request
     import capo_opensearch.types.delete_outbound_connection_response
     import capo_opensearch.types.delete_package_request
@@ -204,6 +212,10 @@ if TYPE_CHECKING:
     import capo_opensearch.types.get_domain_maintenance_status_response
     import capo_opensearch.types.get_index_request
     import capo_opensearch.types.get_index_response
+    import capo_opensearch.types.get_ingestion_job_request
+    import capo_opensearch.types.get_ingestion_job_response
+    import capo_opensearch.types.get_ingestion_stream_request
+    import capo_opensearch.types.get_ingestion_stream_response
     import capo_opensearch.types.get_migration_request
     import capo_opensearch.types.get_migration_response
     import capo_opensearch.types.get_package_version_history_request
@@ -218,6 +230,17 @@ if TYPE_CHECKING:
     import capo_opensearch.types.identity_center_options_input
     import capo_opensearch.types.index_name
     import capo_opensearch.types.index_schema
+    import capo_opensearch.types.ingestion_index_name
+    import capo_opensearch.types.ingestion_job_id
+    import capo_opensearch.types.ingestion_job_name
+    import capo_opensearch.types.ingestion_job_source
+    import capo_opensearch.types.ingestion_job_summary
+    import capo_opensearch.types.ingestion_max_results
+    import capo_opensearch.types.ingestion_role_arn
+    import capo_opensearch.types.ingestion_stream_id
+    import capo_opensearch.types.ingestion_stream_name
+    import capo_opensearch.types.ingestion_stream_source
+    import capo_opensearch.types.ingestion_stream_summary
     import capo_opensearch.types.insight_entity
     import capo_opensearch.types.insight_feedback_entity
     import capo_opensearch.types.insight_feedback_request
@@ -246,6 +269,10 @@ if TYPE_CHECKING:
     import capo_opensearch.types.list_domain_names_response
     import capo_opensearch.types.list_domains_for_package_request
     import capo_opensearch.types.list_domains_for_package_response
+    import capo_opensearch.types.list_ingestion_jobs_request
+    import capo_opensearch.types.list_ingestion_jobs_response
+    import capo_opensearch.types.list_ingestion_streams_request
+    import capo_opensearch.types.list_ingestion_streams_response
     import capo_opensearch.types.list_insights_request
     import capo_opensearch.types.list_insights_response
     import capo_opensearch.types.list_instance_type_details_request
@@ -1063,6 +1090,62 @@ class OpenSearchClient:
         response.response.close()
         return response.output
 
+    def cancel_ingestion_job(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        ingestion_job_id: "capo_opensearch.types.ingestion_job_id.IngestionJobId",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+    ) -> (
+        "capo_opensearch.types.cancel_ingestion_job_response.CancelIngestionJobResponse"
+    ):
+        """<p>Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.</p>
+
+        Args:
+            domain_name: <p>The name of the domain that the ingestion job belongs to.</p>
+            ingestion_job_id: <p>The unique identifier of the ingestion job to cancel.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.conflict_exception.ConflictException: <p>An error occurred because the client attempts to remove a resource that is currently in use.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.cancel_ingestion_job_request.CancelIngestionJobRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.cancel_ingestion_job_response.CancelIngestionJobResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.cancel_ingestion_job
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.cancel_ingestion_job.cancel_ingestion_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CancelIngestionJob")
+        )
+        input_: capo_opensearch.types.cancel_ingestion_job_request.CancelIngestionJobRequest = {
+            "domain_name": domain_name,
+            "ingestion_job_id": ingestion_job_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def cancel_service_software_update(
         self,
         domain_name: "capo_opensearch.types.domain_name.DomainName",
@@ -1492,6 +1575,157 @@ class OpenSearchClient:
             "index_name": index_name,
             "index_schema": index_schema,
         }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_ingestion_job(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        ingestion_job_name: "capo_opensearch.types.ingestion_job_name.IngestionJobName",
+        index_name: "capo_opensearch.types.ingestion_index_name.IngestionIndexName",
+        source: "capo_opensearch.types.ingestion_job_source.IngestionJobSource",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+        failure_index_name: Optional[
+            "capo_opensearch.types.ingestion_index_name.IngestionIndexName"
+        ] = None,
+        tag_list: Optional["capo_opensearch.types.tag_list.TagList"] = None,
+    ) -> (
+        "capo_opensearch.types.create_ingestion_job_response.CreateIngestionJobResponse"
+    ):
+        """<p>Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use <code>CreateIngestionStream</code> instead.</p>
+
+        Args:
+            domain_name: <p>The name of the domain to ingest data into.</p>
+            ingestion_job_name: <p>The name of the ingestion job. The name must be unique within the domain.</p>
+            index_name: <p>The name of the index to ingest documents into.</p>
+            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source: <p>The Amazon S3 source to ingest data from.</p>
+            tag_list: <p>A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.conflict_exception.ConflictException: <p>An error occurred because the client attempts to remove a resource that is currently in use.</p>
+            capo_opensearch.errors.dependency_failure_exception.DependencyFailureException: <p>An exception for when a failure in one of the dependencies results in the service being unable to fetch details about the resource.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.limit_exceeded_exception.LimitExceededException: <p>An exception for trying to create more than the allowed number of resources or sub-resources.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>An exception for when a request would cause a service quota to be exceeded.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.create_ingestion_job_request.CreateIngestionJobRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.create_ingestion_job_response.CreateIngestionJobResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.create_ingestion_job
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.create_ingestion_job.create_ingestion_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateIngestionJob")
+        )
+        input_: capo_opensearch.types.create_ingestion_job_request.CreateIngestionJobRequest = {
+            "domain_name": domain_name,
+            "ingestion_job_name": ingestion_job_name,
+            "index_name": index_name,
+            "source": source,
+        }
+        if failure_index_name is not None:
+            input_["failure_index_name"] = failure_index_name
+        if tag_list is not None:
+            input_["tag_list"] = tag_list
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def create_ingestion_stream(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        ingestion_stream_name: "capo_opensearch.types.ingestion_stream_name.IngestionStreamName",
+        index_name: "capo_opensearch.types.ingestion_index_name.IngestionIndexName",
+        source: "capo_opensearch.types.ingestion_stream_source.IngestionStreamSource",
+        role_arn: "capo_opensearch.types.ingestion_role_arn.IngestionRoleArn",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+        failure_index_name: Optional[
+            "capo_opensearch.types.ingestion_index_name.IngestionIndexName"
+        ] = None,
+        tag_list: Optional["capo_opensearch.types.tag_list.TagList"] = None,
+    ) -> "capo_opensearch.types.create_ingestion_stream_response.CreateIngestionStreamResponse":
+        """<p>Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch Service domain. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use <code>CreateIngestionJob</code>.</p>
+
+        Args:
+            domain_name: <p>The name of the domain to ingest data into.</p>
+            ingestion_stream_name: <p>The name of the ingestion stream. The name must be unique within the domain.</p>
+            index_name: <p>The name of the index to ingest documents into.</p>
+            failure_index_name: <p>The name of the index where documents that fail to be ingested are recorded.</p>
+            source: <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications.</p>
+            role_arn: <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. You must use a role that is in the same account as the domain.</p>
+            tag_list: <p>A list of tags to add to the ingestion stream upon creation. You can specify up to 50 tags.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.conflict_exception.ConflictException: <p>An error occurred because the client attempts to remove a resource that is currently in use.</p>
+            capo_opensearch.errors.dependency_failure_exception.DependencyFailureException: <p>An exception for when a failure in one of the dependencies results in the service being unable to fetch details about the resource.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.limit_exceeded_exception.LimitExceededException: <p>An exception for trying to create more than the allowed number of resources or sub-resources.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p>An exception for when a request would cause a service quota to be exceeded.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.create_ingestion_stream_request.CreateIngestionStreamRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.create_ingestion_stream_response.CreateIngestionStreamResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.create_ingestion_stream
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.create_ingestion_stream.create_ingestion_stream(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateIngestionStream")
+        )
+        input_: capo_opensearch.types.create_ingestion_stream_request.CreateIngestionStreamRequest = {
+            "domain_name": domain_name,
+            "ingestion_stream_name": ingestion_stream_name,
+            "index_name": index_name,
+            "source": source,
+            "role_arn": role_arn,
+        }
+        if failure_index_name is not None:
+            input_["failure_index_name"] = failure_index_name
+        if tag_list is not None:
+            input_["tag_list"] = tag_list
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -1999,6 +2233,60 @@ class OpenSearchClient:
         input_: capo_opensearch.types.delete_index_request.DeleteIndexRequest = {
             "domain_name": domain_name,
             "index_name": index_name,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_ingestion_stream(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        ingestion_stream_id: "capo_opensearch.types.ingestion_stream_id.IngestionStreamId",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+    ) -> "capo_opensearch.types.delete_ingestion_stream_response.DeleteIngestionStreamResponse":
+        """<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.</p>
+
+        Args:
+            domain_name: <p>The name of the domain that the ingestion stream belongs to.</p>
+            ingestion_stream_id: <p>The unique identifier of the ingestion stream to delete.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.conflict_exception.ConflictException: <p>An error occurred because the client attempts to remove a resource that is currently in use.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.delete_ingestion_stream_response.DeleteIngestionStreamResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.delete_ingestion_stream
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.delete_ingestion_stream.delete_ingestion_stream(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteIngestionStream")
+        )
+        input_: capo_opensearch.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest = {
+            "domain_name": domain_name,
+            "ingestion_stream_id": ingestion_stream_id,
         }
 
         response = execute_pipeline(
@@ -3898,6 +4186,114 @@ class OpenSearchClient:
         response.response.close()
         return response.output
 
+    def get_ingestion_job(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        ingestion_job_id: "capo_opensearch.types.ingestion_job_id.IngestionJobId",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+    ) -> "capo_opensearch.types.get_ingestion_job_response.GetIngestionJobResponse":
+        """<p>Returns information about an ingestion job, including its configuration, status, and processing state.</p>
+
+        Args:
+            domain_name: <p>The name of the domain that the ingestion job belongs to.</p>
+            ingestion_job_id: <p>The unique identifier of the ingestion job to retrieve.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.get_ingestion_job_request.GetIngestionJobRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.get_ingestion_job_response.GetIngestionJobResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.get_ingestion_job
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.get_ingestion_job.get_ingestion_job(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetIngestionJob")
+        )
+        input_: capo_opensearch.types.get_ingestion_job_request.GetIngestionJobRequest = {
+            "domain_name": domain_name,
+            "ingestion_job_id": ingestion_job_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_ingestion_stream(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        ingestion_stream_id: "capo_opensearch.types.ingestion_stream_id.IngestionStreamId",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+    ) -> (
+        "capo_opensearch.types.get_ingestion_stream_response.GetIngestionStreamResponse"
+    ):
+        """<p>Returns information about an ingestion stream, including its configuration, status, and processing state.</p>
+
+        Args:
+            domain_name: <p>The name of the domain that the ingestion stream belongs to.</p>
+            ingestion_stream_id: <p>The unique identifier of the ingestion stream to retrieve.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.get_ingestion_stream_request.GetIngestionStreamRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.get_ingestion_stream_response.GetIngestionStreamResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.get_ingestion_stream
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.get_ingestion_stream.get_ingestion_stream(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetIngestionStream")
+        )
+        input_: capo_opensearch.types.get_ingestion_stream_request.GetIngestionStreamRequest = {
+            "domain_name": domain_name,
+            "ingestion_stream_id": ingestion_stream_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def get_migration(
         self,
         migration_id: "capo_opensearch.types.string.String",
@@ -4672,6 +5068,178 @@ class OpenSearchClient:
                 next_token=_token,
             )
             yield _response
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_ingestion_jobs(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+        max_results: Optional[
+            "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
+        ] = None,
+        next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
+    ) -> "capo_opensearch.types.list_ingestion_jobs_response.ListIngestionJobsResponse":
+        """<p>Returns a list of ingestion jobs in a domain.</p>
+
+        Args:
+            domain_name: <p>The name of the domain to list ingestion jobs for.</p>
+            max_results: <p>The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token: <p>If your initial <code>ListIngestionJobs</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionJobs</code> operations, which returns results in the next page.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.list_ingestion_jobs_request.ListIngestionJobsRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.list_ingestion_jobs_response.ListIngestionJobsResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.list_ingestion_jobs
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.list_ingestion_jobs.list_ingestion_jobs(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListIngestionJobs")
+        )
+        input_: capo_opensearch.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
+            "domain_name": domain_name
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_ingestion_jobs(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+        max_results: Optional[
+            "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
+        ] = None,
+        next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_opensearch.types.ingestion_job_summary.IngestionJobSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_ingestion_jobs(
+                domain_name,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("ingestion_job_summaries",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
+    def list_ingestion_streams(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+        max_results: Optional[
+            "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
+        ] = None,
+        next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
+    ) -> "capo_opensearch.types.list_ingestion_streams_response.ListIngestionStreamsResponse":
+        """<p>Returns a list of ingestion streams in a domain.</p>
+
+        Args:
+            domain_name: <p>The name of the domain to list ingestion streams for.</p>
+            max_results: <p>The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use <code>nextToken</code> to get the next page of results.</p>
+            next_token: <p>If your initial <code>ListIngestionStreams</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in subsequent <code>ListIngestionStreams</code> operations, which returns results in the next page.</p>
+
+        Raises:
+            capo_opensearch.errors.access_denied_exception.AccessDeniedException: <p>An error occurred because you don't have permissions to access the resource.</p>
+            capo_opensearch.errors.disabled_operation_exception.DisabledOperationException: <p>An error occured because the client wanted to access an unsupported operation.</p>
+            capo_opensearch.errors.internal_exception.InternalException: <p>Request processing failed because of an unknown error, exception, or internal failure.</p>
+            capo_opensearch.errors.resource_not_found_exception.ResourceNotFoundException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.throttling_exception.ThrottlingException: <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+            capo_opensearch.errors.validation_exception.ValidationException: <p>An exception for accessing or deleting a resource that doesn't exist.</p>
+            capo_opensearch.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_opensearch.types.list_ingestion_streams_request.ListIngestionStreamsRequest]",
+        ) -> OperationResponse[
+            "capo_opensearch.types.list_ingestion_streams_response.ListIngestionStreamsResponse"
+        ]:
+            import capo_opensearch._operations.amazon_open_search_service.list_ingestion_streams
+
+            output, http_response = (
+                capo_opensearch._operations.amazon_open_search_service.list_ingestion_streams.list_ingestion_streams(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListIngestionStreams")
+        )
+        input_: capo_opensearch.types.list_ingestion_streams_request.ListIngestionStreamsRequest = {
+            "domain_name": domain_name
+        }
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def iter_list_ingestion_streams(
+        self,
+        domain_name: "capo_opensearch.types.domain_name.DomainName",
+        *,
+        config_overrides: Optional[OpenSearchClientConfig] = None,
+        max_results: Optional[
+            "capo_opensearch.types.ingestion_max_results.IngestionMaxResults"
+        ] = None,
+        next_token: Optional["capo_opensearch.types.next_token.NextToken"] = None,
+    ) -> "Iterator[capo_opensearch.types.ingestion_stream_summary.IngestionStreamSummary]":
+        _token = next_token
+        while True:
+            _response = self.list_ingestion_streams(
+                domain_name,
+                config_overrides=config_overrides,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("ingestion_stream_summaries",))
+            for _item in _page or []:
+                yield _item
             _next_token = _resolve_path(_response, ("next_token",))
             if not _next_token or _next_token == _token:
                 break

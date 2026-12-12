@@ -53,7 +53,7 @@ class Config:
         config_overrides: Optional[GroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
-        """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>Only one type of <code>configData</code> can be specified.</p>
+        """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>
 
         Args:
             name: <p>Name of a <code>Config</code>.</p>
@@ -324,7 +324,7 @@ class AsyncConfig:
         config_overrides: Optional[AsyncGroundStationClientConfig] = None,
         tags: Optional["capo_groundstation.types.tags_map.TagsMap"] = None,
     ) -> "capo_groundstation.types.config_id_response.ConfigIdResponse":
-        """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>Only one type of <code>configData</code> can be specified.</p>
+        """<p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>
 
         Args:
             name: <p>Name of a <code>Config</code>.</p>

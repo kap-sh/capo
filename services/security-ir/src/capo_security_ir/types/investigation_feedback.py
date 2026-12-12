@@ -13,11 +13,11 @@ if TYPE_CHECKING:
 
 class InvestigationFeedback(TypedDict, closed=True):
     usefulness: NotRequired["capo_security_ir.types.usefulness_rating.UsefulnessRating"]
-    """<p>User assessment of the investigation result's quality and helpfulness. This rating indicates how valuable the investigation findings were in addressing the case.</p>"""
+    """<p>A rating indicating how useful the investigation action was to the user.</p>"""
     comment: NotRequired["capo_security_ir.types.feedback_comment.FeedbackComment"]
-    """<p>Optional user comments providing additional context about the investigation feedback. This allows users to explain their rating or provide suggestions for improvement.</p>"""
+    """<p>Optional text feedback providing additional details about the usefulness rating or suggestions for improvement.</p>"""
     submitted_at: NotRequired["datetime.datetime"]
-    """<p>ISO 8601 timestamp when the feedback was submitted. This records when the user provided their assessment of the investigation results.</p>"""
+    """<p>The timestamp when the feedback was submitted.</p>"""
 
 
 # --- restJson1 ser/de ---

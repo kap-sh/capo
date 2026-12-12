@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""System-generated brand profile identifier or full ARN. Accepts either a bare ID (e.g., "bp-abc12345678901234") or a full ARN (e.g., "arn:aws:end-user-messaging:us-east-1:123456789012:brand-profile/bp-abc12345678901234"). SDKs handle percent-encoding of ARN characters in path parameters transparently."""
+"""<p>The unique identifier of a brand profile, or its Amazon Resource Name (ARN). You can specify one of the following:</p> <ul> <li> <p>The bare ID, for example bp-abc12345678901234</p> </li> <li> <p>The full ARN, for example arn:aws:end-user-messaging:aa-example-2:111122223333:brand-profile/bp-abc12345678901234</p> </li> </ul>"""
 BrandProfileIdOrArn: TypeAlias = str

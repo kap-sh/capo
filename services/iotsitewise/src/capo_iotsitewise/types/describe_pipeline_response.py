@@ -8,6 +8,7 @@ from capo_iotsitewise.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_iotsitewise.types.arn
+    import capo_iotsitewise.types.artifacts_persistence_configuration
     import capo_iotsitewise.types.compute_node_list
     import capo_iotsitewise.types.description
     import capo_iotsitewise.types.environment_variables_map
@@ -33,6 +34,10 @@ class DescribePipelineResponse(TypedDict, closed=True):
         "capo_iotsitewise.types.environment_variables_map.EnvironmentVariablesMap"
     ]
     """<p>The environment variables shared across all compute nodes in the pipeline.</p>"""
+    artifacts_persistence_configuration: NotRequired[
+        "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+    ]
+    """<p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>"""
     computations: "capo_iotsitewise.types.compute_node_list.ComputeNodeList"
     """<p>The list of compute nodes that form the pipeline DAG.</p>"""
     status: "capo_iotsitewise.types.resource_status.ResourceStatus"
@@ -58,6 +63,14 @@ def serialize_json(value: DescribePipelineResponse) -> dict:
         out["environmentVariables"] = (
             capo_iotsitewise.types.environment_variables_map.serialize_json(
                 value["environment_variables"]
+            )
+        )
+    if "artifacts_persistence_configuration" in value:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifactsPersistenceConfiguration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+                value["artifacts_persistence_configuration"]
             )
         )
     import capo_iotsitewise.types.compute_node_list
@@ -109,6 +122,14 @@ def deserialize_json(data: dict) -> DescribePipelineResponse:
         out["environment_variables"] = (
             capo_iotsitewise.types.environment_variables_map.deserialize_json(
                 data["environmentVariables"]
+            )
+        )
+    if data.get("artifactsPersistenceConfiguration") is not None:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifacts_persistence_configuration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
+                data["artifactsPersistenceConfiguration"]
             )
         )
     if data.get("computations") is not None:

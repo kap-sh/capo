@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_groundstation.types.destination
     import capo_groundstation.types.source
+    import capo_groundstation.types.uuid
 
 
 class DataflowDetail(TypedDict, closed=True):
@@ -14,6 +15,8 @@ class DataflowDetail(TypedDict, closed=True):
     destination: NotRequired["capo_groundstation.types.destination.Destination"]
     error_message: NotRequired["str"]
     """<p>Error message for a dataflow.</p>"""
+    dataflow_id: NotRequired["capo_groundstation.types.uuid.Uuid"]
+    """<p>The UUID of the dataflow.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -31,6 +34,8 @@ def serialize_json(value: DataflowDetail) -> dict:
         )
     if "error_message" in value:
         out["errorMessage"] = value["error_message"]
+    if "dataflow_id" in value:
+        out["dataflowId"] = value["dataflow_id"]
     return out
 
 
@@ -48,4 +53,6 @@ def deserialize_json(data: dict) -> DataflowDetail:
         )
     if data.get("errorMessage") is not None:
         out["error_message"] = data["errorMessage"]
+    if data.get("dataflowId") is not None:
+        out["dataflow_id"] = data["dataflowId"]
     return out

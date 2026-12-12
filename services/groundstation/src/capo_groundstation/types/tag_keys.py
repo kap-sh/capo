@@ -3,9 +3,9 @@
 from typing import TYPE_CHECKING, TypeAlias
 
 if TYPE_CHECKING:
-    import capo_groundstation.types.unbounded_string
+    import capo_groundstation.types.tag_key
 
-TagKeys: TypeAlias = list["capo_groundstation.types.unbounded_string.UnboundedString"]
+TagKeys: TypeAlias = list["capo_groundstation.types.tag_key.TagKey"]
 
 
 # --- restJson1 ser/de ---

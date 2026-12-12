@@ -24,7 +24,7 @@ class DescribeTableRequest(TypedDict, closed=True):
     database: "capo_redshift_data.types.string.String"
     """<p>The name of the database that contains the tables to be described. If <code>ConnectedDatabase</code> is not specified, this is also the database to connect to with your authentication credentials.</p>"""
     connected_database: NotRequired["capo_redshift_data.types.string.String"]
-    """<p>A database name. The connected database is specified when you connect with your authentication credentials. </p>"""
+    """<p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>"""
     schema: NotRequired["capo_redshift_data.types.string.String"]
     """<p>The schema that contains the table. If no schema is specified, then matching tables for all schemas are returned. </p>"""
     table: NotRequired["capo_redshift_data.types.string.String"]

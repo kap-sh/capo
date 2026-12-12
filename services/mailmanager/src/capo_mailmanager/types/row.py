@@ -9,6 +9,8 @@ if TYPE_CHECKING:
 
     import capo_mailmanager.types.archived_message_id
     import capo_mailmanager.types.email_received_headers_list
+    import capo_mailmanager.types.email_references_list
+    import capo_mailmanager.types.email_reply_to_list
     import capo_mailmanager.types.envelope
     import capo_mailmanager.types.ingress_point_id
     import capo_mailmanager.types.sender_ip_address
@@ -31,6 +33,12 @@ Row = TypedDict(
             "capo_mailmanager.types.email_received_headers_list.EmailReceivedHeadersList"
         ],
         "in_reply_to": NotRequired["str"],
+        "reply_to": NotRequired[
+            "capo_mailmanager.types.email_reply_to_list.EmailReplyToList"
+        ],
+        "references": NotRequired[
+            "capo_mailmanager.types.email_references_list.EmailReferencesList"
+        ],
         "x_mailer": NotRequired["str"],
         "x_original_mailer": NotRequired["str"],
         "x_priority": NotRequired["str"],
@@ -85,6 +93,22 @@ def serialize_aws_json_1_0(value: Row) -> dict:
         )
     if "in_reply_to" in value:
         out["InReplyTo"] = value["in_reply_to"]
+    if "reply_to" in value:
+        import capo_mailmanager.types.email_reply_to_list
+
+        out["ReplyTo"] = (
+            capo_mailmanager.types.email_reply_to_list.serialize_aws_json_1_0(
+                value["reply_to"]
+            )
+        )
+    if "references" in value:
+        import capo_mailmanager.types.email_references_list
+
+        out["References"] = (
+            capo_mailmanager.types.email_references_list.serialize_aws_json_1_0(
+                value["references"]
+            )
+        )
     if "x_mailer" in value:
         out["XMailer"] = value["x_mailer"]
     if "x_original_mailer" in value:
@@ -144,6 +168,22 @@ def deserialize_aws_json_1_0(data: dict) -> Row:
         )
     if data.get("InReplyTo") is not None:
         out["in_reply_to"] = data["InReplyTo"]
+    if data.get("ReplyTo") is not None:
+        import capo_mailmanager.types.email_reply_to_list
+
+        out["reply_to"] = (
+            capo_mailmanager.types.email_reply_to_list.deserialize_aws_json_1_0(
+                data["ReplyTo"]
+            )
+        )
+    if data.get("References") is not None:
+        import capo_mailmanager.types.email_references_list
+
+        out["references"] = (
+            capo_mailmanager.types.email_references_list.deserialize_aws_json_1_0(
+                data["References"]
+            )
+        )
     if data.get("XMailer") is not None:
         out["x_mailer"] = data["XMailer"]
     if data.get("XOriginalMailer") is not None:
@@ -204,6 +244,18 @@ def serialize_cbor(value: Row) -> dict:
         )
     if "in_reply_to" in value:
         out["InReplyTo"] = value["in_reply_to"]
+    if "reply_to" in value:
+        import capo_mailmanager.types.email_reply_to_list
+
+        out["ReplyTo"] = capo_mailmanager.types.email_reply_to_list.serialize_cbor(
+            value["reply_to"]
+        )
+    if "references" in value:
+        import capo_mailmanager.types.email_references_list
+
+        out["References"] = capo_mailmanager.types.email_references_list.serialize_cbor(
+            value["references"]
+        )
     if "x_mailer" in value:
         out["XMailer"] = value["x_mailer"]
     if "x_original_mailer" in value:
@@ -263,6 +315,20 @@ def deserialize_cbor(data: dict) -> Row:
         )
     if data.get("InReplyTo") is not None:
         out["in_reply_to"] = data["InReplyTo"]
+    if data.get("ReplyTo") is not None:
+        import capo_mailmanager.types.email_reply_to_list
+
+        out["reply_to"] = capo_mailmanager.types.email_reply_to_list.deserialize_cbor(
+            data["ReplyTo"]
+        )
+    if data.get("References") is not None:
+        import capo_mailmanager.types.email_references_list
+
+        out["references"] = (
+            capo_mailmanager.types.email_references_list.deserialize_cbor(
+                data["References"]
+            )
+        )
     if data.get("XMailer") is not None:
         out["x_mailer"] = data["XMailer"]
     if data.get("XOriginalMailer") is not None:

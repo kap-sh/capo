@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Caller-supplied reference id used to bind a Send to a subsequent Validate request."""
+"""<p>An identifier that you supply to link a send request to a later validate request.</p>"""
 ReferenceId: TypeAlias = str

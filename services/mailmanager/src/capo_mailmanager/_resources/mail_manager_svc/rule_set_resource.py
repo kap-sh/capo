@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     import capo_mailmanager.types.page_size
     import capo_mailmanager.types.pagination_token
     import capo_mailmanager.types.rule_set
+    import capo_mailmanager.types.rule_set_filter
     import capo_mailmanager.types.rule_set_id
     import capo_mailmanager.types.rule_set_name
     import capo_mailmanager.types.rules
@@ -332,6 +333,7 @@ class RuleSetResource:
         self,
         *,
         config_overrides: Optional[MailManagerClientConfig] = None,
+        filter: Optional["capo_mailmanager.types.rule_set_filter.RuleSetFilter"] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
         ] = None,
@@ -340,6 +342,7 @@ class RuleSetResource:
         """<p>List rule sets for this account.</p>
 
         Args:
+            filter: <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
             next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
             page_size: <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
 
@@ -377,6 +380,8 @@ class RuleSetResource:
             config_overrides, OperationLogging("ListRuleSets")
         )
         input_: capo_mailmanager.types.list_rule_sets_request.ListRuleSetsRequest = {}
+        if filter is not None:
+            input_["filter"] = filter
         if next_token is not None:
             input_["next_token"] = next_token
         if page_size is not None:
@@ -689,6 +694,7 @@ class AsyncRuleSetResource:
         self,
         *,
         config_overrides: Optional[AsyncMailManagerClientConfig] = None,
+        filter: Optional["capo_mailmanager.types.rule_set_filter.RuleSetFilter"] = None,
         next_token: Optional[
             "capo_mailmanager.types.pagination_token.PaginationToken"
         ] = None,
@@ -697,6 +703,7 @@ class AsyncRuleSetResource:
         """<p>List rule sets for this account.</p>
 
         Args:
+            filter: <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
             next_token: <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
             page_size: <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
 
@@ -736,6 +743,8 @@ class AsyncRuleSetResource:
             config_overrides, OperationLogging("ListRuleSets")
         )
         input_: capo_mailmanager.types.list_rule_sets_request.ListRuleSetsRequest = {}
+        if filter is not None:
+            input_["filter"] = filter
         if next_token is not None:
             input_["next_token"] = next_token
         if page_size is not None:

@@ -17,6 +17,7 @@ HandshakeResourceType: TypeAlias = Literal[
     "MANAGEMENT_ACCOUNT",
     "MANAGEMENT_EMAIL",
     "MANAGEMENT_NAME",
+    "VERIFICATION_METHOD",
 ]
 
 

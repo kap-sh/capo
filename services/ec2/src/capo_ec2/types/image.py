@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.image_watermark_list
     import capo_ec2.types.imds_support_values
     import capo_ec2.types.instance_type_specification
+    import capo_ec2.types.owner_organization_path_list
     import capo_ec2.types.platform_values
     import capo_ec2.types.product_code_list
     import capo_ec2.types.scan_results
@@ -95,6 +96,10 @@ class Image(TypedDict, closed=True):
         "capo_ec2.types.instance_type_specification.InstanceTypeSpecification"
     ]
     """<p>The instance type specification for the AMI, which defines which instance types are compatible with this image.</p>"""
+    owner_organization_paths: NotRequired[
+        "capo_ec2.types.owner_organization_path_list.OwnerOrganizationPathList"
+    ]
+    """<p>The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>"""
     image_id: NotRequired["capo_ec2.types.string.String"]
     """<p>The ID of the AMI.</p>"""
     image_location: NotRequired["capo_ec2.types.string.String"]
@@ -258,6 +263,14 @@ def serialize_ec2_query(
             value["instance_type_specification"],
             pairs,
             f"{key_prefix}InstanceTypeSpecification",
+        )
+    if "owner_organization_paths" in value:
+        import capo_ec2.types.owner_organization_path_list
+
+        capo_ec2.types.owner_organization_path_list.serialize_ec2_query(
+            value["owner_organization_paths"],
+            pairs,
+            f"{key_prefix}OwnerOrganizationPathSet",
         )
     if "image_id" in value:
         pairs.append((f"{key_prefix}ImageId", str(value["image_id"])))
@@ -452,6 +465,15 @@ def deserialize_ec2_query(el: Element) -> Image:
         out["instance_type_specification"] = (
             capo_ec2.types.instance_type_specification.deserialize_ec2_query(
                 child_instance_type_specification
+            )
+        )
+    child_owner_organization_paths = el.find("ownerOrganizationPathSet")
+    if child_owner_organization_paths is not None:
+        import capo_ec2.types.owner_organization_path_list
+
+        out["owner_organization_paths"] = (
+            capo_ec2.types.owner_organization_path_list.deserialize_ec2_query(
+                child_owner_organization_paths
             )
         )
     child_image_id = el.find("imageId")

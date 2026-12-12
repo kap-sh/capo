@@ -8,7 +8,7 @@ from capo_security_ir.errors import ServiceError
 
 class AccessDeniedException_(TypedDict, closed=True):
     message: "str"
-    """<p>The ID of the resource which lead to the access denial.</p>"""
+    """<p>The ID of the resource which lead to the access denial. </p>"""
 
 
 # --- restJson1 ser/de ---

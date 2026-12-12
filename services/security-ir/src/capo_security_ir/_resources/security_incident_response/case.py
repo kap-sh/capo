@@ -127,14 +127,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -209,14 +209,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -324,18 +324,18 @@ class Case:
             impacted_aws_regions_to_delete: <p>Optional element for UpdateCase to provide content to remove regions impacted.</p>
             impacted_accounts_to_add: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
             impacted_accounts_to_delete: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            case_metadata: <p>Update the case request with case metadata</p>
+            case_metadata: <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -431,14 +431,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -499,14 +499,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -563,14 +563,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -637,14 +637,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -714,14 +714,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -804,14 +804,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -870,14 +870,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -939,23 +939,23 @@ class Case:
     ) -> (
         "capo_security_ir.types.list_investigations_response.ListInvestigationsResponse"
     ):
-        """<p>Investigation performed by an agent for a security incident...</p>
+        """<p>Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.</p>
 
         Args:
-            next_token: <p>Investigation performed by an agent for a security incident request</p>
-            max_results: <p>Investigation performed by an agent for a security incident request, returning max results</p>
-            case_id: <p>Investigation performed by an agent for a security incident per caseID</p>
+            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
+            max_results: <p>Optional element for ListInvestigations to limit the number of responses.</p>
+            case_id: <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1008,24 +1008,24 @@ class Case:
             "capo_security_ir.types.feedback_comment.FeedbackComment"
         ] = None,
     ) -> "capo_security_ir.types.send_feedback_response.SendFeedbackResponse":
-        """<p>Send feedback based on response investigation action</p>
+        """<p>Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.</p>
 
         Args:
-            case_id: <p>Send feedback based on request caseID</p>
-            result_id: <p>Send feedback based on request result ID</p>
-            usefulness: <p>Required enum value indicating user assessment of result q.....</p>
-            comment: <p>Send feedback based on request comments</p>
+            case_id: <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
+            result_id: <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
+            usefulness: <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
+            comment: <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1089,14 +1089,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1166,7 +1166,7 @@ class Case:
         *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_case_status_response.UpdateCaseStatusResponse":
-        """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
+        """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
 
         Args:
             case_id: <p>Required element for UpdateCaseStatus to identify the case to update.</p>
@@ -1174,14 +1174,14 @@ class Case:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1227,22 +1227,22 @@ class Case:
         *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_resolver_type_response.UpdateResolverTypeResponse":
-        """<p>Updates the resolver type for a case.</p> <important> <p>This is a one-way action and cannot be reversed.</p> </important>
+        """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
 
         Args:
             case_id: <p>Required element for UpdateResolverType to identify the case to update.</p>
-            resolver_type: <p>Required element for UpdateResolverType to identify the new resolver.</p>
+            resolver_type: <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1327,14 +1327,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1410,14 +1410,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1526,18 +1526,18 @@ class AsyncCase:
             impacted_aws_regions_to_delete: <p>Optional element for UpdateCase to provide content to remove regions impacted.</p>
             impacted_accounts_to_add: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
             impacted_accounts_to_delete: <p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>
-            case_metadata: <p>Update the case request with case metadata</p>
+            case_metadata: <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1634,14 +1634,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1703,14 +1703,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1768,14 +1768,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1843,14 +1843,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1921,14 +1921,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2012,14 +2012,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2079,14 +2079,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2149,23 +2149,23 @@ class AsyncCase:
     ) -> (
         "capo_security_ir.types.list_investigations_response.ListInvestigationsResponse"
     ):
-        """<p>Investigation performed by an agent for a security incident...</p>
+        """<p>Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.</p>
 
         Args:
-            next_token: <p>Investigation performed by an agent for a security incident request</p>
-            max_results: <p>Investigation performed by an agent for a security incident request, returning max results</p>
-            case_id: <p>Investigation performed by an agent for a security incident per caseID</p>
+            next_token: <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
+            max_results: <p>Optional element for ListInvestigations to limit the number of responses.</p>
+            case_id: <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2219,24 +2219,24 @@ class AsyncCase:
             "capo_security_ir.types.feedback_comment.FeedbackComment"
         ] = None,
     ) -> "capo_security_ir.types.send_feedback_response.SendFeedbackResponse":
-        """<p>Send feedback based on response investigation action</p>
+        """<p>Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.</p>
 
         Args:
-            case_id: <p>Send feedback based on request caseID</p>
-            result_id: <p>Send feedback based on request result ID</p>
-            usefulness: <p>Required enum value indicating user assessment of result q.....</p>
-            comment: <p>Send feedback based on request comments</p>
+            case_id: <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
+            result_id: <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
+            usefulness: <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
+            comment: <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2301,14 +2301,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2379,7 +2379,7 @@ class AsyncCase:
         *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_case_status_response.UpdateCaseStatusResponse":
-        """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
+        """<p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
 
         Args:
             case_id: <p>Required element for UpdateCaseStatus to identify the case to update.</p>
@@ -2387,14 +2387,14 @@ class AsyncCase:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -2441,22 +2441,22 @@ class AsyncCase:
         *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.update_resolver_type_response.UpdateResolverTypeResponse":
-        """<p>Updates the resolver type for a case.</p> <important> <p>This is a one-way action and cannot be reversed.</p> </important>
+        """<p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
 
         Args:
             case_id: <p>Required element for UpdateResolverType to identify the case to update.</p>
-            resolver_type: <p>Required element for UpdateResolverType to identify the new resolver.</p>
+            resolver_type: <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:

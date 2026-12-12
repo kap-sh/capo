@@ -96,3 +96,7 @@ from .type_configuration_not_found_exception import (
     TypeConfigurationNotFoundException as TypeConfigurationNotFoundException,
 )
 from .type_not_found_exception import TypeNotFoundException as TypeNotFoundException
+from .type_policy_not_found_exception import (
+    TypePolicyNotFoundException as TypePolicyNotFoundException,
+)
+from .validation_exception import ValidationException as ValidationException

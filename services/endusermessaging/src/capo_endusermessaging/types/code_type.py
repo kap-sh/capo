@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""OTP character alphabet used by a NotifyCodeConfiguration."""
+"""<p>The characters that a verification code can contain.</p>"""
 CodeType: TypeAlias = Literal[
     "NUMERIC",
     "ALPHA",

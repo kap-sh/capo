@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_marketplace_agreement.types.agreement_id
     import capo_marketplace_agreement.types.currency_code
+    import capo_marketplace_agreement.types.invoice_description
     import capo_marketplace_agreement.types.payment_request_description
     import capo_marketplace_agreement.types.payment_request_id
     import capo_marketplace_agreement.types.payment_request_name
@@ -36,6 +37,10 @@ class SendAgreementPaymentRequestOutput(TypedDict, closed=True):
         "capo_marketplace_agreement.types.payment_request_description.PaymentRequestDescription"
     ]
     """<p>The detailed description of the payment request, if provided.</p>"""
+    invoice_description: NotRequired[
+        "capo_marketplace_agreement.types.invoice_description.InvoiceDescription"
+    ]
+    """<p>The description included on the invoice for the payment request.</p>"""
     charge_amount: NotRequired[
         "capo_marketplace_agreement.types.positive_amount_upto8_decimals.PositiveAmountUpto8Decimals"
     ]
@@ -67,6 +72,8 @@ def serialize_aws_json_1_0(value: SendAgreementPaymentRequestOutput) -> dict:
         out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
+    if "invoice_description" in value:
+        out["invoiceDescription"] = value["invoice_description"]
     if "charge_amount" in value:
         out["chargeAmount"] = value["charge_amount"]
     if "currency_code" in value:
@@ -100,6 +107,8 @@ def deserialize_aws_json_1_0(data: dict) -> SendAgreementPaymentRequestOutput:
         out["name"] = data["name"]
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("invoiceDescription") is not None:
+        out["invoice_description"] = data["invoiceDescription"]
     if data.get("chargeAmount") is not None:
         out["charge_amount"] = data["chargeAmount"]
     if data.get("currencyCode") is not None:
@@ -134,6 +143,8 @@ def serialize_cbor(value: SendAgreementPaymentRequestOutput) -> dict:
         out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
+    if "invoice_description" in value:
+        out["invoiceDescription"] = value["invoice_description"]
     if "charge_amount" in value:
         out["chargeAmount"] = value["charge_amount"]
     if "currency_code" in value:
@@ -165,6 +176,8 @@ def deserialize_cbor(data: dict) -> SendAgreementPaymentRequestOutput:
         out["name"] = data["name"]
     if data.get("description") is not None:
         out["description"] = data["description"]
+    if data.get("invoiceDescription") is not None:
+        out["invoice_description"] = data["invoiceDescription"]
     if data.get("chargeAmount") is not None:
         out["charge_amount"] = data["chargeAmount"]
     if data.get("currencyCode") is not None:
@@ -182,4 +195,6 @@ def redact_sensitive(value: SendAgreementPaymentRequestOutput) -> dict[str, Any]
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
+    if "invoice_description" in value:
+        out["invoice_description"] = "*** Sensitive Data Redacted ***"
     return out

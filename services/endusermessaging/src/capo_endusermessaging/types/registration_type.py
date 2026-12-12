@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Registration type identifier (e.g., US_TOLL_FREE_REGISTRATION, SENDER_ID)."""
+"""<p>The type of a registration, for example US_TOLL_FREE_REGISTRATION or SENDER_ID.</p>"""
 RegistrationType: TypeAlias = str

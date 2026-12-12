@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 class JobSubmitPlugin(TypedDict, closed=True):
     name: "str"
-    """<p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>"""
+    """<p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>"""
     type: "capo_pcs.types.job_submit_plugin_type.JobSubmitPluginType"
     """<p>The runtime language used to execute the custom script. Valid values:</p> <ul> <li> <p> <code>STARLARK</code> – The script uses Starlark syntax.</p> </li> </ul>"""
     script_source: "capo_pcs.types.job_submit_script_source.JobSubmitScriptSource"

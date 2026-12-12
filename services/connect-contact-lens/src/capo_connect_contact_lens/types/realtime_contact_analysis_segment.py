@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_connect_contact_lens.types.automated_interaction_summary
     import capo_connect_contact_lens.types.categories
     import capo_connect_contact_lens.types.extracted_information
     import capo_connect_contact_lens.types.post_contact_summary
@@ -24,6 +25,10 @@ class RealtimeContactAnalysisSegment(TypedDict, closed=True):
         "capo_connect_contact_lens.types.extracted_information.ExtractedInformation"
     ]
     """<p>The extracted information from the conversation.</p>"""
+    automated_interaction_summary: NotRequired[
+        "capo_connect_contact_lens.types.automated_interaction_summary.AutomatedInteractionSummary"
+    ]
+    """<p>Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -57,6 +62,14 @@ def serialize_json(value: RealtimeContactAnalysisSegment) -> dict:
                 value["extracted_information"]
             )
         )
+    if "automated_interaction_summary" in value:
+        import capo_connect_contact_lens.types.automated_interaction_summary
+
+        out["AutomatedInteractionSummary"] = (
+            capo_connect_contact_lens.types.automated_interaction_summary.serialize_json(
+                value["automated_interaction_summary"]
+            )
+        )
     return out
 
 
@@ -88,6 +101,14 @@ def deserialize_json(data: dict) -> RealtimeContactAnalysisSegment:
         out["extracted_information"] = (
             capo_connect_contact_lens.types.extracted_information.deserialize_json(
                 data["ExtractedInformation"]
+            )
+        )
+    if data.get("AutomatedInteractionSummary") is not None:
+        import capo_connect_contact_lens.types.automated_interaction_summary
+
+        out["automated_interaction_summary"] = (
+            capo_connect_contact_lens.types.automated_interaction_summary.deserialize_json(
+                data["AutomatedInteractionSummary"]
             )
         )
     return out

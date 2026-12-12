@@ -19,6 +19,7 @@ import capo_workspaces.errors.throttling_exception
 import capo_workspaces.errors.validation_exception
 import capo_workspaces.types.agentic_connector_id_list
 import capo_workspaces.types.agentic_context_id_list
+import capo_workspaces.types.agentic_management_mode
 import capo_workspaces.types.agentic_model_id_list
 import capo_workspaces.types.create_agentic_persona_configuration_request
 import capo_workspaces.types.create_agentic_persona_configuration_result

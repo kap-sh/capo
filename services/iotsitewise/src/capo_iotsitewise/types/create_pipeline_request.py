@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_iotsitewise.types.artifacts_persistence_configuration
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.compute_node_list
     import capo_iotsitewise.types.description
@@ -25,6 +26,10 @@ class CreatePipelineRequest(TypedDict, closed=True):
         "capo_iotsitewise.types.environment_variables_map.EnvironmentVariablesMap"
     ]
     """<p>Environment variables shared across all compute nodes in the pipeline. Individual compute nodes can override these values with their own environment variables.</p>"""
+    artifacts_persistence_configuration: NotRequired[
+        "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+    ]
+    """<p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>"""
     computations: "capo_iotsitewise.types.compute_node_list.ComputeNodeList"
     """<p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>"""
     tags: NotRequired["capo_iotsitewise.types.tag_map.TagMap"]
@@ -45,6 +50,14 @@ def serialize_json(value: CreatePipelineRequest) -> dict:
         out["environmentVariables"] = (
             capo_iotsitewise.types.environment_variables_map.serialize_json(
                 value["environment_variables"]
+            )
+        )
+    if "artifacts_persistence_configuration" in value:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifactsPersistenceConfiguration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+                value["artifacts_persistence_configuration"]
             )
         )
     import capo_iotsitewise.types.compute_node_list
@@ -75,6 +88,14 @@ def deserialize_json(data: dict) -> CreatePipelineRequest:
         out["environment_variables"] = (
             capo_iotsitewise.types.environment_variables_map.deserialize_json(
                 data["environmentVariables"]
+            )
+        )
+    if data.get("artifactsPersistenceConfiguration") is not None:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifacts_persistence_configuration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
+                data["artifactsPersistenceConfiguration"]
             )
         )
     if data.get("computations") is not None:

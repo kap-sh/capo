@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ListTagsRequest(TypedDict, closed=True):
     resource: "capo_lambda.types.taggable_resource.TaggableResource"
-    """<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.</p>"""
+    """<p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.</p>"""
 
 
 # --- restJson1 ser/de ---

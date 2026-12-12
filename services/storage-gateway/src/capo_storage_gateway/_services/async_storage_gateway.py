@@ -198,6 +198,8 @@ if TYPE_CHECKING:
     import capo_storage_gateway.types.join_domain_input
     import capo_storage_gateway.types.join_domain_output
     import capo_storage_gateway.types.kms_key
+    import capo_storage_gateway.types.ldap_transport
+    import capo_storage_gateway.types.ldaps_ca_certificate_bundle
     import capo_storage_gateway.types.list_automatic_tape_creation_policies_input
     import capo_storage_gateway.types.list_automatic_tape_creation_policies_output
     import capo_storage_gateway.types.list_cache_reports_input
@@ -294,6 +296,7 @@ if TYPE_CHECKING:
     import capo_storage_gateway.types.tape_storage_class
     import capo_storage_gateway.types.target_arn
     import capo_storage_gateway.types.target_name
+    import capo_storage_gateway.types.target_software_version
     import capo_storage_gateway.types.timeout_in_seconds
     import capo_storage_gateway.types.update_automatic_tape_creation_policy_input
     import capo_storage_gateway.types.update_automatic_tape_creation_policy_output
@@ -317,6 +320,8 @@ if TYPE_CHECKING:
     import capo_storage_gateway.types.update_smb_file_share_output
     import capo_storage_gateway.types.update_smb_file_share_visibility_input
     import capo_storage_gateway.types.update_smb_file_share_visibility_output
+    import capo_storage_gateway.types.update_smb_ldaps_settings_input
+    import capo_storage_gateway.types.update_smb_ldaps_settings_output
     import capo_storage_gateway.types.update_smb_local_groups_input
     import capo_storage_gateway.types.update_smb_local_groups_output
     import capo_storage_gateway.types.update_smb_security_strategy_input
@@ -1158,7 +1163,7 @@ class AsyncStorageGatewayClient:
             network_interface_id: <p>The network interface of the gateway on which to expose the iSCSI target. Accepts IPv4 and IPv6 addresses. Use <a>DescribeGatewayInformation</a> to get a list of the network interfaces available on a gateway.</p> <p>Valid Values: A valid IP address.</p>
             client_token: <p>A unique identifier that you use to retry a request. If you retry a request, use the same <code>ClientToken</code> you specified in the initial request.</p>
             kms_encrypted: <p>Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key, or <code>false</code> to use a key managed by Amazon S3. Optional.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
+            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
             tags: <p>A list of up to 50 tags that you can assign to a cached volume. Each tag is a key-value pair.</p> <note> <p>Valid characters for key and value are letters, spaces, and numbers that you can represent in UTF-8 format, and the following special characters: + - = . _ : / @. The maximum length of a tag's key is 128 characters, and the maximum length for a tag's value is 256 characters.</p> </note>
 
         Raises:
@@ -1272,7 +1277,7 @@ class AsyncStorageGatewayClient:
             gateway_arn: <p>The Amazon Resource Name (ARN) of the S3 File Gateway on which you want to create a file share.</p>
             encryption_type: <p>A value that specifies the type of server-side encryption that the file share will use for the data that it stores in Amazon S3.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note>
             kms_encrypted: <p>Optional. Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or <code>false</code> to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the <code>EncryptionType</code> parameter instead.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
+            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
             role: <p>The ARN of the Identity and Access Management (IAM) role that an S3 File Gateway assumes when it accesses the underlying storage.</p>
             location_arn: <p>A custom ARN for the backend storage used for storing data for file shares. It includes a resource ARN with an optional prefix concatenation. The prefix must end with a forward slash (/).</p> <note> <p>You can specify LocationARN as a bucket ARN, access point ARN or access point alias, as shown in the following examples.</p> <p>Bucket ARN:</p> <p> <code>arn:aws:s3:::amzn-s3-demo-bucket/prefix/</code> </p> <p>Access point ARN:</p> <p> <code>arn:aws:s3:region:account-id:accesspoint/access-point-name/prefix/</code> </p> <p>If you specify an access point, the bucket policy must be configured to delegate access control to the access point. For information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html#access-points-delegating-control">Delegating access control to access points</a> in the <i>Amazon S3 User Guide</i>.</p> <p>Access point alias:</p> <p> <code>test-ap-ab123cdef4gehijklmn5opqrstuvuse1a-s3alias</code> </p> </note>
             default_storage_class: <p>The default storage class for objects put into an Amazon S3 bucket by the S3 File Gateway. The default value is <code>S3_STANDARD</code>. Optional.</p> <p>Valid Values: <code>S3_STANDARD</code> | <code>S3_INTELLIGENT_TIERING</code> | <code>S3_STANDARD_IA</code> | <code>S3_ONEZONE_IA</code> </p>
@@ -1432,7 +1437,7 @@ class AsyncStorageGatewayClient:
             gateway_arn: <p>The ARN of the S3 File Gateway on which you want to create a file share.</p>
             encryption_type: <p>A value that specifies the type of server-side encryption that the file share will use for the data that it stores in Amazon S3.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note>
             kms_encrypted: <p>Optional. Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or <code>false</code> to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the <code>EncryptionType</code> parameter instead.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
+            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
             role: <p>The ARN of the Identity and Access Management (IAM) role that an S3 File Gateway assumes when it accesses the underlying storage.</p>
             location_arn: <p>A custom ARN for the backend storage used for storing data for file shares. It includes a resource ARN with an optional prefix concatenation. The prefix must end with a forward slash (/).</p> <note> <p>You can specify LocationARN as a bucket ARN, access point ARN or access point alias, as shown in the following examples.</p> <p>Bucket ARN:</p> <p> <code>arn:aws:s3:::amzn-s3-demo-bucket/prefix/</code> </p> <p>Access point ARN:</p> <p> <code>arn:aws:s3:region:account-id:accesspoint/access-point-name/prefix/</code> </p> <p>If you specify an access point, the bucket policy must be configured to delegate access control to the access point. For information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html#access-points-delegating-control">Delegating access control to access points</a> in the <i>Amazon S3 User Guide</i>.</p> <p>Access point alias:</p> <p> <code>test-ap-ab123cdef4gehijklmn5opqrstuvuse1a-s3alias</code> </p> </note>
             default_storage_class: <p>The default storage class for objects put into an Amazon S3 bucket by the S3 File Gateway. The default value is <code>S3_STANDARD</code>. Optional.</p> <p>Valid Values: <code>S3_STANDARD</code> | <code>S3_INTELLIGENT_TIERING</code> | <code>S3_STANDARD_IA</code> | <code>S3_ONEZONE_IA</code> </p>
@@ -1688,7 +1693,7 @@ class AsyncStorageGatewayClient:
             target_name: <p>The name of the iSCSI target used by an initiator to connect to a volume and used as a suffix for the target ARN. For example, specifying <code>TargetName</code> as <i>myvolume</i> results in the target ARN of <code>arn:aws:storagegateway:us-east-2:111122223333:gateway/sgw-12A3456B/target/iqn.1997-05.com.amazon:myvolume</code>. The target name must be unique across all volumes on a gateway.</p> <p>If you don't specify a value, Storage Gateway uses the value that was previously used for this volume as the new target name.</p>
             network_interface_id: <p>The network interface of the gateway on which to expose the iSCSI target. Accepts IPv4 and IPv6 addresses. Use <a>DescribeGatewayInformation</a> to get a list of the network interfaces available on a gateway.</p> <p>Valid Values: A valid IP address.</p>
             kms_encrypted: <p>Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key, or <code>false</code> to use a key managed by Amazon S3. Optional.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
+            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
             tags: <p>A list of up to 50 tags that can be assigned to a stored volume. Each tag is a key-value pair.</p> <note> <p>Valid characters for key and value are letters, spaces, and numbers representable in UTF-8 format, and the following special characters: + - = . _ : / @. The maximum length of a tag's key is 128 characters, and the maximum length for a tag's value is 256.</p> </note>
 
         Raises:
@@ -1835,7 +1840,7 @@ class AsyncStorageGatewayClient:
             num_tapes_to_create: <p>The number of virtual tapes that you want to create.</p>
             tape_barcode_prefix: <p>A prefix that you append to the barcode of the virtual tape you are creating. This prefix makes the barcode unique.</p> <note> <p>The prefix must be 1-4 characters in length and must be one of the uppercase letters from A to Z.</p> </note>
             kms_encrypted: <p>Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key, or <code>false</code> to use a key managed by Amazon S3. Optional.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
+            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
             pool_id: <p>The ID of the pool that you want to add your tape to for archiving. The tape in this pool is archived in the S3 storage class that is associated with the pool. When you use your backup application to eject the tape, the tape is archived directly into the storage class (S3 Glacier or S3 Glacier Deep Archive) that corresponds to the pool.</p>
             worm: <p>Set to <code>TRUE</code> if the tape you are creating is to be configured as a write-once-read-many (WORM) tape.</p>
             tags: <p>A list of up to 50 tags that can be assigned to a virtual tape. Each tag is a key-value pair.</p> <note> <p>Valid characters for key and value are letters, spaces, and numbers representable in UTF-8 format, and the following special characters: + - = . _ : / @. The maximum length of a tag's key is 128 characters, and the maximum length for a tag's value is 256.</p> </note>
@@ -1916,7 +1921,7 @@ class AsyncStorageGatewayClient:
             tape_size_in_bytes: <p>The size, in bytes, of the virtual tape that you want to create.</p> <note> <p>The size must be aligned by gigabyte (1024*1024*1024 bytes).</p> </note>
             tape_barcode: <p>The barcode that you want to assign to the tape.</p> <note> <p>Barcodes cannot be reused. This includes barcodes used for tapes that have been deleted.</p> </note>
             kms_encrypted: <p>Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key, or <code>false</code> to use a key managed by Amazon S3. Optional.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
+            kms_key: <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
             pool_id: <p>The ID of the pool that you want to add your tape to for archiving. The tape in this pool is archived in the S3 storage class that is associated with the pool. When you use your backup application to eject the tape, the tape is archived directly into the storage class (S3 Glacier or S3 Deep Archive) that corresponds to the pool.</p>
             worm: <p>Set to <code>TRUE</code> if the tape you are creating is to be configured as a write-once-read-many (WORM) tape.</p>
             tags: <p>A list of up to 50 tags that can be assigned to a virtual tape that has a barcode. Each tag is a key-value pair.</p> <note> <p>Valid characters for key and value are letters, spaces, and numbers representable in UTF-8 format, and the following special characters: + - = . _ : / @. The maximum length of a tag's key is 128 characters, and the maximum length for a tag's value is 256.</p> </note>
@@ -5475,10 +5480,10 @@ class AsyncStorageGatewayClient:
         """<p>Starts generating a report of the file metadata currently cached by an S3 File Gateway for a specific file share. You can use this report to identify and resolve issues if you have files failing upload from your gateway to Amazon S3. The report is a CSV file containing a list of files which match the set of filter parameters you specify in the request.</p> <note> <p>The <b>Files Failing Upload</b> flag is reset every 24 hours and during gateway reboot. If this report captures the files after the reset, but before they become flagged again, they will not be reported as <b>Files Failing Upload</b>.</p> </note> <p>The following requirements must be met to successfully generate a cache report:</p> <ul> <li> <p>You must have <code>s3:PutObject</code> and <code>s3:AbortMultipartUpload</code> permissions for the Amazon S3 bucket where you want to store the cache report.</p> </li> <li> <p>No other cache reports can currently be in-progress for the specified file share.</p> </li> <li> <p>There must be fewer than 10 existing cache reports for the specified file share.</p> </li> <li> <p>The gateway must be online and connected to Amazon Web Services.</p> </li> <li> <p>The root disk must have at least 20GB of free space when report generation starts.</p> </li> <li> <p>You must specify at least one value for <code>InclusionFilters</code> or <code>ExclusionFilters</code> in the request.</p> </li> </ul>
 
         Args:
-            role: <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+            role: <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p> <note> <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p> <ul> <li> <p> <code>s3:PutObject</code> </p> </li> <li> <p> <code>s3:AbortMultipartUpload</code> </p> </li> </ul> <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p> </note>
             location_arn: <p>The ARN of the Amazon S3 bucket where you want to save the cache report.</p> <note> <p>We do not recommend saving the cache report to the same Amazon S3 bucket for which you are generating the report.</p> <p>This field does not accept access point ARNs.</p> </note>
             bucket_region: <p>The Amazon Web Services Region of the Amazon S3 bucket where you want to save the cache report.</p>
-            vpc_endpoint_dns_name: <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>
+            vpc_endpoint_dns_name: <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p> <note> <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p> </note>
             inclusion_filters: <p>The list of filters and parameters that determine which files are included in the report. You must specify at least one value for <code>InclusionFilters</code> or <code>ExclusionFilters</code> in a <code>StartCacheReport</code> request.</p>
             exclusion_filters: <p>The list of filters and parameters that determine which files are excluded from the report. You must specify at least one value for <code>InclusionFilters</code> or <code>ExclusionFilters</code> in a <code>StartCacheReport</code> request.</p>
             client_token: <p>A unique identifier that you use to ensure idempotent report generation if you need to retry an unsuccessful <code>StartCacheReport</code> request. If you retry a request, use the same <code>ClientToken</code> you specified in the initial request.</p>
@@ -5983,8 +5988,14 @@ class AsyncStorageGatewayClient:
         gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
         *,
         config_overrides: Optional[AsyncStorageGatewayClientConfig] = None,
+        target_software_version: Optional[
+            "capo_storage_gateway.types.target_software_version.TargetSoftwareVersion"
+        ] = None,
     ) -> "capo_storage_gateway.types.update_gateway_software_now_output.UpdateGatewaySoftwareNowOutput":
-        """<p>Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.</p> <note> <p>When you make this request, you get a <code>200 OK</code> success response immediately. However, it might take some time for the update to complete. You can call <a>DescribeGatewayInformation</a> to verify the gateway is in the <code>STATE_RUNNING</code> state.</p> </note> <important> <p>A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings">Customizing your Windows iSCSI settings</a> and <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings">Customizing your Linux iSCSI settings</a>, respectively.</p> </important>
+        """<p>Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. By default, the gateway updates to the latest software version that is available to it. To update the gateway to a specific software version that was already made available to it instead, specify <code>TargetSoftwareVersion</code>. You can't specify <code>TargetSoftwareVersion</code> for Amazon FSx File Gateway.</p> <p>For information about the software versions for each gateway type, see the release notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume Gateway User Guide</a>, or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape Gateway User Guide</a>.</p> <note> <p>When you make this request, you get a <code>200 OK</code> success response immediately. However, it might take some time for the update to complete. You can call <a>DescribeGatewayInformation</a> to verify the gateway is in the <code>STATE_RUNNING</code> state.</p> </note> <important> <p>A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings">Customizing your Windows iSCSI settings</a> and <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings">Customizing your Linux iSCSI settings</a>, respectively.</p> </important>
+
+        Args:
+            target_software_version: <p>The available software version that you want to update the gateway to.</p>
 
         Raises:
             capo_storage_gateway.errors.internal_server_error.InternalServerError: <p>An internal server error has occurred during the request. For more information, see the error and message fields.</p>
@@ -6019,6 +6030,8 @@ class AsyncStorageGatewayClient:
         input_: capo_storage_gateway.types.update_gateway_software_now_input.UpdateGatewaySoftwareNowInput = {
             "gateway_arn": gateway_arn
         }
+        if target_software_version is not None:
+            input_["target_software_version"] = target_software_version
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -6155,7 +6168,7 @@ class AsyncStorageGatewayClient:
             file_share_arn: <p>The Amazon Resource Name (ARN) of the file share to be updated.</p>
             encryption_type: <p>A value that specifies the type of server-side encryption that the file share will use for the data that it stores in Amazon S3.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note>
             kms_encrypted: <p>Optional. Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or <code>false</code> to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the <code>EncryptionType</code> parameter instead.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
+            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
             nfs_file_share_defaults: <p>The default values for the file share. Optional.</p>
             default_storage_class: <p>The default storage class for objects put into an Amazon S3 bucket by the S3 File Gateway. The default value is <code>S3_STANDARD</code>. Optional.</p> <p>Valid Values: <code>S3_STANDARD</code> | <code>S3_INTELLIGENT_TIERING</code> | <code>S3_STANDARD_IA</code> | <code>S3_ONEZONE_IA</code> </p>
             object_acl: <p>A value that sets the access control list (ACL) permission for objects in the S3 bucket that a S3 File Gateway puts objects into. The default value is <code>private</code>.</p>
@@ -6290,7 +6303,7 @@ class AsyncStorageGatewayClient:
             file_share_arn: <p>The Amazon Resource Name (ARN) of the SMB file share that you want to update.</p>
             encryption_type: <p>A value that specifies the type of server-side encryption that the file share will use for the data that it stores in Amazon S3.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note>
             kms_encrypted: <p>Optional. Set to <code>true</code> to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or <code>false</code> to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the <code>EncryptionType</code> parameter instead.</p> <note> <p>We recommend using <code>EncryptionType</code> instead of <code>KMSEncrypted</code> to set the file share encryption method. You do not need to provide values for both parameters.</p> <p>If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if <code>EncryptionType</code> is <code>SseS3</code>, then <code>KMSEncrypted</code> must be <code>false</code>. If <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>, then <code>KMSEncrypted</code> must be <code>true</code>.</p> </note> <p>Valid Values: <code>true</code> | <code>false</code> </p>
-            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
+            kms_key: <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
             default_storage_class: <p>The default storage class for objects put into an Amazon S3 bucket by the S3 File Gateway. The default value is <code>S3_STANDARD</code>. Optional.</p> <p>Valid Values: <code>S3_STANDARD</code> | <code>S3_INTELLIGENT_TIERING</code> | <code>S3_STANDARD_IA</code> | <code>S3_ONEZONE_IA</code> </p>
             object_acl: <p>A value that sets the access control list (ACL) permission for objects in the S3 bucket that a S3 File Gateway puts objects into. The default value is <code>private</code>.</p>
             read_only: <p>A value that sets the write status of a file share. Set this value to <code>true</code> to set write status to read-only, otherwise set to <code>false</code>.</p> <p>Valid Values: <code>true</code> | <code>false</code> </p>
@@ -6422,6 +6435,82 @@ class AsyncStorageGatewayClient:
             "gateway_arn": gateway_arn,
             "file_shares_visible": file_shares_visible,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_smb_ldaps_settings(
+        self,
+        gateway_arn: "capo_storage_gateway.types.gateway_arn.GatewayARN",
+        transport: "capo_storage_gateway.types.ldap_transport.LdapTransport",
+        *,
+        config_overrides: Optional[AsyncStorageGatewayClientConfig] = None,
+        ldaps_ca_certificate_bundle: Optional[
+            "capo_storage_gateway.types.ldaps_ca_certificate_bundle.LdapsCaCertificateBundle"
+        ] = None,
+    ) -> "capo_storage_gateway.types.update_smb_ldaps_settings_output.UpdateSMBLdapsSettingsOutput":
+        """<p>Sets the transport that an Amazon S3 file gateway uses to communicate with your Active Directory domain controllers, and optionally sets the certificate authority (CA) certificates that the gateway trusts for LDAPS. With <code>LDAPS</code>, the gateway sends LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It checks that each domain controller's certificate chains to a CA certificate in the bundle and contains the domain controller's fully qualified domain name (FQDN). It doesn't check whether a certificate has been revoked. To stop trusting a CA, replace the bundle with one that doesn't contain it. This action is only supported for Amazon S3 file gateways.</p> <p>You can call this operation before or after the gateway joins the domain. If your network blocks port 389, set <code>LDAPS</code> before you join the gateway to the domain. A join over LDAP needs port 389. Applying a change doesn't require you to join the gateway to the domain again.</p> <p>On a joined gateway, setting <code>LDAPS</code> or switching from <code>LDAPS</code> to <code>LDAP</code> briefly restarts the gateway service that looks up Active Directory users and groups. Existing SMB connections stay open.</p> <p> <code>UpdateSMBLdapsSettings</code> doesn't test the connection to your domain controllers. If the bundle doesn't contain the CA that issued their certificates, the call succeeds, but the gateway can't look up Active Directory users and groups over LDAPS, and a later <code>JoinDomain</code> fails.</p> <p>The CA certificate bundle is replace-only. If you specify <code>LdapsCaCertificateBundle</code>, it replaces the bundle that the gateway stores. If you omit it, the gateway keeps the stored bundle. Switching the transport to <code>LDAP</code> keeps the stored bundle, so you can switch back to <code>LDAPS</code> later without supplying it again. The gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired. To rotate CA certificates, first specify a bundle that contains both the old and the new CA certificates. After all your domain controllers use certificates from the new CA, specify a bundle that contains only the new CA certificates.</p> <note> <p>Supply the certificates of the root CA and of every intermediate CA that issued your domain controllers' certificates, not a domain controller's own certificate. If a domain controller uses a self-signed certificate, supply that certificate. If your domain controller certificates were issued by AWS Private CA, use the <code>Certificate</code> value and, if it is present, the <code>CertificateChain</code> value that the <code>GetCertificateAuthorityCertificate</code> operation returns. Don't use a domain controller certificate that <code>GetCertificate</code> returns. LDAPS stops working when that certificate is renewed.</p> </note> <p>This operation can return the following <code>errorCode</code> values in a <a>StorageGatewayError</a>:</p> <ul> <li> <p> <code>LdapsCertificateInvalid</code>: The bundle isn't in PEM format, contains no certificate or more than 10 certificates, contains a certificate that can't be parsed, or contains a private key or another block that isn't a certificate. Nothing is changed.</p> </li> <li> <p> <code>LdapsCertificateExpired</code>: At least one certificate in the bundle has expired. Nothing is changed.</p> </li> <li> <p> <code>LdapsCertificateNotFound</code>: You specified <code>LDAPS</code>, but the request has no bundle and the gateway has none stored. Nothing is changed.</p> </li> <li> <p> <code>OutdatedGateway</code> or <code>NotSupported</code>: The gateway software version doesn't support LDAPS. Update the gateway software. Nothing is changed.</p> </li> </ul> <p>If the call fails with an <code>InternalServerError</code>, the change might be partly applied. Call <code>UpdateSMBLdapsSettings</code> again with the same parameters.</p> <note> <p>For information about the network ports that LDAPS requires, see <a href="https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html">Use LDAPS with Active Directory</a> in the <i>Amazon S3 File Gateway User Guide</i>.</p> </note>
+
+        Args:
+            gateway_arn: <p>The Amazon Resource Name (ARN) of the gateway. Use the <a>ListGateways</a> operation to return a list of gateways for your account and Amazon Web Services Region.</p>
+            transport: <p>The transport that the gateway uses to communicate with your Active Directory domain controllers. This parameter has no default, so specify it in every call, including a call that only replaces the bundle.</p> <p>Valid values:</p> <ul> <li> <p> <code>LDAP</code>: The gateway uses LDAP on TCP and UDP port 389.</p> </li> <li> <p> <code>LDAPS</code>: The gateway uses LDAP over TLS on TCP port 636 and validates the domain controller certificate against the CA certificates in the stored bundle and the domain controller's FQDN. A bundle must be included in the request or already stored on the gateway.</p> </li> </ul>
+            ldaps_ca_certificate_bundle: <p>The CA certificates that the gateway trusts when it connects to your domain controllers over LDAPS. If you omit this parameter, the gateway keeps the bundle that it stores. Specify 1 to 10 X.509 certificates in one string of up to 32,768 characters, each as its own PEM certificate block starting on a new line. If the certificate bundle has more than 10 certificates, the request fails with <code>LdapsCertificateInvalid</code>.</p> <p>If you specify this parameter, it replaces the stored bundle. If you specify it with <code>LDAP</code>, the gateway validates and stores it for a later switch to <code>LDAPS</code>. You can't delete a stored bundle. The gateway ignores it while the transport is <code>LDAP</code>.</p> <p>Specify CA certificates, not a domain controller's own certificate, unless the domain controller uses a self-signed certificate. Don't include a private key.</p>
+
+        Raises:
+            capo_storage_gateway.errors.internal_server_error.InternalServerError: <p>An internal server error has occurred during the request. For more information, see the error and message fields.</p>
+            capo_storage_gateway.errors.invalid_gateway_request_exception.InvalidGatewayRequestException: <p>An exception occurred because an invalid gateway request was issued to the service. For more information, see the error and message fields.</p>
+            capo_storage_gateway.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            To switch a gateway back to LDAP
+            Sets an Amazon S3 File Gateway to use LDAP to communicate with Active Directory. The request omits LdapsCaCertificateBundle, so the gateway keeps its stored CA certificate bundle. You can switch the gateway back to LDAPS later without supplying the bundle again. When it switches back, the gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired.
+
+            >>> await client.update_smb_ldaps_settings(gateway_arn='arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B', transport='LDAP')
+            To switch a gateway to LDAPS with a CA certificate bundle
+            Sets an Amazon S3 File Gateway to use LDAPS to communicate with Active Directory. The gateway stores the root CA and intermediate CA certificates as its CA certificate bundle and replaces any stored bundle. Each placeholder in the bundle value stands for one whole PEM-encoded certificate.
+
+            >>> await client.update_smb_ldaps_settings(gateway_arn='arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B', transport='LDAPS', ldaps_ca_certificate_bundle='<PEM-encoded root CA certificate><PEM-encoded intermediate CA certificate>')
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_storage_gateway.types.update_smb_ldaps_settings_input.UpdateSMBLdapsSettingsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_storage_gateway.types.update_smb_ldaps_settings_output.UpdateSMBLdapsSettingsOutput"
+        ]:
+            import capo_storage_gateway._operations.storage_gateway_20130630.update_smb_ldaps_settings
+
+            (
+                output,
+                http_response,
+            ) = await capo_storage_gateway._operations.storage_gateway_20130630.update_smb_ldaps_settings.async_update_smb_ldaps_settings(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_storage_gateway.types.update_smb_ldaps_settings_input.UpdateSMBLdapsSettingsInput",
+        ) -> dict[str, Any]:
+            import capo_storage_gateway.types.update_smb_ldaps_settings_input
+
+            return capo_storage_gateway.types.update_smb_ldaps_settings_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides,
+            OperationLogging("UpdateSMBLdapsSettings", redact_input=_redact_input),
+        )
+        input_: capo_storage_gateway.types.update_smb_ldaps_settings_input.UpdateSMBLdapsSettingsInput = {
+            "gateway_arn": gateway_arn,
+            "transport": transport,
+        }
+        if ldaps_ca_certificate_bundle is not None:
+            input_["ldaps_ca_certificate_bundle"] = ldaps_ca_certificate_bundle
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

@@ -7,6 +7,7 @@ from capo_cloudformation._protocol.xml import Element
 Visibility: TypeAlias = Literal[
     "PUBLIC",
     "PRIVATE",
+    "ORG",
 ]
 
 

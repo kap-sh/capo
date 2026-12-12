@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Loose variant of `NotifyTemplateId` used only in `UpdateNotifyCodeConfigurationInput`. Empty (`""`) is the clear sentinel; any non-empty value must satisfy the same character class as `NotifyTemplateId` (`[A-Za-z0-9_-]`)."""
+"""<p>The identifier of a pre-approved notify template for an update request. Specify an empty string to clear the stored value. Any other value must follow the same rules as the template identifier in a create request.</p>"""
 UpdateNotifyTemplateId: TypeAlias = str

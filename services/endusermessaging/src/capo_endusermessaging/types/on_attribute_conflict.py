@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Strategy for merging registration data into brand profile attributes."""
+"""<p>Specifies how to resolve a conflict between a value in a registration and an existing value in a brand profile attribute.</p>"""
 OnAttributeConflict: TypeAlias = Literal[
     "REPLACE",
     "PRESERVE",

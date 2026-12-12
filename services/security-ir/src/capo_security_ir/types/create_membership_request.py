@@ -21,7 +21,7 @@ class CreateMembershipRequest(TypedDict, closed=True):
     )
     """<p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>"""
     opt_in_features: NotRequired["capo_security_ir.types.opt_in_features.OptInFeatures"]
-    """<p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>"""
+    """<p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>"""
     tags: NotRequired["capo_security_ir.types.tag_map.TagMap"]
     """<p>Optional element for customer configured tags.</p>"""
     cover_entire_organization: NotRequired["bool"]

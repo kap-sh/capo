@@ -22,6 +22,7 @@ import capo_marketplace_discovery.types.get_offer_output
 import capo_marketplace_discovery.types.offer_associated_entity_list
 import capo_marketplace_discovery.types.pricing_model
 import capo_marketplace_discovery.types.purchase_option_badge_list
+import capo_marketplace_discovery.types.seller_compliance_document_map
 import capo_marketplace_discovery.types.seller_information
 from capo_marketplace_discovery._protocol.errors import parse_error_metadata_json
 from capo_marketplace_discovery._rule_engine._endpoint_rule_set import (

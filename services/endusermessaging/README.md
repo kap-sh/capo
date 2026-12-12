@@ -18,9 +18,9 @@ from capo_endusermessaging import AsyncEndUserMessagingClient
 
 async def main():
     async with AsyncEndUserMessagingClient() as end_user_messaging:
-        # Example: call the create_brand_profile operation
-        response = await end_user_messaging.create_brand_profile()
-        print(response["brand_profile_id"])
+        # Example: call the get_agreement operation
+        response = await end_user_messaging.get_agreement()
+        print(response["agreement"])
 ```
 
 ## Pagination
@@ -33,8 +33,8 @@ from capo_endusermessaging import AsyncEndUserMessagingClient
 
 async def main():
     async with AsyncEndUserMessagingClient() as end_user_messaging:
-        # Example: paginate over list_brand_profile_attributes
-        async for item in end_user_messaging.iter_list_brand_profile_attributes():
+        # Example: paginate over list_agreements
+        async for item in end_user_messaging.iter_list_agreements():
             print(item)
 ```
 
@@ -48,8 +48,8 @@ from capo_endusermessaging import AsyncEndUserMessagingClient
 
 async def main():
     async with AsyncEndUserMessagingClient() as end_user_messaging:
-        # Example: wait for brand_profile_active
-        await end_user_messaging.wait_until_brand_profile_active(max_wait_time=300)
+        # Example: wait for job_success
+        await end_user_messaging.wait_until_job_success(max_wait_time=300)
 ```
 
 ## Error Handling
@@ -64,7 +64,7 @@ from capo_endusermessaging.error import AccessDeniedException
 async def main():
     async with AsyncEndUserMessagingClient() as end_user_messaging:
         try:
-            await end_user_messaging.create_brand_profile()
+            await end_user_messaging.get_agreement()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -85,11 +85,11 @@ from capo_endusermessaging import AsyncEndUserMessagingClient
 async def main():
     async with AsyncEndUserMessagingClient() as end_user_messaging:
         # Default: 3 attempts for every operation
-        response = await end_user_messaging.create_brand_profile()
+        response = await end_user_messaging.get_agreement()
 
         # Override per operation
-        response = await end_user_messaging.create_brand_profile(config_overrides={"retry_max_attempts": 5})
+        response = await end_user_messaging.get_agreement(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await end_user_messaging.create_brand_profile(config_overrides={"retry_max_attempts": 1})
+        response = await end_user_messaging.get_agreement(config_overrides={"retry_max_attempts": 1})
 ```

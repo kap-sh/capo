@@ -18,6 +18,8 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.business_public_key_pem
     import capo_socialmessaging.types.delete_whats_app_message_media_input
     import capo_socialmessaging.types.delete_whats_app_message_media_output
+    import capo_socialmessaging.types.delete_whats_app_username_input
+    import capo_socialmessaging.types.delete_whats_app_username_output
     import capo_socialmessaging.types.get_linked_whats_app_business_account_phone_number_input
     import capo_socialmessaging.types.get_linked_whats_app_business_account_phone_number_output
     import capo_socialmessaging.types.get_whats_app_business_public_key_input
@@ -27,6 +29,10 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.get_whats_app_message_media_input
     import capo_socialmessaging.types.get_whats_app_message_media_output
     import capo_socialmessaging.types.kms_key_arn
+    import capo_socialmessaging.types.list_whats_app_username_suggestions_input
+    import capo_socialmessaging.types.list_whats_app_username_suggestions_output
+    import capo_socialmessaging.types.meta_whats_app_username
+    import capo_socialmessaging.types.meta_whats_app_username_transfer_action
     import capo_socialmessaging.types.post_whats_app_message_media_input
     import capo_socialmessaging.types.post_whats_app_message_media_output
     import capo_socialmessaging.types.put_whats_app_business_public_key_input
@@ -39,6 +45,8 @@ if TYPE_CHECKING:
     import capo_socialmessaging.types.send_whats_app_message_output
     import capo_socialmessaging.types.update_linked_whats_app_business_account_phone_number_input
     import capo_socialmessaging.types.update_linked_whats_app_business_account_phone_number_output
+    import capo_socialmessaging.types.update_whats_app_username_input
+    import capo_socialmessaging.types.update_whats_app_username_output
     import capo_socialmessaging.types.whats_app_business_scoped_user_id
     import capo_socialmessaging.types.whats_app_call_event_blob
     import capo_socialmessaging.types.whats_app_call_settings
@@ -157,6 +165,57 @@ class LinkedWhatsAppPhoneNumberResource:
         input_: capo_socialmessaging.types.delete_whats_app_message_media_input.DeleteWhatsAppMessageMediaInput = {
             "media_id": media_id,
             "origination_phone_number_id": origination_phone_number_id,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_whats_app_username(
+        self,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
+        *,
+        config_overrides: Optional[SocialMessagingClientConfig] = None,
+    ) -> "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput":
+        """<p>Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+
+        Args:
+            origination_phone_number_id: <p>The unique identifier of the phone number whose username to delete. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+
+        Raises:
+            capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_socialmessaging.errors.validation_exception.ValidationException: <p>The request contains an invalid parameter value. </p>
+            capo_socialmessaging.errors.dependency_exception.DependencyException: <p>Thrown when performing an action because a dependency would be broken.</p>
+            capo_socialmessaging.errors.internal_service_exception.InternalServiceException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_socialmessaging.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the action are not valid.</p>
+            capo_socialmessaging.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource was not found.</p>
+            capo_socialmessaging.errors.throttled_request_exception.ThrottledRequestException: <p>The request was denied due to request throttling.</p>
+            capo_socialmessaging.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_socialmessaging.types.delete_whats_app_username_input.DeleteWhatsAppUsernameInput]",
+        ) -> OperationResponse[
+            "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput"
+        ]:
+            import capo_socialmessaging._operations.social_messaging.delete_whats_app_username
+
+            output, http_response = (
+                capo_socialmessaging._operations.social_messaging.delete_whats_app_username.delete_whats_app_username(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("DeleteWhatsAppUsername")
+        )
+        input_: capo_socialmessaging.types.delete_whats_app_username_input.DeleteWhatsAppUsernameInput = {
+            "origination_phone_number_id": origination_phone_number_id
         }
 
         response = execute_pipeline(
@@ -365,6 +424,57 @@ class LinkedWhatsAppPhoneNumberResource:
             input_["destination_s3_presigned_url"] = destination_s3_presigned_url
         if destination_s3_file is not None:
             input_["destination_s3_file"] = destination_s3_file
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def list_whats_app_username_suggestions(
+        self,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
+        *,
+        config_overrides: Optional[SocialMessagingClientConfig] = None,
+    ) -> "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput":
+        """<p>Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+
+        Args:
+            origination_phone_number_id: <p>The unique identifier of the phone number to list username suggestions for. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+
+        Raises:
+            capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_socialmessaging.errors.validation_exception.ValidationException: <p>The request contains an invalid parameter value. </p>
+            capo_socialmessaging.errors.dependency_exception.DependencyException: <p>Thrown when performing an action because a dependency would be broken.</p>
+            capo_socialmessaging.errors.internal_service_exception.InternalServiceException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_socialmessaging.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the action are not valid.</p>
+            capo_socialmessaging.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource was not found.</p>
+            capo_socialmessaging.errors.throttled_request_exception.ThrottledRequestException: <p>The request was denied due to request throttling.</p>
+            capo_socialmessaging.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_socialmessaging.types.list_whats_app_username_suggestions_input.ListWhatsAppUsernameSuggestionsInput]",
+        ) -> OperationResponse[
+            "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput"
+        ]:
+            import capo_socialmessaging._operations.social_messaging.list_whats_app_username_suggestions
+
+            output, http_response = (
+                capo_socialmessaging._operations.social_messaging.list_whats_app_username_suggestions.list_whats_app_username_suggestions(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("ListWhatsAppUsernameSuggestions")
+        )
+        input_: capo_socialmessaging.types.list_whats_app_username_suggestions_input.ListWhatsAppUsernameSuggestionsInput = {
+            "origination_phone_number_id": origination_phone_number_id
+        }
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -702,6 +812,76 @@ class LinkedWhatsAppPhoneNumberResource:
         response.response.close()
         return response.output
 
+    def update_whats_app_username(
+        self,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
+        username: "capo_socialmessaging.types.meta_whats_app_username.MetaWhatsAppUsername",
+        *,
+        config_overrides: Optional[SocialMessagingClientConfig] = None,
+        transfer_action: Optional[
+            "capo_socialmessaging.types.meta_whats_app_username_transfer_action.MetaWhatsAppUsernameTransferAction"
+        ] = None,
+    ) -> "capo_socialmessaging.types.update_whats_app_username_output.UpdateWhatsAppUsernameOutput":
+        """<p>Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+
+        Args:
+            origination_phone_number_id: <p>The unique identifier of the phone number to set the username for. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+            username: <p>The username to adopt. A username is 3 to 35 characters long and can contain only lowercase letters (a-z), digits (0-9), periods (.), and underscores (_). It must contain at least one letter, can't start or end with a period or contain two consecutive periods, can't start with <code>www</code>, and can't end with a domain suffix such as <code>.com</code>.</p> <p>Usernames are compared without regard to case. Meta can reject a username that meets these rules. If a Facebook Page or Instagram account already uses the username, you must link your phone number to that account first.</p>
+            transfer_action: <p>What to do when another phone number in the same business portfolio already uses the username. Valid values are <code>none</code> and <code>force_transfer</code>. With <code>none</code>, the default, the request fails. With <code>force_transfer</code>, the username moves from the other phone number to this one.</p>
+
+        Raises:
+            capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_socialmessaging.errors.validation_exception.ValidationException: <p>The request contains an invalid parameter value. </p>
+            capo_socialmessaging.errors.dependency_exception.DependencyException: <p>Thrown when performing an action because a dependency would be broken.</p>
+            capo_socialmessaging.errors.internal_service_exception.InternalServiceException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_socialmessaging.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the action are not valid.</p>
+            capo_socialmessaging.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource was not found.</p>
+            capo_socialmessaging.errors.throttled_request_exception.ThrottledRequestException: <p>The request was denied due to request throttling.</p>
+            capo_socialmessaging.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_socialmessaging.types.update_whats_app_username_input.UpdateWhatsAppUsernameInput]",
+        ) -> OperationResponse[
+            "capo_socialmessaging.types.update_whats_app_username_output.UpdateWhatsAppUsernameOutput"
+        ]:
+            import capo_socialmessaging._operations.social_messaging.update_whats_app_username
+
+            output, http_response = (
+                capo_socialmessaging._operations.social_messaging.update_whats_app_username.update_whats_app_username(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_socialmessaging.types.update_whats_app_username_input.UpdateWhatsAppUsernameInput",
+        ) -> dict[str, Any]:
+            import capo_socialmessaging.types.update_whats_app_username_input
+
+            return capo_socialmessaging.types.update_whats_app_username_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides,
+            OperationLogging("UpdateWhatsAppUsername", redact_input=_redact_input),
+        )
+        input_: capo_socialmessaging.types.update_whats_app_username_input.UpdateWhatsAppUsernameInput = {
+            "origination_phone_number_id": origination_phone_number_id,
+            "username": username,
+        }
+        if transfer_action is not None:
+            input_["transfer_action"] = transfer_action
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
 
 class AsyncLinkedWhatsAppPhoneNumberResource:
     def __init__(self, service: AsyncSocialMessagingClient) -> None:
@@ -806,6 +986,58 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
         input_: capo_socialmessaging.types.delete_whats_app_message_media_input.DeleteWhatsAppMessageMediaInput = {
             "media_id": media_id,
             "origination_phone_number_id": origination_phone_number_id,
+        }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def delete_whats_app_username(
+        self,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+    ) -> "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput":
+        """<p>Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+
+        Args:
+            origination_phone_number_id: <p>The unique identifier of the phone number whose username to delete. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+
+        Raises:
+            capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_socialmessaging.errors.validation_exception.ValidationException: <p>The request contains an invalid parameter value. </p>
+            capo_socialmessaging.errors.dependency_exception.DependencyException: <p>Thrown when performing an action because a dependency would be broken.</p>
+            capo_socialmessaging.errors.internal_service_exception.InternalServiceException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_socialmessaging.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the action are not valid.</p>
+            capo_socialmessaging.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource was not found.</p>
+            capo_socialmessaging.errors.throttled_request_exception.ThrottledRequestException: <p>The request was denied due to request throttling.</p>
+            capo_socialmessaging.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_socialmessaging.types.delete_whats_app_username_input.DeleteWhatsAppUsernameInput]",
+        ) -> AsyncOperationResponse[
+            "capo_socialmessaging.types.delete_whats_app_username_output.DeleteWhatsAppUsernameOutput"
+        ]:
+            import capo_socialmessaging._operations.social_messaging.delete_whats_app_username
+
+            (
+                output,
+                http_response,
+            ) = await capo_socialmessaging._operations.social_messaging.delete_whats_app_username.async_delete_whats_app_username(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("DeleteWhatsAppUsername")
+        )
+        input_: capo_socialmessaging.types.delete_whats_app_username_input.DeleteWhatsAppUsernameInput = {
+            "origination_phone_number_id": origination_phone_number_id
         }
 
         response = await aexecute_pipeline(
@@ -1017,6 +1249,58 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
             input_["destination_s3_presigned_url"] = destination_s3_presigned_url
         if destination_s3_file is not None:
             input_["destination_s3_file"] = destination_s3_file
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def list_whats_app_username_suggestions(
+        self,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+    ) -> "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput":
+        """<p>Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+
+        Args:
+            origination_phone_number_id: <p>The unique identifier of the phone number to list username suggestions for. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+
+        Raises:
+            capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_socialmessaging.errors.validation_exception.ValidationException: <p>The request contains an invalid parameter value. </p>
+            capo_socialmessaging.errors.dependency_exception.DependencyException: <p>Thrown when performing an action because a dependency would be broken.</p>
+            capo_socialmessaging.errors.internal_service_exception.InternalServiceException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_socialmessaging.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the action are not valid.</p>
+            capo_socialmessaging.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource was not found.</p>
+            capo_socialmessaging.errors.throttled_request_exception.ThrottledRequestException: <p>The request was denied due to request throttling.</p>
+            capo_socialmessaging.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_socialmessaging.types.list_whats_app_username_suggestions_input.ListWhatsAppUsernameSuggestionsInput]",
+        ) -> AsyncOperationResponse[
+            "capo_socialmessaging.types.list_whats_app_username_suggestions_output.ListWhatsAppUsernameSuggestionsOutput"
+        ]:
+            import capo_socialmessaging._operations.social_messaging.list_whats_app_username_suggestions
+
+            (
+                output,
+                http_response,
+            ) = await capo_socialmessaging._operations.social_messaging.list_whats_app_username_suggestions.async_list_whats_app_username_suggestions(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides, OperationLogging("ListWhatsAppUsernameSuggestions")
+        )
+        input_: capo_socialmessaging.types.list_whats_app_username_suggestions_input.ListWhatsAppUsernameSuggestionsInput = {
+            "origination_phone_number_id": origination_phone_number_id
+        }
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -1350,6 +1634,77 @@ class AsyncLinkedWhatsAppPhoneNumberResource:
             "id": id,
             "call_settings": call_settings,
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_whats_app_username(
+        self,
+        origination_phone_number_id: "capo_socialmessaging.types.whats_app_phone_number_id.WhatsAppPhoneNumberId",
+        username: "capo_socialmessaging.types.meta_whats_app_username.MetaWhatsAppUsername",
+        *,
+        config_overrides: Optional[AsyncSocialMessagingClientConfig] = None,
+        transfer_action: Optional[
+            "capo_socialmessaging.types.meta_whats_app_username_transfer_action.MetaWhatsAppUsernameTransferAction"
+        ] = None,
+    ) -> "capo_socialmessaging.types.update_whats_app_username_output.UpdateWhatsAppUsernameOutput":
+        """<p>Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp.</p> <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+
+        Args:
+            origination_phone_number_id: <p>The unique identifier of the phone number to set the username for. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+            username: <p>The username to adopt. A username is 3 to 35 characters long and can contain only lowercase letters (a-z), digits (0-9), periods (.), and underscores (_). It must contain at least one letter, can't start or end with a period or contain two consecutive periods, can't start with <code>www</code>, and can't end with a domain suffix such as <code>.com</code>.</p> <p>Usernames are compared without regard to case. Meta can reject a username that meets these rules. If a Facebook Page or Instagram account already uses the username, you must link your phone number to that account first.</p>
+            transfer_action: <p>What to do when another phone number in the same business portfolio already uses the username. Valid values are <code>none</code> and <code>force_transfer</code>. With <code>none</code>, the default, the request fails. With <code>force_transfer</code>, the username moves from the other phone number to this one.</p>
+
+        Raises:
+            capo_socialmessaging.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
+            capo_socialmessaging.errors.validation_exception.ValidationException: <p>The request contains an invalid parameter value. </p>
+            capo_socialmessaging.errors.dependency_exception.DependencyException: <p>Thrown when performing an action because a dependency would be broken.</p>
+            capo_socialmessaging.errors.internal_service_exception.InternalServiceException: <p>The request processing has failed because of an unknown error, exception, or failure.</p>
+            capo_socialmessaging.errors.invalid_parameters_exception.InvalidParametersException: <p>One or more parameters provided to the action are not valid.</p>
+            capo_socialmessaging.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource was not found.</p>
+            capo_socialmessaging.errors.throttled_request_exception.ThrottledRequestException: <p>The request was denied due to request throttling.</p>
+            capo_socialmessaging.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_socialmessaging.types.update_whats_app_username_input.UpdateWhatsAppUsernameInput]",
+        ) -> AsyncOperationResponse[
+            "capo_socialmessaging.types.update_whats_app_username_output.UpdateWhatsAppUsernameOutput"
+        ]:
+            import capo_socialmessaging._operations.social_messaging.update_whats_app_username
+
+            (
+                output,
+                http_response,
+            ) = await capo_socialmessaging._operations.social_messaging.update_whats_app_username.async_update_whats_app_username(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        def _redact_input(
+            input_: "capo_socialmessaging.types.update_whats_app_username_input.UpdateWhatsAppUsernameInput",
+        ) -> dict[str, Any]:
+            import capo_socialmessaging.types.update_whats_app_username_input
+
+            return capo_socialmessaging.types.update_whats_app_username_input.redact_sensitive(
+                input_
+            )
+
+        interceptors_, options_ = self._service.operation_options(
+            config_overrides,
+            OperationLogging("UpdateWhatsAppUsername", redact_input=_redact_input),
+        )
+        input_: capo_socialmessaging.types.update_whats_app_username_input.UpdateWhatsAppUsernameInput = {
+            "origination_phone_number_id": origination_phone_number_id,
+            "username": username,
+        }
+        if transfer_action is not None:
+            input_["transfer_action"] = transfer_action
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

@@ -306,6 +306,7 @@
 - [S3OutputLocation](s3_output_location.md)
 - [S3Uri](s3_uri.md)
 - [SessionConfiguration](session_configuration.md)
+- [SessionEndpointAuthToken](session_endpoint_auth_token.md)
 - [SessionId](session_id.md)
 - [SessionIdleTimeoutInMinutes](session_idle_timeout_in_minutes.md)
 - [SessionManagerToken](session_manager_token.md)

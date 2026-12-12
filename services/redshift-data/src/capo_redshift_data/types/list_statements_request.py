@@ -29,7 +29,7 @@ class ListStatementsRequest(TypedDict, closed=True):
     role_level: NotRequired["bool"]
     """<p>A value that filters which statements to return in the response. If true, all statements run by the caller's IAM role are returned. If false, only statements run by the caller's IAM role in the current IAM session are returned. The default is true. </p>"""
     database: NotRequired["capo_redshift_data.types.string.String"]
-    """<p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. </p>"""
+    """<p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>. </p>"""
     cluster_identifier: NotRequired[
         "capo_redshift_data.types.cluster_identifier_string.ClusterIdentifierString"
     ]

@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 class SearchFixturesRequest(TypedDict, closed=True):
     sport: "capo_elementalinference.types.data_source_sport.DataSourceSport"
-    """<p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures). </p>"""
+    """<p>The sport to search for fixtures. Valid values: </p> <ul> <li> <p>basketball</p> </li> <li> <p>american-football</p> </li> <li> <p>ice-hockey</p> </li> <li> <p>soccer</p> </li> </ul>"""
     start_date: "capo_elementalinference.types.fixture_date.FixtureDate"
     """<p>The first day of the search window, in UTC. The search includes fixtures that are scheduled on this day. </p> <p>Specify the date in ISO 8601 format, as <code>YYYY-MM-DD</code>. For example, 2026-03-14. </p>"""
     end_date: NotRequired["capo_elementalinference.types.fixture_date.FixtureDate"]

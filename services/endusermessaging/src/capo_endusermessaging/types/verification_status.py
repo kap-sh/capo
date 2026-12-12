@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Outcome of a ValidateNotifyCodeVerification request."""
+"""<p>The result of a ValidateNotifyCodeVerification request.</p>"""
 VerificationStatus: TypeAlias = Literal[
     "VALID",
     "INVALID",

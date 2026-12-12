@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ListTagsForResourceRequest(TypedDict, closed=True):
     arn: "capo_interconnect.types.amazon_resource_name.AmazonResourceName"
-    """<p>The resource ARN for which to list tags. </p>"""
+    """<p>The resource ARN for which to list tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

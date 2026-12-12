@@ -10,9 +10,9 @@ if TYPE_CHECKING:
 
 class FrequencyBandwidth(TypedDict, closed=True):
     value: "float"
-    """<p>Frequency bandwidth value. AWS Ground Station currently has the following bandwidth limitations:</p> <ul> <li> <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p> </li> <li> <p>For <code>AntennaDownlinkconfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> <li> <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> </ul>"""
+    """<p>Specifies the signal bandwidth value. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>"""
     units: "capo_groundstation.types.bandwidth_units.BandwidthUnits"
-    """<p>Frequency bandwidth units.</p>"""
+    """<p>Signal bandwidth units.</p>"""
 
 
 # --- restJson1 ser/de ---

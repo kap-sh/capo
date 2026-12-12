@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.tag_list
     import capo_ec2.types.trim_on_attach
     import capo_ec2.types.volume_attachment_list
+    import capo_ec2.types.volume_placement_response
     import capo_ec2.types.volume_state
     import capo_ec2.types.volume_type
 
@@ -46,6 +47,10 @@ class Volume(TypedDict, closed=True):
     """<p>The service provider that manages the volume.</p>"""
     volume_initialization_rate: NotRequired["capo_ec2.types.integer.Integer"]
     """<p>The Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate) specified for the volume during creation, in MiB/s. If no volume initialization rate was specified, the value is <code>null</code>.</p>"""
+    volume_placement: NotRequired[
+        "capo_ec2.types.volume_placement_response.VolumePlacementResponse"
+    ]
+    """<p>Reserved for future use.</p>"""
     volume_arn: NotRequired["capo_ec2.types.string.String"]
     """<p>The Amazon Resource Name (ARN) of the volume.</p>"""
     owner_id: NotRequired["capo_ec2.types.string.String"]
@@ -136,6 +141,12 @@ def serialize_ec2_query(
                 f"{key_prefix}VolumeInitializationRate",
                 str(value["volume_initialization_rate"]),
             )
+        )
+    if "volume_placement" in value:
+        import capo_ec2.types.volume_placement_response
+
+        capo_ec2.types.volume_placement_response.serialize_ec2_query(
+            value["volume_placement"], pairs, f"{key_prefix}VolumePlacement"
         )
     if "volume_arn" in value:
         pairs.append((f"{key_prefix}VolumeArn", str(value["volume_arn"])))
@@ -242,6 +253,15 @@ def deserialize_ec2_query(el: Element) -> Volume:
     if child_volume_initialization_rate is not None:
         out["volume_initialization_rate"] = int(
             child_volume_initialization_rate.text or ""
+        )
+    child_volume_placement = el.find("volumePlacement")
+    if child_volume_placement is not None:
+        import capo_ec2.types.volume_placement_response
+
+        out["volume_placement"] = (
+            capo_ec2.types.volume_placement_response.deserialize_ec2_query(
+                child_volume_placement
+            )
         )
     child_volume_arn = el.find("volumeArn")
     if child_volume_arn is not None:

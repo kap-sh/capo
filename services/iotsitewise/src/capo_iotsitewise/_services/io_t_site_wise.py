@@ -55,6 +55,7 @@ if TYPE_CHECKING:
     import capo_iotsitewise.types.application_name
     import capo_iotsitewise.types.application_summary
     import capo_iotsitewise.types.arn
+    import capo_iotsitewise.types.artifacts_persistence_configuration
     import capo_iotsitewise.types.asset_model_composite_model_definitions
     import capo_iotsitewise.types.asset_model_composite_model_summary
     import capo_iotsitewise.types.asset_model_composite_models
@@ -192,6 +193,8 @@ if TYPE_CHECKING:
     import capo_iotsitewise.types.delete_dataset_response
     import capo_iotsitewise.types.delete_files_after_import
     import capo_iotsitewise.types.delete_gateway_request
+    import capo_iotsitewise.types.delete_pipeline_execution_artifacts_request
+    import capo_iotsitewise.types.delete_pipeline_execution_artifacts_response
     import capo_iotsitewise.types.delete_pipeline_request
     import capo_iotsitewise.types.delete_pipeline_response
     import capo_iotsitewise.types.delete_portal_request
@@ -463,6 +466,9 @@ if TYPE_CHECKING:
     import capo_iotsitewise.types.query_statement
     import capo_iotsitewise.types.query_string
     import capo_iotsitewise.types.query_summary
+    import capo_iotsitewise.types.redrive_compute_node_name_list
+    import capo_iotsitewise.types.redrive_pipeline_execution_request
+    import capo_iotsitewise.types.redrive_pipeline_execution_response
     import capo_iotsitewise.types.resolution
     import capo_iotsitewise.types.resolve_to
     import capo_iotsitewise.types.resolve_to_resource_type
@@ -2528,6 +2534,9 @@ class IoTSiteWiseClient:
         environment_variables: Optional[
             "capo_iotsitewise.types.environment_variables_map.EnvironmentVariablesMap"
         ] = None,
+        artifacts_persistence_configuration: Optional[
+            "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+        ] = None,
         tags: Optional["capo_iotsitewise.types.tag_map.TagMap"] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
@@ -2540,6 +2549,7 @@ class IoTSiteWiseClient:
             pipeline_name: <p>The name of the pipeline to create. Must be unique within the workspace.</p>
             description: <p>A description of the pipeline.</p>
             environment_variables: <p>Environment variables shared across all compute nodes in the pipeline. Individual compute nodes can override these values with their own environment variables.</p>
+            artifacts_persistence_configuration: <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
             computations: <p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>
             tags: <p>A list of key-value pairs that contain metadata for the pipeline. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your AWS IoT SiteWise resources</a> in the AWS IoT SiteWise User Guide.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
@@ -2591,6 +2601,10 @@ class IoTSiteWiseClient:
             input_["description"] = description
         if environment_variables is not None:
             input_["environment_variables"] = environment_variables
+        if artifacts_persistence_configuration is not None:
+            input_["artifacts_persistence_configuration"] = (
+                artifacts_persistence_configuration
+            )
         if tags is not None:
             input_["tags"] = tags
         if client_token is None:
@@ -3564,6 +3578,69 @@ class IoTSiteWiseClient:
         input_: capo_iotsitewise.types.delete_pipeline_request.DeletePipelineRequest = {
             "workspace_name": workspace_name,
             "pipeline_name": pipeline_name,
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_pipeline_execution_artifacts(
+        self,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
+        pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
+        pipeline_execution_id: "capo_iotsitewise.types.id.ID",
+        *,
+        config_overrides: Optional[IoTSiteWiseClientConfig] = None,
+    ) -> "capo_iotsitewise.types.delete_pipeline_execution_artifacts_response.DeletePipelineExecutionArtifactsResponse":
+        """<p>Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends, including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns success with the current status. Calling it on an execution that is not FAILED returns a conflict error. Use DescribePipelineExecution to check the deletion status.</p>
+
+        Args:
+            workspace_name: <p>The name of the workspace.</p>
+            pipeline_name: <p>The name of the pipeline.</p>
+            pipeline_execution_id: <p>The unique identifier of the failed pipeline execution whose retained artifacts to delete.</p>
+
+        Raises:
+            capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
+            capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
+            capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
+            capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException: <p>The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters. Check your request and try again.</p>
+            capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException: <p>You've reached the quota for a resource. For example, this can occur if you're trying to associate more than the allowed number of child assets or attempting to create more than the allowed number of properties for an asset model.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource can't be found.</p>
+            capo_iotsitewise.errors.throttling_exception.ThrottlingException: <p>Your request exceeded a rate limit. For example, you might have exceeded the number of IoT SiteWise assets that can be created per second, the allowed number of messages per second, and so on.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            capo_iotsitewise.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Delete the retained artifacts of a failed pipeline execution
+            Starts deleting the retained artifacts of a FAILED pipeline execution. The status is DELETING until deletion finishes.
+
+            >>> client.delete_pipeline_execution_artifacts(workspace_name='my-workspace', pipeline_name='my-pipeline', pipeline_execution_id='a1b2c3d4-5678-90ab-cdef-111122223333')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iotsitewise.types.delete_pipeline_execution_artifacts_request.DeletePipelineExecutionArtifactsRequest]",
+        ) -> OperationResponse[
+            "capo_iotsitewise.types.delete_pipeline_execution_artifacts_response.DeletePipelineExecutionArtifactsResponse"
+        ]:
+            import capo_iotsitewise._operations.aws_io_t_site_wise.delete_pipeline_execution_artifacts
+
+            output, http_response = (
+                capo_iotsitewise._operations.aws_io_t_site_wise.delete_pipeline_execution_artifacts.delete_pipeline_execution_artifacts(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeletePipelineExecutionArtifacts")
+        )
+        input_: capo_iotsitewise.types.delete_pipeline_execution_artifacts_request.DeletePipelineExecutionArtifactsRequest = {
+            "workspace_name": workspace_name,
+            "pipeline_name": pipeline_name,
+            "pipeline_execution_id": pipeline_execution_id,
         }
 
         response = execute_pipeline(
@@ -5264,7 +5341,7 @@ class IoTSiteWiseClient:
             "capo_iotsitewise.types.describe_pipeline_execution_request_max_results_integer.DescribePipelineExecutionRequestMaxResultsInteger"
         ] = None,
     ) -> "capo_iotsitewise.types.describe_pipeline_execution_response.DescribePipelineExecutionResponse":
-        """<p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, and error details.</p>
+        """<p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, error details, and the lifecycle of retained execution artifacts.</p>
 
         Args:
             workspace_name: <p>The name of the workspace.</p>
@@ -10458,6 +10535,82 @@ class IoTSiteWiseClient:
         response.response.close()
         return response.output
 
+    def redrive_pipeline_execution(
+        self,
+        workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
+        pipeline_name: "capo_iotsitewise.types.resource_name.ResourceName",
+        pipeline_execution_id: "capo_iotsitewise.types.id.ID",
+        *,
+        config_overrides: Optional[IoTSiteWiseClientConfig] = None,
+        compute_node_names: Optional[
+            "capo_iotsitewise.types.redrive_compute_node_name_list.RedriveComputeNodeNameList"
+        ] = None,
+        client_token: Optional[
+            "capo_iotsitewise.types.client_token.ClientToken"
+        ] = None,
+    ) -> "capo_iotsitewise.types.redrive_pipeline_execution_response.RedrivePipelineExecutionResponse":
+        """<p>Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked by a failure run after their parents succeed. The execution keeps its inputs.</p> <p>When computeNodeNames is omitted, every compute node that is FAILED at the time of the call is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both cases the pipeline execution can be FAILED or RUNNING.</p> <p>A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained artifacts have expired, are being deleted or have been deleted returns a conflict error. Calling it when no compute node is FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run), returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the execution status.</p>
+
+        Args:
+            workspace_name: <p>The name of the workspace.</p>
+            pipeline_name: <p>The name of the pipeline.</p>
+            pipeline_execution_id: <p>The unique identifier of the pipeline execution to re-drive.</p>
+            compute_node_names: <p>The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.</p>
+            client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
+
+        Raises:
+            capo_iotsitewise.errors.access_denied_exception.AccessDeniedException: <p>Access is denied.</p>
+            capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
+            capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
+            capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException: <p>The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters. Check your request and try again.</p>
+            capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException: <p>You've reached the quota for a resource. For example, this can occur if you're trying to associate more than the allowed number of child assets or attempting to create more than the allowed number of properties for an asset model.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource can't be found.</p>
+            capo_iotsitewise.errors.throttling_exception.ThrottlingException: <p>Your request exceeded a rate limit. For example, you might have exceeded the number of IoT SiteWise assets that can be created per second, the allowed number of messages per second, and so on.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+            capo_iotsitewise.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Re-drive the failed compute nodes of a pipeline execution
+            Re-runs every compute node that is FAILED in the pipeline execution. Omit computeNodeNames to re-run all failed compute nodes.
+
+            >>> client.redrive_pipeline_execution(workspace_name='my-workspace', pipeline_name='my-pipeline', pipeline_execution_id='a1b2c3d4-5678-90ab-cdef-111122223333')
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_iotsitewise.types.redrive_pipeline_execution_request.RedrivePipelineExecutionRequest]",
+        ) -> OperationResponse[
+            "capo_iotsitewise.types.redrive_pipeline_execution_response.RedrivePipelineExecutionResponse"
+        ]:
+            import capo_iotsitewise._operations.aws_io_t_site_wise.redrive_pipeline_execution
+
+            output, http_response = (
+                capo_iotsitewise._operations.aws_io_t_site_wise.redrive_pipeline_execution.redrive_pipeline_execution(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("RedrivePipelineExecution")
+        )
+        input_: capo_iotsitewise.types.redrive_pipeline_execution_request.RedrivePipelineExecutionRequest = {
+            "workspace_name": workspace_name,
+            "pipeline_name": pipeline_name,
+            "pipeline_execution_id": pipeline_execution_id,
+        }
+        if compute_node_names is not None:
+            input_["compute_node_names"] = compute_node_names
+        if client_token is None:
+            client_token = str(uuid.uuid4())
+        input_["client_token"] = client_token
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def start_pipeline_execution(
         self,
         workspace_name: "capo_iotsitewise.types.workspace_name.WorkspaceName",
@@ -10473,6 +10626,9 @@ class IoTSiteWiseClient:
         execution_priority: Optional[
             "capo_iotsitewise.types.execution_priority.ExecutionPriority"
         ] = None,
+        execution_artifacts_persistence_configuration_overrides: Optional[
+            "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+        ] = None,
         client_token: Optional[
             "capo_iotsitewise.types.client_token.ClientToken"
         ] = None,
@@ -10485,6 +10641,7 @@ class IoTSiteWiseClient:
             execution_environment_variable_overrides: <p>Runtime environment variable overrides for the execution. Includes global variables that apply to all compute nodes and computeNodes for per-node overrides. These take the highest priority in the environment variable hierarchy.</p>
             execution_mount_overrides: <p>Runtime mount overrides for the execution. Overrides are merged by mount name into each listed compute node's task-defined mounts: a matching name replaces the task-defined mount, a new name adds a mount, and task-defined mounts not referenced remain unchanged. Compute nodes not listed use their task-defined mounts as-is.</p>
             execution_priority: <p>Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified.</p>
+            execution_artifacts_persistence_configuration_overrides: <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
             client_token: <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
 
         Raises:
@@ -10537,6 +10694,10 @@ class IoTSiteWiseClient:
             input_["execution_mount_overrides"] = execution_mount_overrides
         if execution_priority is not None:
             input_["execution_priority"] = execution_priority
+        if execution_artifacts_persistence_configuration_overrides is not None:
+            input_["execution_artifacts_persistence_configuration_overrides"] = (
+                execution_artifacts_persistence_configuration_overrides
+            )
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
@@ -11570,6 +11731,9 @@ class IoTSiteWiseClient:
         environment_variables: Optional[
             "capo_iotsitewise.types.environment_variables_map.EnvironmentVariablesMap"
         ] = None,
+        artifacts_persistence_configuration: Optional[
+            "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+        ] = None,
         computations: Optional[
             "capo_iotsitewise.types.compute_node_list.ComputeNodeList"
         ] = None,
@@ -11581,6 +11745,7 @@ class IoTSiteWiseClient:
             pipeline_name: <p>The name of the pipeline to update.</p>
             description: <p>A new description for the pipeline.</p>
             environment_variables: <p>Updated environment variables shared across all compute nodes.</p>
+            artifacts_persistence_configuration: <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
             computations: <p>Updated list of compute nodes forming the pipeline DAG.</p>
 
         Raises:
@@ -11629,6 +11794,10 @@ class IoTSiteWiseClient:
             input_["description"] = description
         if environment_variables is not None:
             input_["environment_variables"] = environment_variables
+        if artifacts_persistence_configuration is not None:
+            input_["artifacts_persistence_configuration"] = (
+                artifacts_persistence_configuration
+            )
         if computations is not None:
             input_["computations"] = computations
 
@@ -11830,6 +11999,7 @@ class IoTSiteWiseClient:
             capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException: <p>Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.</p>
             capo_iotsitewise.errors.internal_failure_exception.InternalFailureException: <p>IoT SiteWise can't process your request right now. Try again later.</p>
             capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException: <p>The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters. Check your request and try again.</p>
+            capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException: <p>You've reached the quota for a resource. For example, this can occur if you're trying to associate more than the allowed number of child assets or attempting to create more than the allowed number of properties for an asset model.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
             capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException: <p>The requested resource can't be found.</p>
             capo_iotsitewise.errors.throttling_exception.ThrottlingException: <p>Your request exceeded a rate limit. For example, you might have exceeded the number of IoT SiteWise assets that can be created per second, the allowed number of messages per second, and so on.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
             capo_iotsitewise.errors.UnknownServiceError: The service returned an error code this client does not model.

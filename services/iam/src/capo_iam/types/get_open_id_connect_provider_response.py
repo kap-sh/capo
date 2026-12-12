@@ -7,11 +7,11 @@ from typing_extensions import NotRequired, TypedDict
 from capo_iam._protocol.xml import Element
 
 if TYPE_CHECKING:
-    import capo_iam.types.arn_type
     import capo_iam.types.client_id_list_type
     import capo_iam.types.context_provider
     import capo_iam.types.date_type
     import capo_iam.types.identity_center_instance_arn_type
+    import capo_iam.types.identity_store_arn_type
     import capo_iam.types.open_id_connect_provider_url_type
     import capo_iam.types.tag_list_type
     import capo_iam.types.thumbprint_list_type
@@ -38,7 +38,9 @@ class GetOpenIDConnectProviderResponse(TypedDict, closed=True):
         "capo_iam.types.identity_center_instance_arn_type.identityCenterInstanceArnType"
     ]
     """<p>The Amazon Resource Name (ARN) of the IAM Identity Center instance associated with the IAM OIDC provider resource object.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p> <p>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.</p>"""
-    identity_store_arn: NotRequired["capo_iam.types.arn_type.arnType"]
+    identity_store_arn: NotRequired[
+        "capo_iam.types.identity_store_arn_type.identityStoreArnType"
+    ]
     """<p>The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.</p> <p>For the format, see <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p> <p>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.</p>"""
 
 

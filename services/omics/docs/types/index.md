@@ -282,6 +282,7 @@
 - [ListWorkflowVersionsResponse](list_workflow_versions_response.md)
 - [ListWorkflowsRequest](list_workflows_request.md)
 - [ListWorkflowsResponse](list_workflows_response.md)
+- [ManifestLogStream](manifest_log_stream.md)
 - [Md5](md5.md)
 - [MultipartReadSetUploadList](multipart_read_set_upload_list.md)
 - [MultipartReadSetUploadListItem](multipart_read_set_upload_list_item.md)

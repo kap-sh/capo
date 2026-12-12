@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_iotsitewise.types.artifacts_persistence_configuration
     import capo_iotsitewise.types.client_token
     import capo_iotsitewise.types.execution_environment_variables
     import capo_iotsitewise.types.execution_priority
@@ -30,6 +31,10 @@ class StartPipelineExecutionRequest(TypedDict, closed=True):
         "capo_iotsitewise.types.execution_priority.ExecutionPriority"
     ]
     """<p>Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified.</p>"""
+    execution_artifacts_persistence_configuration_overrides: NotRequired[
+        "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+    ]
+    """<p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>"""
     client_token: NotRequired["capo_iotsitewise.types.client_token.ClientToken"]
     """<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>"""
 
@@ -55,6 +60,14 @@ def serialize_json(value: StartPipelineExecutionRequest) -> dict:
         )
     if "execution_priority" in value:
         out["executionPriority"] = value["execution_priority"]
+    if "execution_artifacts_persistence_configuration_overrides" in value:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["executionArtifactsPersistenceConfigurationOverrides"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+                value["execution_artifacts_persistence_configuration_overrides"]
+            )
+        )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
@@ -80,6 +93,14 @@ def deserialize_json(data: dict) -> StartPipelineExecutionRequest:
         )
     if data.get("executionPriority") is not None:
         out["execution_priority"] = data["executionPriority"]
+    if data.get("executionArtifactsPersistenceConfigurationOverrides") is not None:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["execution_artifacts_persistence_configuration_overrides"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
+                data["executionArtifactsPersistenceConfigurationOverrides"]
+            )
+        )
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
     return out

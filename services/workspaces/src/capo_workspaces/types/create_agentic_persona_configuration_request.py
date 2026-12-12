@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.agent_enforced_policy_id
     import capo_workspaces.types.agentic_connector_id_list
     import capo_workspaces.types.agentic_context_id_list
+    import capo_workspaces.types.agentic_management_mode
     import capo_workspaces.types.agentic_model_id_list
     import capo_workspaces.types.agentic_persona_configuration_description
     import capo_workspaces.types.agentic_persona_configuration_name
@@ -45,6 +46,10 @@ class CreateAgenticPersonaConfigurationRequest(TypedDict, closed=True):
         "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId"
     ]
     """<p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>"""
+    agentic_management_mode: NotRequired[
+        "capo_workspaces.types.agentic_management_mode.AgenticManagementMode"
+    ]
+    """<p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p> <ul> <li> <p> <code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p> </li> <li> <p> <code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p> </li> </ul> <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p> <p>You can't change the management mode after you create the configuration.</p>"""
     tags: NotRequired["capo_workspaces.types.tag_list.TagList"]
     """<p>The tags to add to the persona configuration.</p>"""
 
@@ -84,6 +89,14 @@ def serialize_aws_json_1_1(value: CreateAgenticPersonaConfigurationRequest) -> d
         out["WorkspaceEnforcedPolicyId"] = value["workspace_enforced_policy_id"]
     if "agent_enforced_policy_id" in value:
         out["AgentEnforcedPolicyId"] = value["agent_enforced_policy_id"]
+    if "agentic_management_mode" in value:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["AgenticManagementMode"] = (
+            capo_workspaces.types.agentic_management_mode.serialize_aws_json_1_1(
+                value["agentic_management_mode"]
+            )
+        )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
@@ -133,6 +146,14 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAgenticPersonaConfigurationReq
         out["workspace_enforced_policy_id"] = data["WorkspaceEnforcedPolicyId"]
     if data.get("AgentEnforcedPolicyId") is not None:
         out["agent_enforced_policy_id"] = data["AgentEnforcedPolicyId"]
+    if data.get("AgenticManagementMode") is not None:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["agentic_management_mode"] = (
+            capo_workspaces.types.agentic_management_mode.deserialize_aws_json_1_1(
+                data["AgenticManagementMode"]
+            )
+        )
     if data.get("Tags") is not None:
         import capo_workspaces.types.tag_list
 
@@ -175,6 +196,14 @@ def serialize_cbor(value: CreateAgenticPersonaConfigurationRequest) -> dict:
         out["WorkspaceEnforcedPolicyId"] = value["workspace_enforced_policy_id"]
     if "agent_enforced_policy_id" in value:
         out["AgentEnforcedPolicyId"] = value["agent_enforced_policy_id"]
+    if "agentic_management_mode" in value:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["AgenticManagementMode"] = (
+            capo_workspaces.types.agentic_management_mode.serialize_cbor(
+                value["agentic_management_mode"]
+            )
+        )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
@@ -220,6 +249,14 @@ def deserialize_cbor(data: dict) -> CreateAgenticPersonaConfigurationRequest:
         out["workspace_enforced_policy_id"] = data["WorkspaceEnforcedPolicyId"]
     if data.get("AgentEnforcedPolicyId") is not None:
         out["agent_enforced_policy_id"] = data["AgentEnforcedPolicyId"]
+    if data.get("AgenticManagementMode") is not None:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["agentic_management_mode"] = (
+            capo_workspaces.types.agentic_management_mode.deserialize_cbor(
+                data["AgenticManagementMode"]
+            )
+        )
     if data.get("Tags") is not None:
         import capo_workspaces.types.tag_list
 

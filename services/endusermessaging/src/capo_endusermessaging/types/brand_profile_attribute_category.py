@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Category for the attribute. Validated against supported values at runtime (see FoodCourtConstants)."""
+"""<p>The category of the attribute. Specify one of the supported category values.</p>"""
 BrandProfileAttributeCategory: TypeAlias = str

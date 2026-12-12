@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The key of the tag. Tag keys are case-sensitive and must be unique per resource."""
+"""<p>The key of the tag. Tag keys are case sensitive.</p>"""
 TagKey: TypeAlias = str

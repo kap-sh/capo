@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""<p> Region name.</p>"""
+"""<p>Amazon Web Services Region name.</p>"""
 Region: TypeAlias = str

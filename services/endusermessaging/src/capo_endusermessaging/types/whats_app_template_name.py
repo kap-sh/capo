@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Meta-approved WhatsApp authentication template name. Character-class rules (lowercase letters, numbers, underscores) are enforced by the service."""
+"""<p>The name of a Meta-approved WhatsApp authentication template.</p>"""
 WhatsAppTemplateName: TypeAlias = str

@@ -18,7 +18,7 @@ class ListLayerVersionsRequest(TypedDict, closed=True):
     compatible_runtime: NotRequired["capo_lambda.types.runtime.Runtime"]
     """<p>A runtime identifier.</p> <p>The following list includes deprecated runtimes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels">Runtime use after deprecation</a>.</p> <p>For a list of all currently supported runtimes, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported">Supported runtimes</a>.</p>"""
     layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn"
-    """<p>The name or Amazon Resource Name (ARN) of the layer.</p>"""
+    """<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>"""
     marker: NotRequired["capo_lambda.types.string.String"]
     """<p>A pagination token returned by a previous call.</p>"""
     max_items: NotRequired["capo_lambda.types.max_layer_list_items.MaxLayerListItems"]

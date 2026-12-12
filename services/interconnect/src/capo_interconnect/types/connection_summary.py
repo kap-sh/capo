@@ -29,7 +29,7 @@ class ConnectionSummary(TypedDict, closed=True):
     bandwidth: "capo_interconnect.types.connection_bandwidth.ConnectionBandwidth"
     """<p>The bandwidth of the <a>Connection</a> </p>"""
     attach_point: "capo_interconnect.types.attach_point.AttachPoint"
-    """<p>The Attach Point to which the connection should be associated.</p>"""
+    """<p>The Attach Point to which the <a>Connection</a> should be associated.</p>"""
     environment_id: "capo_interconnect.types.environment_id.EnvironmentId"
     """<p>The <a>Environment</a> that this <a>Connection</a> is created on.</p>"""
     provider: "capo_interconnect.types.provider.Provider"
@@ -39,11 +39,11 @@ class ConnectionSummary(TypedDict, closed=True):
     type: "capo_interconnect.types.product_type.ProductType"
     """<p>The product variant supplied by this resource.</p>"""
     state: "capo_interconnect.types.connection_state.ConnectionState"
-    """<ul> <li> <p> <code>requested</code>: The initial state of a connection. The state will remain here until the Connection is accepted on the Partner portal.</p> </li> <li> <p> <code>pending</code>: The connection has been accepted and is being provisioned between AWS and the Partner.</p> </li> <li> <p> <code>available</code>: The connection has been fully provisioned between AWS and the Partner.</p> </li> <li> <p> <code>deleting</code>: The connection is being deleted.</p> </li> <li> <p> <code>deleted</code>: The connection has been deleted.</p> </li> <li> <p> <code>failed</code>: The connection has failed to be created.</p> </li> <li> <p> <code>updating</code>: The connection is being updated.</p> </li> </ul>"""
+    """<ul> <li> <p> <code>requested</code>: The initial state of a connection. The state will remain here until the Connection is accepted on the Partner portal.</p> </li> <li> <p> <code>pending</code>: The connection has been accepted and is being provisioned between Amazon Web Services and the Partner.</p> </li> <li> <p> <code>available</code>: The connection has been fully provisioned between Amazon Web Services and the Partner.</p> </li> <li> <p> <code>deleting</code>: The connection is being deleted.</p> </li> <li> <p> <code>deleted</code>: The connection has been deleted.</p> </li> <li> <p> <code>failed</code>: The connection has failed to be created.</p> </li> <li> <p> <code>updating</code>: The connection is being updated.</p> </li> </ul>"""
     shared_id: "capo_interconnect.types.connection_shared_id.ConnectionSharedId"
-    """<p>An identifier used by both AWS and the remote partner to identify the specific connection.</p>"""
+    """<p>An identifier used by both Amazon Web Services and the remote partner to identify the specific <a>Connection</a>.</p>"""
     billing_tier: NotRequired["capo_interconnect.types.billing_tier.BillingTier"]
-    """<p>The billing tier this connection is currently assigned.</p>"""
+    """<p>The billing tier this <a>Connection</a> is currently assigned.</p>"""
 
 
 # --- awsJson1_0 ser/de ---

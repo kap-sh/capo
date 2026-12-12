@@ -4,8 +4,8 @@ from typing import Literal, TypeAlias, cast
 
 ValidationExceptionReason: TypeAlias = Literal[
     "FIELD_VALIDATION_FAILED",
-    "INVALID_CA_SUBJECT",
     "INVALID_PERMISSION",
+    "INVALID_CA_SUBJECT",
     "INVALID_STATE",
     "MISMATCHED_CONNECTOR",
     "MISMATCHED_VPC",

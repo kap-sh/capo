@@ -9,6 +9,8 @@ if TYPE_CHECKING:
     import capo_datazone.types.domain_id
     import capo_datazone.types.environment_id
     import capo_datazone.types.granted_entity_input
+    import capo_datazone.types.subscribed_location
+    import capo_datazone.types.subscribed_principal_input
     import capo_datazone.types.subscription_target_id
 
 
@@ -29,6 +31,14 @@ class CreateSubscriptionGrantInput(TypedDict, closed=True):
     """<p>The names of the assets for which the subscription grant is created.</p>"""
     client_token: NotRequired["str"]
     """<p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>"""
+    subscribed_principal: NotRequired[
+        "capo_datazone.types.subscribed_principal_input.SubscribedPrincipalInput"
+    ]
+    """<p>The principal to which the subscription grant is given.</p>"""
+    subscribed_location: NotRequired[
+        "capo_datazone.types.subscribed_location.SubscribedLocation"
+    ]
+    """<p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -50,6 +60,22 @@ def serialize_json(value: CreateSubscriptionGrantInput) -> dict:
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
+    if "subscribed_principal" in value:
+        import capo_datazone.types.subscribed_principal_input
+
+        out["subscribedPrincipal"] = (
+            capo_datazone.types.subscribed_principal_input.serialize_json(
+                value["subscribed_principal"]
+            )
+        )
+    if "subscribed_location" in value:
+        import capo_datazone.types.subscribed_location
+
+        out["subscribedLocation"] = (
+            capo_datazone.types.subscribed_location.serialize_json(
+                value["subscribed_location"]
+            )
+        )
     return out
 
 
@@ -81,4 +107,20 @@ def deserialize_json(data: dict) -> CreateSubscriptionGrantInput:
         )
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
+    if data.get("subscribedPrincipal") is not None:
+        import capo_datazone.types.subscribed_principal_input
+
+        out["subscribed_principal"] = (
+            capo_datazone.types.subscribed_principal_input.deserialize_json(
+                data["subscribedPrincipal"]
+            )
+        )
+    if data.get("subscribedLocation") is not None:
+        import capo_datazone.types.subscribed_location
+
+        out["subscribed_location"] = (
+            capo_datazone.types.subscribed_location.deserialize_json(
+                data["subscribedLocation"]
+            )
+        )
     return out

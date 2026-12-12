@@ -625,6 +625,8 @@ if TYPE_CHECKING:
     import capo_datazone.types.stop_notebook_run_input
     import capo_datazone.types.stop_notebook_run_output
     import capo_datazone.types.subscribed_listing_inputs
+    import capo_datazone.types.subscribed_location
+    import capo_datazone.types.subscribed_principal_input
     import capo_datazone.types.subscribed_principal_inputs
     import capo_datazone.types.subscription_grant_creation_mode
     import capo_datazone.types.subscription_grant_id
@@ -2741,6 +2743,12 @@ class DataZoneClient:
             "capo_datazone.types.asset_target_names.AssetTargetNames"
         ] = None,
         client_token: Optional[str] = None,
+        subscribed_principal: Optional[
+            "capo_datazone.types.subscribed_principal_input.SubscribedPrincipalInput"
+        ] = None,
+        subscribed_location: Optional[
+            "capo_datazone.types.subscribed_location.SubscribedLocation"
+        ] = None,
     ) -> "capo_datazone.types.create_subscription_grant_output.CreateSubscriptionGrantOutput":
         """<p>Creates a subsscription grant in Amazon DataZone.</p>
 
@@ -2751,6 +2759,8 @@ class DataZoneClient:
             granted_entity: <p>The entity to which the subscription is to be granted.</p>
             asset_target_names: <p>The names of the assets for which the subscription grant is created.</p>
             client_token: <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
+            subscribed_principal: <p>The principal to which the subscription grant is given.</p>
+            subscribed_location: <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2777,8 +2787,20 @@ class DataZoneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_datazone.types.create_subscription_grant_output.CreateSubscriptionGrantOutput",
+        ) -> dict[str, Any]:
+            import capo_datazone.types.create_subscription_grant_output
+
+            return (
+                capo_datazone.types.create_subscription_grant_output.redact_sensitive(
+                    output
+                )
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreateSubscriptionGrant")
+            config_overrides,
+            OperationLogging("CreateSubscriptionGrant", redact_output=_redact_output),
         )
         input_: capo_datazone.types.create_subscription_grant_input.CreateSubscriptionGrantInput = {
             "domain_identifier": domain_identifier,
@@ -2792,6 +2814,10 @@ class DataZoneClient:
         if client_token is None:
             client_token = str(uuid.uuid4())
         input_["client_token"] = client_token
+        if subscribed_principal is not None:
+            input_["subscribed_principal"] = subscribed_principal
+        if subscribed_location is not None:
+            input_["subscribed_location"] = subscribed_location
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -2819,6 +2845,9 @@ class DataZoneClient:
         asset_scopes: Optional[
             "capo_datazone.types.accepted_asset_scopes.AcceptedAssetScopes"
         ] = None,
+        default_subscribed_location: Optional[
+            "capo_datazone.types.subscribed_location.SubscribedLocation"
+        ] = None,
     ) -> "capo_datazone.types.create_subscription_request_output.CreateSubscriptionRequestOutput":
         """<p>Creates a subscription request in Amazon DataZone.</p>
 
@@ -2831,6 +2860,7 @@ class DataZoneClient:
             metadata_forms: <p>The metadata form included in the subscription request.</p>
             asset_permissions: <p>The asset permissions of the subscription request.</p>
             asset_scopes: <p>The asset scopes of the subscription request.</p>
+            default_subscribed_location: <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
 
         Raises:
             capo_datazone.errors.access_denied_exception.AccessDeniedException: <p>You do not have sufficient access to perform this action.</p>
@@ -2903,6 +2933,8 @@ class DataZoneClient:
             input_["asset_permissions"] = asset_permissions
         if asset_scopes is not None:
             input_["asset_scopes"] = asset_scopes
+        if default_subscribed_location is not None:
+            input_["default_subscribed_location"] = default_subscribed_location
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -3837,8 +3869,20 @@ class DataZoneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_datazone.types.delete_subscription_grant_output.DeleteSubscriptionGrantOutput",
+        ) -> dict[str, Any]:
+            import capo_datazone.types.delete_subscription_grant_output
+
+            return (
+                capo_datazone.types.delete_subscription_grant_output.redact_sensitive(
+                    output
+                )
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("DeleteSubscriptionGrant")
+            config_overrides,
+            OperationLogging("DeleteSubscriptionGrant", redact_output=_redact_output),
         )
         input_: capo_datazone.types.delete_subscription_grant_input.DeleteSubscriptionGrantInput = {
             "domain_identifier": domain_identifier,
@@ -5257,8 +5301,18 @@ class DataZoneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_datazone.types.get_subscription_grant_output.GetSubscriptionGrantOutput",
+        ) -> dict[str, Any]:
+            import capo_datazone.types.get_subscription_grant_output
+
+            return capo_datazone.types.get_subscription_grant_output.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetSubscriptionGrant")
+            config_overrides,
+            OperationLogging("GetSubscriptionGrant", redact_output=_redact_output),
         )
         input_: capo_datazone.types.get_subscription_grant_input.GetSubscriptionGrantInput = {
             "domain_identifier": domain_identifier,
@@ -7984,6 +8038,9 @@ class DataZoneClient:
         owning_group_id: Optional[
             "capo_datazone.types.group_profile_id.GroupProfileId"
         ] = None,
+        requester_id: Optional[
+            "capo_datazone.types.user_profile_id.UserProfileId"
+        ] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
@@ -8003,6 +8060,7 @@ class DataZoneClient:
             owning_iam_principal_arn: <p>The ARN of the owning IAM principal.</p>
             owning_user_id: <p>The ID of the owning user.</p>
             owning_group_id: <p>The ID of the owning group.</p>
+            requester_id: <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
             sort_by: <p>Specifies the way of sorting the results of this action.</p>
             sort_order: <p>Specifies the sort order of this action.</p>
             max_results: <p>The maximum number of subscription grants to return in a single call to <code>ListSubscriptionGrants</code>. When the number of subscription grants to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListSubscriptionGrants</code> to list the next set of subscription grants.</p>
@@ -8032,8 +8090,18 @@ class DataZoneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_datazone.types.list_subscription_grants_output.ListSubscriptionGrantsOutput",
+        ) -> dict[str, Any]:
+            import capo_datazone.types.list_subscription_grants_output
+
+            return capo_datazone.types.list_subscription_grants_output.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("ListSubscriptionGrants")
+            config_overrides,
+            OperationLogging("ListSubscriptionGrants", redact_output=_redact_output),
         )
         input_: capo_datazone.types.list_subscription_grants_input.ListSubscriptionGrantsInput = {
             "domain_identifier": domain_identifier
@@ -8054,6 +8122,8 @@ class DataZoneClient:
             input_["owning_user_id"] = owning_user_id
         if owning_group_id is not None:
             input_["owning_group_id"] = owning_group_id
+        if requester_id is not None:
+            input_["requester_id"] = requester_id
         if sort_by is not None:
             input_["sort_by"] = sort_by
         if sort_order is not None:
@@ -8098,6 +8168,9 @@ class DataZoneClient:
         owning_group_id: Optional[
             "capo_datazone.types.group_profile_id.GroupProfileId"
         ] = None,
+        requester_id: Optional[
+            "capo_datazone.types.user_profile_id.UserProfileId"
+        ] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
@@ -8118,6 +8191,7 @@ class DataZoneClient:
                 owning_iam_principal_arn=owning_iam_principal_arn,
                 owning_user_id=owning_user_id,
                 owning_group_id=owning_group_id,
+                requester_id=requester_id,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 max_results=max_results,
@@ -8155,6 +8229,9 @@ class DataZoneClient:
         owning_group_id: Optional[
             "capo_datazone.types.group_profile_id.GroupProfileId"
         ] = None,
+        requester_id: Optional[
+            "capo_datazone.types.user_profile_id.UserProfileId"
+        ] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
@@ -8173,6 +8250,7 @@ class DataZoneClient:
             approver_project_id: <p>The identifier of the subscription request approver's project.</p>
             owning_user_id: <p>The ID of the owning user.</p>
             owning_group_id: <p>The ID of the owning group.</p>
+            requester_id: <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>
             sort_by: <p>Specifies the way to sort the results of this action.</p>
             sort_order: <p>Specifies the sort order for the results of this action.</p>
             max_results: <p>The maximum number of subscription requests to return in a single call to <code>ListSubscriptionRequests</code>. When the number of subscription requests to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListSubscriptionRequests</code> to list the next set of subscription requests.</p>
@@ -8234,6 +8312,8 @@ class DataZoneClient:
             input_["owning_user_id"] = owning_user_id
         if owning_group_id is not None:
             input_["owning_group_id"] = owning_group_id
+        if requester_id is not None:
+            input_["requester_id"] = requester_id
         if sort_by is not None:
             input_["sort_by"] = sort_by
         if sort_order is not None:
@@ -8275,6 +8355,9 @@ class DataZoneClient:
         owning_group_id: Optional[
             "capo_datazone.types.group_profile_id.GroupProfileId"
         ] = None,
+        requester_id: Optional[
+            "capo_datazone.types.user_profile_id.UserProfileId"
+        ] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
@@ -8294,6 +8377,7 @@ class DataZoneClient:
                 approver_project_id=approver_project_id,
                 owning_user_id=owning_user_id,
                 owning_group_id=owning_group_id,
+                requester_id=requester_id,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 max_results=max_results,
@@ -8334,6 +8418,9 @@ class DataZoneClient:
         approver_project_id: Optional[
             "capo_datazone.types.project_id.ProjectId"
         ] = None,
+        requester_id: Optional[
+            "capo_datazone.types.user_profile_id.UserProfileId"
+        ] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
@@ -8353,6 +8440,7 @@ class DataZoneClient:
             owning_user_id: <p>The ID of the owning user.</p>
             owning_group_id: <p>The ID of the owning group.</p>
             approver_project_id: <p>The identifier of the project for the subscription's approver.</p>
+            requester_id: <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.</p>
             sort_by: <p>Specifies the way in which the results of this action are to be sorted.</p>
             sort_order: <p>Specifies the sort order for the results of this action.</p>
             max_results: <p>The maximum number of subscriptions to return in a single call to <code>ListSubscriptions</code>. When the number of subscriptions to be listed is greater than the value of <code>MaxResults</code>, the response contains a <code>NextToken</code> value that you can use in a subsequent call to <code>ListSubscriptions</code> to list the next set of Subscriptions. </p>
@@ -8414,6 +8502,8 @@ class DataZoneClient:
             input_["owning_group_id"] = owning_group_id
         if approver_project_id is not None:
             input_["approver_project_id"] = approver_project_id
+        if requester_id is not None:
+            input_["requester_id"] = requester_id
         if sort_by is not None:
             input_["sort_by"] = sort_by
         if sort_order is not None:
@@ -8458,6 +8548,9 @@ class DataZoneClient:
         approver_project_id: Optional[
             "capo_datazone.types.project_id.ProjectId"
         ] = None,
+        requester_id: Optional[
+            "capo_datazone.types.user_profile_id.UserProfileId"
+        ] = None,
         sort_by: Optional["capo_datazone.types.sort_key.SortKey"] = None,
         sort_order: Optional["capo_datazone.types.sort_order.SortOrder"] = None,
         max_results: Optional["capo_datazone.types.max_results.MaxResults"] = None,
@@ -8478,6 +8571,7 @@ class DataZoneClient:
                 owning_user_id=owning_user_id,
                 owning_group_id=owning_group_id,
                 approver_project_id=approver_project_id,
+                requester_id=requester_id,
                 sort_by=sort_by,
                 sort_order=sort_order,
                 max_results=max_results,
@@ -11579,8 +11673,20 @@ class DataZoneClient:
             )
             return OperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_datazone.types.update_subscription_grant_status_output.UpdateSubscriptionGrantStatusOutput",
+        ) -> dict[str, Any]:
+            import capo_datazone.types.update_subscription_grant_status_output
+
+            return capo_datazone.types.update_subscription_grant_status_output.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("UpdateSubscriptionGrantStatus")
+            config_overrides,
+            OperationLogging(
+                "UpdateSubscriptionGrantStatus", redact_output=_redact_output
+            ),
         )
         input_: capo_datazone.types.update_subscription_grant_status_input.UpdateSubscriptionGrantStatusInput = {
             "domain_identifier": domain_identifier,

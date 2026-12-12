@@ -103,6 +103,9 @@ from .malformed_policy_document_exception import (
 from .master_cannot_leave_organization_exception import (
     MasterCannotLeaveOrganizationException as MasterCannotLeaveOrganizationException,
 )
+from .one_time_passcode_resend_cooldown_exception import (
+    OneTimePasscodeResendCooldownException as OneTimePasscodeResendCooldownException,
+)
 from .organization_not_empty_exception import (
     OrganizationNotEmptyException as OrganizationNotEmptyException,
 )

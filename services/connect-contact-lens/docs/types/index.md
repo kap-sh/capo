@@ -1,5 +1,9 @@
 # Types
 
+- [AutomatedInteractionSummary](automated_interaction_summary.md)
+- [AutomatedInteractionSummaryContent](automated_interaction_summary_content.md)
+- [AutomatedInteractionSummaryFailureCode](automated_interaction_summary_failure_code.md)
+- [AutomatedInteractionSummaryStatus](automated_interaction_summary_status.md)
 - [Categories](categories.md)
 - [CategoriesAttributeAndCondition](categories_attribute_and_condition.md)
 - [CategoriesAttributeFilter](categories_attribute_filter.md)
@@ -17,7 +21,9 @@
 - [ExtractionDefinitionDisplayLabel](extraction_definition_display_label.md)
 - [ExtractionDefinitionId](extraction_definition_id.md)
 - [ExtractionDefinitionName](extraction_definition_name.md)
+- [InputType](input_type.md)
 - [InstanceId](instance_id.md)
+- [InteractionStage](interaction_stage.md)
 - [IssueDetected](issue_detected.md)
 - [IssuesDetected](issues_detected.md)
 - [LanguageCode](language_code.md)

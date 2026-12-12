@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.created_by
     import capo_datazone.types.domain_id
     import capo_datazone.types.subscribed_listing
+    import capo_datazone.types.subscribed_location
     import capo_datazone.types.subscribed_principal
     import capo_datazone.types.subscription_id
     import capo_datazone.types.subscription_request_id
@@ -44,6 +45,10 @@ class CancelSubscriptionOutput(TypedDict, closed=True):
     """<p>The unique ID of the subscripton request for the subscription that is being cancelled.</p>"""
     retain_permissions: NotRequired["bool"]
     """<p>Specifies whether the permissions to the asset are retained after the subscription is cancelled.</p>"""
+    default_subscribed_location: NotRequired[
+        "capo_datazone.types.subscribed_location.SubscribedLocation"
+    ]
+    """<p>The default location in which grants for this subscription are fulfilled.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -85,6 +90,14 @@ def serialize_json(value: CancelSubscriptionOutput) -> dict:
         out["subscriptionRequestId"] = value["subscription_request_id"]
     if "retain_permissions" in value:
         out["retainPermissions"] = value["retain_permissions"]
+    if "default_subscribed_location" in value:
+        import capo_datazone.types.subscribed_location
+
+        out["defaultSubscribedLocation"] = (
+            capo_datazone.types.subscribed_location.serialize_json(
+                value["default_subscribed_location"]
+            )
+        )
     return out
 
 
@@ -162,6 +175,14 @@ def deserialize_json(data: dict) -> CancelSubscriptionOutput:
         out["subscription_request_id"] = data["subscriptionRequestId"]
     if data.get("retainPermissions") is not None:
         out["retain_permissions"] = data["retainPermissions"]
+    if data.get("defaultSubscribedLocation") is not None:
+        import capo_datazone.types.subscribed_location
+
+        out["default_subscribed_location"] = (
+            capo_datazone.types.subscribed_location.deserialize_json(
+                data["defaultSubscribedLocation"]
+            )
+        )
     return out
 
 

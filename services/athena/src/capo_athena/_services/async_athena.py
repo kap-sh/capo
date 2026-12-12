@@ -916,8 +916,20 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_athena.types.create_presigned_notebook_url_response.CreatePresignedNotebookUrlResponse",
+        ) -> dict[str, Any]:
+            import capo_athena.types.create_presigned_notebook_url_response
+
+            return capo_athena.types.create_presigned_notebook_url_response.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("CreatePresignedNotebookUrl")
+            config_overrides,
+            OperationLogging(
+                "CreatePresignedNotebookUrl", redact_output=_redact_output
+            ),
         )
         input_: capo_athena.types.create_presigned_notebook_url_request.CreatePresignedNotebookUrlRequest = {
             "session_id": session_id
@@ -2327,8 +2339,18 @@ class AsyncAthenaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
+        def _redact_output(
+            output: "capo_athena.types.get_session_endpoint_response.GetSessionEndpointResponse",
+        ) -> dict[str, Any]:
+            import capo_athena.types.get_session_endpoint_response
+
+            return capo_athena.types.get_session_endpoint_response.redact_sensitive(
+                output
+            )
+
         interceptors_, options_ = self.operation_options(
-            config_overrides, OperationLogging("GetSessionEndpoint")
+            config_overrides,
+            OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )
         input_: capo_athena.types.get_session_endpoint_request.GetSessionEndpointRequest = {
             "session_id": session_id

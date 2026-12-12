@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The value of the tag associated with the tag key. May be an empty string."""
+"""<p>The value of the tag associated with the tag key.</p>"""
 TagValue: TypeAlias = str

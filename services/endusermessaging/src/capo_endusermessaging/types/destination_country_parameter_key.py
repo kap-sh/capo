@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Key of a `DestinationCountryParameters` map entry. Up to 64 non-whitespace characters."""
+"""<p>The key of a destination country parameter.</p>"""
 DestinationCountryParameterKey: TypeAlias = str

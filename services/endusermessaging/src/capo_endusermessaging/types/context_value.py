@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Caller-supplied context value. Blank space is not allowed at the front or end."""
+"""<p>A value in the context that you supply. The value can't start or end with a space.</p>"""
 ContextValue: TypeAlias = str

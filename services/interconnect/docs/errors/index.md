@@ -1,6 +1,7 @@
 # Errors
 
 - [AccessDeniedException](AccessDeniedException.md)
+- [ConflictException](ConflictException.md)
 - [DeserializationError](DeserializationError.md)
 - [InterconnectClientException](InterconnectClientException.md)
 - [InterconnectError](InterconnectError.md)

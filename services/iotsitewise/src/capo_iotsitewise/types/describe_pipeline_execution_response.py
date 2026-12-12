@@ -9,6 +9,8 @@ from capo_iotsitewise.errors import DeserializationError
 if TYPE_CHECKING:
     import datetime
 
+    import capo_iotsitewise.types.artifacts_persistence_configuration
+    import capo_iotsitewise.types.artifacts_persistence_status
     import capo_iotsitewise.types.compute_node_execution_details_list
     import capo_iotsitewise.types.execution_environment_variables
     import capo_iotsitewise.types.execution_priority
@@ -46,6 +48,16 @@ class DescribePipelineExecutionResponse(TypedDict, closed=True):
         "capo_iotsitewise.types.execution_priority.ExecutionPriority"
     ]
     """<p>Scheduling priority for the execution. When not specified, defaults to lowest priority.</p>"""
+    artifacts_persistence_configuration: NotRequired[
+        "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+    ]
+    """<p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>"""
+    artifacts_persistence_status: NotRequired[
+        "capo_iotsitewise.types.artifacts_persistence_status.ArtifactsPersistenceStatus"
+    ]
+    """<p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>"""
+    artifacts_persistence_expires_at: NotRequired["datetime.datetime"]
+    """<p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>"""
     compute_node_execution_details: "capo_iotsitewise.types.compute_node_execution_details_list.ComputeNodeExecutionDetailsList"
     """<p>A list of compute node execution details within this pipeline execution.</p>"""
     next_token: NotRequired["capo_iotsitewise.types.pagination_token.PaginationToken"]
@@ -93,6 +105,30 @@ def serialize_json(value: DescribePipelineExecutionResponse) -> dict:
         )
     if "execution_priority" in value:
         out["executionPriority"] = value["execution_priority"]
+    if "artifacts_persistence_configuration" in value:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifactsPersistenceConfiguration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+                value["artifacts_persistence_configuration"]
+            )
+        )
+    if "artifacts_persistence_status" in value:
+        import capo_iotsitewise.types.artifacts_persistence_status
+
+        out["artifactsPersistenceStatus"] = (
+            capo_iotsitewise.types.artifacts_persistence_status.serialize_json(
+                value["artifacts_persistence_status"]
+            )
+        )
+    if "artifacts_persistence_expires_at" in value:
+        import capo_iotsitewise.types._prelude.timestamp
+
+        out["artifactsPersistenceExpiresAt"] = (
+            capo_iotsitewise.types._prelude.timestamp.serialize_json(
+                value["artifacts_persistence_expires_at"]
+            )
+        )
     import capo_iotsitewise.types.compute_node_execution_details_list
 
     out["computeNodeExecutionDetails"] = (
@@ -167,6 +203,30 @@ def deserialize_json(data: dict) -> DescribePipelineExecutionResponse:
         )
     if data.get("executionPriority") is not None:
         out["execution_priority"] = data["executionPriority"]
+    if data.get("artifactsPersistenceConfiguration") is not None:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifacts_persistence_configuration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
+                data["artifactsPersistenceConfiguration"]
+            )
+        )
+    if data.get("artifactsPersistenceStatus") is not None:
+        import capo_iotsitewise.types.artifacts_persistence_status
+
+        out["artifacts_persistence_status"] = (
+            capo_iotsitewise.types.artifacts_persistence_status.deserialize_json(
+                data["artifactsPersistenceStatus"]
+            )
+        )
+    if data.get("artifactsPersistenceExpiresAt") is not None:
+        import capo_iotsitewise.types._prelude.timestamp
+
+        out["artifacts_persistence_expires_at"] = (
+            capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+                data["artifactsPersistenceExpiresAt"]
+            )
+        )
     if data.get("computeNodeExecutionDetails") is not None:
         import capo_iotsitewise.types.compute_node_execution_details_list
 

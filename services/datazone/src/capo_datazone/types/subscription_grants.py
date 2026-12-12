@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.datazone#SubscriptionGrants``."""
 
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TYPE_CHECKING, Any, TypeAlias
 
 if TYPE_CHECKING:
     import capo_datazone.types.subscription_grant_summary
@@ -31,3 +31,12 @@ def deserialize_json(data: list) -> SubscriptionGrants:
             capo_datazone.types.subscription_grant_summary.deserialize_json(item)
         )
     return out
+
+
+def redact_sensitive(value: SubscriptionGrants) -> list[Any]:
+    import capo_datazone.types.subscription_grant_summary
+
+    return [
+        capo_datazone.types.subscription_grant_summary.redact_sensitive(item)
+        for item in value
+    ]

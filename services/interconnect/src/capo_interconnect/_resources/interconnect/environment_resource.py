@@ -50,6 +50,7 @@ class EnvironmentResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -113,7 +114,7 @@ class EnvironmentResource:
         provider: Optional["capo_interconnect.types.provider.Provider"] = None,
         location: Optional["capo_interconnect.types.location.Location"] = None,
     ) -> "capo_interconnect.types.list_environments_response.ListEnvironmentsResponse":
-        """<p>Lists all of the environments that can produce connections that will land in the called AWS region.</p>
+        """<p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
 
         Args:
             max_results: <p>The max number of list results in a single paginated response.</p>
@@ -123,6 +124,7 @@ class EnvironmentResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -201,6 +203,7 @@ class AsyncEnvironmentResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -266,7 +269,7 @@ class AsyncEnvironmentResource:
         provider: Optional["capo_interconnect.types.provider.Provider"] = None,
         location: Optional["capo_interconnect.types.location.Location"] = None,
     ) -> "capo_interconnect.types.list_environments_response.ListEnvironmentsResponse":
-        """<p>Lists all of the environments that can produce connections that will land in the called AWS region.</p>
+        """<p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
 
         Args:
             max_results: <p>The max number of list results in a single paginated response.</p>
@@ -276,6 +279,7 @@ class AsyncEnvironmentResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>

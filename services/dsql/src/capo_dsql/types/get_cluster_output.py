@@ -7,13 +7,18 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_dsql.types.cluster_arn
     import capo_dsql.types.cluster_creation_time
+    import capo_dsql.types.cluster_deletion_time
     import capo_dsql.types.cluster_id
+    import capo_dsql.types.cluster_source_details
     import capo_dsql.types.cluster_status
+    import capo_dsql.types.cluster_status_reason
+    import capo_dsql.types.creation_progress_percent
     import capo_dsql.types.deletion_protection_enabled
     import capo_dsql.types.encryption_details
     import capo_dsql.types.endpoint
     import capo_dsql.types.metric_group_response_list
     import capo_dsql.types.multi_region_properties
+    import capo_dsql.types.recovery_details
     import capo_dsql.types.tag_map
 
 
@@ -30,6 +35,10 @@ class GetClusterOutput(TypedDict, closed=True):
         "capo_dsql.types.deletion_protection_enabled.DeletionProtectionEnabled"
     )
     """<p>Whether deletion protection is enabled in this cluster.</p>"""
+    deletion_time: NotRequired[
+        "capo_dsql.types.cluster_deletion_time.ClusterDeletionTime"
+    ]
+    """<p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>"""
     multi_region_properties: NotRequired[
         "capo_dsql.types.multi_region_properties.MultiRegionProperties"
     ]
@@ -41,6 +50,18 @@ class GetClusterOutput(TypedDict, closed=True):
     """<p>The current encryption configuration details for the cluster.</p>"""
     endpoint: NotRequired["capo_dsql.types.endpoint.Endpoint"]
     """<p>The connection endpoint for the cluster.</p>"""
+    recovery_details: NotRequired["capo_dsql.types.recovery_details.RecoveryDetails"]
+    """<p>The point-in-time recovery settings and recovery window of the cluster.</p>"""
+    source: NotRequired["capo_dsql.types.cluster_source_details.ClusterSourceDetails"]
+    """<p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>"""
+    creation_progress_percent: NotRequired[
+        "capo_dsql.types.creation_progress_percent.CreationProgressPercent"
+    ]
+    """<p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>"""
+    status_reason: NotRequired[
+        "capo_dsql.types.cluster_status_reason.ClusterStatusReason"
+    ]
+    """<p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>"""
     metric_groups: NotRequired[
         "capo_dsql.types.metric_group_response_list.MetricGroupResponseList"
     ]
@@ -61,6 +82,12 @@ def serialize_json(value: GetClusterOutput) -> dict:
         value["creation_time"]
     )
     out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
+    if "deletion_time" in value:
+        import capo_dsql.types.cluster_deletion_time
+
+        out["deletionTime"] = capo_dsql.types.cluster_deletion_time.serialize_json(
+            value["deletion_time"]
+        )
     if "multi_region_properties" in value:
         import capo_dsql.types.multi_region_properties
 
@@ -81,6 +108,26 @@ def serialize_json(value: GetClusterOutput) -> dict:
         )
     if "endpoint" in value:
         out["endpoint"] = value["endpoint"]
+    if "recovery_details" in value:
+        import capo_dsql.types.recovery_details
+
+        out["recoveryDetails"] = capo_dsql.types.recovery_details.serialize_json(
+            value["recovery_details"]
+        )
+    if "source" in value:
+        import capo_dsql.types.cluster_source_details
+
+        out["source"] = capo_dsql.types.cluster_source_details.serialize_json(
+            value["source"]
+        )
+    if "creation_progress_percent" in value:
+        out["creationProgressPercent"] = value["creation_progress_percent"]
+    if "status_reason" in value:
+        import capo_dsql.types.cluster_status_reason
+
+        out["statusReason"] = capo_dsql.types.cluster_status_reason.serialize_json(
+            value["status_reason"]
+        )
     if "metric_groups" in value:
         import capo_dsql.types.metric_group_response_list
 
@@ -124,6 +171,12 @@ def deserialize_json(data: dict) -> GetClusterOutput:
         out["deletion_protection_enabled"] = data["deletionProtectionEnabled"]
     else:
         out["deletion_protection_enabled"] = False
+    if data.get("deletionTime") is not None:
+        import capo_dsql.types.cluster_deletion_time
+
+        out["deletion_time"] = capo_dsql.types.cluster_deletion_time.deserialize_json(
+            data["deletionTime"]
+        )
     if data.get("multiRegionProperties") is not None:
         import capo_dsql.types.multi_region_properties
 
@@ -144,6 +197,26 @@ def deserialize_json(data: dict) -> GetClusterOutput:
         )
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
+    if data.get("recoveryDetails") is not None:
+        import capo_dsql.types.recovery_details
+
+        out["recovery_details"] = capo_dsql.types.recovery_details.deserialize_json(
+            data["recoveryDetails"]
+        )
+    if data.get("source") is not None:
+        import capo_dsql.types.cluster_source_details
+
+        out["source"] = capo_dsql.types.cluster_source_details.deserialize_json(
+            data["source"]
+        )
+    if data.get("creationProgressPercent") is not None:
+        out["creation_progress_percent"] = data["creationProgressPercent"]
+    if data.get("statusReason") is not None:
+        import capo_dsql.types.cluster_status_reason
+
+        out["status_reason"] = capo_dsql.types.cluster_status_reason.deserialize_json(
+            data["statusReason"]
+        )
     if data.get("metricGroups") is not None:
         import capo_dsql.types.metric_group_response_list
 

@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Brand profile lifecycle status. Exposed on brand profile API responses (Get, List, Create, Update)."""
+"""<p>The lifecycle status of a brand profile.</p>"""
 Status: TypeAlias = Literal[
     "ACTIVE",
     "BLOCKED",

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""OTP code submitted by the end user for validation."""
+"""<p>The code that the recipient submitted for validation.</p>"""
 VerificationCode: TypeAlias = str

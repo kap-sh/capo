@@ -119,6 +119,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.dependency_discovery_input
     import capo_resiliencehubv2.types.dependency_summary
     import capo_resiliencehubv2.types.dev_ops_agent_configuration
+    import capo_resiliencehubv2.types.enablement_status
     import capo_resiliencehubv2.types.entity_description
     import capo_resiliencehubv2.types.entity_id
     import capo_resiliencehubv2.types.entity_label
@@ -133,6 +134,10 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.get_failure_mode_finding_response
     import capo_resiliencehubv2.types.get_policy_request
     import capo_resiliencehubv2.types.get_policy_response
+    import capo_resiliencehubv2.types.get_resilience_score_request
+    import capo_resiliencehubv2.types.get_resilience_score_response
+    import capo_resiliencehubv2.types.get_scoring_configuration_request
+    import capo_resiliencehubv2.types.get_scoring_configuration_response
     import capo_resiliencehubv2.types.get_service_request
     import capo_resiliencehubv2.types.get_service_response
     import capo_resiliencehubv2.types.get_system_request
@@ -178,6 +183,8 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.list_service_events_response
     import capo_resiliencehubv2.types.list_service_functions_request
     import capo_resiliencehubv2.types.list_service_functions_response
+    import capo_resiliencehubv2.types.list_service_score_events_request
+    import capo_resiliencehubv2.types.list_service_score_events_response
     import capo_resiliencehubv2.types.list_service_topology_edges_request
     import capo_resiliencehubv2.types.list_service_topology_edges_response
     import capo_resiliencehubv2.types.list_services_request
@@ -219,6 +226,8 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.policy_event
     import capo_resiliencehubv2.types.policy_event_type_list
     import capo_resiliencehubv2.types.policy_summary
+    import capo_resiliencehubv2.types.put_scoring_configuration_request
+    import capo_resiliencehubv2.types.put_scoring_configuration_response
     import capo_resiliencehubv2.types.put_test_sources_request
     import capo_resiliencehubv2.types.put_test_sources_response
     import capo_resiliencehubv2.types.query_granularity
@@ -229,6 +238,9 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.resource_configuration
     import capo_resiliencehubv2.types.resource_list
     import capo_resiliencehubv2.types.resource_type_filter_list
+    import capo_resiliencehubv2.types.score_thresholds
+    import capo_resiliencehubv2.types.scoring_configuration_scope
+    import capo_resiliencehubv2.types.scoring_signals
     import capo_resiliencehubv2.types.service_event
     import capo_resiliencehubv2.types.service_event_type_list
     import capo_resiliencehubv2.types.service_function
@@ -236,6 +248,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.service_owned_arn
     import capo_resiliencehubv2.types.service_report_configuration
     import capo_resiliencehubv2.types.service_resource
+    import capo_resiliencehubv2.types.service_score_event
     import capo_resiliencehubv2.types.service_summary
     import capo_resiliencehubv2.types.service_topology_edge_summary
     import capo_resiliencehubv2.types.sort_order
@@ -1852,6 +1865,108 @@ class Asyncresiliencehubv2Client:
         input_: capo_resiliencehubv2.types.get_policy_request.GetPolicyRequest = {
             "policy_arn": policy_arn
         }
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_resilience_score(
+        self,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
+        *,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+        signals: Optional[
+            "capo_resiliencehubv2.types.scoring_signals.ScoringSignals"
+        ] = None,
+        score_thresholds: Optional[
+            "capo_resiliencehubv2.types.score_thresholds.ScoreThresholds"
+        ] = None,
+    ) -> "capo_resiliencehubv2.types.get_resilience_score_response.GetResilienceScoreResponse":
+        """<p>Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.</p>
+
+        Args:
+            service_arn: <p>The ARN of the service to retrieve the score for.</p>
+            signals: <p>The signal settings of a proposed scoring configuration to preview.</p>
+            score_thresholds: <p>The score thresholds of a proposed scoring configuration to preview.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found.</p>
+            capo_resiliencehubv2.errors.throttling_exception.ThrottlingException: <p>Too many requests — rate limit exceeded.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_resiliencehubv2.types.get_resilience_score_request.GetResilienceScoreRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_resiliencehubv2.types.get_resilience_score_response.GetResilienceScoreResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.get_resilience_score
+
+            (
+                output,
+                http_response,
+            ) = await capo_resiliencehubv2._operations.ngrh_service_core.get_resilience_score.async_get_resilience_score(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetResilienceScore")
+        )
+        input_: capo_resiliencehubv2.types.get_resilience_score_request.GetResilienceScoreRequest = {
+            "service_arn": service_arn
+        }
+        if signals is not None:
+            input_["signals"] = signals
+        if score_thresholds is not None:
+            input_["score_thresholds"] = score_thresholds
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def get_scoring_configuration(
+        self, *, config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None
+    ) -> "capo_resiliencehubv2.types.get_scoring_configuration_response.GetScoringConfigurationResponse":
+        """<p>Retrieves the active resilience scoring configuration for your account.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_resiliencehubv2.types.get_scoring_configuration_request.GetScoringConfigurationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_resiliencehubv2.types.get_scoring_configuration_response.GetScoringConfigurationResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.get_scoring_configuration
+
+            (
+                output,
+                http_response,
+            ) = await capo_resiliencehubv2._operations.ngrh_service_core.get_scoring_configuration.async_get_scoring_configuration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetScoringConfiguration")
+        )
+        input_: capo_resiliencehubv2.types.get_scoring_configuration_request.GetScoringConfigurationRequest = {}
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),
@@ -3999,6 +4114,103 @@ class Asyncresiliencehubv2Client:
                 break
             _token = _next_token
 
+    async def list_service_score_events(
+        self,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
+        *,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+        start_time: Optional[datetime.datetime] = None,
+        end_time: Optional[datetime.datetime] = None,
+        max_results: Optional[
+            "capo_resiliencehubv2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
+    ) -> "capo_resiliencehubv2.types.list_service_score_events_response.ListServiceScoreEventsResponse":
+        """<p>Lists score events for a service.</p>
+
+        Args:
+            service_arn: <p>The ARN of the service to list score events for.</p>
+            start_time: <p>The start time for filtering events.</p>
+            end_time: <p>The end time for filtering events.</p>
+            max_results: <p>The maximum number of events to return, from 1 to 100. The default is 100.</p>
+            next_token: <p>The token for the next page of results.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.resource_not_found_exception.ResourceNotFoundException: <p>Resource not found.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_resiliencehubv2.types.list_service_score_events_request.ListServiceScoreEventsRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_resiliencehubv2.types.list_service_score_events_response.ListServiceScoreEventsResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.list_service_score_events
+
+            (
+                output,
+                http_response,
+            ) = await capo_resiliencehubv2._operations.ngrh_service_core.list_service_score_events.async_list_service_score_events(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("ListServiceScoreEvents")
+        )
+        input_: capo_resiliencehubv2.types.list_service_score_events_request.ListServiceScoreEventsRequest = {
+            "service_arn": service_arn
+        }
+        if start_time is not None:
+            input_["start_time"] = start_time
+        if end_time is not None:
+            input_["end_time"] = end_time
+        if max_results is not None:
+            input_["max_results"] = max_results
+        if next_token is not None:
+            input_["next_token"] = next_token
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def iter_list_service_score_events(
+        self,
+        service_arn: "capo_resiliencehubv2.types.arn.Arn",
+        *,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+        start_time: Optional[datetime.datetime] = None,
+        end_time: Optional[datetime.datetime] = None,
+        max_results: Optional[
+            "capo_resiliencehubv2.types.max_results.MaxResults"
+        ] = None,
+        next_token: Optional["capo_resiliencehubv2.types.next_token.NextToken"] = None,
+    ) -> "AsyncIterator[capo_resiliencehubv2.types.service_score_event.ServiceScoreEvent]":
+        _token = next_token
+        while True:
+            _response = await self.list_service_score_events(
+                service_arn,
+                config_overrides=config_overrides,
+                start_time=start_time,
+                end_time=end_time,
+                max_results=max_results,
+                next_token=_token,
+            )
+            _page = _resolve_path(_response, ("events",))
+            for _item in _page or []:
+                yield _item
+            _next_token = _resolve_path(_response, ("next_token",))
+            if not _next_token or _next_token == _token:
+                break
+            _token = _next_token
+
     async def list_service_topology_edges(
         self,
         service_arn: "capo_resiliencehubv2.types.arn.Arn",
@@ -5126,6 +5338,69 @@ class Asyncresiliencehubv2Client:
             if not _next_token or _next_token == _token:
                 break
             _token = _next_token
+
+    async def put_scoring_configuration(
+        self,
+        status: "capo_resiliencehubv2.types.enablement_status.EnablementStatus",
+        scope: "capo_resiliencehubv2.types.scoring_configuration_scope.ScoringConfigurationScope",
+        *,
+        config_overrides: Optional[Asyncresiliencehubv2ClientConfig] = None,
+        signals: Optional[
+            "capo_resiliencehubv2.types.scoring_signals.ScoringSignals"
+        ] = None,
+        score_thresholds: Optional[
+            "capo_resiliencehubv2.types.score_thresholds.ScoreThresholds"
+        ] = None,
+    ) -> "capo_resiliencehubv2.types.put_scoring_configuration_response.PutScoringConfigurationResponse":
+        """<p>Sets the resilience scoring configuration for your account.</p>
+
+        Args:
+            status: <p>The enablement status of scoring for your account.</p>
+            scope: <p>The scope of the scoring configuration.</p>
+            signals: <p>The settings of the signals that contribute to the resilience score.</p>
+            score_thresholds: <p>The score thresholds that define the score bands.</p>
+
+        Raises:
+            capo_resiliencehubv2.errors.access_denied_exception.AccessDeniedException: <p>Access denied — caller lacks required permissions.</p>
+            capo_resiliencehubv2.errors.internal_server_exception.InternalServerException: <p>Internal service error.</p>
+            capo_resiliencehubv2.errors.validation_exception.ValidationException: <p>Validation error — invalid input parameters.</p>
+            capo_resiliencehubv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_resiliencehubv2.types.put_scoring_configuration_request.PutScoringConfigurationRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_resiliencehubv2.types.put_scoring_configuration_response.PutScoringConfigurationResponse"
+        ]:
+            import capo_resiliencehubv2._operations.ngrh_service_core.put_scoring_configuration
+
+            (
+                output,
+                http_response,
+            ) = await capo_resiliencehubv2._operations.ngrh_service_core.put_scoring_configuration.async_put_scoring_configuration(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("PutScoringConfiguration")
+        )
+        input_: capo_resiliencehubv2.types.put_scoring_configuration_request.PutScoringConfigurationRequest = {
+            "status": status,
+            "scope": scope,
+        }
+        if signals is not None:
+            input_["signals"] = signals
+        if score_thresholds is not None:
+            input_["score_thresholds"] = score_thresholds
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
 
     async def put_test_sources(
         self,

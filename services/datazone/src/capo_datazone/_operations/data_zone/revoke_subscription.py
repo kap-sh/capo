@@ -23,6 +23,7 @@ import capo_datazone.types.created_at
 import capo_datazone.types.revoke_subscription_input
 import capo_datazone.types.revoke_subscription_output
 import capo_datazone.types.subscribed_listing
+import capo_datazone.types.subscribed_location
 import capo_datazone.types.subscribed_principal
 import capo_datazone.types.subscription_status
 import capo_datazone.types.updated_at

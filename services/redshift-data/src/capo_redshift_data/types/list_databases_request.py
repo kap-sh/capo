@@ -18,7 +18,7 @@ class ListDatabasesRequest(TypedDict, closed=True):
     ]
     """<p>The cluster identifier. This parameter is required when connecting to a cluster and authenticating using either Secrets Manager or temporary credentials. </p>"""
     database: NotRequired["capo_redshift_data.types.string.String"]
-    """<p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. </p>"""
+    """<p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>"""
     secret_arn: NotRequired["capo_redshift_data.types.secret_arn.SecretArn"]
     """<p>The name or ARN of the secret that enables access to the database. This parameter is required when authenticating using Secrets Manager. </p>"""
     db_user: NotRequired["capo_redshift_data.types.string.String"]

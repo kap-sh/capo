@@ -116,6 +116,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.create_function_request
     import capo_lambda.types.create_function_url_config_request
     import capo_lambda.types.create_function_url_config_response
+    import capo_lambda.types.create_layer_request
+    import capo_lambda.types.create_layer_response
     import capo_lambda.types.date
     import capo_lambda.types.dead_letter_config
     import capo_lambda.types.delete_alias_request
@@ -132,6 +134,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.delete_function_request
     import capo_lambda.types.delete_function_response
     import capo_lambda.types.delete_function_url_config_request
+    import capo_lambda.types.delete_layer_request
+    import capo_lambda.types.delete_layer_response
     import capo_lambda.types.delete_layer_version_request
     import capo_lambda.types.delete_provisioned_concurrency_config_request
     import capo_lambda.types.delete_resource_policy_request
@@ -200,6 +204,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.get_function_scaling_config_response
     import capo_lambda.types.get_function_url_config_request
     import capo_lambda.types.get_function_url_config_response
+    import capo_lambda.types.get_layer_request
+    import capo_lambda.types.get_layer_response
     import capo_lambda.types.get_layer_version_by_arn_request
     import capo_lambda.types.get_layer_version_policy_request
     import capo_lambda.types.get_layer_version_policy_response
@@ -233,6 +239,7 @@ if TYPE_CHECKING:
     import capo_lambda.types.layer_name_or_arn
     import capo_lambda.types.layer_permission_allowed_action
     import capo_lambda.types.layer_permission_allowed_principal
+    import capo_lambda.types.layer_state_filters
     import capo_lambda.types.layer_version_arn
     import capo_lambda.types.layer_version_content_input
     import capo_lambda.types.layer_version_number
@@ -379,6 +386,8 @@ if TYPE_CHECKING:
     import capo_lambda.types.update_function_event_invoke_config_request
     import capo_lambda.types.update_function_url_config_request
     import capo_lambda.types.update_function_url_config_response
+    import capo_lambda.types.update_layer_request
+    import capo_lambda.types.update_layer_response
     import capo_lambda.types.update_runtime_on
     import capo_lambda.types.uuid_string
     import capo_lambda.types.version_with_latest_published
@@ -693,6 +702,7 @@ class LambdaClient:
         """<p>Retrieves details about your account's <a href="https://docs.aws.amazon.com/lambda/latest/dg/limits.html">limits</a> and usage in an Amazon Web Services Region.</p>
 
         Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
             capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
             capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
             capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -935,10 +945,10 @@ class LambdaClient:
         *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> "capo_lambda.types.list_tags_response.ListTagsResponse":
-        """<p>Returns a function, event source mapping, or code signing configuration's <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a>. You can also view function tags with <a>GetFunction</a>.</p>
+        """<p>Returns the <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with <a>GetFunction</a>.</p>
 
         Args:
-            resource: <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.</p>
+            resource: <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -1315,10 +1325,10 @@ class LambdaClient:
         *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
-        """<p>Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> to a function, event source mapping, or code signing configuration.</p>
+        """<p>Adds <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>
 
         Args:
-            resource: <p>The resource's Amazon Resource Name (ARN).</p>
+            resource: <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.</p>
             tags: <p>A list of tags to apply to the resource.</p>
 
         Raises:
@@ -1371,10 +1381,10 @@ class LambdaClient:
         *,
         config_overrides: Optional[LambdaClientConfig] = None,
     ) -> None:
-        """<p>Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> from a function, event source mapping, or code signing configuration.</p>
+        """<p>Removes <a href="https://docs.aws.amazon.com/lambda/latest/dg/tagging.html">tags</a> from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.</p>
 
         Args:
-            resource: <p>The resource's Amazon Resource Name (ARN).</p>
+            resource: <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.</p>
             tag_keys: <p>A list of tag keys to remove from the resource.</p>
 
         Raises:
@@ -6860,6 +6870,327 @@ class LambdaClient:
                 break
             _token = _next_token
 
+    def create_layer(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        description: Optional["capo_lambda.types.description.Description"] = None,
+        tags: Optional["capo_lambda.types.tags.Tags"] = None,
+    ) -> "capo_lambda.types.create_layer_response.CreateLayerResponse":
+        """<p>Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html">Define permissions based on attributes with ABAC authorization</a>. To add a version to the layer, use <a>PublishLayerVersion</a>.</p> <p>The layer's <code>State</code> is <code>Pending</code> until the layer is ready. Use <a>GetLayer</a> to check when the <code>State</code> is <code>Active</code>.</p>
+
+        Args:
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+            description: <p>A description of the layer.</p>
+            tags: <p>A list of tags to apply to the layer.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.create_layer_request.CreateLayerRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.create_layer_response.CreateLayerResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.create_layer
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.create_layer.create_layer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("CreateLayer")
+        )
+        input_: capo_lambda.types.create_layer_request.CreateLayerRequest = {
+            "layer_name": layer_name
+        }
+        if description is not None:
+            input_["description"] = description
+        if tags is not None:
+            input_["tags"] = tags
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def get_layer(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+    ) -> "capo_lambda.types.get_layer_response.GetLayerResponse":
+        """<p>Gets information about an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource, including its state and description. To get information about a version of the layer, use <a>GetLayerVersion</a>.</p> <p>If the layer name has versions but no layer resource, GetLayer returns <code>ResourceNotFoundException</code>. To get information about those versions, use <a>ListLayerVersions</a> and <a>GetLayerVersion</a>.</p>
+
+        Args:
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.get_layer_request.GetLayerRequest]",
+        ) -> OperationResponse["capo_lambda.types.get_layer_response.GetLayerResponse"]:
+            import capo_lambda._operations.aws_gir_api_service.get_layer
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.get_layer.get_layer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("GetLayer")
+        )
+        input_: capo_lambda.types.get_layer_request.GetLayerRequest = {
+            "layer_name": layer_name
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def wait_until_layer_active(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[LambdaClientConfig] = None,
+    ) -> "capo_lambda.types.get_layer_response.GetLayerResponse":
+        """Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.
+
+        Args:
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.get_layer_response.GetLayerResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_layer(  # noqa: F841
+                    layer_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Active"
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Failed"
+            ):
+                raise WaiterFailedError(
+                    "layer_active", "output State stringEquals Failed (state=failure)"
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("state", op_output), "stringEquals", "Pending"
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("layer_active", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def wait_until_layer_updated(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        max_wait_time: float,
+        min_delay: float = 1,
+        max_delay: float = 300,
+        config_overrides: Optional[LambdaClientConfig] = None,
+    ) -> "capo_lambda.types.get_layer_response.GetLayerResponse":
+        """Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.
+
+        Args:
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+            max_wait_time: Maximum total seconds to wait before raising WaiterTimeoutError.
+            min_delay: Minimum seconds between operation attempts (spec default 2).
+            max_delay: Maximum seconds between operation attempts (spec default 120).
+        """
+        start = time.monotonic()
+        attempt = 0
+        while True:
+            op_output: "capo_lambda.types.get_layer_response.GetLayerResponse | None" = None
+            op_error: ServiceError | None = None
+            try:
+                op_output = self.get_layer(  # noqa: F841
+                    layer_name, config_overrides=config_overrides
+                )
+            except ServiceError as e:
+                op_error = e
+            if op_output is not None and path_matches(
+                jmespath.search("last_update_status", op_output),
+                "stringEquals",
+                "Successful",
+            ):
+                return op_output
+            elif op_output is not None and path_matches(
+                jmespath.search("last_update_status", op_output),
+                "stringEquals",
+                "Failed",
+            ):
+                raise WaiterFailedError(
+                    "layer_updated",
+                    "output LastUpdateStatus stringEquals Failed (state=failure)",
+                )
+            elif op_output is not None and path_matches(
+                jmespath.search("last_update_status", op_output),
+                "stringEquals",
+                "InProgress",
+            ):
+                pass
+            elif op_error is not None:
+                raise op_error
+
+            elapsed = time.monotonic() - start
+            remaining = max_wait_time - elapsed
+            if remaining <= 0:
+                raise WaiterTimeoutError("layer_updated", max_wait_time)
+            delay = min(max_delay, min_delay * (2**attempt))
+            delay = random.uniform(min_delay, delay)
+            delay = min(delay, remaining)
+            time.sleep(delay)
+            attempt += 1
+
+    def update_layer(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+        description: Optional["capo_lambda.types.description.Description"] = None,
+    ) -> "capo_lambda.types.update_layer_response.UpdateLayerResponse":
+        """<p>Updates the description of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource. The layer must be in the <code>Active</code> state. To change the layer's tags, use <a>TagResource</a>.</p> <p>The layer's <code>LastUpdateStatus</code> is <code>InProgress</code> until the update finishes. Use <a>GetLayer</a> to check when the <code>LastUpdateStatus</code> is <code>Successful</code>.</p>
+
+        Args:
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+            description: <p>A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.update_layer_request.UpdateLayerRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.update_layer_response.UpdateLayerResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.update_layer
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.update_layer.update_layer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateLayer")
+        )
+        input_: capo_lambda.types.update_layer_request.UpdateLayerRequest = {
+            "layer_name": layer_name
+        }
+        if description is not None:
+            input_["description"] = description
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
+    def delete_layer(
+        self,
+        layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn",
+        *,
+        config_overrides: Optional[LambdaClientConfig] = None,
+    ) -> "capo_lambda.types.delete_layer_response.DeleteLayerResponse":
+        """<p>Deletes an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.</p> <p>The layer enters the <code>Deleting</code> state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, <code>DeleteLayer</code> returns <code>ResourceNotFoundException</code>.</p>
+
+        Args:
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+
+        Raises:
+            capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
+            capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
+            capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
+            capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>
+            capo_lambda.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        def _handler(
+            req: "OperationRequest[capo_lambda.types.delete_layer_request.DeleteLayerRequest]",
+        ) -> OperationResponse[
+            "capo_lambda.types.delete_layer_response.DeleteLayerResponse"
+        ]:
+            import capo_lambda._operations.aws_gir_api_service.delete_layer
+
+            output, http_response = (
+                capo_lambda._operations.aws_gir_api_service.delete_layer.delete_layer(
+                    req.options, req.input
+                )
+            )
+            return OperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("DeleteLayer")
+        )
+        input_: capo_lambda.types.delete_layer_request.DeleteLayerRequest = {
+            "layer_name": layer_name
+        }
+
+        response = execute_pipeline(
+            OperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        response.response.close()
+        return response.output
+
     def list_layers(
         self,
         *,
@@ -6872,6 +7203,9 @@ class LambdaClient:
         max_items: Optional[
             "capo_lambda.types.max_layer_list_items.MaxLayerListItems"
         ] = None,
+        states: Optional[
+            "capo_lambda.types.layer_state_filters.LayerStateFilters"
+        ] = None,
     ) -> "capo_lambda.types.list_layers_response.ListLayersResponse":
         """<p>Lists <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-layers.html">Lambda layers</a> and shows information about the latest version of each. Specify a <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html">runtime identifier</a> to list only layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layers that are compatible with that <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
 
@@ -6880,6 +7214,7 @@ class LambdaClient:
             compatible_runtime: <p>A runtime identifier.</p> <p>The following list includes deprecated runtimes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels">Runtime use after deprecation</a>.</p> <p>For a list of all currently supported runtimes, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported">Supported runtimes</a>.</p>
             marker: <p>A pagination token returned by a previous call.</p>
             max_items: <p>The maximum number of layers to return.</p>
+            states: <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
 
         Raises:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
@@ -6920,6 +7255,8 @@ class LambdaClient:
             input_["marker"] = marker
         if max_items is not None:
             input_["max_items"] = max_items
+        if states is not None:
+            input_["states"] = states
 
         response = execute_pipeline(
             OperationRequest(input=input_, options=options_),
@@ -6941,6 +7278,9 @@ class LambdaClient:
         max_items: Optional[
             "capo_lambda.types.max_layer_list_items.MaxLayerListItems"
         ] = None,
+        states: Optional[
+            "capo_lambda.types.layer_state_filters.LayerStateFilters"
+        ] = None,
     ) -> "Iterator[capo_lambda.types.layers_list_item.LayersListItem]":
         _token = marker
         while True:
@@ -6950,6 +7290,7 @@ class LambdaClient:
                 compatible_runtime=compatible_runtime,
                 marker=_token,
                 max_items=max_items,
+                states=states,
             )
             _page = _resolve_path(_response, ("layers",))
             for _item in _page or []:
@@ -6978,7 +7319,7 @@ class LambdaClient:
         Args:
             compatible_architecture: <p>The compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
             compatible_runtime: <p>A runtime identifier.</p> <p>The following list includes deprecated runtimes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels">Runtime use after deprecation</a>.</p> <p>For a list of all currently supported runtimes, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported">Supported runtimes</a>.</p>
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             marker: <p>A pagination token returned by a previous call.</p>
             max_items: <p>The maximum number of versions to return.</p>
 
@@ -7082,7 +7423,7 @@ class LambdaClient:
         """<p>Adds permissions to the resource-based policy of a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts. </p> <p>To revoke permission, call <a>RemoveLayerVersionPermission</a> with the statement ID that you specified when you added it.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
             statement_id: <p>An identifier that distinguishes the policy from others on the same layer version.</p>
             action: <p>The API action that grants access to the layer. For example, <code>lambda:GetLayerVersion</code>.</p>
@@ -7154,7 +7495,7 @@ class LambdaClient:
         """<p>Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -7209,7 +7550,7 @@ class LambdaClient:
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -7320,7 +7661,7 @@ class LambdaClient:
         """<p>Returns the permission policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -7379,7 +7720,7 @@ class LambdaClient:
         """<p>Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> from a ZIP archive. Each time you call <code>PublishLayerVersion</code> with the same layer name, a new version is created.</p> <p>Add layers to your function with <a>CreateFunction</a> or <a>UpdateFunctionConfiguration</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             description: <p>The description of the version.</p>
             content: <p>The function layer archive.</p>
             compatible_architectures: <p>A list of compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architectures</a>.</p>
@@ -7461,7 +7802,7 @@ class LambdaClient:
         """<p>Removes a statement from the permissions policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
             statement_id: <p>The identifier that was specified when the statement was added.</p>
             revision_id: <p>Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.</p>
@@ -7649,6 +7990,7 @@ class LambdaClient:
             capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException: <p>One of the parameters in the request is not valid.</p>
             capo_lambda.errors.precondition_failed_exception.PreconditionFailedException: <p>The RevisionId provided does not match the latest RevisionId for the Lambda function or alias.</p> <ul> <li> <p> <b>For AddPermission and RemovePermission API operations:</b> Call <code>GetPolicy</code> to retrieve the latest RevisionId for your resource.</p> </li> <li> <p> <b>For all other API operations:</b> Call <code>GetFunction</code> or <code>GetAlias</code> to retrieve the latest RevisionId for your resource.</p> </li> </ul>
             capo_lambda.errors.public_policy_exception.PublicPolicyException: <p>The resource-based policy you tried to add to the Lambda resource would grant public access to it, which isn't allowed.</p>
+            capo_lambda.errors.resource_conflict_exception.ResourceConflictException: <p>The resource already exists, or another operation is in progress.</p>
             capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException: <p>The resource specified in the request does not exist.</p>
             capo_lambda.errors.service_exception.ServiceException: <p>The Lambda service encountered an internal error.</p>
             capo_lambda.errors.too_many_requests_exception.TooManyRequestsException: <p>The request throughput limit was exceeded. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#api-requests">Lambda quotas</a>.</p>

@@ -8,6 +8,7 @@ PostContactSummaryFailureCode: TypeAlias = Literal[
     "FAILED_SAFETY_GUIDELINES",
     "INVALID_ANALYSIS_CONFIGURATION",
     "INTERNAL_ERROR",
+    "CRIS_ONLY_FEATURE",
 ]
 
 

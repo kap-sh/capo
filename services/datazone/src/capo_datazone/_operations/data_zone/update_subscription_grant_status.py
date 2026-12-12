@@ -23,6 +23,8 @@ import capo_datazone.types.created_at
 import capo_datazone.types.failure_cause
 import capo_datazone.types.granted_entity
 import capo_datazone.types.subscribed_assets
+import capo_datazone.types.subscribed_location
+import capo_datazone.types.subscribed_principal
 import capo_datazone.types.subscription_grant_overall_status
 import capo_datazone.types.subscription_grant_status
 import capo_datazone.types.update_subscription_grant_status_input

@@ -16,6 +16,7 @@ import capo_storage_gateway.errors.invalid_gateway_request_exception
 import capo_storage_gateway.types.active_directory_status
 import capo_storage_gateway.types.describe_smb_settings_input
 import capo_storage_gateway.types.describe_smb_settings_output
+import capo_storage_gateway.types.smb_ldaps_settings
 import capo_storage_gateway.types.smb_local_groups
 import capo_storage_gateway.types.smb_security_strategy
 from capo_storage_gateway._protocol.errors import parse_error_metadata_json

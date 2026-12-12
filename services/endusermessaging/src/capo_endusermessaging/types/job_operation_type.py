@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""The type of mutating operation that created the job."""
+"""<p>The type of operation that created the job.</p>"""
 JobOperationType: TypeAlias = str

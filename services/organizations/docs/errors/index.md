@@ -31,6 +31,7 @@
 - [InvalidResponsibilityTransferTransitionException](InvalidResponsibilityTransferTransitionException.md)
 - [MalformedPolicyDocumentException](MalformedPolicyDocumentException.md)
 - [MasterCannotLeaveOrganizationException](MasterCannotLeaveOrganizationException.md)
+- [OneTimePasscodeResendCooldownException](OneTimePasscodeResendCooldownException.md)
 - [OrganizationNotEmptyException](OrganizationNotEmptyException.md)
 - [OrganizationalUnitNotEmptyException](OrganizationalUnitNotEmptyException.md)
 - [OrganizationalUnitNotFoundException](OrganizationalUnitNotFoundException.md)

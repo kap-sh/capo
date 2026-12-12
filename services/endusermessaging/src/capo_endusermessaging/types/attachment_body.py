@@ -3,7 +3,7 @@
 import base64
 from typing import TypeAlias
 
-"""Attachment Body"""
+"""<p>The content of an attachment, up to 5 MiB.</p>"""
 AttachmentBody: TypeAlias = bytes
 
 

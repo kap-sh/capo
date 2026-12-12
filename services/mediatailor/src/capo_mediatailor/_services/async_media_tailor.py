@@ -187,6 +187,7 @@ if TYPE_CHECKING:
     import capo_mediatailor.types.request_outputs
     import capo_mediatailor.types.schedule_configuration
     import capo_mediatailor.types.schedule_entry
+    import capo_mediatailor.types.scte35_markers
     import capo_mediatailor.types.sequential_executor_configuration
     import capo_mediatailor.types.slate_source
     import capo_mediatailor.types.source_location
@@ -1308,6 +1309,9 @@ class AsyncMediaTailorClient:
         audience_media: Optional[
             "capo_mediatailor.types.__list_of_audience_media.__listOfAudienceMedia"
         ] = None,
+        scte35_markers: Optional[
+            "capo_mediatailor.types.scte35_markers.Scte35Markers"
+        ] = None,
         tags: Optional[
             "capo_mediatailor.types.__map_of__string.__mapOf__string"
         ] = None,
@@ -1323,6 +1327,7 @@ class AsyncMediaTailorClient:
             source_location_name: <p>The name of the source location.</p>
             vod_source_name: <p>The name that's used to refer to a VOD source.</p>
             audience_media: <p>The list of AudienceMedia defined in program.</p>
+            scte35_markers: <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
             tags: <p>The tags to assign to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
 
         Raises:
@@ -1361,6 +1366,8 @@ class AsyncMediaTailorClient:
             input_["vod_source_name"] = vod_source_name
         if audience_media is not None:
             input_["audience_media"] = audience_media
+        if scte35_markers is not None:
+            input_["scte35_markers"] = scte35_markers
         if tags is not None:
             input_["tags"] = tags
 
@@ -1433,6 +1440,9 @@ class AsyncMediaTailorClient:
         audience_media: Optional[
             "capo_mediatailor.types.__list_of_audience_media.__listOfAudienceMedia"
         ] = None,
+        scte35_markers: Optional[
+            "capo_mediatailor.types.scte35_markers.Scte35Markers"
+        ] = None,
     ) -> "capo_mediatailor.types.update_program_response.UpdateProgramResponse":
         """<p>Updates a program within a channel.</p>
 
@@ -1442,6 +1452,7 @@ class AsyncMediaTailorClient:
             program_name: <p>The name of the Program.</p>
             schedule_configuration: <p>The schedule configuration settings.</p>
             audience_media: <p>The list of AudienceMedia defined in program.</p>
+            scte35_markers: <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
 
         Raises:
             capo_mediatailor.errors.UnknownServiceError: The service returned an error code this client does not model.
@@ -1474,6 +1485,8 @@ class AsyncMediaTailorClient:
             input_["ad_breaks"] = ad_breaks
         if audience_media is not None:
             input_["audience_media"] = audience_media
+        if scte35_markers is not None:
+            input_["scte35_markers"] = scte35_markers
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

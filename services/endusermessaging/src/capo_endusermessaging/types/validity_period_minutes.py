@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""OTP validity window in minutes (1-60)."""
+"""<p>How long a verification code stays valid, in minutes.</p>"""
 ValidityPeriodMinutes: TypeAlias = int

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Loose variant of `VoiceId` used only in `UpdateNotifyCodeConfigurationInput`. Empty (`""`) is the clear sentinel; any non-empty value must satisfy the same character class as `VoiceId` (`[A-Za-z0-9]`)."""
+"""<p>The Amazon Polly voice ID for an update request. Specify an empty string to clear the stored value. Any other value must follow the same rules as the voice ID in a create request.</p>"""
 UpdateVoiceId: TypeAlias = str

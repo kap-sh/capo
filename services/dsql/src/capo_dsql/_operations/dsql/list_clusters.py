@@ -122,6 +122,10 @@ def build_request(
         params.append(("max-results", str(input_["max_results"])))
     if "next_token" in input_:
         params.append(("next-token", input_["next_token"]))
+    if "include_deleted" in input_:
+        params.append(
+            ("include-deleted", "true" if input_["include_deleted"] else "false")
+        )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""
     signer = (

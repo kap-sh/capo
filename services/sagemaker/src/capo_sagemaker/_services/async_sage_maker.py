@@ -1622,6 +1622,8 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.update_template_provider_list
     import capo_sagemaker.types.update_training_job_request
     import capo_sagemaker.types.update_training_job_response
+    import capo_sagemaker.types.update_training_plan_request
+    import capo_sagemaker.types.update_training_plan_response
     import capo_sagemaker.types.update_trial_component_request
     import capo_sagemaker.types.update_trial_component_response
     import capo_sagemaker.types.update_trial_request
@@ -8506,7 +8508,7 @@ class AsyncSageMakerClient:
     ) -> (
         "capo_sagemaker.types.create_training_plan_response.CreateTrainingPlanResponse"
     ):
-        """<p>Creates a new training plan in SageMaker to reserve compute capacity.</p> <p>Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure. </p> <p> <b>How it works</b> </p> <p>Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.</p> <p> <b>Plan creation workflow</b> </p> <ul> <li> <p>Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a> </code> API operation.</p> </li> <li> <p>They create a plan that best matches their needs using the ID of the plan offering they want to use. </p> </li> <li> <p>After successful upfront payment, the plan's status becomes <code>Scheduled</code>. </p> </li> <li> <p>The plan can be used to:</p> <ul> <li> <p>Queue training jobs.</p> </li> <li> <p>Allocate to an instance group of a SageMaker HyperPod cluster. </p> </li> </ul> </li> <li> <p>When the plan start date arrives, it becomes <code>Active</code>. Based on available reserved capacity:</p> <ul> <li> <p>Training jobs are launched.</p> </li> <li> <p>Instance groups are provisioned.</p> </li> </ul> </li> </ul> <p> <b>Plan composition</b> </p> <p>A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ReservedCapacitySummary.html">ReservedCapacitySummary</a> </code>.</p>
+        """<p>Creates a new training plan in SageMaker to reserve compute capacity.</p> <p>Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure. </p> <p> <b>How it works</b> </p> <p>Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.</p> <p>After you create a plan, you can associate it with more target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, so that several types of workloads can use one plan's capacity.</p> <p> <b>Plan creation workflow</b> </p> <ul> <li> <p>Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a> </code> API operation.</p> </li> <li> <p>They create a plan that best matches their needs using the ID of the plan offering they want to use. </p> </li> <li> <p>After successful upfront payment, the plan's status becomes <code>Scheduled</code>. </p> </li> <li> <p>The plan can be used to:</p> <ul> <li> <p>Queue training jobs.</p> </li> <li> <p>Allocate to an instance group of a SageMaker HyperPod cluster. </p> </li> </ul> </li> <li> <p>When the plan start date arrives, it becomes <code>Active</code>. Based on available reserved capacity:</p> <ul> <li> <p>Training jobs are launched.</p> </li> <li> <p>Instance groups are provisioned.</p> </li> </ul> </li> </ul> <p> <b>Plan composition</b> </p> <p>A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ReservedCapacitySummary.html">ReservedCapacitySummary</a> </code>.</p>
 
         Args:
             training_plan_name: <p>The name of the training plan to create.</p>
@@ -31598,7 +31600,7 @@ class AsyncSageMakerClient:
             start_time_after: <p>A filter to search for training plan offerings with a start time after a specified date.</p>
             end_time_before: <p>A filter to search for reserved capacity offerings with an end time before a specified date.</p>
             duration_hours: <p>The desired duration in hours for the training plan offerings.</p>
-            target_resources: <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings.</p> <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p> </li> </ul>
+            target_resources: <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings.</p> <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p> <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p> </li> </ul> <p>SageMaker searches for offerings for the first target resource in the list. Each offering's <code>EligibleResources</code> lists the target resources that you can associate with a plan bought from that offering.</p>
             training_plan_arn: <p>The Amazon Resource Name (ARN); of an existing training plan to search for extension offerings. When specified, the API returns extension offerings that can be used to extend the specified training plan.</p>
 
         Raises:
@@ -36476,6 +36478,63 @@ class AsyncSageMakerClient:
             input_["resource_config"] = resource_config
         if remote_debug_config is not None:
             input_["remote_debug_config"] = remote_debug_config
+
+        response = await aexecute_pipeline(
+            AsyncOperationRequest(input=input_, options=options_),
+            handler=_handler,
+            interceptors=list(interceptors_),
+        )
+        await response.response.aclose()
+        return response.output
+
+    async def update_training_plan(
+        self,
+        *,
+        config_overrides: Optional[AsyncSageMakerClientConfig] = None,
+        training_plan_arn: Optional[
+            "capo_sagemaker.types.training_plan_arn.TrainingPlanArn"
+        ] = None,
+        target_resources: Optional[
+            "capo_sagemaker.types.sage_maker_resource_names.SageMakerResourceNames"
+        ] = None,
+    ) -> (
+        "capo_sagemaker.types.update_training_plan_response.UpdateTrainingPlanResponse"
+    ):
+        """<p>Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource.</p> <p>When you add a target resource, the status of its association is <code>Pending</code> until the target resource can use the plan's capacity, and then <code>Active</code>. If the association fails, its status is <code>Failed</code>. To try again, call UpdateTrainingPlan with the same list. To check the status, call <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html">DescribeTrainingPlan</a> and look at <code>ResourceAssociations</code>. To find which target resources a training plan offering supports, see <code>EligibleResources</code> in the response of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a>.</p> <p>The following rules apply:</p> <ul> <li> <p>Only the account that owns the training plan can update it.</p> </li> <li> <p>The plan's status must be <code>Scheduled</code> (bought, and waiting for its start time) or <code>Active</code> (its capacity is available now).</p> </li> <li> <p>You can't remove the target resource that the plan was bought for.</p> </li> <li> <p>You can't change the target resources of an UltraServer plan.</p> </li> </ul>
+
+        Args:
+            training_plan_arn: <p>The Amazon Resource Name (ARN); of the training plan to update.</p>
+            target_resources: <p>The complete list of target resources that you want the training plan to have. Include the plan's current target resources and add or remove exactly one target resource.</p>
+
+        Raises:
+            capo_sagemaker.errors.conflict_exception.ConflictException: <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+            capo_sagemaker.errors.resource_not_found.ResourceNotFound: <p>Resource being access is not found.</p>
+            capo_sagemaker.errors.UnknownServiceError: The service returned an error code this client does not model.
+        """
+
+        async def _handler(
+            req: "AsyncOperationRequest[capo_sagemaker.types.update_training_plan_request.UpdateTrainingPlanRequest]",
+        ) -> AsyncOperationResponse[
+            "capo_sagemaker.types.update_training_plan_response.UpdateTrainingPlanResponse"
+        ]:
+            import capo_sagemaker._operations.sage_maker.update_training_plan
+
+            (
+                output,
+                http_response,
+            ) = await capo_sagemaker._operations.sage_maker.update_training_plan.async_update_training_plan(
+                req.options, req.input
+            )
+            return AsyncOperationResponse(output=output, response=http_response)
+
+        interceptors_, options_ = self.operation_options(
+            config_overrides, OperationLogging("UpdateTrainingPlan")
+        )
+        input_: capo_sagemaker.types.update_training_plan_request.UpdateTrainingPlanRequest = {}
+        if training_plan_arn is not None:
+            input_["training_plan_arn"] = training_plan_arn
+        if target_resources is not None:
+            input_["target_resources"] = target_resources
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias, cast
 AccessDeniedExceptionReason: TypeAlias = Literal[
     "ACCESS_DENIED",
     "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE",
+    "INCOMPATIBLE_PARTNER_STATE",
 ]
 
 

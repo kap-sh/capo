@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_ec2.types.multi_availability_zone_volume_configuration
     import capo_ec2.types.snapshot_id
     import capo_ec2.types.string
+    import capo_ec2.types.volume_placement
     import capo_ec2.types.volume_type
 
 
@@ -46,6 +47,8 @@ class EbsBlockDevice(TypedDict, closed=True):
     """<p>The ID of the Availability Zone where the EBS volume will be created (for example, <code>use1-az1</code>).</p> <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> can be specified, but not both. If neither is specified, Amazon EC2 automatically selects an Availability Zone within the Region.</p> <p>This parameter is not supported when using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet.html">CreateFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html">DescribeImages</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet.html">RequestSpotFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html">RequestSpotInstances</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a>.</p>"""
     ebs_card_index: NotRequired["capo_ec2.types.integer.Integer"]
     """<p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>"""
+    volume_placement: NotRequired["capo_ec2.types.volume_placement.VolumePlacement"]
+    """<p>Reserved for future use.</p>"""
 
 
 # --- ec2Query ser/de ---
@@ -105,6 +108,12 @@ def serialize_ec2_query(
         )
     if "ebs_card_index" in value:
         pairs.append((f"{key_prefix}EbsCardIndex", str(value["ebs_card_index"])))
+    if "volume_placement" in value:
+        import capo_ec2.types.volume_placement
+
+        capo_ec2.types.volume_placement.serialize_ec2_query(
+            value["volume_placement"], pairs, f"{key_prefix}VolumePlacement"
+        )
 
 
 def deserialize_ec2_query(el: Element) -> EbsBlockDevice:
@@ -167,4 +176,11 @@ def deserialize_ec2_query(el: Element) -> EbsBlockDevice:
     child_ebs_card_index = el.find("EbsCardIndex")
     if child_ebs_card_index is not None:
         out["ebs_card_index"] = int(child_ebs_card_index.text or "")
+    child_volume_placement = el.find("VolumePlacement")
+    if child_volume_placement is not None:
+        import capo_ec2.types.volume_placement
+
+        out["volume_placement"] = capo_ec2.types.volume_placement.deserialize_ec2_query(
+            child_volume_placement
+        )
     return out

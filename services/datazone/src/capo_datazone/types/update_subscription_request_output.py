@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.metadata_forms
     import capo_datazone.types.request_reason
     import capo_datazone.types.subscribed_listings
+    import capo_datazone.types.subscribed_location
     import capo_datazone.types.subscribed_principals
     import capo_datazone.types.subscription_id
     import capo_datazone.types.subscription_request_id
@@ -55,6 +56,10 @@ class UpdateSubscriptionRequestOutput(TypedDict, closed=True):
     """<p>The ID of the existing subscription.</p>"""
     metadata_forms: NotRequired["capo_datazone.types.metadata_forms.MetadataForms"]
     """<p>Metadata forms included in the subscription request.</p>"""
+    default_subscribed_location: NotRequired[
+        "capo_datazone.types.subscribed_location.SubscribedLocation"
+    ]
+    """<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -104,6 +109,14 @@ def serialize_json(value: UpdateSubscriptionRequestOutput) -> dict:
 
         out["metadataForms"] = capo_datazone.types.metadata_forms.serialize_json(
             value["metadata_forms"]
+        )
+    if "default_subscribed_location" in value:
+        import capo_datazone.types.subscribed_location
+
+        out["defaultSubscribedLocation"] = (
+            capo_datazone.types.subscribed_location.serialize_json(
+                value["default_subscribed_location"]
+            )
         )
     return out
 
@@ -194,6 +207,14 @@ def deserialize_json(data: dict) -> UpdateSubscriptionRequestOutput:
 
         out["metadata_forms"] = capo_datazone.types.metadata_forms.deserialize_json(
             data["metadataForms"]
+        )
+    if data.get("defaultSubscribedLocation") is not None:
+        import capo_datazone.types.subscribed_location
+
+        out["default_subscribed_location"] = (
+            capo_datazone.types.subscribed_location.deserialize_json(
+                data["defaultSubscribedLocation"]
+            )
         )
     return out
 

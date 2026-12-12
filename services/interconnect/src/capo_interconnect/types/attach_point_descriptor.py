@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class AttachPointDescriptor(TypedDict, closed=True):
     type: "capo_interconnect.types.attach_point_type.AttachPointType"
-    """<p>The type of this AttachPoint, which will dictate the syntax of the identifier.</p> <p>Current types include:</p> <ul> <li> <p>ARN</p> </li> <li> <p>DirectConnect Gateway</p> </li> </ul>"""
+    """<p>The type of identifier for the AttachPoint, which will dictate the syntax of the identifier.</p> <p>Current types include:</p> <ul> <li> <p>ARN</p> </li> <li> <p>DirectConnect Gateway</p> </li> </ul>"""
     identifier: "str"
     """<p>The identifier for the specific type of the AttachPoint.</p>"""
     name: "str"

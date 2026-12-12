@@ -16,6 +16,7 @@ import capo_sesv2.errors.bad_request_exception
 import capo_sesv2.errors.not_found_exception
 import capo_sesv2.errors.too_many_requests_exception
 import capo_sesv2.types.message_security_options
+import capo_sesv2.types.tracking_options
 import capo_sesv2.types.update_configuration_set_request
 import capo_sesv2.types.update_configuration_set_response
 from capo_sesv2._protocol.errors import parse_error_metadata_json

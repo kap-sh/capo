@@ -17,6 +17,7 @@ import capo_iotsitewise.errors.internal_failure_exception
 import capo_iotsitewise.errors.invalid_request_exception
 import capo_iotsitewise.errors.resource_not_found_exception
 import capo_iotsitewise.errors.throttling_exception
+import capo_iotsitewise.types.artifacts_persistence_configuration
 import capo_iotsitewise.types.compute_node_list
 import capo_iotsitewise.types.describe_pipeline_request
 import capo_iotsitewise.types.describe_pipeline_response

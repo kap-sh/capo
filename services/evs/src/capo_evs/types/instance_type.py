@@ -8,6 +8,7 @@ InstanceType: TypeAlias = Literal[
     "i7i.metal-48xl",
     "r7i.metal-24xl",
     "r7i.metal-48xl",
+    "i7ie.metal-24xl",
 ]
 
 

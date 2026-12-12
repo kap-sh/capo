@@ -24,7 +24,7 @@ class CreateStreamOutput(TypedDict, closed=True):
     status: "capo_dsql.types.stream_status.StreamStatus"
     """<p>The status of the created stream.</p>"""
     creation_time: "capo_dsql.types.stream_creation_time.StreamCreationTime"
-    """<p>The time when created the stream.</p>"""
+    """<p>The time when Aurora DSQL created the stream.</p>"""
     ordering: "capo_dsql.types.stream_ordering.StreamOrdering"
     """<p>The ordering mode of the created stream.</p>"""
     format: "capo_dsql.types.stream_format.StreamFormat"

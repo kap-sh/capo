@@ -66,12 +66,12 @@ class ConnectionResource:
         tags: Optional["capo_interconnect.types.tag_map.TagMap"] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.create_connection_response.CreateConnectionResponse":
-        """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The Attach Point specifies where within the AWS Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
+        """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
 
         Args:
             description: <p>A description to distinguish this <a>Connection</a>.</p>
             bandwidth: <p>The desired bandwidth of the requested <a>Connection</a> </p>
-            attach_point: <p>The Attach Point to which the connection should be associated."</p>
+            attach_point: <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
             environment_id: <p>The identifier of the <a>Environment</a> across which this <a>Connection</a> should be created.</p> <p>The available <a>Environment</a> objects can be determined using <a>ListEnvironments</a>.</p>
             remote_account: <p>Account and/or principal identifying information that can be verified by the partner of this specific Environment.</p>
             tags: <p>The tag to associate with the resulting <a>Connection</a>.</p>
@@ -79,6 +79,7 @@ class ConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -167,6 +168,7 @@ class ConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -254,6 +256,7 @@ class ConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -335,7 +338,7 @@ class ConnectionResource:
         config_overrides: Optional[InterconnectClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.delete_connection_response.DeleteConnectionResponse":
-        """<p>Deletes an existing Connection with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
+        """<p>Deletes an existing <a>Connection</a> with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
 
         Args:
             identifier: <p>The identifier of the <a>Connection</a> to be deleted. </p>
@@ -343,6 +346,7 @@ class ConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -439,6 +443,7 @@ class ConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -530,12 +535,12 @@ class AsyncConnectionResource:
         tags: Optional["capo_interconnect.types.tag_map.TagMap"] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.create_connection_response.CreateConnectionResponse":
-        """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The Attach Point specifies where within the AWS Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
+        """<p>Initiates the process to create a Connection across the specified Environment. </p> <p>The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling <a>ListEnvironments</a> </p> <p>The <a>AttachPoint</a> specifies where within the Amazon Web Services Network your connection will logically connect.</p> <p>After a successful call to this method, the resulting <a>Connection</a> will return an Activation Key which will need to be brought to the specific partner's portal to confirm the <a>Connection</a> on both sides. (See <a>Environment$activationPageUrl</a> for a direct link to the partner portal). </p>
 
         Args:
             description: <p>A description to distinguish this <a>Connection</a>.</p>
             bandwidth: <p>The desired bandwidth of the requested <a>Connection</a> </p>
-            attach_point: <p>The Attach Point to which the connection should be associated."</p>
+            attach_point: <p>The <a>AttachPoint</a> to which the connection should be associated.</p>
             environment_id: <p>The identifier of the <a>Environment</a> across which this <a>Connection</a> should be created.</p> <p>The available <a>Environment</a> objects can be determined using <a>ListEnvironments</a>.</p>
             remote_account: <p>Account and/or principal identifying information that can be verified by the partner of this specific Environment.</p>
             tags: <p>The tag to associate with the resulting <a>Connection</a>.</p>
@@ -543,6 +548,7 @@ class AsyncConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -633,6 +639,7 @@ class AsyncConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -722,6 +729,7 @@ class AsyncConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -805,7 +813,7 @@ class AsyncConnectionResource:
         config_overrides: Optional[AsyncInterconnectClientConfig] = None,
         client_token: Optional[str] = None,
     ) -> "capo_interconnect.types.delete_connection_response.DeleteConnectionResponse":
-        """<p>Deletes an existing Connection with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
+        """<p>Deletes an existing <a>Connection</a> with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
 
         Args:
             identifier: <p>The identifier of the <a>Connection</a> to be deleted. </p>
@@ -813,6 +821,7 @@ class AsyncConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>
@@ -911,6 +920,7 @@ class AsyncConnectionResource:
 
         Raises:
             capo_interconnect.errors.access_denied_exception.AccessDeniedException: <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+            capo_interconnect.errors.conflict_exception.ConflictException: <p>The request was denied due to a conflict.</p>
             capo_interconnect.errors.interconnect_client_exception.InterconnectClientException: <p>The request was denied due to incorrect client supplied parameters.</p>
             capo_interconnect.errors.interconnect_server_exception.InterconnectServerException: <p>The request resulted in an exception internal to the service.</p>
             capo_interconnect.errors.interconnect_validation_exception.InterconnectValidationException: <p>The input fails to satisfy the constraints specified.</p>

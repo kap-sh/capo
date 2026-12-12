@@ -15,6 +15,7 @@ import capo_sagemaker.errors.resource_not_found
 import capo_sagemaker.types.describe_training_plan_request
 import capo_sagemaker.types.describe_training_plan_response
 import capo_sagemaker.types.reserved_capacity_summaries
+import capo_sagemaker.types.resource_associations
 import capo_sagemaker.types.sage_maker_resource_names
 import capo_sagemaker.types.timestamp
 import capo_sagemaker.types.training_plan_status

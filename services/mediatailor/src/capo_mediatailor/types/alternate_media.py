@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_mediatailor.types.__long
     import capo_mediatailor.types.__string
     import capo_mediatailor.types.clip_range
+    import capo_mediatailor.types.scte35_markers
 
 
 class AlternateMedia(TypedDict, closed=True):
@@ -25,6 +26,8 @@ class AlternateMedia(TypedDict, closed=True):
     """<p>Ad break configuration parameters defined in AlternateMedia.</p>"""
     duration_millis: NotRequired["capo_mediatailor.types.__long.__long"]
     """<p>The duration of the alternateMedia in milliseconds.</p>"""
+    scte35_markers: NotRequired["capo_mediatailor.types.scte35_markers.Scte35Markers"]
+    """<p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -52,6 +55,12 @@ def serialize_json(value: AlternateMedia) -> dict:
         )
     if "duration_millis" in value:
         out["DurationMillis"] = value["duration_millis"]
+    if "scte35_markers" in value:
+        import capo_mediatailor.types.scte35_markers
+
+        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
+            value["scte35_markers"]
+        )
     return out
 
 
@@ -79,4 +88,10 @@ def deserialize_json(data: dict) -> AlternateMedia:
         )
     if data.get("DurationMillis") is not None:
         out["duration_millis"] = data["DurationMillis"]
+    if data.get("Scte35Markers") is not None:
+        import capo_mediatailor.types.scte35_markers
+
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+            data["Scte35Markers"]
+        )
     return out

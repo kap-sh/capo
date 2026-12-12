@@ -75,7 +75,7 @@ class LayerVersion:
         Args:
             compatible_architecture: <p>The compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
             compatible_runtime: <p>A runtime identifier.</p> <p>The following list includes deprecated runtimes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels">Runtime use after deprecation</a>.</p> <p>For a list of all currently supported runtimes, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported">Supported runtimes</a>.</p>
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             marker: <p>A pagination token returned by a previous call.</p>
             max_items: <p>The maximum number of versions to return.</p>
 
@@ -147,7 +147,7 @@ class LayerVersion:
         """<p>Adds permissions to the resource-based policy of a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts. </p> <p>To revoke permission, call <a>RemoveLayerVersionPermission</a> with the statement ID that you specified when you added it.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
             statement_id: <p>An identifier that distinguishes the policy from others on the same layer version.</p>
             action: <p>The API action that grants access to the layer. For example, <code>lambda:GetLayerVersion</code>.</p>
@@ -219,7 +219,7 @@ class LayerVersion:
         """<p>Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -274,7 +274,7 @@ class LayerVersion:
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -385,7 +385,7 @@ class LayerVersion:
         """<p>Returns the permission policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -444,7 +444,7 @@ class LayerVersion:
         """<p>Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> from a ZIP archive. Each time you call <code>PublishLayerVersion</code> with the same layer name, a new version is created.</p> <p>Add layers to your function with <a>CreateFunction</a> or <a>UpdateFunctionConfiguration</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             description: <p>The description of the version.</p>
             content: <p>The function layer archive.</p>
             compatible_architectures: <p>A list of compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architectures</a>.</p>
@@ -526,7 +526,7 @@ class LayerVersion:
         """<p>Removes a statement from the permissions policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
             statement_id: <p>The identifier that was specified when the statement was added.</p>
             revision_id: <p>Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.</p>
@@ -602,7 +602,7 @@ class AsyncLayerVersion:
         Args:
             compatible_architecture: <p>The compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
             compatible_runtime: <p>A runtime identifier.</p> <p>The following list includes deprecated runtimes. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-deprecation-levels">Runtime use after deprecation</a>.</p> <p>For a list of all currently supported runtimes, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-supported">Supported runtimes</a>.</p>
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             marker: <p>A pagination token returned by a previous call.</p>
             max_items: <p>The maximum number of versions to return.</p>
 
@@ -675,7 +675,7 @@ class AsyncLayerVersion:
         """<p>Adds permissions to the resource-based policy of a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts. </p> <p>To revoke permission, call <a>RemoveLayerVersionPermission</a> with the statement ID that you specified when you added it.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
             statement_id: <p>An identifier that distinguishes the policy from others on the same layer version.</p>
             action: <p>The API action that grants access to the layer. For example, <code>lambda:GetLayerVersion</code>.</p>
@@ -748,7 +748,7 @@ class AsyncLayerVersion:
         """<p>Deletes a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -804,7 +804,7 @@ class AsyncLayerVersion:
         """<p>Returns information about a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>, with a link to download the layer archive that's valid for 10 minutes.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -917,7 +917,7 @@ class AsyncLayerVersion:
         """<p>Returns the permission policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
 
         Raises:
@@ -977,7 +977,7 @@ class AsyncLayerVersion:
         """<p>Creates an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a> from a ZIP archive. Each time you call <code>PublishLayerVersion</code> with the same layer name, a new version is created.</p> <p>Add layers to your function with <a>CreateFunction</a> or <a>UpdateFunctionConfiguration</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             description: <p>The description of the version.</p>
             content: <p>The function layer archive.</p>
             compatible_architectures: <p>A list of compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architectures</a>.</p>
@@ -1060,7 +1060,7 @@ class AsyncLayerVersion:
         """<p>Removes a statement from the permissions policy for a version of an <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html">Lambda layer</a>. For more information, see <a>AddLayerVersionPermission</a>.</p>
 
         Args:
-            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+            layer_name: <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
             version_number: <p>The version number.</p>
             statement_id: <p>The identifier that was specified when the statement was added.</p>
             revision_id: <p>Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.</p>

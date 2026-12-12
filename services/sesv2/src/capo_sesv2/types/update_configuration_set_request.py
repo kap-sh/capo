@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_sesv2.types.configuration_set_name
     import capo_sesv2.types.message_security_options
+    import capo_sesv2.types.tracking_options
 
 
 class UpdateConfigurationSetRequest(TypedDict, closed=True):
@@ -18,6 +19,8 @@ class UpdateConfigurationSetRequest(TypedDict, closed=True):
         "capo_sesv2.types.message_security_options.MessageSecurityOptions"
     ]
     """<p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>"""
+    tracking_options: NotRequired["capo_sesv2.types.tracking_options.TrackingOptions"]
+    """<p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p> <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -31,6 +34,12 @@ def serialize_json(value: UpdateConfigurationSetRequest) -> dict:
             capo_sesv2.types.message_security_options.serialize_json(
                 value["message_security_options"]
             )
+        )
+    if "tracking_options" in value:
+        import capo_sesv2.types.tracking_options
+
+        out["TrackingOptions"] = capo_sesv2.types.tracking_options.serialize_json(
+            value["tracking_options"]
         )
     return out
 
@@ -48,5 +57,11 @@ def deserialize_json(data: dict) -> UpdateConfigurationSetRequest:
             capo_sesv2.types.message_security_options.deserialize_json(
                 data["MessageSecurityOptions"]
             )
+        )
+    if data.get("TrackingOptions") is not None:
+        import capo_sesv2.types.tracking_options
+
+        out["tracking_options"] = capo_sesv2.types.tracking_options.deserialize_json(
+            data["TrackingOptions"]
         )
     return out

@@ -10,13 +10,17 @@ from capo_marketplace_discovery.types._unknown import UnknownUnionMember
 if TYPE_CHECKING:
     import capo_marketplace_discovery.types.amazon_machine_image_fulfillment_option
     import capo_marketplace_discovery.types.api_fulfillment_option
+    import capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option
     import capo_marketplace_discovery.types.cloud_formation_fulfillment_option
     import capo_marketplace_discovery.types.container_fulfillment_option
+    import capo_marketplace_discovery.types.data_as_a_service_fulfillment_option
     import capo_marketplace_discovery.types.data_exchange_fulfillment_option
     import capo_marketplace_discovery.types.ec2_image_builder_component_fulfillment_option
+    import capo_marketplace_discovery.types.ecr_public_fulfillment_option
     import capo_marketplace_discovery.types.eks_add_on_fulfillment_option
     import capo_marketplace_discovery.types.helm_fulfillment_option
     import capo_marketplace_discovery.types.professional_services_fulfillment_option
+    import capo_marketplace_discovery.types.rtb_module_fulfillment_option
     import capo_marketplace_discovery.types.saas_fulfillment_option
     import capo_marketplace_discovery.types.sage_maker_algorithm_fulfillment_option
     import capo_marketplace_discovery.types.sage_maker_model_fulfillment_option
@@ -84,6 +88,22 @@ class FulfillmentOptionSageMakerModelFulfillmentOptionMember(TypedDict, closed=T
     sageMakerModelFulfillmentOption: "capo_marketplace_discovery.types.sage_maker_model_fulfillment_option.SageMakerModelFulfillmentOption"
 
 
+class FulfillmentOptionRtbModuleFulfillmentOptionMember(TypedDict, closed=True):
+    rtbModuleFulfillmentOption: "capo_marketplace_discovery.types.rtb_module_fulfillment_option.RtbModuleFulfillmentOption"
+
+
+class FulfillmentOptionEcrPublicFulfillmentOptionMember(TypedDict, closed=True):
+    ecrPublicFulfillmentOption: "capo_marketplace_discovery.types.ecr_public_fulfillment_option.EcrPublicFulfillmentOption"
+
+
+class FulfillmentOptionDataAsAServiceFulfillmentOptionMember(TypedDict, closed=True):
+    dataAsAServiceFulfillmentOption: "capo_marketplace_discovery.types.data_as_a_service_fulfillment_option.DataAsAServiceFulfillmentOption"
+
+
+class FulfillmentOptionAwsVpcSseConnectFulfillmentOptionMember(TypedDict, closed=True):
+    awsVpcSseConnectFulfillmentOption: "capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option.AwsVpcSseConnectFulfillmentOption"
+
+
 FulfillmentOption: TypeAlias = (
     FulfillmentOptionAmazonMachineImageFulfillmentOptionMember
     | FulfillmentOptionApiFulfillmentOptionMember
@@ -97,6 +117,10 @@ FulfillmentOption: TypeAlias = (
     | FulfillmentOptionSaasFulfillmentOptionMember
     | FulfillmentOptionSageMakerAlgorithmFulfillmentOptionMember
     | FulfillmentOptionSageMakerModelFulfillmentOptionMember
+    | FulfillmentOptionRtbModuleFulfillmentOptionMember
+    | FulfillmentOptionEcrPublicFulfillmentOptionMember
+    | FulfillmentOptionDataAsAServiceFulfillmentOptionMember
+    | FulfillmentOptionAwsVpcSseConnectFulfillmentOptionMember
     | UnknownUnionMember
 )
 
@@ -203,6 +227,38 @@ def serialize_json(value: FulfillmentOption) -> dict:
                 value["sageMakerModelFulfillmentOption"]
             )
         }
+    elif "rtbModuleFulfillmentOption" in value:
+        import capo_marketplace_discovery.types.rtb_module_fulfillment_option
+
+        return {
+            "rtbModuleFulfillmentOption": capo_marketplace_discovery.types.rtb_module_fulfillment_option.serialize_json(
+                value["rtbModuleFulfillmentOption"]
+            )
+        }
+    elif "ecrPublicFulfillmentOption" in value:
+        import capo_marketplace_discovery.types.ecr_public_fulfillment_option
+
+        return {
+            "ecrPublicFulfillmentOption": capo_marketplace_discovery.types.ecr_public_fulfillment_option.serialize_json(
+                value["ecrPublicFulfillmentOption"]
+            )
+        }
+    elif "dataAsAServiceFulfillmentOption" in value:
+        import capo_marketplace_discovery.types.data_as_a_service_fulfillment_option
+
+        return {
+            "dataAsAServiceFulfillmentOption": capo_marketplace_discovery.types.data_as_a_service_fulfillment_option.serialize_json(
+                value["dataAsAServiceFulfillmentOption"]
+            )
+        }
+    elif "awsVpcSseConnectFulfillmentOption" in value:
+        import capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option
+
+        return {
+            "awsVpcSseConnectFulfillmentOption": capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option.serialize_json(
+                value["awsVpcSseConnectFulfillmentOption"]
+            )
+        }
     else:
         raise SerializationError("FulfillmentOption: no variant present")
 
@@ -302,6 +358,38 @@ def deserialize_json(data: dict) -> FulfillmentOption:
         return {
             "sageMakerModelFulfillmentOption": capo_marketplace_discovery.types.sage_maker_model_fulfillment_option.deserialize_json(
                 data["sageMakerModelFulfillmentOption"]
+            )
+        }
+    elif data.get("rtbModuleFulfillmentOption") is not None:
+        import capo_marketplace_discovery.types.rtb_module_fulfillment_option
+
+        return {
+            "rtbModuleFulfillmentOption": capo_marketplace_discovery.types.rtb_module_fulfillment_option.deserialize_json(
+                data["rtbModuleFulfillmentOption"]
+            )
+        }
+    elif data.get("ecrPublicFulfillmentOption") is not None:
+        import capo_marketplace_discovery.types.ecr_public_fulfillment_option
+
+        return {
+            "ecrPublicFulfillmentOption": capo_marketplace_discovery.types.ecr_public_fulfillment_option.deserialize_json(
+                data["ecrPublicFulfillmentOption"]
+            )
+        }
+    elif data.get("dataAsAServiceFulfillmentOption") is not None:
+        import capo_marketplace_discovery.types.data_as_a_service_fulfillment_option
+
+        return {
+            "dataAsAServiceFulfillmentOption": capo_marketplace_discovery.types.data_as_a_service_fulfillment_option.deserialize_json(
+                data["dataAsAServiceFulfillmentOption"]
+            )
+        }
+    elif data.get("awsVpcSseConnectFulfillmentOption") is not None:
+        import capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option
+
+        return {
+            "awsVpcSseConnectFulfillmentOption": capo_marketplace_discovery.types.aws_vpc_sse_connect_fulfillment_option.deserialize_json(
+                data["awsVpcSseConnectFulfillmentOption"]
             )
         }
     else:

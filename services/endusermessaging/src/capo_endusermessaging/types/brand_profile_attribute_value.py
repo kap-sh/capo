@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Attribute value for TEXT type."""
+"""<p>The value of a TEXT attribute.</p>"""
 BrandProfileAttributeValue: TypeAlias = str

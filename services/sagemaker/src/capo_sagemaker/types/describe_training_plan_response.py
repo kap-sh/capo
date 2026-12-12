@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_sagemaker.types.currency_code
     import capo_sagemaker.types.in_use_instance_count
     import capo_sagemaker.types.reserved_capacity_summaries
+    import capo_sagemaker.types.resource_associations
     import capo_sagemaker.types.sage_maker_resource_names
     import capo_sagemaker.types.string256
     import capo_sagemaker.types.timestamp
@@ -82,7 +83,11 @@ class DescribeTrainingPlanResponse(TypedDict, closed=True):
     target_resources: NotRequired[
         "capo_sagemaker.types.sage_maker_resource_names.SageMakerResourceNames"
     ]
-    """<p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p> <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p> </li> </ul>"""
+    """<p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p> <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p> <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p> </li> </ul> <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>"""
+    resource_associations: NotRequired[
+        "capo_sagemaker.types.resource_associations.ResourceAssociations"
+    ]
+    """<p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>"""
     reserved_capacity_summaries: NotRequired[
         "capo_sagemaker.types.reserved_capacity_summaries.ReservedCapacitySummaries"
     ]
@@ -144,6 +149,14 @@ def serialize_aws_json_1_1(value: DescribeTrainingPlanResponse) -> dict:
         out["TargetResources"] = (
             capo_sagemaker.types.sage_maker_resource_names.serialize_aws_json_1_1(
                 value["target_resources"]
+            )
+        )
+    if "resource_associations" in value:
+        import capo_sagemaker.types.resource_associations
+
+        out["ResourceAssociations"] = (
+            capo_sagemaker.types.resource_associations.serialize_aws_json_1_1(
+                value["resource_associations"]
             )
         )
     if "reserved_capacity_summaries" in value:
@@ -211,6 +224,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrainingPlanResponse:
         out["target_resources"] = (
             capo_sagemaker.types.sage_maker_resource_names.deserialize_aws_json_1_1(
                 data["TargetResources"]
+            )
+        )
+    if data.get("ResourceAssociations") is not None:
+        import capo_sagemaker.types.resource_associations
+
+        out["resource_associations"] = (
+            capo_sagemaker.types.resource_associations.deserialize_aws_json_1_1(
+                data["ResourceAssociations"]
             )
         )
     if data.get("ReservedCapacitySummaries") is not None:

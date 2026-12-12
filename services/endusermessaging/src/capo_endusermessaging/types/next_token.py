@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Opaque pagination token."""
+"""<p>The token to retrieve the next page of results.</p>"""
 NextToken: TypeAlias = str

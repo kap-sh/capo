@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Customer-provided NotifyCodeConfiguration display name. Alphanumeric, underscore, hyphen, and space only."""
+"""<p>The name of the notify code configuration. The name can contain alphanumeric characters, underscores, hyphens, and spaces.</p>"""
 NotifyCodeConfigurationName: TypeAlias = str

@@ -18,9 +18,9 @@ from capo_partnercentral_account import AsyncPartnerCentralAccountClient
 
 async def main():
     async with AsyncPartnerCentralAccountClient() as partner_central_account:
-        # Example: call the get_verification operation
-        response = await partner_central_account.get_verification()
-        print(response["verification_type"])
+        # Example: call the get_business_plan_settings operation
+        response = await partner_central_account.get_business_plan_settings()
+        print(response["allow_aws_engagement"])
 ```
 
 ## Pagination
@@ -33,8 +33,8 @@ from capo_partnercentral_account import AsyncPartnerCentralAccountClient
 
 async def main():
     async with AsyncPartnerCentralAccountClient() as partner_central_account:
-        # Example: paginate over list_connection_invitations
-        async for item in partner_central_account.iter_list_connection_invitations():
+        # Example: paginate over list_business_plans
+        async for item in partner_central_account.iter_list_business_plans():
             print(item)
 ```
 
@@ -50,7 +50,7 @@ from capo_partnercentral_account.error import AccessDeniedException
 async def main():
     async with AsyncPartnerCentralAccountClient() as partner_central_account:
         try:
-            await partner_central_account.get_verification()
+            await partner_central_account.get_business_plan_settings()
         except AccessDeniedException as e:
             print(f"Error: {e}")
             print(e.data)  # additional error data
@@ -71,11 +71,11 @@ from capo_partnercentral_account import AsyncPartnerCentralAccountClient
 async def main():
     async with AsyncPartnerCentralAccountClient() as partner_central_account:
         # Default: 3 attempts for every operation
-        response = await partner_central_account.get_verification()
+        response = await partner_central_account.get_business_plan_settings()
 
         # Override per operation
-        response = await partner_central_account.get_verification(config_overrides={"retry_max_attempts": 5})
+        response = await partner_central_account.get_business_plan_settings(config_overrides={"retry_max_attempts": 5})
 
         # Disable retries for this call
-        response = await partner_central_account.get_verification(config_overrides={"retry_max_attempts": 1})
+        response = await partner_central_account.get_business_plan_settings(config_overrides={"retry_max_attempts": 1})
 ```

@@ -16,21 +16,21 @@ if TYPE_CHECKING:
 
 class EinvoiceDeliveryPreference(TypedDict, closed=True):
     einvoice_delivery_document_types: "capo_invoicing.types.einvoice_delivery_document_types.EinvoiceDeliveryDocumentTypes"
-    """<p>The types of e-invoice documents to be delivered.</p>"""
+    """<p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>"""
     einvoice_delivery_attachment_types: NotRequired[
         "capo_invoicing.types.einvoice_delivery_attachment_types.EinvoiceDeliveryAttachmentTypes"
     ]
-    """<p>The types of attachments to include with the e-invoice delivery.</p>"""
+    """<p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>"""
     protocol: "capo_invoicing.types.protocol.Protocol"
-    """<p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>"""
+    """<p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>"""
     purchase_order_data_sources: (
         "capo_invoicing.types.purchase_order_data_sources.PurchaseOrderDataSources"
     )
-    """<p>The sources of purchase order data to use for e-invoice generation and delivery.</p>"""
+    """<p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>"""
     connection_testing_method: (
         "capo_invoicing.types.connection_testing_method.ConnectionTestingMethod"
     )
-    """<p>The method to use for testing the connection to the procurement portal.</p>"""
+    """<p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>"""
     einvoice_delivery_activation_date: "datetime.datetime"
     """<p>The date when e-invoice delivery should be activated for this preference.</p>"""
 

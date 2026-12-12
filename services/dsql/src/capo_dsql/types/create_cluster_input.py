@@ -7,11 +7,13 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_dsql.types.bypass_policy_lockout_safety_check
     import capo_dsql.types.client_token
+    import capo_dsql.types.cluster_source
     import capo_dsql.types.deletion_protection_enabled
     import capo_dsql.types.kms_encryption_key
     import capo_dsql.types.metric_group_request_list
     import capo_dsql.types.multi_region_properties
     import capo_dsql.types.policy_document
+    import capo_dsql.types.recovery_period_in_days
     import capo_dsql.types.tag_map
 
 
@@ -34,10 +36,16 @@ class CreateClusterInput(TypedDict, closed=True):
     """<p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>"""
     policy: NotRequired["capo_dsql.types.policy_document.PolicyDocument"]
     """<p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>"""
+    recovery_period_in_days: NotRequired[
+        "capo_dsql.types.recovery_period_in_days.RecoveryPeriodInDays"
+    ]
+    """<p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>"""
+    source: NotRequired["capo_dsql.types.cluster_source.ClusterSource"]
+    """<p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p> <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>"""
     metric_groups: NotRequired[
         "capo_dsql.types.metric_group_request_list.MetricGroupRequestList"
     ]
-    """<p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>"""
+    """<p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>"""
     bypass_policy_lockout_safety_check: NotRequired[
         "capo_dsql.types.bypass_policy_lockout_safety_check.BypassPolicyLockoutSafetyCheck"
     ]
@@ -67,6 +75,12 @@ def serialize_json(value: CreateClusterInput) -> dict:
         )
     if "policy" in value:
         out["policy"] = value["policy"]
+    if "recovery_period_in_days" in value:
+        out["recoveryPeriodInDays"] = value["recovery_period_in_days"]
+    if "source" in value:
+        import capo_dsql.types.cluster_source
+
+        out["source"] = capo_dsql.types.cluster_source.serialize_json(value["source"])
     if "metric_groups" in value:
         import capo_dsql.types.metric_group_request_list
 
@@ -102,6 +116,12 @@ def deserialize_json(data: dict) -> CreateClusterInput:
         )
     if data.get("policy") is not None:
         out["policy"] = data["policy"]
+    if data.get("recoveryPeriodInDays") is not None:
+        out["recovery_period_in_days"] = data["recoveryPeriodInDays"]
+    if data.get("source") is not None:
+        import capo_dsql.types.cluster_source
+
+        out["source"] = capo_dsql.types.cluster_source.deserialize_json(data["source"])
     if data.get("metricGroups") is not None:
         import capo_dsql.types.metric_group_request_list
 

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_marketplace_agreement.types.agreement_id
     import capo_marketplace_agreement.types.charge_id
     import capo_marketplace_agreement.types.currency_code
+    import capo_marketplace_agreement.types.invoice_id
     import capo_marketplace_agreement.types.payment_request_id
     import capo_marketplace_agreement.types.payment_request_name
     import capo_marketplace_agreement.types.payment_request_status
@@ -43,6 +44,8 @@ class PaymentRequestSummary(TypedDict, closed=True):
         "capo_marketplace_agreement.types.currency_code.CurrencyCode"
     ]
     """<p>The currency code for the charge amount.</p>"""
+    invoice_id: NotRequired["capo_marketplace_agreement.types.invoice_id.InvoiceId"]
+    """<p>The unique identifier of the invoice generated for the payment request.</p>"""
     created_at: NotRequired["datetime.datetime"]
     """<p>The date and time when the payment request was created.</p>"""
     updated_at: NotRequired["datetime.datetime"]
@@ -72,6 +75,8 @@ def serialize_aws_json_1_0(value: PaymentRequestSummary) -> dict:
         out["chargeAmount"] = value["charge_amount"]
     if "currency_code" in value:
         out["currencyCode"] = value["currency_code"]
+    if "invoice_id" in value:
+        out["invoiceId"] = value["invoice_id"]
     if "created_at" in value:
         import capo_marketplace_agreement.types._prelude.timestamp
 
@@ -113,6 +118,8 @@ def deserialize_aws_json_1_0(data: dict) -> PaymentRequestSummary:
         out["charge_amount"] = data["chargeAmount"]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]
+    if data.get("invoiceId") is not None:
+        out["invoice_id"] = data["invoiceId"]
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types._prelude.timestamp
 
@@ -155,6 +162,8 @@ def serialize_cbor(value: PaymentRequestSummary) -> dict:
         out["chargeAmount"] = value["charge_amount"]
     if "currency_code" in value:
         out["currencyCode"] = value["currency_code"]
+    if "invoice_id" in value:
+        out["invoiceId"] = value["invoice_id"]
     if "created_at" in value:
         import capo_marketplace_agreement.types._prelude.timestamp
 
@@ -196,6 +205,8 @@ def deserialize_cbor(data: dict) -> PaymentRequestSummary:
         out["charge_amount"] = data["chargeAmount"]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]
+    if data.get("invoiceId") is not None:
+        out["invoice_id"] = data["invoiceId"]
     if data.get("createdAt") is not None:
         import capo_marketplace_agreement.types._prelude.timestamp
 

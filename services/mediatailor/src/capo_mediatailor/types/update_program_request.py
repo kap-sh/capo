@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     import capo_mediatailor.types.__list_of_ad_break
     import capo_mediatailor.types.__list_of_audience_media
     import capo_mediatailor.types.__string
+    import capo_mediatailor.types.scte35_markers
     import capo_mediatailor.types.update_program_schedule_configuration
 
 
@@ -26,6 +27,8 @@ class UpdateProgramRequest(TypedDict, closed=True):
         "capo_mediatailor.types.__list_of_audience_media.__listOfAudienceMedia"
     ]
     """<p>The list of AudienceMedia defined in program.</p>"""
+    scte35_markers: NotRequired["capo_mediatailor.types.scte35_markers.Scte35Markers"]
+    """<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -51,6 +54,12 @@ def serialize_json(value: UpdateProgramRequest) -> dict:
             capo_mediatailor.types.__list_of_audience_media.serialize_json(
                 value["audience_media"]
             )
+        )
+    if "scte35_markers" in value:
+        import capo_mediatailor.types.scte35_markers
+
+        out["Scte35Markers"] = capo_mediatailor.types.scte35_markers.serialize_json(
+            value["scte35_markers"]
         )
     return out
 
@@ -82,5 +91,11 @@ def deserialize_json(data: dict) -> UpdateProgramRequest:
             capo_mediatailor.types.__list_of_audience_media.deserialize_json(
                 data["AudienceMedia"]
             )
+        )
+    if data.get("Scte35Markers") is not None:
+        import capo_mediatailor.types.scte35_markers
+
+        out["scte35_markers"] = capo_mediatailor.types.scte35_markers.deserialize_json(
+            data["Scte35Markers"]
         )
     return out

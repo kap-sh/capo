@@ -9,6 +9,7 @@ ServicePrincipalNameStatusReason: TypeAlias = Literal[
     "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT",
     "SPN_LIMIT_EXCEEDED",
     "INTERNAL_FAILURE",
+    "DIRECTORY_NOT_ACTIVE",
 ]
 
 

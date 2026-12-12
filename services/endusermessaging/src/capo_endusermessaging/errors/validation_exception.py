@@ -13,11 +13,11 @@ if TYPE_CHECKING:
 
 class ValidationException_(TypedDict, closed=True):
     message: "str"
-    """A summary of the validation failure."""
+    """<p>A summary of the validation failure.</p>"""
     field_list: NotRequired[
         "capo_endusermessaging.types.validation_exception_field_list.ValidationExceptionFieldList"
     ]
-    """A list of specific failures encountered while validating the input. A member can appear in this list more than once if it failed to satisfy multiple constraints."""
+    """<p>A list of the specific failures that were found while validating the input. A member can appear in the list more than once if it failed to satisfy multiple constraints.</p>"""
 
 
 # --- restJson1 ser/de ---

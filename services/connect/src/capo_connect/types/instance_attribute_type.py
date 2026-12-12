@@ -17,6 +17,7 @@ InstanceAttributeType: TypeAlias = Literal[
     "ENHANCED_CHAT_MONITORING",
     "MULTI_PARTY_CHAT_CONFERENCE",
     "MESSAGE_STREAMING",
+    "LIVE_SCREEN_MONITORING",
 ]
 
 

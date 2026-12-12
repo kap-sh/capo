@@ -15,6 +15,7 @@ import capo_lambda.errors.invalid_parameter_value_exception
 import capo_lambda.errors.service_exception
 import capo_lambda.errors.too_many_requests_exception
 import capo_lambda.types.architecture
+import capo_lambda.types.layer_state_filters
 import capo_lambda.types.layers_list
 import capo_lambda.types.list_layers_request
 import capo_lambda.types.list_layers_response
@@ -112,6 +113,7 @@ def build_request(
         )
     )  # noqa: F841
     import capo_lambda.types.architecture
+    import capo_lambda.types.layer_state_filter
     import capo_lambda.types.runtime
 
     url = endpoint.url.rstrip("/") + "/2018-10-31/layers"
@@ -136,6 +138,11 @@ def build_request(
         params.append(("Marker", input_["marker"]))
     if "max_items" in input_:
         params.append(("MaxItems", str(input_["max_items"])))
+    if "states" in input_:
+        for item in input_["states"]:
+            params.append(
+                ("States", capo_lambda.types.layer_state_filter.serialize_json(item))
+            )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = b""
     signer = (

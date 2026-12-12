@@ -7,6 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 if TYPE_CHECKING:
     import capo_marketplace_agreement.types.bounded_string
     import capo_marketplace_agreement.types.currency_code
+    import capo_marketplace_agreement.types.payment_request_approval_strategy_list
     import capo_marketplace_agreement.types.term_id
     import capo_marketplace_agreement.types.unversioned_term_type
     import capo_marketplace_agreement.types.variable_payment_term_configuration
@@ -31,6 +32,10 @@ class VariablePaymentTerm(TypedDict, closed=True):
         "capo_marketplace_agreement.types.variable_payment_term_configuration.VariablePaymentTermConfiguration"
     ]
     """<p>Additional parameters specified by the acceptor while accepting the term.</p>"""
+    payment_request_approval_strategies: NotRequired[
+        "capo_marketplace_agreement.types.payment_request_approval_strategy_list.PaymentRequestApprovalStrategyList"
+    ]
+    """<p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -52,6 +57,14 @@ def serialize_aws_json_1_0(value: VariablePaymentTerm) -> dict:
                 value["configuration"]
             )
         )
+    if "payment_request_approval_strategies" in value:
+        import capo_marketplace_agreement.types.payment_request_approval_strategy_list
+
+        out["paymentRequestApprovalStrategies"] = (
+            capo_marketplace_agreement.types.payment_request_approval_strategy_list.serialize_aws_json_1_0(
+                value["payment_request_approval_strategies"]
+            )
+        )
     return out
 
 
@@ -71,6 +84,14 @@ def deserialize_aws_json_1_0(data: dict) -> VariablePaymentTerm:
         out["configuration"] = (
             capo_marketplace_agreement.types.variable_payment_term_configuration.deserialize_aws_json_1_0(
                 data["configuration"]
+            )
+        )
+    if data.get("paymentRequestApprovalStrategies") is not None:
+        import capo_marketplace_agreement.types.payment_request_approval_strategy_list
+
+        out["payment_request_approval_strategies"] = (
+            capo_marketplace_agreement.types.payment_request_approval_strategy_list.deserialize_aws_json_1_0(
+                data["paymentRequestApprovalStrategies"]
             )
         )
     return out
@@ -95,6 +116,14 @@ def serialize_cbor(value: VariablePaymentTerm) -> dict:
                 value["configuration"]
             )
         )
+    if "payment_request_approval_strategies" in value:
+        import capo_marketplace_agreement.types.payment_request_approval_strategy_list
+
+        out["paymentRequestApprovalStrategies"] = (
+            capo_marketplace_agreement.types.payment_request_approval_strategy_list.serialize_cbor(
+                value["payment_request_approval_strategies"]
+            )
+        )
     return out
 
 
@@ -114,6 +143,14 @@ def deserialize_cbor(data: dict) -> VariablePaymentTerm:
         out["configuration"] = (
             capo_marketplace_agreement.types.variable_payment_term_configuration.deserialize_cbor(
                 data["configuration"]
+            )
+        )
+    if data.get("paymentRequestApprovalStrategies") is not None:
+        import capo_marketplace_agreement.types.payment_request_approval_strategy_list
+
+        out["payment_request_approval_strategies"] = (
+            capo_marketplace_agreement.types.payment_request_approval_strategy_list.deserialize_cbor(
+                data["paymentRequestApprovalStrategies"]
             )
         )
     return out

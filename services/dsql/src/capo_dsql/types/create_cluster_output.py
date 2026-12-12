@@ -8,12 +8,14 @@ if TYPE_CHECKING:
     import capo_dsql.types.cluster_arn
     import capo_dsql.types.cluster_creation_time
     import capo_dsql.types.cluster_id
+    import capo_dsql.types.cluster_source_details
     import capo_dsql.types.cluster_status
     import capo_dsql.types.deletion_protection_enabled
     import capo_dsql.types.encryption_details
     import capo_dsql.types.endpoint
     import capo_dsql.types.metric_group_response_list
     import capo_dsql.types.multi_region_properties
+    import capo_dsql.types.recovery_details
 
 
 class CreateClusterOutput(TypedDict, closed=True):
@@ -24,7 +26,7 @@ class CreateClusterOutput(TypedDict, closed=True):
     status: "capo_dsql.types.cluster_status.ClusterStatus"
     """<p>The status of the created cluster.</p>"""
     creation_time: "capo_dsql.types.cluster_creation_time.ClusterCreationTime"
-    """<p>The time of when created the cluster.</p>"""
+    """<p>The time when Aurora DSQL created the cluster.</p>"""
     multi_region_properties: NotRequired[
         "capo_dsql.types.multi_region_properties.MultiRegionProperties"
     ]
@@ -39,6 +41,10 @@ class CreateClusterOutput(TypedDict, closed=True):
     """<p>Whether deletion protection is enabled on this cluster.</p>"""
     endpoint: NotRequired["capo_dsql.types.endpoint.Endpoint"]
     """<p>The connection endpoint for the created cluster.</p>"""
+    recovery_details: NotRequired["capo_dsql.types.recovery_details.RecoveryDetails"]
+    """<p>The point-in-time recovery settings of the created cluster.</p>"""
+    source: NotRequired["capo_dsql.types.cluster_source_details.ClusterSourceDetails"]
+    """<p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>"""
     metric_groups: NotRequired[
         "capo_dsql.types.metric_group_response_list.MetricGroupResponseList"
     ]
@@ -75,6 +81,18 @@ def serialize_json(value: CreateClusterOutput) -> dict:
     out["deletionProtectionEnabled"] = value["deletion_protection_enabled"]
     if "endpoint" in value:
         out["endpoint"] = value["endpoint"]
+    if "recovery_details" in value:
+        import capo_dsql.types.recovery_details
+
+        out["recoveryDetails"] = capo_dsql.types.recovery_details.serialize_json(
+            value["recovery_details"]
+        )
+    if "source" in value:
+        import capo_dsql.types.cluster_source_details
+
+        out["source"] = capo_dsql.types.cluster_source_details.serialize_json(
+            value["source"]
+        )
     if "metric_groups" in value:
         import capo_dsql.types.metric_group_response_list
 
@@ -134,6 +152,18 @@ def deserialize_json(data: dict) -> CreateClusterOutput:
         out["deletion_protection_enabled"] = False
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
+    if data.get("recoveryDetails") is not None:
+        import capo_dsql.types.recovery_details
+
+        out["recovery_details"] = capo_dsql.types.recovery_details.deserialize_json(
+            data["recoveryDetails"]
+        )
+    if data.get("source") is not None:
+        import capo_dsql.types.cluster_source_details
+
+        out["source"] = capo_dsql.types.cluster_source_details.deserialize_json(
+            data["source"]
+        )
     if data.get("metricGroups") is not None:
         import capo_dsql.types.metric_group_response_list
 

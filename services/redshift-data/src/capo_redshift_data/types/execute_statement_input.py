@@ -31,7 +31,7 @@ class ExecuteStatementInput(TypedDict, closed=True):
     db_user: NotRequired["capo_redshift_data.types.string.String"]
     """<p>The database user name. This parameter is required when connecting to a cluster as a database user and authenticating using temporary credentials. </p>"""
     database: NotRequired["capo_redshift_data.types.string.String"]
-    """<p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. </p>"""
+    """<p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>"""
     with_event: NotRequired["bool"]
     """<p>A value that indicates whether to send an event to the Amazon EventBridge event bus after the SQL statement runs. </p>"""
     statement_name: NotRequired[

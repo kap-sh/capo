@@ -20,6 +20,7 @@ import capo_mediatailor.types.clip_range
 import capo_mediatailor.types.create_program_request
 import capo_mediatailor.types.create_program_response
 import capo_mediatailor.types.schedule_configuration
+import capo_mediatailor.types.scte35_markers
 from capo_mediatailor._protocol.errors import parse_error_metadata_json
 from capo_mediatailor._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_mediatailor._services._pipeline import (

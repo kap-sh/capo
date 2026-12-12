@@ -17,6 +17,7 @@ import capo_mediatailor.types.__list_of_audience_media
 import capo_mediatailor.types.__map_of__string
 import capo_mediatailor.types.__timestamp_unix
 import capo_mediatailor.types.clip_range
+import capo_mediatailor.types.scte35_markers
 import capo_mediatailor.types.update_program_request
 import capo_mediatailor.types.update_program_response
 import capo_mediatailor.types.update_program_schedule_configuration

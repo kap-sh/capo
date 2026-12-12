@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_storage_gateway.types.boolean
     import capo_storage_gateway.types.domain_name
     import capo_storage_gateway.types.gateway_arn
+    import capo_storage_gateway.types.smb_ldaps_settings
     import capo_storage_gateway.types.smb_local_groups
     import capo_storage_gateway.types.smb_security_strategy
 
@@ -33,6 +34,10 @@ class DescribeSMBSettingsOutput(TypedDict, closed=True):
         "capo_storage_gateway.types.smb_local_groups.SMBLocalGroups"
     ]
     """<p>A list of Active Directory users and groups that have special permissions for SMB file shares on the gateway.</p>"""
+    smb_ldaps_settings: NotRequired[
+        "capo_storage_gateway.types.smb_ldaps_settings.SMBLdapsSettings"
+    ]
+    """<p>The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -70,6 +75,14 @@ def serialize_aws_json_1_1(value: DescribeSMBSettingsOutput) -> dict:
                 value["smb_local_groups"]
             )
         )
+    if "smb_ldaps_settings" in value:
+        import capo_storage_gateway.types.smb_ldaps_settings
+
+        out["SMBLdapsSettings"] = (
+            capo_storage_gateway.types.smb_ldaps_settings.serialize_aws_json_1_1(
+                value["smb_ldaps_settings"]
+            )
+        )
     return out
 
 
@@ -105,6 +118,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSMBSettingsOutput:
         out["smb_local_groups"] = (
             capo_storage_gateway.types.smb_local_groups.deserialize_aws_json_1_1(
                 data["SMBLocalGroups"]
+            )
+        )
+    if data.get("SMBLdapsSettings") is not None:
+        import capo_storage_gateway.types.smb_ldaps_settings
+
+        out["smb_ldaps_settings"] = (
+            capo_storage_gateway.types.smb_ldaps_settings.deserialize_aws_json_1_1(
+                data["SMBLdapsSettings"]
             )
         )
     return out

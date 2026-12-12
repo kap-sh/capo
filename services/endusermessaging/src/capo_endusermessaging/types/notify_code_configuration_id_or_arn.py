@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""System-generated NotifyCodeConfiguration identifier or full ARN. Accepts either a bare id or a full ARN (e.g., "arn:aws:end-user-messaging:us-east-1:123456789012:notify-code-configuration/<id>"). Identifiers are opaque tokens; clients must not assume a specific length or format. SDKs handle percent-encoding of ARN characters in path parameters transparently."""
+"""<p>The unique identifier of a notify code configuration. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul> <p>Treat identifiers as opaque values and don't assume a length or format.</p>"""
 NotifyCodeConfigurationIdOrArn: TypeAlias = str

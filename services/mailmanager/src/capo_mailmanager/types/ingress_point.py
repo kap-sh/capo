@@ -10,6 +10,8 @@ if TYPE_CHECKING:
     import capo_mailmanager.types.ingress_point_name
     import capo_mailmanager.types.ingress_point_status
     import capo_mailmanager.types.ingress_point_type
+    import capo_mailmanager.types.rule_set_id
+    import capo_mailmanager.types.traffic_policy_id
 
 
 class IngressPoint(TypedDict, closed=True):
@@ -25,6 +27,12 @@ class IngressPoint(TypedDict, closed=True):
         "capo_mailmanager.types.ingress_point_a_record.IngressPointARecord"
     ]
     """<p> The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange (MX) record with this value to route emails to Mail Manager. </p>"""
+    rule_set_id: NotRequired["capo_mailmanager.types.rule_set_id.RuleSetId"]
+    """<p>The identifier of the rule set resource associated with the ingress endpoint.</p>"""
+    traffic_policy_id: NotRequired[
+        "capo_mailmanager.types.traffic_policy_id.TrafficPolicyId"
+    ]
+    """<p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -44,6 +52,10 @@ def serialize_aws_json_1_0(value: IngressPoint) -> dict:
     )
     if "a_record" in value:
         out["ARecord"] = value["a_record"]
+    if "rule_set_id" in value:
+        out["RuleSetId"] = value["rule_set_id"]
+    if "traffic_policy_id" in value:
+        out["TrafficPolicyId"] = value["traffic_policy_id"]
     return out
 
 
@@ -87,6 +99,10 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPoint:
         )
     if data.get("ARecord") is not None:
         out["a_record"] = data["ARecord"]
+    if data.get("RuleSetId") is not None:
+        out["rule_set_id"] = data["RuleSetId"]
+    if data.get("TrafficPolicyId") is not None:
+        out["traffic_policy_id"] = data["TrafficPolicyId"]
     return out
 
 
@@ -107,6 +123,10 @@ def serialize_cbor(value: IngressPoint) -> dict:
     )
     if "a_record" in value:
         out["ARecord"] = value["a_record"]
+    if "rule_set_id" in value:
+        out["RuleSetId"] = value["rule_set_id"]
+    if "traffic_policy_id" in value:
+        out["TrafficPolicyId"] = value["traffic_policy_id"]
     return out
 
 
@@ -146,4 +166,8 @@ def deserialize_cbor(data: dict) -> IngressPoint:
         )
     if data.get("ARecord") is not None:
         out["a_record"] = data["ARecord"]
+    if data.get("RuleSetId") is not None:
+        out["rule_set_id"] = data["RuleSetId"]
+    if data.get("TrafficPolicyId") is not None:
+        out["traffic_policy_id"] = data["TrafficPolicyId"]
     return out

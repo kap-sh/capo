@@ -13,7 +13,7 @@ class UpdateResolverTypeRequest(TypedDict, closed=True):
     case_id: "capo_security_ir.types.case_id.CaseId"
     """<p>Required element for UpdateResolverType to identify the case to update.</p>"""
     resolver_type: "capo_security_ir.types.resolver_type.ResolverType"
-    """<p>Required element for UpdateResolverType to identify the new resolver.</p>"""
+    """<p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>"""
 
 
 # --- restJson1 ser/de ---

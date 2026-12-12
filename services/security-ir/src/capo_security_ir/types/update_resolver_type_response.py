@@ -16,7 +16,7 @@ class UpdateResolverTypeResponse(TypedDict, closed=True):
     case_status: NotRequired["capo_security_ir.types.case_status.CaseStatus"]
     """<p>Response element for UpdateResolver identifying the current status of the case.</p>"""
     resolver_type: NotRequired["capo_security_ir.types.resolver_type.ResolverType"]
-    """<p>Response element for UpdateResolver identifying the current resolver of the case.</p>"""
+    """<p>Response element for UpdateResolver identifying the current resolver of the case.</p> <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>"""
 
 
 # --- restJson1 ser/de ---

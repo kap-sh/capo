@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Type of resource associated with a job."""
+"""<p>The type of a resource that the job created or updated.</p>"""
 JobResourceType: TypeAlias = Literal[
     "REGISTRATION",
     "BRAND_PROFILE",

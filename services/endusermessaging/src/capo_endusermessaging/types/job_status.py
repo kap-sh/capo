@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Processing status of an async job."""
+"""<p>The processing status of an asynchronous job.</p>"""
 JobStatus: TypeAlias = Literal[
     "SUCCESS",
     "PROCESSING",

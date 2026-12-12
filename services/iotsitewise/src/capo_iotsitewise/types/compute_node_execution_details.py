@@ -8,6 +8,7 @@ from capo_iotsitewise.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_iotsitewise.types.arn
+    import capo_iotsitewise.types.compute_node_execution_details_attempt_number_integer
     import capo_iotsitewise.types.compute_node_execution_status
     import capo_iotsitewise.types.compute_node_name_list
     import capo_iotsitewise.types.execution_environment_variables_map
@@ -26,6 +27,10 @@ class ComputeNodeExecutionDetails(TypedDict, closed=True):
     """<p>The ARN of the task.</p>"""
     task_version: "capo_iotsitewise.types.version.Version"
     """<p>The task version that executed for this compute node.</p>"""
+    attempt_number: NotRequired[
+        "capo_iotsitewise.types.compute_node_execution_details_attempt_number_integer.ComputeNodeExecutionDetailsAttemptNumberInteger"
+    ]
+    """<p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>"""
     depends_on: "capo_iotsitewise.types.compute_node_name_list.ComputeNodeNameList"
     """<p>A list of compute node names that this node depends on.</p>"""
     status: "capo_iotsitewise.types.compute_node_execution_status.ComputeNodeExecutionStatus"
@@ -49,6 +54,8 @@ def serialize_json(value: ComputeNodeExecutionDetails) -> dict:
     out["taskName"] = value["task_name"]
     out["taskArn"] = value["task_arn"]
     out["taskVersion"] = value["task_version"]
+    if "attempt_number" in value:
+        out["attemptNumber"] = value["attempt_number"]
     import capo_iotsitewise.types.compute_node_name_list
 
     out["dependsOn"] = capo_iotsitewise.types.compute_node_name_list.serialize_json(
@@ -106,6 +113,8 @@ def deserialize_json(data: dict) -> ComputeNodeExecutionDetails:
         out["task_version"] = data["taskVersion"]
     else:
         out["task_version"] = ""
+    if data.get("attemptNumber") is not None:
+        out["attempt_number"] = data["attemptNumber"]
     if data.get("dependsOn") is not None:
         import capo_iotsitewise.types.compute_node_name_list
 

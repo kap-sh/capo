@@ -1346,6 +1346,16 @@ class AsyncSESv2Client:
             capo_sesv2.errors.not_found_exception.NotFoundException: <p>The resource you attempted to access doesn't exist.</p>
             capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException: <p>Too many requests have been made to the operation.</p>
             capo_sesv2.errors.UnknownServiceError: The service returned an error code this client does not model.
+
+        Examples:
+            Create Metrics export job
+            Creates a new export job for Metrics data
+
+            >>> await client.create_export_job(export_destination={'DataFormat': 'CSV'}, export_data_source={'MetricsDataSource': {'Dimensions': {'ISP': ['*']}, 'StartDate': '2023-07-01T00:00:00Z', 'EndDate': '2023-07-02T00:00:00Z', 'Metrics': [{'Name': 'SEND', 'Aggregation': 'VOLUME'}, {'Name': 'COMPLAINT', 'Aggregation': 'VOLUME'}, {'Name': 'COMPLAINT', 'Aggregation': 'RATE'}], 'Namespace': 'VDM'}})
+            Create Message Insights export job
+            Creates a new export job for Message Insights data
+
+            >>> await client.create_export_job(export_data_source={'MessageInsightsDataSource': {'StartDate': '2023-07-01T00:00:00Z', 'EndDate': '2023-07-02T00:00:00Z', 'Include': {'Subject': ['Hello']}, 'Exclude': {'FromEmailAddress': ['hello@example.com']}}}, export_destination={'DataFormat': 'CSV'})
         """
 
         async def _handler(
@@ -7005,12 +7015,16 @@ class AsyncSESv2Client:
         message_security_options: Optional[
             "capo_sesv2.types.message_security_options.MessageSecurityOptions"
         ] = None,
+        tracking_options: Optional[
+            "capo_sesv2.types.tracking_options.TrackingOptions"
+        ] = None,
     ) -> "capo_sesv2.types.update_configuration_set_response.UpdateConfigurationSetResponse":
         """<p>Updates an existing configuration set.</p> <p>This operation performs a partial update. Only the attributes that you include in the request are updated; any omitted attribute is left unchanged.</p>
 
         Args:
             configuration_set_name: <p>The name of the configuration set to update.</p>
             message_security_options: <p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>
+            tracking_options: <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p> <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
 
         Raises:
             capo_sesv2.errors.bad_request_exception.BadRequestException: <p>The input you provided is invalid.</p>
@@ -7042,6 +7056,8 @@ class AsyncSESv2Client:
         }
         if message_security_options is not None:
             input_["message_security_options"] = message_security_options
+        if tracking_options is not None:
+            input_["tracking_options"] = tracking_options
 
         response = await aexecute_pipeline(
             AsyncOperationRequest(input=input_, options=options_),

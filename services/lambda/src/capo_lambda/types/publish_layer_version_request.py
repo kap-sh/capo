@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 class PublishLayerVersionRequest(TypedDict, closed=True):
     layer_name: "capo_lambda.types.layer_name_or_arn.LayerNameOrArn"
-    """<p>The name or Amazon Resource Name (ARN) of the layer.</p>"""
+    """<p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>"""
     description: NotRequired["capo_lambda.types.description.Description"]
     """<p>The description of the version.</p>"""
     content: "capo_lambda.types.layer_version_content_input.LayerVersionContentInput"

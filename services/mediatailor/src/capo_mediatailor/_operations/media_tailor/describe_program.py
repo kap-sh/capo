@@ -19,6 +19,7 @@ import capo_mediatailor.types.__timestamp_unix
 import capo_mediatailor.types.clip_range
 import capo_mediatailor.types.describe_program_request
 import capo_mediatailor.types.describe_program_response
+import capo_mediatailor.types.scte35_markers
 from capo_mediatailor._protocol.errors import parse_error_metadata_json
 from capo_mediatailor._rule_engine._endpoint_rule_set import EndpointParams, resolve
 from capo_mediatailor._services._pipeline import (

@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.arn
     import capo_resiliencehubv2.types.service_owned_arn
     import capo_resiliencehubv2.types.test_run_id
+    import capo_resiliencehubv2.types.test_run_reason_code
     import capo_resiliencehubv2.types.test_run_status
 
 
@@ -29,6 +30,10 @@ class TestRunSummary(TypedDict, closed=True):
     """<p>The ARN of the service the test run belongs to.</p>"""
     error_message: NotRequired["str"]
     """<p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>"""
+    reason_code: NotRequired[
+        "capo_resiliencehubv2.types.test_run_reason_code.TestRunReasonCode"
+    ]
+    """<p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>"""
     account_targeting: NotRequired[
         "capo_resiliencehubv2.types.account_targeting.AccountTargeting"
     ]
@@ -60,6 +65,14 @@ def serialize_json(value: TestRunSummary) -> dict:
         out["serviceArn"] = value["service_arn"]
     if "error_message" in value:
         out["errorMessage"] = value["error_message"]
+    if "reason_code" in value:
+        import capo_resiliencehubv2.types.test_run_reason_code
+
+        out["reasonCode"] = (
+            capo_resiliencehubv2.types.test_run_reason_code.serialize_json(
+                value["reason_code"]
+            )
+        )
     if "account_targeting" in value:
         import capo_resiliencehubv2.types.account_targeting
 
@@ -117,6 +130,14 @@ def deserialize_json(data: dict) -> TestRunSummary:
         out["service_arn"] = data["serviceArn"]
     if data.get("errorMessage") is not None:
         out["error_message"] = data["errorMessage"]
+    if data.get("reasonCode") is not None:
+        import capo_resiliencehubv2.types.test_run_reason_code
+
+        out["reason_code"] = (
+            capo_resiliencehubv2.types.test_run_reason_code.deserialize_json(
+                data["reasonCode"]
+            )
+        )
     if data.get("accountTargeting") is not None:
         import capo_resiliencehubv2.types.account_targeting
 

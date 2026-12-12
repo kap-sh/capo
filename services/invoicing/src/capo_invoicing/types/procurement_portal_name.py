@@ -6,6 +6,7 @@ ProcurementPortalName: TypeAlias = Literal[
     "SAP_BUSINESS_NETWORK",
     "COUPA",
     "ZIP",
+    "CUSTOM",
 ]
 
 

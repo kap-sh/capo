@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.ou_id
     import capo_resiliencehubv2.types.permission_model
     import capo_resiliencehubv2.types.region_list
+    import capo_resiliencehubv2.types.resilience_score
     import capo_resiliencehubv2.types.resource_discovery_status
     import capo_resiliencehubv2.types.service_report_configuration
     import capo_resiliencehubv2.types.tag_map
@@ -90,6 +91,10 @@ class Service(TypedDict, closed=True):
         "capo_resiliencehubv2.types.dev_ops_agent_configuration_view.DevOpsAgentConfigurationView"
     ]
     """<p>The current DevOps Agent integration state for the service.</p>"""
+    resilience_score: NotRequired[
+        "capo_resiliencehubv2.types.resilience_score.ResilienceScore"
+    ]
+    """<p>The resilience score of the service.</p>"""
     created_at: NotRequired["datetime.datetime"]
     """<p>The timestamp when the service was created.</p>"""
     updated_at: NotRequired["datetime.datetime"]
@@ -205,6 +210,14 @@ def serialize_json(value: Service) -> dict:
         out["devOpsAgentConfiguration"] = (
             capo_resiliencehubv2.types.dev_ops_agent_configuration_view.serialize_json(
                 value["dev_ops_agent_configuration"]
+            )
+        )
+    if "resilience_score" in value:
+        import capo_resiliencehubv2.types.resilience_score
+
+        out["resilienceScore"] = (
+            capo_resiliencehubv2.types.resilience_score.serialize_json(
+                value["resilience_score"]
             )
         )
     if "created_at" in value:
@@ -338,6 +351,14 @@ def deserialize_json(data: dict) -> Service:
         out["dev_ops_agent_configuration"] = (
             capo_resiliencehubv2.types.dev_ops_agent_configuration_view.deserialize_json(
                 data["devOpsAgentConfiguration"]
+            )
+        )
+    if data.get("resilienceScore") is not None:
+        import capo_resiliencehubv2.types.resilience_score
+
+        out["resilience_score"] = (
+            capo_resiliencehubv2.types.resilience_score.deserialize_json(
+                data["resilienceScore"]
             )
         )
     if data.get("createdAt") is not None:

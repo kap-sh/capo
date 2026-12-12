@@ -8,6 +8,7 @@ from capo_workspaces.errors import DeserializationError
 
 if TYPE_CHECKING:
     import capo_workspaces.types.agent_enforced_policy_association
+    import capo_workspaces.types.agentic_management_mode
     import capo_workspaces.types.agentic_runtime_state
     import capo_workspaces.types.workspace_agent_runtime
     import capo_workspaces.types.workspace_agentic_connector_list
@@ -41,6 +42,10 @@ class AgenticWorkspaceConfiguration(TypedDict, closed=True):
         "capo_workspaces.types.agentic_runtime_state.AgenticRuntimeState"
     ]
     """<p>The health of the agent on the WorkSpace. This field isn't returned if the service can't get the agent's health.</p>"""
+    agentic_management_mode: NotRequired[
+        "capo_workspaces.types.agentic_management_mode.AgenticManagementMode"
+    ]
+    """<p>The management mode of the persona configuration that the WorkSpace was created from.</p>"""
 
 
 # --- awsJson1_1 ser/de ---
@@ -96,6 +101,14 @@ def serialize_aws_json_1_1(value: AgenticWorkspaceConfiguration) -> dict:
         out["AgenticRuntimeState"] = (
             capo_workspaces.types.agentic_runtime_state.serialize_aws_json_1_1(
                 value["agentic_runtime_state"]
+            )
+        )
+    if "agentic_management_mode" in value:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["AgenticManagementMode"] = (
+            capo_workspaces.types.agentic_management_mode.serialize_aws_json_1_1(
+                value["agentic_management_mode"]
             )
         )
     return out
@@ -165,6 +178,14 @@ def deserialize_aws_json_1_1(data: dict) -> AgenticWorkspaceConfiguration:
                 data["AgenticRuntimeState"]
             )
         )
+    if data.get("AgenticManagementMode") is not None:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["agentic_management_mode"] = (
+            capo_workspaces.types.agentic_management_mode.deserialize_aws_json_1_1(
+                data["AgenticManagementMode"]
+            )
+        )
     return out
 
 
@@ -219,6 +240,14 @@ def serialize_cbor(value: AgenticWorkspaceConfiguration) -> dict:
         out["AgenticRuntimeState"] = (
             capo_workspaces.types.agentic_runtime_state.serialize_cbor(
                 value["agentic_runtime_state"]
+            )
+        )
+    if "agentic_management_mode" in value:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["AgenticManagementMode"] = (
+            capo_workspaces.types.agentic_management_mode.serialize_cbor(
+                value["agentic_management_mode"]
             )
         )
     return out
@@ -284,6 +313,14 @@ def deserialize_cbor(data: dict) -> AgenticWorkspaceConfiguration:
         out["agentic_runtime_state"] = (
             capo_workspaces.types.agentic_runtime_state.deserialize_cbor(
                 data["AgenticRuntimeState"]
+            )
+        )
+    if data.get("AgenticManagementMode") is not None:
+        import capo_workspaces.types.agentic_management_mode
+
+        out["agentic_management_mode"] = (
+            capo_workspaces.types.agentic_management_mode.deserialize_cbor(
+                data["AgenticManagementMode"]
             )
         )
     return out

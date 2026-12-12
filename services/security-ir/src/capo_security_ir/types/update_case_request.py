@@ -71,7 +71,7 @@ class UpdateCaseRequest(TypedDict, closed=True):
     ]
     """<p>Optional element for UpdateCase to provide content to add accounts impacted.</p> <note> <p> AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors. </p> </note>"""
     case_metadata: NotRequired["capo_security_ir.types.case_metadata.CaseMetadata"]
-    """<p>Update the case request with case metadata</p>"""
+    """<p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>"""
 
 
 # --- restJson1 ser/de ---

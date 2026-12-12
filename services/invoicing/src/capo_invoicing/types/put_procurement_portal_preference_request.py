@@ -24,15 +24,15 @@ class PutProcurementPortalPreferenceRequest(TypedDict, closed=True):
     procurement_portal_shared_secret: NotRequired[
         "capo_invoicing.types.sensitive_basic_string_without_space.SensitiveBasicStringWithoutSpace"
     ]
-    """<p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.</p>"""
+    """<p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>"""
     procurement_portal_instance_endpoint: NotRequired[
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]
-    """<p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>"""
+    """<p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>"""
     test_env_preference: NotRequired[
         "capo_invoicing.types.test_env_preference_input.TestEnvPreferenceInput"
     ]
-    """<p>Updated configuration settings for the test environment of the procurement portal.</p>"""
+    """<p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>"""
     einvoice_delivery_enabled: "bool"
     """<p>Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.</p>"""
     einvoice_delivery_preference: NotRequired[
@@ -40,15 +40,15 @@ class PutProcurementPortalPreferenceRequest(TypedDict, closed=True):
     ]
     """<p>Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.</p>"""
     purchase_order_retrieval_enabled: "bool"
-    """<p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>"""
+    """<p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>"""
     marketplace_punch_out_enabled: NotRequired["bool"]
     """<p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>"""
     marketplace_punch_out_preference: NotRequired[
         "capo_invoicing.types.marketplace_punch_out_preference.MarketplacePunchOutPreference"
     ]
     """<p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>"""
-    contacts: "capo_invoicing.types.contacts.Contacts"
-    """<p>Updated list of contact information for portal administrators and technical contacts.</p>"""
+    contacts: NotRequired["capo_invoicing.types.contacts.Contacts"]
+    """<p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>"""
     client_token: NotRequired[
         "capo_invoicing.types.basic_string_without_space.BasicStringWithoutSpace"
     ]
@@ -101,11 +101,12 @@ def serialize_aws_json_1_0(value: PutProcurementPortalPreferenceRequest) -> dict
                 value["marketplace_punch_out_preference"]
             )
         )
-    import capo_invoicing.types.contacts
+    if "contacts" in value:
+        import capo_invoicing.types.contacts
 
-    out["Contacts"] = capo_invoicing.types.contacts.serialize_aws_json_1_0(
-        value["contacts"]
-    )
+        out["Contacts"] = capo_invoicing.types.contacts.serialize_aws_json_1_0(
+            value["contacts"]
+        )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
@@ -173,8 +174,6 @@ def deserialize_aws_json_1_0(data: dict) -> PutProcurementPortalPreferenceReques
         out["contacts"] = capo_invoicing.types.contacts.deserialize_aws_json_1_0(
             data["Contacts"]
         )
-    else:
-        out["contacts"] = []
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
     return out

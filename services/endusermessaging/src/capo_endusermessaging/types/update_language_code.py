@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Loose variant of `LanguageCode` used only in `UpdateNotifyCodeConfigurationInput`. Empty (`""`) is the clear sentinel; any non-empty value must satisfy the same character class as `LanguageCode` (2-35 non-whitespace characters — BCP-47 tag)."""
+"""<p>A BCP 47 language code for an update request. Specify an empty string to clear the stored value. Any other value must follow the same rules as the language code in a create request.</p>"""
 UpdateLanguageCode: TypeAlias = str

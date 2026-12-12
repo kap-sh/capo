@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Attribute description."""
+"""<p>A description of the attribute.</p>"""
 BrandProfileAttributeDescription: TypeAlias = str

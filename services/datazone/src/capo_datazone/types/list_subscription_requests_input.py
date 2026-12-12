@@ -39,6 +39,8 @@ class ListSubscriptionRequestsInput(TypedDict, closed=True):
     """<p>The ID of the owning user.</p>"""
     owning_group_id: NotRequired["capo_datazone.types.group_profile_id.GroupProfileId"]
     """<p>The ID of the owning group.</p>"""
+    requester_id: NotRequired["capo_datazone.types.user_profile_id.UserProfileId"]
+    """<p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>"""
     sort_by: NotRequired["capo_datazone.types.sort_key.SortKey"]
     """<p>Specifies the way to sort the results of this action.</p>"""
     sort_order: NotRequired["capo_datazone.types.sort_order.SortOrder"]

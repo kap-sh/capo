@@ -10,6 +10,7 @@ FieldValidationCode: TypeAlias = Literal[
     "TOO_MANY_VALUES",
     "ACTION_NOT_PERMITTED",
     "INVALID_ENUM_VALUE",
+    "INVALID_DATE_RANGE",
 ]
 
 

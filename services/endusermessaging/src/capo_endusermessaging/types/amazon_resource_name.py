@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Amazon Resource Name."""
+"""<p>An Amazon Resource Name (ARN).</p>"""
 AmazonResourceName: TypeAlias = str

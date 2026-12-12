@@ -6,6 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
     import capo_sagemaker.types.availability_zone
+    import capo_sagemaker.types.availability_zone_id
     import capo_sagemaker.types.available_instance_count
     import capo_sagemaker.types.in_use_instance_count
     import capo_sagemaker.types.reserved_capacity_arn
@@ -36,6 +37,10 @@ class DescribeReservedCapacityResponse(TypedDict, closed=True):
         "capo_sagemaker.types.availability_zone.AvailabilityZone"
     ]
     """<p>The Availability Zone where the reserved capacity is provisioned.</p>"""
+    availability_zone_id: NotRequired[
+        "capo_sagemaker.types.availability_zone_id.AvailabilityZoneId"
+    ]
+    """<p>The ID of the Availability Zone where the reserved capacity is provisioned, for example <code>usw2-az1</code>.</p>"""
     duration_hours: NotRequired[
         "capo_sagemaker.types.reserved_capacity_duration_hours.ReservedCapacityDurationHours"
     ]
@@ -93,6 +98,8 @@ def serialize_aws_json_1_1(value: DescribeReservedCapacityResponse) -> dict:
         )
     if "availability_zone" in value:
         out["AvailabilityZone"] = value["availability_zone"]
+    if "availability_zone_id" in value:
+        out["AvailabilityZoneId"] = value["availability_zone_id"]
     if "duration_hours" in value:
         out["DurationHours"] = value["duration_hours"]
     if "duration_minutes" in value:
@@ -156,6 +163,8 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReservedCapacityResponse:
         )
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]
+    if data.get("AvailabilityZoneId") is not None:
+        out["availability_zone_id"] = data["AvailabilityZoneId"]
     if data.get("DurationHours") is not None:
         out["duration_hours"] = data["DurationHours"]
     if data.get("DurationMinutes") is not None:

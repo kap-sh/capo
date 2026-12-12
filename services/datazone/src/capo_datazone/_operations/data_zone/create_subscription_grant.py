@@ -26,6 +26,9 @@ import capo_datazone.types.created_at
 import capo_datazone.types.granted_entity
 import capo_datazone.types.granted_entity_input
 import capo_datazone.types.subscribed_assets
+import capo_datazone.types.subscribed_location
+import capo_datazone.types.subscribed_principal
+import capo_datazone.types.subscribed_principal_input
 import capo_datazone.types.subscription_grant_overall_status
 import capo_datazone.types.updated_at
 from capo_datazone._protocol.errors import parse_error_metadata_json

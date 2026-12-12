@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class RuleIsInAddressList(TypedDict, closed=True):
     attribute: "capo_mailmanager.types.rule_address_list_email_attribute.RuleAddressListEmailAttribute"
-    """<p>The email attribute that needs to be evaluated against the address list.</p>"""
+    """<p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>"""
     address_lists: (
         "capo_mailmanager.types.rule_address_list_arn_list.RuleAddressListArnList"
     )

@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.metadata_form_inputs
     import capo_datazone.types.request_reason
     import capo_datazone.types.subscribed_listing_inputs
+    import capo_datazone.types.subscribed_location
     import capo_datazone.types.subscribed_principal_inputs
 
 
@@ -41,6 +42,10 @@ class CreateSubscriptionRequestInput(TypedDict, closed=True):
         "capo_datazone.types.accepted_asset_scopes.AcceptedAssetScopes"
     ]
     """<p>The asset scopes of the subscription request.</p>"""
+    default_subscribed_location: NotRequired[
+        "capo_datazone.types.subscribed_location.SubscribedLocation"
+    ]
+    """<p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -80,6 +85,14 @@ def serialize_json(value: CreateSubscriptionRequestInput) -> dict:
 
         out["assetScopes"] = capo_datazone.types.accepted_asset_scopes.serialize_json(
             value["asset_scopes"]
+        )
+    if "default_subscribed_location" in value:
+        import capo_datazone.types.subscribed_location
+
+        out["defaultSubscribedLocation"] = (
+            capo_datazone.types.subscribed_location.serialize_json(
+                value["default_subscribed_location"]
+            )
         )
     return out
 
@@ -134,6 +147,14 @@ def deserialize_json(data: dict) -> CreateSubscriptionRequestInput:
         out["asset_scopes"] = (
             capo_datazone.types.accepted_asset_scopes.deserialize_json(
                 data["assetScopes"]
+            )
+        )
+    if data.get("defaultSubscribedLocation") is not None:
+        import capo_datazone.types.subscribed_location
+
+        out["default_subscribed_location"] = (
+            capo_datazone.types.subscribed_location.deserialize_json(
+                data["defaultSubscribedLocation"]
             )
         )
     return out

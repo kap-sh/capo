@@ -62,6 +62,7 @@ if TYPE_CHECKING:
     import capo_workspaces.types.agentic_context_summary
     import capo_workspaces.types.agentic_context_target_file_path
     import capo_workspaces.types.agentic_context_type
+    import capo_workspaces.types.agentic_management_mode
     import capo_workspaces.types.agentic_model_id_list
     import capo_workspaces.types.agentic_persona_configuration_description
     import capo_workspaces.types.agentic_persona_configuration_id
@@ -2152,6 +2153,9 @@ class WorkSpacesClient:
         agent_enforced_policy_id: Optional[
             "capo_workspaces.types.agent_enforced_policy_id.AgentEnforcedPolicyId"
         ] = None,
+        agentic_management_mode: Optional[
+            "capo_workspaces.types.agentic_management_mode.AgenticManagementMode"
+        ] = None,
         tags: Optional["capo_workspaces.types.tag_list.TagList"] = None,
     ) -> "capo_workspaces.types.create_agentic_persona_configuration_result.CreateAgenticPersonaConfigurationResult":
         """<p>Creates an Amazon WorkSpaces agentic persona configuration with the specified models, connectors, contexts, and enforced policies. The name must be unique among the persona configurations in your account.</p> <p>If the name is in use, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies the existing persona configuration. If you exceed the persona or tag limit, it returns <code>ServiceQuotaExceededException</code>.</p>
@@ -2165,6 +2169,7 @@ class WorkSpacesClient:
             agentic_context_ids: <p>The identifiers of the contexts to add to WorkSpaces created with this configuration.</p>
             workspace_enforced_policy_id: <p>The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.</p>
             agent_enforced_policy_id: <p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>
+            agentic_management_mode: <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p> <ul> <li> <p> <code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p> </li> <li> <p> <code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p> </li> </ul> <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p> <p>You can't change the management mode after you create the configuration.</p>
             tags: <p>The tags to add to the persona configuration.</p>
 
         Raises:
@@ -2228,6 +2233,8 @@ class WorkSpacesClient:
             input_["workspace_enforced_policy_id"] = workspace_enforced_policy_id
         if agent_enforced_policy_id is not None:
             input_["agent_enforced_policy_id"] = agent_enforced_policy_id
+        if agentic_management_mode is not None:
+            input_["agentic_management_mode"] = agentic_management_mode
         if tags is not None:
             input_["tags"] = tags
 

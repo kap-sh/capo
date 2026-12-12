@@ -1043,6 +1043,7 @@
 - [SubscribedListingInputs](subscribed_listing_inputs.md)
 - [SubscribedListingItem](subscribed_listing_item.md)
 - [SubscribedListings](subscribed_listings.md)
+- [SubscribedLocation](subscribed_location.md)
 - [SubscribedPrincipal](subscribed_principal.md)
 - [SubscribedPrincipalInput](subscribed_principal_input.md)
 - [SubscribedPrincipalInputs](subscribed_principal_inputs.md)

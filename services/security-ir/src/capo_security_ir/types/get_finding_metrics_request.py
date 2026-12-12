@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 class GetFindingMetricsRequest(TypedDict, closed=True):
     membership_id: "capo_security_ir.types.membership_id.MembershipId"
-    """The membership ID to retrieve metrics for."""
+    """<p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>"""
     start_date: "datetime.datetime"
-    """The start of the day-aligned UTC window, inclusive."""
+    """<p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>"""
     end_date: "datetime.datetime"
-    """The end of the day-aligned UTC window, inclusive."""
+    """<p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>"""
 
 
 # --- restJson1 ser/de ---

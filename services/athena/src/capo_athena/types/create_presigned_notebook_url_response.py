@@ -1,6 +1,6 @@
 """Generated from Smithy shape ``com.amazonaws.athena#CreatePresignedNotebookUrlResponse``."""
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from typing_extensions import TypedDict
 
@@ -42,4 +42,11 @@ def deserialize_json(data: dict) -> CreatePresignedNotebookUrlResponse:
         out["auth_token_expiration_time"] = data["AuthTokenExpirationTime"]
     else:
         out["auth_token_expiration_time"] = 0
+    return out
+
+
+def redact_sensitive(value: CreatePresignedNotebookUrlResponse) -> dict[str, Any]:
+    out: dict[str, Any] = dict(value)
+    if "auth_token" in value:
+        out["auth_token"] = "*** Sensitive Data Redacted ***"
     return out

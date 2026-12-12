@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Idempotency token for safe retries on Create operations."""
+"""<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>"""
 ClientToken: TypeAlias = str

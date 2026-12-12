@@ -5,9 +5,9 @@ from typing_extensions import TypedDict
 
 class ValidationExceptionField(TypedDict, closed=True):
     path: "str"
-    """A JSONPointer expression to the structure member whose value failed to satisfy the modeled constraints."""
+    """<p>A JSONPointer expression to the structure member whose value failed to satisfy the modeled constraints.</p>"""
     message: "str"
-    """A detailed description of the validation failure."""
+    """<p>A detailed description of the validation failure.</p>"""
 
 
 # --- restJson1 ser/de ---

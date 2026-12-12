@@ -78,3 +78,27 @@ title: FulfillmentOption
       show_source: true
       merge_init_into_class: false
       heading_level: 2
+
+::: capo_marketplace_discovery.types.fulfillment_option.FulfillmentOptionRtbModuleFulfillmentOptionMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_marketplace_discovery.types.fulfillment_option.FulfillmentOptionEcrPublicFulfillmentOptionMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_marketplace_discovery.types.fulfillment_option.FulfillmentOptionDataAsAServiceFulfillmentOptionMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2
+
+::: capo_marketplace_discovery.types.fulfillment_option.FulfillmentOptionAwsVpcSseConnectFulfillmentOptionMember
+    options:
+      show_source: true
+      merge_init_into_class: false
+      heading_level: 2

@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     import capo_marketplace_discovery.types.currency_code
     import capo_marketplace_discovery.types.term_id
     import capo_marketplace_discovery.types.term_type
+    import capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list
 
 
 class VariablePaymentTerm(TypedDict, closed=True):
@@ -22,6 +23,8 @@ class VariablePaymentTerm(TypedDict, closed=True):
         "capo_marketplace_discovery.types.bounded_string.BoundedString"
     )
     """<p>The maximum total amount that can be charged under this term.</p>"""
+    payment_request_approval_strategies: "capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list.VariablePaymentRequestApprovalStrategyList"
+    """<p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -35,6 +38,13 @@ def serialize_json(value: VariablePaymentTerm) -> dict:
     )
     out["currencyCode"] = value["currency_code"]
     out["maxTotalChargeAmount"] = value["max_total_charge_amount"]
+    import capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list
+
+    out["paymentRequestApprovalStrategies"] = (
+        capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list.serialize_json(
+            value.get("payment_request_approval_strategies", [])
+        )
+    )
     return out
 
 
@@ -64,4 +74,14 @@ def deserialize_json(data: dict) -> VariablePaymentTerm:
         out["max_total_charge_amount"] = data["maxTotalChargeAmount"]
     else:
         out["max_total_charge_amount"] = ""
+    if data.get("paymentRequestApprovalStrategies") is not None:
+        import capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list
+
+        out["payment_request_approval_strategies"] = (
+            capo_marketplace_discovery.types.variable_payment_request_approval_strategy_list.deserialize_json(
+                data["paymentRequestApprovalStrategies"]
+            )
+        )
+    else:
+        out["payment_request_approval_strategies"] = []
     return out

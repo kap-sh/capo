@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""BCP-47 language code for template rendering."""
+"""<p>A BCP 47 language code that renders a message template.</p>"""
 LanguageCode: TypeAlias = str

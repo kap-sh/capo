@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     import capo_datazone.types.metadata_forms_summary
     import capo_datazone.types.request_reason
     import capo_datazone.types.subscribed_listings
+    import capo_datazone.types.subscribed_location
     import capo_datazone.types.subscribed_principals
     import capo_datazone.types.subscription_id
     import capo_datazone.types.subscription_request_id
@@ -57,6 +58,10 @@ class SubscriptionRequestSummary(TypedDict, closed=True):
         "capo_datazone.types.metadata_forms_summary.MetadataFormsSummary"
     ]
     """<p>The summary of the metadata forms.</p>"""
+    default_subscribed_location: NotRequired[
+        "capo_datazone.types.subscribed_location.SubscribedLocation"
+    ]
+    """<p>The default location in which subscription grants for this subscription request are fulfilled.</p>"""
 
 
 # --- restJson1 ser/de ---
@@ -107,6 +112,14 @@ def serialize_json(value: SubscriptionRequestSummary) -> dict:
         out["metadataFormsSummary"] = (
             capo_datazone.types.metadata_forms_summary.serialize_json(
                 value["metadata_forms_summary"]
+            )
+        )
+    if "default_subscribed_location" in value:
+        import capo_datazone.types.subscribed_location
+
+        out["defaultSubscribedLocation"] = (
+            capo_datazone.types.subscribed_location.serialize_json(
+                value["default_subscribed_location"]
             )
         )
     return out
@@ -199,6 +212,14 @@ def deserialize_json(data: dict) -> SubscriptionRequestSummary:
         out["metadata_forms_summary"] = (
             capo_datazone.types.metadata_forms_summary.deserialize_json(
                 data["metadataFormsSummary"]
+            )
+        )
+    if data.get("defaultSubscribedLocation") is not None:
+        import capo_datazone.types.subscribed_location
+
+        out["default_subscribed_location"] = (
+            capo_datazone.types.subscribed_location.deserialize_json(
+                data["defaultSubscribedLocation"]
             )
         )
     return out

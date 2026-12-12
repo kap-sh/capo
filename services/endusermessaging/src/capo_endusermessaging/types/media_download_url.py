@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Presigned S3 GET URL for downloading attribute media. Marked `@sensitive` because the URL carries a SigV4 signature that grants object-read for the expiry window (1 hour). Without this trait the value would land in generated SDK `Debug` output and from there into log retention."""
+"""<p>A presigned URL that you can use to download the media of an attribute. The URL expires after 1 hour.</p>"""
 MediaDownloadUrl: TypeAlias = str

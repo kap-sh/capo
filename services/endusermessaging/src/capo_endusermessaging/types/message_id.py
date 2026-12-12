@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Service-generated message id for the OTP delivery message."""
+"""<p>The unique identifier of the message that delivered the verification code.</p>"""
 MessageId: TypeAlias = str

@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     import capo_resiliencehubv2.types.test_run_effective_policy_values
     import capo_resiliencehubv2.types.test_run_id
     import capo_resiliencehubv2.types.test_run_policy_snapshot
+    import capo_resiliencehubv2.types.test_run_reason_code
     import capo_resiliencehubv2.types.test_run_report_configuration
     import capo_resiliencehubv2.types.test_run_status
 
@@ -51,6 +52,10 @@ class TestRun(TypedDict, closed=True):
     """<p>The parameter values used for the test run.</p>"""
     error_message: NotRequired["str"]
     """<p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>"""
+    reason_code: NotRequired[
+        "capo_resiliencehubv2.types.test_run_reason_code.TestRunReasonCode"
+    ]
+    """<p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>"""
     stop_conditions: NotRequired[
         "capo_resiliencehubv2.types.stop_condition_list.StopConditionList"
     ]
@@ -142,6 +147,14 @@ def serialize_json(value: TestRun) -> dict:
         )
     if "error_message" in value:
         out["errorMessage"] = value["error_message"]
+    if "reason_code" in value:
+        import capo_resiliencehubv2.types.test_run_reason_code
+
+        out["reasonCode"] = (
+            capo_resiliencehubv2.types.test_run_reason_code.serialize_json(
+                value["reason_code"]
+            )
+        )
     if "stop_conditions" in value:
         import capo_resiliencehubv2.types.stop_condition_list
 
@@ -292,6 +305,14 @@ def deserialize_json(data: dict) -> TestRun:
         )
     if data.get("errorMessage") is not None:
         out["error_message"] = data["errorMessage"]
+    if data.get("reasonCode") is not None:
+        import capo_resiliencehubv2.types.test_run_reason_code
+
+        out["reason_code"] = (
+            capo_resiliencehubv2.types.test_run_reason_code.deserialize_json(
+                data["reasonCode"]
+            )
+        )
     if data.get("stopConditions") is not None:
         import capo_resiliencehubv2.types.stop_condition_list
 

@@ -24,6 +24,7 @@ import capo_datazone.types.metadata_forms
 import capo_datazone.types.reject_subscription_request_input
 import capo_datazone.types.reject_subscription_request_output
 import capo_datazone.types.subscribed_listings
+import capo_datazone.types.subscribed_location
 import capo_datazone.types.subscribed_principals
 import capo_datazone.types.subscription_request_status
 import capo_datazone.types.updated_at

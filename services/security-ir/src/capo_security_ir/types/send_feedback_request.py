@@ -13,13 +13,13 @@ if TYPE_CHECKING:
 
 class SendFeedbackRequest(TypedDict, closed=True):
     case_id: "capo_security_ir.types.case_id.CaseId"
-    """<p>Send feedback based on request caseID</p>"""
+    """<p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>"""
     result_id: "capo_security_ir.types.result_id.ResultId"
-    """<p>Send feedback based on request result ID</p>"""
+    """<p>The unique identifier of the investigation result or action for which feedback is being provided.</p>"""
     usefulness: "capo_security_ir.types.usefulness_rating.UsefulnessRating"
-    """<p>Required enum value indicating user assessment of result q.....</p>"""
+    """<p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>"""
     comment: NotRequired["capo_security_ir.types.feedback_comment.FeedbackComment"]
-    """<p>Send feedback based on request comments</p>"""
+    """<p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>"""
 
 
 # --- restJson1 ser/de ---

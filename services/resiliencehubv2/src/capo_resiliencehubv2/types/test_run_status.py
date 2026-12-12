@@ -11,6 +11,7 @@ TestRunStatus: TypeAlias = Literal[
     "FAILED",
     "STOPPED",
     "ERROR",
+    "FAILED_TO_COMPLETE",
 ]
 
 

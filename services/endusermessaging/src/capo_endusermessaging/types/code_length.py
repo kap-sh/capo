@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""OTP code length (4-8 characters)."""
+"""<p>The number of characters in a verification code.</p>"""
 CodeLength: TypeAlias = int

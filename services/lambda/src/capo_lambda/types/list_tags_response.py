@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 class ListTagsResponse(TypedDict, closed=True):
     tags: NotRequired["capo_lambda.types.tags.Tags"]
-    """<p>The function's tags.</p>"""
+    """<p>The resource's tags.</p>"""
 
 
 # --- restJson1 ser/de ---

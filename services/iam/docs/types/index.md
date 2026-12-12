@@ -274,6 +274,7 @@
 - [groupNameType](group_name_type.md)
 - [idType](id_type.md)
 - [identityCenterInstanceArnType](identity_center_instance_arn_type.md)
+- [identityStoreArnType](identity_store_arn_type.md)
 - [InlinePolicy](inline_policy.md)
 - [InlinePolicyIdentifierType](inline_policy_identifier_type.md)
 - [inlinePolicyTemplateListType](inline_policy_template_list_type.md)

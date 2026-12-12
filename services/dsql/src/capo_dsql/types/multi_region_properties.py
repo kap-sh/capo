@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 class MultiRegionProperties(TypedDict, closed=True):
     witness_region: NotRequired["capo_dsql.types.region.Region"]
-    """<p>The Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>"""
+    """<p>The Amazon Web Services Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>"""
     clusters: NotRequired["capo_dsql.types.cluster_arn_list.ClusterArnList"]
-    """<p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.</p>"""
+    """<p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Amazon Web Services Region.</p>"""
 
 
 # --- restJson1 ser/de ---

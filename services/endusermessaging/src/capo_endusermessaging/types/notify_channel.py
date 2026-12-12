@@ -2,7 +2,7 @@
 
 from typing import Literal, TypeAlias, cast
 
-"""Channel used to deliver an OTP to the end user."""
+"""<p>The channel that delivers a verification code to the recipient.</p>"""
 NotifyChannel: TypeAlias = Literal[
     "TEXT",
     "VOICE",

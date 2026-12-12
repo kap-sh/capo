@@ -89,6 +89,7 @@
 - [AgenticContextSummaryPage](agentic_context_summary_page.md)
 - [AgenticContextTargetFilePath](agentic_context_target_file_path.md)
 - [AgenticContextType](agentic_context_type.md)
+- [AgenticManagementMode](agentic_management_mode.md)
 - [AgenticModelIdList](agentic_model_id_list.md)
 - [AgenticPersonaConfiguration](agentic_persona_configuration.md)
 - [AgenticPersonaConfigurationDescription](agentic_persona_configuration_description.md)

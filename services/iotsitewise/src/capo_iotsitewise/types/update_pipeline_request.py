@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 from typing_extensions import NotRequired, TypedDict
 
 if TYPE_CHECKING:
+    import capo_iotsitewise.types.artifacts_persistence_configuration
     import capo_iotsitewise.types.compute_node_list
     import capo_iotsitewise.types.description
     import capo_iotsitewise.types.environment_variables_map
@@ -23,6 +24,10 @@ class UpdatePipelineRequest(TypedDict, closed=True):
         "capo_iotsitewise.types.environment_variables_map.EnvironmentVariablesMap"
     ]
     """<p>Updated environment variables shared across all compute nodes.</p>"""
+    artifacts_persistence_configuration: NotRequired[
+        "capo_iotsitewise.types.artifacts_persistence_configuration.ArtifactsPersistenceConfiguration"
+    ]
+    """<p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>"""
     computations: NotRequired[
         "capo_iotsitewise.types.compute_node_list.ComputeNodeList"
     ]
@@ -40,6 +45,14 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         out["environmentVariables"] = (
             capo_iotsitewise.types.environment_variables_map.serialize_json(
                 value["environment_variables"]
+            )
+        )
+    if "artifacts_persistence_configuration" in value:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifactsPersistenceConfiguration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+                value["artifacts_persistence_configuration"]
             )
         )
     if "computations" in value:
@@ -61,6 +74,14 @@ def deserialize_json(data: dict) -> UpdatePipelineRequest:
         out["environment_variables"] = (
             capo_iotsitewise.types.environment_variables_map.deserialize_json(
                 data["environmentVariables"]
+            )
+        )
+    if data.get("artifactsPersistenceConfiguration") is not None:
+        import capo_iotsitewise.types.artifacts_persistence_configuration
+
+        out["artifacts_persistence_configuration"] = (
+            capo_iotsitewise.types.artifacts_persistence_configuration.deserialize_json(
+                data["artifactsPersistenceConfiguration"]
             )
         )
     if data.get("computations") is not None:

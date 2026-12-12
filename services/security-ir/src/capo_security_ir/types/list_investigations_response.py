@@ -10,11 +10,11 @@ if TYPE_CHECKING:
 
 class ListInvestigationsResponse(TypedDict, closed=True):
     next_token: NotRequired["str"]
-    """<p>Investigation performed by an agent for a security incident for next Token</p>"""
+    """<p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>"""
     investigation_actions: (
         "capo_security_ir.types.investigation_action_list.InvestigationActionList"
     )
-    """<p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>"""
+    """<p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>"""
 
 
 # --- restJson1 ser/de ---

@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Machine-readable code identifying why a job failed."""
+"""<p>A code that identifies why the job failed.</p>"""
 JobErrorCode: TypeAlias = str

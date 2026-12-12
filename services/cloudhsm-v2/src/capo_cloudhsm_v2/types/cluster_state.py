@@ -11,6 +11,7 @@ ClusterState: TypeAlias = Literal[
     "UPDATE_IN_PROGRESS",
     "MODIFY_IN_PROGRESS",
     "ROLLBACK_IN_PROGRESS",
+    "PENDING_ROLLBACK",
     "DELETE_IN_PROGRESS",
     "DELETED",
     "DEGRADED",

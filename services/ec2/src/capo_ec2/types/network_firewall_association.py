@@ -18,7 +18,7 @@ class NetworkFirewallAssociation(TypedDict, closed=True):
     firewall_onboarding_status: NotRequired[
         "capo_ec2.types.firewall_onboarding_status.FirewallOnboardingStatus"
     ]
-    """<p>The status of the firewall for the VPC. Possible values:</p> <ul> <li> <p> <code>active</code>: The firewall inspects traffic for the VPC.</p> </li> <li> <p> <code>disabling</code>: AWS is removing the firewall from the VPC.</p> </li> <li> <p> <code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p> </li> </ul>"""
+    """<p>The status of the firewall for the VPC. Possible values:</p> <ul> <li> <p> <code>active</code>: The firewall inspects traffic for the VPC.</p> </li> <li> <p> <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p> </li> <li> <p> <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p> </li> </ul>"""
     firewall_mode: NotRequired["capo_ec2.types.firewall_mode.FirewallMode"]
     """<p>The mode of the firewall. Possible values:</p> <ul> <li> <p> <code>enforce</code>: The firewall applies its policy to traffic.</p> </li> <li> <p> <code>monitor</code>: The firewall logs traffic that its policy would act on, but doesn't block it.</p> </li> </ul>"""
 

@@ -72,20 +72,20 @@ class Membership:
             client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
             membership_name: <p>Required element used in combination with CreateMembership to create a name for the membership.</p>
             incident_response_team: <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>
-            opt_in_features: <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+            opt_in_features: <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
             tags: <p>Optional element for customer configured tags.</p>
             cover_entire_organization: <p>The <code>coverEntireOrganization</code> parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts. </p> <p>This parameter is optional. If not specified, the default value is false.</p> <ul> <li> <p>If set to <i>true</i>: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization. </p> </li> <li> <p>If set to <i>false</i>: The membership will only apply to explicitly specified accounts. </p> </li> </ul>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -156,14 +156,14 @@ class Membership:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -238,18 +238,18 @@ class Membership:
             incident_response_team: <p>Optional element for UpdateMembership to update the membership name.</p>
             opt_in_features: <p>Optional element for UpdateMembership to enable or disable opt-in features for the service.</p>
             membership_accounts_configurations_update: <p>The <code>membershipAccountsConfigurationsUpdate</code> field in the <code>UpdateMembershipRequest</code> structure allows you to update the configuration settings for accounts within a membership. </p> <p>This field is optional and contains a structure of type <code>MembershipAccountsConfigurationsUpdate </code> that specifies the updated account configurations for the membership. </p>
-            undo_membership_cancellation: <p>The <code>undoMembershipCancellation</code> parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status. </p> <p>This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet. </p> <ul> <li> <p>If set to <code>true</code>, the cancellation request will be revoked </p> </li> <li> <p>If set to <code>false</code> the service will throw a ValidationException. </p> </li> </ul>
+            undo_membership_cancellation: <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -324,14 +324,14 @@ class Membership:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -386,14 +386,14 @@ class Membership:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -438,21 +438,21 @@ class Membership:
         *,
         config_overrides: Optional[SecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.cancel_membership_response.CancelMembershipResponse":
-        """<p>Cancels an existing membership.</p>
+        """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
 
         Args:
-            membership_id: <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel. </p>
+            membership_id: <p>The unique identifier of the membership to cancel.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -500,23 +500,23 @@ class Membership:
     ) -> (
         "capo_security_ir.types.get_finding_metrics_response.GetFindingMetricsResponse"
     ):
-        """Returns finding-lifecycle metrics for a membership over a date range.
+        """<p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
 
         Args:
-            membership_id: The membership ID to retrieve metrics for.
-            start_date: The start of the day-aligned UTC window, inclusive.
-            end_date: The end of the day-aligned UTC window, inclusive.
+            membership_id: <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
+            start_date: <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
+            end_date: <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -580,20 +580,20 @@ class AsyncMembership:
             client_token: <note> <p>The <code>clientToken</code> field is an idempotency key used to ensure that repeated attempts for a single action will be ignored by the server during retries. A caller supplied unique ID (typically a UUID) should be provided. </p> </note>
             membership_name: <p>Required element used in combination with CreateMembership to create a name for the membership.</p>
             incident_response_team: <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership. </p>
-            opt_in_features: <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+            opt_in_features: <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
             tags: <p>Optional element for customer configured tags.</p>
             cover_entire_organization: <p>The <code>coverEntireOrganization</code> parameter is a boolean flag that determines whether the membership should be applied to the entire Amazon Web Services Organization. When set to true, the membership will be created for all accounts within the organization. When set to false, the membership will only be created for specified accounts. </p> <p>This parameter is optional. If not specified, the default value is false.</p> <ul> <li> <p>If set to <i>true</i>: The membership will automatically include all existing and future accounts in the Amazon Web Services Organization. </p> </li> <li> <p>If set to <i>false</i>: The membership will only apply to explicitly specified accounts. </p> </li> </ul>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -665,14 +665,14 @@ class AsyncMembership:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -748,18 +748,18 @@ class AsyncMembership:
             incident_response_team: <p>Optional element for UpdateMembership to update the membership name.</p>
             opt_in_features: <p>Optional element for UpdateMembership to enable or disable opt-in features for the service.</p>
             membership_accounts_configurations_update: <p>The <code>membershipAccountsConfigurationsUpdate</code> field in the <code>UpdateMembershipRequest</code> structure allows you to update the configuration settings for accounts within a membership. </p> <p>This field is optional and contains a structure of type <code>MembershipAccountsConfigurationsUpdate </code> that specifies the updated account configurations for the membership. </p>
-            undo_membership_cancellation: <p>The <code>undoMembershipCancellation</code> parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status. </p> <p>This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet. </p> <ul> <li> <p>If set to <code>true</code>, the cancellation request will be revoked </p> </li> <li> <p>If set to <code>false</code> the service will throw a ValidationException. </p> </li> </ul>
+            undo_membership_cancellation: <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -835,14 +835,14 @@ class AsyncMembership:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -898,14 +898,14 @@ class AsyncMembership:
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -951,21 +951,21 @@ class AsyncMembership:
         *,
         config_overrides: Optional[AsyncSecurityIRClientConfig] = None,
     ) -> "capo_security_ir.types.cancel_membership_response.CancelMembershipResponse":
-        """<p>Cancels an existing membership.</p>
+        """<p>Cancels an existing membership.</p> <note> <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p> </note>
 
         Args:
-            membership_id: <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel. </p>
+            membership_id: <p>The unique identifier of the membership to cancel.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:
@@ -1014,23 +1014,23 @@ class AsyncMembership:
     ) -> (
         "capo_security_ir.types.get_finding_metrics_response.GetFindingMetricsResponse"
     ):
-        """Returns finding-lifecycle metrics for a membership over a date range.
+        """<p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
 
         Args:
-            membership_id: The membership ID to retrieve metrics for.
-            start_date: The start of the day-aligned UTC window, inclusive.
-            end_date: The end of the day-aligned UTC window, inclusive.
+            membership_id: <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
+            start_date: <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
+            end_date: <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
 
         Raises:
             capo_security_ir.errors.access_denied_exception.AccessDeniedException: <p/>
-            capo_security_ir.errors.conflict_exception.ConflictException: <p/>
+            capo_security_ir.errors.conflict_exception.ConflictException: <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
             capo_security_ir.errors.internal_server_exception.InternalServerException: <p/>
             capo_security_ir.errors.invalid_token_exception.InvalidTokenException: <p/>
             capo_security_ir.errors.resource_not_found_exception.ResourceNotFoundException: <p/>
             capo_security_ir.errors.security_incident_response_not_active_exception.SecurityIncidentResponseNotActiveException: <p/>
             capo_security_ir.errors.service_quota_exceeded_exception.ServiceQuotaExceededException: <p/>
             capo_security_ir.errors.throttling_exception.ThrottlingException: <p/>
-            capo_security_ir.errors.validation_exception.ValidationException: <p/>
+            capo_security_ir.errors.validation_exception.ValidationException: <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
             capo_security_ir.errors.UnknownServiceError: The service returned an error code this client does not model.
 
         Examples:

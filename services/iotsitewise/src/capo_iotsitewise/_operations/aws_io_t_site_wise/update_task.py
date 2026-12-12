@@ -16,6 +16,7 @@ import capo_iotsitewise.errors.access_denied_exception
 import capo_iotsitewise.errors.conflicting_operation_exception
 import capo_iotsitewise.errors.internal_failure_exception
 import capo_iotsitewise.errors.invalid_request_exception
+import capo_iotsitewise.errors.limit_exceeded_exception
 import capo_iotsitewise.errors.resource_not_found_exception
 import capo_iotsitewise.errors.throttling_exception
 import capo_iotsitewise.types.resource_status
@@ -51,6 +52,10 @@ def handle_error(response: zapros.Response) -> Never:
             )
         case "InvalidRequestException":
             raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException.from_json(
+                data, message, response=response
+            )
+        case "LimitExceededException":
+            raise capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException.from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":

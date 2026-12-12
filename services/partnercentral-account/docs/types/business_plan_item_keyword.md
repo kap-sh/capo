@@ -1,0 +1,8 @@
+---
+title: BusinessPlanItemKeyword
+---
+
+::: capo_partnercentral_account.types.business_plan_item_keyword.BusinessPlanItemKeyword
+    options:
+      show_source: true
+      merge_init_into_class: false

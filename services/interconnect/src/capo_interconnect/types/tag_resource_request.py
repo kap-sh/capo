@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 class TagResourceRequest(TypedDict, closed=True):
     arn: "capo_interconnect.types.amazon_resource_name.AmazonResourceName"
-    """<p>The ARN of the resource that should receive the new tags.</p>"""
+    """<p>The ARN of the resource that should receive the new tags.</p> <p>Currently this must be an ARN for a <a>Connection</a> resource.</p>"""
     tags: "capo_interconnect.types.tag_map.TagMap"
     """<p>A map of tags to apply to the specified resource.</p>"""
 

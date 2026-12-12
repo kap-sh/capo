@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Bare system-generated NotifyCodeConfiguration identifier (output-only). Always a bare id, never an ARN — the ARN is carried separately by `NotifyCodeConfiguration$notifyCodeConfigurationArn`. Identifiers are opaque tokens; clients must not assume a specific length or format."""
+"""<p>The unique identifier of a notify code configuration. This is the bare ID, not an ARN. Treat identifiers as opaque values and don't assume a length or format.</p>"""
 NotifyCodeConfigurationId: TypeAlias = str

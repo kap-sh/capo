@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     import capo_marketplace_agreement.types.agreement_approval_plan_name
     import capo_marketplace_agreement.types.agreement_approval_plan_reference
     import capo_marketplace_agreement.types.buyer_agreement_approval_plan_levels
+    import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
 
 
 class BuyerAgreementApprovalPlan(TypedDict, closed=True):
@@ -19,6 +20,10 @@ class BuyerAgreementApprovalPlan(TypedDict, closed=True):
     """<p>The name of the approval plan.</p>"""
     levels: "capo_marketplace_agreement.types.buyer_agreement_approval_plan_levels.BuyerAgreementApprovalPlanLevels"
     """<p>The approval levels of the plan, in the order they are evaluated. Approvers at a level can act only after the previous level is approved.</p>"""
+    policy_source: NotRequired[
+        "capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.BuyerAgreementApprovalPolicySource"
+    ]
+    """<p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>"""
 
 
 # --- awsJson1_0 ser/de ---
@@ -34,6 +39,14 @@ def serialize_aws_json_1_0(value: BuyerAgreementApprovalPlan) -> dict:
             value["levels"]
         )
     )
+    if "policy_source" in value:
+        import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
+
+        out["policySource"] = (
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.serialize_aws_json_1_0(
+                value["policy_source"]
+            )
+        )
     return out
 
 
@@ -55,6 +68,14 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPlan:
         )
     else:
         out["levels"] = []
+    if data.get("policySource") is not None:
+        import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
+
+        out["policy_source"] = (
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.deserialize_aws_json_1_0(
+                data["policySource"]
+            )
+        )
     return out
 
 
@@ -71,6 +92,14 @@ def serialize_cbor(value: BuyerAgreementApprovalPlan) -> dict:
             value["levels"]
         )
     )
+    if "policy_source" in value:
+        import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
+
+        out["policySource"] = (
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.serialize_cbor(
+                value["policy_source"]
+            )
+        )
     return out
 
 
@@ -92,6 +121,14 @@ def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPlan:
         )
     else:
         out["levels"] = []
+    if data.get("policySource") is not None:
+        import capo_marketplace_agreement.types.buyer_agreement_approval_policy_source
+
+        out["policy_source"] = (
+            capo_marketplace_agreement.types.buyer_agreement_approval_policy_source.deserialize_cbor(
+                data["policySource"]
+            )
+        )
     return out
 
 

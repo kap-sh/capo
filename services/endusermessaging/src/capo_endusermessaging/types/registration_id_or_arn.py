@@ -2,5 +2,5 @@
 
 from typing import TypeAlias
 
-"""Registration identifier or ARN."""
+"""<p>The unique identifier of a registration. You can specify one of the following:</p> <ul> <li> <p>The bare ID</p> </li> <li> <p>The full Amazon Resource Name (ARN)</p> </li> </ul>"""
 RegistrationIdOrArn: TypeAlias = str

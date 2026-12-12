@@ -26,7 +26,7 @@ class ListVectorsInput(TypedDict, closed=True):
     max_results: NotRequired[
         "capo_s3vectors.types.list_vectors_max_results.ListVectorsMaxResults"
     ]
-    """<p>The maximum number of vectors to return on a page.</p> <p>If you don't specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a default value of 500.</p> <p>If the processed dataset size exceeds 1 MB before reaching the <code>maxResults</code> value, the operation stops and returns the vectors that are retrieved up to that point, along with a <code>nextToken</code> that you can use in a subsequent request to retrieve the next set of results.</p>"""
+    """<p>The maximum number of vectors to return on a page.</p> <p>If you don't specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a default value of 500.</p> <p>If the processed dataset size exceeds 60 MB before reaching the <code>maxResults</code> value, the operation stops and returns the vectors that are retrieved up to that point, along with a <code>nextToken</code> that you can use in a subsequent request to retrieve the next set of results.</p>"""
     next_token: NotRequired[
         "capo_s3vectors.types.list_vectors_next_token.ListVectorsNextToken"
     ]
