@@ -1,6 +1,6 @@
 [project]
 name = "capo-s3"
-version = "0.34.0"
+version = "0.35.0"
 description = "Typed, async Python SDK for Amazon S3."
 readme = "README.md"
 requires-python = ">=3.10"

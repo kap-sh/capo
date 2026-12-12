@@ -1,5 +1,11 @@
 # aws-sdk-sts
 
+## 0.25.0
+
+### Minor Changes
+
+- 098e283: chore: regenerate the endpoint runtime
+
 ## 0.24.0
 
 ### Minor Changes

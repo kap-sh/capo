@@ -1,5 +1,15 @@
 # aws-sdk-codecatalyst
 
+## 0.15.0
+
+### Minor Changes
+
+- f2c91af: fix: stop paginating when the service repeats the token
+
+  Some operations signal the last page by returning the token the request sent instead of leaving it out. An `iter_*` method then repeated that request forever: CloudWatch Logs `iter_get_log_events` never returned once it reached the end of a log stream. Every paginator now stops at a page whose token equals the one it was requested with.
+
+- 098e283: chore: regenerate the endpoint runtime
+
 ## 0.14.0
 
 ### Minor Changes
