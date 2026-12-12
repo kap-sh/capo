@@ -5,36 +5,45 @@ site_url = "https://capo-sdk.dev/"
 repo_url = "https://github.com/kap-sh/capo"
 repo_name = "kap-sh/capo"
 copyright = "Copyright &copy; 2026 capo contributors"
-extra_css = ["stylesheets/extra.css"]
+# extra.css is the stylesheet every service site shares; theme.css is the main
+# site's own look on top of it.
+extra_css = ["stylesheets/extra.css", "stylesheets/theme.css"]
 
-# Every page is a section of the repository README, pulled in via a snippet
-# section (the `--8<-- [start:name]` markers), so the README stays the only
-# source of truth.
-# comparison.md is the exception: only its "At a glance" table comes from the README.
 nav = [
-  { "capo" = "index.md" },
-  { "capo vs AWS SDK v4 vs boto3" = "comparison.md" },
-  { "Usage" = "usage.md" },
-  { "Configuration" = "configuration.md" },
-  { "Authentication" = "authentication.md" },
-  { "Streaming" = "streaming.md" },
-  { "Forward Compatibility" = "forward-compatibility.md" },
-  { "Waiters, Pagination, Presigning" = "operations.md" },
-  { "Interceptors & HTTP" = "http.md" },
-  { "Logging" = "logging.md" },
-  { "Caching" = "caching.md" },
-  { "WASM (Pyodide)" = "wasm.md" },
-  { "Services" = "services.md" },
+  { "Get started" = [
+    { "Overview" = "index.md" },
+    { "Usage" = "usage.md" },
+    { "capo vs AWS SDK v4 vs boto3" = "comparison.md" },
+  ] },
+  { "Guides" = [
+    { "Configuration" = "configuration.md" },
+    { "Authentication" = "authentication.md" },
+    { "Streaming" = "streaming.md" },
+    { "Waiters, Pagination, Presigning" = "operations.md" },
+    { "Logging" = "logging.md" },
+    { "Caching" = "caching.md" },
+    { "Forward Compatibility" = "forward-compatibility.md" },
+    { "WASM (Pyodide)" = "wasm.md" },
+  ] },
+  { "Reference" = [
+    { "Services" = "services.md" },
+  ] },
 ]
-watch = ["README.md"]
 
 [project.theme]
 language = "en"
+# overrides/partials/content.html shows each page's `description` under its h1.
+custom_dir = "overrides"
 features = [
     "content.code.annotate",
     "content.code.copy",
+    "content.tabs.link",
     "content.tooltips",
     "navigation.footer",
+    "navigation.instant",
+    "navigation.instant.prefetch",
+    "navigation.instant.progress",
+    "navigation.sections",
     "navigation.top",
     "navigation.tracking",
     "search.highlight",
@@ -43,19 +52,32 @@ features = [
 
 [project.theme.font]
 text = "Geist"
+code = "Geist Mono"
 
 [project.theme.icon]
 repo = "fontawesome/brands/github"
 
+# Follows the system setting until the switch is used. The colors are set in
+# theme.css.
 [[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to light mode"
+
+# Interceptors and the HTTP client used to have their own page.
+[project.plugins.redirects.redirect_maps]
+"http.md" = "configuration.md#interceptors"
 
 [project.extra]
 # No "Made with Zensical" notice in the footer.

@@ -1,8 +1,8 @@
-# Services
+---
+description: "Every service is a standalone package with its own documentation site: the API reference of its clients, operations, paginators, waiters, types and errors."
+---
 
-Every service is a standalone package with its own documentation site: the
-API reference of its clients, operations, paginators, waiters, types and
-errors.
+# Services
 
 ## Popular services
 
@@ -43,23 +43,29 @@ errors.
 
 | Service | Package | Documentation |
 | --- | --- | --- |
+| AWS Abuse Signal | `capo-abuse-signal` | [capo-sdk.dev/services/abuse-signal](https://capo-sdk.dev/services/abuse-signal/) |
 | AWS Accessanalyzer | `capo-accessanalyzer` | [capo-sdk.dev/services/accessanalyzer](https://capo-sdk.dev/services/accessanalyzer/) |
 | AWS Account | `capo-account` | [capo-sdk.dev/services/account](https://capo-sdk.dev/services/account/) |
 | AWS Account Access | `capo-account-access` | [capo-sdk.dev/services/account-access](https://capo-sdk.dev/services/account-access/) |
+| AWS Account Access Runtime | `capo-account-access-runtime` | [capo-sdk.dev/services/account-access-runtime](https://capo-sdk.dev/services/account-access-runtime/) |
 | AWS ACM | `capo-acm` | [capo-sdk.dev/services/acm](https://capo-sdk.dev/services/acm/) |
 | AWS ACM Pca | `capo-acm-pca` | [capo-sdk.dev/services/acm-pca](https://capo-sdk.dev/services/acm-pca/) |
+| AWS Agent Discovery | `capo-agent-discovery` | [capo-sdk.dev/services/agent-discovery](https://capo-sdk.dev/services/agent-discovery/) |
 | AWS Agent Registry | `capo-agent-registry` | [capo-sdk.dev/services/agent-registry](https://capo-sdk.dev/services/agent-registry/) |
 | AWS Agent Registry Control | `capo-agent-registry-control` | [capo-sdk.dev/services/agent-registry-control](https://capo-sdk.dev/services/agent-registry-control/) |
 | AWS Aiops | `capo-aiops` | [capo-sdk.dev/services/aiops](https://capo-sdk.dev/services/aiops/) |
 | AWS Amp | `capo-amp` | [capo-sdk.dev/services/amp](https://capo-sdk.dev/services/amp/) |
 | AWS Amplify | `capo-amplify` | [capo-sdk.dev/services/amplify](https://capo-sdk.dev/services/amplify/) |
 | AWS Amplifybackend | `capo-amplifybackend` | [capo-sdk.dev/services/amplifybackend](https://capo-sdk.dev/services/amplifybackend/) |
+| AWS Amplifygen3 | `capo-amplifygen3` | [capo-sdk.dev/services/amplifygen3](https://capo-sdk.dev/services/amplifygen3/) |
 | AWS Amplifyuibuilder | `capo-amplifyuibuilder` | [capo-sdk.dev/services/amplifyuibuilder](https://capo-sdk.dev/services/amplifyuibuilder/) |
 | AWS API Gateway | `capo-api-gateway` | [capo-sdk.dev/services/api-gateway](https://capo-sdk.dev/services/api-gateway/) |
 | AWS Apigatewaymanagementapi | `capo-apigatewaymanagementapi` | [capo-sdk.dev/services/apigatewaymanagementapi](https://capo-sdk.dev/services/apigatewaymanagementapi/) |
 | AWS Apigatewayv2 | `capo-apigatewayv2` | [capo-sdk.dev/services/apigatewayv2](https://capo-sdk.dev/services/apigatewayv2/) |
+| AWS Apiportal | `capo-apiportal` | [capo-sdk.dev/services/apiportal](https://capo-sdk.dev/services/apiportal/) |
 | AWS App Mesh | `capo-app-mesh` | [capo-sdk.dev/services/app-mesh](https://capo-sdk.dev/services/app-mesh/) |
 | AWS Appconfig | `capo-appconfig` | [capo-sdk.dev/services/appconfig](https://capo-sdk.dev/services/appconfig/) |
+| AWS Appconfigcloudextension | `capo-appconfigcloudextension` | [capo-sdk.dev/services/appconfigcloudextension](https://capo-sdk.dev/services/appconfigcloudextension/) |
 | AWS Appconfigdata | `capo-appconfigdata` | [capo-sdk.dev/services/appconfigdata](https://capo-sdk.dev/services/appconfigdata/) |
 | AWS Appfabric | `capo-appfabric` | [capo-sdk.dev/services/appfabric](https://capo-sdk.dev/services/appfabric/) |
 | AWS Appflow | `capo-appflow` | [capo-sdk.dev/services/appflow](https://capo-sdk.dev/services/appflow/) |
@@ -69,18 +75,21 @@ errors.
 | AWS Application Insights | `capo-application-insights` | [capo-sdk.dev/services/application-insights](https://capo-sdk.dev/services/application-insights/) |
 | AWS Application Signals | `capo-application-signals` | [capo-sdk.dev/services/application-signals](https://capo-sdk.dev/services/application-signals/) |
 | AWS Applicationcostprofiler | `capo-applicationcostprofiler` | [capo-sdk.dev/services/applicationcostprofiler](https://capo-sdk.dev/services/applicationcostprofiler/) |
+| AWS Appmonetization | `capo-appmonetization` | [capo-sdk.dev/services/appmonetization](https://capo-sdk.dev/services/appmonetization/) |
 | AWS Apprunner | `capo-apprunner` | [capo-sdk.dev/services/apprunner](https://capo-sdk.dev/services/apprunner/) |
 | AWS Appstream | `capo-appstream` | [capo-sdk.dev/services/appstream](https://capo-sdk.dev/services/appstream/) |
 | AWS Appsync | `capo-appsync` | [capo-sdk.dev/services/appsync](https://capo-sdk.dev/services/appsync/) |
 | AWS Arc Region Switch | `capo-arc-region-switch` | [capo-sdk.dev/services/arc-region-switch](https://capo-sdk.dev/services/arc-region-switch/) |
 | AWS Arc Zonal Shift | `capo-arc-zonal-shift` | [capo-sdk.dev/services/arc-zonal-shift](https://capo-sdk.dev/services/arc-zonal-shift/) |
 | AWS Artifact | `capo-artifact` | [capo-sdk.dev/services/artifact](https://capo-sdk.dev/services/artifact/) |
+| AWS Assurance | `capo-assurance` | [capo-sdk.dev/services/assurance](https://capo-sdk.dev/services/assurance/) |
 | AWS Athena | `capo-athena` | [capo-sdk.dev/services/athena](https://capo-sdk.dev/services/athena/) |
 | AWS Auditmanager | `capo-auditmanager` | [capo-sdk.dev/services/auditmanager](https://capo-sdk.dev/services/auditmanager/) |
 | AWS Auto Scaling | `capo-auto-scaling` | [capo-sdk.dev/services/auto-scaling](https://capo-sdk.dev/services/auto-scaling/) |
 | AWS Auto Scaling Plans | `capo-auto-scaling-plans` | [capo-sdk.dev/services/auto-scaling-plans](https://capo-sdk.dev/services/auto-scaling-plans/) |
 | AWS B2Bi | `capo-b2bi` | [capo-sdk.dev/services/b2bi](https://capo-sdk.dev/services/b2bi/) |
 | AWS Backup | `capo-backup` | [capo-sdk.dev/services/backup](https://capo-sdk.dev/services/backup/) |
+| AWS Backup External | `capo-backup-external` | [capo-sdk.dev/services/backup-external](https://capo-sdk.dev/services/backup-external/) |
 | AWS Backup Gateway | `capo-backup-gateway` | [capo-sdk.dev/services/backup-gateway](https://capo-sdk.dev/services/backup-gateway/) |
 | AWS Backupsearch | `capo-backupsearch` | [capo-sdk.dev/services/backupsearch](https://capo-sdk.dev/services/backupsearch/) |
 | AWS Batch | `capo-batch` | [capo-sdk.dev/services/batch](https://capo-sdk.dev/services/batch/) |
@@ -112,6 +121,7 @@ errors.
 | AWS Cloud9 | `capo-cloud9` | [capo-sdk.dev/services/cloud9](https://capo-sdk.dev/services/cloud9/) |
 | AWS Cloudcontrol | `capo-cloudcontrol` | [capo-sdk.dev/services/cloudcontrol](https://capo-sdk.dev/services/cloudcontrol/) |
 | AWS Clouddirectory | `capo-clouddirectory` | [capo-sdk.dev/services/clouddirectory](https://capo-sdk.dev/services/clouddirectory/) |
+| AWS Cloudextensions | `capo-cloudextensions` | [capo-sdk.dev/services/cloudextensions](https://capo-sdk.dev/services/cloudextensions/) |
 | AWS Cloudformation | `capo-cloudformation` | [capo-sdk.dev/services/cloudformation](https://capo-sdk.dev/services/cloudformation/) |
 | AWS Cloudfront | `capo-cloudfront` | [capo-sdk.dev/services/cloudfront](https://capo-sdk.dev/services/cloudfront/) |
 | AWS Cloudfront Keyvaluestore | `capo-cloudfront-keyvaluestore` | [capo-sdk.dev/services/cloudfront-keyvaluestore](https://capo-sdk.dev/services/cloudfront-keyvaluestore/) |
@@ -152,12 +162,16 @@ errors.
 | AWS Connectcases | `capo-connectcases` | [capo-sdk.dev/services/connectcases](https://capo-sdk.dev/services/connectcases/) |
 | AWS Connecthealth | `capo-connecthealth` | [capo-sdk.dev/services/connecthealth](https://capo-sdk.dev/services/connecthealth/) |
 | AWS Connectparticipant | `capo-connectparticipant` | [capo-sdk.dev/services/connectparticipant](https://capo-sdk.dev/services/connectparticipant/) |
+| AWS Connectscheduling | `capo-connectscheduling` | [capo-sdk.dev/services/connectscheduling](https://capo-sdk.dev/services/connectscheduling/) |
+| AWS Context | `capo-context` | [capo-sdk.dev/services/context](https://capo-sdk.dev/services/context/) |
 | AWS Continuum | `capo-continuum` | [capo-sdk.dev/services/continuum](https://capo-sdk.dev/services/continuum/) |
 | AWS Controlcatalog | `capo-controlcatalog` | [capo-sdk.dev/services/controlcatalog](https://capo-sdk.dev/services/controlcatalog/) |
 | AWS Controltower | `capo-controltower` | [capo-sdk.dev/services/controltower](https://capo-sdk.dev/services/controltower/) |
 | AWS Cost And Usage Report Service | `capo-cost-and-usage-report-service` | [capo-sdk.dev/services/cost-and-usage-report-service](https://capo-sdk.dev/services/cost-and-usage-report-service/) |
 | AWS Cost Explorer | `capo-cost-explorer` | [capo-sdk.dev/services/cost-explorer](https://capo-sdk.dev/services/cost-explorer/) |
 | AWS Cost Optimization Hub | `capo-cost-optimization-hub` | [capo-sdk.dev/services/cost-optimization-hub](https://capo-sdk.dev/services/cost-optimization-hub/) |
+| AWS Credentialbroker | `capo-credentialbroker` | [capo-sdk.dev/services/credentialbroker](https://capo-sdk.dev/services/credentialbroker/) |
+| AWS Credentialbroker Control | `capo-credentialbroker-control` | [capo-sdk.dev/services/credentialbroker-control](https://capo-sdk.dev/services/credentialbroker-control/) |
 | AWS Customer Profiles | `capo-customer-profiles` | [capo-sdk.dev/services/customer-profiles](https://capo-sdk.dev/services/customer-profiles/) |
 | AWS Data Pipeline | `capo-data-pipeline` | [capo-sdk.dev/services/data-pipeline](https://capo-sdk.dev/services/data-pipeline/) |
 | AWS Database Migration Service | `capo-database-migration-service` | [capo-sdk.dev/services/database-migration-service](https://capo-sdk.dev/services/database-migration-service/) |
@@ -196,6 +210,7 @@ errors.
 | AWS Elastic Transcoder | `capo-elastic-transcoder` | [capo-sdk.dev/services/elastic-transcoder](https://capo-sdk.dev/services/elastic-transcoder/) |
 | AWS Elasticache | `capo-elasticache` | [capo-sdk.dev/services/elasticache](https://capo-sdk.dev/services/elasticache/) |
 | AWS Elasticsearch Service | `capo-elasticsearch-service` | [capo-sdk.dev/services/elasticsearch-service](https://capo-sdk.dev/services/elasticsearch-service/) |
+| AWS Elb Proxy | `capo-elb-proxy` | [capo-sdk.dev/services/elb-proxy](https://capo-sdk.dev/services/elb-proxy/) |
 | AWS Elementalinference | `capo-elementalinference` | [capo-sdk.dev/services/elementalinference](https://capo-sdk.dev/services/elementalinference/) |
 | AWS EMR | `capo-emr` | [capo-sdk.dev/services/emr](https://capo-sdk.dev/services/emr/) |
 | AWS EMR Containers | `capo-emr-containers` | [capo-sdk.dev/services/emr-containers](https://capo-sdk.dev/services/emr-containers/) |
@@ -339,18 +354,22 @@ errors.
 | AWS ODB | `capo-odb` | [capo-sdk.dev/services/odb](https://capo-sdk.dev/services/odb/) |
 | AWS Omics | `capo-omics` | [capo-sdk.dev/services/omics](https://capo-sdk.dev/services/omics/) |
 | AWS Opensearch | `capo-opensearch` | [capo-sdk.dev/services/opensearch](https://capo-sdk.dev/services/opensearch/) |
+| AWS Opensearchmemory | `capo-opensearchmemory` | [capo-sdk.dev/services/opensearchmemory](https://capo-sdk.dev/services/opensearchmemory/) |
 | AWS Opensearchserverless | `capo-opensearchserverless` | [capo-sdk.dev/services/opensearchserverless](https://capo-sdk.dev/services/opensearchserverless/) |
 | AWS Organizations | `capo-organizations` | [capo-sdk.dev/services/organizations](https://capo-sdk.dev/services/organizations/) |
 | AWS OSIS | `capo-osis` | [capo-sdk.dev/services/osis](https://capo-sdk.dev/services/osis/) |
 | AWS Outposts | `capo-outposts` | [capo-sdk.dev/services/outposts](https://capo-sdk.dev/services/outposts/) |
 | AWS Panorama | `capo-panorama` | [capo-sdk.dev/services/panorama](https://capo-sdk.dev/services/panorama/) |
 | AWS Partnercentral Account | `capo-partnercentral-account` | [capo-sdk.dev/services/partnercentral-account](https://capo-sdk.dev/services/partnercentral-account/) |
+| AWS Partnercentral Analytics | `capo-partnercentral-analytics` | [capo-sdk.dev/services/partnercentral-analytics](https://capo-sdk.dev/services/partnercentral-analytics/) |
 | AWS Partnercentral Benefits | `capo-partnercentral-benefits` | [capo-sdk.dev/services/partnercentral-benefits](https://capo-sdk.dev/services/partnercentral-benefits/) |
 | AWS Partnercentral Channel | `capo-partnercentral-channel` | [capo-sdk.dev/services/partnercentral-channel](https://capo-sdk.dev/services/partnercentral-channel/) |
+| AWS Partnercentral Marketing | `capo-partnercentral-marketing` | [capo-sdk.dev/services/partnercentral-marketing](https://capo-sdk.dev/services/partnercentral-marketing/) |
 | AWS Partnercentral Revenue Measurement | `capo-partnercentral-revenue-measurement` | [capo-sdk.dev/services/partnercentral-revenue-measurement](https://capo-sdk.dev/services/partnercentral-revenue-measurement/) |
 | AWS Partnercentral Selling | `capo-partnercentral-selling` | [capo-sdk.dev/services/partnercentral-selling](https://capo-sdk.dev/services/partnercentral-selling/) |
 | AWS Payment Cryptography | `capo-payment-cryptography` | [capo-sdk.dev/services/payment-cryptography](https://capo-sdk.dev/services/payment-cryptography/) |
 | AWS Payment Cryptography Data | `capo-payment-cryptography-data` | [capo-sdk.dev/services/payment-cryptography-data](https://capo-sdk.dev/services/payment-cryptography-data/) |
+| AWS Payments | `capo-payments` | [capo-sdk.dev/services/payments](https://capo-sdk.dev/services/payments/) |
 | AWS Pca Connector Ad | `capo-pca-connector-ad` | [capo-sdk.dev/services/pca-connector-ad](https://capo-sdk.dev/services/pca-connector-ad/) |
 | AWS Pca Connector Scep | `capo-pca-connector-scep` | [capo-sdk.dev/services/pca-connector-scep](https://capo-sdk.dev/services/pca-connector-scep/) |
 | AWS PCS | `capo-pcs` | [capo-sdk.dev/services/pcs](https://capo-sdk.dev/services/pcs/) |
@@ -406,7 +425,9 @@ errors.
 | AWS Sagemaker A2I Runtime | `capo-sagemaker-a2i-runtime` | [capo-sdk.dev/services/sagemaker-a2i-runtime](https://capo-sdk.dev/services/sagemaker-a2i-runtime/) |
 | AWS Sagemaker Edge | `capo-sagemaker-edge` | [capo-sdk.dev/services/sagemaker-edge](https://capo-sdk.dev/services/sagemaker-edge/) |
 | AWS Sagemaker Featurestore Runtime | `capo-sagemaker-featurestore-runtime` | [capo-sdk.dev/services/sagemaker-featurestore-runtime](https://capo-sdk.dev/services/sagemaker-featurestore-runtime/) |
+| AWS Sagemaker Gateway Runtime | `capo-sagemaker-gateway-runtime` | [capo-sdk.dev/services/sagemaker-gateway-runtime](https://capo-sdk.dev/services/sagemaker-gateway-runtime/) |
 | AWS Sagemaker Geospatial | `capo-sagemaker-geospatial` | [capo-sdk.dev/services/sagemaker-geospatial](https://capo-sdk.dev/services/sagemaker-geospatial/) |
+| AWS Sagemaker Inference Router Runtime | `capo-sagemaker-inference-router-runtime` | [capo-sdk.dev/services/sagemaker-inference-router-runtime](https://capo-sdk.dev/services/sagemaker-inference-router-runtime/) |
 | AWS Sagemaker Metrics | `capo-sagemaker-metrics` | [capo-sdk.dev/services/sagemaker-metrics](https://capo-sdk.dev/services/sagemaker-metrics/) |
 | AWS Sagemaker Runtime | `capo-sagemaker-runtime` | [capo-sdk.dev/services/sagemaker-runtime](https://capo-sdk.dev/services/sagemaker-runtime/) |
 | AWS Sagemaker Runtime Http2 | `capo-sagemaker-runtime-http2` | [capo-sdk.dev/services/sagemaker-runtime-http2](https://capo-sdk.dev/services/sagemaker-runtime-http2/) |
@@ -448,6 +469,7 @@ errors.
 | AWS SSO | `capo-sso` | [capo-sdk.dev/services/sso](https://capo-sdk.dev/services/sso/) |
 | AWS SSO Admin | `capo-sso-admin` | [capo-sdk.dev/services/sso-admin](https://capo-sdk.dev/services/sso-admin/) |
 | AWS SSO Oidc | `capo-sso-oidc` | [capo-sdk.dev/services/sso-oidc](https://capo-sdk.dev/services/sso-oidc/) |
+| AWS Startups | `capo-startups` | [capo-sdk.dev/services/startups](https://capo-sdk.dev/services/startups/) |
 | AWS Storage Gateway | `capo-storage-gateway` | [capo-sdk.dev/services/storage-gateway](https://capo-sdk.dev/services/storage-gateway/) |
 | AWS STS | `capo-sts` | [capo-sdk.dev/services/sts](https://capo-sdk.dev/services/sts/) |
 | AWS Supplychain | `capo-supplychain` | [capo-sdk.dev/services/supplychain](https://capo-sdk.dev/services/supplychain/) |

@@ -1,0 +1,314 @@
+/* capo's look, on top of extra.css: colors, typography, code blocks, tables and
+   the main site's landing page. Every generated service's docs ship this file,
+   and kap-sh/capo keeps a copy (`docs/stylesheets/theme.css`) for the main
+   site, so both look alike. Keep the two the same. */
+
+/* Colors: one brand red, used for links, the active page and primary buttons. */
+:root,
+[data-md-color-scheme="default"] {
+  --capo-brand: #b42318;
+  --capo-brand-soft: #b4231814;
+  --capo-border: #0f172a1a;
+  --capo-surface: #f8f8f7;
+
+  --md-primary-fg-color: var(--capo-brand);
+  --md-primary-fg-color--light: #d0453a;
+  --md-primary-fg-color--dark: #8f1c13;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: #d0453a;
+  --md-accent-fg-color--transparent: var(--capo-brand-soft);
+  --md-typeset-a-color: var(--capo-brand);
+
+  --md-code-bg-color: var(--capo-surface);
+  --md-typeset-table-color: var(--capo-border);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 20;
+  --capo-brand: #ff7a6b;
+  --capo-brand-soft: #ff7a6b1f;
+  --capo-border: #ffffff1a;
+  --capo-surface: #16161a;
+
+  --md-default-bg-color: #0d0d10;
+  --md-primary-fg-color: var(--capo-brand);
+  --md-primary-fg-color--light: #ff978b;
+  --md-primary-fg-color--dark: #e2574a;
+  --md-primary-bg-color: #0d0d10;
+  --md-accent-fg-color: #ff978b;
+  --md-accent-fg-color--transparent: var(--capo-brand-soft);
+  --md-typeset-a-color: var(--capo-brand);
+
+  --md-code-bg-color: var(--capo-surface);
+  --md-typeset-table-color: var(--capo-border);
+}
+
+/* Text: tighter, smaller headings than extra.css, so a page reads as a page
+   rather than as a stack of banners. */
+@media screen {
+  .md-typeset h1,
+  .md-typeset h2,
+  .md-typeset h3 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .md-typeset h1:not(.doc-heading) {
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .md-typeset h2:not(.doc-heading) {
+    font-size: 1.3rem;
+    margin-top: 2.2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--capo-border);
+  }
+
+  .md-typeset h3:not(.doc-heading) {
+    font-size: 1.02rem;
+    margin-top: 1.8rem;
+  }
+
+  /* No rule above a heading that opens the page. */
+  .md-typeset h1 + h2:not(.doc-heading),
+  .md-typeset > h2:first-child {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 1.2rem;
+  }
+}
+
+/* No permalink on the page title: it points at the top of the page, and on a
+   long title it wraps onto an empty second line. */
+.md-typeset h1 > .headerlink {
+  display: none;
+}
+
+/* The page's description, under its h1 (see overrides/partials/content.html). */
+.md-typeset .capo-lead {
+  max-width: 40rem;
+  margin: -0.4rem 0 1.8rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset a {
+  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset a:hover {
+  text-decoration-color: currentcolor;
+}
+
+/* Header: a hairline under it instead of a shadow. */
+.md-header {
+  border-bottom: 1px solid var(--capo-border);
+  box-shadow: none;
+}
+
+/* No logo: the site name is enough. The theme always renders one, falling
+   back to a default icon, so hide it. */
+.md-logo {
+  display: none !important;
+}
+
+.md-header__topic:first-child {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Sidebars scroll without a visible scrollbar. */
+.md-sidebar__scrollwrap,
+.md-sidebar--secondary .md-sidebar__inner {
+  scrollbar-width: none;
+}
+
+.md-sidebar__scrollwrap::-webkit-scrollbar,
+.md-sidebar--secondary .md-sidebar__inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* Navigation: section names as small labels. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--section {
+    margin-bottom: 1rem;
+  }
+
+  .md-nav--primary .md-nav__item--section > .md-nav__link {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--md-default-fg-color--light);
+  }
+}
+
+/* Code: a bordered surface rather than a grey slab. */
+.md-typeset pre > code {
+  border: 1px solid var(--capo-border);
+  border-radius: 0.5rem;
+}
+
+/* Not the API reference's symbol and label badges (`method`, `async`), which
+   mkdocstrings styles itself. */
+.md-typeset :not(pre, .doc-label) > code:not(.doc-symbol) {
+  border-radius: 0.3rem;
+  background-color: var(--capo-surface);
+  box-shadow: inset 0 0 0 1px var(--capo-border);
+}
+
+.md-typeset .tabbed-set {
+  border-radius: 0.5rem;
+}
+
+/* Tables: full width, rounded, with a tinted header. */
+/* The theme wraps each table in an inline-block, which shrinks short tables. */
+.md-typeset__table {
+  display: block;
+}
+
+.md-typeset table:not([class]) {
+  display: table;
+  width: 100%;
+  font-size: 0.7rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--capo-surface);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--capo-brand-soft);
+}
+
+/* Callouts are written GitHub-style, as a blockquote opening with a
+   bold "Note" or "Warning". Make them look like callouts. */
+.md-typeset blockquote {
+  padding: 0.7rem 1rem;
+  color: var(--md-default-fg-color);
+  background-color: var(--capo-brand-soft);
+  border-left: 3px solid var(--capo-brand) !important;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.md-typeset blockquote > :first-child {
+  margin-top: 0;
+}
+
+.md-typeset blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset blockquote > p:first-child > strong:first-child {
+  display: block;
+  color: var(--capo-brand);
+}
+
+/* Buttons. */
+.md-typeset .md-button {
+  padding: 0.55em 1.4em;
+  font-weight: 600;
+  border: 1px solid var(--capo-border);
+  border-radius: 0.5rem;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .md-button--primary {
+  border-color: var(--capo-brand);
+  color: var(--md-primary-bg-color);
+}
+
+.md-typeset .md-button:hover {
+  opacity: 1;
+  border-color: var(--capo-brand);
+  color: var(--capo-brand);
+}
+
+.md-typeset .md-button--primary:hover {
+  opacity: 0.9;
+  color: var(--md-primary-bg-color);
+}
+
+/* Cards. */
+.md-typeset .grid.cards > ul > li {
+  font-size: 0.72rem;
+  border: 1px solid var(--capo-border);
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem;
+  transition: border-color 150ms, transform 150ms;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--capo-brand);
+  box-shadow: none;
+  transform: translateY(-1px);
+}
+
+.md-typeset .grid.cards .lucide {
+  color: var(--capo-brand);
+}
+
+.md-typeset .grid.cards a {
+  text-decoration: none;
+}
+
+/* Landing page ---------------------------------------------------------- */
+
+.capo-hero {
+  padding: 2rem 0 1.2rem;
+}
+
+.md-typeset h1.capo-hero__title {
+  margin: 0;
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.md-typeset .capo-hero__tagline {
+  max-width: 32rem;
+  margin: 1rem 0 1.4rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.capo-hero__actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+/* The landing page's feature list, as a two-column grid of small cards. */
+.md-typeset .capo-features > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .capo-features > ul > li {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  border: 1px solid var(--capo-border);
+  border-radius: 0.6rem;
+}
+
+.md-typeset .capo-features > ul > li > strong:first-child {
+  color: var(--md-default-fg-color);
+}

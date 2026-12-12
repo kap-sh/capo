@@ -1,3 +1,7 @@
+---
+description: "What capo, the AWS SDK for Python v4 and boto3 each give you today."
+---
+
 # capo vs AWS SDK for Python v4 vs boto3
 
 AWS is building a new Python SDK, the [AWS SDK for Python v4](https://github.com/awslabs/aws-sdk-python), as the async-first successor to boto3. capo and v4 share the same starting point: both are generated from the official [Smithy](https://smithy.io) models and ship one package per service. They differ in what you can do with them today.
@@ -8,7 +12,25 @@ This comparison is as of **November 6, 2026**. Every claim about v4 links to its
 
 ## At a glance
 
---8<-- "README.md:comparison"
+| | **capo** | **AWS SDK for Python v4** | **boto3** |
+| --- | --- | --- | --- |
+| Release status | Pre-1.0, API mostly stable | Experimental, "do not use it for production workloads" ([README](https://github.com/awslabs/aws-sdk-python#readme)) | Generally available since 2015 |
+| Services | **440+**, every service in the AWS Smithy models | 25 ([list](https://github.com/awslabs/aws-sdk-python/tree/develop/clients)) | Every AWS service |
+| Amazon S3, EC2, IAM, RDS, ECS, KMS... | Yes | No | Yes |
+| Sync client | Yes | No, async only | Yes, sync only |
+| Async runtimes | asyncio and trio | asyncio | None |
+| Python | 3.10+ | 3.12+ | 3.10+ |
+| Type hints | Yes | Yes | No, only third-party stubs |
+| Request inputs | Keyword arguments, nested values as plain dicts | One input dataclass per operation, nested values as dataclasses | PascalCase keyword arguments, nested values as untyped dicts |
+| Paginators | Yes (`iter_*`) | No | Yes (`get_paginator`) |
+| Waiters | Yes (`wait_until_*`) | No | Yes (`get_waiter`) |
+| Presigned URLs | Yes (`presigned_*`) | No | Yes (`generate_presigned_url`) |
+| S3 checksums (CRC32, CRC32C, CRC64-NVME, SHA, xxhash) | Yes | No | Yes |
+| IAM Identity Center (SSO) credentials | Yes | No ([guide](https://docs.aws.amazon.com/sdk-for-python/v4/guide/credential-providers.html)) | Yes |
+| Web identity credentials (EKS IRSA) | Yes | No | Yes |
+| AssumeRole profiles | Yes | Yes, with the separate `aws-credentials-sts` package | Yes |
+| Bidirectional streaming over HTTP/2 | Yes, built in | Yes, needs the `awscrt` extra and a transport swap | No |
+| Runs in the browser (Pyodide / WASM) | Yes | No | Not officially supported |
 
 ## Size
 

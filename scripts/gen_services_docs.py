@@ -11,7 +11,8 @@ from typing import List
 
 from changeset_paths import REPO_ROOT, SERVICES_DIR
 
-_DESCRIPTION_RE = re.compile(r'^description\s*=\s*"Python SDK for (.+)\."', re.MULTILINE)
+# Matches "Typed, async Python SDK for Amazon S3." and the older "Python SDK for ...".
+_DESCRIPTION_RE = re.compile(r'^description\s*=\s*"[^"]*?Python SDK for (.+)\."', re.MULTILINE)
 
 # The services most commonly accessed through an SDK, listed first and in this
 # order so they are not buried in the alphabetical list of every service.
@@ -49,11 +50,11 @@ POPULAR = [
 ]
 
 HEADER = """\
-# Services
+---
+description: "Every service is a standalone package with its own documentation site: the API reference of its clients, operations, paginators, waiters, types and errors."
+---
 
-Every service is a standalone package with its own documentation site: the
-API reference of its clients, operations, paginators, waiters, types and
-errors.
+# Services
 """
 
 TABLE_HEADER = """\

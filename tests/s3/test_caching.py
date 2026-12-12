@@ -2,8 +2,8 @@
 
 A repeat download must go out as a conditional request (``If-None-Match``)
 and come back as a bodiless ``304``, with the body served from the cache; a
-changed object must be transferred again. See the Caching section of the
-README for the user-facing recipe these tests pin down.
+changed object must be transferred again. See docs/caching.md for the
+user-facing recipe these tests pin down.
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ class Wire(AsyncBaseMiddleware, BaseMiddleware):
 def make_cached_s3(backend: str, db: Path, log: list[WireEntry], *, private: bool = True) -> S3Client:
     """A client whose downloads go through a cache persisted in ``db``.
 
-    ``private`` selects the policy the README recommends; the default (shared)
+    ``private`` selects the policy docs/caching.md recommends; the default (shared)
     policy refuses to store responses to requests carrying ``Authorization``.
     """
     cache = CacheMiddleware(
@@ -151,7 +151,7 @@ class TestAsyncCaching:  # unasync: generate
     async def test_default_shared_policy_does_not_store(
         self, s3_backend: str, bucket: str, cache_db: Path, wire_log: list[WireEntry]
     ):
-        # Why the README insists on CacheOptions(shared=False): signed requests
+        # Why docs/caching.md insists on CacheOptions(shared=False): signed requests
         # carry Authorization, which a shared cache must not store (RFC 9111 §3.5).
         async with make_cached_async_s3(s3_backend, cache_db, wire_log, private=False) as client:
             await client.put_object(bucket, KEY, body=DATA, cache_control="no-cache")
@@ -203,7 +203,7 @@ class TestCaching:  # unasync: generated
     def test_default_shared_policy_does_not_store(
         self, s3_backend: str, bucket: str, cache_db: Path, wire_log: list[WireEntry]
     ):
-        # Why the README insists on CacheOptions(shared=False): signed requests
+        # Why docs/caching.md insists on CacheOptions(shared=False): signed requests
         # carry Authorization, which a shared cache must not store (RFC 9111 §3.5).
         with make_cached_s3(s3_backend, cache_db, wire_log, private=False) as client:
             client.put_object(bucket, KEY, body=DATA, cache_control="no-cache")

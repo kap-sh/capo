@@ -6,8 +6,9 @@ site_url = "https://capo-sdk.dev/services/direct-connect/"
 repo_url = "https://github.com/kap-sh/capo/tree/main/services/direct-connect"
 repo_name = "kap-sh/capo"
 copyright = "Copyright &copy; 2026 capo contributors"
-# Copied from the template; the same stylesheet styles the codegen's own docs.
-extra_css = ["stylesheets/extra.css"]
+# Copied from the template. extra.css also styles the codegen's own docs;
+# theme.css is capo's look on top of it, the same as on the main site.
+extra_css = ["stylesheets/extra.css", "stylesheets/theme.css"]
 
 # Every client method has its own page under
 # `<client>/{operations,paginators,waiters}/` and is listed here. The pages
@@ -211,17 +212,26 @@ features = [
 
 [project.theme.font]
 text = "Geist"
+code = "Geist Mono"
 
 [project.theme.icon]
 repo = "fontawesome/brands/github"
 
+# Follows the system setting until the switch is used. The colors are set in
+# theme.css.
 [[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Switch to light mode"
 

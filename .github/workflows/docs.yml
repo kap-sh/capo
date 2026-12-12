@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - README.md
       - docs/**
+      - overrides/**
       - zensical.toml
       # A new service site changes the sitemap index.
       - services/*/zensical.toml
