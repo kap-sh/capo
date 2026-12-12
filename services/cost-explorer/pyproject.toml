@@ -1,6 +1,6 @@
 [project]
 name = "capo-cost-explorer"
-version = "0.14.0"
+version = "0.15.0"
 description = "Typed, async Python SDK for AWS Cost Explorer."
 readme = "README.md"
 requires-python = ">=3.10"
